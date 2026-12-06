@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { hosts } from '../platforms/ameblo.js'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An entry ID and an image ID are digits, which is where an image page's two IDs split.
@@ -10,7 +10,7 @@ const checks = { entryId: digitsRegex, imageId: digitsRegex }
 // http. The reblog card shows an entry, which Ameba calls a post, and the image page one image of
 // an entry. The post's own page and the image's own page name the same item. Each answers 404 to
 // its route words in capitals and the same page from a trailing slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://static.blog-video.jp/?v={id}',
@@ -23,6 +23,7 @@ const embeds = urlRows([
       '{scheme}://{host}/s/embed/reblog-card/{username}/entry-{entryId}.html',
       '{scheme}://{host}/{username}/entry-{entryId}.html',
     ],
+    page: 'https://ameblo.jp/{username}/entry-{entryId}.html',
   },
   {
     key: 'image',
@@ -31,6 +32,7 @@ const embeds = urlRows([
       '{scheme}://{host}/p/embed/{username}/image-{entryId}-{imageId}.html',
       '{scheme}://{host}/{username}/image-{entryId}-{imageId}.html',
     ],
+    page: 'https://ameblo.jp/{username}/image-{entryId}-{imageId}.html',
   },
 ])
 
@@ -42,4 +44,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const ameba = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ameba = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

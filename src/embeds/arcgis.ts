@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The portal answers 301 from `arcgis.com` onto `www.arcgis.com`. An organization's own host,
@@ -21,7 +21,7 @@ const embedViewerQuery = '{&extent,locale}'
 // writes: the map without the viewer's panels. The retired OnePane template answers 404 for every
 // web map, and its `gcsextent` is the box the classic embed viewer reads as `extent`. The portal
 // answers 404 to its paths in another case.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'webmap',
     main: `https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap={id}${mapViewerQuery}`,
@@ -42,11 +42,13 @@ const embeds = urlRows([
       '{scheme}://{host}/home/webmap/templates/OnePane/basicviewer/embed.html?webmap={id}&gcsextent={extent}',
       '{scheme}://{host}/home/webmap/templates/OnePane/basicviewer/embed.html?webmap={id}',
     ],
+    page: 'https://www.arcgis.com/home/webmap/embedViewer.html?webmap={id}',
   },
   {
     key: 'app',
     main: 'https://www.arcgis.com/apps/instant/{template}/index.html?appid={id}{&locale}',
     aliases: ['{scheme}://{host}/apps/instant/{template}/index.html?appid={id}{&locale}'],
+    page: 'https://www.arcgis.com/apps/instant/{template}/index.html?appid={id}',
   },
   // The app shell names the dashboard in the fragment, with the dashboard's settings behind it,
   // and the retired Operations Dashboard shell answers 301 onto it.
@@ -60,21 +62,31 @@ const embeds = urlRows([
       '{scheme}://{host}/apps/opsdashboard/index.html#/{dashboardId}',
       '{scheme}://{host}/apps/dashboards/{dashboardId}{?locale}',
     ],
+    page: 'https://www.arcgis.com/apps/dashboards/{dashboardId}',
   },
   // The route word serves the same story capitalized.
   {
     key: 'story',
     main: 'https://storymaps.arcgis.com/stories/{id}{?locale}',
     aliases: ['https://storymaps.arcgis.com/Stories/{id}{?locale}'],
+    page: 'https://storymaps.arcgis.com/stories/{id}',
   },
   // `item` opens that item of a collection.
-  { key: 'collection', main: 'https://storymaps.arcgis.com/collections/{id}{?item,locale}' },
+  {
+    key: 'collection',
+    main: 'https://storymaps.arcgis.com/collections/{id}{?item,locale}',
+    page: 'https://storymaps.arcgis.com/collections/{id}',
+  },
   // A page of an experience opens the experience on that page.
   {
     key: 'experience',
     main: 'https://experience.arcgis.com/experience/{id}/page/{page}{?locale}',
   },
-  { key: 'experience', main: 'https://experience.arcgis.com/experience/{id}{?locale}' },
+  {
+    key: 'experience',
+    main: 'https://experience.arcgis.com/experience/{id}{?locale}',
+    page: 'https://experience.arcgis.com/experience/{id}',
+  },
 ])
 
 // An embed keeps no parameter its rows do not name.
@@ -85,4 +97,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const arcgis = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const arcgis = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

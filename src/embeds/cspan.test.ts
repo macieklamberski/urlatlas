@@ -72,6 +72,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.c-span.org/video/standalone/?457171-1&start=9398',
+    'https://www.c-span.org/video/?457171-1',
+  ],
+]
+
 describe('cspan', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(cspan, [value, key, params], false)
@@ -90,6 +97,10 @@ describe('cspan', () => {
     const expected = 'https://www.c-span.org/video/standalone/?c5108942'
 
     expect(cspan.buildUrl('video', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(cspan.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

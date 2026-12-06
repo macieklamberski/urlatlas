@@ -10,11 +10,7 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { host: 'bitchute.com', videoId: '0fRr8eQ5hvv8', scheme: 'https' },
   ],
-  [
-    'https://www.bitchute.com/video/0fRr8eQ5hvv8/',
-    'video',
-    { host: 'www.bitchute.com', videoId: '0fRr8eQ5hvv8', scheme: 'https' },
-  ],
+  ['https://www.bitchute.com/video/0fRr8eQ5hvv8/', 'video', { videoId: '0fRr8eQ5hvv8' }],
   [
     'https://old.bitchute.com/video/0fRr8eQ5hvv8/',
     'video',
@@ -28,17 +24,13 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.bitchute.com/video/0fRr8eQ5hvv8Nk3TzQpW7bXm4/',
     'video',
-    { host: 'www.bitchute.com', videoId: '0fRr8eQ5hvv8Nk3TzQpW7bXm4', scheme: 'https' },
+    { videoId: '0fRr8eQ5hvv8Nk3TzQpW7bXm4' },
   ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.bitchute.com/embed/0fRr8eQ5hvv8', 'video', { videoId: '0fRr8eQ5hvv8' }],
-  [
-    'https://www.bitchute.com/video/0fRr8eQ5hvv8',
-    'video',
-    { host: 'www.bitchute.com', videoId: '0fRr8eQ5hvv8', scheme: 'https' },
-  ],
+  ['https://www.bitchute.com/video/0fRr8eQ5hvv8', 'video', { videoId: '0fRr8eQ5hvv8' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -61,6 +53,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.bitchute.com/video/0fRr8eQ5hvv8', 'https://www.bitchute.com/embed/0fRr8eQ5hvv8/'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.bitchute.com/embed/0fRr8eQ5hvv8/', 'https://www.bitchute.com/video/0fRr8eQ5hvv8/'],
+]
+
 describe('bitchute', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(bitchute, [value, key, params], false)
@@ -72,6 +68,10 @@ describe('bitchute', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(bitchute, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(bitchute.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

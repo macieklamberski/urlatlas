@@ -116,6 +116,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.democracynow.org/embed/show/2023/6/27',
+    'https://www.democracynow.org/shows/2023/6/27',
+  ],
+  [
+    'https://www.democracynow.org/embed/headlines/2014/2/19',
+    'https://www.democracynow.org/2014/2/19/headlines',
+  ],
+  [
+    'https://www.democracynow.org/embed/story/2014/10/22/in_un_speech_noam_chomsky_blasts',
+    'https://www.democracynow.org/2014/10/22/in_un_speech_noam_chomsky_blasts',
+  ],
+]
+
 describe('democracynow', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(democracynow, [value, key, params], false)
@@ -140,6 +155,10 @@ describe('democracynow', () => {
       'https://www.democracynow.org/embed/story/2014/10/22/in_un_speech_noam_chomsky_blasts'
 
     expect(democracynow.buildUrl('story', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(democracynow.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

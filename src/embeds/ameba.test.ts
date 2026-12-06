@@ -17,7 +17,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://ameblo.jp/tony-9/entry-12854455300.html',
     'entry',
-    { scheme: 'https', host: 'ameblo.jp', username: 'tony-9', entryId: '12854455300' },
+    { username: 'tony-9', entryId: '12854455300' },
   ],
   [
     'https://ameblo.jp/p/embed/sd-milk/image-12806733695-15295885078.html',
@@ -27,13 +27,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://ameblo.jp/tony-9/image-12854455300-15446105444.html',
     'image',
-    {
-      scheme: 'https',
-      host: 'ameblo.jp',
-      username: 'tony-9',
-      entryId: '12854455300',
-      imageId: '15446105444',
-    },
+    { username: 'tony-9', entryId: '12854455300', imageId: '15446105444' },
   ],
 ]
 
@@ -99,6 +93,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://ameblo.jp/s/embed/reblog-card/ncbar/entry-12423195042.html',
+    'https://ameblo.jp/ncbar/entry-12423195042.html',
+  ],
+  [
+    'https://ameblo.jp/p/embed/sd-milk/image-12806733695-15295885078.html',
+    'https://ameblo.jp/sd-milk/image-12806733695-15295885078.html',
+  ],
+]
+
 describe('ameba', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ameba, [value, key, params], false)
@@ -110,6 +115,10 @@ describe('ameba', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ameba, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ameba.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -1,12 +1,12 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The embed dialog writes the viewer as `index.html`, a script that sends the browser on to
 // `mobile/index.html`, and the book's folder answers with the same script. The viewer's S3 bucket
 // serves the same files with the bucket as the first segment of the path. The viewer opens on the
 // page its fragment names in `p`. The book's page on the main site, `anyflip.com/{user}/{book}/`,
 // shows the same book. A shelf route, as `/bookcase/{shelf}`, reads as a book that does not exist.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'book',
     main: 'https://online.anyflip.com/{user}/{book}/index.html#p={p}',
@@ -27,8 +27,8 @@ const embeds = urlRows([
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/index.html',
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/mobile/index.html',
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/',
-      'https://anyflip.com/{user}/{book}/',
     ],
+    page: 'https://anyflip.com/{user}/{book}',
   },
 ])
 
@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const anyflip = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const anyflip = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

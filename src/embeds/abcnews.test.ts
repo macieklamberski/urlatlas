@@ -15,11 +15,7 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'http', host: 'abcnews.go.com', id: '39415146' },
   ],
-  [
-    'https://abcnews.com/video/42185662',
-    'video',
-    { scheme: 'https', host: 'abcnews.com', id: '42185662' },
-  ],
+  ['https://abcnews.com/video/42185662', 'video', { id: '42185662' }],
   [
     'https://abcnews.go.com/Health/video/cdc-warns-superbug-39415146',
     'video',
@@ -38,11 +34,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ['https://abcnews.com/VIDEO/EMBED?id=39415146', 'video', { id: '39415146' }],
   ['https://abcnews.com/video/embed?ID=39415146', 'video', { id: '39415146' }],
   ['https://www.abcnews.com/video/embed?id=39415146', 'video', { id: '39415146' }],
-  [
-    'https://abcnews.com/video/39415146/',
-    'video',
-    { scheme: 'https', host: 'abcnews.com', id: '39415146' },
-  ],
+  ['https://abcnews.com/video/39415146/', 'video', { id: '39415146' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -75,6 +67,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://abcnews.com/video/embed?ID=39415146', 'https://abcnews.com/video/embed?id=39415146'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://abcnews.com/video/embed?id=39415146', 'https://abcnews.com/video/39415146'],
+]
+
 describe('abcnews', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(abcnews, [value, key, params], false)
@@ -86,6 +82,10 @@ describe('abcnews', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(abcnews, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(abcnews.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

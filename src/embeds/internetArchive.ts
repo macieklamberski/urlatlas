@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { ampersandlessRegex, wordDotOrHyphenRegex } from '../utils/urls.js'
 
 // An identifier is letters, digits, underscores, dots and hyphens, so a player query glued onto it
@@ -26,11 +26,12 @@ const flowPlayerEnd = '%27%7D%5D%7D'
 // `/embed/{id}` plays an item's first file, and a file path behind the id plays that file. An
 // item's page frames the same player. `/stream/{id}`, the retired book reader, answers 301 to the
 // item's page, and the book file it names is no file the player takes.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'item',
     main: `https://archive.org/embed/{id}{/file*}${playerQuery}`,
     aliases: [`https://archive.org/details/{id}{/file*}${playerQuery}`],
+    page: 'https://archive.org/details/{id}{/file*}',
   },
   {
     key: 'item',
@@ -50,6 +51,7 @@ const embeds = urlRows([
       `${xspfPlayerStart}{id}%26{settings}`,
       `${flowPlayerStart}{id}%2F{flowFile}${flowPlayerEnd}`,
     ],
+    page: 'https://archive.org/details/{id}',
   },
 ])
 
@@ -63,4 +65,4 @@ const embedOptions = {
   lenient: { hostWww: true, slashRun: true, textCase: true, trailingSlash: true },
 }
 
-export const internetArchive = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const internetArchive = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

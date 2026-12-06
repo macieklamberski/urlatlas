@@ -74,6 +74,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://www.polldaddy.com/p/63575.js', 'https://poll.fm/63575/embed'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://poll.fm/17125374/embed', 'https://poll.fm/17125374'],
+]
+
 describe('crowdsignal', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(crowdsignal, [value, key, params], false)
@@ -85,6 +89,10 @@ describe('crowdsignal', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(crowdsignal, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(crowdsignal.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

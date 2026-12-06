@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A music item is one of the kinds Apple's player embeds, and its id is digits, or a playlist's
 // `pl.` or a station's `ra.` id.
@@ -9,32 +9,28 @@ const checks = { kind: kindRegex }
 
 // The retired music tool names a music item and its locale as `country`. The music player answers
 // the same page for any path, so its main URL keeps the path as written.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
-    aliases: ['https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}'],
+    page: 'https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
   },
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i}',
-    aliases: [
-      'https://music.apple.com/{locale}/{kind}/{itemId}{?i}',
-      'https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}',
-    ],
+    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}'],
+    page: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i}',
   },
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{kind}/{name}/{itemId}{?i}',
-    aliases: ['https://music.apple.com/{kind}/{name}/{itemId}{?i}'],
+    page: 'https://music.apple.com/{kind}/{name}/{itemId}{?i}',
   },
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{kind}/{itemId}{?i}',
-    aliases: [
-      'https://music.apple.com/{kind}/{itemId}{?i}',
-      'https://tools.applemusic.com/embed/v1/{kind}/{itemId}',
-    ],
+    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}'],
+    page: 'https://music.apple.com/{kind}/{itemId}{?i}',
   },
 ])
 
@@ -45,4 +41,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const appleMusic = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const appleMusic = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

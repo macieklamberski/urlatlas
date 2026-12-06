@@ -92,6 +92,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.canva.com/design/DAHLowacSd4/Iib_p9ZXNzXpiYJosyMbIw/view?embed',
+    'https://www.canva.com/design/DAHLowacSd4/Iib_p9ZXNzXpiYJosyMbIw/view',
+  ],
+  [
+    'https://www.canva.com/design/DAHLowacSd4/view?embed',
+    'https://www.canva.com/design/DAHLowacSd4/view',
+  ],
+  [
+    'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch?embed',
+    'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch',
+  ],
+]
+
 describe('canva', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(canva, [value, key, params], false)
@@ -103,6 +118,10 @@ describe('canva', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(canva, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(canva.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
