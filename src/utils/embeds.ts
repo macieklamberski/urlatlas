@@ -48,7 +48,7 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
 
     const page = pages.readUrl(url, readOptions)
     const mainUrl = buildPageMainUrl(page)
-    const mainRead = mainUrl && table.readUrl(mainUrl)
+    const mainRead = mainUrl && table.readUrl(mainUrl, readOptions)
 
     if (!page || !mainRead) {
       return
