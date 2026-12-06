@@ -16,25 +16,34 @@ const checks = {
 
 // The player plays a claim, a claim inside its channel, or a channel. The legacy
 // `{name}/{claimId}` plays the claim the page path spells `{name}:{claimId}`. A page's `og:video`
-// encodes the slash between a channel and its claim, as `%40{channel}%2F{claim}`.
+// encodes the slash between a channel and its claim, as `%40{channel}%2F{claim}`. Every spelling
+// reads on each listed host, and a URL a row's checks refuse falls through to the next row.
 const embeds = urlRows([
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{channel}/{claim}',
-    aliases: ['https://odysee.com/$/embed/{channel}%2F{claim}'],
+    aliases: [
+      '{scheme}://{host}/$/embed/{channel}/{claim}',
+      '{scheme}://{host}/$/embed/{channel}%2F{claim}',
+    ],
   },
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{name}:{claimId}',
     aliases: ['{scheme}://{host}/$/embed/{name}/{claimId}'],
   },
-  { key: 'video', main: 'https://odysee.com/$/embed/{claim}' },
+  {
+    key: 'video',
+    main: 'https://odysee.com/$/embed/{claim}',
+    aliases: ['{scheme}://{host}/$/embed/{claim}'],
+  },
 ])
 
 // A player keeps no parameter, as the referral code `r` a share link carries.
 const embedOptions = {
   hosts: playerHosts,
   checks,
+  isFallThrough: true,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }
