@@ -25,8 +25,7 @@ const checks = {
 // or member in the query, and the album wins over the other two. Flickr's embed script frames the
 // player of the page its link names: a photo, a group's pool, a member by NSID or a gallery,
 // which embedr serves under its curator's id or path alias. embedr answers 404 for a private photo
-// without its `secret`, and a guest pass's photo plays with its `gp` code. A stream under a path
-// alias names no page, since a page reads as its row and the script leaves that member link alone.
+// without its `secret`, and a guest pass's photo plays with its `gp` code.
 const embeds = embedRows([
   {
     key: 'photo',
@@ -91,6 +90,7 @@ const embeds = embedRows([
       '{scheme}://{host}/photos/{userId}/show',
       '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
+    page: 'https://www.flickr.com/photos/{userId}/',
   },
 ])
 
