@@ -210,8 +210,8 @@ describe('lobsters', () => {
     })
 
     it('should build the top feed of a period', () => {
-      const value = { period: '1w' }
-      const expected = 'https://lobste.rs/top/1w.rss'
+      const value = { period: '1d' }
+      const expected = 'https://lobste.rs/top/1d.rss'
 
       expect(lobsters.feeds.getFeedUrl('top', { values: value })).toBe(expected)
     })
