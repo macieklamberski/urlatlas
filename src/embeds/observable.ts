@@ -11,9 +11,9 @@ const checks = {
   version: wordDotOrHyphenRegex,
 }
 
-// The frame renders the cells named in `cells`, or in `cell` once per cell. The page is the
-// notebook's own, `@{owner}/{notebook}`, or `d/{id}` for a notebook named by its id. `/embed/` answers 301
-// to `old.observablehq.com`, which plays it.
+// The frame renders the cells named in `cells`, or in `cell` once per cell. `/embed/` answers 301
+// to `old.observablehq.com`, which plays it. The page is the notebook's own, `@{owner}/{notebook}`,
+// or `d/{id}` for a notebook named by its id.
 const embeds = embedRows([
   {
     key: 'notebook',
