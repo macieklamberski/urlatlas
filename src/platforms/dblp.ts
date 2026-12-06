@@ -21,7 +21,9 @@ const feeds = feedRows([
 ])
 
 // Record, volume and stream pages name the venue as `{type}/{venue}`, and a record page links no
-// feed of it. Any other page reads as the site.
+// feed of it. A person page's exports, BibTeX, dblp XML, RIS, N-Triples, Turtle and RDF/XML, name
+// the same person: on 2026-12-06 each answered 200 with the person's records, and `.json` 404.
+// Any other page reads as the site.
 const pages = urlRows([
   { key: 'venue', main: 'https://dblp.org/rec/{type}/{venue}{/tail*}' },
   { key: 'venue', main: 'https://dblp.org/db/{type}/{venue}{/tail*}' },
@@ -29,7 +31,15 @@ const pages = urlRows([
   {
     key: 'person',
     main: 'https://dblp.org/pid/{group}/{personId}.html',
-    aliases: ['https://dblp.org/pid/{group}/{personId}'],
+    aliases: [
+      'https://dblp.org/pid/{group}/{personId}',
+      'https://dblp.org/pid/{group}/{personId}.bib',
+      'https://dblp.org/pid/{group}/{personId}.xml',
+      'https://dblp.org/pid/{group}/{personId}.ris',
+      'https://dblp.org/pid/{group}/{personId}.nt',
+      'https://dblp.org/pid/{group}/{personId}.ttl',
+      'https://dblp.org/pid/{group}/{personId}.rdf',
+    ],
   },
   { key: 'home', main: 'https://dblp.org{/tail*}' },
 ])
