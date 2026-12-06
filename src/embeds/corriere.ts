@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
 // The retired players named a video by its feed on the widget host. The regional
@@ -17,7 +17,7 @@ const checks = { id: hexOrHyphenRegex, feedOrigin: feedOriginRegex }
 // `/x/{id}` and the player's route in capitals answer 301 onto the video's page, whose last
 // segment is the video. The player answers 404 with a trailing slash. The retired frame
 // `/widget/players/` names the video by its feed in `videoId`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://video.corriere.it/video-embed/{id}',
@@ -27,6 +27,7 @@ const embeds = urlRows([
       'https://video.corriere.it/widget/players/{player}?videoId={feedOrigin}/widget/content/video/rss/video_{id}.rss',
       'https://video.corriere.it{/path*}/{id}',
     ],
+    page: 'https://video.corriere.it/x/{id}',
   },
 ])
 
@@ -38,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const corriere = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const corriere = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

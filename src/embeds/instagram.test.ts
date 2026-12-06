@@ -128,6 +128,18 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.instagram.com/p/CaUsPbUquKV/embed/captioned/',
+    'https://www.instagram.com/p/CaUsPbUquKV/',
+  ],
+  ['https://www.instagram.com/tv/BgPrjlfHcoB/embed/', 'https://www.instagram.com/p/BgPrjlfHcoB/'],
+  [
+    'https://www.instagram.com/reel/DGPdABWz84n/embed/',
+    'https://www.instagram.com/reel/DGPdABWz84n/',
+  ],
+]
+
 describe('instagram', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(instagram, [value, key, params], false)
@@ -139,6 +151,10 @@ describe('instagram', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(instagram, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(instagram.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a post', () => {

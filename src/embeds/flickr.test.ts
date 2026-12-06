@@ -229,6 +229,26 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.flickr.com/photos/flickr/show/', 'https://www.flickr.com/photos/flickr/player'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.flickr.com/photos/flickr/54200280448/player/',
+    'https://www.flickr.com/photos/flickr/54200280448/',
+  ],
+  [
+    'https://www.flickr.com/photos/112691023@N04/albums/72157704164072492/player',
+    'https://www.flickr.com/photos/112691023@N04/sets/72157704164072492',
+  ],
+  ['https://embedr.flickr.com/groups/340946@N24', 'https://www.flickr.com/groups/340946@N24/'],
+  [
+    'https://embedr.flickr.com/galleries/corinnedangas-72157632398296719',
+    'https://www.flickr.com/photos/corinnedangas/galleries/72157632398296719',
+  ],
+  [
+    'https://embedr.flickr.com/photostreams/17367418@N03',
+    'https://www.flickr.com/photos/17367418@N03/',
+  ],
+]
+
 describe('flickr', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(flickr, [value, key, params], false)
@@ -240,6 +260,10 @@ describe('flickr', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(flickr, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(flickr.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

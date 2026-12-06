@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The adult site's `/a/content/` holds videos the player cannot play, and its `a` is no language.
 const checks = { language: isLocale }
@@ -10,7 +10,7 @@ const checks = { language: isLocale }
 // The retired Flash player named the same content id in `i`, and old posts still carry it. A blog's
 // script on `admin.blog.fc2.com` names it in `id` and writes the player's loader for it. The
 // video's content page, behind a language or not, names the same content id.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://video.fc2.com/embed/player/{videoId}/',
@@ -21,6 +21,7 @@ const embeds = urlRows([
       '{scheme}://video.fc2.com/content/{videoId}/',
       '{scheme}://video.fc2.com/{language}/content/{videoId}/',
     ],
+    page: 'https://video.fc2.com/content/{videoId}/',
   },
 ])
 
@@ -31,4 +32,4 @@ const embedOptions = {
   lenient: { slashRun: true, textCase: true, trailingSlash: true },
 }
 
-export const fc2 = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const fc2 = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -93,6 +93,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
+    'https://video.corriere.it/x/885087cc-33c7-11ea-bebf-10b7ce31a40c',
+  ],
+]
+
 describe('corriere', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(corriere, [value, key, params], false)
@@ -104,6 +111,10 @@ describe('corriere', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(corriere, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(corriere.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
