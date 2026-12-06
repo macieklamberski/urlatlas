@@ -89,6 +89,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://sway.cloud.microsoft/s/LOFHixZPMN68d3u8/embed',
+    'https://sway.cloud.microsoft/LOFHixZPMN68d3u8',
+  ],
+  [
+    'https://sway.office.com/s/s7OAd7CG19agnTuf/embed',
+    'https://sway.cloud.microsoft/s7OAd7CG19agnTuf',
+  ],
+]
+
 describe('sway', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(sway, [value, key, params], false)
@@ -100,6 +111,10 @@ describe('sway', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(sway, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(sway.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

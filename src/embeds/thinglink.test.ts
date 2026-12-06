@@ -91,6 +91,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.thinglink.com/card/853609259307368449',
+    'https://www.thinglink.com/scene/853609259307368449',
+  ],
+]
+
 describe('thinglink', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(thinglink, [value, key, params], false)
@@ -102,6 +109,10 @@ describe('thinglink', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(thinglink, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(thinglink.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

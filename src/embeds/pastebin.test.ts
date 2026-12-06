@@ -44,6 +44,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.pastebin.com/embed_iframe/jFp3Y1wP', 'https://pastebin.com/embed_iframe/jFp3Y1wP'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://pastebin.com/embed_iframe/jFp3Y1wP', 'https://pastebin.com/jFp3Y1wP'],
+  ['https://pastebin.com/jFp3Y1wP', 'https://pastebin.com/jFp3Y1wP'],
+]
+
 describe('pastebin', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(pastebin, [value, key, params], false)
@@ -55,6 +60,10 @@ describe('pastebin', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(pastebin, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(pastebin.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

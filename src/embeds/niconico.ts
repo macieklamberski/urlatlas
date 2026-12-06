@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The video player, its watch page, the legacy card and the script loader serve on these hosts.
 // Seiga, manga and news write ids the video player answers 500 for, so their hosts are left out.
@@ -15,7 +15,7 @@ const checks = { programId: /^lv\d+$/ }
 // video route is the broadcast. The video
 // player starts at `from`, in seconds. The script loader at `/thumb_watch/{id}` answers 302 to
 // `/watch/{id}/script` on the player host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'program',
     main: 'https://live.nicovideo.jp/embed/{programId}',
@@ -26,6 +26,7 @@ const embeds = urlRows([
       '{scheme}://{host}/thumb/{programId}',
       '{scheme}://{host}/thumb_watch/{programId}',
     ],
+    page: 'https://live.nicovideo.jp/watch/{programId}',
   },
   {
     key: 'video',
@@ -37,6 +38,7 @@ const embeds = urlRows([
       '{scheme}://{host}/thumb/{videoId}{?from}',
       '{scheme}://{host}/thumb_watch/{videoId}{?from}',
     ],
+    page: 'https://www.nicovideo.jp/watch/{videoId}',
   },
 ])
 
@@ -48,4 +50,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const niconico = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const niconico = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

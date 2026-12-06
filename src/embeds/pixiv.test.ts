@@ -76,6 +76,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.pixiv.net/oembed_iframe.php?type=illust&id=149288339',
+    'https://www.pixiv.net/artworks/149288339',
+  ],
+  [
+    'https://embed.pixiv.net/embed_mk2.php?id=21083839_8595a4d2c55cbfd73b6d1bcd386bde6e',
+    'https://www.pixiv.net/artworks/21083839',
+  ],
+]
+
 describe('pixiv', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(pixiv, [value, key, params], false)
@@ -87,6 +98,10 @@ describe('pixiv', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(pixiv, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(pixiv.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

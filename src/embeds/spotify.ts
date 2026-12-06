@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // An item id is letters and digits.
 const itemIdRegex = /^[\da-z]+$/i
@@ -13,7 +13,7 @@ const checks = { id: itemIdRegex, language: isLocale }
 // item. A playlist under its owner answers 301 to the playlist. The `uri` parameter names the item
 // as a Spotify URI or as its page, on the player route and on the retired `embed.spotify.com`,
 // whose owner spelling answers 404 today.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'track',
     main: 'https://open.spotify.com/embed/track/{id}{?t}',
@@ -26,6 +26,7 @@ const embeds = urlRows([
       'https://open.spotify.com/embed?uri=https://open.spotify.com/track/{id}',
       'https://embed.spotify.com/?uri=spotify:track:{id}',
     ],
+    page: 'https://open.spotify.com/track/{id}',
   },
   {
     key: 'album',
@@ -38,6 +39,7 @@ const embeds = urlRows([
       'https://open.spotify.com/embed?uri=https://open.spotify.com/album/{id}',
       'https://embed.spotify.com/?uri=spotify:album:{id}',
     ],
+    page: 'https://open.spotify.com/album/{id}',
   },
   {
     key: 'playlist',
@@ -53,6 +55,7 @@ const embeds = urlRows([
       'https://embed.spotify.com/?uri=spotify:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:user:{user}:playlist:{id}',
     ],
+    page: 'https://open.spotify.com/playlist/{id}',
   },
   {
     key: 'artist',
@@ -65,6 +68,7 @@ const embeds = urlRows([
       'https://open.spotify.com/embed?uri=https://open.spotify.com/artist/{id}',
       'https://embed.spotify.com/?uri=spotify:artist:{id}',
     ],
+    page: 'https://open.spotify.com/artist/{id}',
   },
   {
     key: 'show',
@@ -78,6 +82,7 @@ const embeds = urlRows([
       'https://open.spotify.com/embed?uri=https://open.spotify.com/show/{id}',
       'https://embed.spotify.com/?uri=spotify:show:{id}',
     ],
+    page: 'https://open.spotify.com/show/{id}',
   },
   {
     key: 'episode',
@@ -91,6 +96,7 @@ const embeds = urlRows([
       'https://open.spotify.com/embed?uri=https://open.spotify.com/episode/{id}',
       'https://embed.spotify.com/?uri=spotify:episode:{id}',
     ],
+    page: 'https://open.spotify.com/episode/{id}',
   },
 ])
 
@@ -101,4 +107,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const spotify = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const spotify = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

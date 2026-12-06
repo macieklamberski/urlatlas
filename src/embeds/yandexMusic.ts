@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player serves on each country host, as `.by` and `.com`, and `music.yandex.ua` no
 // longer resolves: a retired host reads as the player it named, and the main URL writes the one
@@ -10,7 +10,7 @@ const embedHosts = { exact: [/^music\.yandex\.[a-z]+$/] }
 // album, a track, an album, or a user's playlist. The old share dialog wrote the route in the
 // fragment, with color and layout segments behind it, and the player still reads it there. The
 // retired Flash player named a track in its path, and the page of an item names the same item.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'track',
     main: 'https://music.yandex.ru/iframe/album/{album}/track/{track}',
@@ -25,6 +25,7 @@ const embeds = urlRows([
       '{scheme}://{host}/iframe/#track/{track}:{album}',
       '{scheme}://{host}/album/{album}/track/{track}',
     ],
+    page: 'https://music.yandex.ru/album/{album}/track/{track}',
   },
   {
     key: 'track',
@@ -35,6 +36,7 @@ const embeds = urlRows([
       '{scheme}://{host}/embed/{track}/track.swf',
       '{scheme}://{host}/track/{track}',
     ],
+    page: 'https://music.yandex.ru/track/{track}',
   },
   {
     key: 'album',
@@ -46,6 +48,7 @@ const embeds = urlRows([
       '{scheme}://{host}/iframe/#album/{album}',
       '{scheme}://{host}/album/{album}',
     ],
+    page: 'https://music.yandex.ru/album/{album}',
   },
   {
     key: 'playlist',
@@ -57,6 +60,7 @@ const embeds = urlRows([
       '{scheme}://{host}/iframe/#playlist/{owner}/{playlist}',
       '{scheme}://{host}/users/{owner}/playlists/{playlist}',
     ],
+    page: 'https://music.yandex.ru/users/{owner}/playlists/{playlist}',
   },
 ])
 
@@ -68,4 +72,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const yandexMusic = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const yandexMusic = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

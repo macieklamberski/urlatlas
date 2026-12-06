@@ -96,6 +96,29 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://music.163.com/outchain/player?type=2&id=1392990601',
+    'https://music.163.com/song?id=1392990601',
+  ],
+  [
+    'https://music.163.com/outchain/player?type=0&id=2105474477',
+    'https://music.163.com/playlist?id=2105474477',
+  ],
+  [
+    'https://music.163.com/outchain/player?type=1&id=34751981',
+    'https://music.163.com/album?id=34751981',
+  ],
+  [
+    'https://music.163.com/outchain/player?type=3&id=2066770638',
+    'https://music.163.com/program?id=2066770638',
+  ],
+  [
+    'https://music.163.com/outchain/player?type=4&id=792544462',
+    'https://music.163.com/djradio?id=792544462',
+  ],
+]
+
 describe('netease', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(netease, [value, key, params], false)
@@ -107,6 +130,10 @@ describe('netease', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(netease, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(netease.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

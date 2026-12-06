@@ -84,6 +84,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://puzzleme.amuselabs.com/pmm/crossword?id=e9f5e4db&set=66ec9635ecbe3d3edf3a74bfe0bdbefbd90f7186bb71b1a7f9adb80dda3a06c7&embed=1',
+    'https://puzzleme.amuselabs.com/pmm/crossword?id=e9f5e4db&set=66ec9635ecbe3d3edf3a74bfe0bdbefbd90f7186bb71b1a7f9adb80dda3a06c7',
+  ],
+]
+
 describe('puzzleme', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(puzzleme, [value, key, params], false)
@@ -95,5 +102,9 @@ describe('puzzleme', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(puzzleme, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(puzzleme.getPageUrl(value)).toBe(expected)
   })
 })

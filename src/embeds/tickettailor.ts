@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, hexRegex } from '../utils/urls.js'
 
 // An event and a checkout's event are numbered, and a checkout answers 404 without its checksum.
@@ -7,21 +7,21 @@ const checks = { eventId: digitsRegex, checksum: hexRegex }
 
 // The inline widget frames the page its `data-url` names with `widget=true`: a box office's event
 // list, an event, its date picker or a checkout.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'boxOffice',
     main: 'https://www.tickettailor.com/all-tickets/{box}/?widget=true',
-    aliases: ['https://www.tickettailor.com/all-tickets/{box}/'],
+    page: 'https://www.tickettailor.com/all-tickets/{box}/',
   },
   {
     key: 'event',
     main: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date?widget=true',
-    aliases: ['https://www.tickettailor.com/events/{box}/{eventId}/select-date'],
+    page: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date',
   },
   {
     key: 'event',
     main: 'https://www.tickettailor.com/events/{box}/{eventId}?widget=true',
-    aliases: ['https://www.tickettailor.com/events/{box}/{eventId}'],
+    page: 'https://www.tickettailor.com/events/{box}/{eventId}',
   },
   {
     key: 'checkout',
@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-export const tickettailor = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const tickettailor = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

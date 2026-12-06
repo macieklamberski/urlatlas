@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Each country host serves the same widget in its own language, as `yandex.com` in English, so a
@@ -17,7 +17,7 @@ const hosts = { exact: [getBrandDomainCheck('yandex')] }
 // The `yandex.ru` rows repeat the spellings of the rows of any host below them, so a `yandex.ru`
 // URL reads by them first. The script's older `sid={id}` frames the widget with
 // `um=constructor:{id}`, and a script naming both reads its `um`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'map',
     main: 'https://yandex.ru/map-widget/v1/?um=constructor:{id}&source=constructor{&ll,z,l,lang}',
@@ -40,11 +40,13 @@ const embeds = urlRows([
     key: 'shortLink',
     main: 'https://yandex.ru/map-widget/v1/-/{code}',
     aliases: ['https://yandex.ru/maps/-/{code}', 'https://api-maps.yandex.ru/frame/v1/-/{code}'],
+    page: 'https://yandex.ru/maps/-/{code}',
   },
   {
     key: 'shortLink',
     main: '{scheme}://{host}/map-widget/v1/-/{code}',
     aliases: ['{scheme}://{host}/maps/-/{code}'],
+    page: 'https://{host}/maps/-/{code}',
   },
   {
     key: 'view',
@@ -59,4 +61,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const yandexMaps = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const yandexMaps = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

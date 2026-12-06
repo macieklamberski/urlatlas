@@ -181,6 +181,19 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://music.yandex.ru/iframe/album/3829018/track/31402453',
+    'https://music.yandex.ru/album/3829018/track/31402453',
+  ],
+  ['https://music.yandex.ru/iframe/track/31402453', 'https://music.yandex.ru/track/31402453'],
+  ['https://music.yandex.ru/iframe/album/3829018', 'https://music.yandex.ru/album/3829018'],
+  [
+    'https://music.yandex.ru/iframe/playlist/music-blog/2302',
+    'https://music.yandex.ru/users/music-blog/playlists/2302',
+  ],
+]
+
 describe('yandexMusic', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(yandexMusic, [value, key, params], false)
@@ -192,6 +205,10 @@ describe('yandexMusic', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(yandexMusic, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(yandexMusic.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

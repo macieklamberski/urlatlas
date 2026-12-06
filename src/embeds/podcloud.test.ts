@@ -104,6 +104,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.podcloud.fr/podcast/oxymut/player', 'https://podcloud.fr/podcast/oxymut/player'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://podcloud.fr/podcast/oxymut/player', 'https://podcloud.fr/podcast/oxymut'],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player',
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting',
+  ],
+]
+
 describe('podcloud', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(podcloud, [value, key, params], false)
@@ -115,6 +123,10 @@ describe('podcloud', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(podcloud, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(podcloud.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

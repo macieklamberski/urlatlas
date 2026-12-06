@@ -62,6 +62,12 @@ const embedCases: Array<EmbedCase> = [
       scheme: 'https',
     },
   ],
+  ['https://odysee.com/webb-repersoning:7', 'video', { name: 'webb-repersoning', claimId: '7' }],
+  [
+    'https://odysee.com/@corbettreport:0/webb-repersoning:7',
+    'video',
+    { channel: '@corbettreport:0', claim: 'webb-repersoning:7' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -83,7 +89,6 @@ const refusedEmbedValues: Array<string> = [
   'https://odysee.com/$/embed/@corbettreport:0/webb-repersoning:7/extra:1',
   'https://odysee.com/$/download/vinnie-paz-on-the-rockefellers/7',
   'https://odysee.com/x/embed/webb-repersoning:7',
-  'https://odysee.com/webb-repersoning:7',
   'https://odysee.com/$/signin',
 ]
 
@@ -125,6 +130,15 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://odysee.com/$/embed/@corbettreport:0/webb-repersoning:7',
+    'https://odysee.com/@corbettreport:0/webb-repersoning:7',
+  ],
+  ['https://odysee.com/$/embed/webb-repersoning/7', 'https://odysee.com/webb-repersoning:7'],
+  ['https://odysee.com/$/embed/webb-repersoning', 'https://odysee.com/webb-repersoning'],
+]
+
 describe('odysee', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(odysee, [value, key, params], false)
@@ -136,6 +150,10 @@ describe('odysee', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(odysee, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(odysee.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
