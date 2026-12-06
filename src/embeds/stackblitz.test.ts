@@ -27,11 +27,41 @@ const embedCases: Array<EmbedCase> = [
     { id: 'angular-ivy-snow', startScript: 'build,serve' },
   ],
   ['https://stackblitz.com/run/angular-ivy-snow', 'project', { id: 'angular-ivy-snow' }],
+  [
+    'https://stackblitz.com/github/okikio/astro-form-data?embed=1',
+    'github',
+    { owner: 'okikio', repo: 'astro-form-data' },
+  ],
+  [
+    'https://stackblitz.com/github/okikio/astro-form-data',
+    'github',
+    { owner: 'okikio', repo: 'astro-form-data' },
+  ],
+  [
+    'https://stackblitz.com/github/okikio/astro-form-data/main?embed=1',
+    'github',
+    { owner: 'okikio', repo: 'astro-form-data', path: ['main'] },
+  ],
+  [
+    'https://stackblitz.com/github/transloadit/uppy/tree/main/examples/react?embed=1&file=src%2FApp.tsx',
+    'github',
+    {
+      owner: 'transloadit',
+      repo: 'uppy',
+      path: ['tree', 'main', 'examples', 'react'],
+      file: 'src/App.tsx',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.stackblitz.com/edit/angular-ivy-snow', 'project', { id: 'angular-ivy-snow' }],
   ['https://stackblitz.com/EDIT/angular-ivy-snow?embed=1', 'project', { id: 'angular-ivy-snow' }],
+  [
+    'https://stackblitz.com/GITHUB/okikio/astro-form-data?embed=1',
+    'github',
+    { owner: 'okikio', repo: 'astro-form-data' },
+  ],
   ['https://stackblitz.com/edit/angular-ivy-snow/?embed=1', 'project', { id: 'angular-ivy-snow' }],
   [
     'https://stackblitz.com/edit/angular-ivy-snow?embed=1&initialPath=/about',
@@ -52,7 +82,7 @@ const refusedEmbedValues: Array<string> = [
   'https://stackblitz.com/@trungvose',
   'https://stackblitz.com/edit/angular-ivy-snow.jpg',
   'https://stackblitz.com/edit/favicon.ico?embed=1',
-  'https://stackblitz.com/github/okikio/astro-form-data/main?embed=1',
+  'https://stackblitz.com/github/transloadit?embed=1',
   'https://stackblitz.com/fork/github/vuejs/core?embed=1',
   'https://developer.stackblitz.com/edit/angular-ivy-snow',
   'https://native-elements.stackblitz.io/',
@@ -80,6 +110,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://stackblitz.com/edit/angular-ivy-snow?startScript=build%2Cserve',
     'https://stackblitz.com/edit/angular-ivy-snow?embed=1&startScript=build,serve',
   ],
+  [
+    'https://stackblitz.com/github/Vibrant-Colors/node-vibrant/tree/main/examples/js/simple?template=node&ctl=1&embed=1&file=src%2Fmain.ts&hideNavigation=1&view=preview',
+    'https://stackblitz.com/github/Vibrant-Colors/node-vibrant/tree/main/examples/js/simple?embed=1&file=src/main.ts',
+  ],
+  [
+    'https://stackblitz.com/github/okikio/astro-form-data',
+    'https://stackblitz.com/github/okikio/astro-form-data?embed=1',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -95,6 +133,14 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://stackblitz.com/edit/vitejs-vite-jfnozz',
   ],
   ['https://stackblitz.com/run/angular-ivy-snow', 'https://stackblitz.com/edit/angular-ivy-snow'],
+  [
+    'https://stackblitz.com/github/okikio/astro-form-data?embed=1',
+    'https://stackblitz.com/github/okikio/astro-form-data',
+  ],
+  [
+    'https://stackblitz.com/github/transloadit/uppy/tree/main/examples/react?embed=1&file=src%2FApp.tsx',
+    'https://stackblitz.com/github/transloadit/uppy/tree/main/examples/react',
+  ],
 ]
 
 describe('stackblitz', () => {
