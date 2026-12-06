@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { dokuwiki } from './dokuwiki.js'
 
 const feedValues: Array<string> = [
@@ -8,6 +10,18 @@ const feedValues: Array<string> = [
   'https://example.com/wiki/feed.php?ns=manual',
   'https://example.com/feed.php?mode=list&ns=manual',
 ]
+
+const startPageCases: Array<PageCase> = [
+  ['https://example.com/', 'start', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/wiki/', 'start', { scheme: 'https', host: 'example.com', base: ['wiki'] }],
+  [
+    'http://example.com/docs/wiki/',
+    'start',
+    { scheme: 'http', host: 'example.com', base: ['docs', 'wiki'] },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('dokuwiki', () => {
   describe('getFeedHint', () => {
@@ -198,6 +212,24 @@ describe('dokuwiki', () => {
       const value = 'http://example.com/feed.php'
 
       expect(getMainFeedUrl(value, [dokuwiki])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(startPageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(dokuwiki.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(dokuwiki.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should return undefined for a start link without any host', () => {
+      const value = 'https://example.com/wiki/'
+
+      expect(dokuwiki.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

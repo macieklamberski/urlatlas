@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'bun:test'
+import { flickr } from './flickr.js'
+
+describe('flickr', () => {
+  it('should read a buddyicon as an icon', () => {
+    const value = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
+    const expected = 'icon'
+    const key = flickr.readUrl(value)?.key
+
+    expect(key).toBe(expected)
+  })
+
+  it('should keep a 300 pixel buddyicon as its main URL', () => {
+    const value = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
+
+    expect(flickr.getMainFaviconUrl(value)).toBe(value)
+  })
+
+  it('should write a 48 pixel buddyicon as the 300 pixel one', () => {
+    const value = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07.jpg'
+    const expected = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
+
+    expect(flickr.getMainFaviconUrl(value)).toBe(expected)
+  })
+
+  it('should write a 150 pixel buddyicon as the 300 pixel one', () => {
+    const value = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_l.jpg'
+    const expected = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
+
+    expect(flickr.getMainFaviconUrl(value)).toBe(expected)
+  })
+
+  it('should write a buddyicon on a farm host on live.staticflickr.com', () => {
+    const value = 'https://farm6.staticflickr.com/5333/buddyicons/12345678@N07_m.jpg'
+    const expected = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
+
+    expect(flickr.getMainFaviconUrl(value)).toBe(expected)
+  })
+
+  it('should drop the cache query a page puts on a buddyicon', () => {
+    const value = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_s.jpg?1369138687'
+    const expected = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
+
+    expect(flickr.getMainFaviconUrl(value)).toBe(expected)
+  })
+
+  it('should return undefined for a path alias in place of the NSID', () => {
+    const value = 'https://live.staticflickr.com/5333/buddyicons/alice_r.jpg'
+
+    expect(flickr.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a buddyicon on another host', () => {
+    const value = 'https://example.com/5333/buddyicons/12345678@N07_r.jpg'
+
+    expect(flickr.readUrl(value)).toBeUndefined()
+  })
+})

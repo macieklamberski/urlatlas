@@ -42,6 +42,11 @@ const pageCases: Array<PageCase> = [
     'class',
     { classId: '67890', scheme: 'https', host: 'example.com' },
   ],
+  [
+    'https://example.com/apps/js/common/list-pack.js',
+    'asset',
+    { scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
