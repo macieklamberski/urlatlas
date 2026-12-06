@@ -18,7 +18,6 @@ const embeds = embedRows([
   },
 ])
 
-// A form keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

@@ -8,7 +8,7 @@ const embeds = urlRows([
   { key: 'episode', main: 'https://{host}{/base*}/?powerpress_embed={episode}' },
 ])
 
-// A site is read on any host. An embed keeps no parameter its rows do not name.
+// A site is read on any host.
 const embedOptions = {
   isQueryKept: false,
   lenient: { trailingSlash: true },

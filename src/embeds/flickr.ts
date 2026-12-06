@@ -94,8 +94,8 @@ const embeds = embedRows([
   },
 ])
 
-// An embed keeps no parameter its rows do not name. A URL a row's check refuses passes on to the
-// rows below it, as a stream under a path alias to the page player.
+// A URL a row's check refuses passes on to the rows below it, as a stream under a path alias to the
+// page player.
 const embedOptions = {
   hosts,
   checks,

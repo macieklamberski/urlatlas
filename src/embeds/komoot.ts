@@ -66,7 +66,7 @@ const embeds = embedRows([
   },
 ])
 
-// An embed keeps no parameter its rows do not name. A URL a row refuses goes on to the next row.
+// A URL a row refuses goes on to the next row.
 const embedOptions = {
   hosts: embedHosts,
   checks,

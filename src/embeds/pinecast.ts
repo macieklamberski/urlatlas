@@ -5,7 +5,6 @@ import { urlRows } from '../utils/rows.js'
 // main URL writes the route in lowercase with no slash.
 const embeds = urlRows([{ key: 'episode', main: 'https://pinecast.com/player/{episodeId}' }])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },

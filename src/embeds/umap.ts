@@ -22,7 +22,7 @@ const embeds = embedRows([
   },
 ])
 
-// A map is read on any host. A map keeps no parameter its rows do not name.
+// A map is read on any host.
 const embedOptions = {
   checks,
   isQueryKept: false,

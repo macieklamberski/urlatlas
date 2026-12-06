@@ -59,7 +59,6 @@ const embeds = urlRows([
   { key: 'video', main: 'https://bandcamp.com/VideoEmbed?track={track}' },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

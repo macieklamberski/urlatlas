@@ -13,7 +13,6 @@ const embeds = embedRows([
   },
 ])
 
-// A form keeps no parameter its rows do not name.
 const embedOptions = { isQueryKept: false }
 
 export const helloasso = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

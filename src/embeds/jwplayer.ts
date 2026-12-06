@@ -44,7 +44,6 @@ const embeds = embedRows([
   },
 ])
 
-// An embed keeps no parameter or fragment its rows do not name.
 const embedOptions = {
   hosts: embedHosts,
   checks,

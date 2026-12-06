@@ -9,7 +9,6 @@ const embeds = urlRows([
   { key: 'book', main: 'https://read.bookcreator.com/{userId}/{bookId}' },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

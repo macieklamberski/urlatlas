@@ -29,7 +29,6 @@ const embeds = embedRows([
   },
 ])
 
-// A game keeps no parameter its rows do not name.
 const embedOptions = {
   hosts,
   checks,

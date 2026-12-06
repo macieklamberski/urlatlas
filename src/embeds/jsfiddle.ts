@@ -18,7 +18,6 @@ const embeds = urlRows([
   },
 ])
 
-// A fiddle keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

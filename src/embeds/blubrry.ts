@@ -28,7 +28,6 @@ const embeds = urlRows([
   { key: 'playlist', main: 'https://player.blubrry.com/{showId}/playlist/{?selectedId}' },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },

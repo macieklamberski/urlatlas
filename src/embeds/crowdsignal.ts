@@ -22,7 +22,6 @@ const embeds = embedRows([
   },
 ])
 
-// A poll keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: loaderHosts,
   checks,

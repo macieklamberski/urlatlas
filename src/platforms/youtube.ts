@@ -294,8 +294,8 @@ const embeds = embedRows([
   },
 ])
 
-// An embed keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
-// as `&amp;` or `&#038;`, once or twice, and every spelling reads as `&`.
+// Embed code escapes its `&` as `&amp;` or `&#038;`, once or twice, and every spelling reads as
+// `&`.
 const embedOptions = {
   hosts: embedHosts,
   checks: embedChecks,

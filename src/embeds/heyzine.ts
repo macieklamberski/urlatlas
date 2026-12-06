@@ -42,7 +42,6 @@ const embeds = urlRows([
   },
 ])
 
-// An embed keeps no parameter and no fragment its rows do not name.
 const embedOptions = {
   hosts: customHosts,
   isQueryKept: false,

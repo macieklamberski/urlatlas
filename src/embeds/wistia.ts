@@ -39,7 +39,6 @@ const embeds = urlRows([
   },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: embedHosts,
   checks,

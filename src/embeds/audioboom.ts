@@ -35,8 +35,8 @@ const embeds = urlRows([
   },
 ])
 
-// An embed keeps no parameter its rows do not name. A post id the main URL's digits check refuses,
-// as `{id}-{slug}`, passes on to the aliases that split off the slug.
+// A post id the main URL's digits check refuses, as `{id}-{slug}`, passes on to the aliases that
+// split off the slug.
 const embedOptions = {
   hosts: embedHosts,
   checks,

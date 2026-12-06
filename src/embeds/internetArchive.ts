@@ -55,9 +55,8 @@ const embeds = embedRows([
   },
 ])
 
-// An embed keeps no parameter its rows do not name. A glued query holding a slash, as
-// `&poster=https://…`, reads first as a file path whose id the check refuses, and fall-through
-// passes it on to the glued rows.
+// A glued query holding a slash, as `&poster=https://…`, reads first as a file path whose id the
+// check refuses, and fall-through passes it on to the glued rows.
 const embedOptions = {
   checks,
   isQueryKept: false,
