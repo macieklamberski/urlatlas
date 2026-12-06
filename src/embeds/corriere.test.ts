@@ -32,6 +32,15 @@ const embedCases: Array<EmbedCase> = [
       id: '885087cc-33c7-11ea-bebf-10b7ce31a40c',
     },
   ],
+  [
+    'https://video.corriere.it/widget/players/player_tv_video_iFrame.shtml?width=398&height=223&videoId=http://static2.video.corriereobjects.it/widget/content/video/rss/video_184654.rss&channelName=ZELIG&advChannel=Zelig',
+    'video',
+    {
+      player: 'player_tv_video_iFrame.shtml',
+      feedOrigin: 'http://static2.video.corriereobjects.it',
+      id: '184654',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -50,6 +59,8 @@ const refusedEmbedValues: Array<string> = [
   'http://static2.video.corriereobjects.it/widget/content/video/rss/video_184654.rss.bak',
   'https://video.corrieredelmezzogiorno.corriere.it/video-embed/68cff9f4-e814-11e4-a298-5bf537ea878f',
   'https://evil.test/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
+  'https://video.corriere.it/widget/players/player_tv_video_iFrame.shtml?videoId=http://example.com/widget/content/video/rss/video_184654.rss',
+  'https://video.corriere.it/widget/players/player_tv_video_iFrame.shtml?videoId=http://static2.video.corriereobjects.it/widget/content/conf/PolymediaCorriere_4.xml',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -68,6 +79,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.corriere.it/cronaca/fotosintesi-beppe-severgnini/a-cosa-servono-giornalisti/885087cc-33c7-11ea-bebf-10b7ce31a40c',
     'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
+  ],
+  [
+    'https://video.corriere.it/widget/players/player_tv_video_iFrame.shtml?width=398&height=223&videoId=http://static2.video.corriereobjects.it/widget/content/video/rss/video_184654.rss&channelName=ZELIG&advChannel=Zelig',
+    'https://video.corriere.it/video-embed/184654',
   ],
 ]
 

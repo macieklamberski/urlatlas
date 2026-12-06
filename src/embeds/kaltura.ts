@@ -11,9 +11,10 @@ const embedHosts = {
 // The player path names the partner and the player config. `iframeembed=true` makes the route a
 // player: without it the route answers the auto-embed script, which names the same entry. The
 // session token `flashvars[ks]` an access-controlled entry plays with, and the widget `wid`,
-// `widget_id` or `config[provider]` its access control is tied to, are kept, and so are the
-// playkit player's clip start and end. `flashvars[ks]` and `config[provider]` take rows of their
-// own, since a bracketed name cannot go in a query list.
+// `widget_id` or `config[provider]` its access control is tied to, are kept, and so are the clip's
+// start and end: `flashvars[mediaProxy.mediaPlayFrom]` and `…PlayTo` on the embedIframeJs player,
+// `kalturaSeekFrom` and `kalturaClipTo` on the playkit player. A bracketed name takes rows of its
+// own, since it cannot go in a query list.
 const iframePath =
   'p/{partner}/sp/{subpartner}/embedIframeJs/uiconf_id/{uiconf}/partner_id/{partnerId}'
 const playkitPath = 'p/{partner}/embedPlaykitJs/uiconf_id/{uiconf}'
@@ -22,6 +23,11 @@ const keptQuery = '{&wid,widget_id,kalturaSeekFrom,kalturaClipTo}'
 const tokenQuery = `${entryQuery}&flashvars%5Bks%5D={ks}${keptQuery}`
 const providerQuery = `${entryQuery}&config%5Bprovider%5D={provider}${keptQuery}`
 const playerQuery = `${entryQuery}${keptQuery}`
+const playFromQuery = '&flashvars%5BmediaProxy.mediaPlayFrom%5D={playFrom}'
+const playToQuery = '&flashvars%5BmediaProxy.mediaPlayTo%5D={playTo}'
+const clipQuery = `${entryQuery}${playFromQuery}${playToQuery}${keptQuery}`
+const clipStartQuery = `${entryQuery}${playFromQuery}${keptQuery}`
+const clipEndQuery = `${entryQuery}${playToQuery}${keptQuery}`
 const scriptQuery = `?entry_id={entryId}${keptQuery}`
 
 const embeds = urlRows([
@@ -32,12 +38,39 @@ const embeds = urlRows([
   },
   {
     key: 'entry',
+    main: `https://cdnapisec.kaltura.com/${iframePath}${clipQuery}`,
+    aliases: [`{scheme}://{host}/${iframePath}${clipQuery}`],
+  },
+  {
+    key: 'entry',
+    main: `https://cdnapisec.kaltura.com/${iframePath}${clipStartQuery}`,
+    aliases: [`{scheme}://{host}/${iframePath}${clipStartQuery}`],
+  },
+  {
+    key: 'entry',
+    main: `https://cdnapisec.kaltura.com/${iframePath}${clipEndQuery}`,
+    aliases: [`{scheme}://{host}/${iframePath}${clipEndQuery}`],
+  },
+  {
+    key: 'entry',
     main: `https://cdnapisec.kaltura.com/${iframePath}${playerQuery}`,
     aliases: [`{scheme}://{host}/${iframePath}${scriptQuery}`],
   },
   {
     key: 'entry',
     main: `https://api.ca.kaltura.com/${iframePath}${tokenQuery}`,
+  },
+  {
+    key: 'entry',
+    main: `https://api.ca.kaltura.com/${iframePath}${clipQuery}`,
+  },
+  {
+    key: 'entry',
+    main: `https://api.ca.kaltura.com/${iframePath}${clipStartQuery}`,
+  },
+  {
+    key: 'entry',
+    main: `https://api.ca.kaltura.com/${iframePath}${clipEndQuery}`,
   },
   {
     key: 'entry',

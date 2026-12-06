@@ -40,6 +40,21 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['http://i.imgur.com/iUq9luK.gifv#embed', 'image', { scheme: 'http', id: 'iUq9luK' }],
   ['https://imgur.com/pVa2_rXL', 'image', { scheme: 'https', host: 'imgur.com', id: 'pVa2_rXL' }],
+  [
+    'https://s9e.github.io/iframe/2/imgur.min.html#1Jy5zcX',
+    'image',
+    { host: 'imgur.com', id: '1Jy5zcX', scheme: 'https' },
+  ],
+  [
+    'https://s9e.github.io/iframe/2/imgur.min.html#a/4dD8XWO',
+    'album',
+    { host: 'imgur.com', id: '4dD8XWO', scheme: 'https' },
+  ],
+  [
+    'https://s9e.github.io/iframe/2/imgur.min.html#a%2F4dD8XWO',
+    'album',
+    { host: 'imgur.com', id: '4dD8XWO', scheme: 'https' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -64,6 +79,7 @@ const refusedEmbedValues: Array<string> = [
   'https://i.stack.imgur.com/pVa2rXL.png',
   'https://imgur.com.evil.test/pVa2rXL/embed',
   'https://evil.test/pVa2rXL/embed',
+  'https://example.com/iframe/2/imgur.min.html#1Jy5zcX',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -72,6 +88,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://imgur.com/pVa2rXL/embed?pub=true&w=540', 'https://imgur.com/pVa2rXL/embed'],
   ['http://i.imgur.com/iUq9luK.gifv#embed', 'https://imgur.com/iUq9luK/embed'],
   ['https://imgur.com/r/funny/iUq9luK', 'https://imgur.com/iUq9luK/embed'],
+  [
+    'https://s9e.github.io/iframe/2/imgur.min.html#gallery/4dD8XWO',
+    'https://imgur.com/a/4dD8XWO/embed',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
