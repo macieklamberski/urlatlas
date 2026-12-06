@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { ampersandlessRegex, digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { ampersandlessRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -234,23 +234,6 @@ const embeds = urlRows([
     main: 'https://www.youtube.com/embed/videoseries',
     aliases: ['{scheme}://{host}/embed/videoseries'],
   },
-  // A watch or share link spells its start as `t`, in the query or the fragment, and an
-  // Invidious or Piped embed as `t` or `time_continue`. The player ignores both and reads `start`
-  // in whole seconds only, so `t=90` starts at 90 while `start=90s` starts at 0. A start in another
-  // spelling, as `1m30s` or `1:04`, fails the check and reads on the row below without it.
-  {
-    key: 'video',
-    main: `https://www.youtube.com/embed/{videoId}${playerQuery}`,
-    aliases: [
-      `{scheme}://{host}/watch?v={videoId}&t={start}${offsetQuery}`,
-      `{scheme}://{host}/watch?v={videoId}${offsetQuery}#t={start}`,
-      `https://youtu.be/{videoId}?t={start}${offsetQuery}`,
-      'https://youtu.be/{videoId}{?end,list,index,clip,clipt,playlist,loop}#t={start}',
-      `{scheme}://{host}/embed/{videoId}?t={start}${offsetQuery}`,
-      `{scheme}://{host}/embed/{videoId}?time_continue={start}${offsetQuery}`,
-    ],
-    checks: { start: digitsRegex },
-  },
   {
     key: 'video',
     main: `https://www.youtube.com/embed/{videoId}${playerQuery}`,
@@ -260,6 +243,22 @@ const embeds = urlRows([
       // A share link copied with a slash before the ID is broken at its source: YouTube's watch
       // page reads the slash as the ID's first character and plays nothing.
       `{scheme}://{host}/watch?v=/{videoId}${playerAltQuery}`,
+      // A watch or share link spells its start as `t`, in the query or the fragment, and an
+      // Invidious or Piped embed as `t` or `time_continue`. The player ignores both and reads
+      // `start`, in whole seconds only: `t=90` starts at 90, while `1m30s` or `1:04` moves over as
+      // written and starts at 0, as it did as `t`. A `start` beside a `t` wins.
+      `{scheme}://{host}/watch?v={videoId}&start={start}&t={t}${offsetQuery}`,
+      `{scheme}://{host}/watch?v={videoId}&start={start}${offsetQuery}#t={t}`,
+      `{scheme}://{host}/watch?v={videoId}&t={start}${offsetQuery}`,
+      `{scheme}://{host}/watch?v={videoId}${offsetQuery}#t={start}`,
+      `https://youtu.be/{videoId}?start={start}&t={t}${offsetQuery}`,
+      `https://youtu.be/{videoId}?start={start}${offsetQuery}#t={t}`,
+      `https://youtu.be/{videoId}?t={start}${offsetQuery}`,
+      'https://youtu.be/{videoId}{?end,list,index,clip,clipt,playlist,loop}#t={start}',
+      `{scheme}://{host}/embed/{videoId}?start={start}&t={t}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?start={start}&time_continue={t}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?t={start}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?time_continue={start}${offsetQuery}`,
       `{scheme}://{host}/shorts/{videoId}${playerQuery}`,
       `{scheme}://{host}/live/{videoId}${playerQuery}`,
       `{scheme}://{host}/v/{videoId}${playerQuery}`,
@@ -291,14 +290,12 @@ const embeds = urlRows([
 ])
 
 // An embed keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
-// as `&amp;` or `&#038;`, once or twice, and every spelling reads as `&`. A URL a row's check
-// refuses passes on to the rows below it, as a start in minutes to the row that drops it.
+// as `&amp;` or `&#038;`, once or twice, and every spelling reads as `&`.
 const embedOptions = {
   hosts: embedHosts,
   checks: embedChecks,
   isFragmentKept: false,
   isQueryKept: false,
-  isFallThrough: true,
   lenient: {
     ampersandEntity: true,
     hostWww: true,

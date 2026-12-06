@@ -530,7 +530,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s',
     'video',
-    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '1m30s', scheme: 'https' },
   ],
   [
     'https://youtube.com/watch?v=/dQw4w9WgXcQ',
@@ -689,7 +689,11 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://yewtu.be/embed/dQw4w9WgXcQ?t=90', 'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90'],
   [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s',
-    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=1m30s',
+  ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&start=10&t=42',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
   ],
   [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90s',
