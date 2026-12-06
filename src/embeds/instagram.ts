@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // instagram.com answers 301 onto www, and instagr.am is the short host the pre-2013 snippets carry.
 const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] }
@@ -11,7 +11,7 @@ const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] 
 // route, and its videos play under `/p/`. The embed plays without the trailing slash, and its
 // route words are lowercase only. A forum's s9e helper frame names a post's shortcode in its
 // fragment, and its own settings in a second fragment behind it.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'post',
     main: 'https://www.instagram.com/p/{shortcode}/embed/',
@@ -27,6 +27,7 @@ const embeds = urlRows([
       'https://s9e.github.io/iframe/2/instagram.min.html#{shortcode}#{settings}',
       'https://s9e.github.io/iframe/2/instagram.min.html#{shortcode}',
     ],
+    page: 'https://www.instagram.com/p/{shortcode}/',
   },
   {
     key: 'post',
@@ -38,6 +39,7 @@ const embeds = urlRows([
       '{scheme}://{host}/tv/{shortcode}/embed/captioned/',
       '{scheme}://{host}/{handle}/tv/{shortcode}/embed/captioned/',
     ],
+    page: 'https://www.instagram.com/p/{shortcode}/',
   },
   {
     key: 'reel',
@@ -52,6 +54,7 @@ const embeds = urlRows([
       '{scheme}://{host}/{handle}/reels/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/reels/{shortcode}/',
     ],
+    page: 'https://www.instagram.com/reel/{shortcode}/',
   },
   {
     key: 'reel',
@@ -63,6 +66,7 @@ const embeds = urlRows([
       '{scheme}://{host}/reels/{shortcode}/embed/captioned/',
       '{scheme}://{host}/{handle}/reels/{shortcode}/embed/captioned/',
     ],
+    page: 'https://www.instagram.com/reel/{shortcode}/',
   },
 ])
 
@@ -75,4 +79,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const instagram = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const instagram = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -102,6 +102,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://video.fc2.com/embed/player/20210528p7G2xWt4/',
+    'https://video.fc2.com/content/20210528p7G2xWt4/',
+  ],
+  [
+    'http://video.fc2.com/flv2.swf?i=20101012GXMya76M',
+    'https://video.fc2.com/content/20101012GXMya76M/',
+  ],
+]
+
 describe('fc2', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(fc2, [value, key, params], false)
@@ -113,6 +124,10 @@ describe('fc2', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(fc2, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(fc2.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
