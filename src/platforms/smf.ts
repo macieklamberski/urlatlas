@@ -29,7 +29,7 @@ const pages = urlRows([
     key: 'board',
     main: '{scheme}://{host}{/base*}?board={board}.{start}',
     aliases: ['{scheme}://{host}{/base*}?board={board}'],
-    checks: { board: digitsRegex, start: digitsRegex },
+    checks: { board: digitsRegex },
   },
   { key: 'script', main: '{scheme}://{host}{/base*}' },
 ])
