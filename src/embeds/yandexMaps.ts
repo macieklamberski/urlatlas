@@ -30,7 +30,7 @@ const embeds = embedRows([
   },
   {
     key: 'map',
-    main: '{scheme}://{host}/map-widget/v1/?um=constructor:{id}&source=constructor{&ll,z,l,lang}',
+    main: 'https://{host}/map-widget/v1/?um=constructor:{id}&source=constructor{&ll,z,l,lang}',
     aliases: [
       '{scheme}://{host}/map-widget/v1/?um=constructor:{id}&source={source}{&ll,z,l,lang}',
       '{scheme}://{host}/map-widget/v1/?um=constructor:{id}{&ll,z,l,lang}',
@@ -44,13 +44,13 @@ const embeds = embedRows([
   },
   {
     key: 'shortLink',
-    main: '{scheme}://{host}/map-widget/v1/-/{code}',
+    main: 'https://{host}/map-widget/v1/-/{code}',
     aliases: ['{scheme}://{host}/maps/-/{code}'],
     page: 'https://{host}/maps/-/{code}',
   },
   {
     key: 'view',
-    main: '{scheme}://{host}/map-widget/v1/?ll={ll}{&z,l,mode,oid,ol,text,lang}',
+    main: 'https://{host}/map-widget/v1/?ll={ll}{&z,l,mode,oid,ol,text,lang}',
   },
 ])
 

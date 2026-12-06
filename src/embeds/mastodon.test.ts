@@ -7,12 +7,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://mastodon.social/@Gargron/116535232552529093/embed',
     'status',
-    { scheme: 'https', host: 'mastodon.social', user: 'Gargron', id: '116535232552529093' },
+    { host: 'mastodon.social', user: 'Gargron', id: '116535232552529093' },
   ],
   [
     'https://grapheneos.social/@GrapheneOS/113969399692663684',
     'status',
-    { scheme: 'https', host: 'grapheneos.social', user: 'GrapheneOS', id: '113969399692663684' },
+    { host: 'grapheneos.social', user: 'GrapheneOS', id: '113969399692663684' },
   ],
   [
     'https://mastodon.social/users/Gargron/statuses/116535232552529093/embed',
@@ -30,12 +30,12 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://mastodon.social/@Gargron/116535232552529093/embed/',
     'status',
-    { scheme: 'https', host: 'mastodon.social', user: 'Gargron', id: '116535232552529093' },
+    { host: 'mastodon.social', user: 'Gargron', id: '116535232552529093' },
   ],
   [
     'https://mastodon.social/@Gargron/116535232552529093/EMBED',
     'status',
-    { scheme: 'https', host: 'mastodon.social', user: 'Gargron', id: '116535232552529093' },
+    { host: 'mastodon.social', user: 'Gargron', id: '116535232552529093' },
   ],
 ]
 
@@ -61,7 +61,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'http://chaos.social/@writer/109500123456789012/embed',
-    'http://chaos.social/@writer/109500123456789012/embed',
+    'https://chaos.social/@writer/109500123456789012/embed',
   ],
 ]
 

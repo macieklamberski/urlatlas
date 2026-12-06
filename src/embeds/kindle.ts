@@ -9,7 +9,7 @@ const readerHosts = { exact: [/^[^.]+\.amazon\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\
 const embeds = urlRows([
   {
     key: 'book',
-    main: '{scheme}://{host}/kp/card?asin={asin}',
+    main: 'https://{host}/kp/card?asin={asin}',
   },
 ])
 

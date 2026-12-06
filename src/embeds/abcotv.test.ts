@@ -4,26 +4,14 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { abcotv } from './abcotv.js'
 
 const embedCases: Array<EmbedCase> = [
-  [
-    'https://abc7.com/video/embed?pid=5740386',
-    'video',
-    { scheme: 'https', host: 'abc7.com', pid: '5740386' },
-  ],
-  [
-    'https://6abc.com/video/embed?pid=4708646',
-    'video',
-    { scheme: 'https', host: '6abc.com', pid: '4708646' },
-  ],
+  ['https://abc7.com/video/embed?pid=5740386', 'video', { host: 'abc7.com', pid: '5740386' }],
+  ['https://6abc.com/video/embed?pid=4708646', 'video', { host: '6abc.com', pid: '4708646' }],
   [
     'https://abc7chicago.com/video/embed?pid=1005204',
     'video',
-    { scheme: 'https', host: 'abc7chicago.com', pid: '1005204' },
+    { host: 'abc7chicago.com', pid: '1005204' },
   ],
-  [
-    'http://abc30.com/video/embed?pid=1731156',
-    'video',
-    { scheme: 'http', host: 'abc30.com', pid: '1731156' },
-  ],
+  ['http://abc30.com/video/embed?pid=1731156', 'video', { host: 'abc30.com', pid: '1731156' }],
   [
     'https://abc11.com/videoClip/10066461',
     'video',
@@ -32,21 +20,9 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
-  [
-    'https://abc7ny.com/video/embed/?pid=5740386',
-    'video',
-    { scheme: 'https', host: 'abc7ny.com', pid: '5740386' },
-  ],
-  [
-    'https://abc7.com/VIDEO/EMBED/?pid=5740386',
-    'video',
-    { scheme: 'https', host: 'abc7.com', pid: '5740386' },
-  ],
-  [
-    'https://www.abc7.com/video/embed/?pid=5740386',
-    'video',
-    { scheme: 'https', host: 'abc7.com', pid: '5740386' },
-  ],
+  ['https://abc7ny.com/video/embed/?pid=5740386', 'video', { host: 'abc7ny.com', pid: '5740386' }],
+  ['https://abc7.com/VIDEO/EMBED/?pid=5740386', 'video', { host: 'abc7.com', pid: '5740386' }],
+  ['https://www.abc7.com/video/embed/?pid=5740386', 'video', { host: 'abc7.com', pid: '5740386' }],
   [
     'https://abc13.com/videoClip/2465723/',
     'video',
@@ -69,7 +45,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://abc11.com/video/embed?pid=10066461&autoplay=true&utm_source=feed',
     'https://abc11.com/video/embed?pid=10066461',
   ],
-  ['http://abc30.com/video/embed?pid=1731156', 'http://abc30.com/video/embed?pid=1731156'],
+  ['http://abc30.com/video/embed?pid=1731156', 'https://abc30.com/video/embed?pid=1731156'],
   ['https://abc11.com/videoClip/10066461', 'https://abc11.com/video/embed?pid=10066461'],
 ]
 

@@ -21,7 +21,7 @@ const stationHosts = {
 const embeds = embedRows([
   {
     key: 'video',
-    main: '{scheme}://{host}/video/embed?pid={pid}',
+    main: 'https://{host}/video/embed?pid={pid}',
     aliases: ['{scheme}://{host}/videoClip/{pid}'],
     page: 'https://{host}/videoClip/{pid}/',
   },
