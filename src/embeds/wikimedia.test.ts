@@ -44,6 +44,21 @@ const embedCases: Array<EmbedCase> = [
     'file',
     { scheme: 'https', host: 'wiki.example.org', namespace: 'File', name: 'Song.ogg' },
   ],
+  [
+    'https://commons.wikimedia.org/wiki/File:Deutsch_2628j.mp3?embedplayer=yes',
+    'file',
+    { host: 'commons.wikimedia.org', name: 'Deutsch_2628j.mp3' },
+  ],
+  [
+    'https://commons.wikimedia.org/wiki/File:VILO_Radom.mpg?embedplayer=yes',
+    'file',
+    { host: 'commons.wikimedia.org', name: 'VILO_Radom.mpg' },
+  ],
+  [
+    'https://commons.wikimedia.org/wiki/File:Example.WEBM',
+    'file',
+    { scheme: 'https', host: 'commons.wikimedia.org', namespace: 'File', name: 'Example.WEBM' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -59,6 +74,9 @@ const refusedEmbedValues: Array<string> = [
   'https://en.wikipedia.org/wiki/Help:Contents',
   'https://upload.wikimedia.org/wikipedia/commons/e/e3/Ada.webm',
   'https://commons.wikimedia.org/wiki/File:a%2Fb.webm',
+  'https://commons.wikimedia.org/wiki/File:Example.jpg?embedplayer=yes',
+  'https://commons.wikimedia.org/wiki/File:Example.svg',
+  'https://commons.wikimedia.org/wiki/File:Example.pdf',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
