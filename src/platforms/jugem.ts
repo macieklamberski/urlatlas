@@ -37,6 +37,9 @@ const pages = urlRows([
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}{/tail*}' },
   // Every blog template loads its favicon or scripts from imaging.jugem.jp.
   { key: 'asset', main: '{scheme}://imaging.jugem.jp{/tail*}' },
+  // A template loads the cookie script by the relative `./template/js/cookie.js`, which a blog
+  // answers at its root with a redirect to imaging.jugem.jp, on a custom domain too.
+  { key: 'asset', main: '{scheme}://{host}/template/js/cookie.js' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
   { key: 'portal', main: '{scheme}://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },

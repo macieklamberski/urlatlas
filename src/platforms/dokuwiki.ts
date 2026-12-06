@@ -12,7 +12,9 @@ const feeds = feedRows([
   { key: 'recent-changes', main: '{scheme}://{host}{/base*}/feed.php' },
 ])
 
-const pages = urlRows([])
+// The core template links the install root as `<link rel="start">`, a folder that ends in a
+// slash, so a read of that link gives the base its feeds are built under.
+const pages = urlRows([{ key: 'start', main: '{scheme}://{host}{/base*}/' }])
 
 export const dokuwiki = definePlatform({
   feeds: defineFeedUrls('dokuwiki', feeds),

@@ -178,6 +178,18 @@ describe('greasyFork', () => {
       expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
+    it('should build the scripts feed of a user on https for an http page', () => {
+      const value = {
+        scheme: 'http',
+        domain: 'greasyfork.org',
+        locale: 'en',
+        userId: '1',
+      }
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
+
+      expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
+    })
+
     it('should return undefined for the user feed without a user id', () => {
       const value = {
         scheme: 'https',
@@ -332,6 +344,13 @@ describe('greasyFork', () => {
       const value = 'https://api.greasyfork.org/en/scripts.atom?by=1'
 
       expect(getMainFeedUrl(value, [greasyFork])).toBe(value)
+    })
+
+    it('should write a user feed over http on https', () => {
+      const value = 'http://api.greasyfork.org/en/scripts.atom?by=1'
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1'
+
+      expect(getMainFeedUrl(value, [greasyFork])).toBe(expected)
     })
 
     it('should keep the updated scripts feed on Sleazy Fork', () => {

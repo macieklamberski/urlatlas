@@ -187,6 +187,23 @@ describe('cppblog', () => {
       expect(cppblog.feeds.getFeedUrl('favorites', { values: value })).toBe(expected)
     })
 
+    it('should build the posts feed on http for an https page', () => {
+      const value = {
+        scheme: 'https',
+        username: 'alice',
+      }
+      const expected = 'http://www.cppblog.com/alice/rss.aspx'
+
+      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
+    })
+
+    it('should build the posts feed on http without a scheme', () => {
+      const value = { username: 'alice' }
+      const expected = 'http://www.cppblog.com/alice/rss.aspx'
+
+      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
+    })
+
     it('should encode a number sign in the username', () => {
       const value = {
         scheme: 'http',

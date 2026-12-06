@@ -113,7 +113,8 @@ const table = defineFeedUrls('livejournal', feeds, {
 
 // A journal given by name is built on its own subdomain, with `_` in the name written as `-`.
 // LiveJournal redirects a name that starts or ends with `_` to its path on the users host, so its
-// feeds are built there: `_alice_` gives `https://users.livejournal.com/-alice-/data/rss`.
+// feeds are built there: `_alice_` gives `https://users.livejournal.com/-alice-/data/rss`. Both
+// hosts redirect http to https, so the feeds are built on https whatever the page's scheme.
 const getJournalValues = (values: UrlValues): UrlValues => {
   const { journal, ...otherValues } = values
 
@@ -124,10 +125,10 @@ const getJournalValues = (values: UrlValues): UrlValues => {
   const label = getHostLabel(journal)
 
   if (label.startsWith('-') || label.endsWith('-')) {
-    return { ...otherValues, host: 'users.livejournal.com', base: [label] }
+    return { ...otherValues, scheme: 'https', host: 'users.livejournal.com', base: [label] }
   }
 
-  return { ...otherValues, host: `${label}.livejournal.com` }
+  return { ...otherValues, scheme: 'https', host: `${label}.livejournal.com` }
 }
 
 export const livejournal = definePlatform({
