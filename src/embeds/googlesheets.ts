@@ -105,7 +105,6 @@ const embeds = embedRows([
   },
 ])
 
-// A frame keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

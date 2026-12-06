@@ -21,7 +21,6 @@ const embeds = embedRows([
   },
 ])
 
-// A post keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: embedHosts,
   checks,

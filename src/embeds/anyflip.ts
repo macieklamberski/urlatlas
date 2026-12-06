@@ -33,7 +33,6 @@ const embeds = embedRows([
   },
 ])
 
-// A viewer keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

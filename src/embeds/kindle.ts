@@ -13,7 +13,6 @@ const embeds = urlRows([
   },
 ])
 
-// A card keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: readerHosts,
   isQueryKept: false,

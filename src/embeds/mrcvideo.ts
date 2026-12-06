@@ -11,7 +11,6 @@ const embeds = urlRows([
   },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },

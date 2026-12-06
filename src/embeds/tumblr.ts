@@ -20,7 +20,6 @@ const embeds = urlRows([
   },
 ])
 
-// A frame keeps no parameter.
 const embedOptions = {
   checks,
   isQueryKept: false,

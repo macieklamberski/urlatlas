@@ -26,7 +26,6 @@ const embeds = urlRows([
   },
 ])
 
-// A scheduler keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: schedulerHosts,
   isQueryKept: false,

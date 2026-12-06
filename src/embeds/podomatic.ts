@@ -17,7 +17,6 @@ const embeds = urlRows([
   { key: 'podcast', main: 'https://podomatic.com/embed/v2/podcast/{podcastId}' },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

@@ -22,7 +22,7 @@ const embeds = embedRows([
   },
 ])
 
-// A file page is read on any host. An embed keeps no parameter its rows do not name.
+// A file page is read on any host.
 const embedOptions = {
   checks,
   isQueryKept: false,

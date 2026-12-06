@@ -34,7 +34,6 @@ const embeds = embedRows([
   },
 ])
 
-// A form keeps no parameter and no fragment its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

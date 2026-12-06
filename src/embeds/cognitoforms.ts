@@ -20,7 +20,6 @@ const embeds = urlRows([
   },
 ])
 
-// A form keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: formHosts,
   isQueryKept: false,

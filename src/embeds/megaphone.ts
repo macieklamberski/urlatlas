@@ -16,7 +16,6 @@ const embeds = urlRows([
   { key: 'playlist', main: 'https://playlist.megaphone.fm/?p={showId}{&start}' },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

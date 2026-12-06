@@ -19,7 +19,6 @@ const embeds = embedRows([
   { key: 'athlete', main: 'https://www.hudl.com/embed/athlete/{athleteId}/highlights/{reel}' },
 ])
 
-// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },

@@ -17,7 +17,6 @@ const embeds = urlRows([
   },
 ])
 
-// A scene keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },

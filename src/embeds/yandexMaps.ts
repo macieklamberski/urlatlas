@@ -54,7 +54,6 @@ const embeds = embedRows([
   },
 ])
 
-// A map keeps no parameter its rows do not name.
 const embedOptions = {
   hosts,
   isQueryKept: false,
