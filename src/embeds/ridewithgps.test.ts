@@ -84,6 +84,15 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://ridewithgps.com/embeds?type=route&id=10953871&sampleGraph=true',
+    'https://ridewithgps.com/routes/10953871',
+  ],
+  ['https://ridewithgps.com/routes/10953871/embed', 'https://ridewithgps.com/routes/10953871'],
+  [
+    'https://ridewithgps.com/embeds?type=trip&id=372416891',
+    'https://ridewithgps.com/trips/372416891',
+  ],
+  [
     'https://ridewithgps.com/embeds?type=event&eventId=215602',
     'https://ridewithgps.com/events/215602',
   ],
@@ -91,6 +100,12 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://ridewithgps.com/events/215602-girona-road-2026',
     'https://ridewithgps.com/events/215602',
   ],
+]
+
+const pagelessEmbedValues: Array<string> = [
+  'https://ridewithgps.com/embeds?type=route&id=38758142&privacyCode=gFIyoiFuxy3rYBFA',
+  'https://ridewithgps.com/routes/38758142?privacyCode=gFIyoiFuxy3rYBFA',
+  'https://ridewithgps.com/embeds?type=trip&id=372416891&privacyCode=gFIyoiFuxy3rYBFA',
 ]
 
 describe('ridewithgps', () => {
@@ -108,6 +123,10 @@ describe('ridewithgps', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(ridewithgps.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessEmbedValues)('should build no page for the private item %s', (value) => {
+    expect(ridewithgps.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
