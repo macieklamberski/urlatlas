@@ -4,7 +4,11 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { buzzsprout } from './buzzsprout.js'
 
 const embedCases: Array<EmbedCase> = [
-  ['https://www.buzzsprout.com/1735722', 'show', { podcastId: '1735722' }],
+  [
+    'https://www.buzzsprout.com/1735722',
+    'show',
+    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1735722' },
+  ],
   [
     'https://www.buzzsprout.com/1765577/12345678-some-episode?client_source=small_player&iframe=true',
     'episode',
@@ -18,7 +22,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.buzzsprout.com/1765577/episodes/12345678',
     'episode',
-    { podcastId: '1765577', episodeId: '12345678' },
+    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1765577', episodeId: '12345678' },
   ],
   [
     'https://www.buzzsprout.com/1765577/12345678-some-episode.js?container_id=player&player=small',
@@ -70,6 +74,14 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.buzzsprout.com/231452?iframe=true', 'https://www.buzzsprout.com/231452'],
   [
     'https://www.buzzsprout.com/1735722/8166676?iframe=true',
+    'https://www.buzzsprout.com/1735722/episodes/8166676',
+  ],
+  [
+    'https://www.buzzsprout.com/231452?iframe=true&tags=interview',
+    'https://www.buzzsprout.com/231452',
+  ],
+  [
+    'https://www.buzzsprout.com/1735722/8166676-some-slug?iframe=true',
     'https://www.buzzsprout.com/1735722/episodes/8166676',
   ],
 ]

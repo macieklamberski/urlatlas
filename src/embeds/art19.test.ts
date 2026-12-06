@@ -33,9 +33,18 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd',
     'episode',
-    { show: 'broadcast-dialogue', episode: '949de556-7d25-406a-8a27-9823364183bd' },
+    {
+      host: 'art19.com',
+      show: 'broadcast-dialogue',
+      episode: '949de556-7d25-406a-8a27-9823364183bd',
+      scheme: 'https',
+    },
   ],
-  ['https://art19.com/shows/broadcast-dialogue', 'show', { show: 'broadcast-dialogue' }],
+  [
+    'https://art19.com/shows/broadcast-dialogue',
+    'show',
+    { host: 'art19.com', show: 'broadcast-dialogue', scheme: 'https' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

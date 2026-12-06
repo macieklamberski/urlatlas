@@ -12,7 +12,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://bsky.app/profile/did:plc:bgfdt2ekglwcly5wuclxdecw/post/3mpk4zwbyxs2t',
     'post',
-    { did: 'did:plc:bgfdt2ekglwcly5wuclxdecw', rkey: '3mpk4zwbyxs2t' },
+    {
+      scheme: 'https',
+      host: 'bsky.app',
+      did: 'did:plc:bgfdt2ekglwcly5wuclxdecw',
+      rkey: '3mpk4zwbyxs2t',
+    },
   ],
   [
     'https://deer.social/profile/did:plc:bgfdt2ekglwcly5wuclxdecw/post/3mpk4zwbyxs2t',

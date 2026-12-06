@@ -161,6 +161,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0&startTime=30',
+    'https://www.dailymotion.com/video/x7tgad0',
+  ],
+  [
+    'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk',
+    'https://www.dailymotion.com/playlist/x6zqmk',
+  ],
+]
+
 describe('dailymotion', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(dailymotion, [value, key, params], false)
@@ -200,6 +211,10 @@ describe('dailymotion', () => {
   it.todo('should read a start time written as start', () => {
     // `/embed/video/x7tgad0?start=42` starts where `startTime=42` does. A row cannot rename the
     // parameter, so the main URL drops it.
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(dailymotion.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

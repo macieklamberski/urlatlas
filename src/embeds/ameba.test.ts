@@ -17,7 +17,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://ameblo.jp/tony-9/entry-12854455300.html',
     'entry',
-    { username: 'tony-9', entryId: '12854455300' },
+    { scheme: 'https', host: 'ameblo.jp', username: 'tony-9', entryId: '12854455300' },
   ],
   [
     'https://ameblo.jp/p/embed/sd-milk/image-12806733695-15295885078.html',
@@ -27,7 +27,13 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://ameblo.jp/tony-9/image-12854455300-15446105444.html',
     'image',
-    { username: 'tony-9', entryId: '12854455300', imageId: '15446105444' },
+    {
+      scheme: 'https',
+      host: 'ameblo.jp',
+      username: 'tony-9',
+      entryId: '12854455300',
+      imageId: '15446105444',
+    },
   ],
 ]
 

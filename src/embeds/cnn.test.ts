@@ -65,7 +65,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.cnn.com/videos/politics/2020/11/07/biden-wins-election-vpx.cnn',
     'video',
-    { id: 'politics/2020/11/07/biden-wins-election-vpx.cnn' },
+    { scheme: 'https', host: 'www.cnn.com', id: 'politics/2020/11/07/biden-wins-election-vpx.cnn' },
   ],
 ]
 

@@ -79,6 +79,7 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://online.anyflip.com/zruyy/qaan/index.html', 'https://anyflip.com/zruyy/qaan'],
+  ['https://online.anyflip.com/zruyy/qaan/index.html#p=3', 'https://anyflip.com/zruyy/qaan'],
 ]
 
 describe('anyflip', () => {

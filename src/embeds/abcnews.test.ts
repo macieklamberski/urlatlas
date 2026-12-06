@@ -15,7 +15,11 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'http', host: 'abcnews.go.com', id: '39415146' },
   ],
-  ['https://abcnews.com/video/42185662', 'video', { id: '42185662' }],
+  [
+    'https://abcnews.com/video/42185662',
+    'video',
+    { scheme: 'https', host: 'abcnews.com', id: '42185662' },
+  ],
   [
     'https://abcnews.go.com/Health/video/cdc-warns-superbug-39415146',
     'video',
@@ -34,7 +38,11 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ['https://abcnews.com/VIDEO/EMBED?id=39415146', 'video', { id: '39415146' }],
   ['https://abcnews.com/video/embed?ID=39415146', 'video', { id: '39415146' }],
   ['https://www.abcnews.com/video/embed?id=39415146', 'video', { id: '39415146' }],
-  ['https://abcnews.com/video/39415146/', 'video', { id: '39415146' }],
+  [
+    'https://abcnews.com/video/39415146/',
+    'video',
+    { scheme: 'https', host: 'abcnews.com', id: '39415146' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [

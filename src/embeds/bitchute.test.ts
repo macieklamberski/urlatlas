@@ -10,7 +10,11 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { host: 'bitchute.com', videoId: '0fRr8eQ5hvv8', scheme: 'https' },
   ],
-  ['https://www.bitchute.com/video/0fRr8eQ5hvv8/', 'video', { videoId: '0fRr8eQ5hvv8' }],
+  [
+    'https://www.bitchute.com/video/0fRr8eQ5hvv8/',
+    'video',
+    { host: 'www.bitchute.com', videoId: '0fRr8eQ5hvv8', scheme: 'https' },
+  ],
   [
     'https://old.bitchute.com/video/0fRr8eQ5hvv8/',
     'video',
@@ -24,13 +28,17 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.bitchute.com/video/0fRr8eQ5hvv8Nk3TzQpW7bXm4/',
     'video',
-    { videoId: '0fRr8eQ5hvv8Nk3TzQpW7bXm4' },
+    { host: 'www.bitchute.com', videoId: '0fRr8eQ5hvv8Nk3TzQpW7bXm4', scheme: 'https' },
   ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.bitchute.com/embed/0fRr8eQ5hvv8', 'video', { videoId: '0fRr8eQ5hvv8' }],
-  ['https://www.bitchute.com/video/0fRr8eQ5hvv8', 'video', { videoId: '0fRr8eQ5hvv8' }],
+  [
+    'https://www.bitchute.com/video/0fRr8eQ5hvv8',
+    'video',
+    { host: 'www.bitchute.com', videoId: '0fRr8eQ5hvv8', scheme: 'https' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [

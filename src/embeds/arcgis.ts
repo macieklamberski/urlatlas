@@ -26,12 +26,14 @@ const embeds = embedRows([
     key: 'webmap',
     main: `https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap={id}${mapViewerQuery}`,
     aliases: [`{scheme}://{host}/apps/mapviewer/index.html?webmap={id}${mapViewerQuery}`],
+    page: 'https://www.arcgis.com/apps/mapviewer/index.html?webmap={id}',
   },
   {
     key: 'webmap',
     variant: 'classicEmbed',
     main: `https://www.arcgis.com/apps/Embed/index.html?webmap={id}${classicEmbedQuery}`,
     aliases: [`{scheme}://{host}/apps/Embed/index.html?webmap={id}${classicEmbedQuery}`],
+    page: 'https://www.arcgis.com/home/webmap/embedViewer.html?webmap={id}',
   },
   {
     key: 'webmap',
@@ -81,6 +83,7 @@ const embeds = embedRows([
   {
     key: 'experience',
     main: 'https://experience.arcgis.com/experience/{id}/page/{page}{?locale}',
+    page: 'https://experience.arcgis.com/experience/{id}',
   },
   {
     key: 'experience',

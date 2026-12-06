@@ -187,6 +187,18 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://experience.arcgis.com/experience/ebec3698f7a94be5a43e9370f2f5015a',
     'https://experience.arcgis.com/experience/ebec3698f7a94be5a43e9370f2f5015a',
   ],
+  [
+    'https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=02b63130e0ad4462a904215858213ee7&level=12',
+    'https://www.arcgis.com/apps/mapviewer/index.html?webmap=02b63130e0ad4462a904215858213ee7',
+  ],
+  [
+    'https://www.arcgis.com/apps/Embed/index.html?webmap=5179ec6c47cf4fbb8ac31f6476b31203&extent=-1,-1,1,1',
+    'https://www.arcgis.com/home/webmap/embedViewer.html?webmap=5179ec6c47cf4fbb8ac31f6476b31203',
+  ],
+  [
+    'https://experience.arcgis.com/experience/2cf7ebbe492f401db826cb21eae9bfae/page/Page-1',
+    'https://experience.arcgis.com/experience/2cf7ebbe492f401db826cb21eae9bfae',
+  ],
 ]
 
 describe('arcgis', () => {

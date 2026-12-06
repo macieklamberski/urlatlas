@@ -14,6 +14,7 @@ const embeds = embedRows([
     key: 'show',
     main: 'https://www.buzzsprout.com/{podcastId}?iframe=true&tags={tags}',
     aliases: ['{scheme}://{host}/{podcastId}.js?tags={tags}'],
+    page: 'https://www.buzzsprout.com/{podcastId}',
   },
   {
     key: 'show',
@@ -32,6 +33,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{podcastId}/{episodeId}-{slug}',
       '{scheme}://{host}/{podcastId}/episodes/{episodeId}-{slug}',
     ],
+    page: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}',
   },
   {
     key: 'episode',
