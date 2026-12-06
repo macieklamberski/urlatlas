@@ -12,47 +12,6 @@ const hosts = { tenant: ['squarespace.com'] }
 // a jsessionid, and answers `?format=rss` with a page.
 const feeds = feedRows([
   {
-    key: 'collection',
-    main: '{scheme}://{host}/{collection}?format=rss',
-    format: 'rss',
-    aliases: [
-      // One fixed value every site answers with the same feed as `format=rss`. Any other value
-      // after `sqsp_rss_` answers the page.
-      '{scheme}://{host}/{collection}?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt',
-    ],
-  },
-  {
-    key: 'collection',
-    main: '{scheme}://{host}/?format=rss',
-    format: 'rss',
-    aliases: ['{scheme}://{host}/?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt'],
-  },
-  {
-    key: 'collection',
-    main: '{scheme}://{host}/{parent}/{collection}?format=rss',
-    format: 'rss',
-  },
-  // A row of its own, since only a newer site redirects it to `?format=rss`. A Squarespace 5
-  // site serves the feed here and a page there.
-  {
-    key: 'collection',
-    main: '{scheme}://{host}/{collection}/rss.xml',
-    format: 'rss',
-    aliases: ['{scheme}://{host}/{collection}/rss.xml;jsessionid={session}'],
-  },
-  {
-    key: 'collection',
-    main: '{scheme}://{host}/{collection}/atom.xml',
-    format: 'atom',
-    aliases: ['{scheme}://{host}/{collection}/atom.xml;jsessionid={session}'],
-  },
-  {
-    key: 'collection',
-    main: '{scheme}://{host}/{collection}/rdf.xml',
-    format: 'rdf',
-    aliases: ['{scheme}://{host}/{collection}/rdf.xml;jsessionid={session}'],
-  },
-  {
     key: 'category',
     main: '{scheme}://{host}/{collection}?category={category}&format=rss',
     format: 'rss',
@@ -92,7 +51,48 @@ const feeds = feedRows([
     main: '{scheme}://{host}/{collection}?tag={tag}&format=rss',
     aliases: ['{scheme}://{host}/{collection}/tag/{tag}?format=rss'],
   },
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/{collection}?format=rss',
+    format: 'rss',
+    aliases: [
+      // One fixed value every site answers with the same feed as `format=rss`. Any other value
+      // after `sqsp_rss_` answers the page.
+      '{scheme}://{host}/{collection}?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt',
+    ],
+  },
   { key: 'tag', main: '{scheme}://{host}/?tag={tag}&format=rss' },
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/?format=rss',
+    format: 'rss',
+    aliases: ['{scheme}://{host}/?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt'],
+  },
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/{parent}/{collection}?format=rss',
+    format: 'rss',
+  },
+  // A row of its own, since only a newer site redirects it to `?format=rss`. A Squarespace 5
+  // site serves the feed here and a page there.
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/{collection}/rss.xml',
+    format: 'rss',
+    aliases: ['{scheme}://{host}/{collection}/rss.xml;jsessionid={session}'],
+  },
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/{collection}/atom.xml',
+    format: 'atom',
+    aliases: ['{scheme}://{host}/{collection}/atom.xml;jsessionid={session}'],
+  },
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/{collection}/rdf.xml',
+    format: 'rdf',
+    aliases: ['{scheme}://{host}/{collection}/rdf.xml;jsessionid={session}'],
+  },
   {
     key: 'comments',
     main: '{scheme}://{host}/{collection}/rss-comments.xml',

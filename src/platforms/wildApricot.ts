@@ -26,6 +26,11 @@ const feeds = feedRows([
     main: 'https://{site}.wildapricot.org/page-{page}/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/page-{page}/RSS'],
   },
+  {
+    key: 'page',
+    main: 'https://{site}.wildapricot.org/widget/RSS',
+    aliases: ['{scheme}://{site}.wildapricot.org/widget/RSS'],
+  },
   // A page's other spellings name no page id, so each is a row of its own.
   {
     key: 'page',
@@ -41,11 +46,6 @@ const feeds = feedRows([
     key: 'page',
     main: 'https://{site}.wildapricot.org/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/RSS'],
-  },
-  {
-    key: 'page',
-    main: 'https://{site}.wildapricot.org/widget/RSS',
-    aliases: ['{scheme}://{site}.wildapricot.org/widget/RSS'],
   },
   { key: 'blog', main: '{scheme}://{host}/page-{page}/BlogPost/{id}/RSS' },
   { key: 'events', main: '{scheme}://{host}/page-{page}/EventModule/{id}/RSS' },

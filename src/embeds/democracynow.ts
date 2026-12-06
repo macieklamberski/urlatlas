@@ -12,14 +12,6 @@ const checks = { year: digitsRegex, month: digitsRegex, day: digitsRegex }
 // and slug.
 const embeds = urlRows([
   {
-    key: 'story',
-    main: 'https://www.democracynow.org/embed/story/{year}/{month}/{day}/{slug}',
-    aliases: [
-      'https://www.democracynow.org/embed_show_v2/{width}/{year}/{month}/{day}/story/{slug}',
-      'https://www.democracynow.org/{year}/{month}/{day}/{slug}',
-    ],
-  },
-  {
     key: 'show',
     main: 'https://www.democracynow.org/embed/show/{year}/{month}/{day}',
     aliases: ['https://www.democracynow.org/shows/{year}/{month}/{day}'],
@@ -28,6 +20,14 @@ const embeds = urlRows([
     key: 'headlines',
     main: 'https://www.democracynow.org/embed/headlines/{year}/{month}/{day}',
     aliases: ['https://www.democracynow.org/{year}/{month}/{day}/headlines'],
+  },
+  {
+    key: 'story',
+    main: 'https://www.democracynow.org/embed/story/{year}/{month}/{day}/{slug}',
+    aliases: [
+      'https://www.democracynow.org/embed_show_v2/{width}/{year}/{month}/{day}/story/{slug}',
+      'https://www.democracynow.org/{year}/{month}/{day}/{slug}',
+    ],
   },
 ])
 

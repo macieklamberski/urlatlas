@@ -23,33 +23,20 @@ const feeds = feedRows([
     main: '{scheme}://{host}/forum/topics/{topic}?feed=yes&xn_auth=no',
     aliases: ['{scheme}://{host}/forum/topic/show?feed=yes&id={topic}&xn_auth=no'],
   },
-  { key: 'activity', main: '{scheme}://{host}/activity/log/list?fmt=rss' },
   {
     key: 'activity-member',
     main: '{scheme}://{host}/activity/log/list?fmt=rss&screenName={member}',
   },
-  { key: 'blog', main: '{scheme}://{host}/profiles/blog/feed?xn_auth=no' },
+  { key: 'activity', main: '{scheme}://{host}/activity/log/list?fmt=rss' },
   {
     key: 'blog-author',
     main: '{scheme}://{host}/profiles/blog/feed?user={user}&xn_auth=no',
   },
   { key: 'blog-tag', main: '{scheme}://{host}/profiles/blog/feed?tag={tag}&xn_auth=no' },
+  { key: 'blog', main: '{scheme}://{host}/profiles/blog/feed?xn_auth=no' },
   {
     key: 'blog-featured',
     main: '{scheme}://{host}/profiles/blog/feed?promoted=1&xn_auth=no',
-  },
-  // The bare `/forum?feed=yes` answers with the forum page on some networks.
-  {
-    key: 'forum',
-    main: '{scheme}://{host}/forum/topic/list?feed=yes&xn_auth=no',
-    aliases: [
-      '{scheme}://{host}/forum?feed=yes&xn_auth=no',
-      '{scheme}://{host}/forum/index?feed=yes&xn_auth=no',
-    ],
-  },
-  {
-    key: 'forum-featured',
-    main: '{scheme}://{host}/forum/topic/list?featured=1&feed=yes&xn_auth=no',
   },
   // The feed names this spelling as itself.
   {
@@ -63,18 +50,27 @@ const feeds = feedRows([
       '{scheme}://{host}/group/{group}/forum?groupUrl={group}&feed=yes&xn_auth=no',
     ],
   },
+  // The bare `/forum?feed=yes` answers with the forum page on some networks.
+  {
+    key: 'forum',
+    main: '{scheme}://{host}/forum/topic/list?feed=yes&xn_auth=no',
+    aliases: [
+      '{scheme}://{host}/forum?feed=yes&xn_auth=no',
+      '{scheme}://{host}/forum/index?feed=yes&xn_auth=no',
+    ],
+  },
   {
     key: 'forum-group-featured',
     main: '{scheme}://{host}/group/{group}/forum/topic/list?featured=1&feed=yes&xn_auth=no',
     aliases: ['{scheme}://{host}/forum/topic/list?featured=1&feed=yes&groupUrl={group}&xn_auth=no'],
   },
   {
-    key: 'forum-category',
-    main: '{scheme}://{host}/forum/categories/{category}/listForCategory?feed=yes&xn_auth=no',
+    key: 'forum-featured',
+    main: '{scheme}://{host}/forum/topic/list?featured=1&feed=yes&xn_auth=no',
   },
   {
-    key: 'forum-member',
-    main: '{scheme}://{host}/forum/topic/listForContributor?user={user}&feed=yes&xn_auth=no',
+    key: 'forum-category',
+    main: '{scheme}://{host}/forum/categories/{category}/listForCategory?feed=yes&xn_auth=no',
   },
   {
     key: 'forum-group-member',
@@ -84,8 +80,8 @@ const feeds = feedRows([
     ],
   },
   {
-    key: 'forum-tag',
-    main: '{scheme}://{host}/forum/topic/listForTag?tag={tag}&feed=yes&xn_auth=no',
+    key: 'forum-member',
+    main: '{scheme}://{host}/forum/topic/listForContributor?user={user}&feed=yes&xn_auth=no',
   },
   {
     key: 'forum-group-tag',
@@ -93,6 +89,10 @@ const feeds = feedRows([
     aliases: [
       '{scheme}://{host}/forum/topic/listForTag?feed=yes&groupUrl={group}&tag={tag}&xn_auth=no',
     ],
+  },
+  {
+    key: 'forum-tag',
+    main: '{scheme}://{host}/forum/topic/listForTag?tag={tag}&feed=yes&xn_auth=no',
   },
   {
     key: 'blog-post-comments',
@@ -123,7 +123,6 @@ const feeds = feedRows([
     main: '{scheme}://{host}/events/comment/feed?attachedTo={event}&xn_auth=no',
   },
   { key: 'activity-page', main: '{scheme}://{host}/activity/log/rss?sitePageId={page}' },
-  { key: 'members', main: '{scheme}://{host}/profiles/friend/feed?xn_auth=no' },
   {
     key: 'members-featured',
     main: '{scheme}://{host}/profiles/friend/feed?xn_auth=no&featured=1',
@@ -132,6 +131,7 @@ const feeds = feedRows([
     key: 'members-category',
     main: '{scheme}://{host}/profiles/friend/feed?category={category}&xn_auth=no',
   },
+  { key: 'members', main: '{scheme}://{host}/profiles/friend/feed?xn_auth=no' },
   { key: 'photos', main: '{scheme}://{host}/photo/photo/rss?xn_auth=no' },
   {
     key: 'photos-featured',
@@ -154,22 +154,22 @@ const feeds = feedRows([
     key: 'videos-location',
     main: '{scheme}://{host}/video/video/listForLocation?rss=yes&xn_auth=no&location={location}',
   },
-  { key: 'events', main: '{scheme}://{host}/events/event/feed?xn_auth=no' },
   {
     key: 'events-member',
     main: '{scheme}://{host}/events/event/feed?user={user}&xn_auth=no',
   },
+  { key: 'events', main: '{scheme}://{host}/events/event/feed?xn_auth=no' },
   { key: 'groups', main: '{scheme}://{host}/groups/group/feed?xn_auth=no' },
   {
     key: 'groups-featured',
     main: '{scheme}://{host}/groups/group/feed?xn_auth=no&featured=1',
   },
-  { key: 'pages', main: '{scheme}://{host}/page/page/list?feed=yes&xn_auth=no' },
   {
     key: 'pages-group',
     main: '{scheme}://{host}/page/page/list?groupUrl={group}&feed=yes&xn_auth=no',
     aliases: ['{scheme}://{host}/group/{group}/page/page/list?feed=yes&xn_auth=no'],
   },
+  { key: 'pages', main: '{scheme}://{host}/page/page/list?feed=yes&xn_auth=no' },
   {
     key: 'pages-member',
     main: '{scheme}://{host}/page/page/listForContributor?feed=yes&user={user}&xn_auth=no',

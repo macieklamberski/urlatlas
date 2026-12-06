@@ -22,6 +22,40 @@ const checks = {
 // `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL.
 const embeds = urlRows([
   {
+    key: 'video',
+    main: 'https://www.srf.ch/play/embed?urn=urn:srf:video:{id}{&startTime}',
+    aliases: [
+      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:srf:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:srf:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}?urn=urn:srf:video:{id}{&startTime}',
+      'https://www.srf.ch/play/tv/{show}/video/{slug}?urn=urn:srf:video:{id}{&startTime}',
+      'https://www.srf.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
+      'https://www.srf.ch/player/tv/{show}/videoembed/{slug}?id={id}{&startTime}',
+    ],
+  },
+  {
+    key: 'video',
+    main: 'https://www.rts.ch/play/embed?urn=urn:rts:video:{id}{&startTime}',
+    aliases: [
+      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rts:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rts:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}?urn=urn:rts:video:{id}{&startTime}',
+      'https://www.rts.ch/play/tv/{show}/video/{slug}?urn=urn:rts:video:{id}{&startTime}',
+      'https://www.rts.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
+    ],
+  },
+  {
+    key: 'video',
+    main: 'https://www.rtr.ch/play/embed?urn=urn:rtr:video:{id}{&startTime}',
+    aliases: [
+      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rtr:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rtr:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}?urn=urn:rtr:video:{id}{&startTime}',
+      'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn=urn:rtr:video:{id}{&startTime}',
+      'https://www.rtr.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
+    ],
+  },
+  {
     key: 'media',
     main: 'https://www.srf.ch/play/embed?urn={srfUrn}{&startTime}',
     aliases: [
@@ -59,40 +93,6 @@ const embeds = urlRows([
       'https://tp.srgssr.ch/p/{unit}{/tail*}?urn={rtrUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn={rtrUrn}{&startTime}',
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn={rtrUrn}{&startTime}',
-    ],
-  },
-  {
-    key: 'video',
-    main: 'https://www.srf.ch/play/embed?urn=urn:srf:video:{id}{&startTime}',
-    aliases: [
-      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:srf:video:{id}{&startTime}',
-      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:srf:video:{id}{&startTime}',
-      'https://tp.srgssr.ch/p/{unit}?urn=urn:srf:video:{id}{&startTime}',
-      'https://www.srf.ch/play/tv/{show}/video/{slug}?urn=urn:srf:video:{id}{&startTime}',
-      'https://www.srf.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
-      'https://www.srf.ch/player/tv/{show}/videoembed/{slug}?id={id}{&startTime}',
-    ],
-  },
-  {
-    key: 'video',
-    main: 'https://www.rts.ch/play/embed?urn=urn:rts:video:{id}{&startTime}',
-    aliases: [
-      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rts:video:{id}{&startTime}',
-      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rts:video:{id}{&startTime}',
-      'https://tp.srgssr.ch/p/{unit}?urn=urn:rts:video:{id}{&startTime}',
-      'https://www.rts.ch/play/tv/{show}/video/{slug}?urn=urn:rts:video:{id}{&startTime}',
-      'https://www.rts.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
-    ],
-  },
-  {
-    key: 'video',
-    main: 'https://www.rtr.ch/play/embed?urn=urn:rtr:video:{id}{&startTime}',
-    aliases: [
-      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rtr:video:{id}{&startTime}',
-      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rtr:video:{id}{&startTime}',
-      'https://tp.srgssr.ch/p/{unit}?urn=urn:rtr:video:{id}{&startTime}',
-      'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn=urn:rtr:video:{id}{&startTime}',
-      'https://www.rtr.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
   },
 ])

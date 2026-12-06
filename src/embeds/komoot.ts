@@ -6,8 +6,13 @@ import { urlRows } from '../utils/rows.js'
 // apex onto www.
 const embedHosts = { subdomain: ['komoot.com', 'komoot.de'] }
 
-// The locale tells a localized route from a bare one, as `de-de` in `/de-de/tour/{tourId}`.
-const checks = { locale: isLocaleOrRegion }
+// The locale tells a localized route from a bare one, as `de-de` in `/de-de/tour/{tourId}`. `embed`
+// is no slug: the page alias of a collection row with a slug reads first, and would read
+// `/collection/{id}/embed` as the page of a collection with the slug `embed`.
+const checks = {
+  locale: isLocaleOrRegion,
+  slug: (value: string) => value !== 'embed',
+}
 
 // The tour map is `/tour/{tourId}/embed`, and the collection map writes its slug in front of
 // `/embed` and plays without it too. A locale in front sets the map's language and units, and the
@@ -59,11 +64,12 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// A player keeps no parameter its rows do not name. A URL a row refuses goes on to the next row.
 const embedOptions = {
   hosts: embedHosts,
   checks,
   isQueryKept: false,
+  isFallThrough: true,
   lenient: { textCase: true, trailingSlash: true },
 }
 

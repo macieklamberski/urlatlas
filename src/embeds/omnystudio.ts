@@ -11,19 +11,19 @@ const checks = { clip: dotlessRegex, playlist: dotlessRegex }
 // playlist's page name the same item, and refuse framing.
 const embeds = urlRows([
   {
-    key: 'playlist',
-    main: 'https://omny.fm/shows/{show}/playlists/{playlist}/embed{?media,t}',
-    aliases: [
-      '{scheme}://{host}/shows/{show}/playlists/{playlist}/embed{?media,t}',
-      '{scheme}://{host}/shows/{show}/playlists/{playlist}',
-    ],
-  },
-  {
     key: 'clip',
     main: 'https://omny.fm/shows/{show}/{clip}/embed{?media,t}',
     aliases: [
       '{scheme}://{host}/shows/{show}/{clip}/embed{?media,t}',
       '{scheme}://{host}/shows/{show}/{clip}',
+    ],
+  },
+  {
+    key: 'playlist',
+    main: 'https://omny.fm/shows/{show}/playlists/{playlist}/embed{?media,t}',
+    aliases: [
+      '{scheme}://{host}/shows/{show}/playlists/{playlist}/embed{?media,t}',
+      '{scheme}://{host}/shows/{show}/playlists/{playlist}',
     ],
   },
 ])

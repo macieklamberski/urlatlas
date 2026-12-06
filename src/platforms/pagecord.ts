@@ -7,14 +7,14 @@ const hosts = { tenant: ['pagecord.com'] }
 
 const feeds = feedRows([
   {
-    key: 'blog',
-    main: '{scheme}://{host}/feed.xml',
-    aliases: ['{scheme}://{host}/feed', '{scheme}://{host}/feed.rss'],
-  },
-  {
     key: 'tag',
     main: '{scheme}://{host}/feed.xml?tag={tag}',
     aliases: ['{scheme}://{host}/feed?tag={tag}', '{scheme}://{host}/feed.rss?tag={tag}'],
+  },
+  {
+    key: 'blog',
+    main: '{scheme}://{host}/feed.xml',
+    aliases: ['{scheme}://{host}/feed', '{scheme}://{host}/feed.rss'],
   },
 ])
 

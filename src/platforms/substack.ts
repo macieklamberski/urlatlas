@@ -21,6 +21,12 @@ const newsletterChecks = { host: isPublicationHost }
 // A custom domain is read only from a profile page, so its feed is built here but not claimed.
 // The same feed answers at feed.xml and feed.rss.
 const feeds = feedRows([
+  // One section of the newsletter, which holds only that section's posts.
+  {
+    key: 'newsletter-section',
+    main: '{scheme}://{host}/feed?sectionId={section}',
+    checks: newsletterChecks,
+  },
   {
     key: 'newsletter',
     main: '{scheme}://{host}/feed',
@@ -30,12 +36,6 @@ const feeds = feedRows([
   // A profile names its publication by the label of its host, which the row above reads. Substack
   // serves its own domain over https.
   { key: 'newsletter', main: 'https://{username}.substack.com/feed', isBuildOnly: true },
-  // One section of the newsletter, which holds only that section's posts.
-  {
-    key: 'newsletter-section',
-    main: '{scheme}://{host}/feed?sectionId={section}',
-    checks: newsletterChecks,
-  },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
   // no page URL gives. A private or Spotify feed adds a listener token.
   {

@@ -5,7 +5,11 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { applePodcasts } from './applePodcasts.js'
 
 const playerCases: Array<PlayerCase> = [
-  ['https://embed.podcasts.apple.com/us/podcast/1200361736', 'podcast', { id: '1200361736' }],
+  [
+    'https://embed.podcasts.apple.com/us/podcast/1200361736',
+    'podcast',
+    { locale: 'us', id: '1200361736' },
+  ],
   [
     'https://podcasts.apple.com/us/podcast/the-daily/id1200361736',
     'podcast',
@@ -20,7 +24,7 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://embed.podcasts.apple.com/us/episode/1000664459889',
     'episode',
-    { episodeId: '1000664459889' },
+    { locale: 'us', episodeId: '1000664459889' },
   ],
   [
     'https://embed.podcasts.apple.com/us/podcast/undertone/id1693303954?i=1000664459889',
@@ -35,7 +39,11 @@ const edgePlayerCases: Array<PlayerCase> = [
     'podcast',
     { locale: 'us', name: 'the-daily', id: '1200361736' },
   ],
-  ['https://embed.podcasts.apple.com/us/podcast/1200361736/', 'podcast', { id: '1200361736' }],
+  [
+    'https://embed.podcasts.apple.com/us/podcast/1200361736/',
+    'podcast',
+    { locale: 'us', id: '1200361736' },
+  ],
 ]
 
 const refusedPlayerValues: Array<string> = [

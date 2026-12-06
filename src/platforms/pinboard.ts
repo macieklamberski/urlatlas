@@ -31,11 +31,6 @@ const feeds = feedRows([
   { key: 'source', main: 'https://feeds.pinboard.in/rss/u:{username}/from:{source}/' },
   // These rows go after the source rows their paths overlap.
   { key: 'user-tag', main: 'https://feeds.pinboard.in/rss/u:{username}{/tags*}/' },
-  {
-    key: 'private-tag',
-    main: 'https://feeds.pinboard.in/rss/secret:{token}/u:{username}{/tags*}/',
-  },
-  { key: 'tag', main: 'https://feeds.pinboard.in/rss{/tags*}/' },
   // The network and starred feeds exist only as private feeds.
   {
     key: 'network',
@@ -45,6 +40,11 @@ const feeds = feedRows([
     key: 'starred',
     main: 'https://feeds.pinboard.in/rss/secret:{token}/u:{username}/starred/',
   },
+  {
+    key: 'private-tag',
+    main: 'https://feeds.pinboard.in/rss/secret:{token}/u:{username}{/tags*}/',
+  },
+  { key: 'tag', main: 'https://feeds.pinboard.in/rss{/tags*}/' },
 ])
 
 // A page answers the same with or without its trailing slash. A user page narrows by tags and a
