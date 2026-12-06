@@ -31,6 +31,21 @@ const pageCases: Array<PageCase> = [
       base: ['repo'],
     },
   ],
+  [
+    'https://example.org/static/css/bootstrap/dspace-theme.css',
+    'asset',
+    { scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/jspui/static/css/bootstrap/dspace-theme.css',
+    'asset',
+    { scheme: 'https', host: 'example.org', base: ['jspui'] },
+  ],
+  [
+    'https://example.org/jspui/static/css/bootstrap/bootstrap.min.css',
+    'home',
+    { scheme: 'https', host: 'example.org' },
+  ],
   ['https://example.org/collections/not_hex', 'home', { scheme: 'https', host: 'example.org' }],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
 ]

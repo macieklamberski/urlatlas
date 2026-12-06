@@ -6,7 +6,7 @@ import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Sleazy Fork runs the same software. Each site serves its feeds on an `api` host in front of its
-// own domain.
+// own domain, which redirects http to https.
 const hosts = { exact: ['greasyfork.org', 'sleazyfork.org'] }
 const feedHosts = { tenant: ['greasyfork.org', 'sleazyfork.org'] }
 
@@ -22,24 +22,24 @@ const pageChecks = { locale: isLocale, userId: digitsRegex, scriptId: digitsRege
 const feeds = feedRows([
   {
     key: 'user',
-    main: '{scheme}://api.{domain}/{locale}/scripts.atom?by={userId}&filter_locale=0',
+    main: 'https://api.{domain}/{locale}/scripts.atom?by={userId}&filter_locale=0',
   },
-  { key: 'user', main: '{scheme}://api.{domain}/{locale}/scripts.atom?by={userId}' },
+  { key: 'user', main: 'https://api.{domain}/{locale}/scripts.atom?by={userId}' },
   {
     key: 'user',
-    main: '{scheme}://api.{domain}/en/scripts.atom?by={userId}&filter_locale=0',
+    main: 'https://api.{domain}/en/scripts.atom?by={userId}&filter_locale=0',
     isBuildOnly: true,
   },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'new', main: '{scheme}://api.{domain}/{locale}/scripts.atom?sort=created' },
+  { key: 'new', main: 'https://api.{domain}/{locale}/scripts.atom?sort=created' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'new', main: '{scheme}://api.{domain}/en/scripts.atom?sort=created', isBuildOnly: true },
+  { key: 'new', main: 'https://api.{domain}/en/scripts.atom?sort=created', isBuildOnly: true },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'updated', main: '{scheme}://api.{domain}/{locale}/scripts.atom?sort=updated' },
+  { key: 'updated', main: 'https://api.{domain}/{locale}/scripts.atom?sort=updated' },
   // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'updated',
-    main: '{scheme}://api.{domain}/en/scripts.atom?sort=updated',
+    main: 'https://api.{domain}/en/scripts.atom?sort=updated',
     isBuildOnly: true,
   },
 ])

@@ -33,6 +33,9 @@
     "devto:api:organization": "https://dev.to/api/organizations/devteam",
     "devto:api:user": "https://dev.to/api/users/by_username?url=ben"
   },
+  "flickr": {
+    "flickr:icon": "https://live.staticflickr.com/5333/buddyicons/24662369@N07_r.jpg"
+  },
   "gitea": {
     "gitea:icon": "https://gitea.com/user/avatar/gitea/512"
   },
