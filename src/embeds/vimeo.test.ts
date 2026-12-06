@@ -98,6 +98,23 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://staging.vimeo.com/moogaloop.swf?clip_id=6419431&server=staging.vimeo.com',
+    'https://player.vimeo.com/video/6419431',
+  ],
+  [
+    'https://vimeo.com/76979871/a52724358e?t=30s',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?t=30s',
+    'https://player.vimeo.com/video/76979871#t=30s',
+  ],
+  ['https://vimeo.com/76979871?t=1m30s', 'https://player.vimeo.com/video/76979871#t=1m30s'],
+  [
+    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
+    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
+  ],
   ['https://vimeo.com/76979871', 'https://player.vimeo.com/video/76979871'],
   ['https://vimeo.com/76979871/a52724358e', 'https://player.vimeo.com/video/76979871?h=a52724358e'],
   [

@@ -7,17 +7,21 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://embed.tumblr.com/embed/post/t:9NYQOutKOEXi4aopdzCr9A/144854447139/v2',
     'post',
-    { blogKey: 't:9NYQOutKOEXi4aopdzCr9A', postId: '144854447139' },
+    { blogKey: '9NYQOutKOEXi4aopdzCr9A', postId: '144854447139' },
   ],
   [
     'https://embed.tumblr.com/embed/post/t:_VkZm-01MMUpjze_q_nAXw/820542561034911744',
     'post',
-    { blogKey: 't:_VkZm-01MMUpjze_q_nAXw', postId: '820542561034911744' },
+    { blogKey: '_VkZm-01MMUpjze_q_nAXw', postId: '820542561034911744' },
+  ],
+  [
+    'https://embed.tumblr.com/embed/post/9NYQOutKOEXi4aopdzCr9A/144854447139',
+    'post',
+    { blogKey: '9NYQOutKOEXi4aopdzCr9A', postId: '144854447139' },
   ],
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://embed.tumblr.com/embed/post/9NYQOutKOEXi4aopdzCr9A/144854447139',
   'https://embed.tumblr.com/embed/post/T:9NYQOutKOEXi4aopdzCr9A/144854447139/v2',
   'https://embed.tumblr.com/embed/post/t:9NYQOutKOEXi4aopdzCr9A/144854447139/v2/',
   'https://embed.tumblr.com/embed/post/t:AbCd/latest/v2',
@@ -33,6 +37,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://embed.tumblr.com/embed/post/t:9NYQOutKOEXi4aopdzCr9A/144854447139',
+    'https://embed.tumblr.com/embed/post/t:9NYQOutKOEXi4aopdzCr9A/144854447139/v2',
+  ],
+  [
+    'https://embed.tumblr.com/embed/post/9NYQOutKOEXi4aopdzCr9A/144854447139',
     'https://embed.tumblr.com/embed/post/t:9NYQOutKOEXi4aopdzCr9A/144854447139/v2',
   ],
 ]

@@ -3,8 +3,18 @@ import { hosts, isFlickrNsid } from '../platforms/flickr.js'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// A photo and an album are named by digits, and a group on the player only by NSID.
-const checks = { photoId: digitsRegex, set: digitsRegex, groupId: isFlickrNsid }
+// A photo and an album are named by digits, and a group on the player only by NSID. A legacy
+// slideshow names a member's stream only where its album and group are empty, so an album or
+// group with text glued on, as `set_id={set}/`, reads as no slideshow rather than the stream.
+const emptyRegex = /^$/
+
+const checks = {
+  photoId: digitsRegex,
+  set: digitsRegex,
+  groupId: isFlickrNsid,
+  set_id: emptyRegex,
+  group_id: emptyRegex,
+}
 
 // Only embedr.flickr.com and the page player at `/player/` answer without `x-frame-options:
 // SAMEORIGIN`, so a framed album, pool or stream page plays as the embedr player it names. The
@@ -51,7 +61,7 @@ const embeds = urlRows([
     main: 'https://embedr.flickr.com/photostreams/{userId}',
     aliases: [
       '{scheme}://{host}/photos/{userId}/show',
-      '{scheme}://{host}/slideShow/index.gne?user_id={userId}',
+      '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
     checks: { userId: isFlickrNsid },
   },
@@ -60,7 +70,7 @@ const embeds = urlRows([
     main: 'https://www.flickr.com/photos/{userId}/player',
     aliases: [
       '{scheme}://{host}/photos/{userId}/show',
-      '{scheme}://{host}/slideShow/index.gne?user_id={userId}',
+      '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
   },
 ])

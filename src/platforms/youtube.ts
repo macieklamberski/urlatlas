@@ -187,6 +187,8 @@ const embedChecks = {
 const playerQuery = '{?start,end,list,index,clip,clipt,playlist,loop}'
 // The same parameters behind the `v` a row writes itself.
 const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
+// The same parameters behind a start a row writes itself.
+const offsetQuery = '{&end,list,index,clip,clipt,playlist,loop}'
 
 // The embed route is the player. A watch page, a Short and a live page play the same video in a
 // frame, and `youtu.be`, `/video/` and `/w/` answer 301 or 303 to the watch page. `/v/` and `/e/`
@@ -238,6 +240,25 @@ const embeds = urlRows([
     aliases: [
       `{scheme}://{host}/embed/{videoId}${playerQuery}`,
       `{scheme}://{host}/watch?v={videoId}${playerAltQuery}`,
+      // A share link copied with a slash before the ID is broken at its source: YouTube's watch
+      // page reads the slash as the ID's first character and plays nothing.
+      `{scheme}://{host}/watch?v=/{videoId}${playerAltQuery}`,
+      // A watch or share link spells its start as `t`, in the query or the fragment, and an
+      // Invidious or Piped embed as `t` or `time_continue`. The player ignores both and reads
+      // `start`, in whole seconds only: `t=90` starts at 90, while `1m30s` or `1:04` moves over as
+      // written and starts at 0, as it did as `t`. A `start` beside a `t` wins.
+      `{scheme}://{host}/watch?v={videoId}&start={start}&t={t}${offsetQuery}`,
+      `{scheme}://{host}/watch?v={videoId}&start={start}${offsetQuery}#t={t}`,
+      `{scheme}://{host}/watch?v={videoId}&t={start}${offsetQuery}`,
+      `{scheme}://{host}/watch?v={videoId}${offsetQuery}#t={start}`,
+      `https://youtu.be/{videoId}?start={start}&t={t}${offsetQuery}`,
+      `https://youtu.be/{videoId}?start={start}${offsetQuery}#t={t}`,
+      `https://youtu.be/{videoId}?t={start}${offsetQuery}`,
+      'https://youtu.be/{videoId}{?end,list,index,clip,clipt,playlist,loop}#t={start}',
+      `{scheme}://{host}/embed/{videoId}?start={start}&t={t}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?start={start}&time_continue={t}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?t={start}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?time_continue={start}${offsetQuery}`,
       `{scheme}://{host}/shorts/{videoId}${playerQuery}`,
       `{scheme}://{host}/live/{videoId}${playerQuery}`,
       `{scheme}://{host}/v/{videoId}${playerQuery}`,
