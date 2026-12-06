@@ -7,27 +7,37 @@ const pageHosts = { subdomain: ['strava.com'] }
 // `embed.js` frames an activity on `/activity/{activityId}` and a route on `/route/{routeId}`, and
 // the activity's and the route's pages name the same item. The retired apex embed,
 // `/activities/{activityId}/embed/{embedToken}`, and its older `/runs/` spelling answer 404, and
-// their ids play on the embed. `token` opens an item that is not public. The embed answers in
-// capitals and from a trailing slash, the page 301 from a trailing slash. An athlete's summary and
-// latest rides widgets and a club's latest rides widget frame on the page host, and their token is
-// the widget's address: the page answers 404 to another one. A club widget lists its rides for
-// `show_rides=true` and shows its summary otherwise. A segment's leaderboard frames on the page
-// host alone, `/segments/{segmentId}/embed`, and the segment's page names the same segment. It
-// answers 404 in capitals and 301 from a trailing slash.
+// their ids play on the embed. `token` opens an item that is not public, so a row with it names no
+// page. The embed answers in capitals and from a trailing slash, the page 301 from a trailing
+// slash. An athlete's summary and latest rides widgets and a club's latest rides widget frame on
+// the page host, and their token is the widget's address: the page answers 404 to another one. A
+// club widget lists its rides for `show_rides=true` and shows its summary otherwise. A segment's
+// leaderboard frames on the page host alone, `/segments/{segmentId}/embed`, and the segment's page
+// names the same segment. It answers 404 in capitals and 301 from a trailing slash.
 const embeds = embedRows([
   {
     key: 'activity',
-    main: 'https://strava-embeds.com/activity/{activityId}{?token}',
+    main: 'https://strava-embeds.com/activity/{activityId}?token={token}',
+  },
+  {
+    key: 'activity',
+    main: 'https://strava-embeds.com/activity/{activityId}',
     aliases: [
       '{scheme}://{host}/activities/{activityId}/embed/{embedToken}',
       '{scheme}://{host}/runs/{activityId}/embed/{embedToken}',
       '{scheme}://{host}/activities/{activityId}',
     ],
+    page: 'https://www.strava.com/activities/{activityId}',
   },
   {
     key: 'route',
-    main: 'https://strava-embeds.com/route/{routeId}{?token}',
+    main: 'https://strava-embeds.com/route/{routeId}?token={token}',
+  },
+  {
+    key: 'route',
+    main: 'https://strava-embeds.com/route/{routeId}',
     aliases: ['{scheme}://{host}/routes/{routeId}'],
+    page: 'https://www.strava.com/routes/{routeId}',
   },
   {
     key: 'athlete',

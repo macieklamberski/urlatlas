@@ -156,7 +156,24 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://strava-embeds.com/activity/2243948928?style=standard',
+    'https://www.strava.com/activities/2243948928',
+  ],
+  [
+    'https://www.strava.com/activities/2243948928/embed/ca9c763ae38ff1185efd6519fe41dcfc4896619e',
+    'https://www.strava.com/activities/2243948928',
+  ],
+  [
+    'https://strava-embeds.com/route/3402113647713460798',
+    'https://www.strava.com/routes/3402113647713460798',
+  ],
   ['https://www.strava.com/segments/5096399/embed', 'https://www.strava.com/segments/5096399'],
+]
+
+const pagelessEmbedValues: Array<string> = [
+  'https://strava-embeds.com/activity/2243948928?token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
+  'https://strava-embeds.com/route/3498503191028593260?token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -185,6 +202,10 @@ describe('strava', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(strava.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessEmbedValues)('should build no page for the private item %s', (value) => {
+    expect(strava.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
