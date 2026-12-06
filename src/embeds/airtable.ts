@@ -1,13 +1,18 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
-// A shared view is `shr…` and its base `app…`, and the server matches both prefixes in that case
-// only. An interface page `pag…` and a table `tbl…` take the same routes and are no shared view.
-const checks = { baseId: /^app[a-zA-Z\d]+$/, shareId: /^shr[a-zA-Z\d]+$/ }
+// A shared view is `shr…`, an interface page `pag…` and their base `app…`, and the server matches
+// each prefix in that case only. A table `tbl…` takes the same routes and is neither.
+const checks = {
+  baseId: /^app[a-zA-Z\d]+$/,
+  interfaceId: /^pag[a-zA-Z\d]+$/,
+  shareId: /^shr[a-zA-Z\d]+$/,
+}
 
 // The snippet frames a shared view on `/embed/{app}/{shr}`, and older snippets on `/embed/{shr}`,
-// which redirects to the first with a base no URL carries. The view's page names the same view and
-// refuses framing. The server matches route words in lowercase only, and answers 301 from a
+// which redirects to the first with a base no URL carries. An interface frames only its form, on
+// `/embed/{app}/{pag}/form`, while the bare interface answers 404. Each page names the same item
+// and refuses framing. The server matches route words in lowercase only, and answers 301 from a
 // trailing slash and from www.
 const embeds = embedRows([
   {
@@ -19,6 +24,11 @@ const embeds = embedRows([
     key: 'view',
     main: 'https://airtable.com/embed/{baseId}/{shareId}',
     page: 'https://airtable.com/{baseId}/{shareId}',
+  },
+  {
+    key: 'form',
+    main: 'https://airtable.com/embed/{baseId}/{interfaceId}/form',
+    page: 'https://airtable.com/{baseId}/{interfaceId}/form',
   },
 ])
 
