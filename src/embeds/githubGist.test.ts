@@ -102,6 +102,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://gist.github.com/octocat/6cad326836d38bd3a7ae.pibb?file=hello.kt',
+    'https://gist.github.com/octocat/6cad326836d38bd3a7ae',
+  ],
+  [
+    'https://gist.github.com/6cad326836d38bd3a7ae.js',
+    'https://gist.github.com/6cad326836d38bd3a7ae',
+  ],
+]
+
 describe('githubGist', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(githubGist, [value, key, params], false)
@@ -113,6 +124,10 @@ describe('githubGist', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(githubGist, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(githubGist.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
