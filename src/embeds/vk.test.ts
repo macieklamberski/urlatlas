@@ -66,6 +66,37 @@ const embedCases: Array<EmbedCase> = [
     'clip',
     { scheme: 'https', host: 'vk.com', oid: '-29605110', id: '456249286' },
   ],
+  [
+    'https://vk.ru/widget_post.php?owner_id=-211296925&post_id=60&hash=bVYhst3km4JT6iZGIjNrIdnZCDT1',
+    'post',
+    { ownerId: '-211296925', postId: '60', hash: 'bVYhst3km4JT6iZGIjNrIdnZCDT1' },
+  ],
+  [
+    'https://vk.com/widget_post.php?owner_id=-211296925&post_id=60&hash=bVYhst3km4JT6iZGIjNrIdnZCDT1',
+    'post',
+    {
+      scheme: 'https',
+      host: 'vk.com',
+      ownerId: '-211296925',
+      postId: '60',
+      hash: 'bVYhst3km4JT6iZGIjNrIdnZCDT1',
+    },
+  ],
+  [
+    'https://vk.ru/widget_playlist.php?oid=-113047006&pid=85410764&hash=c2c936956e79205795',
+    'playlist',
+    { ownerId: '-113047006', playlistId: '85410764', hash: 'c2c936956e79205795' },
+  ],
+  [
+    'https://vk.ru/widget_podcast.php?episode=-136292562_456240468',
+    'podcast',
+    { episode: '-136292562_456240468' },
+  ],
+  [
+    'https://vk.ru/al_widget_poll.php?app=6265444&poll_id=279233795_821d0bb875ce1e1ece',
+    'poll',
+    { pollId: '279233795_821d0bb875ce1e1ece', app: '6265444' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -96,6 +127,10 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://vk.com/al_widget_poll.php?app=6265444&poll_id=279233795_821d0bb875ce1e1ece&width=500',
+    'https://vk.ru/al_widget_poll.php?poll_id=279233795_821d0bb875ce1e1ece&app=6265444',
+  ],
   [
     'https://vkvideo.ru/video_ext.php?oid=-227210256&id=456239068&hash=84252005194333bb&hd=2&t=14s',
     'https://vk.ru/video_ext.php?oid=-227210256&id=456239068&hash=84252005194333bb&t=14s',

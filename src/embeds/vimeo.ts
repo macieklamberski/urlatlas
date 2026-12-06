@@ -7,12 +7,12 @@ import { digitsRegex, hexRegex } from '../utils/urls.js'
 const checks = { id: digitsRegex, h: hexRegex, eventId: digitsRegex, showcaseId: digitsRegex }
 
 // The player keeps the hash and whether it loops. It seeks to the start offset in the fragment,
-// which a main URL keeps. A video page, a channel's, a group's or a showcase's frame of it, and
-// the Flash
-// player's `moogaloop.swf?clip_id=` name the same video: the Flash route answers 404 today and old
-// posts still carry it. `player2.vimeo.com` has no DNS today and real players still name it. An
-// album is what Vimeo called a showcase before 2018, and `/album/{id}` answers 301 to the
-// showcase. An event's page and its interaction panel play the same livestream as its embed, and
+// which a main URL keeps. A video page, a channel's, a group's or a showcase's frame of it, and the
+// Flash player's `moogaloop.swf?clip_id=` name the same video: the Flash route answers 404 today
+// and old posts still carry it. `player2.vimeo.com` has no DNS today and real players still name
+// it, and neither has `staging.vimeo.com`, which served the Flash player too. An album is what
+// Vimeo called a showcase before 2018, and `/album/{id}` answers 301 to the showcase. An event's
+// page and its interaction panel play the same livestream as its embed, and
 // `player.vimeo.com/event/{id}` answers 404 while the same id plays on the embed. A review link
 // names the video and a hash two segments further down, and the player ignores a hash on a public
 // video.
@@ -35,6 +35,17 @@ const embeds = urlRows([
       'https://player.vimeo.com/event/{eventId}',
     ],
   },
+  // A page or a player shared at a position carries it as `t` in the query, which the player
+  // ignores, so the main URL moves it into the fragment as written.
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}{?h,loop}#t={+t}',
+    aliases: [
+      'https://player.vimeo.com/video/{id}?t={t}{&h,loop}',
+      'https://vimeo.com/{id}/{h}?t={t}{&loop}',
+      'https://vimeo.com/{id}?t={t}{&h,loop}',
+    ],
+  },
   {
     key: 'video',
     main: 'https://player.vimeo.com/video/{id}{?h,loop}',
@@ -48,6 +59,7 @@ const embeds = urlRows([
       'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}',
       'https://vimeo.com/album/{showcaseId}/video/{id}{?loop}',
       'https://vimeo.com/moogaloop.swf?clip_id={id}',
+      'https://staging.vimeo.com/moogaloop.swf?clip_id={id}',
     ],
   },
   {

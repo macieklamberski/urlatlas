@@ -49,14 +49,20 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
+  'http://www.radioradicale.it/swf/fp/flowplayer-3.2.7.swf?config=https://evil.test/scheda/embedcfg/401265/2838705',
+  'http://www.radioradicale.it/swf/fp/flowplayer-3.2.7.swf?config=http://www.radioradicale.it/scheda/playlist/401265/2838705',
+  'http://www.radioradicale.it/swf/fp/flowplayer-3.2.7.swf',
   'https://www.radioradicale.it/x/scheda/542812/iframe',
   'https://www.radioradicale.it/video/542812/iframe',
   'https://www.radioradicale.it/scheda/542812/iframe/extra',
-  'http://www.radioradicale.it/swf/fp/flowplayer-3.2.7.swf?30207f&config=http://www.radioradicale.it/scheda/embedcfg/401265/2838705',
   'https://evil.test/scheda/542812/iframe',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://www.radioradicale.it/swf/fp/flowplayer-3.2.7.swf?30207f&config=http://www.radioradicale.it/scheda/embedcfg/401265/2838705',
+    'https://www.radioradicale.it/scheda/401265/iframe',
+  ],
   [
     'https://www.radioradicale.it/scheda/523655/iframe?s=120&a=1&m=1&utm_source=feed',
     'https://www.radioradicale.it/scheda/523655/iframe?s=120',
