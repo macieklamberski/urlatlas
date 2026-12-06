@@ -75,30 +75,14 @@ const embedCases: Array<EmbedCase> = [
     { kind: 'make', key: 'UBVMSTz7mhvYogjfdeKcIB', name: 'Red_System_Color-0725' },
   ],
   [
-    'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Ffigma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
-    'file',
-    {
-      scheme: 'https',
-      host: 'www.figma.com',
-      embedHost: 'share',
-      fileOrigin: 'https://figma.com',
-      kind: 'file',
-      key: 'UBVMSTz7mhvYogjfdeKcIB',
-      name: 'Red_System_Color-0725',
-    },
-  ],
-  [
     'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FlGZklLSlFA2yjPxmcyykud%2FKarwaan%3Ftype%3Ddesign%26node-id%3D1-2318',
     'file',
     {
       scheme: 'https',
       host: 'www.figma.com',
-      embedHost: 'share',
-      fileOrigin: 'https://www.figma.com',
       kind: 'proto',
       key: 'lGZklLSlFA2yjPxmcyykud',
       name: 'Karwaan',
-      type: 'design',
       'node-id': '1-2318',
     },
   ],
@@ -108,12 +92,23 @@ const embedCases: Array<EmbedCase> = [
     {
       scheme: 'https',
       host: 'www.figma.com',
-      embedHost: 'oembed',
-      fileOrigin: 'https://www.figma.com',
       kind: 'file',
       key: 'dU9A1ZzvtHiirRTBxtADnC',
       name: 'Lighting-Beetle-Figma-Fun',
       'node-id': '1:217',
+    },
+  ],
+  // A node id escaped twice inside `url=` decodes once with its page URL.
+  [
+    'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725%3Fnode-id%3D0%253A2',
+    'file',
+    {
+      scheme: 'https',
+      host: 'www.figma.com',
+      kind: 'file',
+      key: 'UBVMSTz7mhvYogjfdeKcIB',
+      name: 'Red_System_Color-0725',
+      'node-id': '0:2',
     },
   ],
 ]
@@ -146,11 +141,33 @@ const edgeEmbedCases: Array<EmbedCase> = [
     {
       scheme: 'https',
       host: 'figma.com',
-      embedHost: 'share',
-      fileOrigin: 'https://figma.com',
       kind: 'file',
       key: 'UBVMSTz7mhvYogjfdeKcIB',
       name: 'Red_System_Color-0725',
+    },
+  ],
+  [
+    'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Ffigma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
+    'file',
+    {
+      scheme: 'https',
+      host: 'figma.com',
+      kind: 'file',
+      key: 'UBVMSTz7mhvYogjfdeKcIB',
+      name: 'Red_System_Color-0725',
+    },
+  ],
+  [
+    'https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FLBH1O9AxQLxp0ixZBd1Pxk%2FUntitled%3Fpage-id%3D0%253A1%26type%3Ddesign%26node-id%3D4-144%26viewport%3D899%252C596%252C0.21%26t%3DpevRWzyXC3YRDvuj-1%26scaling%3Dcontain%26mode%3Ddesign',
+    'file',
+    {
+      scheme: 'https',
+      host: 'www.figma.com',
+      kind: 'proto',
+      key: 'LBH1O9AxQLxp0ixZBd1Pxk',
+      name: 'Untitled',
+      'node-id': '4-144',
+      'page-id': '0:1',
     },
   ],
 ]
@@ -167,9 +184,6 @@ const refusedEmbedValues: Array<string> = [
   'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fhelp.figma.com%2Fhc%2Farticles%2F360039827134',
   'https://evil.test/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
   'https://www.figma.com.evil.test/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
-  // A node id escaped twice, and a page URL's query in an order no row writes.
-  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725%3Fnode-id%3D0%253A2',
-  'https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FLBH1O9AxQLxp0ixZBd1Pxk%2FUntitled%3Fpage-id%3D0%253A1%26type%3Ddesign%26node-id%3D4-144%26viewport%3D899%252C596%252C0.21%26t%3DpevRWzyXC3YRDvuj-1%26scaling%3Dcontain%26mode%3Ddesign',
   'https://evil.test/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725',
   'https://embed.figma.com.evil.test/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725',
 ]
@@ -199,13 +213,17 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.figma.com/embed?embed_host=oembed&url=https://www.figma.com/file/dU9A1ZzvtHiirRTBxtADnC/Lighting-Beetle-Figma-Fun?node-id=1:217',
     'https://embed.figma.com/file/dU9A1ZzvtHiirRTBxtADnC/Lighting-Beetle-Figma-Fun?embed-host=share&node-id=1:217',
   ],
+]
+
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Ffigma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
     'https://embed.figma.com/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?embed-host=share',
   ],
-]
-
-const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FLBH1O9AxQLxp0ixZBd1Pxk%2FUntitled%3Fpage-id%3D0%253A1%26type%3Ddesign%26node-id%3D4-144%26viewport%3D899%252C596%252C0.21%26t%3DpevRWzyXC3YRDvuj-1%26scaling%3Dcontain%26mode%3Ddesign',
+    'https://embed.figma.com/proto/LBH1O9AxQLxp0ixZBd1Pxk/Untitled?embed-host=share&node-id=4-144&page-id=0:1',
+  ],
   [
     'http://figma.com/design/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?node-id=0-2',
     'https://embed.figma.com/design/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?embed-host=share&node-id=0-2',

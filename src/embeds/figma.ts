@@ -1,6 +1,7 @@
+import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
-import { alphanumericRegex, questionlessRegex } from '../utils/urls.js'
+import { alphanumericRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www.
 const pageHosts = { exact: ['www.figma.com'] }
@@ -11,20 +12,10 @@ const isFileKind = (kind: string): boolean => {
   return kind !== 'community'
 }
 
-// The legacy embed names the file by its page URL in `url=`, on figma.com with or without `www`.
-const fileOriginRegex = /^https?:\/\/(?:www\.)?figma\.com$/
-// A node id holds no `%`. One inside an encoded `url=` is escaped twice, `0%253A2`, and reads as
-// `0%3A2`.
-const nodeIdRegex = /^[^%]+$/
-
-// A file key is base62, so a hyphenated slug in its place names no file. A file's name holds no
-// `?`, which in `url=` starts the page URL's own query.
+// A file key is base62, so a hyphenated slug in its place names no file.
 const checks = {
   kind: isFileKind,
   key: alphanumericRegex,
-  name: questionlessRegex,
-  'node-id': nodeIdRegex,
-  fileOrigin: fileOriginRegex,
 }
 
 // The embed is the file's path on `embed.figma.com`, under its kind, as `design`, `proto`,
@@ -33,8 +24,7 @@ const checks = {
 // same file. `node-id` names the frame the embed opens on,
 // `page-id` the page that holds it, `starting-point-node-id` the node a prototype's flow starts
 // from and `version-id` the version. The host answers 404 from a trailing slash and from its kind
-// in capitals. The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with the
-// query that page carries, as `?node-id=` or the old share link's `?type=design&node-id=`.
+// in capitals.
 const embeds = urlRows([
   {
     key: 'file',
@@ -43,9 +33,6 @@ const embeds = urlRows([
       'https://embed.figma.com/{kind}/{key}/{name}?embed-host={embedHost}{&node-id,page-id,starting-point-node-id,version-id}',
       'https://embed.figma.com/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
       '{scheme}://{host}/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
-      '{scheme}://{host}/embed?embed_host={embedHost}&url={fileOrigin}/{kind}/{key}/{name}?type={type}%26node-id={node-id}',
-      '{scheme}://{host}/embed?embed_host={embedHost}&url={fileOrigin}/{kind}/{key}/{name}?node-id={node-id}',
-      '{scheme}://{host}/embed?embed_host={embedHost}&url={fileOrigin}/{kind}/{key}/{name}',
     ],
   },
 ])
@@ -58,4 +45,33 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true },
 }
 
-export const figma = /* @__PURE__ */ defineTable(embeds, embedOptions)
+// The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with whatever query that
+// page carries, so it reads as that page.
+const legacyEmbeds = urlRows([{ key: 'legacy', main: '{scheme}://{host}/embed{?url}' }])
+
+const legacyOptions = {
+  hosts: pageHosts,
+  isQueryKept: false,
+  lenient: { ampersandEntity: true, hostWww: true },
+}
+
+const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+const legacyTable = /* @__PURE__ */ defineTable(legacyEmbeds, legacyOptions)
+
+const getPageUrl = (url: string): string => {
+  return legacyTable.readUrl(url)?.values.url ?? url
+}
+
+// A legacy link written loosely, as with `&amp;`, keeps that mark on the page URL's read.
+const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
+  const legacy = legacyTable.readUrl(url)
+  const read = embedTable.readUrl(legacy?.values.url ?? url, options)
+
+  return read && legacy?.isLenientMatch ? { ...read, isLenientMatch: true } : read
+}
+
+const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undefined => {
+  return embedTable.getMainUrl(getPageUrl(url), options)
+}
+
+export const figma = { ...embedTable, readUrl: readEmbedUrl, getMainUrl: getMainEmbedUrl }
