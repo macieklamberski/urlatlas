@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
 // PeerTube writes a video or playlist id as a uuid or as the 22-character short form its
@@ -18,11 +18,12 @@ const checks = { id: isPeertubeId }
 // playlist plays at `/video-playlists/embed/{id}`, and its watch page is `/w/p/{id}`. The video
 // player keeps where it starts and stops and whether it loops, and the playlist player the video
 // it opens on.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'playlist',
     main: '{scheme}://{host}/video-playlists/embed/{id}{?playlistPosition}',
     aliases: ['{scheme}://{host}/w/p/{id}{?playlistPosition}'],
+    page: '{scheme}://{host}/w/p/{id}',
   },
   {
     key: 'video',
@@ -31,6 +32,7 @@ const embeds = urlRows([
       '{scheme}://{host}/w/{id}{?start,stop,loop}',
       '{scheme}://{host}/videos/watch/{id}{?start,stop,loop}',
     ],
+    page: '{scheme}://{host}/w/{id}',
   },
 ])
 
@@ -41,4 +43,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const peertube = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const peertube = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

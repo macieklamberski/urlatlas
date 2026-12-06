@@ -81,6 +81,17 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9',
+    'https://tube.funfacts.de/w/4RnoEXF5EfXb8iZCjnJsx9',
+  ],
+  [
+    'https://video.mateuaguilo.com/video-playlists/embed/b3b96ff7-8791-4815-a2a5-54091b6da326?playlistPosition=2',
+    'https://video.mateuaguilo.com/w/p/b3b96ff7-8791-4815-a2a5-54091b6da326',
+  ],
+]
+
 describe('peertube', () => {
   const options = { isAnyHost: true }
 
@@ -96,6 +107,10 @@ describe('peertube', () => {
     const read = peertube.readUrl(value, options)
 
     expect(read && peertube.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(peertube.getPageUrl(value, options)).toBe(expected)
   })
 
   it('should not read an embed off any host', () => {

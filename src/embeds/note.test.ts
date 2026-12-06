@@ -48,6 +48,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://note.com/Embed/Notes/nf938ce640465/', 'https://note.com/embed/notes/nf938ce640465'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://note.com/embed/notes/nf938ce640465', 'https://note.com/notes/nf938ce640465'],
+]
+
 describe('note', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(note, [value, key, params], false)
@@ -59,6 +63,10 @@ describe('note', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(note, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(note.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed from the values of a note page', () => {

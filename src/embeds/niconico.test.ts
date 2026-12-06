@@ -67,6 +67,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.nicovideo.jp/watch/lv346883570', 'https://live.nicovideo.jp/embed/lv346883570'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://live.nicovideo.jp/embed/lv346883570', 'https://live.nicovideo.jp/watch/lv346883570'],
+  ['https://embed.nicovideo.jp/watch/sm9?from=30', 'https://www.nicovideo.jp/watch/sm9'],
+]
+
 describe('niconico', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(niconico, [value, key, params], false)
@@ -78,6 +83,10 @@ describe('niconico', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(niconico, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(niconico.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a video', () => {

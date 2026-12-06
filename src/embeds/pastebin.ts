@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A paste id holds no dot, so a file at the top of the site, as `robots.txt` or a bare
@@ -10,7 +10,7 @@ const checks = { id: dotlessRegex }
 // `www`. The script route writes the same paste inline. The `.php?i={id}` spellings are retired and
 // answer 404 for every id, while the same ids play on the path form. The paste's page, its raw
 // text, its download and print routes and its page of embed codes name the same paste.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'paste',
     main: 'https://pastebin.com/embed_iframe/{id}',
@@ -22,8 +22,8 @@ const embeds = urlRows([
       'https://pastebin.com/raw/{id}',
       'https://pastebin.com/dl/{id}',
       'https://pastebin.com/print/{id}',
-      'https://pastebin.com/{id}',
     ],
+    page: 'https://pastebin.com/{id}',
   },
 ])
 
@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const pastebin = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const pastebin = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

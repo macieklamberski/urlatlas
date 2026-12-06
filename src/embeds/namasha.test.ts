@@ -37,6 +37,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.namasha.com/EMBED/TR5Otj9Q/', 'https://www.namasha.com/embed/TR5Otj9Q'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.namasha.com/embed/TR5Otj9Q?t=30', 'https://www.namasha.com/v/TR5Otj9Q'],
+  ['https://www.namasha.com/v/TR5Otj9Q', 'https://www.namasha.com/v/TR5Otj9Q'],
+]
+
 describe('namasha', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(namasha, [value, key, params], false)
@@ -48,6 +53,10 @@ describe('namasha', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(namasha, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(namasha.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
