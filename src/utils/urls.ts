@@ -2,6 +2,10 @@ import { getRegistrableDomain, isBrandDomainOf } from 'trousse'
 import type { UrlHostCheck } from 'urlmason'
 
 export const digitsRegex = /^\d+$/
+// Digits, with an optional minus in front.
+export const signedDigitsRegex = /^-?\d+$/
+// One or more characters, none of them a slash.
+export const slashlessRegex = /^[^/]+$/
 // One or more characters, none of them a dot.
 export const dotlessRegex = /^[^.]+$/
 // One or more characters, none of them an ampersand.
@@ -32,6 +36,8 @@ export const htmlFileRegex = /^.*\.html?$/i
 export const hexRegex = /^[0-9a-f]+$/i
 // `v` and digits, as a version written `v4`.
 export const versionRegex = /^v\d+$/
+// `v`, digits and dots, as a version written `v2.5`.
+export const dottedVersionRegex = /^v[\d.]+$/
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and

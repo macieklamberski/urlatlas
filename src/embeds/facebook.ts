@@ -1,6 +1,6 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, dottedVersionRegex, slashlessRegex } from '../utils/urls.js'
 
 // A post lives on the apex and on www, m, web and business alike.
 const embedHosts = {
@@ -16,18 +16,14 @@ const embedHosts = {
 // The plugin's `href` names the video's page on any Facebook host.
 const pageOriginRegex = /^https?:\/\/(?:(?:www|m|web|business)\.)?facebook\.com$/
 
-// The SDK wrote its Graph API version in front of the plugin's path, as `/v2.5/plugins/` and
-// `/v17.0/plugins/`, and the plugin serves the same post or video under it.
-const graphVersionRegex = /^v[\d.]+$/
-
-// A post id is digits, digits behind a `:0`, or a `pfbid` token, and ends at a slash, which in the
-// plugin's `href` would otherwise read into it.
-const postIdRegex = /^[^/]+$/
-
 const checks = {
-  version: graphVersionRegex,
+  // The SDK wrote its Graph API version in front of the plugin's path, as `/v2.5/plugins/` and
+  // `/v17.0/plugins/`, and the plugin serves the same post or video under it.
+  version: dottedVersionRegex,
   videoId: digitsRegex,
-  postId: postIdRegex,
+  // A post id is digits, digits behind a `:0`, or a `pfbid` token, and ends at a slash, which in
+  // the plugin's `href` would otherwise read into it.
+  postId: slashlessRegex,
   photoId: digitsRegex,
   origin: pageOriginRegex,
 }
