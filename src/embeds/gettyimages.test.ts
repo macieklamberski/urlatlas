@@ -10,6 +10,7 @@ const embedCases: Array<EmbedCase> = [
     { id: '492381322' },
   ],
   ['https://embed.gettyimages.com/embed/123456789?et=abc&sig=def=', 'image', { id: '123456789' }],
+  ['https://www.gettyimages.com/detail/491183014', 'image', { id: '491183014' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -18,7 +19,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://www.gettyimages.com/detail/491183014',
   'https://embed.gettyimages.com/x/embed/491183014?sig=x',
   'https://embed.gettyimages.com/embed/491183014/extra?sig=x',
   'https://embed-cdn.gettyimages.com/widgets.js',
@@ -51,6 +51,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.gettyimages.com/embed/83621?et=cDxg5NFcRMx1XLFxZDgc0w&tld=com&sig=VHEk4Nmc0V832P7TTYFTGYLHOid_pXnO05LCJzLgVIY=',
+    'https://www.gettyimages.com/detail/83621',
+  ],
+]
+
 describe('gettyimages', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(gettyimages, [value, key, params], false)
@@ -62,6 +69,10 @@ describe('gettyimages', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(gettyimages, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(gettyimages.getPageUrl(value)).toBe(expected)
   })
 
   it.todo('should return undefined for an embed with no signature', () => {

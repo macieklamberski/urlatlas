@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A show is an account and a slug, each one segment of the path `feed` holds.
 const segmentRegex = /^[^/]+$/
@@ -13,7 +13,7 @@ const checks = { user: userRegex, slug: segmentRegex }
 // loader by the page URL. www answers 301 onto the widget host player-widget.mixcloud.com.
 // The show's own page names it too. A site route of two segments, as `/discover/jazz/`, reads as a
 // show the widget answers with an empty shell.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'show',
     main: 'https://www.mixcloud.com/widget/iframe/?feed=/{user}/{slug}/',
@@ -21,8 +21,8 @@ const embeds = urlRows([
       'https://www.mixcloud.com/widget/iframe/?feed=https://www.mixcloud.com/{user}/{slug}/',
       'https://player-widget.mixcloud.com/widget/iframe/?feed=/{user}/{slug}/',
       'https://www.mixcloud.com/media/swf/player/mixcloudLoader.swf?feed=http://www.mixcloud.com/{user}/{slug}/',
-      'https://www.mixcloud.com/{user}/{slug}/',
     ],
+    page: 'https://www.mixcloud.com/{user}/{slug}/',
   },
 ])
 
@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const mixcloud = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const mixcloud = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

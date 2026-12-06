@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // embed.indavideo.hu answers 302 onto indavideo.hu for the same path.
 const embedHosts = { exact: ['indavideo.hu', 'embed.indavideo.hu'] }
@@ -12,7 +12,7 @@ const checks = { id: videoIdRegex }
 // The player answers 301 from a trailing slash. The video page names the same video. The retired
 // Flash players named the video in `vID`, and the same id plays on the current player. The route
 // words are lowercase only.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://indavideo.hu/player/video/{id}',
@@ -23,6 +23,7 @@ const embeds = urlRows([
       'http://files.indavideo.hu/player/vc_o.swf?vID={id}',
       'http://assets.indavideo.hu/swf/player.swf?vID={id}',
     ],
+    page: 'https://indavideo.hu/video/{id}',
   },
 ])
 
@@ -34,4 +35,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const indavideo = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const indavideo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

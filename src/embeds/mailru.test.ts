@@ -143,6 +143,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://my.mail.ru/corp/lady/video/embed/86/753',
+    'https://my.mail.ru/corp/lady/video/86/753.html',
+  ],
+]
+
 describe('mailru', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(mailru, [value, key, params], false)
@@ -154,6 +161,10 @@ describe('mailru', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(mailru, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(mailru.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

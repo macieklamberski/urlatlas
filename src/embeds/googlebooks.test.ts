@@ -57,6 +57,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://books.google.com/books?id=Fp1ct-bKYdcC&pg=PA433&output=embed',
+    'https://books.google.com/books?id=Fp1ct-bKYdcC&pg=PA433',
+  ],
+]
+
 describe('googlebooks', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(googlebooks, [value, key, params], false)
@@ -68,6 +75,10 @@ describe('googlebooks', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googlebooks, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(googlebooks.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

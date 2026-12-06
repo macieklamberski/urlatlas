@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // `komoot.de` and its language hosts, as `en.komoot.de`, answer 301 onto `www.komoot.com`, and the
 // apex onto www.
@@ -19,7 +19,7 @@ const checks = {
 // item's page names the same item. `share_token` opens a tour its owner has not made
 // public, which without it answers 302 to `/is-private`. The route words answer in capitals, and
 // a locale in capitals answers 404.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'tour',
     main: 'https://www.komoot.com/{locale}/tour/{tourId}/embed{?share_token}',
@@ -43,6 +43,7 @@ const embeds = urlRows([
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}',
     ],
+    page: 'https://www.komoot.com/collection/{collectionId}/{slug}',
   },
   {
     key: 'collection',
@@ -51,6 +52,7 @@ const embeds = urlRows([
       '{scheme}://{host}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/collection/{collectionId}/{slug}',
     ],
+    page: 'https://www.komoot.com/collection/{collectionId}/{slug}',
   },
   {
     key: 'collection',
@@ -73,4 +75,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const komoot = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const komoot = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

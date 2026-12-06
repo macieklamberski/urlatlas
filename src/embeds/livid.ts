@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The parameters the player reads for where it starts and stops and whether it loops. The start
 // position in `#t=` passes through as a fragment.
@@ -9,11 +9,12 @@ const videoQuery = '{?start_time,end_time,loop}'
 // player `/oe/{account}/video/{number}` still plays, under an id Livid assigns that no row can
 // compute, so its URL is its own main. The player answers 301 from www and 307 from a trailing
 // slash, and serves its route words in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: `https://livid.com/embed/{id}${videoQuery}`,
     aliases: [`https://livid.com/watch/{id}${videoQuery}`],
+    page: 'https://livid.com/watch/{id}',
   },
   { key: 'video', main: `https://livid.com/oe/{account}/video/{number}${videoQuery}` },
 ])
@@ -24,4 +25,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const livid = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const livid = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -51,6 +51,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://my.matterport.com/show/?m=m3tgB1ogWSE&play=1',
+    'https://my.matterport.com/show/?m=m3tgB1ogWSE',
+  ],
+]
+
 describe('matterport', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(matterport, [value, key, params], false)
@@ -62,6 +69,10 @@ describe('matterport', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(matterport, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(matterport.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

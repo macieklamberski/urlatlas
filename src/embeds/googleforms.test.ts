@@ -84,6 +84,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true',
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
+  ],
+  [
+    'https://docs.google.com/forms/d/10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0/viewform?embedded=true',
+    'https://docs.google.com/forms/d/10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0/viewform',
+  ],
+  ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
+]
+
 describe('googleforms', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(googleforms, [value, key, params], false)
@@ -95,6 +107,10 @@ describe('googleforms', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googleforms, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(googleforms.getPageUrl(value)).toBe(expected)
   })
 
   it.todo('should keep the prefilled answers on the main URL', () => {

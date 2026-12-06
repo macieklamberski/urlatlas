@@ -90,6 +90,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+    'https://www.ganjingworld.com/video/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+  ],
+]
+
 describe('ganjingworld', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ganjingworld, [value, key, params], false)
@@ -101,6 +108,10 @@ describe('ganjingworld', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ganjingworld, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ganjingworld.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -66,6 +66,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://giphy.com/EMBED/3o7TKSjRrfIPjeiVyM', 'https://giphy.com/embed/3o7TKSjRrfIPjeiVyM'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif',
+    'https://giphy.com/gifs/3o7TKMt1VVNkHV2PaE',
+  ],
+]
+
 describe('giphy', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(giphy, [value, key, params], false)
@@ -77,6 +84,10 @@ describe('giphy', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(giphy, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(giphy.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
