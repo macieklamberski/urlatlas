@@ -6,6 +6,16 @@ import { libsyn } from './libsyn.js'
 const playerCases: Array<PlayerCase> = [
   ['https://play.libsyn.com/embed/episode/id/41557470/', 'episode', { id: '41557470' }],
   [
+    'https://html5-player.libsyn.com/embed/episode/id/41382385/',
+    'episode',
+    { host: 'html5-player.libsyn.com', id: '41382385', scheme: 'https' },
+  ],
+  [
+    'https://html5-player.libsyn.com/embed/destination/id/380992/',
+    'destination',
+    { host: 'html5-player.libsyn.com', id: '380992', scheme: 'https' },
+  ],
+  [
     'https://play.libsyn.com/embed/episode/id/41557470/time-start/00:12:30/',
     'episode',
     { id: '41557470', timeStart: '00:12:30' },

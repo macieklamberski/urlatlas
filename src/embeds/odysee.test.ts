@@ -41,11 +41,26 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { host: 'open.lbry.com', name: 'webb-repersoning', claimId: '7', scheme: 'https' },
   ],
+  [
+    'https://lbry.tv/$/embed/@corbettreport:0/webb-repersoning:7',
+    'video',
+    { host: 'lbry.tv', channel: '@corbettreport:0', claim: 'webb-repersoning:7', scheme: 'https' },
+  ],
+  [
+    'https://open.lbry.com/$/embed/webb-repersoning',
+    'video',
+    { host: 'open.lbry.com', claim: 'webb-repersoning', scheme: 'https' },
+  ],
   ['https://odysee.com/$/embed/webb%20talk:7', 'video', { name: 'webb talk', claimId: '7' }],
   [
     'https://odysee.com/$/embed/@OsasunaLibertad:9%2FComo-Proteger-a-los-Menores:9',
     'video',
-    { channel: '@OsasunaLibertad:9', claim: 'Como-Proteger-a-los-Menores:9' },
+    {
+      host: 'odysee.com',
+      channel: '@OsasunaLibertad:9',
+      claim: 'Como-Proteger-a-los-Menores:9',
+      scheme: 'https',
+    },
   ],
 ]
 
@@ -86,6 +101,12 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://open.lbry.com/$/embed/webb-repersoning/7',
     'https://odysee.com/$/embed/webb-repersoning:7',
   ],
+  [
+    'https://lbry.tv/$/embed/@corbettreport:0/webb-repersoning:7',
+    'https://odysee.com/$/embed/@corbettreport:0/webb-repersoning:7',
+  ],
+  ['https://open.lbry.com/$/embed/webb-repersoning', 'https://odysee.com/$/embed/webb-repersoning'],
+  ['https://lbry.tv/$/embed/webb-repersoning:7', 'https://odysee.com/$/embed/webb-repersoning:7'],
   ['https://odysee.com/$/embed/@corbettreport', 'https://odysee.com/$/embed/@corbettreport'],
   [
     'https://odysee.com/%24/embed/%40OsasunaLibertad%3A9%2FComo-Proteger-a-los-Menores%3A9?r=8rkFbaDF7G7TfiGmu6r8gNe9ShX86rJ8&autoplay=true',
