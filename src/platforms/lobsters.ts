@@ -20,6 +20,9 @@ const feeds = feedRows([
   // A reader's private feed, filtered by their settings, is claimed and never built.
   { key: 'private', main: 'https://lobste.rs/rss?token={token}' },
   { key: 'stories', main: 'https://lobste.rs/rss' },
+  // A build of a period takes this copy of the period row, since the one-week row below builds
+  // with no values and would win every build that names no variant.
+  { key: 'top', main: 'https://lobste.rs/top/{period}.rss', isBuildOnly: true },
   // A top feed without a period redirects to the one-week feed. This row goes above the row of
   // any period, so it holds every one-week spelling, and a build picks it by its variant.
   {
