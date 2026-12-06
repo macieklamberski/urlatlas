@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // An app key of the retired route starts with a plus, as `+754a`.
@@ -11,8 +11,9 @@ const checks = { code: wordRegex, app: appKeyRegex }
 // The player names the org and the item's short code, and reads `t` as the start position. The
 // item's page names the same item. The retired app route answers 301 onto the org's player, and the
 // app key does not map to the org offline, so its row keeps it. Its lightbox answers 301 onto the
-// item's page.
-const embeds = urlRows([
+// item's page. The `subspla.sh` share link names the item by its code alone, and answers 302 onto
+// the item's page with or without the app's plus.
+const embeds = embedRows([
   {
     key: 'media',
     main: 'https://subsplash.com/u/{org}/media/embed/d/{code}{?t}',
@@ -20,11 +21,13 @@ const embeds = urlRows([
       'https://subsplash.com/u/{org}/media/d/{code}',
       'https://subsplash.com/u/{org}/media/d/{code}-{slug}',
     ],
+    page: 'https://subspla.sh/{code}',
   },
   {
     key: 'media',
     main: 'https://subsplash.com/{app}/embed/mi/{item}',
     aliases: ['https://subsplash.com/{app}/lb/mi/{item}'],
+    page: 'https://subspla.sh/{item}',
   },
 ])
 
@@ -34,4 +37,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const subsplash = defineTable(embeds, embedOptions)
+export const subsplash = defineEmbedUrls(embeds, embedOptions)

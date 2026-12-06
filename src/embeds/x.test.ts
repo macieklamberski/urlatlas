@@ -163,6 +163,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://platform.twitter.com/embed/Tweet.html?id=1593251129147920386',
+    'https://x.com/i/status/1593251129147920386',
+  ],
+  [
+    'https://twitter.com/i/videos/tweet/1593251129147920386',
+    'https://x.com/i/status/1593251129147920386',
+  ],
+  [
+    'https://twitter.com/TheEllenShow/status/440322224407314432/photo/1',
+    'https://x.com/i/status/440322224407314432',
+  ],
+]
+
 const anyHostEmbedCases: Array<EmbedCase> = [
   [
     'http://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch&id=778885359811911680',
@@ -200,6 +215,10 @@ describe('x', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(x, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(x.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

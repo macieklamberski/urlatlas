@@ -84,6 +84,16 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://subsplash.com/u/cbcponca/media/embed/d/zrgcjnm?t=120', 'https://subspla.sh/zrgcjnm'],
+  [
+    'https://subsplash.com/u/cbcponca/media/d/zrgcjnm-add-to-your-godliness-brotherly-kindness-love-for-the-brethren',
+    'https://subspla.sh/zrgcjnm',
+  ],
+  ['https://subsplash.com/+754a/embed/mi/+r58c2x5', 'https://subspla.sh/+r58c2x5'],
+  ['https://subsplash.com/+754a/lb/mi/+r58c2x5?autoplay=true', 'https://subspla.sh/+r58c2x5'],
+]
+
 describe('subsplash', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(subsplash, [value, key, params], false)
@@ -95,6 +105,10 @@ describe('subsplash', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(subsplash, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(subsplash.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -14,6 +14,7 @@ const checks = { id: digitsRegex, handle: wordRegex, version: versionRegex }
 // they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
 // a photo or video view behind it, as `/photo/1`, to the post. RebelMouse frames a post on its
 // publisher's own site by `id` alone, and nothing in that host names X, so it reads on any host.
+// The page takes `i` for the handle, which x.com answers 307 onto the post under its handle.
 const embeds = embedRows([
   {
     key: 'post',
@@ -33,6 +34,7 @@ const embeds = embedRows([
       '{scheme}://{host}/i/cards/tfw/{version}/{id}',
       '{scheme}://{host}/res/community/twitter_embed/?id={id}',
     ],
+    page: 'https://x.com/i/status/{id}',
   },
 ])
 
