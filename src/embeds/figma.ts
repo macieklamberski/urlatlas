@@ -47,7 +47,7 @@ const embedOptions = {
 
 // The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with whatever query that
 // page carries, so it reads as that page.
-const legacyEmbeds = urlRows([{ key: 'legacy', main: '{scheme}://{host}/embed{?url}' }])
+const legacyEmbeds = urlRows([{ key: 'legacy', main: 'https://{host}/embed{?url}' }])
 
 const legacyOptions = {
   hosts: pageHosts,

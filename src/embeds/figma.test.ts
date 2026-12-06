@@ -213,6 +213,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.figma.com/embed?embed_host=oembed&url=https://www.figma.com/file/dU9A1ZzvtHiirRTBxtADnC/Lighting-Beetle-Figma-Fun?node-id=1:217',
     'https://embed.figma.com/file/dU9A1ZzvtHiirRTBxtADnC/Lighting-Beetle-Figma-Fun?embed-host=share&node-id=1:217',
   ],
+  [
+    'http://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
+    'https://embed.figma.com/design/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?embed-host=share',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

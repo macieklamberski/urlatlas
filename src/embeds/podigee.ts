@@ -10,17 +10,17 @@ import { urlRows } from '../utils/rows.js'
 const embeds = urlRows([
   {
     key: 'episode',
-    main: '{scheme}://{host}/{episode}/embed?context=external{&token}',
+    main: 'https://{host}/{episode}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/{episode}/embed{?token}'],
   },
   {
     key: 'podcast',
-    main: '{scheme}://{host}/embed?context=external{&token}',
+    main: 'https://{host}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/embed{?token}'],
   },
   {
     key: 'episode',
-    main: '{scheme}://{host}/{episode}/embed?context=external{&token}',
+    main: 'https://{host}/{episode}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/{episode}{?token}'],
   },
 ])

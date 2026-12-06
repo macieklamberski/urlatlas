@@ -12,11 +12,11 @@ const checks = { lang: isLocale, id: digitsRegex }
 const embeds = urlRows([
   {
     key: 'map',
-    main: '{scheme}://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}{#view}',
+    main: 'https://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}{#view}',
   },
   {
     key: 'map',
-    main: '{scheme}://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}',
+    main: 'https://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}',
   },
 ])
 

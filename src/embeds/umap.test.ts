@@ -8,7 +8,6 @@ const embedCases: Array<EmbedCase> = [
     'https://umap.openstreetmap.fr/fr/map/maison-des-associations_203723',
     'map',
     {
-      scheme: 'https',
       host: 'umap.openstreetmap.fr',
       lang: 'fr',
       slug: 'maison-des-associations',
@@ -19,7 +18,6 @@ const embedCases: Array<EmbedCase> = [
     'https://umap.openstreetmap.fr/fr/map/maison-des-associations_203723#16/49.1799/-0.3700',
     'map',
     {
-      scheme: 'https',
       host: 'umap.openstreetmap.fr',
       lang: 'fr',
       slug: 'maison-des-associations',
@@ -31,7 +29,6 @@ const embedCases: Array<EmbedCase> = [
     'https://framacarte.org/fr/map/les-hautes-chaumes_13219?scaleControl=false&miniMap=false',
     'map',
     {
-      scheme: 'https',
       host: 'framacarte.org',
       lang: 'fr',
       slug: 'les-hautes-chaumes',
@@ -42,7 +39,6 @@ const embedCases: Array<EmbedCase> = [
     'https://umap.openstreetmap.de/de/map/interaktive-karte-von-zinnowitz-historische-bauwer_145587',
     'map',
     {
-      scheme: 'https',
       host: 'umap.openstreetmap.de',
       lang: 'de',
       slug: 'interaktive-karte-von-zinnowitz-historische-bauwer',
@@ -53,7 +49,6 @@ const embedCases: Array<EmbedCase> = [
     'https://umap.openstreetmap.fr/fr/map/sceaux-parcours-pedagogique-srav-savoir-rouler-a-v_760715?datalayers=08eb5610-a785-4b17-b4d5-c31baa8a2a38,1f323303-bd3c-4e91-8ab7-0a9bdd0fee82&feature=depart',
     'map',
     {
-      scheme: 'https',
       host: 'umap.openstreetmap.fr',
       lang: 'fr',
       slug: 'sceaux-parcours-pedagogique-srav-savoir-rouler-a-v',
@@ -66,7 +61,6 @@ const embedCases: Array<EmbedCase> = [
     'https://umap.openstreetmap.fr/pt-br/map/Anything_760715',
     'map',
     {
-      scheme: 'https',
       host: 'umap.openstreetmap.fr',
       lang: 'pt-br',
       slug: 'Anything',
@@ -95,6 +89,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://framacarte.org/fr/map/les-hautes-chaumes_13219?scaleControl=false&miniMap=false',
     'https://framacarte.org/fr/map/les-hautes-chaumes_13219',
+  ],
+  [
+    'http://umap.openstreetmap.fr/fr/map/maison-des-associations_203723',
+    'https://umap.openstreetmap.fr/fr/map/maison-des-associations_203723',
   ],
 ]
 

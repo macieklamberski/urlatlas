@@ -21,12 +21,12 @@ const checks = { id: isPeertubeId }
 const embeds = urlRows([
   {
     key: 'playlist',
-    main: '{scheme}://{host}/video-playlists/embed/{id}{?playlistPosition}',
+    main: 'https://{host}/video-playlists/embed/{id}{?playlistPosition}',
     aliases: ['{scheme}://{host}/w/p/{id}{?playlistPosition}'],
   },
   {
     key: 'video',
-    main: '{scheme}://{host}/videos/embed/{id}{?start,stop,loop}',
+    main: 'https://{host}/videos/embed/{id}{?start,stop,loop}',
     aliases: [
       '{scheme}://{host}/w/{id}{?start,stop,loop}',
       '{scheme}://{host}/videos/watch/{id}{?start,stop,loop}',

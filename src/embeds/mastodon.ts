@@ -16,7 +16,7 @@ const checks = { user: wordDotOrHyphenRegex, id: statusIdRegex }
 const embeds = urlRows([
   {
     key: 'status',
-    main: '{scheme}://{host}/@{user}/{id}/embed',
+    main: 'https://{host}/@{user}/{id}/embed',
     aliases: [
       '{scheme}://{host}/@{user}/{id}',
       '{scheme}://{host}/users/{user}/statuses/{id}/embed',
