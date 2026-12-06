@@ -15,6 +15,11 @@ const checks = { id: digitsRegex }
 // 404 in capitals.
 const embeds = urlRows([
   {
+    key: 'creator',
+    main: 'https://www.tiktok.com/embed/@{handle}',
+    aliases: ['{scheme}://{host}/embed/@{handle}', '{scheme}://{host}/@{handle}'],
+  },
+  {
     key: 'video',
     main: 'https://www.tiktok.com/player/v1/{id}{?lang,loop}',
     aliases: [
@@ -26,11 +31,6 @@ const embeds = urlRows([
       '{scheme}://{host}/video/{id}',
       'https://m.tiktok.com/v/{id}.html',
     ],
-  },
-  {
-    key: 'creator',
-    main: 'https://www.tiktok.com/embed/@{handle}',
-    aliases: ['{scheme}://{host}/embed/@{handle}', '{scheme}://{host}/@{handle}'],
   },
 ])
 

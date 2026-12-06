@@ -15,14 +15,6 @@ const checks = { journal: dotlessRegex }
 // gives an empty feed, so those two are claimed and never built.
 const feeds = feedRows([
   {
-    key: 'documents',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments',
-    aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments',
-    ],
-  },
-  {
     key: 'entity',
     main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&identity={entity}',
     aliases: [
@@ -36,6 +28,14 @@ const feeds = feedRows([
     aliases: [
       'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&idcontainer={entry}',
       'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&idcontainer={entry}',
+    ],
+  },
+  {
+    key: 'documents',
+    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments',
+    aliases: [
+      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments',
+      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments',
     ],
   },
   {

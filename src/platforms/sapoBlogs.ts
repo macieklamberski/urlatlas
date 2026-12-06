@@ -9,14 +9,14 @@ import { readPlusAsSpace } from '../utils/values.js'
 const hosts = { tenant: ['blogs.sapo.pt'] }
 
 const feeds = feedRows([
+  { key: 'tag', main: '{scheme}://{host}/data/rss?tag={tag}' },
   { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
-  { key: 'tag', main: '{scheme}://{host}/data/rss?tag={tag}' },
-  { key: 'comments', main: 'https://blogs.sapo.pt/commentsrss.bml?blog={blog}' },
   {
     key: 'post-comments',
     main: 'https://blogs.sapo.pt/commentsrss.bml?blog={blog}&ditemid={postId}',
   },
+  { key: 'comments', main: 'https://blogs.sapo.pt/commentsrss.bml?blog={blog}' },
 ])
 
 // A post page ends in its id, as /a-new-address-1234567 or /12345.html. A tag can hold a slash,

@@ -20,13 +20,13 @@ const checks = {
 // A podcast feed on /api/rss/pod/{id}, with or without /itunes, mostly answers a 301 to the program
 // feed on public-api.sr.se, and a few serve a podcast of their own. resolve builds neither.
 const feeds = feedRows([
-  { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
   // Removal candidate: a feed of one setting the reader picks.
   // A format id filters the program's articles to one format, and no page links it.
   {
     key: 'program-format',
     main: 'https://api.sr.se/api/rss/program/{programId}?format={format}',
   },
+  { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
   { key: 'program', main: 'https://public-api.sr.se/rss/{slug}' },
   { key: 'program', main: 'https://api.sr.se/api/rss/pod/{podId}' },
   { key: 'program', main: 'https://api.sr.se/api/rss/pod/itunes/{podId}' },

@@ -12,13 +12,13 @@ const checks = { baseId: /^app[a-zA-Z\d]+$/, shareId: /^shr[a-zA-Z\d]+$/ }
 const embeds = urlRows([
   {
     key: 'view',
-    main: 'https://airtable.com/embed/{baseId}/{shareId}',
-    aliases: ['https://airtable.com/{baseId}/{shareId}'],
+    main: 'https://airtable.com/embed/{shareId}',
+    aliases: ['https://airtable.com/{shareId}'],
   },
   {
     key: 'view',
-    main: 'https://airtable.com/embed/{shareId}',
-    aliases: ['https://airtable.com/{shareId}'],
+    main: 'https://airtable.com/embed/{baseId}/{shareId}',
+    aliases: ['https://airtable.com/{baseId}/{shareId}'],
   },
 ])
 

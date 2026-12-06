@@ -7,8 +7,8 @@ const hosts = { exact: ['producthunt.com', 'www.producthunt.com'] }
 
 // The feed narrows to one topic under `category`, which takes the slug of a /topics/ page.
 const feeds = feedRows([
-  { key: 'products', main: 'https://www.producthunt.com/feed' },
   { key: 'category', main: 'https://www.producthunt.com/feed?category={category}' },
+  { key: 'products', main: 'https://www.producthunt.com/feed' },
 ])
 
 const pages = urlRows([

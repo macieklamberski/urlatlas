@@ -2,8 +2,11 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-// The host serves files too, and no slug holds a dot.
-const checks = { id: dotlessRegex }
+// The host serves files too, and no slug holds a dot. `preview` is no slug: the token row reads
+// first, and its main URL would read `/embed/preview/{id}` as a pen named `preview`.
+const checks = {
+  id: (value: string) => dotlessRegex.test(value) && value !== 'preview',
+}
 
 // The owner is a username, `team/{name}` for a team's pen, and either behind `editor/` for a pen
 // of the 2.0 editor. The player serves a pen under any word there. `embed/preview/` is the
@@ -31,10 +34,12 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// A player keeps no parameter its rows do not name. A URL the token row refuses goes on to the
+// row without one.
 const embedOptions = {
   checks,
   isQueryKept: false,
+  isFallThrough: true,
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 

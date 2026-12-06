@@ -9,6 +9,11 @@ import { digitsRegex } from '../utils/urls.js'
 // podcast.show page.
 const embeds = urlRows([
   {
+    key: 'media',
+    main: 'https://player.blubrry.com/?media_url={mediaUrl}',
+    aliases: ['https://player.blubrry.com/?podcast_id={podcastId}&media_url={mediaUrl}'],
+  },
+  {
     key: 'episode',
     main: 'https://player.blubrry.com/id/{episodeId}/',
     aliases: ['https://player.blubrry.com/?podcast_id={episodeId}'],
@@ -18,11 +23,6 @@ const embeds = urlRows([
     main: 'https://player.blubrry.com/id/{episodeId}/',
     aliases: ['https://blubrry.com/{showId}/{episodeId}/'],
     checks: { showId: digitsRegex, episodeId: digitsRegex },
-  },
-  {
-    key: 'media',
-    main: 'https://player.blubrry.com/?media_url={mediaUrl}',
-    aliases: ['https://player.blubrry.com/?podcast_id={podcastId}&media_url={mediaUrl}'],
   },
   { key: 'show', main: 'https://player.blubrry.com/{showId}/latest/' },
   { key: 'playlist', main: 'https://player.blubrry.com/{showId}/playlist/{?selectedId}' },
