@@ -45,6 +45,12 @@ const embedCases: Array<EmbedCase> = [
     'show',
     { showUuid: '7bc4f231-9280-445a-a62b-b5727083ddca' },
   ],
+  [
+    'https://redcircle.com/embedded-show-webplayer/wabi-sabi-lifestyle',
+    'show',
+    { show: 'wabi-sabi-lifestyle' },
+  ],
+  ['https://redcircle.com/shows/wabi-sabi-lifestyle', 'show', { show: 'wabi-sabi-lifestyle' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -85,6 +91,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://api.podcache.net/embedded-show-player/sh/7bc4f231-9280-445a-a62b-b5727083ddca?theme=light',
     'https://redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca',
+  ],
+  [
+    'https://redcircle.com/shows/the-totalwaterpolo-podcast',
+    'https://redcircle.com/embedded-show-webplayer/the-totalwaterpolo-podcast',
   ],
 ]
 
