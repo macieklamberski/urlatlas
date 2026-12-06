@@ -1,10 +1,15 @@
+import { isLocale } from 'trousse'
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+
+// The adult site's `/a/content/` holds videos the player cannot play, and its `a` is no language.
+const checks = { language: isLocale }
 
 // FC2 Video's player plays a video by its content id. It answers the route words in any case, and
 // a URL without the trailing slash answers 302 to an error page, so the main URL writes the slash.
 // The retired Flash player named the same content id in `i`, and old posts still carry it. A blog's
-// script on `admin.blog.fc2.com` names it in `id` and writes the player's loader for it.
+// script on `admin.blog.fc2.com` names it in `id` and writes the player's loader for it. The
+// video's content page, behind a language or not, names the same content id.
 const embeds = urlRows([
   {
     key: 'video',
@@ -13,12 +18,15 @@ const embeds = urlRows([
       '{scheme}://video.fc2.com/embed/player/{videoId}/',
       '{scheme}://video.fc2.com/flv2.swf?i={videoId}',
       '{scheme}://admin.blog.fc2.com/fc2video2.php?id={videoId}',
+      '{scheme}://video.fc2.com/content/{videoId}/',
+      '{scheme}://video.fc2.com/{language}/content/{videoId}/',
     ],
   },
 ])
 
 // An embed keeps no parameter its rows do not name.
 const embedOptions = {
+  checks,
   isQueryKept: false,
   lenient: { slashRun: true, textCase: true, trailingSlash: true },
 }

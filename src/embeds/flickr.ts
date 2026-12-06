@@ -3,14 +3,15 @@ import { hosts, isFlickrNsid } from '../platforms/flickr.js'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// A photo and an album are named by digits, and a group on the player only by NSID. A legacy
-// slideshow names a member's stream only where its album and group are empty, so an album or
+// A photo, an album and a gallery are named by digits, and a group on the player only by NSID. A
+// legacy slideshow names a member's stream only where its album and group are empty, so an album or
 // group with text glued on, as `set_id={set}/`, reads as no slideshow rather than the stream.
 const emptyRegex = /^$/
 
 const checks = {
   photoId: digitsRegex,
   set: digitsRegex,
+  galleryId: digitsRegex,
   groupId: isFlickrNsid,
   set_id: emptyRegex,
   group_id: emptyRegex,
@@ -21,7 +22,10 @@ const checks = {
 // page player takes a photo under any owner, `_` included, and ignores the context it was opened
 // in and the secret behind it. embedr serves a photostream and a group only by NSID, so a stream
 // under a path alias plays on the page player. The legacy slideshow frame names its album, group
-// or member in the query, and the album wins over the other two.
+// or member in the query, and the album wins over the other two. Flickr's embed script frames the
+// player of the page its link names: a photo, a group's pool, a member by NSID or a gallery,
+// which embedr serves under its curator's id or path alias. embedr answers 404 for a private photo
+// without its `secret`, and a guest pass's photo plays with its `gp` code.
 const embeds = urlRows([
   {
     key: 'photo',
@@ -31,11 +35,13 @@ const embeds = urlRows([
       '{scheme}://{host}/photos/{userId}/{photoId}/player/{secret}/',
       '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}/player/',
       '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}/player/{secret}/',
+      '{scheme}://{host}/photos/{userId}/{photoId}',
+      '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}',
     ],
   },
   {
     key: 'photo',
-    main: 'https://embedr.flickr.com/photos/{photoId}',
+    main: 'https://embedr.flickr.com/photos/{photoId}{?secret,gp}',
   },
   {
     key: 'album',
@@ -53,14 +59,21 @@ const embeds = urlRows([
     main: 'https://embedr.flickr.com/groups/{groupId}',
     aliases: [
       '{scheme}://{host}/groups/{groupId}/pool/show',
+      '{scheme}://{host}/groups/{groupId}/pool',
       '{scheme}://{host}/slideShow/index.gne?group_id={groupId}',
     ],
+  },
+  {
+    key: 'gallery',
+    main: 'https://embedr.flickr.com/galleries/{owner}-{galleryId}',
+    aliases: ['{scheme}://{host}/photos/{owner}/galleries/{galleryId}'],
   },
   {
     key: 'photostream',
     main: 'https://embedr.flickr.com/photostreams/{userId}',
     aliases: [
       '{scheme}://{host}/photos/{userId}/show',
+      '{scheme}://{host}/photos/{userId}',
       '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
     checks: { userId: isFlickrNsid },

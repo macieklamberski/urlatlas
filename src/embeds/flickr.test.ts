@@ -70,6 +70,52 @@ const embedCases: Array<EmbedCase> = [
     { userId: '17367418@N03' },
   ],
   ['https://www.flickr.com/photos/flickr/player', 'photostream', { userId: 'flickr' }],
+  [
+    'https://www.flickr.com/photos/romanista/51444344145',
+    'photo',
+    { host: 'www.flickr.com', userId: 'romanista', photoId: '51444344145', scheme: 'https' },
+  ],
+  [
+    'https://www.flickr.com/photos/magnacasta/29729137680/in/album-72157671173657274',
+    'photo',
+    {
+      host: 'www.flickr.com',
+      userId: 'magnacasta',
+      photoId: '29729137680',
+      context: 'album-72157671173657274',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://embedr.flickr.com/photos/54518210014?secret=0483ce805f&gp=817M8cnW6u',
+    'photo',
+    { photoId: '54518210014', secret: '0483ce805f', gp: '817M8cnW6u' },
+  ],
+  [
+    'https://www.flickr.com/groups/340946@N24/pool',
+    'group',
+    { host: 'www.flickr.com', groupId: '340946@N24', scheme: 'https' },
+  ],
+  [
+    'https://www.flickr.com/photos/corinnedangas/galleries/72157632398296719',
+    'gallery',
+    {
+      host: 'www.flickr.com',
+      owner: 'corinnedangas',
+      galleryId: '72157632398296719',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://embedr.flickr.com/galleries/199551882@N05-72157724600586866',
+    'gallery',
+    { owner: '199551882@N05', galleryId: '72157724600586866' },
+  ],
+  [
+    'https://www.flickr.com/photos/17367418@N03',
+    'photostream',
+    { host: 'www.flickr.com', userId: '17367418@N03', scheme: 'https' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -107,13 +153,16 @@ const refusedEmbedValues: Array<string> = [
   'https://embedr.flickr.com/photosets/72157613575700166x',
   'https://embedr.flickr.com/photos/2341623661/extra',
   'https://embedr.flickr.com/x/photos/2341623661',
-  'https://www.flickr.com/photos/17367418@N03/',
   'https://www.flickr.com/slideShow/index.gne?user_id=24006738@N07&set_id=72157627734131040/',
   'https://www.flickr.com/slideShow/index.gne?user_id=24006738@N07&group_id=797770@N21/',
   'https://www.flickr.com/apps/slideshow/show.swf?v=104087',
   'https://www.flickr.com/apps/video/stewart.swf?v=71377',
   'https://www.flickr.com/gp/klizana/817M8cnW6u',
   'https://example.com/photos/_/54200280448/player/',
+  'https://www.flickr.com/photos/e-governance/',
+  'https://www.flickr.com/photos/48340645@N05/favorites',
+  'https://www.flickr.com/groups/streetphotography/pool/',
+  'https://www.flickr.com/photos/199551882@N05/galleries/72157724600586866x',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -131,7 +180,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://embedr.flickr.com/photos/54396892126?secret=caa73b7c88',
-    'https://embedr.flickr.com/photos/54396892126',
+    'https://embedr.flickr.com/photos/54396892126?secret=caa73b7c88',
   ],
   [
     'https://www.flickr.com/photos/112691023@N04/albums/72157704164072492/player',
@@ -143,6 +192,23 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'http://www.flickr.com/slideShow/index.gne?user_id=17367418@N03',
+    'https://embedr.flickr.com/photostreams/17367418@N03',
+  ],
+  [
+    'https://www.flickr.com/photos/romanista/51444344145',
+    'https://www.flickr.com/photos/romanista/51444344145/player/',
+  ],
+  [
+    'https://embedr.flickr.com/photos/54518210014?secret=0483ce805f&gp=817M8cnW6u&utm_source=feed',
+    'https://embedr.flickr.com/photos/54518210014?secret=0483ce805f&gp=817M8cnW6u',
+  ],
+  ['https://www.flickr.com/groups/340946@N24/pool', 'https://embedr.flickr.com/groups/340946@N24'],
+  [
+    'https://www.flickr.com/photos/corinnedangas/galleries/72157632398296719',
+    'https://embedr.flickr.com/galleries/corinnedangas-72157632398296719',
+  ],
+  [
+    'https://www.flickr.com/photos/17367418@N03',
     'https://embedr.flickr.com/photostreams/17367418@N03',
   ],
 ]
