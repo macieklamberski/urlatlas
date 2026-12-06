@@ -121,6 +121,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.rtve.es/drmn/embed/video/2474214/', 'https://www.rtve.es/v/2474214/'],
+  ['https://secure-embed.rtve.es/drmn/embed/audio/1925451/', 'https://www.rtve.es/a/1925451/'],
+]
+
 describe('rtve', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(rtve, [value, key, params], false)
@@ -132,6 +137,10 @@ describe('rtve', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(rtve, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(rtve.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

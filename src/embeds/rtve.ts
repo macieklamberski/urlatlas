@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The apex answers 301 onto `www`, and `secure-embed.rtve.es` serves the same player. So does
 // `www.irtve.es`, the older asset domain the Flash player was served from.
@@ -11,7 +11,7 @@ const embedHosts = { exact: ['www.rtve.es', 'secure-embed.rtve.es', 'www.irtve.e
 // `assetID` or path, and the FLVPlayer named an audio in its `nielsen` beacon beside the audio
 // config. The route words answer 404 in capitals, and a path without its trailing slash answers
 // 308 onto the slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.rtve.es/drmn/embed/video/{id}/',
@@ -24,6 +24,7 @@ const embeds = urlRows([
       '{scheme}://{host}/swf/v2/RTVEPlayer.swf?assetID={id}_{locale}_videos',
       '{scheme}://{host}/swf/v2/embed/{id}_{locale}_videos/RTVEPlayer.swf',
     ],
+    page: 'https://www.rtve.es/v/{id}/',
   },
   {
     key: 'audio',
@@ -37,6 +38,7 @@ const embeds = urlRows([
       '{scheme}://{host}/swf/v2/embed/{id}_{locale}_audios/RTVEPlayer.swf',
       '{scheme}://{host}/swf/FLVPlayer.swf?nielsen=assetID::{id},title::{title}&config=http://www.rtve.es/swf/data/rtve_config_audio_embed.xml',
     ],
+    page: 'https://www.rtve.es/a/{id}/',
   },
 ])
 
@@ -47,4 +49,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const rtve = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const rtve = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

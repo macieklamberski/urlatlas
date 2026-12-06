@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { hosts } from '../platforms/spreaker.js'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 // An id is digits: `episode_id=latest` names no episode.
@@ -10,7 +10,7 @@ const checks = { episodeId: digitsRegex, showId: digitsRegex, slug: wordOrHyphen
 // on to the next episode when one ends. `/embed/player/{variant}` on the site host served the
 // player of an episode or a show until it was retired and answers 404, and old posts still carry
 // it. An episode's and a show's page answer 301 to their slugged page, which ends with the id.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://widget.spreaker.com/player?episode_id={episodeId}{&playlist-continuous}',
@@ -19,6 +19,7 @@ const embeds = urlRows([
       '{scheme}://{host}/episode/{episodeId}',
       '{scheme}://{host}/episode/{slug}--{episodeId}',
     ],
+    page: 'https://www.spreaker.com/episode/{episodeId}',
   },
   {
     key: 'show',
@@ -28,6 +29,7 @@ const embeds = urlRows([
       '{scheme}://{host}/show/{showId}',
       '{scheme}://{host}/podcast/{slug}--{showId}',
     ],
+    page: 'https://www.spreaker.com/show/{showId}',
   },
 ])
 
@@ -39,4 +41,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const spreaker = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const spreaker = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

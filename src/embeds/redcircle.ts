@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
 // The loader script serves on api.podcache.net under the player's own path.
@@ -12,28 +12,24 @@ const checks = { showUuid: uuidRegex, episodeUuid: uuidRegex }
 // `/embedded-show-webplayer/{show}`: `/embedded-show-player/sh/{show}` answers 404 on
 // redcircle.com. An episode's and a show's page name the same episode and show. The show loader
 // on api.podcache.net answers 401, and old posts still carry it.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://redcircle.com/embedded-player/sh/{showUuid}/ep/{episodeUuid}',
-    aliases: [
-      '{scheme}://{host}/embedded-player/sh/{showUuid}/ep/{episodeUuid}',
-      'https://redcircle.com/shows/{showUuid}/episodes/{episodeUuid}',
-    ],
+    aliases: ['{scheme}://{host}/embedded-player/sh/{showUuid}/ep/{episodeUuid}'],
+    page: 'https://redcircle.com/shows/{showUuid}/episodes/{episodeUuid}',
   },
   {
     key: 'show',
     main: 'https://redcircle.com/embedded-show-webplayer/{showUuid}',
-    aliases: [
-      'https://redcircle.com/shows/{showUuid}',
-      'https://api.podcache.net/embedded-show-player/sh/{showUuid}',
-    ],
+    aliases: ['https://api.podcache.net/embedded-show-player/sh/{showUuid}'],
+    page: 'https://redcircle.com/shows/{showUuid}',
   },
   // A show's player and page also take its name, as `wabi-sabi-lifestyle`, and load the same show.
   {
     key: 'show',
     main: 'https://redcircle.com/embedded-show-webplayer/{show}',
-    aliases: ['https://redcircle.com/shows/{show}'],
+    page: 'https://redcircle.com/shows/{show}',
   },
 ])
 
@@ -45,4 +41,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const redcircle = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const redcircle = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

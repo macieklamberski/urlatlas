@@ -16,6 +16,7 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://player.rss.com/allouttabubblegum?v=2', 'podcast', { show: 'allouttabubblegum' }],
   ['https://player.rss.com/allouttabubblegum/latest?v=2', 'latest', { show: 'allouttabubblegum' }],
+  ['https://rss.com/podcasts/allouttabubblegum/', 'podcast', { show: 'allouttabubblegum' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -47,6 +48,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://player.rss.com/allouttabubblegum/2949933?v=2',
+    'https://rss.com/podcasts/allouttabubblegum/2949933/',
+  ],
+  [
+    'https://player.rss.com/allouttabubblegum/latest?v=2',
+    'https://rss.com/podcasts/allouttabubblegum/',
+  ],
+  ['https://player.rss.com/allouttabubblegum?v=2', 'https://rss.com/podcasts/allouttabubblegum/'],
+]
+
 describe('rssCom', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(rssCom, [value, key, params], false)
@@ -58,6 +71,10 @@ describe('rssCom', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(rssCom, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(rssCom.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
