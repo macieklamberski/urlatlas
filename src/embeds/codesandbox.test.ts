@@ -82,6 +82,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.codesandbox.io/S/x86xtf/', 'https://codesandbox.io/embed/x86xtf'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://codesandbox.io/p/devbox/optimistic-nova-544ck6?embed=1',
+    'https://codesandbox.io/p/devbox/optimistic-nova-544ck6',
+  ],
+  ['https://codesandbox.io/embed/83wzkj', 'https://codesandbox.io/s/83wzkj'],
+]
+
 describe('codesandbox', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(codesandbox, [value, key, params], false)
@@ -93,6 +101,10 @@ describe('codesandbox', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(codesandbox, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(codesandbox.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -70,6 +70,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.buzzsprout.com/231452?iframe=true', 'https://www.buzzsprout.com/231452'],
+  [
+    'https://www.buzzsprout.com/1735722/8166676?iframe=true',
+    'https://www.buzzsprout.com/1735722/episodes/8166676',
+  ],
+  [
+    'https://www.buzzsprout.com/231452?iframe=true&tags=interview',
+    'https://www.buzzsprout.com/231452',
+  ],
+  [
+    'https://www.buzzsprout.com/1735722/8166676-some-slug?iframe=true',
+    'https://www.buzzsprout.com/1735722/episodes/8166676',
+  ],
+]
+
 describe('buzzsprout', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(buzzsprout, [value, key, params], false)
@@ -117,5 +133,9 @@ describe('buzzsprout', () => {
     }
 
     expect(buzzsprout.buildUrl('episode', value)).toBeUndefined()
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(buzzsprout.getPageUrl(value)).toBe(expected)
   })
 })

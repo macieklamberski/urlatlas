@@ -81,6 +81,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.bsky.app/embed/did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3kq7aeuwbg42k',
+    'https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3kq7aeuwbg42k',
+  ],
+]
+
 describe('bluesky', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(bluesky, [value, key, params], false)
@@ -103,6 +110,10 @@ describe('bluesky', () => {
       'https://embed.bsky.app/embed/did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3kgaz2bsxbs2y'
 
     expect(bluesky.buildUrl('post', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(bluesky.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

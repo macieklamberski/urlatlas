@@ -4,7 +4,7 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { anyflip } from './anyflip.js'
 
 const embedCases: Array<EmbedCase> = [
-  ['https://anyflip.com/ndfrh/mjnh/', 'book', { user: 'ndfrh', book: 'mjnh' }],
+  ['https://anyflip.com/ndfrh/mjnh', 'book', { user: 'ndfrh', book: 'mjnh' }],
   ['https://online.anyflip.com/zruyy/qaan/index.html', 'book', { user: 'zruyy', book: 'qaan' }],
   [
     'https://online.anyflip.com/zruyy/qaan/index.html#p=5',
@@ -35,7 +35,7 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
-  ['https://anyflip.com/czzqm/wtbp', 'book', { user: 'czzqm', book: 'wtbp' }],
+  ['https://anyflip.com/czzqm/wtbp/', 'book', { user: 'czzqm', book: 'wtbp' }],
   ['https://online.anyflip.com/zruyy/qaan', 'book', { user: 'zruyy', book: 'qaan' }],
   ['https://online.anyflip.com/zruyy/qaan/INDEX.HTML', 'book', { user: 'zruyy', book: 'qaan' }],
 ]
@@ -49,7 +49,7 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
-  ['https://anyflip.com/ndfrh/mjnh/', 'https://online.anyflip.com/ndfrh/mjnh/index.html'],
+  ['https://anyflip.com/ndfrh/mjnh', 'https://online.anyflip.com/ndfrh/mjnh/index.html'],
   [
     'http://online.anyflip.com/zruyy/qaan/index.html',
     'https://online.anyflip.com/zruyy/qaan/index.html',
@@ -73,8 +73,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
-  ['https://anyflip.com/czzqm/wtbp', 'https://online.anyflip.com/czzqm/wtbp/index.html'],
+  ['https://anyflip.com/czzqm/wtbp/', 'https://online.anyflip.com/czzqm/wtbp/index.html'],
   ['https://online.anyflip.com/vkip/uwqv', 'https://online.anyflip.com/vkip/uwqv/index.html'],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://online.anyflip.com/zruyy/qaan/index.html', 'https://anyflip.com/zruyy/qaan'],
+  ['https://online.anyflip.com/zruyy/qaan/index.html#p=3', 'https://anyflip.com/zruyy/qaan'],
 ]
 
 describe('anyflip', () => {
@@ -88,6 +93,10 @@ describe('anyflip', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(anyflip, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(anyflip.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

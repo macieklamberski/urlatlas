@@ -43,6 +43,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.dvidshub.net/VIDEO/EMBED/549765', 'https://www.dvidshub.net/video/embed/549765'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.dvidshub.net/video/embed/549765', 'https://www.dvidshub.net/video/549765'],
+]
+
 describe('dvids', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(dvids, [value, key, params], false)
@@ -61,6 +65,10 @@ describe('dvids', () => {
     const expected = 'https://www.dvidshub.net/video/embed/549765'
 
     expect(dvids.buildUrl('video', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(dvids.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

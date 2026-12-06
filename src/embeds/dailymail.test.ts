@@ -58,6 +58,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.dailymail.co.uk/embed/video/1763642.html',
+    'https://www.dailymail.co.uk/video/video-1763642.html',
+  ],
+  [
+    'https://www.dailymail.com/embed/video/2685575.html',
+    'https://www.dailymail.com/video/video-2685575.html',
+  ],
+]
+
 describe('dailymail', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(dailymail, [value, key, params], false)
@@ -76,6 +87,10 @@ describe('dailymail', () => {
     const expected = 'https://www.dailymail.co.uk/embed/video/1763642.html'
 
     expect(dailymail.buildUrl('video', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(dailymail.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

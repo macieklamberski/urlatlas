@@ -52,6 +52,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
+    'https://music.apple.com/us/album/thriller/1440857781?i=1440857785',
+  ],
+  [
+    'https://embed.music.apple.com/us/album/1440857781',
+    'https://music.apple.com/us/album/1440857781',
+  ],
+  [
+    'https://embed.music.apple.com/album/thriller/1440857781',
+    'https://music.apple.com/album/thriller/1440857781',
+  ],
+  ['https://embed.music.apple.com/album/1440857781', 'https://music.apple.com/album/1440857781'],
+]
+
 describe('appleMusic', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(appleMusic, [value, key, params], false)
@@ -63,5 +79,9 @@ describe('appleMusic', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(appleMusic, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(appleMusic.getPageUrl(value)).toBe(expected)
   })
 })

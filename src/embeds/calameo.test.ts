@@ -107,6 +107,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://v.calameo.com/?bkcode=0077756511c9c6e552299',
+    'https://www.calameo.com/books/0077756511c9c6e552299',
+  ],
+  [
+    'https://v.calameo.com/library/?type=account&id=6112630&rows=5',
+    'https://www.calameo.com/accounts/6112630',
+  ],
+]
+
 describe('calameo', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(calameo, [value, key, params], false)
@@ -118,6 +129,10 @@ describe('calameo', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(calameo, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(calameo.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

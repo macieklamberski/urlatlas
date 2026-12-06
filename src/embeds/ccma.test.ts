@@ -94,6 +94,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://www.ccma.cat/audio/embed/859074', 'https://www.3cat.cat/3cat/audio/859074/embed/'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.3cat.cat/3cat/video/6381486/embed/', 'https://www.ccma.cat/video/6381486/'],
+]
+
 describe('ccma', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ccma, [value, key, params], false)
@@ -119,6 +123,10 @@ describe('ccma', () => {
     const expected = 'https://www.3cat.cat/3cat/audio/859074/embed/'
 
     expect(ccma.buildUrl('audio', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ccma.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

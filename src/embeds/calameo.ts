@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The apex and the language hosts, as `fr.`, answer 302 onto `www`.
 const pageHosts = { subdomain: ['calameo.com'] }
@@ -15,7 +15,7 @@ const bookQuery = '{&page,authid,langid}'
 // with the token. The library widget shows an account's books in `rows` shelves, and the
 // account's page names the same account. The library answers 301 without its trailing slash, onto
 // a URL that serves nothing.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'book',
     main: `https://v.calameo.com/?bkcode={code}${bookQuery}`,
@@ -26,11 +26,13 @@ const embeds = urlRows([
       '{scheme}://{host}/books/{code}',
       '{scheme}://{host}/read/{code}',
     ],
+    page: 'https://www.calameo.com/books/{code}',
   },
   {
     key: 'library',
     main: 'https://v.calameo.com/library/?type=account&id={account}{&rows}',
     aliases: ['{scheme}://{host}/accounts/{account}'],
+    page: 'https://www.calameo.com/accounts/{account}',
   },
 ])
 
@@ -42,4 +44,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const calameo = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const calameo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
