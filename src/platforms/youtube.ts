@@ -173,7 +173,7 @@ const playerHosts = {
 }
 
 // A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens. A
-// Flash playlist ID is a PL list without its prefix, and stops at the `&` that glues on its options.
+// Flash playlist ID is a PL list without its prefix, and ends at the `&` that glues on options.
 const playerChecks = {
   videoId: /^[\w-]{11}$/,
   channelId: channelIdRegex,
