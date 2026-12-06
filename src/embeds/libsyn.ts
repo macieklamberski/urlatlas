@@ -24,12 +24,18 @@ const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://play.libsyn.com/embed/episode/id/{id}/',
-    aliases: ['{scheme}://{host}/embed/episode/id/{id}{/options*}'],
+    aliases: [
+      '{scheme}://{host}/embed/episode/id/{id}/',
+      '{scheme}://{host}/embed/episode/id/{id}{/options*}',
+    ],
   },
   {
     key: 'destination',
     main: 'https://play.libsyn.com/embed/destination/id/{id}/',
-    aliases: ['{scheme}://{host}/embed/destination/id/{id}{/options*}'],
+    aliases: [
+      '{scheme}://{host}/embed/destination/id/{id}/',
+      '{scheme}://{host}/embed/destination/id/{id}{/options*}',
+    ],
   },
 ])
 
