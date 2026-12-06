@@ -83,6 +83,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://open.firstory.fm/embed/story/cmm2q46gw0o4d01y9g95lctm9',
+    'https://open.firstory.fm/story/cmm2q46gw0o4d01y9g95lctm9',
+  ],
+]
+
 describe('firstory', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(firstory, [value, key, params], false)
@@ -94,6 +101,10 @@ describe('firstory', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(firstory, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(firstory.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

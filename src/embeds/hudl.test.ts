@@ -97,6 +97,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.hudl.com/embed/video/3/6929219/5858bdefff0d1a25e4a19c68',
+    'https://www.hudl.com/video/3/6929219/5858bdefff0d1a25e4a19c68',
+  ],
+  [
+    'https://www.hudl.com/embed/video/58407c8402b1c80ee42b7112',
+    'https://www.hudl.com/video/58407c8402b1c80ee42b7112',
+  ],
+]
+
 describe('hudl', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(hudl, [value, key, params], false)
@@ -108,6 +119,10 @@ describe('hudl', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(hudl, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(hudl.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a video', () => {

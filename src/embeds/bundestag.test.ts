@@ -66,6 +66,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://webtv.bundestag.de/pservices/player/embed/nokey?e=bt-od&ep=69&a=144277506&c=7657467',
+    'https://dbtg.tv/cvid/7657467',
+  ],
+]
+
 describe('bundestag', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(bundestag, [value, key, params], false)
@@ -85,6 +92,10 @@ describe('bundestag', () => {
       'https://webtv.bundestag.de/pservices/player/embed/nokey?e=bt-od&ep=69&a=144277506&c=7657467'
 
     expect(bundestag.buildUrl('video', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(bundestag.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -55,6 +55,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://6abc.com/videoClip/4708646/', 'https://6abc.com/video/embed?pid=4708646'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://abc7.com/video/embed?pid=5740386', 'https://abc7.com/videoClip/5740386/'],
+]
+
 describe('abcotv', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(abcotv, [value, key, params], false)
@@ -66,6 +70,10 @@ describe('abcotv', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(abcotv, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(abcotv.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

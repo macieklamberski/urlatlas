@@ -89,6 +89,23 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://widget.deezer.com/widget/dark/track/3135556', 'https://www.deezer.com/track/3135556'],
+  ['https://widget.deezer.com/widget/light/album/75337', 'https://www.deezer.com/album/75337'],
+  [
+    'https://widget.deezer.com/widget/purple/playlist/57888101',
+    'https://www.deezer.com/playlist/57888101',
+  ],
+  [
+    'https://www.deezer.com/plugins/player?type=episodes&id=526673645',
+    'https://www.deezer.com/episode/526673645',
+  ],
+  [
+    'https://www.deezer.com/plugins/player?type=podcast&id=32049',
+    'https://www.deezer.com/show/32049',
+  ],
+]
+
 describe('deezer', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(deezer, [value, key, params], false)
@@ -100,6 +117,10 @@ describe('deezer', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(deezer, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(deezer.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -1,10 +1,10 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The embed route is the frame the embed dialog writes. The GIF's page and its file on
 // i.imgflip.com name the same GIF. The frame answers 301 from www and from a trailing slash, and
 // 404 to its route word in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'gif',
     main: 'https://imgflip.com/embed/{id}',
@@ -13,6 +13,7 @@ const embeds = urlRows([
       '{scheme}://imgflip.com/gif/{id}',
       '{scheme}://i.imgflip.com/{id}.gif',
     ],
+    page: 'https://imgflip.com/gif/{id}',
   },
 ])
 
@@ -22,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const imgflip = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const imgflip = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

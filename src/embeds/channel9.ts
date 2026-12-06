@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // Microsoft Learn took over Channel 9's videos, and `docs.microsoft.com` answers 301 onto
 // `learn.microsoft.com` with the path kept.
@@ -12,7 +12,7 @@ const checks = { locale: isLocaleOrRegion }
 // page the theme serves. Channel 9 answers 301 from its show, blog and series players onto
 // Learn's `/shows/{show}/{episode}/player`, which answers through `aka.ms` onto the same frame.
 // An episode's page names the same video, and the older `video-embed.html` page still serves.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://learn-video.azurefd.net/vod/player?show={show}&ep={episode}',
@@ -31,6 +31,7 @@ const embeds = urlRows([
       'https://channel9.msdn.com/blogs/{show}/{episode}',
       'https://channel9.msdn.com/series/{show}/{episode}',
     ],
+    page: 'https://learn.microsoft.com/shows/{show}/{episode}',
   },
   // Channel 9 answers 301 from an event session's player onto Learn's
   // `/events/{event}/{edition}/{session}/player`, which answers through `aka.ms` onto the
@@ -57,4 +58,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const channel9 = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const channel9 = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A heading id, which `#heading=` and the bare fragment both carry.
 const headingRegex = /^h\.\w+$/
@@ -13,7 +13,7 @@ const checks = { heading: headingRegex }
 // the tab that shows. A Workspace prefix, `/a/{domain}/`, and an account prefix, `/u/{n}/`, only
 // pick the sign-in. The server matches route words in lowercase only and answers 404 from a
 // trailing slash on `/preview`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'published',
     main: 'https://docs.google.com/document/d/e/{token}/pub{?embedded}#{heading}',
@@ -21,6 +21,7 @@ const embeds = urlRows([
       'https://docs.google.com/document/d/e/{token}/pub{?embedded}#heading={heading}',
       'https://docs.google.com/a/{workspace}/document/d/e/{token}/pub{?embedded}#heading={heading}',
     ],
+    page: 'https://docs.google.com/document/d/e/{token}/pub',
   },
   {
     key: 'published',
@@ -29,6 +30,7 @@ const embeds = urlRows([
       'https://docs.google.com/document/d/{docId}/pub{?embedded}#heading={heading}',
       'https://docs.google.com/a/{workspace}/document/d/{docId}/pub{?embedded}#heading={heading}',
     ],
+    page: 'https://docs.google.com/document/d/{docId}/pub',
   },
   {
     key: 'published',
@@ -37,6 +39,7 @@ const embeds = urlRows([
       'https://docs.google.com/a/{workspace}/document/d/e/{token}/pub{?embedded}',
       'https://docs.google.com/document/u/{account}/d/e/{token}/pub{?embedded}',
     ],
+    page: 'https://docs.google.com/document/d/e/{token}/pub',
   },
   {
     key: 'published',
@@ -46,6 +49,7 @@ const embeds = urlRows([
       'https://docs.google.com/document/u/{account}/d/{docId}/pub{?embedded}',
       'https://docs.google.com/document/pub?id={docId}{&embedded}',
     ],
+    page: 'https://docs.google.com/document/d/{docId}/pub',
   },
   {
     key: 'document',
@@ -63,6 +67,7 @@ const embeds = urlRows([
       'https://docs.google.com/document/u/{account}/d/{docId}/{?tab}',
       'https://docs.google.com/document/u/{account}/d/{docId}{?tab}',
     ],
+    page: 'https://docs.google.com/document/d/{docId}/edit',
   },
 ])
 
@@ -74,4 +79,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const googledocs = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const googledocs = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

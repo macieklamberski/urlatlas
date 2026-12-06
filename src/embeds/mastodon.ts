@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { wordDotOrHyphenRegex } from '../utils/urls.js'
 
 // A status ID is a number of six or more digits. The floor is the whole guard, since an instance
@@ -13,15 +13,15 @@ const checks = { user: wordDotOrHyphenRegex, id: statusIdRegex }
 // spelling, `/users/{user}/statuses/{id}`, plays the same status, and the status page, which
 // refuses framing, names it. The embed answers the same page from a trailing slash and 404 to its
 // route word in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'status',
     main: 'https://{host}/@{user}/{id}/embed',
     aliases: [
-      '{scheme}://{host}/@{user}/{id}',
       '{scheme}://{host}/users/{user}/statuses/{id}/embed',
       '{scheme}://{host}/users/{user}/statuses/{id}',
     ],
+    page: '{scheme}://{host}/@{user}/{id}',
   },
 ])
 
@@ -32,4 +32,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const mastodon = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const mastodon = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

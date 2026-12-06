@@ -1,24 +1,29 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The viewer frames a design on `/view?embed` and a video design on `/watch?embed`, and answers a
 // login redirect for a share token that does not match the design. The design's page refuses
 // framing. Older snippets leave the share token out.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'design',
     main: 'https://www.canva.com/design/{designId}/{token}/view?embed',
-    aliases: ['https://www.canva.com/design/{designId}/{token}/view'],
+    page: 'https://www.canva.com/design/{designId}/{token}/view',
   },
   {
     key: 'design',
     main: 'https://www.canva.com/design/{designId}/view?embed',
-    aliases: ['https://www.canva.com/design/{designId}/view'],
+    page: 'https://www.canva.com/design/{designId}/view',
   },
   {
     key: 'video',
     main: 'https://www.canva.com/design/{designId}/{token}/watch?embed',
-    aliases: ['https://www.canva.com/design/{designId}/{token}/watch'],
+    page: 'https://www.canva.com/design/{designId}/{token}/watch',
+  },
+  {
+    key: 'video',
+    main: 'https://www.canva.com/design/{designId}/watch?embed',
+    page: 'https://www.canva.com/design/{designId}/watch',
   },
 ])
 
@@ -29,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const canva = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const canva = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

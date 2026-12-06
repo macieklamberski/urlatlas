@@ -108,6 +108,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd/embed',
+    'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd',
+  ],
+  [
+    'https://art19.com/shows/broadcast-dialogue/embed',
+    'https://art19.com/shows/broadcast-dialogue',
+  ],
+]
+
 describe('art19', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(art19, [value, key, params], false)
@@ -119,6 +130,10 @@ describe('art19', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(art19, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(art19.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

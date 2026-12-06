@@ -102,6 +102,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7493943835853750272',
+    'https://www.linkedin.com/feed/update/urn:li:activity:7493943835853750272',
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:6626097641602281472',
+    'https://www.linkedin.com/feed/update/urn:li:share:6626097641602281472',
+  ],
+]
+
 describe('linkedin', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(linkedin, [value, key, params], false)
@@ -113,6 +124,10 @@ describe('linkedin', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(linkedin, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(linkedin.getPageUrl(value)).toBe(expected)
   })
 
   it.todo('should read a share page as the frame of its activity', () => {

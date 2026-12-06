@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex, language: isLocaleOrRegion }
@@ -12,7 +12,7 @@ const checks = { id: digitsRegex, language: isLocaleOrRegion }
 // onto the plugin player. The Flash players answer 404 today, and old posts still carry them: three
 // name a track through `idSong`, and two a playlist through `path` or `pid`. An artist's widget
 // shows nothing, so no row names one.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'track',
     main: 'https://widget.deezer.com/widget/dark/track/{id}',
@@ -26,6 +26,7 @@ const embeds = urlRows([
       'https://www.deezer.com/embedded/small-widget.swf?idSong={id}',
       'https://www.deezer.com/swf/singlePlayer.swf?idSong={id}',
     ],
+    page: 'https://www.deezer.com/track/{id}',
   },
   {
     key: 'album',
@@ -35,6 +36,7 @@ const embeds = urlRows([
       'https://www.deezer.com/plugins/player?type=album&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=album&id={id}',
     ],
+    page: 'https://www.deezer.com/album/{id}',
   },
   {
     key: 'playlist',
@@ -46,6 +48,7 @@ const embeds = urlRows([
       'https://www.deezer.com/embedded/widget.swf?path={id}',
       'https://www.deezer.com/embed/player?pid={id}',
     ],
+    page: 'https://www.deezer.com/playlist/{id}',
   },
   {
     key: 'episode',
@@ -57,6 +60,7 @@ const embeds = urlRows([
       'https://www.deezer.com/plugins/player?type=episodes&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=episodes&id={id}',
     ],
+    page: 'https://www.deezer.com/episode/{id}',
   },
   {
     key: 'show',
@@ -68,6 +72,7 @@ const embeds = urlRows([
       'https://www.deezer.com/plugins/player?type=podcast&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=podcast&id={id}',
     ],
+    page: 'https://www.deezer.com/show/{id}',
   },
 ])
 
@@ -78,4 +83,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const deezer = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const deezer = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

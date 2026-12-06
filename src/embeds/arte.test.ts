@@ -122,6 +122,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://arte.tv/embeds/es/051485-024-A/', 'https://www.arte.tv/embeds/es/051485-024-A'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.arte.tv/embeds/ro/057471-000-A', 'https://www.arte.tv/ro/videos/057471-000-A/'],
+]
+
 describe('arte', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(arte, [value, key, params], false)
@@ -143,6 +147,10 @@ describe('arte', () => {
     const expected = 'https://www.arte.tv/embeds/de/124030-000-A'
 
     expect(arte.buildUrl('program', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(arte.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
