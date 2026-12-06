@@ -176,13 +176,12 @@ describe('jwplayer', () => {
       expect(jwplayer.readUrl(value, options)).toBeUndefined()
     })
 
-    it('should build the player of the media the frame names', () => {
+    it('should write the player of the media the frame names as its main URL', () => {
       const value =
         'https://www.example.com/res/scraper/embed/?jwplayer_video_url=https%3A%2F%2Fcontent.jwplatform.com%2Fplayers%2FRYJX6dJj-4mfZ1NcF.js'
-      const values = jwplayer.readUrl(value, options)?.values ?? {}
       const expected = 'https://cdn.jwplayer.com/players/RYJX6dJj-4mfZ1NcF.html'
 
-      expect(jwplayer.buildUrl('media', values)).toBe(expected)
+      expect(jwplayer.getMainUrl(value, options)).toBe(expected)
     })
 
     it('should not read the frame off any host', () => {

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, versionRegex, wordRegex } from '../utils/urls.js'
 
 // A post's status page also answers on the mobile host.
@@ -14,7 +14,7 @@ const checks = { id: digitsRegex, handle: wordRegex, version: versionRegex }
 // they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
 // a photo or video view behind it, as `/photo/1`, to the post. RebelMouse frames a post on its
 // publisher's own site by `id` alone, and nothing in that host names X, so it reads on any host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'post',
     main: 'https://platform.twitter.com/embed/Tweet.html?id={id}',
@@ -44,4 +44,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const x = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const x = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
