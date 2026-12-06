@@ -159,13 +159,16 @@ const refusedEmbedValues: Array<string> = [
   'https://www.flickr.com/apps/video/stewart.swf?v=71377',
   'https://www.flickr.com/gp/klizana/817M8cnW6u',
   'https://example.com/photos/_/54200280448/player/',
-  'https://www.flickr.com/photos/e-governance/',
   'https://www.flickr.com/photos/48340645@N05/favorites',
   'https://www.flickr.com/groups/streetphotography/pool/',
   'https://www.flickr.com/photos/199551882@N05/galleries/72157724600586866x',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.flickr.com/photos/e-governance/',
+    'https://www.flickr.com/photos/e-governance/player',
+  ],
   [
     'https://flickr.com/photos/_/54200280448/player/',
     'https://www.flickr.com/photos/_/54200280448/player/',
@@ -230,6 +233,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.flickr.com/photos/e-governance/player',
+    'https://www.flickr.com/photos/e-governance/',
+  ],
   [
     'https://www.flickr.com/photos/flickr/54200280448/player/',
     'https://www.flickr.com/photos/flickr/54200280448/',
