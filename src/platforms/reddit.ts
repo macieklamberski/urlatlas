@@ -41,7 +41,11 @@ const feeds = feedRows([
     ],
   },
   // Removal candidate: a feed of the reader's own search.
-  { key: 'search', main: 'https://www.reddit.com/search.rss?q={query}' },
+  {
+    key: 'search',
+    main: 'https://www.reddit.com/search.rss?q={query}',
+    aliases: ['{scheme}://{host}/search.rss?q={query}'],
+  },
   {
     key: 'wiki',
     main: 'https://www.reddit.com/r/{subreddit}/wiki/index.rss',
@@ -92,6 +96,7 @@ const feeds = feedRows([
   {
     key: 'subreddit',
     main: 'https://www.reddit.com/r/{subreddit}/{sort}/.rss?t={timeframe}',
+    aliases: ['{scheme}://{host}/r/{subreddit}/{sort}/.rss?t={timeframe}'],
   },
   // Removal candidate: a feed of one setting the reader picks.
   {
@@ -119,10 +124,18 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/domain/{domain}/.rss'],
   },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'posts', main: 'https://www.reddit.com/{sort}/.rss?t={timeframe}' },
+  {
+    key: 'posts',
+    main: 'https://www.reddit.com/{sort}/.rss?t={timeframe}',
+    aliases: ['{scheme}://{host}/{sort}/.rss?t={timeframe}'],
+  },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'posts', main: 'https://www.reddit.com/{sort}/.rss' },
-  { key: 'posts', main: 'https://www.reddit.com/.rss' },
+  {
+    key: 'posts',
+    main: 'https://www.reddit.com/{sort}/.rss',
+    aliases: ['{scheme}://{host}/{sort}/.rss'],
+  },
+  { key: 'posts', main: 'https://www.reddit.com/.rss', aliases: ['{scheme}://{host}/.rss'] },
 ])
 
 // A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.

@@ -30,7 +30,10 @@ const embeds = urlRows([
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{name}:{claimId}',
-    aliases: ['{scheme}://{host}/$/embed/{name}/{claimId}'],
+    aliases: [
+      '{scheme}://{host}/$/embed/{name}:{claimId}',
+      '{scheme}://{host}/$/embed/{name}/{claimId}',
+    ],
   },
   {
     key: 'video',

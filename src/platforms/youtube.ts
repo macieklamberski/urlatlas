@@ -243,6 +243,7 @@ const embeds = urlRows([
   {
     key: 'uploads',
     main: 'https://www.youtube.com/embed?listType=user_uploads&list={user}',
+    aliases: ['{scheme}://{host}/embed?listType=user_uploads&list={user}'],
   },
   {
     key: 'playlist',
