@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
 const feedClaimUrls = [
@@ -40,8 +40,24 @@ const pageCases: Array<PageCase> = [
     'show',
     { show: 'example' },
   ],
+  ['https://podcasters.spotify.com/pod/show/example', 'show', { show: 'example' }],
+  ['https://podcasters.spotify.com/pod/profile/example', 'show', { show: 'example' }],
+  ['https://anchor.fm/example', 'show', { show: 'example' }],
+  ['https://anchor.fm/example/episodes/Episode-e2abcde', 'show', { show: 'example' }],
   ['https://anchor.fm/s/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
   ['https://anchor.fm/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
+]
+
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://anchor.fm/example', 'https://creators.spotify.com/pod/show/example'],
+  [
+    'https://podcasters.spotify.com/pod/show/example',
+    'https://creators.spotify.com/pod/show/example',
+  ],
+  [
+    'https://podcasters.spotify.com/pod/profile/example',
+    'https://creators.spotify.com/pod/show/example',
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -50,6 +66,8 @@ const edgePageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = [
   'https://creators.spotify.com/',
+  'https://podcasters.spotify.com/',
+  'https://anchor.fm/',
   'https://example.com/pod/show/example',
   'https://creators.spotify.com/pod/profile/',
   'https://creators.spotify.com/pod/dashboard',
@@ -167,6 +185,16 @@ describe('spotifyForCreators', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(spotifyForCreators.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(pageMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(spotifyForCreators.pages, [value, expected], false)
+    })
+
+    it('should own the retired podcasters.spotify.com host', () => {
+      const value = 'https://podcasters.spotify.com/pod/show/example'
+
+      expect(spotifyForCreators.isOwnHost(value)).toBe(true)
     })
 
     it('should read a capitalized route word as a lenient match', () => {
