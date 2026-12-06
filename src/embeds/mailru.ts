@@ -1,19 +1,17 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-import { digitsRegex, wordDotOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { digitsRegex, signedDigitsRegex, wordDotOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 // img.mail.ru served the Flash player, and the imgsmail.ru asset hosts answer 301 onto it.
 const flashHosts = { exact: ['img.mail.ru'], subdomain: ['imgsmail.ru'] }
 
-// A video id of the id player is digits, some with a minus in front.
-const videoIdRegex = /^-?\d+$/
 // The Flash player's `par` named its video on video.mail.ru or content.video.mail.ru.
 const parOriginRegex = /^https?:\/\/(?:content\.)?video\.mail\.ru$/
 
 // A video is named by its owner's type and name, an album and a counter. A name holds a dot, as an
 // email domain, and an album a dot or a hyphen.
 const checks = {
-  videoId: videoIdRegex,
+  videoId: signedDigitsRegex, // A video id of the id player is digits, some with a minus in front
   type: wordRegex,
   user: wordDotOrHyphenRegex,
   album: wordDotOrHyphenRegex,

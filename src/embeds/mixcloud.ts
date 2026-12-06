@@ -1,13 +1,12 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-
-// A show is an account and a slug, each one segment of the path `feed` holds.
-const segmentRegex = /^[^/]+$/
+import { slashlessRegex } from '../utils/urls.js'
 
 // The widget's own route, `/widget/iframe/`, is the player and names no account.
 const userRegex = /^(?!widget$)[^/]+$/i
 
-const checks = { user: userRegex, slug: segmentRegex }
+// A show is an account and a slug, each one segment of the path `feed` holds.
+const checks = { user: userRegex, slug: slashlessRegex }
 
 // The widget names a show by its path or by its whole page URL in `feed`, and the retired Flash
 // loader by the page URL. www answers 301 onto the widget host player-widget.mixcloud.com.

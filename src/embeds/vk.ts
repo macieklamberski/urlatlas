@@ -1,15 +1,13 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, signedDigitsRegex } from '../utils/urls.js'
 
 // `vkontakte.ru` answers 301 onto `vk.ru` on the same path, and `vk.com` serves the same players
 // and widgets. `vkvideo.ru` serves the players and sends a widget to a login page.
 const embedHosts = { exact: ['vk.com', 'vk.ru', 'vkontakte.ru', 'vkvideo.ru'] }
 
 // An owner id is digits, negative for a community, and splits a page path from its video id.
-const ownerIdRegex = /^-?\d+$/
-
-const checks = { oid: ownerIdRegex, id: digitsRegex }
+const checks = { oid: signedDigitsRegex, id: digitsRegex }
 
 // The player keeps the hash that unlocks a privately shared video and the start position. The
 // retired `video_embed` refuses framing and serves no player, and a video's page plays on the
