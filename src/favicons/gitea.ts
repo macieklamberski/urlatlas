@@ -6,4 +6,4 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://{host}{/base*}/user/avatar/{owner}/512' },
 ])
 
-export const gitea = /* @__PURE__ */ defineFaviconUrls('gitea', favicons, { hosts })
+export const gitea = defineFaviconUrls('gitea', favicons, { hosts })

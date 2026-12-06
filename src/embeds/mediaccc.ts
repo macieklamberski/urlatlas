@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const mediaccc = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const mediaccc = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Every language host of slideshare.net, as `de.` and `fr.`, serves the same routes.
@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const slideshare = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const slideshare = defineTable(embeds, embedOptions)

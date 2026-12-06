@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { version: digitsRegex }
@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const datawrapper = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const datawrapper = defineTable(embeds, embedOptions)

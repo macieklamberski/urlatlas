@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const symbaloo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const symbaloo = defineEmbedUrls(embeds, embedOptions)

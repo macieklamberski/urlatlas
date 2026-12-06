@@ -310,7 +310,7 @@ const embedOptions = {
   },
 }
 
-const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+const embedTable = defineEmbedUrls(embeds, embedOptions)
 
 // The Flash playlist row reads `/p/{flashList}`, and the playlist it names is the PL list of the
 // same ID, so its main URL is the playlist row's. Only the playlist row writes `videoseries`, so an

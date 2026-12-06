@@ -16,4 +16,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const steam = /* @__PURE__ */ defineFaviconUrls('steam', favicons)
+export const steam = defineFaviconUrls('steam', favicons)

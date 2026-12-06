@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The widget routes serve on the widget host and on the host of the retired Flash frame.
 const widgetHosts = { exact: ['cdn.flipsnack.com', 'files.flipsnack.com'] }
@@ -32,4 +32,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const flipsnack = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const flipsnack = defineTable(embeds, embedOptions)

@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const pastebin = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const pastebin = defineEmbedUrls(embeds, embedOptions)

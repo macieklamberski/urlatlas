@@ -23,4 +23,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const flickr = /* @__PURE__ */ defineFaviconUrls('flickr', favicons, { hosts, checks })
+export const flickr = defineFaviconUrls('flickr', favicons, { hosts, checks })

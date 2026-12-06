@@ -16,4 +16,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const lemmy = /* @__PURE__ */ defineFaviconUrls('lemmy', favicons)
+export const lemmy = defineFaviconUrls('lemmy', favicons)

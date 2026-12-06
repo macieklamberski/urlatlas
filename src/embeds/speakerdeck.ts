@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Speaker Deck serves files on its own host, and no deck id holds a dot.
@@ -25,4 +25,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const speakerdeck = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const speakerdeck = defineTable(embeds, embedOptions)

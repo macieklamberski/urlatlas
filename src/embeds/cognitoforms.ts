@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // `services.` is the older embed host and serves the same forms, and the apex answers 301 onto
 // `www.`.
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const cognitoforms = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const cognitoforms = defineTable(embeds, embedOptions)

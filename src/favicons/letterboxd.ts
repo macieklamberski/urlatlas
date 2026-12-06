@@ -13,4 +13,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const letterboxd = /* @__PURE__ */ defineFaviconUrls('letterboxd', favicons)
+export const letterboxd = defineFaviconUrls('letterboxd', favicons)

@@ -15,4 +15,4 @@ const embeds = embedRows([
 
 const embedOptions = { isQueryKept: false }
 
-export const helloasso = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const helloasso = defineEmbedUrls(embeds, embedOptions)

@@ -100,4 +100,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const arcgis = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const arcgis = defineEmbedUrls(embeds, embedOptions)

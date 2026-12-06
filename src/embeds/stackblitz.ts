@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const stackblitz = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const stackblitz = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The trailer player is `player.allocine.fr/{cmedia}.html`, the embed the video page names. The
 // blog player, `iblogvision.aspx?cmedia={cmedia}`, and the retired Flash player,
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const allocine = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const allocine = defineTable(embeds, embedOptions)

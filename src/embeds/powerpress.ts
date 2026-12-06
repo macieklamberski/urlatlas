@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // PowerPress, Blubrry's WordPress plugin, frames an episode from the publisher's own site, in the
 // site's folder, by its post id and feed slug. `powerpress_player` picks nothing: the frame plays
@@ -14,4 +14,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const powerpress = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const powerpress = defineTable(embeds, embedOptions)

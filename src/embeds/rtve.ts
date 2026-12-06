@@ -48,4 +48,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const rtve = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const rtve = defineEmbedUrls(embeds, embedOptions)

@@ -12,4 +12,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const pixelfed = /* @__PURE__ */ defineFaviconUrls('pixelfed', favicons)
+export const pixelfed = defineFaviconUrls('pixelfed', favicons)

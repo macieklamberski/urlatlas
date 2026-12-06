@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A podcast and an episode are named by numeric ids. `episode_id=latest` plays the podcast alone.
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const podomatic = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const podomatic = defineTable(embeds, embedOptions)

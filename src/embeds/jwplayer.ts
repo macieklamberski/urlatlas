@@ -52,4 +52,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const jwplayer = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const jwplayer = defineEmbedUrls(embeds, embedOptions)

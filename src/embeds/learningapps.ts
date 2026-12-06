@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const learningapps = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const learningapps = defineEmbedUrls(embeds, embedOptions)

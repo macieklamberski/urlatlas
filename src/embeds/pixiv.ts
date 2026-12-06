@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true },
 }
 
-export const pixiv = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const pixiv = defineEmbedUrls(embeds, embedOptions)

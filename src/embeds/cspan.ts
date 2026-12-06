@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true },
 }
 
-export const cspan = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const cspan = defineEmbedUrls(embeds, embedOptions)

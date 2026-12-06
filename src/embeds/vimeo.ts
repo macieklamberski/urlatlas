@@ -94,4 +94,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const vimeo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const vimeo = defineEmbedUrls(embeds, embedOptions)

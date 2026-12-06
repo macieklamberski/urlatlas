@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // A file lives in one data centre, and only that centre's public domain serves it. The app host
 // `workdrive.zoho.com` answers 302 from `/embed/{fileId}` to `workdrive.zohoexternal.com`, and
@@ -47,4 +47,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const zohoworkdrive = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const zohoworkdrive = defineTable(embeds, embedOptions)

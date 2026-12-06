@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The SaaS hosts serve every partner's player, and `cdnsecakmi` answers 302 to the same frame as
 // `cdnapisec`. The Canadian API host `api.ca.kaltura.com` serves its own partners only, so its
@@ -116,4 +116,4 @@ const embedOptions = {
   },
 }
 
-export const kaltura = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const kaltura = defineTable(embeds, embedOptions)

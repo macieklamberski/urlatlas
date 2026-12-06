@@ -118,4 +118,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const srgplay = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const srgplay = defineEmbedUrls(embeds, embedOptions)

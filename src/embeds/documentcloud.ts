@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 // A document is its numeric id and its slug. The slug holds no dot, so a file behind the document's
@@ -69,4 +69,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, trailingSlash: true },
 }
 
-export const documentcloud = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const documentcloud = defineTable(embeds, embedOptions)

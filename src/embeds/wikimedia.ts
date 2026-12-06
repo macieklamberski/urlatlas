@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, textCase: true },
 }
 
-export const wikimedia = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const wikimedia = defineEmbedUrls(embeds, embedOptions)

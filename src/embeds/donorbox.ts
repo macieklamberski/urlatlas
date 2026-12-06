@@ -25,4 +25,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const donorbox = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const donorbox = defineEmbedUrls(embeds, embedOptions)

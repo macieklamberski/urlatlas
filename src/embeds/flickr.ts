@@ -104,4 +104,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const flickr = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const flickr = defineEmbedUrls(embeds, embedOptions)

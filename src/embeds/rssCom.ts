@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const rssCom = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const rssCom = defineEmbedUrls(embeds, embedOptions)

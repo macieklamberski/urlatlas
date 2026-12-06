@@ -64,4 +64,4 @@ const embedOptions = {
   lenient: { hostWww: true, slashRun: true, textCase: true, trailingSlash: true },
 }
 
-export const internetArchive = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const internetArchive = defineEmbedUrls(embeds, embedOptions)

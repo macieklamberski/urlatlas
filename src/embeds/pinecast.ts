@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player answers 404 for its route word in capitals and 301 from a trailing slash, so the
 // main URL writes the route in lowercase with no slash.
@@ -10,4 +10,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const pinecast = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const pinecast = defineTable(embeds, embedOptions)

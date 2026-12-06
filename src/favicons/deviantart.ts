@@ -26,9 +26,6 @@ const getAvatarValues = (values: UrlValues): UrlValues => {
   return { ...values, username, first: username[0], second: username[1] }
 }
 
-export const deviantart = /* @__PURE__ */ withFaviconBuildHooks(
-  defineFaviconUrls('deviantart', favicons),
-  {
-    values: getAvatarValues,
-  },
-)
+export const deviantart = withFaviconBuildHooks(defineFaviconUrls('deviantart', favicons), {
+  values: getAvatarValues,
+})

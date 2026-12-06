@@ -82,4 +82,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const reddit = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const reddit = defineEmbedUrls(embeds, embedOptions)

@@ -1,7 +1,7 @@
 import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
-import { defineTable } from 'urlmason'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
 
 // The mobile host and www answer 301 onto imgur.com. `i.imgur.com` serves files and names a post
@@ -61,8 +61,8 @@ const helperEmbeds = urlRows([
   { key: 'helper', main: 'https://s9e.github.io/iframe/2/imgur.min.html#{+path}' },
 ])
 
-const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
-const helperTable = /* @__PURE__ */ defineTable(helperEmbeds, {})
+const embedTable = defineEmbedUrls(embeds, embedOptions)
+const helperTable = defineTable(helperEmbeds, {})
 
 const unwrapHelperUrl = (url: string): string => {
   const path = helperTable.readUrl(url)?.values.path

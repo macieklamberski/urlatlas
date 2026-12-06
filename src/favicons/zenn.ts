@@ -13,4 +13,4 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://zenn.dev/images{/path*}' },
 ])
 
-export const zenn = /* @__PURE__ */ defineFaviconUrls('zenn', favicons)
+export const zenn = defineFaviconUrls('zenn', favicons)

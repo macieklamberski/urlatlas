@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // Each store serves the card on its own reader host, `{verb}.amazon.{store tld}`, as
 // `read.amazon.co.uk` or `lesen.amazon.de`, and answers only for a book it sells.
@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, trailingSlash: true },
 }
 
-export const kindle = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const kindle = defineTable(embeds, embedOptions)

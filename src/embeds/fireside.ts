@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // An episode token is `{show}+{episode}`, the `+` raw: `%2B` in its place answers 404. A player
 // version is `v` and a digit.
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const fireside = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const fireside = defineTable(embeds, embedOptions)

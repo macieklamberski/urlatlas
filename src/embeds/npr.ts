@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The story player names a story and one of its audio files, the video player a story and one of
 // its videos. The retired video template and video player page name the same pair, and so does the
@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { semicolonSeparator: true },
 }
 
-export const npr = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const npr = defineTable(embeds, embedOptions)

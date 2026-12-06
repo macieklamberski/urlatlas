@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex, episodeId: digitsRegex }
@@ -59,4 +59,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const applePodcasts = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const applePodcasts = defineTable(embeds, embedOptions)

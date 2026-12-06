@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A video id is a uuid with its dashes stripped, and the player still plays the all-digit ids it
@@ -37,4 +37,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const rutube = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const rutube = defineTable(embeds, embedOptions)

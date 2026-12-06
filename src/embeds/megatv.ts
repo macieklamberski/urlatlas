@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player answers 200 for any `p` and plays another post's video for an unknown one. The apex
 // and `/embed?p=` answer 301 onto the player. The route word and the query name in another case
@@ -16,4 +16,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const megatv = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const megatv = defineTable(embeds, embedOptions)

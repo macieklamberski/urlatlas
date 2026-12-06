@@ -21,4 +21,4 @@ const embedOptions = {
   lenient: { hostWww: true, slashRun: true, trailingSlash: true },
 }
 
-export const kickstarter = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const kickstarter = defineEmbedUrls(embeds, embedOptions)

@@ -85,4 +85,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const dailymotion = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const dailymotion = defineEmbedUrls(embeds, embedOptions)

@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const tencent = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const tencent = defineEmbedUrls(embeds, embedOptions)

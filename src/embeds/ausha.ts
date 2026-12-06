@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The v3 player and the v2 widget take the same ids.
@@ -41,4 +41,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const ausha = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ausha = defineTable(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player is `/videos/{id}/iframe`, and the route without `/iframe` refuses framing. The older
 // snippet's loader script names the same video.
@@ -16,4 +16,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const mediavine = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const mediavine = defineTable(embeds, embedOptions)

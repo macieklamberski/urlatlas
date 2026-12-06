@@ -37,4 +37,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const ccma = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const ccma = defineEmbedUrls(embeds, embedOptions)

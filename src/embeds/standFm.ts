@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const standFm = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const standFm = defineEmbedUrls(embeds, embedOptions)

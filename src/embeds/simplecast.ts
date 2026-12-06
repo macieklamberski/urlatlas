@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { hexRegex, uuidRegex } from '../utils/urls.js'
 
 // An episode is a uuid, and the retired embed host's id is a hex run.
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const simplecast = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const simplecast = defineTable(embeds, embedOptions)

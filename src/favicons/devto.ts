@@ -19,4 +19,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const devto = /* @__PURE__ */ defineFaviconUrls('devto', favicons)
+export const devto = defineFaviconUrls('devto', favicons)

@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The locale tells a localized route from a bare one, and an activity id is hex, which keeps
@@ -35,4 +35,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const wordwall = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const wordwall = defineTable(embeds, embedOptions)

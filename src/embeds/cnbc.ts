@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player answers 200 for any player name and 404 without `playertype=synd`, and
 // `cnbc_global` is the name CNBC's share snippet writes. Another account answers 404, so the
@@ -17,4 +17,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const cnbc = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const cnbc = defineTable(embeds, embedOptions)

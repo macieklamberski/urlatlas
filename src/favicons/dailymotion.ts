@@ -21,6 +21,6 @@ const favicons = faviconRows([
   },
 ])
 
-export const dailymotion = /* @__PURE__ */ defineFaviconUrls('dailymotion', favicons, {
+export const dailymotion = defineFaviconUrls('dailymotion', favicons, {
   hosts: imageHosts,
 })

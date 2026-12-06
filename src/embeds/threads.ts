@@ -32,4 +32,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const threads = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const threads = defineEmbedUrls(embeds, embedOptions)

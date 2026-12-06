@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const crowdsignal = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const crowdsignal = defineEmbedUrls(embeds, embedOptions)

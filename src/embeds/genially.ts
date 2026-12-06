@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A creation id is hex, which refuses a site page such as `genially.com/pricing`.
@@ -31,4 +31,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const genially = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const genially = defineTable(embeds, embedOptions)

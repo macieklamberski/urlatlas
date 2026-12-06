@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const ina = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const ina = defineEmbedUrls(embeds, embedOptions)

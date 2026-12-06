@@ -17,4 +17,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const namasha = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const namasha = defineEmbedUrls(embeds, embedOptions)

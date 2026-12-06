@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The loader script `{key}.js` writes the form page in a frame, with the host page's address in
 // `origin`.
@@ -16,4 +16,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const lglforms = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const lglforms = defineTable(embeds, embedOptions)

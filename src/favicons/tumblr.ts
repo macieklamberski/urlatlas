@@ -5,4 +5,4 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://api.tumblr.com/v2/blog/{blog}/avatar/512' },
 ])
 
-export const tumblr = /* @__PURE__ */ defineFaviconUrls('tumblr', favicons)
+export const tumblr = defineFaviconUrls('tumblr', favicons)

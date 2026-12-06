@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // A widget names what it plays as a kind and a number, as `artist_1018382` or `Playlist_957851`.
 // The player answers 404 for a kind in another case than its own.
@@ -42,4 +42,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const reverbnation = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const reverbnation = defineTable(embeds, embedOptions)

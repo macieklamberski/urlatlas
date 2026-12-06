@@ -3,4 +3,4 @@ import { faviconRows } from '../utils/rows.js'
 
 const favicons = faviconRows([{ key: 'icon', main: 'https://micro.blog/{username}/avatar.jpg' }])
 
-export const microblog = /* @__PURE__ */ defineFaviconUrls('microblog', favicons)
+export const microblog = defineFaviconUrls('microblog', favicons)

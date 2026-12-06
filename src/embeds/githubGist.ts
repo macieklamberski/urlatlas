@@ -35,4 +35,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
-export const githubGist = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const githubGist = defineEmbedUrls(embeds, embedOptions)

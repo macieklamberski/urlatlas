@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The iframe player plays a video under a player of the partner's, and a retired player falls back
 // to the partner's current one. It answers the same page over http and from a trailing slash, and
@@ -17,4 +17,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const brid = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const brid = defineTable(embeds, embedOptions)

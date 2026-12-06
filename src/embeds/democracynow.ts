@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const democracynow = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const democracynow = defineEmbedUrls(embeds, embedOptions)

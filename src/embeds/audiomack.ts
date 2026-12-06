@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // `key` unlocks a private item and is the only parameter the player reads. The player answers 308
 // from the kind in front of the artist and from a trailing slash, and www answers 301 onto the
@@ -44,4 +44,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const audiomack = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const audiomack = defineTable(embeds, embedOptions)

@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const guardian = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const guardian = defineEmbedUrls(embeds, embedOptions)

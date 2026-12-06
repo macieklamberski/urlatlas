@@ -14,6 +14,6 @@ const favicons = faviconRows([
   },
 ])
 
-export const bitchute = /* @__PURE__ */ defineFaviconUrls('bitchute', favicons, {
+export const bitchute = defineFaviconUrls('bitchute', favicons, {
   hosts: channelImageHosts,
 })

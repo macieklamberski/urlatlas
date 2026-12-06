@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const firstory = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const firstory = defineEmbedUrls(embeds, embedOptions)

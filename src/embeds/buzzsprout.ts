@@ -55,4 +55,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const buzzsprout = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const buzzsprout = defineEmbedUrls(embeds, embedOptions)

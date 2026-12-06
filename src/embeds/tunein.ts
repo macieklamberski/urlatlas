@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // A guide id is its kind letter, `s` for a station, `p` for a program and `t` for a topic, then
 // digits. The letter is lowercase in every player URL, and the guide API reads a capital one as the
@@ -17,4 +17,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const tunein = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const tunein = defineTable(embeds, embedOptions)

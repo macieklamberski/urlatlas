@@ -36,4 +36,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const educaplay = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const educaplay = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The form page is the frame. The host is part of the form's address: `pro.` serves the paid
 // plan's forms, and a form id answers 404 on the other host. The form reads any field name off its
@@ -14,4 +14,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const formmailer = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const formmailer = defineTable(embeds, embedOptions)

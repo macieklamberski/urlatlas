@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { uuidRegex } from '../utils/urls.js'
 
 const checks = { id: uuidRegex }
@@ -11,7 +11,7 @@ const embeds = urlRows([
   { key: 'show', main: 'https://player.captivate.fm/show/{id}' },
 ])
 
-export const captivate = /* @__PURE__ */ defineTable(embeds, {
+export const captivate = defineTable(embeds, {
   checks,
   isFragmentKept: false,
   lenient: { hostWww: true, trailingSlash: true },

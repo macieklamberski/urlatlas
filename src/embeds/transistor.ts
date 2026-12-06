@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const transistor = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const transistor = defineEmbedUrls(embeds, embedOptions)

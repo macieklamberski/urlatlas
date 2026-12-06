@@ -31,4 +31,4 @@ const embedOptions = {
   lenient: { slashRun: true, textCase: true, trailingSlash: true },
 }
 
-export const fc2 = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const fc2 = defineEmbedUrls(embeds, embedOptions)

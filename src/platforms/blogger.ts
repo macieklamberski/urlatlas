@@ -1,8 +1,8 @@
-import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
 

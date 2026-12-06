@@ -62,4 +62,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true },
 }
 
-export const vk = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const vk = defineEmbedUrls(embeds, embedOptions)

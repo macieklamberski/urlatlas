@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A chart's image and data sit beside its page as `{slug}.png`, `.svg` and `.csv`, and no slug
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const ourworldindata = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ourworldindata = defineTable(embeds, embedOptions)

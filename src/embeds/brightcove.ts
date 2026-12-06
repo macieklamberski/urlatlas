@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The first underscore of the `{player}_{embed}` segment ends the player id.
 const playerIdRegex = /^[^_]+$/
@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true, ampersandEntity: true },
 }
 
-export const brightcove = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const brightcove = defineTable(embeds, embedOptions)

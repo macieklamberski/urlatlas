@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const telegram = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const telegram = defineEmbedUrls(embeds, embedOptions)

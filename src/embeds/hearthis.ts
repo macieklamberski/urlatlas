@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player serves on app.hearthis.at and on the site's hosts.
 const embedHosts = { exact: ['hearthis.at', 'www.hearthis.at', 'app.hearthis.at'] }
@@ -26,4 +26,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const hearthis = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const hearthis = defineTable(embeds, embedOptions)

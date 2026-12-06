@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player is `/share/{id}`, and the apex answers 301 onto www. The id is case-sensitive:
 // another casing names another spot or none. The spot's page `/ad/{id}/{slug}` names the same
@@ -19,4 +19,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const ispot = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ispot = defineTable(embeds, embedOptions)

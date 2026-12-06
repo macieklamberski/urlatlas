@@ -18,4 +18,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const youtube = /* @__PURE__ */ defineFaviconUrls('youtube', favicons)
+export const youtube = defineFaviconUrls('youtube', favicons)

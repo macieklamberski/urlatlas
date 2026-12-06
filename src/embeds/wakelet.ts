@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const wakelet = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const wakelet = defineEmbedUrls(embeds, embedOptions)

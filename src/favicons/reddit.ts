@@ -18,4 +18,4 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://styles.redditmedia.com{/path*}' },
 ])
 
-export const reddit = /* @__PURE__ */ defineFaviconUrls('reddit', favicons)
+export const reddit = defineFaviconUrls('reddit', favicons)

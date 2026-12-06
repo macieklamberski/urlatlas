@@ -43,4 +43,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const calameo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const calameo = defineEmbedUrls(embeds, embedOptions)

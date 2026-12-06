@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 // The players serve on `www.ivoox.com` and on each regional host, as `ar.ivoox.com`, where they
@@ -58,4 +58,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const ivoox = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ivoox = defineTable(embeds, embedOptions)

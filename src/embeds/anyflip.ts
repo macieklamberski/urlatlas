@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const anyflip = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const anyflip = defineEmbedUrls(embeds, embedOptions)

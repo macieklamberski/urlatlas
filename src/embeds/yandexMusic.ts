@@ -71,4 +71,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const yandexMusic = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const yandexMusic = defineEmbedUrls(embeds, embedOptions)

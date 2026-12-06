@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true, ampersandEntity: true },
 }
 
-export const vidyard = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const vidyard = defineEmbedUrls(embeds, embedOptions)

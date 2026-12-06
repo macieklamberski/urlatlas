@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const youku = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const youku = defineEmbedUrls(embeds, embedOptions)

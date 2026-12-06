@@ -45,4 +45,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const podcloud = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const podcloud = defineEmbedUrls(embeds, embedOptions)

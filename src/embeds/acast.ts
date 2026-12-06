@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { slugRegex } from '../platforms/acast.js'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 const checks = { slug: slugRegex }
 
@@ -28,7 +28,7 @@ const embeds = urlRows([
   },
 ])
 
-export const acast = /* @__PURE__ */ defineTable(embeds, {
+export const acast = defineTable(embeds, {
   checks,
   lenient: { hostWww: true },
 })

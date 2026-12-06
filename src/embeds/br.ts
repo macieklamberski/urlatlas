@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // A media token is `av:` and a hex id, in lowercase: the player answers 500 for it in capitals.
 // The check ends the decorative slug in front of the token.
@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const br = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const br = defineTable(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // iframe.mediadelivery.net serves the older player, still answering, and video.bunnycdn.com
 // answers 302 from both routes onto it.
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const bunnystream = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const bunnystream = defineTable(embeds, embedOptions)

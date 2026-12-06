@@ -40,4 +40,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const spreaker = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const spreaker = defineEmbedUrls(embeds, embedOptions)

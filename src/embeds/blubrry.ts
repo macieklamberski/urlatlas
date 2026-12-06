@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The player names an episode by its id, as a path or as `podcast_id`, or plays a file it is given
@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const blubrry = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const blubrry = defineTable(embeds, embedOptions)

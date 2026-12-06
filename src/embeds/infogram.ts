@@ -29,4 +29,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const infogram = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const infogram = defineEmbedUrls(embeds, embedOptions)

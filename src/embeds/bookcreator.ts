@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // Book Creator's oEmbed writes the reader as `/{userId}/{bookId}`, which is also the book's page. A
 // third segment names a page of the book, which the reader opens at. The reader answers 308 from
@@ -15,4 +15,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const bookcreator = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const bookcreator = defineTable(embeds, embedOptions)

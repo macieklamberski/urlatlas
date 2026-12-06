@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { checks } from '../platforms/megaphone.js'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The playlist host plays an episode named in `e` and a show named in `p`, from where it starts.
 // The legacy player plays an episode named in `e` or in its path.
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const megaphone = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const megaphone = defineTable(embeds, embedOptions)
