@@ -1,3 +1,4 @@
+import { isAnyOf } from 'trousse'
 import { hosts } from '../platforms/soundcloud.js'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
@@ -11,6 +12,25 @@ import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 const apiOriginRegex = /^https?:\/\/api(?:-v2)?\.soundcloud\.com$/
 const pageOriginRegex = /^https?:\/\/(?:www\.|m\.)?soundcloud\.com$/
 
+// The tabs of a user's profile page, each the second segment of its path.
+const userTabs = [
+  'albums',
+  'comments',
+  'favorites',
+  'followers',
+  'following',
+  'groups',
+  'likes',
+  'popular-tracks',
+  'reposts',
+  'spotlight',
+  'tracks',
+]
+
+const isUserTab = (value: string): boolean => {
+  return isAnyOf(value, userTabs)
+}
+
 const checks = {
   trackId: digitsRegex,
   playlistId: digitsRegex,
@@ -23,6 +43,7 @@ const checks = {
   secret_token: /^s-\w+$/,
   code: wordRegex,
   playlists: /^playlists$/i,
+  tab: isUserTab,
 }
 
 // The parameters a widget keeps: a private item's token and the track a list starts on.
@@ -45,7 +66,9 @@ const startFragment = '%23t={t}{&start_track}'
 // old posts still carry it. A page on www or m plays as the page on the apex, and a private
 // track's token in the page's path is the widget's `secret_token`. The widget answers 404 for a
 // page URL with a trailing slash, so the main URL writes none. A share link on on.soundcloud.com
-// redirects to the page it names, and the widget plays it as its `url=`.
+// redirects to the page it names, and the widget plays it as its `url=`. A tab of a user's profile,
+// as `/likes`, plays nothing in the widget, and the profile's player plays, so a tab reads as the
+// user above the track row that would read it as a track.
 const embeds = urlRows([
   {
     key: 'track',
@@ -94,6 +117,20 @@ const embeds = urlRows([
     ],
   },
   {
+    key: 'user',
+    main: `https://w.soundcloud.com/player/?url=https://soundcloud.com/{username}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${shareQuery}`,
+      '{scheme}://{host}/{username}',
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{tab}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/{tab}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{tab}${shareQuery}`,
+      '{scheme}://{host}/{username}/{tab}',
+    ],
+  },
+  {
     key: 'track',
     main: `https://w.soundcloud.com/player/?url=https://soundcloud.com/{username}/{track}${widgetQuery}`,
     aliases: [
@@ -105,16 +142,6 @@ const embeds = urlRows([
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${startFragment}`,
       '{scheme}://{host}/{username}/{track}/{secret_token}',
       '{scheme}://{host}/{username}/{track}',
-    ],
-  },
-  {
-    key: 'user',
-    main: `https://w.soundcloud.com/player/?url=https://soundcloud.com/{username}${widgetQuery}`,
-    aliases: [
-      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${widgetQuery}`,
-      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}${widgetQuery}`,
-      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${shareQuery}`,
-      '{scheme}://{host}/{username}',
     ],
   },
   {
