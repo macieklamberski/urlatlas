@@ -1,15 +1,17 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A project's card and its pitch video are each a widget page of their own.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'card',
     main: 'https://www.kickstarter.com/projects/{creator}/{project}/widget/card.html',
+    page: 'https://www.kickstarter.com/projects/{creator}/{project}',
   },
   {
     key: 'video',
     main: 'https://www.kickstarter.com/projects/{creator}/{project}/widget/video.html',
+    page: 'https://www.kickstarter.com/projects/{creator}/{project}',
   },
 ])
 
@@ -19,4 +21,4 @@ const embedOptions = {
   lenient: { hostWww: true, slashRun: true, trailingSlash: true },
 }
 
-export const kickstarter = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const kickstarter = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

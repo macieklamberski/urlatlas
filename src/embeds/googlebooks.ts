@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // Google serves the viewer from every country domain it runs, as books.google.de and
 // books.google.co.uk, and the volume ID is the same on all of them.
@@ -11,7 +11,7 @@ const embedHosts = { exact: [viewerHostRegex] }
 // viewer keeps the page it opens on and the search whose terms it highlights. books.google.com
 // answers 302 to the reader's own country domain, which plays the same volume. The viewer answers
 // 404 to its route word in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'volume',
     main: 'https://books.google.com/books?id={id}&output=embed{&pg,dq,q,vq}',
@@ -19,6 +19,7 @@ const embeds = urlRows([
       '{scheme}://{host}/books?id={id}&output=embed{&pg,dq,q,vq}',
       '{scheme}://{host}/books?id={id}{&pg,dq,q,vq}',
     ],
+    page: 'https://books.google.com/books?id={id}{&pg}',
   },
 ])
 
@@ -29,4 +30,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const googlebooks = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const googlebooks = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

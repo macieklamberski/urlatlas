@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `docs.google.com` serves the same file frame on the same routes, the spelling Drive wrote before
@@ -17,7 +17,7 @@ const fileQuery = '{?resourcekey}'
 // to `/edit`. A Workspace prefix, `/a/{workspace}/`, only picks the sign-in and serves the same
 // file. The route words answer 404 in capitals and behind a trailing slash. `/open?id={id}`
 // answers 307 to the file's page on either host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'file',
     main: `https://drive.google.com/file/d/{id}/preview${fileQuery}`,
@@ -37,6 +37,7 @@ const embeds = urlRows([
       `{scheme}://{host}/file/u/{account}/d/{id}/edit${fileQuery}`,
       '{scheme}://{host}/open?id={id}{&resourcekey}',
     ],
+    page: 'https://drive.google.com/file/d/{id}/view',
   },
 ])
 
@@ -48,4 +49,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googledrive = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const googledrive = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

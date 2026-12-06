@@ -22,7 +22,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://media.ccc.de/v/why2025-23-tic-80-byte-jam',
     'talk',
-    { scheme: 'https', host: 'media.ccc.de', slug: 'why2025-23-tic-80-byte-jam' },
+    { slug: 'why2025-23-tic-80-byte-jam' },
   ],
 ]
 
@@ -70,6 +70,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://media.ccc.de/v/38c3-going-long-sending-weird-signals-over-long-haul-optical-networks/oembed',
+    'https://media.ccc.de/v/38c3-going-long-sending-weird-signals-over-long-haul-optical-networks',
+  ],
+]
+
 describe('mediaccc', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(mediaccc, [value, key, params], false)
@@ -81,6 +88,10 @@ describe('mediaccc', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(mediaccc, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(mediaccc.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

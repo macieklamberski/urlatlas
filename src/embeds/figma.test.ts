@@ -61,8 +61,6 @@ const embedCases: Array<EmbedCase> = [
     'https://www.figma.com/deck/0txckPBPI1OqFNEa9VaKLP/TacTik?node-id=1-540',
     'file',
     {
-      scheme: 'https',
-      host: 'www.figma.com',
       kind: 'deck',
       key: '0txckPBPI1OqFNEa9VaKLP',
       name: 'TacTik',
@@ -78,8 +76,6 @@ const embedCases: Array<EmbedCase> = [
     'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FlGZklLSlFA2yjPxmcyykud%2FKarwaan%3Ftype%3Ddesign%26node-id%3D1-2318',
     'file',
     {
-      scheme: 'https',
-      host: 'www.figma.com',
       kind: 'proto',
       key: 'lGZklLSlFA2yjPxmcyykud',
       name: 'Karwaan',
@@ -90,8 +86,6 @@ const embedCases: Array<EmbedCase> = [
     'https://www.figma.com/embed?embed_host=oembed&url=https://www.figma.com/file/dU9A1ZzvtHiirRTBxtADnC/Lighting-Beetle-Figma-Fun?node-id=1:217',
     'file',
     {
-      scheme: 'https',
-      host: 'www.figma.com',
       kind: 'file',
       key: 'dU9A1ZzvtHiirRTBxtADnC',
       name: 'Lighting-Beetle-Figma-Fun',
@@ -103,8 +97,6 @@ const embedCases: Array<EmbedCase> = [
     'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725%3Fnode-id%3D0%253A2',
     'file',
     {
-      scheme: 'https',
-      host: 'www.figma.com',
       kind: 'file',
       key: 'UBVMSTz7mhvYogjfdeKcIB',
       name: 'Red_System_Color-0725',
@@ -118,8 +110,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'https://figma.com/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725',
     'file',
     {
-      scheme: 'https',
-      host: 'figma.com',
       kind: 'file',
       key: 'UBVMSTz7mhvYogjfdeKcIB',
       name: 'Red_System_Color-0725',
@@ -139,8 +129,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'https://figma.com/embed?url=https%3A%2F%2Ffigma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725&amp;embed_host=share',
     'file',
     {
-      scheme: 'https',
-      host: 'figma.com',
       kind: 'file',
       key: 'UBVMSTz7mhvYogjfdeKcIB',
       name: 'Red_System_Color-0725',
@@ -150,8 +138,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Ffigma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725',
     'file',
     {
-      scheme: 'https',
-      host: 'figma.com',
       kind: 'file',
       key: 'UBVMSTz7mhvYogjfdeKcIB',
       name: 'Red_System_Color-0725',
@@ -161,8 +147,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FLBH1O9AxQLxp0ixZBd1Pxk%2FUntitled%3Fpage-id%3D0%253A1%26type%3Ddesign%26node-id%3D4-144%26viewport%3D899%252C596%252C0.21%26t%3DpevRWzyXC3YRDvuj-1%26scaling%3Dcontain%26mode%3Ddesign',
     'file',
     {
-      scheme: 'https',
-      host: 'www.figma.com',
       kind: 'proto',
       key: 'LBH1O9AxQLxp0ixZBd1Pxk',
       name: 'Untitled',
@@ -230,6 +214,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.figma.com/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?node-id=0:2&embed-host=share',
+    'https://www.figma.com/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?node-id=0:2',
+  ],
+  [
+    'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FUBVMSTz7mhvYogjfdeKcIB%2FRed_System_Color-0725%3Fnode-id%3D0%253A2',
+    'https://www.figma.com/file/UBVMSTz7mhvYogjfdeKcIB/Red_System_Color-0725?node-id=0:2',
+  ],
+]
+
 describe('figma', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(figma, [value, key, params], false)
@@ -241,6 +236,10 @@ describe('figma', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(figma, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(figma.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

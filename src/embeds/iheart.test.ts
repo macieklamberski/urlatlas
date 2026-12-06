@@ -55,12 +55,12 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://iheart.com/podcast/24837940/episode/305951801/',
     'episode',
-    { scheme: 'https', host: 'iheart.com', showId: '24837940', episodeId: '305951801' },
+    { showId: '24837940', episodeId: '305951801' },
   ],
   [
     'https://www.iheart.com/PODCAST/84297824/EPISODE/87767164/',
     'episode',
-    { scheme: 'https', host: 'www.iheart.com', showId: '84297824', episodeId: '87767164' },
+    { showId: '84297824', episodeId: '87767164' },
   ],
   [
     'https://www.iheart.com/live/pride-radio-3949',
@@ -116,6 +116,19 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.iheart.com/LIVE/177/?embed=true', 'https://www.iheart.com/live/177/?embed=true'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.iheart.com/podcast/24837940/episode/305951801/?embed=true',
+    'https://www.iheart.com/podcast/24837940/episode/305951801/',
+  ],
+  [
+    'https://www.iheart.com/podcast/24837940/?embed=true',
+    'https://www.iheart.com/podcast/24837940/',
+  ],
+  ['https://www.iheart.com/live/177/?embed=true', 'https://www.iheart.com/live/177/'],
+  ['https://www.iheart.com/artist/337578/?embed=true', 'https://www.iheart.com/artist/337578/'],
+]
+
 describe('iheart', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(iheart, [value, key, params], false)
@@ -127,6 +140,10 @@ describe('iheart', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(iheart, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(iheart.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

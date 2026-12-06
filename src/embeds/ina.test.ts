@@ -135,6 +135,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://player.ina.fr/embed/I04224962/', 'https://player.ina.fr/embed/I04224962'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://player.ina.fr/embed/I04224962', 'https://www.ina.fr/video/I04224962'],
+]
+
 describe('ina', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ina, [value, key, params], false)
@@ -146,6 +150,10 @@ describe('ina', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ina, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ina.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -14,15 +14,15 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'https', host: 'ganjing.com', id: '1fces8rds302s3r8592ibpeNH1lm1c' },
   ],
-  [
-    'https://ganjingworld.com/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
-    'video',
-    { scheme: 'https', host: 'ganjingworld.com', id: '1fsgbpm9oun2BkUb1UnIp8fuS1ll1c' },
-  ],
   ['https://www.ganjingworld.com/embed/Vvuz8d7kgQ5aw', 'video', { id: 'Vvuz8d7kgQ5aw' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
+  [
+    'https://ganjingworld.com/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
+    'video',
+    { id: '1fsgbpm9oun2BkUb1UnIp8fuS1ll1c' },
+  ],
   [
     'https://www.ganjingworld.com/zh-CN/embed/1ilf5kdso911p2vxVOvfx6VqW1ld1c',
     'video',
@@ -70,10 +70,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.ganjingworld.com/embed/1fces8rds302s3r8592ibpeNH1lm1c',
   ],
   [
-    'https://ganjingworld.com/video/1fv8993v57oI3UiHioRJzFV1L1cq1c',
-    'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
-  ],
-  [
     'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c?autoplay=1',
     'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
   ],
@@ -81,12 +77,23 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://ganjingworld.com/video/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+    'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+  ],
+  [
     'https://www.ganjingworld.com/zh-CN/embed/1ilf5kdso911p2vxVOvfx6VqW1ld1c?utm_source=bannedbook.org',
     'https://www.ganjingworld.com/embed/1ilf5kdso911p2vxVOvfx6VqW1ld1c',
   ],
   [
     'https://www.ganjing.com/vi-VN/embed/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
     'https://www.ganjingworld.com/embed/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
+  ],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+    'https://www.ganjingworld.com/video/1fv8993v57oI3UiHioRJzFV1L1cq1c',
   ],
 ]
 
@@ -101,6 +108,10 @@ describe('ganjingworld', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ganjingworld, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ganjingworld.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

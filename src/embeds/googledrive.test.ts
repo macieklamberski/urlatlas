@@ -17,7 +17,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://drive.google.com/file/d/1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G/view?usp=sharing',
     'file',
-    { scheme: 'https', host: 'drive.google.com', id: '1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G' },
+    { id: '1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G' },
   ],
   [
     'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/edit',
@@ -124,6 +124,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview',
+    'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/view',
+  ],
+]
+
 describe('googledrive', () => {
   it.each(embedCases)('should read %s as the %s frame', (value, key, params) => {
     expectRead(googledrive, [value, key, params], false)
@@ -135,5 +142,9 @@ describe('googledrive', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googledrive, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(googledrive.getPageUrl(value)).toBe(expected)
   })
 })

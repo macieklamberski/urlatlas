@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A podcast, episode, clip or playlist segment is free text, then a hyphen and the item's
@@ -20,11 +20,12 @@ const checks = {
 // player starts at `t`, in seconds. The hex episode route answers 301 to the slugged player, which
 // no offline map reaches, so it is its own main URL. `clips` answers 301 to `podcast-clips`. A
 // playlist player lists its `podcasts` or its `episodes`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://www.listennotes.com/embedded/e/{episodeId}/{?t}',
     aliases: ['https://www.listennotes.com/{locale}/embedded/e/{episodeId}/{?t}'],
+    page: 'https://www.listennotes.com/e/{episodeId}/',
   },
   {
     key: 'episode',
@@ -35,6 +36,7 @@ const embeds = urlRows([
     key: 'podcast',
     main: 'https://www.listennotes.com/podcasts/{podcast}/embed/',
     aliases: ['https://www.listennotes.com/{locale}/podcasts/{podcast}/embed/'],
+    page: 'https://www.listennotes.com/podcasts/{podcast}/',
   },
   {
     key: 'clip',
@@ -44,11 +46,13 @@ const embeds = urlRows([
       'https://www.listennotes.com/clips/{clip}/embed/',
       'https://www.listennotes.com/{locale}/clips/{clip}/embed/',
     ],
+    page: 'https://www.listennotes.com/podcast-clips/{clip}/',
   },
   {
     key: 'playlist',
     main: 'https://www.listennotes.com/listen/{playlist}/{list}/embed/',
     aliases: ['https://www.listennotes.com/{locale}/listen/{playlist}/{list}/embed/'],
+    page: 'https://www.listennotes.com/playlists/{playlist}/{list}/',
   },
 ])
 
@@ -61,4 +65,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const listennotes = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const listennotes = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

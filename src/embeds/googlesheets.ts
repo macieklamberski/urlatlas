@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An account index, `/u/{account}/`, and a Workspace prefix, `/a/{workspace}/`, only pick the
@@ -18,7 +18,7 @@ const chartQuery = '{?oid}'
 // it is shared. `/edit` draws the editor's chrome, and a bare `/spreadsheets/d/{id}` redirects to
 // it, so both frame on `/preview`, where the tab a fragment names stays. The route words answer
 // 404 in capitals and with a trailing slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'sheet',
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
@@ -34,6 +34,7 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml',
   },
   {
     key: 'sheet',
@@ -50,6 +51,7 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
   },
   {
     key: 'sheet',
@@ -78,6 +80,7 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}${sheetQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/{id}/edit',
   },
   {
     key: 'chart',
@@ -86,6 +89,7 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubchart${chartQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubchart${chartQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml',
   },
   {
     key: 'chart',
@@ -94,6 +98,7 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubchart${chartQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
   },
 ])
 
@@ -104,4 +109,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googlesheets = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const googlesheets = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

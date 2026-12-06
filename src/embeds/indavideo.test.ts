@@ -10,11 +10,7 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'https', host: 'embed.indavideo.hu', id: '3ddcb61602' },
   ],
-  [
-    'https://indavideo.hu/video/835f3e91e5',
-    'video',
-    { scheme: 'https', host: 'indavideo.hu', id: '835f3e91e5' },
-  ],
+  ['https://indavideo.hu/video/835f3e91e5', 'video', { id: '835f3e91e5' }],
   ['http://files.indavideo.hu/player/vc_o.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],
   ['http://files.indavideo.hu/player/gup.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],
   ['http://assets.indavideo.hu/swf/player.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],
@@ -63,6 +59,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://indavideo.hu/player/video/c75c95c854/', 'https://indavideo.hu/video/c75c95c854'],
+]
+
 describe('indavideo', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(indavideo, [value, key, params], false)
@@ -74,6 +74,10 @@ describe('indavideo', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(indavideo, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(indavideo.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

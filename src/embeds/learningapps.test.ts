@@ -63,6 +63,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://learningapps.org/Show/?App=12554379', 'https://learningapps.org/watch?app=12554379'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://learningapps.org/12554379', 'https://learningapps.org/12554379'],
+]
+
 describe('learningapps', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(learningapps, [value, key, params], false)
@@ -74,6 +78,10 @@ describe('learningapps', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(learningapps, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(learningapps.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

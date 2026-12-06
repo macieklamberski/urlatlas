@@ -134,6 +134,21 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://docs.google.com/document/d/e/2PACX-1vTFVCyuSBO_oiFX_EoEkx9HLbSuWPBaxbQYfKgCNcmRS4MsEmo4YL8K_nm3G6tphPubYB0fgz1bboGN/pub?embedded=true',
+    'https://docs.google.com/document/d/e/2PACX-1vTFVCyuSBO_oiFX_EoEkx9HLbSuWPBaxbQYfKgCNcmRS4MsEmo4YL8K_nm3G6tphPubYB0fgz1bboGN/pub',
+  ],
+  [
+    'https://docs.google.com/document/d/13ZuzQMVth64Ak2_K6UITf6NvmtGETJZQObbaTsHwhAs/pub?embedded=true',
+    'https://docs.google.com/document/d/13ZuzQMVth64Ak2_K6UITf6NvmtGETJZQObbaTsHwhAs/pub',
+  ],
+  [
+    'https://docs.google.com/document/d/1VEG0aH5kQ19Aq3I0honkir-8m9wTfZoWCyLPMOQIypQ/preview',
+    'https://docs.google.com/document/d/1VEG0aH5kQ19Aq3I0honkir-8m9wTfZoWCyLPMOQIypQ/edit',
+  ],
+]
+
 describe('googledocs', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(googledocs, [value, key, params], false)
@@ -145,5 +160,9 @@ describe('googledocs', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googledocs, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(googledocs.getPageUrl(value)).toBe(expected)
   })
 })

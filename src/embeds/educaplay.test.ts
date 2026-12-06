@@ -32,7 +32,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.educaplay.com/learning-resources/5225243-profissoes.html',
     'game',
-    { scheme: 'https', host: 'www.educaplay.com', id: '5225243', slug: 'profissoes' },
+    { id: '5225243', slug: 'profissoes' },
   ],
   [
     'https://es.educaplay.com/recursos-educativos/5225243-profissoes.html',
@@ -144,6 +144,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.educaplay.com/game/5225243-profissoes.html',
+    'https://www.educaplay.com/learning-resources/5225243-profissoes.html',
+  ],
+]
+
 describe('educaplay', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(educaplay, [value, key, params], false)
@@ -155,6 +162,10 @@ describe('educaplay', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(educaplay, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(educaplay.getPageUrl(value)).toBe(expected)
   })
 
   it.todo('should write the retired Flash activity as the game its id names', () => {

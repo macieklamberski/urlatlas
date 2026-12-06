@@ -27,16 +27,14 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   [
-    'https://theguardian.com/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
+    'https://www.theguardian.com/world/video/2015/sep/21/viola-davis-speech-2015-emmys-video',
     'video',
     {
-      scheme: 'https',
-      host: 'theguardian.com',
-      section: 'society',
+      section: 'world',
       year: '2015',
-      month: 'jun',
-      day: '18',
-      slug: 'superbugs-la-mrsa-pigs-antibiotics-video',
+      month: 'sep',
+      day: '21',
+      slug: 'viola-davis-speech-2015-emmys-video',
     },
   ],
   [
@@ -56,16 +54,14 @@ const embedCases: Array<EmbedCase> = [
 
 const edgeEmbedCases: Array<EmbedCase> = [
   [
-    'https://www.theguardian.com/world/video/2015/sep/21/viola-davis-speech-2015-emmys-video',
+    'https://theguardian.com/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
     'video',
     {
-      scheme: 'https',
-      host: 'theguardian.com',
-      section: 'world',
+      section: 'society',
       year: '2015',
-      month: 'sep',
-      day: '21',
-      slug: 'viola-davis-speech-2015-emmys-video',
+      month: 'jun',
+      day: '18',
+      slug: 'superbugs-la-mrsa-pigs-antibiotics-video',
     },
   ],
   [
@@ -114,16 +110,23 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://guardian.co.uk/uk/video/2011/aug/09/london-riots-london',
     'https://embed.theguardian.com/embed/video/uk/video/2011/aug/09/london-riots-london',
   ],
-]
-
-const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.theguardian.com/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
     'https://embed.theguardian.com/embed/video/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
   ],
+]
+
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.guardian.co.uk/uk/video/2011/aug/09/london-riots-london',
     'https://embed.theguardian.com/embed/video/uk/video/2011/aug/09/london-riots-london',
+  ],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.theguardian.com/embed/video/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
+    'https://www.theguardian.com/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
   ],
 ]
 
@@ -138,6 +141,10 @@ describe('guardian', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(guardian, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(guardian.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

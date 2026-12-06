@@ -36,11 +36,7 @@ const embedCases: Array<EmbedCase> = [
     'material',
     { scheme: 'http', host: 'tube.geogebra.org', materialId: '692835' },
   ],
-  [
-    'https://www.geogebra.org/m/NM8q9xuS',
-    'material',
-    { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
-  ],
+  ['https://www.geogebra.org/m/NM8q9xuS', 'material', { materialId: 'NM8q9xuS' }],
   [
     'https://www.geogebra.org/classic/gjencrn6?embed',
     'material',
@@ -86,11 +82,7 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
-  [
-    'https://www.geogebra.org/M/NM8q9xuS',
-    'material',
-    { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
-  ],
+  ['https://www.geogebra.org/M/NM8q9xuS', 'material', { materialId: 'NM8q9xuS' }],
   ['https://www.geogebra.org/material/IFRAME/id/yqZMrWXI', 'material', { materialId: 'yqZMrWXI' }],
 ]
 
@@ -161,6 +153,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.geogebra.org/material/iframe/id/yqZMrWXI', 'https://www.geogebra.org/m/yqZMrWXI'],
+]
+
 describe('geogebra', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(geogebra, [value, key, params], false)
@@ -172,6 +168,10 @@ describe('geogebra', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(geogebra, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(geogebra.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

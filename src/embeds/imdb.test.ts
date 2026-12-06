@@ -70,6 +70,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.imdb.com/video/embed/vi3012802841/', 'https://www.imdb.com/video/vi3012802841/'],
+]
+
 describe('imdb', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(imdb, [value, key, params], false)
@@ -81,6 +85,10 @@ describe('imdb', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(imdb, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(imdb.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a video', () => {

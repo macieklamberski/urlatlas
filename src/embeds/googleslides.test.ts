@@ -144,6 +144,17 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/embed',
+    'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/pub',
+  ],
+  [
+    'https://docs.google.com/presentation/d/1elLlCMSHhJP-PbDoML8ytuWr0smzhBiXEfHIOBqnaHk/embed',
+    'https://docs.google.com/presentation/d/1elLlCMSHhJP-PbDoML8ytuWr0smzhBiXEfHIOBqnaHk/pub',
+  ],
+]
+
 describe('googleslides', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(googleslides, [value, key, params], false)
@@ -155,5 +166,9 @@ describe('googleslides', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googleslides, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(googleslides.getPageUrl(value)).toBe(expected)
   })
 })
