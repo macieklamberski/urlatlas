@@ -534,7 +534,6 @@ const refusedPlayerValues: Array<string> = [
   'http://www.youtube.com/user/SomeUser#p/u',
   'https://pipedrive.example.com/embed/zz5KauCbjPI',
   'https://static.fc2.com/misc/blog/view/other.html?id=dQw4w9WgXcQ',
-  'http://www.youtube.com/p/somechannelname',
   'http://www.youtube.com/p/',
 ]
 
@@ -624,6 +623,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://www.youtube.com/p/B863A0EC10FE8F5B&hl=en&fs=1',
     'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
+  ],
+  [
+    'http://www.youtube.com/p/somechannelname',
+    'https://www.youtube.com/embed/videoseries?list=PLsomechannelname',
   ],
   [
     'https://www.youtube.com/embed/live_stream?autoplay=1',

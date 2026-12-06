@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { hexRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { ampersandlessRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -173,12 +173,12 @@ const playerHosts = {
 }
 
 // A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens. A
-// Flash playlist ID is the hex digits of a PL list without its prefix.
+// Flash playlist ID is a PL list without its prefix, and stops at the `&` that glues on its options.
 const playerChecks = {
   videoId: /^[\w-]{11}$/,
   channelId: channelIdRegex,
   list: wordOrHyphenRegex,
-  flashList: hexRegex,
+  flashList: ampersandlessRegex,
   user: wordOrHyphenRegex,
 }
 
