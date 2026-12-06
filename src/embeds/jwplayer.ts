@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 const embedHosts = { exact: ['cdn.jwplayer.com', 'content.jwplatform.com'] }
 
@@ -18,7 +18,7 @@ const checks = { mediaId: mediaIdRegex, scriptOrigin: scriptOriginRegex }
 // media API or a retired playlist feed, and `jwpsrv.com/feed/` answers 404 for ids the player
 // plays. RebelMouse frames the loader script on its publisher's own site, and nothing in that host
 // names JW Player, so it reads on any host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'media',
     main: 'https://cdn.jwplayer.com/players/{mediaId}-{playerId}.html',
@@ -53,4 +53,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const jwplayer = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const jwplayer = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

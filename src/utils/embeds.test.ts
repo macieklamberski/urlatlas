@@ -94,4 +94,18 @@ describe('defineEmbedUrls', () => {
 
     expect(pageless.getPageUrl('https://player.example.com/live/news')).toBeUndefined()
   })
+  it('should write the main URL of a row with its own host for a read on any host', () => {
+    const value = embedRows([
+      {
+        key: 'post',
+        main: 'https://player.example.com/post/{id}',
+        aliases: ['{scheme}://{host}/frame/?id={id}'],
+      },
+    ])
+    const table = defineEmbedUrls(value)
+    const url = 'https://publisher.example/frame/?id=123'
+
+    expect(table.getMainUrl(url, { isAnyHost: true })).toBe('https://player.example.com/post/123')
+    expect(table.getMainUrl(url)).toBeUndefined()
+  })
 })

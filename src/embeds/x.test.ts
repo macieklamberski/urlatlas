@@ -227,13 +227,12 @@ describe('x', () => {
       expect(x.readUrl(value, options)).toBeUndefined()
     })
 
-    it('should build the player of the post the frame names', () => {
+    it('should write the player of the post the frame names as its main URL', () => {
       const value =
         'http://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch&id=778885359811911680'
-      const values = x.readUrl(value, options)?.values ?? {}
       const expected = 'https://platform.twitter.com/embed/Tweet.html?id=778885359811911680'
 
-      expect(x.buildUrl('post', values)).toBe(expected)
+      expect(x.getMainUrl(value, options)).toBe(expected)
     })
 
     it('should not read the frame off any host', () => {
@@ -241,6 +240,7 @@ describe('x', () => {
         'http://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch&id=778885359811911680'
 
       expect(x.readUrl(value)).toBeUndefined()
+      expect(x.getMainUrl(value)).toBeUndefined()
     })
   })
 })
