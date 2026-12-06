@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import { findHiddenRows } from 'urlmason'
 import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { internetArchive } from './internetArchive.js'
@@ -52,6 +53,15 @@ const playerCases: Array<PlayerCase> = [
     { id: 'some_album', settings: 'autoplay=1' },
   ],
   [
+    'https://archive.org/embed/making-usb-accessible-teardown-2019&poster=https://archive.org/download/making-usb-accessible-teardown-2019/making-usb-accessible-teardown-2019.thumbs/making-usb-accessible-teardown-2019_000001.jpg',
+    'item',
+    {
+      id: 'making-usb-accessible-teardown-2019',
+      settings:
+        'poster=https://archive.org/download/making-usb-accessible-teardown-2019/making-usb-accessible-teardown-2019.thumbs/making-usb-accessible-teardown-2019_000001.jpg',
+    },
+  ],
+  [
     'https://archive.org/audio/xspf_player.swf?playlist_url=http%3A%2F%2Fwww.archive.org%2Faudio%2Fxspf-maker.php%3Fidentifier%3DWeezyAndTheSwish',
     'item',
     { id: 'WeezyAndTheSwish' },
@@ -71,7 +81,6 @@ const edgePlayerCases: Array<PlayerCase> = [
 ]
 
 const refusedPlayerValues: Array<string> = [
-  'https://archive.org/embed/making-usb-accessible-teardown-2019&poster=https://archive.org/download/making-usb-accessible-teardown-2019/making-usb-accessible-teardown-2019.thumbs/making-usb-accessible-teardown-2019_000001.jpg',
   'https://archive.org/details/@alexyz',
   'https://archive.org/download/7meNiebo/7n199_Psycholog_na_temat_gender.mp3',
   'https://archive.org/about',
@@ -108,6 +117,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://archive.org/embed/some_album?playlist=1',
   ],
   [
+    'https://archive.org/embed/making-usb-accessible-teardown-2019&poster=https://archive.org/download/making-usb-accessible-teardown-2019/making-usb-accessible-teardown-2019.thumbs/making-usb-accessible-teardown-2019_000001.jpg',
+    'https://archive.org/embed/making-usb-accessible-teardown-2019',
+  ],
+  [
     'http://archive.org/embed/hand_that_rocks_librivox&playlist=1',
     'https://archive.org/embed/hand_that_rocks_librivox?playlist=1',
   ],
@@ -139,6 +152,10 @@ describe('internetArchive', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(internetArchive, [value, expected], false)
+  })
+
+  it('should hide no row behind a check refusal', () => {
+    expect(findHiddenRows(internetArchive)).toEqual([])
   })
 
   it('should build the player of a file inside an item', () => {
