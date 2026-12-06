@@ -160,6 +160,12 @@ describe('cnn', () => {
     expect(cnn.getPageUrl(value)).toBe(expected)
   })
 
+  it('should build no player for a video id holding a question mark', () => {
+    const value = { id: 'arts/2018/07/09/spencer-tunick?x.cnn' }
+
+    expect(cnn.buildUrl('video', value)).toBeUndefined()
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(cnn, [value, key, params], true)

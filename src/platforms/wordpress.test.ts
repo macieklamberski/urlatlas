@@ -56,10 +56,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'wordpress:category', format: 'rss' },
   ],
   [
-    'https://example.wordpress.com/Category/news/feed/',
-    { key: 'wordpress:post-comments', format: 'rss' },
-  ],
-  [
     'https://example.wordpress.com/category/news/local/feed/',
     { key: 'wordpress:category', format: 'rss' },
   ],
@@ -220,6 +216,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/Feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/?feed=RSS2', { key: 'wordpress:posts', format: 'rss' }],
+  [
+    'https://example.wordpress.com/Category/news/feed/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  ['https://example.wordpress.com/Tag/news/feed/', { key: 'wordpress:tag', format: 'rss' }],
+  ['https://example.wordpress.com/Author/bob/feed/', { key: 'wordpress:author', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -961,18 +965,6 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a posts feed with its path in another letter case', () => {
-      const value = 'https://example.wordpress.com/Feed/'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a posts feed with its query value in another letter case', () => {
-      const value = 'https://example.wordpress.com/?feed=RSS2'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     describe('edge spellings', () => {
       it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
         expectFeedHint(wordpress, [value, expected], true)
@@ -1451,10 +1443,11 @@ describe('wordpress', () => {
       expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
-    it('should return undefined for an alias in another letter case', () => {
-      const value = 'https://example.wordpress.com/Feed/RSS2/'
+    it('should rewrite an archive feed with its route word in another letter case', () => {
+      const value = 'https://example.wordpress.com/Category/news/feed/'
+      const expected = 'https://example.wordpress.com/category/news/feed/'
 
-      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
     it('should return undefined for an alias spelling on a site of its own domain', () => {

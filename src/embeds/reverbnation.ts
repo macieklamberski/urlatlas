@@ -26,7 +26,11 @@ const embeds = urlRows([
   },
   {
     key: 'widget',
-    main: 'https://www.reverbnation.com/widget_code/html_widget/{id}{?widget_id}',
+    main: 'https://www.reverbnation.com/widget_code/html_widget/{id}?widget_id={widgetId}',
+  },
+  {
+    key: 'widget',
+    main: 'https://www.reverbnation.com/widget_code/html_widget/{id}',
     aliases: [
       'https://cache.reverbnation.com/widgets/swf/{revision}/{player}.swf?id={id}',
       'https://cache.reverbnation.com/widgets/swf/{revision}/{player}.swf?emailPlaylist={id}',

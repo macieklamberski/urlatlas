@@ -6,7 +6,7 @@ const hosts = { subdomain: ['cnn.com', 'cnn.io', 'cdn.turner.com'] }
 
 // A video is the path of its page, `{section}/{yyyy}/{mm}/{dd}/{slug}.cnn`. The suffix keeps out
 // the other Turner properties on the same CDN, whose ids are numbers.
-const checks = { id: /^(?:[^/]+\/)+\d{4}\/\d{2}\/\d{2}\/[^/]+\.cnn$/i }
+const checks = { id: /^(?:[^/?#]+\/)+\d{4}\/\d{2}\/\d{2}\/[^/?#]+\.cnn$/i }
 
 // The fave player answers 200 for any video, and 404 at `/v1/fav` with no slash or in capitals.
 // `customer`, `edition` and `env` pick the player's settings, written as CNN's snippet writes

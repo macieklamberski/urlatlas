@@ -17,7 +17,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.reverbnation.com/widget_code/html_widget/Album_170738?widget_id=55&context_type=album',
     'widget',
-    { id: 'Album_170738', widget_id: '55' },
+    { id: 'Album_170738', widgetId: '55' },
   ],
   [
     'https://www.reverbnation.com/widget_code/html_widget/artist_3930057?widget_id=55&pwc[song_ids]=34482761&context_type=song&spoid=promoter_2740&pwc[size]=small&pwc[branded]=1&pwc[color]=dark',
