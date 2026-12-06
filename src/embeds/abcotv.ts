@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The eight ABC owned stations, on one site platform and one video id space.
 const stationHosts = {
@@ -18,11 +18,12 @@ const stationHosts = {
 // A station's pages write the player as `{station}/video/embed?pid={pid}`, which answers 302 onto
 // `/video/embed/?pid={pid}`. A pid plays on every station's host, each with its own branding, so
 // the main URL keeps the station. The clip's page names the same clip.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: '{scheme}://{host}/video/embed?pid={pid}',
     aliases: ['{scheme}://{host}/videoClip/{pid}'],
+    page: 'https://{host}/videoClip/{pid}/',
   },
 ])
 
@@ -33,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const abcotv = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const abcotv = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -127,6 +127,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.theguardian.com/embed/video/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
+    'https://www.theguardian.com/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
+  ],
+]
+
 describe('guardian', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(guardian, [value, key, params], false)
@@ -138,6 +145,10 @@ describe('guardian', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(guardian, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(guardian.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

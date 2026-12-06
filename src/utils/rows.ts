@@ -1,5 +1,5 @@
 import type { UrlRow } from 'urlmason'
-import type { FaviconUrlRow, FeedUrlRow } from '../types.js'
+import type { EmbedUrlRow, FaviconUrlRow, FeedUrlRow } from '../types.js'
 
 // A row with no field its type does not name.
 export type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, never>
@@ -12,7 +12,7 @@ export const feedRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FeedUrlRow
   return rows
 }
 
-// The rows of a page, site or embed table as given, each key a literal type the table's methods
+// The rows of a page or site table as given, each key a literal type the table's methods
 // take and each template a literal type its reads are typed from.
 export const urlRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlRow>(
   rows: Array<ExactRow<Row, UrlRow>>,
@@ -24,6 +24,14 @@ export const urlRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlRow>(
 // a literal type its reads are typed from.
 export const faviconRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FaviconUrlRow>(
   rows: Array<ExactRow<Row, FaviconUrlRow>>,
+): Array<Row> => {
+  return rows
+}
+
+// The rows of an embeds table as given, each key a literal type the table's methods take and each
+// template a literal type its reads are typed from.
+export const embedRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends EmbedUrlRow>(
+  rows: Array<ExactRow<Row, EmbedUrlRow>>,
 ): Array<Row> => {
   return rows
 }

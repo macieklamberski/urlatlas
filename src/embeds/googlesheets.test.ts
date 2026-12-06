@@ -164,6 +164,41 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubhtml/sheet?gid=393389165',
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubhtml?gid=393389165&range=A30:I34',
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml/sheet?gid=573553659',
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1D6w8dbh2Fkftr1k6puOjq-Q2xiTKYt1Tutn65X82KMQ/pubhtml?gid=0',
+    'https://docs.google.com/spreadsheets/d/1D6w8dbh2Fkftr1k6puOjq-Q2xiTKYt1Tutn65X82KMQ/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1lbhLGFvh3K1L4vCLPZ0n1EoZsIvP2223Xa7T3jTz874/preview#gid=1192960626',
+    'https://docs.google.com/spreadsheets/d/1lbhLGFvh3K1L4vCLPZ0n1EoZsIvP2223Xa7T3jTz874/edit',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1D6w8dbh2Fkftr1k6puOjq-Q2xiTKYt1Tutn65X82KMQ/preview',
+    'https://docs.google.com/spreadsheets/d/1D6w8dbh2Fkftr1k6puOjq-Q2xiTKYt1Tutn65X82KMQ/edit',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubchart?oid=393389165',
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1s8zs0Ho1XvBGXspVh2mEOfiE06g-4J2BFip8rOdLVho/pubchart?oid=390769411',
+    'https://docs.google.com/spreadsheets/d/1s8zs0Ho1XvBGXspVh2mEOfiE06g-4J2BFip8rOdLVho/pubhtml',
+  ],
+]
+
 describe('googlesheets', () => {
   it.each(embedCases)('should read %s as the %s frame', (value, key, params) => {
     expectRead(googlesheets, [value, key, params], false)
@@ -175,6 +210,10 @@ describe('googlesheets', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googlesheets, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(googlesheets.getPageUrl(value)).toBe(expected)
   })
 
   it.todo('should read a published sheet whose path doubles the slash before its id', () => {

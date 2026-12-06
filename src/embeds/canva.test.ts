@@ -36,6 +36,8 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { designId: 'DAG62mbEN8w', token: 'Qvs_ZzTGrVyXRpFtzi5plQ' },
   ],
+  ['https://www.canva.com/design/DAF2TVSHHCU/watch?embed', 'video', { designId: 'DAF2TVSHHCU' }],
+  ['https://www.canva.com/design/DAF2TVSHHCU/watch', 'video', { designId: 'DAF2TVSHHCU' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -83,12 +85,35 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch',
     'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch?embed',
   ],
+  [
+    'https://www.canva.com/design/DAF2TVSHHCU/watch',
+    'https://www.canva.com/design/DAF2TVSHHCU/watch?embed',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://canva.com/design/DAHLowacSd4/Iib_p9ZXNzXpiYJosyMbIw/VIEW',
     'https://www.canva.com/design/DAHLowacSd4/Iib_p9ZXNzXpiYJosyMbIw/view?embed',
+  ],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.canva.com/design/DAHLowacSd4/Iib_p9ZXNzXpiYJosyMbIw/view?embed',
+    'https://www.canva.com/design/DAHLowacSd4/Iib_p9ZXNzXpiYJosyMbIw/view',
+  ],
+  [
+    'https://www.canva.com/design/DAHLowacSd4/view?embed',
+    'https://www.canva.com/design/DAHLowacSd4/view',
+  ],
+  [
+    'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch?embed',
+    'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch',
+  ],
+  [
+    'https://www.canva.com/design/DAF2TVSHHCU/watch?embed',
+    'https://www.canva.com/design/DAF2TVSHHCU/watch',
   ],
 ]
 
@@ -103,6 +128,10 @@ describe('canva', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(canva, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(canva.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

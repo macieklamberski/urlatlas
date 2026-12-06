@@ -141,6 +141,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://archive.org/embed/CmmonsBaby2011-now/cmmonsbaby070.mp3',
+    'https://archive.org/details/CmmonsBaby2011-now/cmmonsbaby070.mp3',
+  ],
+  [
+    'https://archive.org/embed/some_album?playlist=1&start=42',
+    'https://archive.org/details/some_album',
+  ],
+]
+
 describe('internetArchive', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(internetArchive, [value, key, params], false)
@@ -166,6 +177,10 @@ describe('internetArchive', () => {
     const expected = 'https://archive.org/embed/7meNiebo/7n199_Psycholog_na_temat_gender.mp3'
 
     expect(internetArchive.buildUrl('item', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(internetArchive.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -34,6 +34,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.imgflip.com/embed/5gh77x/', 'https://imgflip.com/embed/5gh77x'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://i.imgflip.com/5ns8ip.gif', 'https://imgflip.com/gif/5ns8ip'],
+]
+
 describe('imgflip', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(imgflip, [value, key, params], false)
@@ -45,6 +49,10 @@ describe('imgflip', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(imgflip, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(imgflip.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

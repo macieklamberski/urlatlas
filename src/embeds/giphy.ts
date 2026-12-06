@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A GIF ID holds letters and digits, which is where a page's title slug ends.
@@ -9,7 +9,7 @@ const checks = { id: alphanumericRegex }
 // title slug, the Twitter card frame and the file on a media host name the same GIF. A file URL the
 // API hands out puts a `v1.{cid}` segment before the ID. The embed answers 308 from a trailing
 // slash and 404 to its route word in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'gif',
     main: 'https://giphy.com/embed/{id}',
@@ -21,6 +21,7 @@ const embeds = urlRows([
       '{scheme}://{media}.giphy.com/media/{id}/giphy.gif',
       '{scheme}://{media}.giphy.com/media/v1.{cid}/{id}/giphy.gif',
     ],
+    page: 'https://giphy.com/gifs/{id}',
   },
 ])
 
@@ -31,4 +32,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const giphy = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const giphy = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

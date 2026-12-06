@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 const checks = { language: isLocale }
 
@@ -10,13 +10,12 @@ const checks = { language: isLocale }
 // The retired players took that URL in `json_url`, plain or with a query of its own, under
 // `/player/{playerVersion}/` or no version, as `index.html` or `index.php`. The versioned ones
 // answer 301 onto the unversioned one. The route words answer 404 in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'program',
     main: 'https://www.arte.tv/embeds/{language}/{id}',
     aliases: [
       'https://www.arte.tv/{language}/videos/{id}/{slug}/',
-      'https://www.arte.tv/{language}/videos/{id}/',
       'https://www.arte.tv/guide/{language}/{id}/{slug}',
       'https://api.arte.tv/api/player/{version}/config/{language}/{id}',
       'https://www.arte.tv/player/{playerVersion}/index.{extension}?json_url=https://api.arte.tv/api/player/{version}/config/{language}/{id}?{configQuery}',
@@ -24,6 +23,7 @@ const embeds = urlRows([
       'https://www.arte.tv/player/index.{extension}?json_url=https://api.arte.tv/api/player/{version}/config/{language}/{id}?{configQuery}',
       'https://www.arte.tv/player/index.{extension}?json_url=https://api.arte.tv/api/player/{version}/config/{language}/{id}',
     ],
+    page: 'https://www.arte.tv/{language}/videos/{id}/',
   },
 ])
 
@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const arte = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const arte = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

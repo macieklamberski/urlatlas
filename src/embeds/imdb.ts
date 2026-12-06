@@ -1,10 +1,10 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player answers 302 onto its trailing slash. The retired `/videoembed/{id}` and
 // `/video/{source}/{id}/imdb/embed` answer 302 onto it, whatever the source word. The video's
 // watch page, under a source word or none, names the same video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.imdb.com/video/embed/{id}/',
@@ -12,8 +12,8 @@ const embeds = urlRows([
       'https://www.imdb.com/videoembed/{id}',
       'https://www.imdb.com/video/{source}/{id}/imdb/embed',
       'https://www.imdb.com/video/{source}/{id}/',
-      'https://www.imdb.com/video/{id}/',
     ],
+    page: 'https://www.imdb.com/video/{id}/',
   },
 ])
 
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const imdb = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const imdb = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

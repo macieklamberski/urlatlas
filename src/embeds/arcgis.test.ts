@@ -166,6 +166,45 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://carto.maps.arcgis.com/home/webmap/embedViewer.html?webmap=115bdac4334d46ef86b6414ab63b260a&extent=-139.4316,18.7911,-62.2896,55.2527',
+    'https://www.arcgis.com/home/webmap/embedViewer.html?webmap=115bdac4334d46ef86b6414ab63b260a',
+  ],
+  [
+    'https://www.arcgis.com/apps/instant/basic/index.html?appid=6b81ccb18d40497d879207d291dcc966&locale=es',
+    'https://www.arcgis.com/apps/instant/basic/index.html?appid=6b81ccb18d40497d879207d291dcc966',
+  ],
+  [
+    'https://www.arcgis.com/apps/dashboards/bda7594740fd40299423467b48e9ecf6',
+    'https://www.arcgis.com/apps/dashboards/bda7594740fd40299423467b48e9ecf6',
+  ],
+  [
+    'https://storymaps.arcgis.com/stories/ec8a4b675cac476380df910304a47547?locale=de',
+    'https://storymaps.arcgis.com/stories/ec8a4b675cac476380df910304a47547',
+  ],
+  [
+    'https://storymaps.arcgis.com/collections/984d18ba39934a2095bb793b28ad697e?item=2',
+    'https://storymaps.arcgis.com/collections/984d18ba39934a2095bb793b28ad697e',
+  ],
+  [
+    'https://experience.arcgis.com/experience/ebec3698f7a94be5a43e9370f2f5015a',
+    'https://experience.arcgis.com/experience/ebec3698f7a94be5a43e9370f2f5015a',
+  ],
+  [
+    'https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=02b63130e0ad4462a904215858213ee7&level=12',
+    'https://www.arcgis.com/apps/mapviewer/index.html?webmap=02b63130e0ad4462a904215858213ee7',
+  ],
+  [
+    'https://www.arcgis.com/apps/Embed/index.html?webmap=5179ec6c47cf4fbb8ac31f6476b31203&extent=-1,-1,1,1',
+    'https://www.arcgis.com/home/webmap/embedViewer.html?webmap=5179ec6c47cf4fbb8ac31f6476b31203',
+  ],
+  [
+    'https://experience.arcgis.com/experience/2cf7ebbe492f401db826cb21eae9bfae/page/Page-1',
+    'https://experience.arcgis.com/experience/2cf7ebbe492f401db826cb21eae9bfae',
+  ],
+]
+
 describe('arcgis', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(arcgis, [value, key, params], false)
@@ -177,6 +216,10 @@ describe('arcgis', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(arcgis, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(arcgis.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A video id is digits, which tells the legacy video page `/v/{id}` from the player's own files
@@ -11,7 +11,7 @@ const checks = { id: digitsRegex }
 // names the player `video-embed.html`, which answers 404 when the id comes as `id` or the route in
 // capitals. The share snippet's `embed.js` script writes that player for its `id`. The legacy
 // video page `/v/{id}/{slug}/` answers 301 onto the video page, which names the same video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'foxnews',
     main: 'https://video.foxnews.com/v/video-embed.html?video_id={id}',
@@ -19,8 +19,8 @@ const embeds = urlRows([
       'https://video.foxnews.com/v/embed.js?id={id}',
       'https://video.foxnews.com/v/{id}/{slug}',
       'https://video.foxnews.com/v/{id}',
-      'https://www.foxnews.com/video/{id}',
     ],
+    page: 'https://www.foxnews.com/video/{id}',
   },
   {
     key: 'foxbusiness',
@@ -29,8 +29,8 @@ const embeds = urlRows([
       'https://video.foxbusiness.com/v/embed.js?id={id}',
       'https://video.foxbusiness.com/v/{id}/{slug}',
       'https://video.foxbusiness.com/v/{id}',
-      'https://www.foxbusiness.com/video/{id}',
     ],
+    page: 'https://www.foxbusiness.com/video/{id}',
   },
 ])
 
@@ -42,4 +42,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const foxnews = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const foxnews = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

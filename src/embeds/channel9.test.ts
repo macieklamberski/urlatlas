@@ -186,6 +186,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://channel9.msdn.com/Shows/Azure-Friday/Introducing-Azure-Analysis-Services/player',
+    'https://learn.microsoft.com/shows/Azure-Friday/Introducing-Azure-Analysis-Services',
+  ],
+]
+
 describe('channel9', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(channel9, [value, key, params], false)
@@ -197,6 +204,10 @@ describe('channel9', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(channel9, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(channel9.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

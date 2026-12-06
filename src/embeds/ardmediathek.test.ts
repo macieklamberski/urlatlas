@@ -106,6 +106,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.ardmediathek.de/embed/NjVmZWU0NjQtYTE1Mi00NjBkLTk5ODAtZmIwYmE5NDAwYjU4',
+    'https://www.ardmediathek.de/video/NjVmZWU0NjQtYTE1Mi00NjBkLTk5ODAtZmIwYmE5NDAwYjU4',
+  ],
+]
+
 describe('ardmediathek', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ardmediathek, [value, key, params], false)
@@ -117,6 +124,10 @@ describe('ardmediathek', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ardmediathek, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ardmediathek.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

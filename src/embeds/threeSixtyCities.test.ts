@@ -76,6 +76,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.360cities.net/embed_iframe/af-chapman-youth-hostel-ship-sweden',
+    'https://www.360cities.net/image/af-chapman-youth-hostel-ship-sweden',
+  ],
+]
+
 describe('threeSixtyCities', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(threeSixtyCities, [value, key, params], false)
@@ -87,6 +94,10 @@ describe('threeSixtyCities', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(threeSixtyCities, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(threeSixtyCities.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

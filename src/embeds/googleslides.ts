@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { ampersandlessRegex, digitsRegex } from '../utils/urls.js'
 
 // A share link writes flags behind the slide in its fragment, cut off at the first `&`.
@@ -17,7 +17,7 @@ const legacyQuery = '{&slide}'
 // `/presentation/d/{id}/embed`. A Workspace prefix, `/a/{workspace}/`, and an account index,
 // `/u/{account}/`, only pick the sign-in and serve the same deck. A share link writes the slide it
 // opens on in the fragment. The route words answer 404 in capitals and with a trailing slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'deck',
     main: `https://docs.google.com/presentation/d/e/{publishedId}/embed${deckQuery}#slide={startSlide}`,
@@ -40,6 +40,7 @@ const embeds = urlRows([
       `https://docs.google.com/a/{workspace}/presentation/d/e/{publishedId}${deckQuery}#slide={startSlide}`,
       `https://docs.google.com/presentation/u/{account}/d/e/{publishedId}${deckQuery}#slide={startSlide}`,
     ],
+    page: 'https://docs.google.com/presentation/d/e/{publishedId}/pub',
   },
   {
     key: 'deck',
@@ -63,6 +64,7 @@ const embeds = urlRows([
       `https://docs.google.com/a/{workspace}/presentation/d/e/{publishedId}${deckQuery}`,
       `https://docs.google.com/presentation/u/{account}/d/e/{publishedId}${deckQuery}`,
     ],
+    page: 'https://docs.google.com/presentation/d/e/{publishedId}/pub',
   },
   {
     key: 'deck',
@@ -91,6 +93,7 @@ const embeds = urlRows([
       `https://docs.google.com/presentation/embed?id={id}${legacyQuery}#slide={startSlide}`,
       `https://docs.google.com/a/{workspace}/presentation/embed?id={id}${legacyQuery}#slide={startSlide}`,
     ],
+    page: 'https://docs.google.com/presentation/d/{id}/pub',
   },
   {
     key: 'deck',
@@ -116,6 +119,7 @@ const embeds = urlRows([
       `https://docs.google.com/presentation/embed?id={id}${legacyQuery}`,
       `https://docs.google.com/a/{workspace}/presentation/embed?id={id}${legacyQuery}`,
     ],
+    page: 'https://docs.google.com/presentation/d/{id}/pub',
   },
 ])
 
@@ -126,4 +130,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googleslides = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const googleslides = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

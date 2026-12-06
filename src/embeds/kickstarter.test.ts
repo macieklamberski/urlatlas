@@ -19,6 +19,11 @@ const embedCases: Array<EmbedCase> = [
     'card',
     { creator: '78929588', project: 'cthulhu-dark' },
   ],
+  [
+    'https://www.kickstarter.com/projects/78929588/cthulhu-dark',
+    'card',
+    { creator: '78929588', project: 'cthulhu-dark' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -40,7 +45,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://www.kickstarter.com/projects/78929588/cthulhu-dark',
   'https://www.kickstarter.com/projects/78929588/cthulhu-dark/embed/video.html',
   'https://www.kickstarter.com/projects/78929588/cthulhu-dark/widget/card.js',
   'https://www.kickstarter.com/projects/78929588/cthulhu-dark/widget/video.html/extra',
@@ -74,6 +78,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.kickstarter.com/projects/78929588/cthulhu-dark/widget/card.html',
+    'https://www.kickstarter.com/projects/78929588/cthulhu-dark',
+  ],
+  [
+    'https://www.kickstarter.com/projects/larianstudios/divinity-original-sin-2/widget/video.html',
+    'https://www.kickstarter.com/projects/larianstudios/divinity-original-sin-2',
+  ],
+]
+
 describe('kickstarter', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(kickstarter, [value, key, params], false)
@@ -85,6 +100,10 @@ describe('kickstarter', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(kickstarter, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(kickstarter.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

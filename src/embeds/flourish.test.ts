@@ -67,6 +67,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://public.flourish.studio/story/3641056', 'https://flo.uri.sh/story/3641056/embed'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://flo.uri.sh/visualisation/29541520/embed',
+    'https://public.flourish.studio/visualisation/29541520/',
+  ],
+]
+
 describe('flourish', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(flourish, [value, key, params], false)
@@ -78,6 +85,10 @@ describe('flourish', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(flourish, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(flourish.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

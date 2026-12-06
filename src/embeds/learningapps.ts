@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { alphanumericRegex, digitsRegex } from '../utils/urls.js'
 
 // An exercise is named by its number or its public key, both letters and digits.
@@ -10,7 +10,7 @@ const checks = { id: alphanumericRegex }
 // and the page `/display?v={id}` name the same exercise. `www` answers 302 to the home page, and
 // the route words answer in lowercase only. The exercise's page `/{number}` names it by its number
 // alone.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'exercise',
     main: 'https://learningapps.org/watch?app={id}',
@@ -29,6 +29,7 @@ const embeds = urlRows([
     main: 'https://learningapps.org/watch?app={id}',
     aliases: ['https://learningapps.org/{id}'],
     checks: { id: digitsRegex },
+    page: 'https://learningapps.org/{id}',
   },
 ])
 
@@ -39,4 +40,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const learningapps = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const learningapps = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
