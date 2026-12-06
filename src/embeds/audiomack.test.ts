@@ -167,6 +167,25 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://audiomack.com/embed/larrynorman/song/burn-2',
+    'https://audiomack.com/larrynorman/song/burn-2',
+  ],
+  [
+    'https://audiomack.com/embed/chuuwee/album/cool-world',
+    'https://audiomack.com/chuuwee/album/cool-world',
+  ],
+  [
+    'https://audiomack.com/embed/playlist/audiomack/90s-dance-hits',
+    'https://audiomack.com/audiomack/playlist/90s-dance-hits',
+  ],
+  [
+    'http://www.audiomack.com/embed3/hhs1987/pound-cake-freestyle-2?c1=fc881e',
+    'https://audiomack.com/hhs1987/song/pound-cake-freestyle-2',
+  ],
+]
+
 describe('audiomack', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(audiomack, [value, key, params], false)
@@ -178,6 +197,16 @@ describe('audiomack', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(audiomack, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(audiomack.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should build no page for a private item', () => {
+    const value = 'https://audiomack.com/embed/mlgmusiz/song/new-year-new-glory?key=a1b2c3'
+
+    expect(audiomack.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
