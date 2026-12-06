@@ -43,6 +43,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}',
     ],
+    page: 'https://www.komoot.com/collection/{collectionId}/{slug}',
   },
   {
     key: 'collection',

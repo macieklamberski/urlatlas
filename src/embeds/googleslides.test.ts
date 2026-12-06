@@ -146,8 +146,16 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/embed#slide=id.p5',
+    'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/pub',
+  ],
+  [
     'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/embed',
     'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/pub',
+  ],
+  [
+    'https://docs.google.com/presentation/d/1Hon1kkhjBilU1QXrpoC5TRK7vTqoGbYxvI1vFfuLtLM/embed#slide=id.g117889fc3d_0_0',
+    'https://docs.google.com/presentation/d/1Hon1kkhjBilU1QXrpoC5TRK7vTqoGbYxvI1vFfuLtLM/pub',
   ],
   [
     'https://docs.google.com/presentation/d/1elLlCMSHhJP-PbDoML8ytuWr0smzhBiXEfHIOBqnaHk/embed',

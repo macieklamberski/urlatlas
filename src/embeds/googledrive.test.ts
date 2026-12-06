@@ -17,7 +17,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://drive.google.com/file/d/1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G/view?usp=sharing',
     'file',
-    { id: '1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G' },
+    { scheme: 'https', host: 'drive.google.com', id: '1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G' },
   ],
   [
     'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/edit',

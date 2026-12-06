@@ -18,7 +18,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://books.google.com/books?id=WZdCAwAAQBAJ&pg=PA12',
     'volume',
-    { id: 'WZdCAwAAQBAJ', pg: 'PA12' },
+    { scheme: 'https', host: 'books.google.com', id: 'WZdCAwAAQBAJ', pg: 'PA12' },
   ],
 ]
 

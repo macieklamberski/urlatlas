@@ -32,7 +32,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.educaplay.com/learning-resources/5225243-profissoes.html',
     'game',
-    { id: '5225243', slug: 'profissoes' },
+    { scheme: 'https', host: 'www.educaplay.com', id: '5225243', slug: 'profissoes' },
   ],
   [
     'https://es.educaplay.com/recursos-educativos/5225243-profissoes.html',

@@ -22,7 +22,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://media.ccc.de/v/why2025-23-tic-80-byte-jam',
     'talk',
-    { slug: 'why2025-23-tic-80-byte-jam' },
+    { scheme: 'https', host: 'media.ccc.de', slug: 'why2025-23-tic-80-byte-jam' },
   ],
 ]
 

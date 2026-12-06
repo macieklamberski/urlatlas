@@ -21,6 +21,7 @@ const embeds = embedRows([
       'https://docs.google.com/document/d/e/{token}/pub{?embedded}#heading={heading}',
       'https://docs.google.com/a/{workspace}/document/d/e/{token}/pub{?embedded}#heading={heading}',
     ],
+    page: 'https://docs.google.com/document/d/e/{token}/pub',
   },
   {
     key: 'published',
@@ -29,6 +30,7 @@ const embeds = embedRows([
       'https://docs.google.com/document/d/{docId}/pub{?embedded}#heading={heading}',
       'https://docs.google.com/a/{workspace}/document/d/{docId}/pub{?embedded}#heading={heading}',
     ],
+    page: 'https://docs.google.com/document/d/{docId}/pub',
   },
   {
     key: 'published',

@@ -40,6 +40,7 @@ const embeds = embedRows([
       `https://docs.google.com/a/{workspace}/presentation/d/e/{publishedId}${deckQuery}#slide={startSlide}`,
       `https://docs.google.com/presentation/u/{account}/d/e/{publishedId}${deckQuery}#slide={startSlide}`,
     ],
+    page: 'https://docs.google.com/presentation/d/e/{publishedId}/pub',
   },
   {
     key: 'deck',
@@ -92,6 +93,7 @@ const embeds = embedRows([
       `https://docs.google.com/presentation/embed?id={id}${legacyQuery}#slide={startSlide}`,
       `https://docs.google.com/a/{workspace}/presentation/embed?id={id}${legacyQuery}#slide={startSlide}`,
     ],
+    page: 'https://docs.google.com/presentation/d/{id}/pub',
   },
   {
     key: 'deck',

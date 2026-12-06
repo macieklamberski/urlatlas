@@ -56,6 +56,8 @@ const embedCases: Array<EmbedCase> = [
     'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',
     'collection',
     {
+      scheme: 'https',
+      host: 'www.komoot.com',
       collectionId: '3965053',
       slug: 'best-of-national-cycling-routes-of-estonian-islands',
     },
@@ -126,6 +128,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.komoot.com/de-de/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed',
+    'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',
+  ],
   [
     'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed',
     'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',

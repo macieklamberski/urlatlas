@@ -55,12 +55,12 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://iheart.com/podcast/24837940/episode/305951801/',
     'episode',
-    { showId: '24837940', episodeId: '305951801' },
+    { scheme: 'https', host: 'iheart.com', showId: '24837940', episodeId: '305951801' },
   ],
   [
     'https://www.iheart.com/PODCAST/84297824/EPISODE/87767164/',
     'episode',
-    { showId: '84297824', episodeId: '87767164' },
+    { scheme: 'https', host: 'www.iheart.com', showId: '84297824', episodeId: '87767164' },
   ],
   [
     'https://www.iheart.com/live/pride-radio-3949',

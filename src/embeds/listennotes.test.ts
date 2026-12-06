@@ -68,6 +68,11 @@ const embedCases: Array<EmbedCase> = [
     { podcast: 'switched-on-pop-vulture-YAyMJOkLo-7' },
   ],
   [
+    'https://www.listennotes.com/podcasts/nokia-chronicles/david-wood-symbian-psion-XGD3Cq8pn9j/',
+    'episode',
+    { podcastSlug: 'nokia-chronicles', episode: 'david-wood-symbian-psion-XGD3Cq8pn9j' },
+  ],
+  [
     'https://www.listennotes.com/playlists/altacities-ulimv5yN7ZW/podcasts/',
     'playlist',
     { playlist: 'altacities-ulimv5yN7ZW', list: 'podcasts' },
@@ -93,7 +98,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://www.listennotes.com/podcasts/nokia-chronicles/david-wood-symbian-psion-XGD3Cq8pn9j/',
   'https://www.listennotes.com/listen/altacities-ulimv5yN7ZW/podcasts/',
   'https://www.listennotes.com/embedded/e/',
   'https://www.listennotes.com/embedded/x/698f97a6d5eb47e0a2ebbfa52b008065/',
@@ -146,6 +150,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.listennotes.com/embedded/e/698f97a6d5eb47e0a2ebbfa52b008065/',
     'https://www.listennotes.com/e/698f97a6d5eb47e0a2ebbfa52b008065/',
+  ],
+  [
+    'https://www.listennotes.com/podcasts/nokia-chronicles/david-wood-symbian-psion-XGD3Cq8pn9j/embed/',
+    'https://www.listennotes.com/podcasts/nokia-chronicles/david-wood-symbian-psion-XGD3Cq8pn9j/',
   ],
   [
     'https://www.listennotes.com/podcasts/song-exploder-hrishikesh-hirway-Ut3fuw2xdYv/embed/',

@@ -10,7 +10,11 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'https', host: 'embed.indavideo.hu', id: '3ddcb61602' },
   ],
-  ['https://indavideo.hu/video/835f3e91e5', 'video', { id: '835f3e91e5' }],
+  [
+    'https://indavideo.hu/video/835f3e91e5',
+    'video',
+    { scheme: 'https', host: 'indavideo.hu', id: '835f3e91e5' },
+  ],
   ['http://files.indavideo.hu/player/vc_o.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],
   ['http://files.indavideo.hu/player/gup.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],
   ['http://assets.indavideo.hu/swf/player.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],

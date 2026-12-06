@@ -25,6 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/material/iframe/id/{materialId}/height/{height}{/between*}/width/{width}',
       '{scheme}://{host}/material/iframe/id/{materialId}{/before*}/height/{height}{/between*}/width/{width}',
     ],
+    page: 'https://www.geogebra.org/m/{materialId}',
   },
   {
     key: 'material',

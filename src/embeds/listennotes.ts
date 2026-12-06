@@ -31,6 +31,7 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://www.listennotes.com/podcasts/{podcastSlug}/{episode}/embed/{?t}',
     aliases: ['https://www.listennotes.com/{locale}/podcasts/{podcastSlug}/{episode}/embed/{?t}'],
+    page: 'https://www.listennotes.com/podcasts/{podcastSlug}/{episode}/',
   },
   {
     key: 'podcast',

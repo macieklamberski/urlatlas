@@ -36,7 +36,11 @@ const embedCases: Array<EmbedCase> = [
     'material',
     { scheme: 'http', host: 'tube.geogebra.org', materialId: '692835' },
   ],
-  ['https://www.geogebra.org/m/NM8q9xuS', 'material', { materialId: 'NM8q9xuS' }],
+  [
+    'https://www.geogebra.org/m/NM8q9xuS',
+    'material',
+    { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
+  ],
   [
     'https://www.geogebra.org/classic/gjencrn6?embed',
     'material',
@@ -82,7 +86,11 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
-  ['https://www.geogebra.org/M/NM8q9xuS', 'material', { materialId: 'NM8q9xuS' }],
+  [
+    'https://www.geogebra.org/M/NM8q9xuS',
+    'material',
+    { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
+  ],
   ['https://www.geogebra.org/material/IFRAME/id/yqZMrWXI', 'material', { materialId: 'yqZMrWXI' }],
 ]
 
@@ -154,6 +162,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+    'https://www.geogebra.org/m/yqZMrWXI',
+  ],
   ['https://www.geogebra.org/material/iframe/id/yqZMrWXI', 'https://www.geogebra.org/m/yqZMrWXI'],
 ]
 

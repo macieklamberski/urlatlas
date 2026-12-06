@@ -18,6 +18,7 @@ const embeds = embedRows([
     key: 'status',
     main: '{scheme}://{host}/@{user}/{id}/embed',
     aliases: [
+      '{scheme}://{host}/@{user}/{id}',
       '{scheme}://{host}/users/{user}/statuses/{id}/embed',
       '{scheme}://{host}/users/{user}/statuses/{id}',
     ],

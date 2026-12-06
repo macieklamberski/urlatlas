@@ -136,6 +136,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://docs.google.com/document/d/e/2PACX-1vRM0eCZusGQ8hIwm36PXoIubWG2jp_Xj4Kjz7mdf8uuMfWqVdiZ8D3TghKAQOE2jnAU-bDPict6NzN4/pub#h.abc',
+    'https://docs.google.com/document/d/e/2PACX-1vRM0eCZusGQ8hIwm36PXoIubWG2jp_Xj4Kjz7mdf8uuMfWqVdiZ8D3TghKAQOE2jnAU-bDPict6NzN4/pub',
+  ],
+  [
+    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#h.jgyqn0b2epu7',
+    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub',
+  ],
+  [
     'https://docs.google.com/document/d/e/2PACX-1vTFVCyuSBO_oiFX_EoEkx9HLbSuWPBaxbQYfKgCNcmRS4MsEmo4YL8K_nm3G6tphPubYB0fgz1bboGN/pub?embedded=true',
     'https://docs.google.com/document/d/e/2PACX-1vTFVCyuSBO_oiFX_EoEkx9HLbSuWPBaxbQYfKgCNcmRS4MsEmo4YL8K_nm3G6tphPubYB0fgz1bboGN/pub',
   ],

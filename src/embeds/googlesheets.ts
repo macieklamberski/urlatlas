@@ -26,6 +26,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml',
   },
   {
     key: 'sheet',
@@ -43,6 +44,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml/sheet${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml/sheet${sheetQuery}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
   },
   {
     key: 'sheet',
@@ -66,6 +68,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}#gid={tab}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}${sheetQuery}#gid={tab}`,
     ],
+    page: 'https://docs.google.com/spreadsheets/d/{id}/edit',
   },
   {
     key: 'sheet',
