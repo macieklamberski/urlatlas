@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { thinglink } from './thinglink.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.thinglink.com/card/853609259307368449', 'scene', { sceneId: '853609259307368449' }],
   [
     'https://www.thinglink.com/mediacard/794327401873014786',
@@ -47,7 +47,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.thinglink.com/CARD/1681632338456346625',
     'scene',
@@ -60,7 +60,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.thinglink.com/pricing',
   'https://www.thinglink.com/card',
   'https://www.thinglink.com/view/other/853609259307368449',
@@ -68,7 +68,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/card/853609259307368449',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.thinglink.com/card/853609259307368449',
     'https://www.thinglink.com/card/853609259307368449',
@@ -92,20 +92,20 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('thinglink', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(thinglink, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(thinglink.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(thinglink, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(thinglink, [value, key, params], true)
     })
   })

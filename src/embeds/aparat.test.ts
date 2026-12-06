@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { aparat } from './aparat.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.aparat.com/video/video/embed/videohash/9o8zZ/vt/frame', 'video', { id: '9o8zZ' }],
   ['https://www.aparat.com/video/video/embed/videohash/9o8zZ', 'video', { id: '9o8zZ' }],
   ['https://www.aparat.com/embed/inTtf', 'video', { id: 'inTtf' }],
   ['https://www.aparat.com/v/GrA49', 'video', { id: 'GrA49' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://aparat.com/video/video/embed/videohash/9o8zZ/vt/frame', 'video', { id: '9o8zZ' }],
   ['https://www.aparat.com/video/video/embed/videohash/9o8zZ/vt/frame/', 'video', { id: '9o8zZ' }],
   ['https://www.aparat.com/v/pew7J/', 'video', { id: 'pew7J' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.aparat.com/embed/',
   'https://www.aparat.com/embed/inTtf/extra',
   'https://www.aparat.com/video/video/embed/videohash/9o8zZ/vt/frame/extra',
@@ -26,7 +26,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/video/video/embed/videohash/9o8zZ/vt/frame',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.aparat.com/embed/inTtf?data[rnddiv]=44112505781&data[responsive]=yes',
     'https://www.aparat.com/video/video/embed/videohash/inTtf/vt/frame',
@@ -41,7 +41,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://aparat.com/embed/inTtf',
     'https://www.aparat.com/video/video/embed/videohash/inTtf/vt/frame',
@@ -49,24 +49,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('aparat', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(aparat, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(aparat.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(aparat, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(aparat, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(aparat, [value, expected], true)
     })
   })

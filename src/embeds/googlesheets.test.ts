@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { googlesheets } from './googlesheets.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml',
     'sheet',
@@ -100,7 +100,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/edit',
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/preview',
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x',
@@ -117,7 +117,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml?widget=true&headers=false',
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml',
@@ -165,15 +165,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('googlesheets', () => {
-  it.each(playerCases)('should read %s as the %s frame', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s frame', (value, key, params) => {
     expectRead(googlesheets, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(googlesheets.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googlesheets, [value, expected], false)
   })
 

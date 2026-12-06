@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { iheart } from './iheart.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.iheart.com/podcast/24837940/episode/305951801/?embed=true',
     'episode',
@@ -51,7 +51,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://iheart.com/podcast/24837940/episode/305951801/',
     'episode',
@@ -69,7 +69,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.iheart.com/podcast/the-woj-pod/',
   'https://www.iheart.com/podcast/category/news-and-politics-106/extra/',
   'https://www.iheart.com/podcast/84297824/episode/87767164/extra',
@@ -80,7 +80,7 @@ const refusedPlayerValues: Array<string> = [
   'https://iheart.com.evil.test/live/177/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.iheart.com/podcast/24837940/episode/337745026/?embed=true&pname=newstalkzb_web&sc=podcast_episode_embed',
     'https://www.iheart.com/podcast/24837940/episode/337745026/?embed=true',
@@ -100,7 +100,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://www.iheart.com/artist/337578/', 'https://www.iheart.com/artist/337578/?embed=true'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.iheart.com/live/pride-radio-3949?embed=true',
     'https://www.iheart.com/live/3949/?embed=true',
@@ -117,24 +117,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('iheart', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(iheart, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(iheart.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(iheart, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(iheart, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(iheart, [value, expected], true)
     })
   })

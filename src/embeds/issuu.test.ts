@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { issuu } from './issuu.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://e.issuu.com/embed.html?u=thebeastmag&d=the_beast_-_july_2026',
     'document',
@@ -65,7 +65,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://e.issuu.com/embed.html#1016421/47623369', 'config', { configId: '1016421/47623369' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.issuu.com/thebeastmag/docs/the_beast_-_july_2026/',
     'document',
@@ -73,7 +73,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://e.issuu.com/embed.html',
   'https://e.issuu.com/embed.html?d=paisaje_transversal',
   'https://issuu.com/basilikimetatroulou',
@@ -84,7 +84,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/ecosistemaurbano/docs/paisaje_transversal',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://e.issuu.com/embed.html?backgroundColor=%23ffffff&u=ecosistemaurbano&d=paisaje_transversal&hideIssuuLogo=true',
     'https://e.issuu.com/embed.html?u=ecosistemaurbano&d=paisaje_transversal',
@@ -120,20 +120,20 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('issuu', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(issuu, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(issuu.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(issuu, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(issuu, [value, key, params], true)
     })
   })

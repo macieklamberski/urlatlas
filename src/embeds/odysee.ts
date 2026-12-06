@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The former lbry.tv and open.lbry.com hosts answer 301 to odysee.com with the path kept.
-const playerHosts = { exact: ['odysee.com', 'lbry.tv', 'open.lbry.com'] }
+const embedHosts = { exact: ['odysee.com', 'lbry.tv', 'open.lbry.com'] }
 
 // A claim is a name with an optional `:` and hex claim ID, and a channel's claim starts with `@`.
 // The legacy spelling names a claim that is no channel and its ID as two segments.
@@ -42,9 +42,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter, as the referral code `r` a share link carries.
+// An embed keeps no parameter, as the referral code `r` a share link carries.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isFallThrough: true,
   isQueryKept: false,

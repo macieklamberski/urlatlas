@@ -4,7 +4,7 @@ import { digitsRegex, dotlessRegex, versionRegex } from '../utils/urls.js'
 
 // The player serves on embeds.audioboom.com and on the site's own hosts. audioboo.fm was the
 // pre-rename host and now serves another site, and old posts still carry it.
-const playerHosts = {
+const embedHosts = {
   exact: ['audioboom.com', 'www.audioboom.com', 'embeds.audioboom.com', 'audioboo.fm'],
 }
 
@@ -35,10 +35,10 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name. A post id the main URL's digits check refuses,
+// An embed keeps no parameter its rows do not name. A post id the main URL's digits check refuses,
 // as `{id}-{slug}`, passes on to the aliases that split off the slug.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   isFallThrough: true,

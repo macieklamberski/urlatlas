@@ -48,7 +48,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name, and keeps the `#time=` start the embed dialog
+// An embed keeps no parameter its rows do not name, and keeps the `#time=` start the embed dialog
 // writes.
 const embedOptions = {
   hosts,

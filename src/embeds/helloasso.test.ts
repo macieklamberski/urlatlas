@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { helloasso } from './helloasso.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.helloasso.com/associations/aceso/adhesions/formulaire/widget',
     'form',
@@ -31,14 +31,14 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.helloasso.com/associations/aceso/adhesions/formulaire/widget/x',
   'https://www.helloasso.com/blog/aceso/adhesions/formulaire/widget',
   'https://www.helloasso.com/associations/aceso',
   'https://evil.test/associations/aceso/adhesions/formulaire/widget',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.helloasso.com/associations/aceso/adhesions/formulaire/widget-bouton?utm_source=newsletter',
     'https://www.helloasso.com/associations/aceso/adhesions/formulaire/widget',
@@ -50,15 +50,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('helloasso', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(helloasso, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(helloasso.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(helloasso, [value, expected], false)
   })
 })

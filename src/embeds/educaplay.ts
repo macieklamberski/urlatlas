@@ -10,7 +10,7 @@ const checks = { id: digitsRegex }
 
 // The game frame names the game by its id, and a wrong slug answers 301 to the game's own. Each
 // language host frames it under its own route word and pages it under its own resources route.
-// The retired html5 player `/{lang}/{resources}/{id}/html5/{slug}.htm` answers 404, and its id and
+// The retired html5 embed `/{lang}/{resources}/{id}/html5/{slug}.htm` answers 404, and its id and
 // slug play on the frame. The route words answer in lowercase only.
 const embeds = urlRows([
   {

@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 
 // iframe.mediadelivery.net serves the older player, still answering, and video.bunnycdn.com
 // answers 302 from both routes onto it.
-const playerHosts = {
+const embedHosts = {
   exact: ['player.mediadelivery.net', 'iframe.mediadelivery.net', 'video.bunnycdn.com'],
 }
 
@@ -21,9 +21,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { textCase: true },
 }

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { bbc } from './bbc.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.bbc.com/news/av-embeds/46292361/vpid/p06sf6tr',
     'news',
@@ -17,7 +17,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://www.bbc.co.uk/programmes/p01tclqw/player', 'programme', { pid: 'p01tclqw' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://bbc.com/news/av-embeds/46292361/vpid/p06sf6tr',
     'news',
@@ -31,7 +31,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.bbc.com/news/av-embeds/cx2g0z9q7lno/vpid/p06sf6tr',
   'https://www.bbc.com/news/av/embed/p06sf6tr/av-embeds',
   'https://www.bbc.com/news/av/embed/p06sf6tr',
@@ -45,7 +45,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/iplayer/playlist/p00l180n/suppress_masterbrand',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.bbc.com/news/av-embeds/4629236104/vpid/p06sf6tr',
     'https://www.bbc.com/news/av-embeds/4629236104/vpid/p06sf6tr',
@@ -53,7 +53,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://bbc.co.uk/programmes/p08s3bnj', 'https://www.bbc.co.uk/programmes/p08s3bnj/player'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.bbc.com/news/av/embed/p06sf6tr/46292361',
     'https://www.bbc.com/news/av-embeds/46292361/vpid/p06sf6tr',
@@ -85,19 +85,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('bbc', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(bbc, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(bbc.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(bbc, [value, expected], false)
   })
 
-  it('should build the news player of a clip in an article', () => {
+  it('should build the news embed of a clip in an article', () => {
     const value = {
       articleNumber: '46292361',
       pid: 'p06sf6tr',
@@ -107,7 +107,7 @@ describe('bbc', () => {
     expect(bbc.buildUrl('news', value)).toBe(expected)
   })
 
-  it('should build the programmes player of a clip', () => {
+  it('should build the programmes embed of a clip', () => {
     const value = { pid: 'p017rsj2' }
     const expected = 'https://www.bbc.co.uk/programmes/p017rsj2/player'
 
@@ -115,11 +115,11 @@ describe('bbc', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(bbc, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(bbc, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { typeform } from './typeform.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://form.typeform.com/to/MTt3Pw7K', 'form', { formId: 'MTt3Pw7K' }],
   ['https://form.typeform.com/to/bd3tQuXe', 'form', { formId: 'bd3tQuXe' }],
   [
@@ -14,12 +14,12 @@ const playerCases: Array<PlayerCase> = [
   ['https://form.eu.typeform.com/to/MTt3Pw7K', 'form', { formId: 'MTt3Pw7K' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://form.typeform.com/to/MTt3Pw7K/', 'form', { formId: 'MTt3Pw7K' }],
   ['https://form.eu.typeform.com/to/MTt3Pw7K/', 'form', { formId: 'MTt3Pw7K' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://form.typeform.com/TO/MTt3Pw7K',
   'https://form.typeform.com/to',
   'https://form.typeform.com/to/MTt3Pw7K/extra',
@@ -32,7 +32,7 @@ const refusedPlayerValues: Array<string> = [
   'https://typeform.com.evil.test/to/MTt3Pw7K',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://sessionlab.typeform.com/to/WCfVwJTK', 'https://form.typeform.com/to/WCfVwJTK'],
   [
     'https://form.typeform.com/to/MTt3Pw7K?typeform-embed=oembed&typeform-medium=embed-oembed',
@@ -46,25 +46,25 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['http://form.eu.typeform.com/to/MTt3Pw7K', 'https://form.eu.typeform.com/to/MTt3Pw7K'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://sessionlab.typeform.com/to/WCfVwJTK/', 'https://form.typeform.com/to/WCfVwJTK'],
   ['https://form.eu.typeform.com/to/MTt3Pw7K/', 'https://form.eu.typeform.com/to/MTt3Pw7K'],
 ]
 
 describe('typeform', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(typeform, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(typeform.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(typeform, [value, expected], false)
   })
 
-  it('should build the EU player of a form', () => {
+  it('should build the EU embed of a form', () => {
     const value = typeform.buildUrl(
       'form',
       { formId: 'MTt3Pw7K' },
@@ -75,11 +75,11 @@ describe('typeform', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(typeform, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(typeform, [value, expected], true)
     })
   })

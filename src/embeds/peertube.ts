@@ -34,7 +34,7 @@ const embeds = urlRows([
   },
 ])
 
-// An instance is read on any host. A player keeps no parameter its rows do not name.
+// An instance is read on any host. An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

@@ -19,7 +19,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter. `/e/megamaker/Latest` answers 404, and the main URL writes the
+// An embed keeps no parameter. `/e/megamaker/Latest` answers 404, and the main URL writes the
 // route word in lowercase, which plays.
 const embedOptions = {
   checks,

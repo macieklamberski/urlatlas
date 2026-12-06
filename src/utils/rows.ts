@@ -12,7 +12,7 @@ export const feedRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FeedUrlRow
   return rows
 }
 
-// The rows of a page, site or player table as given, each key a literal type the table's methods
+// The rows of a page, site or embed table as given, each key a literal type the table's methods
 // take and each template a literal type its reads are typed from.
 export const urlRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlRow>(
   rows: Array<ExactRow<Row, UrlRow>>,

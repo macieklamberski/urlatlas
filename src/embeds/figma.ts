@@ -11,7 +11,7 @@ const isFileKind = (kind: string): boolean => {
   return kind !== 'community'
 }
 
-// The legacy player names the file by its page URL in `url=`, on figma.com with or without `www`.
+// The legacy embed names the file by its page URL in `url=`, on figma.com with or without `www`.
 const fileOriginRegex = /^https?:\/\/(?:www\.)?figma\.com$/
 // A node id holds no `%`. One inside an encoded `url=` is escaped twice, `0%253A2`, and reads as
 // `0%3A2`.
@@ -27,13 +27,13 @@ const checks = {
   fileOrigin: fileOriginRegex,
 }
 
-// The player is the file's path on `embed.figma.com`, under its kind, as `design`, `proto`,
-// `board` or `deck`. `embed-host` makes the route a player at all, which without it answers 400,
+// The embed is the file's path on `embed.figma.com`, under its kind, as `design`, `proto`,
+// `board` or `deck`. `embed-host` makes the route an embed at all, which without it answers 400,
 // and names the site that frames it, `oembed` in Figma's oEmbed answer. The file's page names the
-// same file. `node-id` names the frame the player opens on,
+// same file. `node-id` names the frame the embed opens on,
 // `page-id` the page that holds it, `starting-point-node-id` the node a prototype's flow starts
 // from and `version-id` the version. The host answers 404 from a trailing slash and from its kind
-// in capitals. The legacy player, `www.figma.com/embed`, plays the page URL in `url=`, with the
+// in capitals. The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with the
 // query that page carries, as `?node-id=` or the old share link's `?type=design&node-id=`.
 const embeds = urlRows([
   {
@@ -50,7 +50,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: pageHosts,
   checks,

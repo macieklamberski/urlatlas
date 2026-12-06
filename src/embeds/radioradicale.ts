@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // The apex answers 301 onto `www`.
-const playerHosts = { exact: ['www.radioradicale.it'] }
+const embedHosts = { exact: ['www.radioradicale.it'] }
 
 // The first and last playlist item, the speech, and the start and end second, which the player's
 // script reads from its query.
@@ -26,9 +26,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }

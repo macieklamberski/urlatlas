@@ -5,7 +5,7 @@ import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 // The players serve on `www.ivoox.com` and on each regional host, as `ar.ivoox.com`, where they
 // sit under a language folder.
-const playerHosts = { subdomain: ['ivoox.com'] }
+const embedHosts = { subdomain: ['ivoox.com'] }
 
 // A player names its skin as a number, or `zp` on the current show player.
 const checks = {
@@ -52,9 +52,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
 }

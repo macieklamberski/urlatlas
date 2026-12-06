@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { voki } from './voki.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.voki.com/site/pickup?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
     'scene',
@@ -36,7 +36,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.voki.com/Site/Pickup/?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
     'scene',
@@ -54,7 +54,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.voki.com/site/pickup?scid=2981757',
   'https://www.voki.com/site/pickup?chsm=007275daae1363c5599d3bae7e3ab08a',
   'https://www.voki.com/site/pickup/extra?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
@@ -68,7 +68,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm=631cce3b6b1bb63568035e9ad179caee%26sc=7715476',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.voki.com/site/pickup?chsm=007275daae1363c5599d3bae7e3ab08a&utm_source=feed&scid=2981757',
     'https://www.voki.com/site/pickup?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
@@ -87,7 +87,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.voki.com/Site/Pickup/?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
     'https://www.voki.com/site/pickup?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
@@ -103,24 +103,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('voki', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(voki, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(voki.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(voki, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(voki, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(voki, [value, expected], true)
     })
   })

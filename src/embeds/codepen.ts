@@ -34,7 +34,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name. A URL the token row refuses goes on to the
+// An embed keeps no parameter its rows do not name. A URL the token row refuses goes on to the
 // row without one.
 const embedOptions = {
   checks,

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { slideshare } from './slideshare.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.slideshare.net/slideshow/embed_code/key/6PCWPGFw9SwsAY',
     'deck',
@@ -32,7 +32,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.slideshare.net/SLIDESHOW/EMBED_CODE/KEY/6PCWPGFw9SwsAY',
     'deck',
@@ -41,7 +41,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://www.slideshare.net/slideshow/embed_code/6435157/', 'deck', { deckId: '6435157' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.slideshare.net/haraldf',
   'https://www.slideshare.net/haraldf/business-quotes-for-2011',
   'https://www.slideshare.net/6435157',
@@ -53,7 +53,7 @@ const refusedPlayerValues: Array<string> = [
   'https://slideshare.net.evil.test/slideshow/embed_code/6435157',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://de.slideshare.net/slideshow/embed_code/key/2nCJtB7MpHuSpf?startSlide=1',
     'https://www.slideshare.net/slideshow/embed_code/key/2nCJtB7MpHuSpf',
@@ -68,7 +68,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.slideshare.net/SLIDESHOW/EMBED_CODE/6435157/',
     'https://www.slideshare.net/slideshow/embed_code/6435157',
@@ -76,24 +76,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('slideshare', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(slideshare, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(slideshare.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(slideshare, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(slideshare, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(slideshare, [value, expected], true)
     })
   })

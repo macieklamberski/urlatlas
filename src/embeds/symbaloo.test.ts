@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { symbaloo } from './symbaloo.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.symbaloo.com/embed/tic-tacbasicos-edu', 'webmix', { slug: 'tic-tacbasicos-edu' }],
   [
     'http://edu.symbaloo.com/embed/%D0%BC%D0%BE%D0%B8%D0%B7%D0%B0%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B89',
@@ -28,7 +28,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://symbaloo.com/embed/tic-tacbasicos-edu', 'webmix', { slug: 'tic-tacbasicos-edu' }],
   ['https://www.symbaloo.com/EMBED/tic-tacbasicos-edu', 'webmix', { slug: 'tic-tacbasicos-edu' }],
   ['https://www.symbaloo.com/embed/tic-tacbasicos-edu/', 'webmix', { slug: 'tic-tacbasicos-edu' }],
@@ -39,7 +39,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.symbaloo.com/embed',
   'https://www.symbaloo.com/embed/tic-tacbasicos-edu/extra',
   'https://www.symbaloo.com/embed/shared/AAAAAtohsPUAA41_HDPALA==/extra',
@@ -51,7 +51,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/tic-tacbasicos-edu',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.symbaloo.com/embed/tic-tacbasicos-edu?bgcolor=%23ff0000&utm_source=feed',
     'https://www.symbaloo.com/embed/tic-tacbasicos-edu',
@@ -78,7 +78,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.symbaloo.com/EMBED/tic-tacbasicos-edu/',
     'https://www.symbaloo.com/embed/tic-tacbasicos-edu',
@@ -90,24 +90,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('symbaloo', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(symbaloo, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(symbaloo.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(symbaloo, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(symbaloo, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(symbaloo, [value, expected], true)
     })
   })

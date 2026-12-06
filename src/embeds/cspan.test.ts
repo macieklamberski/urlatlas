@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { cspan } from './cspan.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.c-span.org/video/standalone/?c5108942', 'video', { id: 'c5108942' }],
   ['https://www.c-span.org/video/standalone/?173607-1', 'video', { id: '173607-1' }],
   [
@@ -24,12 +24,12 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://c-span.org/video/standalone/?c5108942', 'video', { id: 'c5108942' }],
   ['https://www.c-span.org/VIDEO/STANDALONE/?c5108942', 'video', { id: 'c5108942' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.c-span.org/video/standalone/',
   'https://www.c-span.org/video/standalone/?start=10',
   'https://www.c-span.org/x/video/standalone/?c4509010',
@@ -38,7 +38,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/video/standalone/?c4509010',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.c-span.org/video/standalone/?c5108942/tim-tebow-appeals-lawmakers',
     'https://www.c-span.org/video/standalone/?c5108942',
@@ -65,7 +65,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.c-span.org/VIDEO/STANDALONE/?c5108942',
     'https://www.c-span.org/video/standalone/?c5108942',
@@ -73,19 +73,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('cspan', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(cspan, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(cspan.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(cspan, [value, expected], false)
   })
 
-  it('should build the player of a clip', () => {
+  it('should build the embed of a clip', () => {
     const value = { id: 'c5108942' }
     const expected = 'https://www.c-span.org/video/standalone/?c5108942'
 
@@ -93,11 +93,11 @@ describe('cspan', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(cspan, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(cspan, [value, expected], true)
     })
   })

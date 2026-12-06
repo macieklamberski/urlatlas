@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { codepen } from './codepen.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://codepen.io/argyleink/embed/XJpKqXm', 'pen', { owner: ['argyleink'], id: 'XJpKqXm' }],
   [
     'https://codepen.io/argyleink/embed/preview/XJpKqXm?height=300',
@@ -70,7 +70,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://codepen.io/cpe/embed/prefill', 'pen', { owner: ['cpe'], id: 'prefill' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://codepen.io/wesbos/pen/pFzlJ/', 'pen', { owner: ['wesbos'], id: 'pFzlJ' }],
   ['https://codepen.io/argyleink/EMBED/XJpKqXm', 'pen', { owner: ['argyleink'], id: 'XJpKqXm' }],
   [
@@ -80,7 +80,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://codepen.io/argyleink/embed',
   'https://codepen.io/argyleink/embed/XJpKqXm.mp4',
   'https://codepen.io/argyleink/pen/XJpKqXm.js',
@@ -92,7 +92,7 @@ const refusedPlayerValues: Array<string> = [
   'https://codepen.io.evil.test/argyleink/embed/XJpKqXm',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://codepen.io/argyleink/embed/XJpKqXm?default-tab=css%2Cresult&theme-id=dark',
     'https://codepen.io/argyleink/embed/XJpKqXm',
@@ -128,29 +128,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://codepen.io/wesbos/Pen/pFzlJ/', 'https://codepen.io/wesbos/embed/pFzlJ'],
 ]
 
 describe('codepen', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(codepen, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(codepen.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(codepen, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(codepen, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(codepen, [value, expected], true)
     })
   })

@@ -6,8 +6,8 @@ import { urlRows } from '../utils/rows.js'
 // page, so they are left out.
 const hosts = { exact: ['amuselabs.com', 'www.amuselabs.com', 'puzzleme.amuselabs.com'] }
 
-// The player is `/pmm/{kind}`, where the kind names the game, and it finds a puzzle by its id
-// within the publisher's set. `embed=1` turns the page into the embedded player, without the
+// The embed is `/pmm/{kind}`, where the kind names the game, and it finds a puzzle by its id
+// within the publisher's set. `embed=1` turns the page into the embed, without the
 // site's own chrome, so the main URL writes it where a frame left it out. The route and the kind
 // answer 404 in capitals and with a trailing slash.
 const embeds = urlRows([
@@ -21,7 +21,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts,
   isQueryKept: false,

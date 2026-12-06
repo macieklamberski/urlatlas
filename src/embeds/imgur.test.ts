@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { imgur } from './imgur.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://imgur.com/a/KVfuRXc/embed', 'album', { id: 'KVfuRXc' }],
   [
     'https://imgur.com/a/this-is-why-KVfuRXc',
@@ -42,7 +42,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://imgur.com/pVa2_rXL', 'image', { scheme: 'https', host: 'imgur.com', id: 'pVa2_rXL' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://m.imgur.com/a/4dD8XWO/',
     'album',
@@ -51,7 +51,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://imgur.com/iUq9luK/embed/', 'image', { id: 'iUq9luK' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://imgur.com/',
   'https://imgur.com/t/cats',
   'https://imgur.com/pVa2rXL.jpg',
@@ -66,7 +66,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/pVa2rXL/embed',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://imgur.com/gallery/this-is-why-KVfuRXc', 'https://imgur.com/a/KVfuRXc/embed'],
   ['https://imgur.com/t/aww/nom-nom-9xCXfv8', 'https://imgur.com/a/9xCXfv8/embed'],
   ['https://imgur.com/pVa2rXL/embed?pub=true&w=540', 'https://imgur.com/pVa2rXL/embed'],
@@ -74,7 +74,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://imgur.com/r/funny/iUq9luK', 'https://imgur.com/iUq9luK/embed'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://imgur.com/pVa2rXL/embed?pub=true&amp;ref=https%3A%2F%2Fexample.com&amp;w=540',
     'https://imgur.com/pVa2rXL/embed',
@@ -83,24 +83,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('imgur', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(imgur, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(imgur.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(imgur, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(imgur, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(imgur, [value, expected], true)
     })
   })

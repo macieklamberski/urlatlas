@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { zohoworkdrive } from './zohoworkdrive.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://workdrive.zohoexternal.com/embed/ltzse3c88230e6abf4698ade713b8f0c69178',
     'file',
@@ -51,7 +51,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://workdrive.zohoexternal.com/EMBED/ltzse3c88230e6abf4698ade713b8f0c69178',
     'file',
@@ -59,7 +59,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://workdrive.zohoexternal.com/embed/',
   'https://workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81/extra',
   'https://workdrive.zohoexternal.com/embedz/janrp2d360f279b9f47b5ac474c09b88b6a81',
@@ -69,7 +69,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/janrp2d360f279b9f47b5ac474c09b88b6a81',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://workdrive.zoho.com/embed/nyn890d57781aad364bac82edd53e2a1d6b36?loop=true&autoplay=true&toolbar=false&appearance=light&themecolor=green',
     'https://workdrive.zohoexternal.com/embed/nyn890d57781aad364bac82edd53e2a1d6b36?loop=true',
@@ -92,7 +92,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://workdrive.zohoexternal.com/EMBED/ltzse3c88230e6abf4698ade713b8f0c69178',
     'https://workdrive.zohoexternal.com/embed/ltzse3c88230e6abf4698ade713b8f0c69178',
@@ -100,24 +100,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('zohoworkdrive', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(zohoworkdrive, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(zohoworkdrive.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(zohoworkdrive, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(zohoworkdrive, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(zohoworkdrive, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { spotify } from './spotify.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
     'track',
@@ -76,7 +76,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT/',
     'track',
@@ -84,7 +84,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://open.spotify.com/embed/Track/4uLU6hMCjMI75M1A2tKUQC',
   'https://open.spotify.com/user/4cOdK2wGLETKBW3PvgPWqT',
   'https://open.spotify.com/concert/38rJfCcp1DPmGqDbYE3xoR',
@@ -99,7 +99,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/track/4cOdK2wGLETKBW3PvgPWqT',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://open.spotify.com/Track/4uLU6hMCjMI75M1A2tKUQC',
     'https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC',
@@ -142,7 +142,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://open.spotify.com/embed/artist/0OdUWJ0sBjDrqHygGUXeCF/',
     'https://open.spotify.com/embed/artist/0OdUWJ0sBjDrqHygGUXeCF',
@@ -150,24 +150,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('spotify', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(spotify, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(spotify.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(spotify, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(spotify, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(spotify, [value, expected], true)
     })
   })

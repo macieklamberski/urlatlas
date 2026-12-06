@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { ridewithgps } from './ridewithgps.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://ridewithgps.com/embeds?type=route&id=10953871', 'route', { id: '10953871' }],
   ['https://ridewithgps.com/embeds?id=10953871&type=route', 'route', { id: '10953871' }],
   [
@@ -31,13 +31,13 @@ const playerCases: Array<PlayerCase> = [
   ['https://ridewithgps.com/embeds?type=route&id=10953871%25zz', 'route', { id: '10953871%zz' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.ridewithgps.com/routes/10953871', 'route', { id: '10953871' }],
   ['https://ridewithgps.com/embeds/?type=route&id=10953871', 'route', { id: '10953871' }],
   ['https://ridewithgps.com/routes/10953871/', 'route', { id: '10953871' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://ridewithgps.com/',
   'https://ridewithgps.com/embeds',
   'https://ridewithgps.com/embeds?type=collection&id=10953871',
@@ -48,7 +48,7 @@ const refusedPlayerValues: Array<string> = [
   'https://ridewithgps.com.evil.test/routes/10953871',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://ridewithgps.com/embeds?type=route&id=10953871&sampleGraph=true&title=Day%201',
     'https://ridewithgps.com/embeds?type=route&id=10953871',
@@ -75,7 +75,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.ridewithgps.com/trips/372416891/embed/',
     'https://ridewithgps.com/embeds?type=trip&id=372416891',
@@ -83,24 +83,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('ridewithgps', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ridewithgps, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(ridewithgps.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ridewithgps, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(ridewithgps, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(ridewithgps, [value, expected], true)
     })
   })

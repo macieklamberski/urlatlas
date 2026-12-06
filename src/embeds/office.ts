@@ -18,7 +18,7 @@ const embeds = urlRows([
   },
 ])
 
-// The viewer ignores the start slide and the aspect ratio a link names, so a player keeps no
+// The viewer ignores the start slide and the aspect ratio a link names, so an embed keeps no
 // parameter its rows do not name, and no fragment.
 const embedOptions = {
   checks,

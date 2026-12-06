@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 
 // `static01.nyt.com` answers 301 onto `www.nytimes.com` on the same path, and
 // `graphics8.nytimes.com` carried the player in older posts.
-const playerHosts = {
+const embedHosts = {
   exact: ['www.nytimes.com', 'graphics8.nytimes.com', 'static01.nyt.com'],
 }
 
@@ -20,9 +20,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
 }
 

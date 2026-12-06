@@ -7,7 +7,7 @@ const checks = { appId: digitsRegex, subId: digitsRegex }
 
 // The store widget is `/widget/{appId}/`, with a purchase option of the app after it. An app's
 // page names the same app. The widget's `t` prints the text a post gives in place of the game's
-// own blurb, and a player keeps no parameter.
+// own blurb, and an embed keeps no parameter.
 const embeds = urlRows([
   { key: 'app', main: 'https://store.steampowered.com/widget/{appId}/{subId}/' },
   {
@@ -20,7 +20,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

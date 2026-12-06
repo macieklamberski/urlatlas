@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { reddit as redditPlatform } from '../platforms/reddit.js'
 import { reddit } from './reddit.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://embed.reddit.com/r/UFOs/comments/1ud4vfe/',
     'post',
@@ -79,7 +79,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://embed.reddit.com/r/UFOs/', 'subreddit', { subreddit: 'UFOs' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.reddit.com/r/pics',
     'subreddit',
@@ -92,7 +92,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.reddit.com/r/pics/wiki/index/',
   'https://www.reddit.com/r/pics/comments/',
   'https://www.reddit.com/x/pics/comments/dq4m1v/my_garden/',
@@ -101,7 +101,7 @@ const refusedPlayerValues: Array<string> = [
   'https://reddit.com.evil.test/r/pics/comments/dq4m1v/my_garden/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.redditmedia.com/r/Birdwatching/comments/1x9y8z7/heron_at_dawn/?ref_source=embed&ref=share&embed=true',
     'https://embed.reddit.com/r/Birdwatching/comments/1x9y8z7/',
@@ -120,24 +120,24 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.reddit.com/r/pics', 'https://embed.reddit.com/r/pics/'],
 ]
 
 describe('reddit', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(reddit, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(reddit.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(reddit, [value, expected], false)
   })
 
-  it('should build the player of a post from the values of its page', () => {
+  it('should build the embed of a post from the values of its page', () => {
     const value = redditPlatform.pages.readUrl(
       'https://www.reddit.com/r/pics/comments/dq4m1v/my_garden/',
     )
@@ -147,11 +147,11 @@ describe('reddit', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(reddit, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(reddit, [value, expected], true)
     })
   })

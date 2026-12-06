@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { arte } from './arte.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.arte.tv/embeds/fr/095172-005-A', 'program', { language: 'fr', id: '095172-005-A' }],
   ['https://www.arte.tv/embeds/ro/057471-000-A', 'program', { language: 'ro', id: '057471-000-A' }],
   [
@@ -60,7 +60,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://arte.tv/embeds/fr/095172-005-A', 'program', { language: 'fr', id: '095172-005-A' }],
   [
     'https://www.arte.tv/embeds/fr/095172-005-A/',
@@ -70,7 +70,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://www.arte.tv/fr/videos/124030-000-A', 'program', { language: 'fr', id: '124030-000-A' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.arte.tv/embeds/095172-005-A',
   'https://www.arte.tv/embeds/xx-yy-zz/095172-005-A',
   'https://www.arte.tv/EMBEDS/fr/095172-005-A',
@@ -87,7 +87,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.arte.tv/player/v5/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fplaylist%2Ffr%2F090637-075-A',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.arte.tv/embeds/fr/095172-005-A?autoplay=true&mute=0',
     'https://www.arte.tv/embeds/fr/095172-005-A',
@@ -118,24 +118,24 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://arte.tv/embeds/es/051485-024-A/', 'https://www.arte.tv/embeds/es/051485-024-A'],
 ]
 
 describe('arte', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(arte, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(arte.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(arte, [value, expected], false)
   })
 
-  it('should build the player of a program in a language', () => {
+  it('should build the embed of a program in a language', () => {
     const value = {
       language: 'de',
       id: '124030-000-A',
@@ -146,11 +146,11 @@ describe('arte', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(arte, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(arte, [value, expected], true)
     })
   })

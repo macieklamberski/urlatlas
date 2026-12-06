@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { tencent } from './tencent.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://v.qq.com/txp/iframe/player.html?vid=x32618azryz', 'video', { vid: 'x32618azryz' }],
   ['https://v.qq.com/iframe/player.html?vid=q0505fjzdz9', 'video', { vid: 'q0505fjzdz9' }],
   ['https://v.qq.com/iframe/preview.html?vid=b0672b648dn', 'video', { vid: 'b0672b648dn' }],
@@ -17,11 +17,11 @@ const playerCases: Array<PlayerCase> = [
   ['https://v.qq.com/txp/iframe/player.html?vid=cover', 'video', { vid: 'cover' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://v.qq.com/TXP/IFRAME/PLAYER.HTML?vid=x32618azryz', 'video', { vid: 'x32618azryz' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://v.qq.com/txp/iframe/player.html?vid=v03604lrvan.mp4',
   'https://v.qq.com/txp/iframe/player.html?autoplay=true',
   'https://v.qq.com/x/txp/iframe/player.html?vid=v03604lrvan',
@@ -30,7 +30,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/TPout.swf?vid=u0015tdk4pp',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://v.qq.com/iframe/player.html?vid=q0505fjzdz9&tiny=0&auto=0',
     'https://v.qq.com/txp/iframe/player.html?vid=q0505fjzdz9',
@@ -57,7 +57,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://v.qq.com/TXP/IFRAME/PLAYER.HTML?vid=x32618azryz',
     'https://v.qq.com/txp/iframe/player.html?vid=x32618azryz',
@@ -65,19 +65,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('tencent', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tencent, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(tencent.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tencent, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = { vid: 'x32618azryz' }
     const expected = 'https://v.qq.com/txp/iframe/player.html?vid=x32618azryz'
 
@@ -85,11 +85,11 @@ describe('tencent', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(tencent, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(tencent, [value, expected], true)
     })
   })

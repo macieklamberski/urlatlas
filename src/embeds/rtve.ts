@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // The apex answers 301 onto `www`, and `secure-embed.rtve.es` serves the same player.
-const playerHosts = { exact: ['www.rtve.es', 'secure-embed.rtve.es'] }
+const embedHosts = { exact: ['www.rtve.es', 'secure-embed.rtve.es'] }
 
 // Audio and video are two id spaces with one grammar. The short pages `/v/{id}/` and `/a/{id}/`
 // and the retired `/alacarta/` pages answer 301 onto the item's page under `/play/`. The retired
@@ -39,9 +39,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }

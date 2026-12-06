@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { prezi } from './prezi.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://prezi.com/v/embed/q88cqSPKvGcJH9t97Nmm/', 'video', { id: 'q88cqSPKvGcJH9t97Nmm' }],
   ['https://prezi.com/v/view/q88cqSPKvGcJH9t97Nmm/', 'video', { id: 'q88cqSPKvGcJH9t97Nmm' }],
   ['https://prezi.com/p/n3rtkeyhvckt/embed', 'presentation', { id: 'n3rtkeyhvckt' }],
@@ -36,7 +36,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://prezi.com/pricing/business/', 'presentation', { id: 'pricing', slug: 'business' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.prezi.com/p/n3rtkeyhvckt/embed', 'presentation', { id: 'n3rtkeyhvckt' }],
   ['https://prezi.com/P/n3rtkeyhvckt/EMBED', 'presentation', { id: 'n3rtkeyhvckt' }],
   ['https://prezi.com/p/n3rtkeyhvckt/embed/', 'presentation', { id: 'n3rtkeyhvckt' }],
@@ -44,7 +44,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://prezi.com/V/EMBED/q88cqSPKvGcJH9t97Nmm', 'video', { id: 'q88cqSPKvGcJH9t97Nmm' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'http://prezi.com/bin/preziloader.swf',
   'https://prezi.com/v/watch/q88cqSPKvGcJH9t97Nmm/',
   'https://prezi.com/x/AmsY8GrnVuyJbYDH8QXI/embed',
@@ -53,7 +53,7 @@ const refusedPlayerValues: Array<string> = [
   'https://prezi.com.evil.test/p/n3rtkeyhvckt/embed',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://prezi.com/embed/n3rtkeyhvckt/?bgcolor=ffffff&lock_to_path=0&autoplay=0&autohide_ctrls=0#',
     'https://prezi.com/p/n3rtkeyhvckt/embed',
@@ -80,29 +80,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://www.prezi.com/P/n3rtkeyhvckt/EMBED/', 'https://prezi.com/p/n3rtkeyhvckt/embed'],
 ]
 
 describe('prezi', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(prezi, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(prezi.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(prezi, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(prezi, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(prezi, [value, expected], true)
     })
   })

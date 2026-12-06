@@ -4,7 +4,7 @@ import { dotlessRegex } from '../utils/urls.js'
 
 // Every account's own host serves the players under the routes of `fast.wistia.net`, and Wistia's
 // own hosts, as `fast` and `app`, are such labels.
-const playerHosts = { exact: ['fast.wistia.net'], tenant: ['wistia.com'] }
+const embedHosts = { exact: ['fast.wistia.net'], tenant: ['wistia.com'] }
 
 // A media's JSON sits beside its player as `{id}.json`, and no hashed id holds a dot.
 const checks = { mediaId: dotlessRegex, channelId: dotlessRegex, playlistId: dotlessRegex }
@@ -39,9 +39,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { textCase: true },

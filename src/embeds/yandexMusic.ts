@@ -4,7 +4,7 @@ import { urlRows } from '../utils/rows.js'
 // The player serves on each country host, as `.by` and `.com`, and `music.yandex.ua` no
 // longer resolves: a retired host reads as the player it named, and the main URL writes the one
 // that plays.
-const playerHosts = { exact: [/^music\.yandex\.[a-z]+$/] }
+const embedHosts = { exact: [/^music\.yandex\.[a-z]+$/] }
 
 // The player answers the same shell for any route and reads it in the browser: a track in its
 // album, a track, an album, or a user's playlist. The old share dialog wrote the route in the
@@ -60,9 +60,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter and no fragment its rows do not name.
+// An embed keeps no parameter and no fragment its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   isFragmentKept: false,
   lenient: { textCase: true, trailingSlash: true },

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { yumpu } from './yumpu.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE',
     'document',
@@ -22,7 +22,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://www.yumpu.com/embed/view/z4xYaRXnsDqwc2GE', 'document', { hash: 'z4xYaRXnsDqwc2GE' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE/',
     'document',
@@ -30,7 +30,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.yumpu.com/xx/embed/view/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com/x%2Fde/embed/view/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com/de/embed/view/',
@@ -41,7 +41,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.yumpu.com.evil.test/de/embed/view/z4xYaRXnsDqwc2GE',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE?utm_source=newsletter',
     'https://www.yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE',
@@ -56,7 +56,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://yumpu.com/fr/embed/view/z4xYaRXnsDqwc2GE',
     'https://www.yumpu.com/fr/embed/view/z4xYaRXnsDqwc2GE',
@@ -64,24 +64,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('yumpu', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(yumpu, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(yumpu.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(yumpu, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(yumpu, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(yumpu, [value, expected], true)
     })
   })

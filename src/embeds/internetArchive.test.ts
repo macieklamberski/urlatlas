@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { findHiddenRows } from 'urlmason'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { internetArchive } from './internetArchive.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://archive.org/embed/markofzorro-1920', 'item', { id: 'markofzorro-1920' }],
   [
     'https://archive.org/embed/commute?start=60&end=90',
@@ -73,14 +73,14 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.archive.org/embed/markofzorro-1920', 'item', { id: 'markofzorro-1920' }],
   ['https://archive.org/EMBED/markofzorro-1920', 'item', { id: 'markofzorro-1920' }],
   ['https://archive.org//embed/markofzorro-1920', 'item', { id: 'markofzorro-1920' }],
   ['https://archive.org/embed/markofzorro-1920/', 'item', { id: 'markofzorro-1920' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://archive.org/details/@alexyz',
   'https://archive.org/download/7meNiebo/7n199_Psycholog_na_temat_gender.mp3',
   'https://archive.org/about',
@@ -91,7 +91,7 @@ const refusedPlayerValues: Array<string> = [
   'https://archive.org/flow/FlowPlayerLight.swf',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://archive.org/details/CmmonsBaby2011-now/cmmonsbaby070.mp3',
     'https://archive.org/embed/CmmonsBaby2011-now/cmmonsbaby070.mp3',
@@ -126,7 +126,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.archive.org/Details/markofzorro-1920/',
     'https://archive.org/embed/markofzorro-1920',
@@ -142,15 +142,15 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('internetArchive', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(internetArchive, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(internetArchive.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(internetArchive, [value, expected], false)
   })
 
@@ -158,7 +158,7 @@ describe('internetArchive', () => {
     expect(findHiddenRows(internetArchive)).toEqual([])
   })
 
-  it('should build the player of a file inside an item', () => {
+  it('should build the embed of a file inside an item', () => {
     const value = {
       id: '7meNiebo',
       file: ['7n199_Psycholog_na_temat_gender.mp3'],
@@ -169,11 +169,11 @@ describe('internetArchive', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(internetArchive, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(internetArchive, [value, expected], true)
     })
   })

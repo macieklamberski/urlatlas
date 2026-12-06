@@ -4,7 +4,7 @@ import { urlRows } from '../utils/rows.js'
 // The retired `video.pbs.org` and the member stations' hosts answer 301 onto `player.pbs.org` on
 // the same path, or serve the same player. `video.nhptv.org` no longer resolves, and its ids play
 // on `player.pbs.org`.
-const playerHosts = {
+const embedHosts = {
   exact: [
     'player.pbs.org',
     'video.pbs.org',
@@ -48,9 +48,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { trailingSlash: true },
 }

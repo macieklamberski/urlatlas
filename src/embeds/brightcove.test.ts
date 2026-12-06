@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { brightcove } from './brightcove.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://players.brightcove.net/6101674909001/jo35ggX8qg_default/index.html?videoId=6363078307112',
     'video',
@@ -53,7 +53,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://players.brightcove.net/6101674909001/jo35ggX8qg_default/INDEX.HTML?videoId=6363078307112',
     'video',
@@ -72,7 +72,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://players.brightcove.net/1234567890/default_default/index.html',
   'https://players.brightcove.net/1234567890/default_default/index.min.js',
   'https://players.brightcove.net/1234567890/_default_default/index.html?videoId=6098765432',
@@ -82,7 +82,7 @@ const refusedPlayerValues: Array<string> = [
   'http://c.brightcove.com/services/viewer/federated_f9/19517958001?isVid=1&publisherID=1660622131',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://players.brightcove.net/6101674909001/jo35ggX8qg_default/index.html?videoId=6363078307112',
     'https://players.brightcove.net/6101674909001/jo35ggX8qg_default/index.html?videoId=6363078307112',
@@ -101,7 +101,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://players.brightcove.net/1234567890/default_default/index.html?videoId=6098765432&amp;language=es&amp;mute=1',
     'https://players.brightcove.net/1234567890/default_default/index.html?videoId=6098765432&language=es',
@@ -109,19 +109,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('brightcove', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(brightcove, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(brightcove.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(brightcove, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = {
       account: '1234567890',
       player: 'default',
@@ -141,11 +141,11 @@ describe('brightcove', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(brightcove, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(brightcove, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { telegram } from './telegram.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://t.me/tochkapress/111424?embed=1',
     'post',
@@ -36,7 +36,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://t.me/durov/1/',
     'post',
@@ -44,7 +44,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://t.me/rvvoenkor',
   'https://t.me/tochkapress/latest',
   'https://t.me/tochkapress/45/111424?embed=1',
@@ -55,36 +55,36 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/durov/1?embed=1',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://t.me/rybar/54321', 'https://t.me/rybar/54321?embed=1'],
   ['https://telegram.me/rvvoenkor/12345?embed=1', 'https://t.me/rvvoenkor/12345?embed=1'],
   ['https://telegram.dog/rvvoenkor/12345?embed=1', 'https://t.me/rvvoenkor/12345?embed=1'],
   ['http://t.me/nft/3?embed=1&userpic=false', 'https://t.me/nft/3?embed=1'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://t.me/durov/1/', 'https://t.me/durov/1?embed=1'],
 ]
 
 describe('telegram', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(telegram, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(telegram.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(telegram, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(telegram, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(telegram, [value, expected], true)
     })
   })

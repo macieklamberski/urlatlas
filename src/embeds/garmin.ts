@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
-// The activity player is `/embed/activity/{id}`. The spellings publishers pasted, under `/modern/`
+// The activity embed is `/embed/activity/{id}`. The spellings publishers pasted, under `/modern/`
 // and `/app/` and with the route words swapped, answer 301 or 302 onto it or onto Garmin's sign-in,
 // and the activity's page under `/app/`, `/modern/` or neither names the same activity. The host
 // answers 308 from a trailing slash and 404 from its route words in capitals.
@@ -22,7 +22,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

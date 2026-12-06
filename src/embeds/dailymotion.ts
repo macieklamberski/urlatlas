@@ -7,7 +7,7 @@ import { urlRows } from '../utils/rows.js'
 // Dailymotion host. The kids, beta, yacast, betaplayer and openvideo hosts served the player
 // until they were retired, and old posts still carry them: a retired host reads as the player it
 // named, and the main URL writes the one that plays.
-const playerHosts = {
+const embedHosts = {
   exact: [
     'dailymotion.com',
     'dailymotion.co.uk',
@@ -76,9 +76,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },

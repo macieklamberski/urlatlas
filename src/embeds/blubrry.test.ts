@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { blubrry } from './blubrry.js'
 
 const mediaUrl =
   'https://media.blubrry.com/3924797/b/content.blubrry.com/3924797/JOVENS_CONSERVADORES.mp3'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://player.blubrry.com/id/153989314/', 'episode', { episodeId: '153989314' }],
   [
     'https://player.blubrry.com/?podcast_id=153989314&modern=1',
@@ -39,7 +39,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://player.blubrry.com/id/153989314', 'episode', { episodeId: '153989314' }],
   ['https://player.blubrry.com/ID/153989314/', 'episode', { episodeId: '153989314' }],
   ['https://player.blubrry.com/3954807/latest', 'show', { showId: '3954807' }],
@@ -51,7 +51,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://player.blubrry.com/3954807/archive/',
   'https://player.blubrry.com/3954807/latest/extra/',
   'https://player.blubrry.com/embed/3954807/latest/',
@@ -64,7 +64,7 @@ const refusedPlayerValues: Array<string> = [
   'https://player.blubrry.com.evil.test/id/153989314/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://player.blubrry.com/?podcast_id=96123983&modern=1',
     'https://player.blubrry.com/id/96123983/',
@@ -85,7 +85,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://player.blubrry.com/id/153989314', 'https://player.blubrry.com/id/153989314/'],
   ['https://player.blubrry.com/ID/153989314/', 'https://player.blubrry.com/id/153989314/'],
   ['https://player.blubrry.com/3954807/Latest/', 'https://player.blubrry.com/3954807/latest/'],
@@ -93,24 +93,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('blubrry', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(blubrry, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(blubrry.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(blubrry, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(blubrry, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(blubrry, [value, expected], true)
     })
   })

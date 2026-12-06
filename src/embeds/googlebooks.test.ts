@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { googlebooks } from './googlebooks.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://books.google.com/books?id=Fp1ct-bKYdcC&output=embed', 'volume', { id: 'Fp1ct-bKYdcC' }],
   [
     'https://books.google.co.uk/books?id=Fp1ct-bKYdcC&output=embed',
@@ -22,11 +22,11 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://books.google.com/BOOKS?id=Fp1ct-bKYdcC&output=embed', 'volume', { id: 'Fp1ct-bKYdcC' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://books.google.com/ngrams/interactive_chart?content=x',
   'https://books.google.com/ebooks?id=Fp1ct-bKYdcC',
   'https://books.google.com/books/about?id=Fp1ct-bKYdcC',
@@ -35,7 +35,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/books?id=Fp1ct-bKYdcC&output=embed',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://books.google.com/books?id=Gqz3UF5FbI0C&lpg=PP1&dq=mcafee&hl=de&pg=PP1&output=embed',
     'https://books.google.com/books?id=Gqz3UF5FbI0C&output=embed&pg=PP1&dq=mcafee',
@@ -50,7 +50,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://books.google.de/BOOKS?id=Fp1ct-bKYdcC&OUTPUT=EMBED',
     'https://books.google.com/books?id=Fp1ct-bKYdcC&output=embed',
@@ -58,24 +58,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('googlebooks', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(googlebooks, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(googlebooks.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googlebooks, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(googlebooks, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(googlebooks, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { hudl } from './hudl.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.hudl.com/embed/video/3/19761882/69609f4ae166c81cc232f5b9',
     'video',
@@ -36,7 +36,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://hudl.com/embed/video/3/19761882/69609f4ae166c81cc232f5b9',
     'video',
@@ -54,7 +54,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.hudl.com/embed/video/6929219/5858bdefff0d1a25e4a19c68',
   'https://www.hudl.com/x/embed/video/3/6929219/5858bdefff0d1a25e4a19c68',
   'https://www.hudl.com/embed/video/3/6929219/5858bdefff0d1a25e4a19c68/extra',
@@ -67,7 +67,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/athlete/3949971/highlights/207852394',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.hudl.com/video/3/5290399/57e98e2d842eb2648c8f2338',
     'https://www.hudl.com/embed/video/3/5290399/57e98e2d842eb2648c8f2338',
@@ -82,7 +82,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.hudl.com/EMBED/ATHLETE/3949971/HIGHLIGHTS/207852394',
     'https://www.hudl.com/embed/athlete/3949971/highlights/207852394',
@@ -98,19 +98,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('hudl', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(hudl, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(hudl.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(hudl, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = {
       kind: '3',
       owner: '19761882',
@@ -121,14 +121,14 @@ describe('hudl', () => {
     expect(hudl.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of a bare video id', () => {
+  it('should build the embed of a bare video id', () => {
     const value = { id: '58407c8402b1c80ee42b7112' }
     const expected = 'https://www.hudl.com/embed/video/58407c8402b1c80ee42b7112'
 
     expect(hudl.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of an athlete reel', () => {
+  it('should build the embed of an athlete reel', () => {
     const value = {
       athleteId: '3949971',
       reel: '207852394',
@@ -139,11 +139,11 @@ describe('hudl', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(hudl, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(hudl, [value, expected], true)
     })
   })

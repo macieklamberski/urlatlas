@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { pinecast } from './pinecast.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
     'episode',
@@ -21,7 +21,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471/',
     'episode',
@@ -34,7 +34,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://pinecast.com/x/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
   'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471/extra',
   'https://pinecast.com/player/',
@@ -44,7 +44,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://pinecast.com/player/463fa99c-b84c-464e-95fe-d679dd91c938?theme=minimal',
     'https://pinecast.com/player/463fa99c-b84c-464e-95fe-d679dd91c938',
@@ -55,7 +55,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471/',
     'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
@@ -67,24 +67,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('pinecast', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(pinecast, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(pinecast.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(pinecast, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(pinecast, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(pinecast, [value, expected], true)
     })
   })

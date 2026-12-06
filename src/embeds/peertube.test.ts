@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectRead } from '../platforms/cases.js'
 import { peertube } from './peertube.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9',
     'video',
@@ -47,7 +47,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://tube.funfacts.de/W/4RnoEXF5EfXb8iZCjnJsx9/',
     'video',
@@ -55,7 +55,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://tube.funfacts.de/w/my-video',
   'https://tube.funfacts.de/w/4RnoEXF5EfXb8iZCjnJsx0',
   'https://tube.funfacts.de/w/p/rJqTfUEXmJVn8xWfyjGML0',
@@ -66,7 +66,7 @@ const refusedPlayerValues: Array<string> = [
 
 // A table on no hosts writes no main URL for a URL on any host, so the player is built from what
 // the URL reads.
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://tube.funfacts.de/w/4RnoEXF5EfXb8iZCjnJsx9?start=1s&stop=18s&p2p=0&autoplay=1',
     'https://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9?start=1s&stop=18s',
@@ -84,28 +84,28 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 describe('peertube', () => {
   const options = { isAnyHost: true }
 
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(peertube, [value, key, params], false, options)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(peertube.readUrl(value, options)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should build %s as its player', (value, expected) => {
+  it.each(embedMainUrlCases)('should build %s as its embed', (value, expected) => {
     const read = peertube.readUrl(value, options)
 
     expect(read && peertube.buildUrl(read.key, read.values)).toBe(expected)
   })
 
-  it('should not read a player off any host', () => {
+  it('should not read an embed off any host', () => {
     const value = 'https://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9'
 
     expect(peertube.readUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(peertube, [value, key, params], true, options)
     })
   })

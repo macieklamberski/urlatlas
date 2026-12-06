@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { googledocs } from './googledocs.js'
 
 const token =
   '2PACX-1vTFVCyuSBO_oiFX_EoEkx9HLbSuWPBaxbQYfKgCNcmRS4MsEmo4YL8K_nm3G6tphPubYB0fgz1bboGN'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     `https://docs.google.com/document/d/e/${token}/pub?embedded=true`,
     'published',
@@ -64,7 +64,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   `https://docs.google.com/document/d/e/${token}/edit`,
   `https://docs.google.com/document/d/e/${token}/preview`,
   `https://docs.google.com/document/d/e/${token}/pub/extra`,
@@ -79,7 +79,7 @@ const refusedPlayerValues: Array<string> = [
   `https://evil.test/document/d/e/${token}/pub`,
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     `https://docs.google.com/a/example.com/document/d/e/${token}/pub?embedded=true`,
     `https://docs.google.com/document/d/e/${token}/pub?embedded=true`,
@@ -135,15 +135,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('googledocs', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(googledocs, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(googledocs.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googledocs, [value, expected], false)
   })
 })
