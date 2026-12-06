@@ -12,15 +12,16 @@ const bookQuery = '{&page,authid,langid}'
 // Flash players, `cviewer.swf` and `cmini.swf` under a version folder, took the same query and
 // spelled the token `AuthID`. The book's page and its reader name the same book.
 // `www.calameo.com/books/{code}` answers 404 for a private publication, while its viewer plays
-// with the token. The library widget shows an account's books in `rows` shelves, and the
-// account's page names the same account. The library answers 301 without its trailing slash, onto
-// a URL that serves nothing.
+// with the token. The viewer reads its interface language from `language` too, before `langid`.
+// The library widget shows an account's books in `rows` shelves, and the account's page names the
+// same account. The library answers 301 without its trailing slash, onto a URL that serves nothing.
 const embeds = embedRows([
   {
     key: 'book',
     main: `https://v.calameo.com/?bkcode={code}${bookQuery}`,
     aliases: [
       'https://v.calameo.com/?bkcode={code}&AuthID={authid}{&page,langid}',
+      'https://v.calameo.com/?bkcode={code}&language={langid}{&page,authid}',
       `https://v.calameo.com/{version}/{viewer}?bkcode={code}${bookQuery}`,
       'https://v.calameo.com/{version}/{viewer}?bkcode={code}&AuthID={authid}{&page,langid}',
       '{scheme}://{host}/books/{code}',
