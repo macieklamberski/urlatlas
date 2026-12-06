@@ -137,6 +137,22 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://rutube.ru/play/embed/c91d5d8847c7c5391a090fff38c86f34?t=300',
+    'https://rutube.ru/video/c91d5d8847c7c5391a090fff38c86f34/',
+  ],
+  [
+    'https://rutube.ru/pl/?pl_video=73502f04b326cc20937a65e122a88cf8',
+    'https://rutube.ru/video/73502f04b326cc20937a65e122a88cf8/',
+  ],
+]
+
+const pagelessEmbedValues: Array<string> = [
+  'https://rutube.ru/play/embed/08fa24c07c55aa24504f0ac93f7c2d01?p=KKiFZe0ka-lmMTIbZyvWig',
+  'https://rutube.ru/video/private/08fa24c07c55aa24504f0ac93f7c2d01/?p=KKiFZe0ka-lmMTIbZyvWig',
+]
+
 describe('rutube', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(rutube, [value, key, params], false)
@@ -148,6 +164,14 @@ describe('rutube', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(rutube, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(rutube.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessEmbedValues)('should build no page for the private video %s', (value) => {
+    expect(rutube.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
