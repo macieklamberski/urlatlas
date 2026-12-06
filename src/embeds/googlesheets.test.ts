@@ -98,6 +98,20 @@ const embedCases: Array<EmbedCase> = [
     'chart',
     { id: '1s8zs0Ho1XvBGXspVh2mEOfiE06g-4J2BFip8rOdLVho', oid: '390769411' },
   ],
+  [
+    'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
+    'chart',
+    { id: '1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc', oid: '819666174' },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
+    'chart',
+    {
+      workspace: 'example.com',
+      id: '1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc',
+      oid: '819666174',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -106,7 +120,8 @@ const refusedEmbedValues: Array<string> = [
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x',
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml/',
   'https://docs.google.com/SPREADSHEETS/D/E/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/PUBHTML',
-  'https://docs.google.com/spreadsheets/d/1MtX643H0wJWuvAETl1UJTBxaMO8DN5niRRvfYRydDVs/gviz/chartiframe?oid=1063393785',
+  'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/GVIZ/CHARTIFRAME?oid=819666174',
+  'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/tq?oid=819666174',
   'https://docs.google.com/spreadsheets/d/1ZXkA7dZDAvp78rfhz_HPurHEOrB_fM86sNvrQ5YDHFg/htmlembed',
   'https://docs.google.com/spreadsheets/d/1ZXkA7dZDAvp78rfhz_HPurHEOrB_fM86sNvrQ5YDHFg/export?format=xlsx',
   'https://docs.google.com/spreadsheets/x/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml',
@@ -162,6 +177,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://docs.google.com/spreadsheets/d/12eGQA3Go0aBYEcbpwd8QddARuQiDCbsaO9XWV26UW6o/pubchart?oid=1123833282&format=interactive',
     'https://docs.google.com/spreadsheets/d/12eGQA3Go0aBYEcbpwd8QddARuQiDCbsaO9XWV26UW6o/pubchart?oid=1123833282',
   ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
+    'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
@@ -196,6 +215,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://docs.google.com/spreadsheets/d/1s8zs0Ho1XvBGXspVh2mEOfiE06g-4J2BFip8rOdLVho/pubchart?oid=390769411',
     'https://docs.google.com/spreadsheets/d/1s8zs0Ho1XvBGXspVh2mEOfiE06g-4J2BFip8rOdLVho/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
+    'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/pubhtml',
   ],
 ]
 

@@ -16,7 +16,8 @@ const chartQuery = '{?oid}'
 // routes and answers 404 on `/edit` and `/preview`. `/spreadsheets/d/{id}` names it by its Drive
 // file id, which frames on the publish routes once the sheet is published, and on `/preview` once
 // it is shared. `/edit` draws the editor's chrome, and a bare `/spreadsheets/d/{id}` redirects to
-// it, so both frame on `/preview`, where the tab a fragment names stays. The route words answer
+// it, so both frame on `/preview`, where the tab a fragment names stays. The Visualization API's
+// `gviz/chartiframe` frames a chart by its Drive file id as `pubchart` does. The route words answer
 // 404 in capitals and with a trailing slash.
 const embeds = embedRows([
   {
@@ -100,6 +101,15 @@ const embeds = embedRows([
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubchart${chartQuery}`,
+    ],
+    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
+  },
+  {
+    key: 'chart',
+    main: `https://docs.google.com/spreadsheets/d/{id}/gviz/chartiframe${chartQuery}`,
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/gviz/chartiframe${chartQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/gviz/chartiframe${chartQuery}`,
     ],
     page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
   },
