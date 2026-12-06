@@ -117,6 +117,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.scribd.com/embeds/488306777/content?access_key=key-ZJXG4sWak4icye8tCa8g&start_page=1',
+    'https://www.scribd.com/document/488306777',
+  ],
+  ['https://www.scribd.com/doc/108992419/some-slug', 'https://www.scribd.com/document/108992419'],
+]
+
 describe('scribd', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(scribd, [value, key, params], false)
@@ -128,6 +136,10 @@ describe('scribd', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(scribd, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(scribd.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

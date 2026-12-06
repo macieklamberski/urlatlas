@@ -105,6 +105,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    'https://redcircle.com/shows/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/episodes/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+  ],
+  [
+    'https://api.podcache.net/embedded-show-player/sh/7bc4f231-9280-445a-a62b-b5727083ddca',
+    'https://redcircle.com/shows/7bc4f231-9280-445a-a62b-b5727083ddca',
+  ],
+  [
+    'https://redcircle.com/embedded-show-webplayer/wabi-sabi-lifestyle',
+    'https://redcircle.com/shows/wabi-sabi-lifestyle',
+  ],
+]
+
 describe('redcircle', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(redcircle, [value, key, params], false)
@@ -116,6 +131,10 @@ describe('redcircle', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(redcircle, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(redcircle.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

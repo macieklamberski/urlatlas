@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // Every language host of scribd.com, as `fr.` and `de.`, serves the same routes, and so did `d.`,
 // the host of the retired Flash viewer.
@@ -15,7 +15,7 @@ const documentQuery = '{?access_key,start_page}'
 // same document in `document_id`, and the page it opened on in `page`, on Scribd's hosts and on
 // `d1.scribdassets.com`. The other hosts of `scribdassets.com` serve document images on the same
 // routes, so none of them reads.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'document',
     main: `https://www.scribd.com/embeds/{id}/content${documentQuery}`,
@@ -37,6 +37,7 @@ const embeds = urlRows([
       'https://d1.scribdassets.com/ScribdViewer.swf?document_id={id}&page={start_page}{&access_key}',
       'https://d1.scribdassets.com/ScribdViewer.swf?document_id={id}{&access_key}',
     ],
+    page: 'https://www.scribd.com/document/{id}',
   },
 ])
 
@@ -47,4 +48,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const scribd = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const scribd = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

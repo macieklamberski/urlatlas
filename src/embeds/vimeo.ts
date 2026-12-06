@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, hexRegex } from '../utils/urls.js'
 
 // An unlisted video or event carries a hash beside its id, and the player takes a video's hash
@@ -16,44 +16,61 @@ const checks = { id: digitsRegex, h: hexRegex, eventId: digitsRegex, showcaseId:
 // `player.vimeo.com/event/{id}` answers 404 while the same id plays on the embed. A review link
 // names the video and a hash two segments further down, and the player ignores a hash on a public
 // video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'showcase',
     main: 'https://vimeo.com/showcase/{showcaseId}/embed',
-    aliases: [
-      'https://vimeo.com/showcase/{showcaseId}',
-      'https://vimeo.com/album/{showcaseId}/embed',
-      'https://vimeo.com/album/{showcaseId}',
-    ],
+    aliases: ['https://vimeo.com/album/{showcaseId}/embed', 'https://vimeo.com/album/{showcaseId}'],
+    page: 'https://vimeo.com/showcase/{showcaseId}',
   },
   {
     key: 'event',
     main: 'https://vimeo.com/event/{eventId}/embed',
     aliases: [
       'https://vimeo.com/event/{eventId}/embed/interaction',
-      'https://vimeo.com/event/{eventId}',
       'https://player.vimeo.com/event/{eventId}',
     ],
+    page: 'https://vimeo.com/event/{eventId}',
   },
   // A page or a player shared at a position carries it as `t` in the query, which the player
-  // ignores, so the main URL moves it into the fragment as written.
+  // ignores, so the main URL moves it into the fragment as written. An unlisted video's page names
+  // its hash after the id, so a player with a hash has rows of its own.
   {
     key: 'video',
-    main: 'https://player.vimeo.com/video/{id}{?h,loop}#t={+t}',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}',
     aliases: [
-      'https://player.vimeo.com/video/{id}?t={t}{&h,loop}',
+      'https://player.vimeo.com/video/{id}?t={t}&h={h}{&loop}',
       'https://vimeo.com/{id}/{h}?t={t}{&loop}',
-      'https://vimeo.com/{id}?t={t}{&h,loop}',
+      'https://vimeo.com/{id}?t={t}&h={h}{&loop}',
     ],
+    page: 'https://vimeo.com/{id}/{h}',
   },
   {
     key: 'video',
-    main: 'https://player.vimeo.com/video/{id}{?h,loop}',
+    main: 'https://player.vimeo.com/video/{id}{?loop}#t={+t}',
     aliases: [
-      'https://player2.vimeo.com/video/{id}{?h,loop}',
+      'https://player.vimeo.com/video/{id}?t={t}{&loop}',
+      'https://vimeo.com/{id}?t={t}{&loop}',
+    ],
+    page: 'https://vimeo.com/{id}',
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}',
+    aliases: [
+      'https://player2.vimeo.com/video/{id}?h={h}{&loop}',
       'https://vimeo.com/{id}/{h}{?loop}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}',
-      'https://vimeo.com/{id}{?h,loop}',
+      'https://vimeo.com/{id}?h={h}{&loop}',
+    ],
+    page: 'https://vimeo.com/{id}/{h}',
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}{?loop}',
+    aliases: [
+      'https://player2.vimeo.com/video/{id}{?loop}',
+      'https://vimeo.com/{id}{?loop}',
       'https://vimeo.com/channels/{channel}/{id}{?loop}',
       'https://vimeo.com/groups/{group}/videos/{id}{?loop}',
       'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}',
@@ -61,14 +78,13 @@ const embeds = urlRows([
       'https://vimeo.com/moogaloop.swf?clip_id={id}',
       'https://staging.vimeo.com/moogaloop.swf?clip_id={id}',
     ],
+    page: 'https://vimeo.com/{id}',
   },
   {
     key: 'event',
     main: 'https://vimeo.com/event/{eventId}/embed/{h}',
-    aliases: [
-      'https://vimeo.com/event/{eventId}/embed/{h}/interaction',
-      'https://vimeo.com/event/{eventId}/{h}',
-    ],
+    aliases: ['https://vimeo.com/event/{eventId}/embed/{h}/interaction'],
+    page: 'https://vimeo.com/event/{eventId}/{h}',
   },
 ])
 
@@ -79,4 +95,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const vimeo = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const vimeo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

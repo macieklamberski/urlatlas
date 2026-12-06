@@ -135,6 +135,26 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.reddit.com/r/pics', 'https://embed.reddit.com/r/pics/'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.reddit.com/r/UFOs/comments/1ud4vfe/',
+    'https://www.reddit.com/r/UFOs/comments/1ud4vfe/',
+  ],
+  [
+    'https://embed.reddit.com/user/60MWPodcast/comments/g8z4uw/',
+    'https://www.reddit.com/user/60MWPodcast/comments/g8z4uw/',
+  ],
+  [
+    'https://embed.reddit.com/r/AskReddit/comments/7to7sv/comment/dte5keg/',
+    'https://www.reddit.com/r/AskReddit/comments/7to7sv/comment/dte5keg/',
+  ],
+  [
+    'https://old.reddit.com/u/photo_poster/comments/hj7k2p/comment/dxyz123/',
+    'https://www.reddit.com/user/photo_poster/comments/hj7k2p/comment/dxyz123/',
+  ],
+  ['https://embed.reddit.com/r/pics/', 'https://www.reddit.com/r/pics/'],
+]
+
 describe('reddit', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(reddit, [value, key, params], false)
@@ -146,6 +166,10 @@ describe('reddit', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(reddit, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(reddit.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a post from the values of its page', () => {

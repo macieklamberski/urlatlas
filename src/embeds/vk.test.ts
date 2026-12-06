@@ -164,6 +164,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://vk.ru/video_ext.php?oid=-42258342&id=456239658&hash=8cb3638a83a93268',
+    'https://vkvideo.ru/video-42258342_456239658',
+  ],
+  [
+    'https://vk.ru/clip_ext.php?oid=-214899652&id=456246970',
+    'https://vkvideo.ru/clip-214899652_456246970',
+  ],
+  [
+    'https://vk.ru/widget_post.php?owner_id=-1&post_id=340364&hash=abc123',
+    'https://vk.ru/wall-1_340364',
+  ],
+]
+
 describe('vk', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(vk, [value, key, params], false)
@@ -175,6 +190,10 @@ describe('vk', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(vk, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(vk.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

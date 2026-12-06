@@ -172,6 +172,18 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://player.vimeo.com/video/76979871?loop=1', 'https://vimeo.com/76979871'],
+  ['https://player.vimeo.com/video/76979871?h=a52724358e', 'https://vimeo.com/76979871/a52724358e'],
+  ['https://vimeo.com/76979871/a52724358e?t=30', 'https://vimeo.com/76979871/a52724358e'],
+  ['https://vimeo.com/showcase/5371408/embed', 'https://vimeo.com/showcase/5371408'],
+  ['https://vimeo.com/event/4250496/embed', 'https://vimeo.com/event/4250496'],
+  [
+    'https://vimeo.com/event/4936964/embed/8e4964f838',
+    'https://vimeo.com/event/4936964/8e4964f838',
+  ],
+]
+
 describe('vimeo', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(vimeo, [value, key, params], false)
@@ -183,6 +195,10 @@ describe('vimeo', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(vimeo, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(vimeo.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
