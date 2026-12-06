@@ -12,7 +12,7 @@ const checks = { name: fileNameRegex }
 const embeds = embedRows([
   {
     key: 'file',
-    main: '{scheme}://{host}/wiki/File:{name}?embedplayer=yes{&uselang}',
+    main: 'https://{host}/wiki/File:{name}?embedplayer=yes{&uselang}',
     aliases: [
       '{scheme}://{host}/wiki/{namespace}:{name}?embedplayer=true{&uselang}',
       '{scheme}://{host}/wiki/{namespace}:{name}{?uselang}',

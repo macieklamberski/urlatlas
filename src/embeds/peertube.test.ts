@@ -7,12 +7,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9',
     'video',
-    { scheme: 'https', host: 'tube.funfacts.de', id: '4RnoEXF5EfXb8iZCjnJsx9' },
+    { host: 'tube.funfacts.de', id: '4RnoEXF5EfXb8iZCjnJsx9' },
   ],
   [
     'https://tube.funfacts.de/videos/embed/1f300b16-b7bb-4d26-88c5-be7fc19ddd56',
     'video',
-    { scheme: 'https', host: 'tube.funfacts.de', id: '1f300b16-b7bb-4d26-88c5-be7fc19ddd56' },
+    { host: 'tube.funfacts.de', id: '1f300b16-b7bb-4d26-88c5-be7fc19ddd56' },
   ],
   [
     'https://tube.funfacts.de/w/4RnoEXF5EfXb8iZCjnJsx9?start=1s&stop=18s&p2p=0',
@@ -34,7 +34,6 @@ const embedCases: Array<EmbedCase> = [
     'https://video.mateuaguilo.com/video-playlists/embed/b3b96ff7-8791-4815-a2a5-54091b6da326?playlistPosition=2',
     'playlist',
     {
-      scheme: 'https',
       host: 'video.mateuaguilo.com',
       id: 'b3b96ff7-8791-4815-a2a5-54091b6da326',
       playlistPosition: '2',
@@ -78,6 +77,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.mateuaguilo.com/w/p/b3b96ff7-8791-4815-a2a5-54091b6da326?playlistPosition=2&warningTitle=0',
     'https://video.mateuaguilo.com/video-playlists/embed/b3b96ff7-8791-4815-a2a5-54091b6da326?playlistPosition=2',
+  ],
+  [
+    'http://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9',
+    'https://tube.funfacts.de/videos/embed/4RnoEXF5EfXb8iZCjnJsx9',
   ],
 ]
 

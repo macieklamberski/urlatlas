@@ -7,7 +7,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://commons.wikimedia.org/wiki/File:Example.webm?embedplayer=yes',
     'file',
-    { scheme: 'https', host: 'commons.wikimedia.org', name: 'Example.webm' },
+    { host: 'commons.wikimedia.org', name: 'Example.webm' },
   ],
   [
     'https://commons.wikimedia.org/wiki/File:Example.webm',
@@ -50,7 +50,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://commons.wikimedia.org/wiki/File:Example.webm?embedplayer=yes&amp;uselang=de&amp;utm_source=feed',
     'file',
-    { scheme: 'https', host: 'commons.wikimedia.org', name: 'Example.webm', uselang: 'de' },
+    { host: 'commons.wikimedia.org', name: 'Example.webm', uselang: 'de' },
   ],
 ]
 
@@ -77,6 +77,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://commons.wikimedia.org/wiki/File:NIH_robotic_exoskeleton.webm?embedplayer=true&uselang=fr',
     'https://commons.wikimedia.org/wiki/File:NIH_robotic_exoskeleton.webm?embedplayer=yes&uselang=fr',
+  ],
+  [
+    'http://commons.wikimedia.org/wiki/File:Example.webm?embedplayer=yes',
+    'https://commons.wikimedia.org/wiki/File:Example.webm?embedplayer=yes',
   ],
 ]
 

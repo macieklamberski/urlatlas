@@ -16,12 +16,12 @@ const checks = { user: wordDotOrHyphenRegex, id: statusIdRegex }
 const embeds = embedRows([
   {
     key: 'status',
-    main: '{scheme}://{host}/@{user}/{id}/embed',
+    main: 'https://{host}/@{user}/{id}/embed',
     aliases: [
       '{scheme}://{host}/users/{user}/statuses/{id}/embed',
       '{scheme}://{host}/users/{user}/statuses/{id}',
     ],
-    page: '{scheme}://{host}/@{user}/{id}',
+    page: 'https://{host}/@{user}/{id}',
   },
 ])
 

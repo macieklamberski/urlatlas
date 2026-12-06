@@ -10,19 +10,19 @@ import { embedRows } from '../utils/rows.js'
 const embeds = embedRows([
   {
     key: 'episode',
-    main: '{scheme}://{host}/{episode}/embed?context=external{&token}',
+    main: 'https://{host}/{episode}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/{episode}/embed{?token}'],
     page: 'https://{host}/{episode}',
   },
   {
     key: 'podcast',
-    main: '{scheme}://{host}/embed?context=external{&token}',
+    main: 'https://{host}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/embed{?token}'],
     page: 'https://{host}/',
   },
   {
     key: 'episode',
-    main: '{scheme}://{host}/{episode}/embed?context=external{&token}',
+    main: 'https://{host}/{episode}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/{episode}{?token}'],
     page: 'https://{host}/{episode}',
   },

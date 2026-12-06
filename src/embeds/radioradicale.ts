@@ -37,7 +37,7 @@ const embedOptions = {
 // The retired Flash player, `/swf/fp/flowplayer-{version}.swf`, names its Flowplayer config in
 // `config=`, so it reads as the recording that config names.
 const flashEmbeds = urlRows([
-  { key: 'flash', main: '{scheme}://{host}/swf/fp/{player}?config={config}' },
+  { key: 'flash', main: 'https://{host}/swf/fp/{player}?config={config}' },
 ])
 
 const flashOptions = {

@@ -13,7 +13,6 @@ const embedCases: Array<EmbedCase> = [
     'https://yandex.com/map-widget/v1/?um=constructor%3A56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4&source=constructor',
     'map',
     {
-      scheme: 'https',
       host: 'yandex.com',
       id: '56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4',
     },
@@ -42,7 +41,6 @@ const embedCases: Array<EmbedCase> = [
     'https://yandex.com.tr/map-widget/v1/?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde&source=constructor',
     'map',
     {
-      scheme: 'https',
       host: 'yandex.com.tr',
       id: 'e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
     },
@@ -59,20 +57,19 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://yandex.by/map-widget/v1/-/CCUmMWx~KA',
     'shortLink',
-    { scheme: 'https', host: 'yandex.by', code: 'CCUmMWx~KA' },
+    { host: 'yandex.by', code: 'CCUmMWx~KA' },
   ],
   ['https://yandex.ru/maps/-/CCUnYRDQkD', 'shortLink', { code: 'CCUnYRDQkD' }],
   ['https://api-maps.yandex.ru/frame/v1/-/CVXW56JA', 'shortLink', { code: 'CVXW56JA' }],
   [
     'https://yandex.com/map-widget/v1/?ll=37.612000%2C55.752000&z=13&l=map',
     'view',
-    { scheme: 'https', host: 'yandex.com', ll: '37.612000,55.752000', z: '13', l: 'map' },
+    { host: 'yandex.com', ll: '37.612000,55.752000', z: '13', l: 'map' },
   ],
   [
     'https://yandex.ru/map-widget/v1/?ll=30.326905%2C59.940084&mode=search&oid=1184371713&ol=biz&z=16',
     'view',
     {
-      scheme: 'https',
       host: 'yandex.ru',
       ll: '30.326905,59.940084',
       mode: 'search',
@@ -107,7 +104,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://yandex.com/map-widget/v1/?ll=37.612000%2C55.752000&#038;z=13&#038;l=map',
     'view',
-    { scheme: 'https', host: 'yandex.com', ll: '37.612000,55.752000', z: '13', l: 'map' },
+    { host: 'yandex.com', ll: '37.612000,55.752000', z: '13', l: 'map' },
   ],
 ]
 
@@ -175,6 +172,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://yandex.ru/map-widget/v1/?ll=30.326905%2C59.940084&mode=search&oid=1184371713&ol=biz&z=16',
     'https://yandex.ru/map-widget/v1/?ll=30.326905,59.940084&z=16&mode=search&oid=1184371713&ol=biz',
   ],
+  ['http://yandex.com/map-widget/v1/-/CCUmMWx~KA', 'https://yandex.com/map-widget/v1/-/CCUmMWx~KA'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

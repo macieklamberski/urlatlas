@@ -7,22 +7,22 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://grrotary.org/?powerpress_embed=61144-podcast&powerpress_player=html5video',
     'episode',
-    { scheme: 'https', host: 'grrotary.org', episode: '61144-podcast' },
+    { host: 'grrotary.org', episode: '61144-podcast' },
   ],
   [
     'https://joy.org.au/bentnotes/?powerpress_embed=3443-podcast&powerpress_player=mediaelement-audio',
     'episode',
-    { scheme: 'https', host: 'joy.org.au', base: ['bentnotes'], episode: '3443-podcast' },
+    { host: 'joy.org.au', base: ['bentnotes'], episode: '3443-podcast' },
   ],
   [
     'https://nynjbengali.com/?powerpress_embed=1784-podcast',
     'episode',
-    { scheme: 'https', host: 'nynjbengali.com', episode: '1784-podcast' },
+    { host: 'nynjbengali.com', episode: '1784-podcast' },
   ],
   [
     'https://joy.org.au/bentnotes/?powerpress_embed=3443',
     'episode',
-    { scheme: 'https', host: 'joy.org.au', base: ['bentnotes'], episode: '3443' },
+    { host: 'joy.org.au', base: ['bentnotes'], episode: '3443' },
   ],
 ]
 
@@ -40,6 +40,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://joy.org.au/bentnotes/?powerpress_embed=3443-podcast&powerpress_player=mediaelement-audio&utm_source=feed',
     'https://joy.org.au/bentnotes/?powerpress_embed=3443-podcast',
+  ],
+  [
+    'http://nynjbengali.com/?powerpress_embed=1784-podcast',
+    'https://nynjbengali.com/?powerpress_embed=1784-podcast',
   ],
 ]
 

@@ -7,42 +7,42 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://read.amazon.com/kp/card?asin=B08DGQCKF3',
     'book',
-    { scheme: 'https', host: 'read.amazon.com', asin: 'B08DGQCKF3' },
+    { host: 'read.amazon.com', asin: 'B08DGQCKF3' },
   ],
   [
     'https://read.amazon.com/kp/card?preview=inline&linkCode=kpd&ref_=k4w_oembed_dQVcnKwFnAcXcz&asin=B08DGQCKF3&tag=kpembed-20',
     'book',
-    { scheme: 'https', host: 'read.amazon.com', asin: 'B08DGQCKF3' },
+    { host: 'read.amazon.com', asin: 'B08DGQCKF3' },
   ],
   [
     'https://read.amazon.co.uk/kp/card?asin=B08DGQCKF3&preview=inline',
     'book',
-    { scheme: 'https', host: 'read.amazon.co.uk', asin: 'B08DGQCKF3' },
+    { host: 'read.amazon.co.uk', asin: 'B08DGQCKF3' },
   ],
   [
     'https://read.amazon.com.au/kp/card?preview=inline&linkCode=ll1&ref_=k4w_oembed_y0sSritwWwbv0o&asin=B09SLB7V48&tag=yusukeblog00-22',
     'book',
-    { scheme: 'https', host: 'read.amazon.com.au', asin: 'B09SLB7V48' },
+    { host: 'read.amazon.com.au', asin: 'B09SLB7V48' },
   ],
   [
     'https://lesen.amazon.de/kp/card?preview=inline&linkCode=kpd&ref_=k4w_oembed_IWygh7LxwTfj6U&asin=B019C57GLO&tag=kpembed-20',
     'book',
-    { scheme: 'https', host: 'lesen.amazon.de', asin: 'B019C57GLO' },
+    { host: 'lesen.amazon.de', asin: 'B019C57GLO' },
   ],
   [
     'https://ler.amazon.com.br/kp/card?asin=6587113036',
     'book',
-    { scheme: 'https', host: 'ler.amazon.com.br', asin: '6587113036' },
+    { host: 'ler.amazon.com.br', asin: '6587113036' },
   ],
   [
     'https://leer.amazon.com.mx/kp/card?asin=B079NXRP4H',
     'book',
-    { scheme: 'https', host: 'leer.amazon.com.mx', asin: 'B079NXRP4H' },
+    { host: 'leer.amazon.com.mx', asin: 'B079NXRP4H' },
   ],
   [
     'https://lire.amazon.fr/kp/card?asin=1549720864',
     'book',
-    { scheme: 'https', host: 'lire.amazon.fr', asin: '1549720864' },
+    { host: 'lire.amazon.fr', asin: '1549720864' },
   ],
 ]
 
@@ -50,12 +50,12 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://read.amazon.com/kp/card?asin=B09KT8838X&amp;preview=newtab&amp;linkCode=kpe&amp;ref_=cm_sw_r_kb_dp_WANT1RK5JJX35VAMQE8X&amp;hideBuy=true&amp;hideShare=true',
     'book',
-    { scheme: 'https', host: 'read.amazon.com', asin: 'B09KT8838X' },
+    { host: 'read.amazon.com', asin: 'B09KT8838X' },
   ],
   [
     'https://read.amazon.com/kp/card/?asin=B08DGQCKF3',
     'book',
-    { scheme: 'https', host: 'read.amazon.com', asin: 'B08DGQCKF3' },
+    { host: 'read.amazon.com', asin: 'B08DGQCKF3' },
   ],
 ]
 
@@ -80,6 +80,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://read.amazon.in/kp/card?asin=B08DGQCKF3&preview=inline',
     'https://read.amazon.in/kp/card?asin=B08DGQCKF3',
+  ],
+  [
+    'http://read.amazon.com/kp/card?asin=B08DGQCKF3',
+    'https://read.amazon.com/kp/card?asin=B08DGQCKF3',
   ],
 ]
 

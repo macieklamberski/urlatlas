@@ -7,7 +7,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
     'episode',
-    { scheme: 'https', host: 'cloudonaut.podigee.io', episode: '72-serverless-and-devops-a-match' },
+    { host: 'cloudonaut.podigee.io', episode: '72-serverless-and-devops-a-match' },
   ],
   [
     'https://cloudonaut.podigee.io/an-unnumbered-episode/embed',
@@ -17,7 +17,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://alleineistschwer.podigee.io/embed?context=external',
     'podcast',
-    { scheme: 'https', host: 'alleineistschwer.podigee.io' },
+    { host: 'alleineistschwer.podigee.io' },
   ],
   [
     'https://cloudonaut.podigee.io/embed',
@@ -28,7 +28,6 @@ const embedCases: Array<EmbedCase> = [
     'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
     'episode',
     {
-      scheme: 'https',
       host: 'redfield.podigee.io',
       episode: '183-r-183',
       token: 'j0d6cKXw8sAaSGMikUmG5A',
@@ -97,6 +96,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://diepresse1848.podigee.io/100-neue-episode?utm_source=feed',
     'https://diepresse1848.podigee.io/100-neue-episode/embed?context=external',
+  ],
+  [
+    'http://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
   ],
 ]
 

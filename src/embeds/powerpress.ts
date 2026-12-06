@@ -5,7 +5,7 @@ import { urlRows } from '../utils/rows.js'
 // site's folder, by its post id and feed slug. `powerpress_player` picks nothing: the frame plays
 // the same file without it.
 const embeds = urlRows([
-  { key: 'episode', main: '{scheme}://{host}{/base*}/?powerpress_embed={episode}' },
+  { key: 'episode', main: 'https://{host}{/base*}/?powerpress_embed={episode}' },
 ])
 
 // A site is read on any host. An embed keeps no parameter its rows do not name.
