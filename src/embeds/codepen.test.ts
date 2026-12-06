@@ -132,6 +132,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://codepen.io/wesbos/Pen/pFzlJ/', 'https://codepen.io/wesbos/embed/pFzlJ'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://codepen.io/argyleink/embed/XJpKqXm?default-tab=css%2Cresult&theme-id=dark',
+    'https://codepen.io/argyleink/pen/XJpKqXm',
+  ],
+  [
+    'https://codepen.io/argyleink/embed/preview/XJpKqXm?key=abc123XYZ',
+    'https://codepen.io/argyleink/pen/XJpKqXm?key=abc123XYZ',
+  ],
+  [
+    'https://codepen.io/leaverou/embed/OJYzQjN?token=c8ec7595b68381e99d38441487db546f',
+    'https://codepen.io/leaverou/pen/OJYzQjN/c8ec7595b68381e99d38441487db546f',
+  ],
+]
+
 describe('codepen', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(codepen, [value, key, params], false)
@@ -143,6 +158,10 @@ describe('codepen', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(codepen, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(codepen.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
