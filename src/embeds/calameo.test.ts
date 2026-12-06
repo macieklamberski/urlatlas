@@ -25,6 +25,11 @@ const embedCases: Array<EmbedCase> = [
     { code: '002574221fb7a74a40f7a', authid: 'WdhyTr98dSUk' },
   ],
   [
+    'https://v.calameo.com/?bkcode=00051633101e06b4c6198&language=en',
+    'book',
+    { code: '00051633101e06b4c6198', langid: 'en' },
+  ],
+  [
     'http://v.calameo.com/2.3/cviewer.swf?bkcode=0077756511c9c6e552299&langid=pt',
     'book',
     { version: '2.3', viewer: 'cviewer.swf', code: '0077756511c9c6e552299', langid: 'pt' },
@@ -85,6 +90,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://v.calameo.com/2.1/cmini.swf?bkcode=000247364f239153fcb2f&langid=fr&clickTo=embed&autoFlip=0&page=1',
     'https://v.calameo.com/?bkcode=000247364f239153fcb2f&page=1&langid=fr',
+  ],
+  [
+    'https://v.calameo.com/?bkcode=0054811837ffbce220fd8&language=fr&mode=mini',
+    'https://v.calameo.com/?bkcode=0054811837ffbce220fd8&langid=fr',
   ],
   [
     'https://www.calameo.com/read/0077756511c9c6e552299',
