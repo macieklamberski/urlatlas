@@ -6,6 +6,8 @@ export const digitsRegex = /^\d+$/
 export const dotlessRegex = /^[^.]+$/
 // One or more characters, none of them an ampersand.
 export const ampersandlessRegex = /^[^&]+$/
+// One or more characters, none of them a question mark.
+export const questionlessRegex = /^[^?]+$/
 // A whole number from 1 up, with no leading zero.
 export const positiveIntegerRegex = /^[1-9]\d*$/
 // Letters, digits and underscores.
