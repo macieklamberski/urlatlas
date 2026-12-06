@@ -516,10 +516,10 @@ describe('reddit', () => {
       expect(reddit.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for the home feed on the old host', () => {
+    it('should read the home feed on the old host', () => {
       const value = 'https://old.reddit.com/.rss'
 
-      expect(reddit.feeds.getFeedHint(value)).toBeUndefined()
+      expect(reddit.feeds.getFeedHint(value)).toEqual({ key: 'reddit:posts' })
     })
 
     it('should return undefined for a subdomain the table does not list', () => {
@@ -803,10 +803,16 @@ describe('reddit', () => {
       expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
     })
 
-    it('should return undefined for the home feed on the old host', () => {
+    it('should write the home feed on the old host as the www feed', () => {
       const value = 'https://old.reddit.com/.rss'
 
-      expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
+      expect(getMainFeedUrl(value, [reddit])).toBe('https://www.reddit.com/.rss')
+    })
+
+    it('should write a sorted feed on the old host as the www feed', () => {
+      const value = 'https://old.reddit.com/top/.rss?t=week'
+
+      expect(getMainFeedUrl(value, [reddit])).toBe('https://www.reddit.com/top/.rss?t=week')
     })
 
     it('should return undefined for a feed on another host', () => {
