@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { flickr } from './flickr.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.flickr.com/photos/_/54200280448/player/',
     'photo',
@@ -72,7 +72,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://www.flickr.com/photos/flickr/player', 'photostream', { userId: 'flickr' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.flickr.com/photos/dublx/sets/72157623516208778/show/',
     'album',
@@ -100,7 +100,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.flickr.com/photos/_/abc/player/',
   'https://www.flickr.com/groups/streetphotography/pool/show/',
   'https://embedr.flickr.com/groups/streetphotography',
@@ -114,7 +114,7 @@ const refusedPlayerValues: Array<string> = [
   'https://example.com/photos/_/54200280448/player/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://flickr.com/photos/_/54200280448/player/',
     'https://www.flickr.com/photos/_/54200280448/player/',
@@ -145,7 +145,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.flickr.com/photos/53116286@N07/sets/72157627116531602/',
     'https://embedr.flickr.com/photosets/72157627116531602',
@@ -162,24 +162,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('flickr', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(flickr, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(flickr.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(flickr, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(flickr, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(flickr, [value, expected], true)
     })
   })

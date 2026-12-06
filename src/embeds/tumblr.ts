@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A blog key in a post frame is written `t:` and the key, and `T:` frames another page. The bare
-// key the older frame wrote names the same post, but its player adds the prefix, which no row
+// key the older frame wrote names the same post, but its embed adds the prefix, which no row
 // writes.
 const blogKeyRegex = /^t:.+$/
 

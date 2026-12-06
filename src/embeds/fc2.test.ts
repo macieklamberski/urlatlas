@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { fc2 } from './fc2.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://video.fc2.com/embed/player/20200926MmXGa7y7/',
     'video',
@@ -27,7 +27,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://video.fc2.com/embed/player/20200926MmXGa7y7', 'video', { videoId: '20200926MmXGa7y7' }],
   [
     'https://video.fc2.com/Embed/Player/20200926MmXGa7y7/',
@@ -41,7 +41,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://video.fc2.com/embed/player/20200926MmXGa7y7/extra',
   'https://video.fc2.com/x/embed/player/20200926MmXGa7y7/',
   'https://video.fc2.com/embed/widget/20200926MmXGa7y7/',
@@ -54,7 +54,7 @@ const refusedPlayerValues: Array<string> = [
   'https://blog.fc2.com/fc2video2.php?id=20230116F3WJd7kn',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.fc2.com/embed/player/20210528p7G2xWt4/?tg=TWpFek1ETTBOVEE9&sg=0&utm_source=feed',
     'https://video.fc2.com/embed/player/20210528p7G2xWt4/',
@@ -73,7 +73,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.fc2.com/Embed/Player/20200926MmXGa7y7/',
     'https://video.fc2.com/embed/player/20200926MmXGa7y7/',
@@ -89,24 +89,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('fc2', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(fc2, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(fc2.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(fc2, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(fc2, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(fc2, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { netease } from './netease.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://music.163.com/outchain/player?type=2&id=1392990601', 'song', { id: '1392990601' }],
   [
     'https://music.163.com/outchain/player?type=2&id=1392990601&auto=1&height=66',
@@ -35,7 +35,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://music.163.com/#/djradio?id=792544462', 'djradio', { id: '792544462' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://music.163.com/outchain/player/?type=3&id=2066770638&height=66',
     'program',
@@ -44,7 +44,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://music.163.com/OUTCHAIN/PLAYER?type=2&id=1392990601', 'song', { id: '1392990601' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://music.163.com/outchain/player?type=9&id=1392990601&height=66',
   'https://music.163.com/outchain/player?type=toString&id=1392990601',
   'https://music.163.com/outchain/player?type=2&id=../../evil&height=66',
@@ -58,7 +58,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/outchain/player?type=2&id=1392990601',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://music.163.com/outchain/player?type=2&id=1392990601&auto=1&height=66&utm_source=wechat',
     'https://music.163.com/outchain/player?type=2&id=1392990601',
@@ -85,7 +85,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://music.163.com/outchain/player/?type=3&id=2066770638&height=66',
     'https://music.163.com/outchain/player?type=3&id=2066770638',
@@ -97,24 +97,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('netease', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(netease, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(netease.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(netease, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(netease, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(netease, [value, expected], true)
     })
   })

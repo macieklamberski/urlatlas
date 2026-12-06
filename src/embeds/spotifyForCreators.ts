@@ -39,7 +39,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter and no fragment its rows do not name, as WordPress's `#?secret=`.
+// An embed keeps no parameter and no fragment its rows do not name, as WordPress's `#?secret=`.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

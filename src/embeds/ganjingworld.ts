@@ -4,7 +4,7 @@ import { urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // ganjing.com and both apexes answer 301 onto www.ganjingworld.com for the same path.
-const playerHosts = { exact: ['ganjingworld.com', 'ganjing.com'] }
+const embedHosts = { exact: ['ganjingworld.com', 'ganjing.com'] }
 
 // A video id is letters and digits, in the case it was issued in. A locale tells itself from the
 // route words that share its slot, as `live`.
@@ -25,9 +25,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },

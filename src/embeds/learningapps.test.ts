@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { learningapps } from './learningapps.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://learningapps.org/watch?app=12554379', 'exercise', { id: '12554379' }],
   ['https://learningapps.org/watch?app=pg9hvgqr522', 'exercise', { id: 'pg9hvgqr522' }],
   ['https://learningapps.org/watch?app=PWR40FWZN22', 'exercise', { id: 'PWR40FWZN22' }],
@@ -17,12 +17,12 @@ const playerCases: Array<PlayerCase> = [
   ['http://LearningApps.org/watch?v=pg9hvgqr522', 'exercise', { id: 'pg9hvgqr522' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.learningapps.org/watch?app=12554379', 'exercise', { id: '12554379' }],
   ['https://learningapps.org/WATCH?APP=12554379', 'exercise', { id: '12554379' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://learningapps.org/watch?app=../appicons',
   'https://learningapps.org/watch?app=abc%26v%3D1',
   'https://learningapps.org/index.php?app=12554379',
@@ -32,7 +32,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/watch?app=12554379',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://learningapps.org/watch?app=12554379&utm_source=feed',
     'https://learningapps.org/watch?app=12554379',
@@ -55,7 +55,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['http://LearningApps.org/watch?v=pg9hvgqr522', 'https://learningapps.org/watch?app=pg9hvgqr522'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.learningapps.org/watch?app=12554379',
     'https://learningapps.org/watch?app=12554379',
@@ -64,24 +64,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('learningapps', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(learningapps, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(learningapps.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(learningapps, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(learningapps, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(learningapps, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { instagram } from './instagram.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.instagram.com/p/CaUsPbUquKV/embed/', 'post', { shortcode: 'CaUsPbUquKV' }],
   [
     'https://www.instagram.com/p/CaUsPbUquKV/embed/captioned/',
@@ -63,7 +63,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.instagram.com/p/CaUsPbUquKV/embed', 'post', { shortcode: 'CaUsPbUquKV' }],
   [
     'https://www.instagram.com/gieos.room/p/DFnlw8jsKPG',
@@ -77,7 +77,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.instagram.com/someuser/',
   'https://www.instagram.com/someuser/embed/',
   'https://www.instagram.com/reel/audio/123456789/',
@@ -88,7 +88,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/p/CaUsPbUquKV/embed/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.instagram.com/p/CaUsPbUquKV/embed/captioned/?cr=1&v=14&wp=540&rd=https%3A%2F%2Fexample.com#%7B%22ci%22%3A0%7D',
     'https://www.instagram.com/p/CaUsPbUquKV/embed/captioned/',
@@ -105,7 +105,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.instagram.com/Reel/CdWN1jeOWr0/',
     'https://www.instagram.com/reel/CdWN1jeOWr0/embed/',
@@ -113,25 +113,25 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('instagram', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(instagram, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(instagram.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(instagram, [value, expected], false)
   })
 
-  it('should build the player of a post', () => {
+  it('should build the embed of a post', () => {
     const value = instagram.buildUrl('post', { shortcode: 'CaUsPbUquKV' })
 
     expect(value).toBe('https://www.instagram.com/p/CaUsPbUquKV/embed/')
   })
 
-  it('should build the captioned player of a post', () => {
+  it('should build the captioned embed of a post', () => {
     const value = instagram.buildUrl(
       'post',
       { shortcode: 'CaUsPbUquKV' },
@@ -142,11 +142,11 @@ describe('instagram', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(instagram, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(instagram, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { wakelet } from './wakelet.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://embed.wakelet.com/wakes/NrquVwf7yTprpa6g_e3Dw/list',
     'collection',
@@ -31,7 +31,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.wakelet.com/wake/NrquVwf7yTprpa6g_e3Dw',
     'collection',
@@ -39,7 +39,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://embed.wakelet.com/x/wakes/NrquVwf7yTprpa6g_e3Dw/list',
   'https://embed.wakelet.com/wakes/NrquVwf7yTprpa6g_e3Dw/list/extra',
   'https://embed.wakelet.com/wakes/NrquVwf7yTprpa6g_e3Dw/list/',
@@ -49,7 +49,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/wakes/NrquVwf7yTprpa6g_e3Dw/list',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.wakelet.com/wakes/NrquVwf7yTprpa6g_e3Dw/list?border=1',
     'https://embed.wakelet.com/wakes/NrquVwf7yTprpa6g_e3Dw/list',
@@ -69,20 +69,20 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('wakelet', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(wakelet, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(wakelet.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(wakelet, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(wakelet, [value, key, params], true)
     })
   })

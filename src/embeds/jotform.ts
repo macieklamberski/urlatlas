@@ -4,7 +4,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 // The page hosts only, since `files.jotform.com` and other subdomains serve uploads. Every
 // regional and legacy host serves the same form ids.
-const playerHosts = {
+const embedHosts = {
   exact: [
     // The form host on jotform.com, .co, .me, .us, jotformeu.com, jotformpro.com, jotformz.com.
     /^form\.jotform[a-z]*\.[a-z]+$/,
@@ -34,7 +34,7 @@ const embeds = urlRows([
 
 // The form reads any query pair as a prefilled answer, so a form keeps every pair.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isFragmentKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },

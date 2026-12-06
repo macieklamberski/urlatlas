@@ -7,8 +7,8 @@ import { digitsRegex } from '../utils/urls.js'
 // id is digits and the interface language a locale.
 const checks = { lang: isLocale, id: digitsRegex }
 
-// The map page is its own player, and its slug answers 301 onto the map's current one. The
-// player keeps the layers shown, the feature opened and the view in the fragment.
+// The map page is its own embed, and its slug answers 301 onto the map's current one. The
+// embed keeps the layers shown, the feature opened and the view in the fragment.
 const embeds = urlRows([
   {
     key: 'map',

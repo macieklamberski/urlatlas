@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { corriere } from './corriere.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
     'video',
@@ -34,7 +34,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://video.corriere.it/VIDEO-EMBED/885087cc-33c7-11ea-bebf-10b7ce31a40c',
     'video',
@@ -42,7 +42,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://video.corriere.it/cronaca',
   'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c/extra/x',
   'https://video.corriere.it/widget/content/adv.xml',
@@ -52,7 +52,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c?fbclid=IwAR0x&playerType=embed&tipo_video=embed_norcs',
     'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
@@ -71,7 +71,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.corriere.it/VIDEO-EMBED/885087cc-33c7-11ea-bebf-10b7ce31a40c',
     'https://video.corriere.it/video-embed/885087cc-33c7-11ea-bebf-10b7ce31a40c',
@@ -79,24 +79,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('corriere', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(corriere, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(corriere.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(corriere, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(corriere, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(corriere, [value, expected], true)
     })
   })

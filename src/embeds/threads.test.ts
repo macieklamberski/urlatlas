@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { threads } from './threads.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/embed/',
     'post',
@@ -28,7 +28,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://www.threads.com/t/DESe-NpSEEw/embed/', 'post', { id: 'DESe-NpSEEw' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.threads.net/t/DESe-NpSEEw/embed',
     'post',
@@ -46,7 +46,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.threads.com/@jeremyburge',
   'https://www.threads.com/@jeremyburge/POST/DM1953uN6IJ/embed/',
   'https://www.threads.com/T/Cu0kxb8vjmv',
@@ -57,7 +57,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/@jeremyburge/post/DM1953uN6IJ/embed/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://threads.com/@jeremyburge/post/DM1953uN6IJ/EMBED/',
     'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/embed/',
@@ -80,7 +80,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.threads.net/@angelo.stavrow/post/C3ajwbiu4LX?utm_source=droppedbits',
     'https://www.threads.com/@angelo.stavrow/post/C3ajwbiu4LX/embed/',
@@ -89,24 +89,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('threads', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(threads, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(threads.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(threads, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(threads, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(threads, [value, expected], true)
     })
   })

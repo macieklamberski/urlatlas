@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { googledrive } from './googledrive.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview',
     'file',
@@ -76,7 +76,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://drive.google.com/FILE/D/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/PREVIEW',
   'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview/',
   'https://drive.google.com/file/u/x/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview',
@@ -89,7 +89,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://drive.google.com/file/d/1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G/view?usp=sharing',
     'https://drive.google.com/file/d/1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G/preview',
@@ -125,15 +125,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('googledrive', () => {
-  it.each(playerCases)('should read %s as the %s frame', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s frame', (value, key, params) => {
     expectRead(googledrive, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(googledrive.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(googledrive, [value, expected], false)
   })
 })

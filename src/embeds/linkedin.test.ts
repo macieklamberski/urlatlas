@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { linkedin } from './linkedin.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.linkedin.com/embed/feed/update/urn:li:share:6626097641602281472',
     'post',
@@ -41,7 +41,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://linkedin.com/embed/feed/update/urn:li:ugcPost:7452779456496050176',
     'post',
@@ -54,7 +54,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.linkedin.com/EMBED/FEED/UPDATE/urn:li:share:6626097641602281472',
   'https://www.linkedin.com/embed/feed/comment/urn:li:comment:6626097641602281472',
   'https://www.linkedin.com/embed/posts/update/urn:li:share:6626097641602281472',
@@ -64,7 +64,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/feed/update/urn:li:share:6626097641602281472',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.linkedin.com/posts/justinbibb_a-warning-to-seattle-dont-become-the-next-activity-7427377738166071296-AVup?utm_source=share',
     'https://www.linkedin.com/embed/feed/update/urn:li:activity:7427377738166071296',
@@ -95,7 +95,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://linkedin.com/feed/update/urn:li:ugcPost:7452779456496050176/',
     'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7452779456496050176',
@@ -103,15 +103,15 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('linkedin', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(linkedin, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(linkedin.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(linkedin, [value, expected], false)
   })
 
@@ -121,11 +121,11 @@ describe('linkedin', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(linkedin, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(linkedin, [value, expected], true)
     })
   })

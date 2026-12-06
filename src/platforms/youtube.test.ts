@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type {
+  EmbedCase,
+  EmbedMainUrlCase,
   FeedClaimCase,
   FeedMainUrlCase,
   PageCase,
-  PlayerCase,
-  PlayerMainUrlCase,
 } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { isYoutubeFeedPlaylistId, youtube } from './youtube.js'
@@ -278,7 +278,7 @@ const edgePageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.youtube.com/embed/dQw4w9WgXcQ&t=6s',
     'video',
@@ -513,7 +513,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent&amp;amp;start=30',
     'video',
@@ -532,7 +532,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.youtube.com/@MrBeast',
   'https://www.youtube.com/embed/abc',
   'https://example.com/embed/dQw4w9WgXcQ',
@@ -542,7 +542,7 @@ const refusedPlayerValues: Array<string> = [
   'http://www.youtube.com/p/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.youtube.com/embed/dQw4w9WgXcQ&t=6s', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://www.youtube.com/embed/dQw4w9WgXcQ#t=24', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   [
@@ -657,7 +657,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent&amp;amp;start=30',
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=30',
@@ -1007,24 +1007,24 @@ describe('youtube', () => {
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(youtube.embeds, [value, key, params], false)
     })
 
-    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
       expect(youtube.embeds.readUrl(value)).toBeUndefined()
     })
 
-    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(youtube.embeds, [value, expected], false)
     })
 
     describe('edge spellings', () => {
-      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
         expectRead(youtube.embeds, [value, key, params], true)
       })
 
-      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
         expectMainUrl(youtube.embeds, [value, expected], true)
       })
     })

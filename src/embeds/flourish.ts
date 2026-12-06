@@ -6,9 +6,9 @@ import { dotlessRegex } from '../utils/urls.js'
 // id holds a dot.
 const checks = { id: dotlessRegex }
 
-// `{kind}` is `visualisation` or `story`. The player answers 403 for a wrong kind or an id that
-// does not exist, and the share host answers 301 from `/embed` to the player. The share page
-// frames the same player and answers 302 from no trailing slash to one. Both hosts answer 403 to
+// `{kind}` is `visualisation` or `story`. The embed answers 403 for a wrong kind or an id that
+// does not exist, and the share host answers 301 from `/embed` to the embed. The share page
+// frames the same embed and answers 302 from no trailing slash to one. Both hosts answer 403 to
 // a route word in capitals.
 const embeds = urlRows([
   {
@@ -21,7 +21,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

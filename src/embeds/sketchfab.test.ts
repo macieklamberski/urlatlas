@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { sketchfab } from './sketchfab.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed',
     'model',
@@ -42,7 +42,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://sketchfab.com/models/popular', 'model', { id: 'popular' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed',
     'model',
@@ -60,7 +60,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://sketchfab.com/models/00b8203b-cdc2-464b-bac4-b159be66e838/embed',
   'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/comments',
   'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838%2F..%2Fcomments/embed',
@@ -71,7 +71,7 @@ const refusedPlayerValues: Array<string> = [
   'https://sketchfab.com.evil.test/models/00b8203bcdc2464bbac4b159be66e838/embed',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed?autostart=1&annotation=1',
     'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed?annotation=1',
@@ -94,7 +94,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.sketchfab.com/Models/00b8203bcdc2464bbac4b159be66e838/',
     'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed',
@@ -102,24 +102,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('sketchfab', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(sketchfab, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(sketchfab.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(sketchfab, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(sketchfab, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(sketchfab, [value, expected], true)
     })
   })

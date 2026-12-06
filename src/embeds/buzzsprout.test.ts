@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { buzzsprout } from './buzzsprout.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.buzzsprout.com/1735722',
     'show',
@@ -52,13 +52,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.buzzsprout.com/1765577/12345678-some-episode.mp3',
   'https://www.buzzsprout.com/1765577/about',
   'https://example.com/1765577/12345678',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.buzzsprout.com/1735722', 'https://www.buzzsprout.com/1735722?iframe=true'],
   [
     'https://www.buzzsprout.com/1765577/episodes/12345678',
@@ -71,19 +71,19 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('buzzsprout', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(buzzsprout, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(buzzsprout.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(buzzsprout, [value, expected], false)
   })
 
-  it('should build the player of an episode', () => {
+  it('should build the embed of an episode', () => {
     const value = {
       podcastId: '1765577',
       episodeId: '12345678',
@@ -93,14 +93,14 @@ describe('buzzsprout', () => {
     expect(buzzsprout.buildUrl('episode', value)).toBe(expected)
   })
 
-  it('should build the player of a show', () => {
+  it('should build the embed of a show', () => {
     const value = { podcastId: '1765577' }
     const expected = 'https://www.buzzsprout.com/1765577?iframe=true'
 
     expect(buzzsprout.buildUrl('show', value)).toBe(expected)
   })
 
-  it('should build the player of a show by its tags', () => {
+  it('should build the embed of a show by its tags', () => {
     const value = {
       podcastId: '1765577',
       tags: 'bonus',

@@ -52,7 +52,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name, and no fragment, as the `#?secret=` a WordPress
+// An embed keeps no parameter its rows do not name, and no fragment, as the `#?secret=` a WordPress
 // oEmbed frame carries.
 const embedOptions = {
   checks,

@@ -66,7 +66,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name. A fragment names a heading or a bookmark the
+// An embed keeps no parameter its rows do not name. A fragment names a heading or a bookmark the
 // doc opens at. A published doc scrolls to a heading named `#h.{id}`, framed too, and stays at the
 // top on the editor's `#heading=h.{id}`.
 const embedOptions = {

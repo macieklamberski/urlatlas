@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { canalu } from './canalu.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.canal-u.tv/chaines/univ-bordeaux/embed/150235',
     'video',
@@ -17,7 +17,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://www.canal-u.tv/embed/117403?t=0', 'video', { id: '117403', t: '0' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.canal-u.tv/CHAINES/univ-bordeaux/EMBED/150235',
     'video',
@@ -30,7 +30,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.canal-u.tv/x/chaines/ut2j/embed/170208',
   'https://www.canal-u.tv/chaines/ut2j/embed/170208/extra',
   'https://www.canal-u.tv/x/ut2j/embed/170208',
@@ -44,7 +44,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/chaines/ut2j/embed/170208?t=0',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.canal-u.tv/chaines/riate/embed/178629?t=120&utm_source=feed',
     'https://www.canal-u.tv/chaines/riate/embed/178629?t=120',
@@ -59,7 +59,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.canal-u.tv/CHAINES/univ-bordeaux/EMBED/150235?t=0',
     'https://www.canal-u.tv/chaines/univ-bordeaux/embed/150235?t=0',
@@ -71,19 +71,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('canalu', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(canalu, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(canalu.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(canalu, [value, expected], false)
   })
 
-  it('should build the player of a video in its channel', () => {
+  it('should build the embed of a video in its channel', () => {
     const value = {
       channel: 'univ-bordeaux',
       id: '150235',
@@ -93,7 +93,7 @@ describe('canalu', () => {
     expect(canalu.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of a video with no channel', () => {
+  it('should build the embed of a video with no channel', () => {
     const value = { id: '117403' }
     const expected = 'https://www.canal-u.tv/embed/117403'
 
@@ -101,11 +101,11 @@ describe('canalu', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(canalu, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(canalu, [value, expected], true)
     })
   })

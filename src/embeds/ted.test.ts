@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { ted } from './ted.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://embed.ted.com/talks/ethan_zuckerman_listening_to_global_voices',
     'talk',
@@ -51,7 +51,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://embed.ted.com/talks/66', 'talk', { slug: '66' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.ted.com/talks/diana_laufenberg_3_ways_to_teach',
     'talk',
@@ -69,7 +69,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://embed.ted.com/about',
   'https://www.ted.com/playlists/123/something',
   'http://video.ted.com/talks/dynamic/DianaLaufenberg_2010X-medium.flv',
@@ -77,7 +77,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/talks/ethan_zuckerman.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.ted.com/talks/ethan_zuckerman.html',
     'https://embed.ted.com/talks/ethan_zuckerman',
@@ -104,7 +104,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.ted.com/talks/diana_laufenberg_3_ways_to_teach',
     'https://embed.ted.com/talks/diana_laufenberg_3_ways_to_teach',
@@ -120,26 +120,26 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('ted', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ted, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(ted.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ted, [value, expected], false)
   })
 
-  it('should build the player of a talk', () => {
+  it('should build the embed of a talk', () => {
     const value = { slug: 'ethan_zuckerman_listening_to_global_voices' }
     const expected = 'https://embed.ted.com/talks/ethan_zuckerman_listening_to_global_voices'
 
     expect(ted.buildUrl('talk', value)).toBe(expected)
   })
 
-  it('should build the player of a talk in a language', () => {
+  it('should build the embed of a talk in a language', () => {
     const value = {
       slug: 'ethan_zuckerman_listening_to_global_voices',
       language: 'ja',
@@ -151,11 +151,11 @@ describe('ted', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(ted, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(ted, [value, expected], true)
     })
   })

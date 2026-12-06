@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { ccma } from './ccma.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.3cat.cat/3cat/video/6381486/embed/', 'video', { id: '6381486' }],
   [
     'http://ccma.cat/video/embed/5712873/',
@@ -50,7 +50,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://3cat.cat/3cat/video/6381486/embed', 'video', { id: '6381486' }],
   [
     'http://www.ccma.cat/video/embed/5712873',
@@ -59,7 +59,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.3cat.cat/3cat/video/1234567/embed/amp/',
   'https://www.3cat.cat/x/3cat/video/1234567/embed/',
   'https://www.3cat.cat/3CAT/VIDEO/6381486/EMBED/',
@@ -73,7 +73,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/3cat/video/6381486/embed/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.3cat.cat/3cat/video/6381486/embed/?utm_source=twitter',
     'https://www.3cat.cat/3cat/video/6381486/embed/',
@@ -89,32 +89,32 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://tv3.cat/videos/5787362', 'https://www.3cat.cat/3cat/video/5787362/embed/'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://www.ccma.cat/video/embed/5712873', 'https://www.3cat.cat/3cat/video/5712873/embed/'],
   ['http://www.ccma.cat/audio/embed/859074', 'https://www.3cat.cat/3cat/audio/859074/embed/'],
 ]
 
 describe('ccma', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ccma, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(ccma.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ccma, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = { id: '6381486' }
     const expected = 'https://www.3cat.cat/3cat/video/6381486/embed/'
 
     expect(ccma.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of an audio', () => {
+  it('should build the embed of an audio', () => {
     const value = { id: '859074' }
     const expected = 'https://www.3cat.cat/3cat/audio/859074/embed/'
 
@@ -122,11 +122,11 @@ describe('ccma', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(ccma, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(ccma, [value, expected], true)
     })
   })

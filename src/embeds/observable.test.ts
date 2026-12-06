@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { observable } from './observable.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://observablehq.com/embed/@d3/sortable-bar-chart?cell=chart',
     'notebook',
@@ -45,12 +45,12 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.observablehq.com/embed/9ef3034e9ee8b8c1', 'notebook', { id: '9ef3034e9ee8b8c1' }],
   ['https://observablehq.com/embed/9ef3034e9ee8b8c1/', 'notebook', { id: '9ef3034e9ee8b8c1' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://observablehq.com/embed/@neocartocnrs',
   'https://observablehq.com/embed/jakecoppinger/tfnsw',
   'https://observablehq.com/embed/d/abc123?cells=map',
@@ -61,7 +61,7 @@ const refusedPlayerValues: Array<string> = [
   'https://observablehq.com.evil.test/embed/@neocartocnrs/borders?cells=map',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://observablehq.com/embed/@neocartocnrs/borders@406?cells=viewof%20val,map&utm_source=feed',
     'https://observablehq.com/embed/@neocartocnrs/borders@406?cells=viewof%20val,map',
@@ -72,7 +72,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.observablehq.com/embed/9ef3034e9ee8b8c1',
     'https://observablehq.com/embed/9ef3034e9ee8b8c1',
@@ -84,24 +84,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('observable', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(observable, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(observable.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(observable, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(observable, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(observable, [value, expected], true)
     })
   })

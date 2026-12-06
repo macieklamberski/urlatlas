@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { cognitoforms } from './cognitoforms.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.cognitoforms.com/f/yExCAh1c_E2nq69zMpV9RA/48',
     'form',
@@ -51,7 +51,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.cognitoforms.com/F/yExCAh1c_E2nq69zMpV9RA/48',
     'form',
@@ -64,7 +64,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://services.cognitoforms.com/f/?id=2',
   'https://services.cognitoforms.com/f/udBVZe3Z5EWT79cmnukmOA',
   'https://www.cognitoforms.com/f/yExCAh1c_E2nq69zMpV9RA/48/extra',
@@ -75,7 +75,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/f/yExCAh1c_E2nq69zMpV9RA/48',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://services.cognitoforms.com/f/udBVZe3Z5EWT79cmnukmOA?id=2',
     'https://www.cognitoforms.com/f/udBVZe3Z5EWT79cmnukmOA/2',
@@ -94,7 +94,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.cognitoforms.com/F/yExCAh1c_E2nq69zMpV9RA/48/',
     'https://www.cognitoforms.com/f/yExCAh1c_E2nq69zMpV9RA/48',
@@ -102,24 +102,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('cognitoforms', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(cognitoforms, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(cognitoforms.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(cognitoforms, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(cognitoforms, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(cognitoforms, [value, expected], true)
     })
   })

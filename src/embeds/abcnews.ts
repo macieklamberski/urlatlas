@@ -4,7 +4,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 // `abcnews.go.com` is the host the embed snippet wrote for years, and it answers 301 onto
 // `abcnews.com` with the path and query kept.
-const playerHosts = { exact: ['abcnews.com', 'abcnews.go.com'] }
+const embedHosts = { exact: ['abcnews.com', 'abcnews.go.com'] }
 
 // A clip id is digits, which ends it at the hyphen behind a slug and keeps the player route out of
 // the clip page's row.
@@ -24,9 +24,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },

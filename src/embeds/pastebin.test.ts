@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { pastebin } from './pastebin.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://pastebin.com/embed_iframe/jFp3Y1wP', 'paste', { id: 'jFp3Y1wP' }],
   ['https://pastebin.com/embed_js/heGyGJgS', 'paste', { id: 'heGyGJgS' }],
   ['https://pastebin.com/embed_iframe.php?i=FzCyksKn', 'paste', { id: 'FzCyksKn' }],
@@ -15,11 +15,11 @@ const playerCases: Array<PlayerCase> = [
   ['https://pastebin.com/jFp3Y1wP', 'paste', { id: 'jFp3Y1wP' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.pastebin.com/embed_iframe/jFp3Y1wP', 'paste', { id: 'jFp3Y1wP' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://pastebin.com/embed_iframe.php',
   'https://pastebin.com/robots.txt',
   'https://pastebin.com/embed_iframe/jFp3Y1wP/raw',
@@ -29,7 +29,7 @@ const refusedPlayerValues: Array<string> = [
   'https://pastebin.com.evil.test/embed_iframe/AbCd1234',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://pastebin.com/embed_iframe/jFp3Y1wP?theme=dark',
     'https://pastebin.com/embed_iframe/jFp3Y1wP',
@@ -40,29 +40,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://pastebin.com/jFp3Y1wP', 'https://pastebin.com/embed_iframe/jFp3Y1wP'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.pastebin.com/embed_iframe/jFp3Y1wP', 'https://pastebin.com/embed_iframe/jFp3Y1wP'],
 ]
 
 describe('pastebin', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(pastebin, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(pastebin.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(pastebin, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(pastebin, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(pastebin, [value, expected], true)
     })
   })

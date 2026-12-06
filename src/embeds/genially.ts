@@ -5,10 +5,10 @@ import { hexRegex } from '../utils/urls.js'
 // A creation id is hex, which refuses a site page such as `genially.com/pricing`.
 const checks = { id: hexRegex }
 
-// Genially's oEmbed writes the player on `view.genially.com`, which answers 301 from its slugged
+// Genially's oEmbed writes the embed on `view.genially.com`, which answers 301 from its slugged
 // share link. The retired `view.genial.ly` host, `genially.com/{id}` and the retired
-// `/View/Index/{id}` route on `genial.ly` and `genially.com` answer 301 onto the player.
-// `genially.com/view/{id}` answers 404, while the same id plays on the player.
+// `/View/Index/{id}` route on `genial.ly` and `genially.com` answer 301 onto the embed.
+// `genially.com/view/{id}` answers 404, while the same id plays on the embed.
 const embeds = urlRows([
   {
     key: 'creation',
@@ -24,7 +24,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

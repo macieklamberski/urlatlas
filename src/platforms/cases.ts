@@ -12,11 +12,11 @@ export type FeedMainUrlCase = [url: string, mainUrl: string]
 // A page URL, the key of the row that reads it and the values the row reads.
 export type PageCase = [url: string, key: string, params: Record<string, UrlValue>]
 
-// A player URL, the key of the row that reads it and the values the row reads.
-export type PlayerCase = [url: string, key: string, params: Record<string, UrlValue>]
+// An embed URL, the key of the row that reads it and the values the row reads.
+export type EmbedCase = [url: string, key: string, params: Record<string, UrlValue>]
 
-// A player URL and the main URL it is rewritten to.
-export type PlayerMainUrlCase = [url: string, mainUrl: string]
+// An embed URL and the main URL it is rewritten to.
+export type EmbedMainUrlCase = [url: string, mainUrl: string]
 
 type ReadTable = Pick<Platform['pages'], 'readUrl'>
 
@@ -59,7 +59,7 @@ export const expectMainFeedUrl = (
 // The main URL a table writes for a URL, and whether it reads the URL through a mark.
 export const expectMainUrl = (
   table: MainUrlTable,
-  [url, mainUrl]: PlayerMainUrlCase,
+  [url, mainUrl]: EmbedMainUrlCase,
   isLenientMatch: boolean,
 ): void => {
   const read = table.readUrl(url)
@@ -68,7 +68,7 @@ export const expectMainUrl = (
   expect(result).toEqual({ mainUrl, isLenientMatch })
 }
 
-// The row a table reads a page or player URL with, its values, and whether it reads the URL
+// The row a table reads a page or embed URL with, its values, and whether it reads the URL
 // through a mark.
 export const expectRead = (
   table: ReadTable,

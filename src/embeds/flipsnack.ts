@@ -6,8 +6,8 @@ const widgetHosts = { exact: ['cdn.flipsnack.com', 'files.flipsnack.com'] }
 
 // Widget v2 plays every item by its hash. The widget answers the same shell for any hash and
 // reads it in the browser. The older widgets and the retired Flash frame name the same item in
-// `hash`. The player's `hash` is the base64 of the account id and the item hash, which no
-// template can decode, so the player is its own main URL.
+// `hash`. The embed's `hash` is the base64 of the account id and the item hash, which no
+// template can decode, so the embed is its own main URL.
 const embeds = urlRows([
   {
     key: 'flipbook',
@@ -25,7 +25,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: widgetHosts,
   isQueryKept: false,

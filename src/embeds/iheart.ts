@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www, and the beta host serves the same player.
-const playerHosts = { exact: ['www.iheart.com', 'beta.iheart.com'] }
+const embedHosts = { exact: ['www.iheart.com', 'beta.iheart.com'] }
 
 // An id is digits, and a slug in front of it is cut off at the hyphen before them.
 const checks = { showId: digitsRegex, episodeId: digitsRegex, id: digitsRegex }
@@ -39,9 +39,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },

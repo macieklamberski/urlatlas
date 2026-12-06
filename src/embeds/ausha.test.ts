@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { ausha } from './ausha.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://player.ausha.co/?podcastId=BGKwJUJG8D9m&v=3', 'episode', { podcastId: 'BGKwJUJG8D9m' }],
   [
     'https://player.ausha.co/?podcastId=dBDjWc7Y6Pny&v=3&t=30',
@@ -38,7 +38,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://player.ausha.co/?color=%23001B2D&v=3',
   'https://player.ausha.co/ausha-player.js?podcastId=BGKwJUJG8D9m',
   'https://podcast.ausha.co/comicsdiscovery?podcastId=BGKwJUJG8D9m',
@@ -46,7 +46,7 @@ const refusedPlayerValues: Array<string> = [
   'https://player.ausha.co/?podcastId=BGKwJUJG8D9m&v=next',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://player.ausha.co/?podcastId=BGKwJUJG8D9m&color=%23001B2D&v=3',
     'https://player.ausha.co/?podcastId=BGKwJUJG8D9m&v=3',
@@ -74,15 +74,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('ausha', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ausha, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(ausha.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ausha, [value, expected], false)
   })
 })

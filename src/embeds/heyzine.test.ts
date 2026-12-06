@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { heyzine } from './heyzine.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://heyzine.com/flip-book/4db16f598c.html', 'flipbook', { name: '4db16f598c' }],
   ['https://heyzine.com/flip-book/4db16f598c', 'flipbook', { name: '4db16f598c' }],
   ['https://heyzine.com/flip-book/4DB16F598C.html', 'flipbook', { name: '4DB16F598C' }],
@@ -58,13 +58,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.heyzine.com/flip-book/695b82b89c.html', 'flipbook', { name: '695b82b89c' }],
   ['https://heyzine.com/flip-book/4db16f598c.html/', 'flipbook', { name: '4db16f598c' }],
   ['https://heyzine.com/FLIP-BOOK/4db16f598c.html', 'flipbook', { name: '4db16f598c' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://heyzine.com/flip-book/4db16f598c/page/2',
   'https://cdn.heyzine.com/flip-book/pdf/4db16f598c5a1f41c91c75d099f41ea4b2c3d4e5.pdf',
   'https://cdnm.heyzine.com/files/uploaded/4db16f598c5a1f41c91c75d099f41ea4.pdf',
@@ -78,7 +78,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.sacommuter.aflip.in/breakmag4.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://heyzine.com/flip-book/4db16f598c.html', 'https://heyzine.com/flip-book/4db16f598c'],
   [
     'https://heyzine.com/flip-book/4db16f598c.html?utm_source=newsletter',
@@ -110,30 +110,30 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['http://sacommuter.aflip.in/breakmag4.html', 'https://sacommuter.aflip.in/breakmag4'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.heyzine.com/flip-book/695b82b89c.html', 'https://heyzine.com/flip-book/695b82b89c'],
   ['https://heyzine.com/FLIP-BOOK/4db16f598c.html', 'https://heyzine.com/flip-book/4db16f598c'],
 ]
 
 describe('heyzine', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(heyzine, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(heyzine.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(heyzine, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(heyzine, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(heyzine, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { oneTv } from './oneTv.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.1tv.ru/embed/80103:12', 'video', { id: '80103', type: '12' }],
   ['https://www.1tv.ru/embed/554646:11', 'video', { id: '554646', type: '11' }],
   ['https://www.1tv.ru/embed/147417:12?t=30', 'video', { id: '147417', type: '12', t: '30' }],
@@ -13,11 +13,11 @@ const playerCases: Array<PlayerCase> = [
   ['http://www.1tv.ru/promoovideo/56965', 'video', { id: '56965' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://1tv.ru/embed/34890:12', 'video', { id: '34890', type: '12' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.1tv.ru/embed/',
   'https://www.1tv.ru/embed/147417',
   'https://www.1tv.ru/embed/147417:12/extra',
@@ -29,7 +29,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.1tv.ru.evil.test/embed/147417:12',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.1tv.ru/embed/147417:12?start=auto&t=30&utm_source=feed',
     'https://www.1tv.ru/embed/147417:12?t=30',
@@ -41,29 +41,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['http://www.1tv.ru/promoovideo/56965', 'https://www.1tv.ru/embed/56965:15'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://1tv.ru/embed/34890:12', 'https://www.1tv.ru/embed/34890:12'],
 ]
 
 describe('oneTv', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(oneTv, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(oneTv.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(oneTv, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(oneTv, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(oneTv, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { srgplay } from './srgplay.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
     'video',
@@ -93,7 +93,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
     'video',
@@ -107,7 +107,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://tp.srgssr.ch/p/swi/embed?urn=urn:swi:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
   'https://tp.srgssr.ch/p/srf/embed?urn=urn:zzz:video:cfb39f35-b1f7-4937',
   'https://tp.srgssr.ch/p/srf/embed?urn=cfb39f35-b1f7-4937',
@@ -123,7 +123,7 @@ const refusedPlayerValues: Array<string> = [
   'https://srf.ch.evil.test/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://tp.srgssr.ch/p/srf/zzz/x/y?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
     'https://www.srf.ch/play/embed?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
@@ -174,7 +174,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://srf.ch/play/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
     'https://www.srf.ch/play/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
@@ -186,19 +186,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('srgplay', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(srgplay, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(srgplay.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(srgplay, [value, expected], false)
   })
 
-  it('should build the player of a video urn', () => {
+  it('should build the embed of a video urn', () => {
     const value = { id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3' }
     const expected =
       'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3'
@@ -206,7 +206,7 @@ describe('srgplay', () => {
     expect(srgplay.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of a urn on the host of its unit', () => {
+  it('should build the embed of a urn on the host of its unit', () => {
     const value = { rsiUrn: 'urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1' }
     const expected =
       'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1'
@@ -215,11 +215,11 @@ describe('srgplay', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(srgplay, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(srgplay, [value, expected], true)
     })
   })

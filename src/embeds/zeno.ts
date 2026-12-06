@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // www.zeno.fm answers 301 for every path onto zeno.fm.
-const playerHosts = { exact: ['zeno.fm'] }
+const embedHosts = { exact: ['zeno.fm'] }
 
 // The widget loads the station by its slug, case included. The station page names the same
 // station.
@@ -14,9 +14,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }

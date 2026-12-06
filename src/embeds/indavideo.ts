@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // embed.indavideo.hu answers 302 onto indavideo.hu for the same path.
-const playerHosts = { exact: ['indavideo.hu', 'embed.indavideo.hu'] }
+const embedHosts = { exact: ['indavideo.hu', 'embed.indavideo.hu'] }
 
 // A video id is lowercase hex: the player answers an empty shell for it in capitals.
 const videoIdRegex = /^[\da-f]+$/
@@ -26,9 +26,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },

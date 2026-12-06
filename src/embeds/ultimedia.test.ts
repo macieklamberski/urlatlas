@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { ultimedia } from './ultimedia.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/',
     'video',
@@ -26,7 +26,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr',
     'video',
@@ -44,7 +44,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/',
   'https://www.ultimedia.com/deliver/generic/iframe/src/ml3ffr/',
   'https://www.ultimedia.com/deliver/musique/iframe/mdtk/01999636/src/83vrlm/',
@@ -55,7 +55,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/?utm_source=newsletter',
     'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/',
@@ -70,7 +70,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr',
     'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/',
@@ -78,24 +78,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('ultimedia', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ultimedia, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(ultimedia.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ultimedia, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(ultimedia, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(ultimedia, [value, expected], true)
     })
   })

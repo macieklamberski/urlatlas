@@ -4,7 +4,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 // `bbc.co.uk` answers 301 from the news and World Service players onto `bbc.com`, and `bbc.com`
 // answers 302 from the programmes player onto `bbc.co.uk`.
-const playerHosts = { exact: ['bbc.com', 'bbc.co.uk'] }
+const embedHosts = { exact: ['bbc.com', 'bbc.co.uk'] }
 
 // The news player names its article by number and answers 404 for a lettered one. The World
 // Service player names its article by a lettered id.
@@ -43,9 +43,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },

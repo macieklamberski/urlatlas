@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { hearthis } from './hearthis.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://app.hearthis.at/embed/14462056/', 'track', { trackId: '14462056' }],
   [
     'https://hearthis.at/embed/43067/',
@@ -29,13 +29,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://app.hearthis.at/EMBED/43067/', 'track', { trackId: '43067' }],
   ['https://app.hearthis.at/embed/14462056', 'track', { trackId: '14462056' }],
   ['https://app.hearthis.at/SET/418439/EMBED/', 'set', { setId: '418439' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://hearthis.at/embed/',
   'https://hearthis.at/set/',
   'https://hearthis.at/set/418439-8790044/',
@@ -45,7 +45,7 @@ const refusedPlayerValues: Array<string> = [
   'https://hearthis.at/conrad.mildner/die-abspanner-8-godzilla-edge-of-tomorrow-xmen/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://app.hearthis.at/embed/14462056/transparent/?autoplay=1',
     'https://app.hearthis.at/embed/14462056/',
@@ -61,30 +61,30 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://hearthis.at/set/418439/embed/', 'https://app.hearthis.at/set/418439/embed/'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://app.hearthis.at/EMBED/43067/', 'https://app.hearthis.at/embed/43067/'],
   ['https://app.hearthis.at/SET/418439/EMBED/', 'https://app.hearthis.at/set/418439/embed/'],
 ]
 
 describe('hearthis', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(hearthis, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(hearthis.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(hearthis, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(hearthis, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(hearthis, [value, expected], true)
     })
   })

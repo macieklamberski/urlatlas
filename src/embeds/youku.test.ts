@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { youku } from './youku.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://player.youku.com/embed/XOTEzMzM3MTY0', 'video', { id: 'XOTEzMzM3MTY0' }],
   ['http://player.youku.com/embed/XNDUyNTczMDEyOA==', 'video', { id: 'XNDUyNTczMDEyOA==' }],
   ['http://player.youku.com/player.php/sid/XODA2NTQwODc2/v.swf', 'video', { id: 'XODA2NTQwODc2' }],
@@ -25,11 +25,11 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://player.youku.com/embed/XOTEzMzM3MTY0/', 'video', { id: 'XOTEzMzM3MTY0' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://player.youku.com/iframeapi',
   'https://player.youku.com/EMBED/XOTEzMzM3MTY0',
   'https://player.youku.com/player/embed/XODczMzU0NTAw',
@@ -42,7 +42,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/XODczMzU0NTAw',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://player.youku.com/embed/XNTg1ODI0MTE1Mg==?client_id=d0b1b77a17cded3b',
     'https://player.youku.com/embed/XNTg1ODI0MTE1Mg==',
@@ -70,20 +70,20 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://player.youku.com/embed/XOTEzMzM3MTY0/', 'https://player.youku.com/embed/XOTEzMzM3MTY0'],
 ]
 
 describe('youku', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(youku, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(youku.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(youku, [value, expected], false)
   })
 
@@ -93,11 +93,11 @@ describe('youku', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(youku, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(youku, [value, expected], true)
     })
   })

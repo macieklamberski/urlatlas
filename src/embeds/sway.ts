@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
-// `sway.com` serves the same player, and `sway.office.com` answers 301 onto `sway.cloud.microsoft`
+// `sway.com` serves the same embed, and `sway.office.com` answers 301 onto `sway.cloud.microsoft`
 // with the path kept.
 const hosts = { exact: ['sway.cloud.microsoft', 'sway.com', 'sway.office.com'] }
 
-// The embed dialog writes the player as `/s/{id}/embed`. The presentation's page is `/{id}`, and
+// The embed dialog writes the embed as `/s/{id}/embed`. The presentation's page is `/{id}`, and
 // `/s/{id}` answers 404. The ids are case-sensitive, and the route words answer in any case.
 const embeds = urlRows([
   {
@@ -15,7 +15,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts,
   isQueryKept: false,

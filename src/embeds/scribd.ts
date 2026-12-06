@@ -5,11 +5,11 @@ import { urlRows } from '../utils/rows.js'
 // the host of the retired Flash viewer.
 const documentHosts = { subdomain: ['scribd.com'] }
 
-// The parameters a player keeps: the access key a private document opens only with, and the page
+// The parameters an embed keeps: the access key a private document opens only with, and the page
 // reading starts on.
 const documentQuery = '{?access_key,start_page}'
 
-// The player is `/embeds/{id}/content`. Before 2018 the player sat at `/embeds/{id}` and the page
+// The embed is `/embeds/{id}/content`. Before 2018 the embed sat at `/embeds/{id}` and the page
 // at `/doc/{id}`, and the page is now `/document/{id}`, each read with or without a slug behind the
 // id, and under `/mobile`, the mobile site's prefix. The Flash viewer, dead since 2020, named the
 // same document in `document_id`, on Scribd's hosts and on `d1.scribdassets.com`. The other hosts
@@ -37,7 +37,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: documentHosts,
   isQueryKept: false,

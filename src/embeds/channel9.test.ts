@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { channel9 } from './channel9.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://learn-video.azurefd.net/vod/player?show=azure-friday&ep=introducing-azure-analysis-services',
     'episode',
@@ -102,7 +102,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://channel9.msdn.com/Shows/Azure-Friday/Introducing-Azure-Analysis-Services/player',
     'episode',
@@ -143,7 +143,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://channel9.msdn.com/Feeds/Azure-Friday/An-Episode/player',
   'https://channel9.msdn.com/Shows/Azure-Friday/An-Episode/extra/player',
   'https://learn.microsoft.com/xx-xx-xx/shows/azure-friday/an-episode',
@@ -152,7 +152,7 @@ const refusedPlayerValues: Array<string> = [
   'https://channel9.msdn.com.evil.test/Shows/Azure-Friday/An-Episode/player',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://learn.microsoft.com/_themes/docs.theme/master/en-us/_themes/global/video-embed-one-stream.html?show=azure-friday&ep=introducing-azure-analysis-services',
     'https://learn-video.azurefd.net/vod/player?show=azure-friday&ep=introducing-azure-analysis-services',
@@ -167,7 +167,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://channel9.msdn.com/Shows/Azure-Friday/Introducing-Azure-Analysis-Services/player?format=html5',
     'https://learn-video.azurefd.net/vod/player?show=Azure-Friday&ep=Introducing-Azure-Analysis-Services',
@@ -187,24 +187,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('channel9', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(channel9, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(channel9.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(channel9, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(channel9, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(channel9, [value, expected], true)
     })
   })
@@ -214,7 +214,7 @@ describe('channel9', () => {
     // event and its edition with a hyphen and reads back split elsewhere, so it gets no main URL.
   })
 
-  it.todo('should return undefined for a show player that names no episode', () => {
+  it.todo('should return undefined for a show embed that names no episode', () => {
     // `channel9.msdn.com/Shows/Azure-Friday/player` reads as the episode page of an episode named
     // `player`, and its main URL plays nothing.
   })

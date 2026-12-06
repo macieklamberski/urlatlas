@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { documentcloud } from './documentcloud.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.documentcloud.org/documents/22187494-chino_2019-20_attachments#document/p14',
     'document',
@@ -61,7 +61,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://embed.documentcloud.org/documents/20705673-open-letter-acj-moud-051021',
     'document',
@@ -74,7 +74,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://embed.documentcloud.org/projects/2345-jail-records/',
   'https://www.documentcloud.org/projects/2345-jail-records.js',
   'https://embed.documentcloud.org/documents/abc-3694123-Feedback-on-the-Nakshe-Portal/',
@@ -86,7 +86,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/documents/2702333-Appropriate-and-Responsible-Practices-for.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.documentcloud.org/documents/1001187-thomas-deon-charging-papers.html#document/p1',
     'https://embed.documentcloud.org/documents/1001187-thomas-deon-charging-papers/#document/p1',
@@ -126,20 +126,20 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('documentcloud', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(documentcloud, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(documentcloud.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(documentcloud, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(documentcloud, [value, key, params], true)
     })
   })

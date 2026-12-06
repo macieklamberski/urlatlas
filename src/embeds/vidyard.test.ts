@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { vidyard } from './vidyard.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://play.vidyard.com/mbaLFAg2MYJXZtKtHPY2sH.html',
     'video',
@@ -32,7 +32,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://play.vidyard.com/mbaLFAg2MYJXZtKtHPY2sH.HTML',
     'video',
@@ -45,7 +45,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://play.vidyard.com/mbaLFAg2MYJXZtKtHPY2sH.jpg',
   'https://play.vidyard.com/embed/v4.js',
   'https://play.vidyard.com/embed/gdoa8386mue3jppdkpZc9A.html',
@@ -54,7 +54,7 @@ const refusedPlayerValues: Array<string> = [
   'https://play.vidyard.com.evil.test/gdoa8386mue3jppdkpZc9A.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://play.vidyard.com/mbaLFAg2MYJXZtKtHPY2sH.html',
     'https://play.vidyard.com/mbaLFAg2MYJXZtKtHPY2sH.html',
@@ -73,7 +73,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://play.vidyard.com/uetcXuN6F2qR4MPRmjXESt?disable_popouts=1&amp;v=4.3.16&amp;type=inline',
     'https://play.vidyard.com/uetcXuN6F2qR4MPRmjXESt.html',
@@ -81,24 +81,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('vidyard', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(vidyard, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(vidyard.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(vidyard, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(vidyard, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(vidyard, [value, expected], true)
     })
   })

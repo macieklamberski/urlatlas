@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 
 // The player serves on embed.reddit.com, and every other host answers 301 to the post page on
 // www.reddit.com or serves it, so a post page reads as the player of the post it names.
-const playerHosts = {
+const embedHosts = {
   exact: [
     'reddit.com',
     'www.reddit.com',
@@ -62,9 +62,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { trailingSlash: true },
 }

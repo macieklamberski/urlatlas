@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { nytimes } from './nytimes.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.nytimes.com/video/players/offsite/index.html?videoId=100000004460561',
     'video',
@@ -26,14 +26,14 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.nytimes.com/video/arts/1247464583973/critics-picks-safe.html',
   'https://www.nytimes.com/video/arts/1247464583973/critics-picks-safe.html?videoId=1247464583973',
   'https://www.nytimes.com/video/players/offsite/index.html',
   'https://evil.test/video/players/offsite/index.html?videoId=100000007370133',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://static01.nyt.com/video/players/offsite/index.html?videoId=100000010648638',
     'https://www.nytimes.com/video/players/offsite/index.html?videoId=100000010648638',
@@ -45,19 +45,19 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('nytimes', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(nytimes, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(nytimes.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(nytimes, [value, expected], false)
   })
 
-  it.todo('should read the video page as the player', () => {
+  it.todo('should read the video page as the embed', () => {
     // `/video/{section}/{id}/{slug}.html` names the video. Without a check on the id, the page
     // template reads the player path with no `videoId` as the video `offsite`.
   })

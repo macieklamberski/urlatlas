@@ -3,12 +3,12 @@ import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Every language host of slideshare.net, as `de.` and `fr.`, serves the same routes.
-const playerHosts = { subdomain: ['slideshare.net'] }
+const embedHosts = { subdomain: ['slideshare.net'] }
 
 // A deck's numeric id is digits, which tells the route it names from the `key` route beside it.
 const checks = { deckId: digitsRegex }
 
-// The player names a deck by its embed key. The route it replaced names the deck by its numeric
+// The embed names a deck by its embed key. The route it replaced names the deck by its numeric
 // id and answers with a redirect to a key the server assigns, so it stays its own main URL. Some
 // feeds put `&doc=` where the `?` belonged, behind the id.
 const embeds = urlRows([
@@ -27,9 +27,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { dailymotion as dailymotionPlatform } from '../platforms/dailymotion.js'
 import { dailymotion } from './dailymotion.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://dai.ly/x7tgad0', 'video', { id: 'x7tgad0' }],
   [
     'https://dailymotion.fr/fr/video/x7tgad0',
@@ -31,7 +31,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.dailymotion.com/video/x7tgad0',
     'video',
@@ -109,12 +109,12 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.dailymotion.com/embed/tag/x7tgad0',
   'https://www.dailymotion.de/embed/video/x7tgad0',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://kids.dailymotion.com/embed/video/xr3psq',
     'https://geo.dailymotion.com/player/xpiw2.html?video=xr3psq',
@@ -134,7 +134,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.dailymotion.com/swf/x56g0s&v3=1&related=1',
     'https://geo.dailymotion.com/player/xpiw2.html?video=x56g0s',
@@ -162,33 +162,33 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('dailymotion', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(dailymotion, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(dailymotion.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(dailymotion, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = { id: 'x7tgad0' }
     const expected = 'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0'
 
     expect(dailymotion.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of a playlist', () => {
+  it('should build the embed of a playlist', () => {
     const value = { id: 'x6zqmk' }
     const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
 
     expect(dailymotion.buildUrl('playlist', value)).toBe(expected)
   })
 
-  it('should build the player from the values of a playlist page', () => {
+  it('should build the embed from the values of a playlist page', () => {
     const value = dailymotionPlatform.pages.readUrl(
       'https://www.dailymotion.com/playlist/x6zqmk',
     )?.values
@@ -203,11 +203,11 @@ describe('dailymotion', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(dailymotion, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(dailymotion, [value, expected], true)
     })
   })

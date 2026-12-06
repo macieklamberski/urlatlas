@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerMainUrlCase } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { simplecast } from './simplecast.js'
 
@@ -36,7 +36,7 @@ const pageCases: Array<PageCase> = [
   ['https://rss.simplecast.com/podcasts/4789/rss', 'feedHost', {}],
 ]
 
-const pageMainUrlCases: Array<PlayerMainUrlCase> = [
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://alice.simplecast.fm/', 'https://alice.simplecast.com/'],
   ['http://alice.simplecast.fm/', 'http://alice.simplecast.com/'],
 ]

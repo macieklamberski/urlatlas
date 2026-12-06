@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { strava } from './strava.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://strava-embeds.com/activity/2243948928', 'activity', { activityId: '2243948928' }],
   [
     'https://strava-embeds.com/route/3402113647713460798',
@@ -86,7 +86,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://strava-embeds.com/Activity/2243948928', 'activity', { activityId: '2243948928' }],
   ['https://strava-embeds.com/activity/2243948928/', 'activity', { activityId: '2243948928' }],
   [
@@ -96,7 +96,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.strava.com/',
   'https://strava-embeds.com/segments/17975533403',
   'https://strava-embeds.com/activity/2243948928/extra',
@@ -104,7 +104,7 @@ const refusedPlayerValues: Array<string> = [
   'https://strava-embeds.com.evil.test/activity/2243948928',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://strava-embeds.com/route/3402113647713460798?fullWidth=true&style=standard&clubId=1495648&fromEmbed=true#ns=c21c0aec-0a2d-4a1a-9482-fc9bc93fc379&mapHash=8.34/42.504/-72.523',
     'https://strava-embeds.com/route/3402113647713460798',
@@ -144,7 +144,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://strava-embeds.com/Activity/2243948928/',
     'https://strava-embeds.com/activity/2243948928',
@@ -156,24 +156,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('strava', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(strava, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(strava.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(strava, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(strava, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(strava, [value, expected], true)
     })
   })

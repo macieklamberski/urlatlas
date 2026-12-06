@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 
 // The video player, its watch page, the legacy card and the script loader serve on these hosts.
 // Seiga, manga and news write ids the video player answers 500 for, so their hosts are left out.
-const playerHosts = {
+const embedHosts = {
   exact: ['nicovideo.jp', 'embed.nicovideo.jp', 'ext.nicovideo.jp', 'live.nicovideo.jp'],
 }
 
@@ -40,9 +40,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },

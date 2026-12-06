@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { tickettailor } from './tickettailor.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.tickettailor.com/all-tickets/aneti/?widget=true', 'boxOffice', { box: 'aneti' }],
   [
     'https://www.tickettailor.com/all-tickets/rivalthereimaginingvalueactionlab/?ref=website_widget',
@@ -32,7 +32,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.tickettailor.com/all-tickets/aneti?widget=true', 'boxOffice', { box: 'aneti' }],
   ['https://tickettailor.com/all-tickets/aneti/', 'boxOffice', { box: 'aneti' }],
   [
@@ -47,7 +47,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.tickettailor.com',
   'https://www.tickettailor.com/all-tickets/',
   'https://www.tickettailor.com/events/aneti/',
@@ -59,7 +59,7 @@ const refusedPlayerValues: Array<string> = [
   'https://cdn.tickettailor.com/js/widgets/min/widget.js',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.tickettailor.com/all-tickets/aneti/?ref=website_widget',
     'https://www.tickettailor.com/all-tickets/aneti/?widget=true',
@@ -78,7 +78,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.tickettailor.com/all-tickets/rivalthereimaginingvalueactionlab/?ref=website_widget&#038;show_search_filter=true&#038;show_date_filter=true&#038;show_sort=true',
     'https://www.tickettailor.com/all-tickets/rivalthereimaginingvalueactionlab/?widget=true',
@@ -90,24 +90,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('tickettailor', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tickettailor, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(tickettailor.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tickettailor, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(tickettailor, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(tickettailor, [value, expected], true)
     })
   })
