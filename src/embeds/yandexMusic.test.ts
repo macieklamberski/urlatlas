@@ -117,6 +117,7 @@ const refusedEmbedValues: Array<string> = [
   'https://music.yandex.ru/iframe/',
   'https://music.yandex.ru/iframe/#album/',
   'https://music.yandex.ru/iframe/#track/',
+  'https://music.yandex.ru/iframe/#track/:221094',
   'https://music.yandex.ru/iframe/playlist/yandexmusic',
   'https://music.yandex.ru/artist/292912',
   'http://music.yandex.ru/embed/18992685/album.swf',

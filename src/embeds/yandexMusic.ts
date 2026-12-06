@@ -1,10 +1,14 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
 // The player serves on each country host, as `.by` and `.com`, and `music.yandex.ua` no
 // longer resolves: a retired host reads as the player it named, and the main URL writes the one
 // that plays.
 const embedHosts = { exact: [/^music\.yandex\.[a-z]+$/] }
+
+// A track is a number, so `#track/:221094` names no track.
+const checks = { track: digitsRegex }
 
 // The player answers the same shell for any route and reads it in the browser: a track in its
 // album, a track, an album, or a user's playlist. The old share dialog wrote the route in the
@@ -66,6 +70,7 @@ const embeds = embedRows([
 
 const embedOptions = {
   hosts: embedHosts,
+  checks,
   isQueryKept: false,
   isFragmentKept: false,
   lenient: { textCase: true, trailingSlash: true },
