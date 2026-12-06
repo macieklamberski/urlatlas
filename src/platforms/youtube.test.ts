@@ -310,6 +310,11 @@ const playerCases: Array<PlayerCase> = [
     { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
   ],
   [
+    'https://www.youtube.com/watch?vi=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
     'https://www.youtube.com/watch/_aKg3v9KBKo',
     'video',
     { host: 'www.youtube.com', videoId: '_aKg3v9KBKo', scheme: 'https' },
@@ -462,17 +467,17 @@ const playerCases: Array<PlayerCase> = [
   ],
   [
     'https://www.youtube.com/p/B863A0EC10FE8F5B',
-    'flashPlaylist',
+    'flash-playlist',
     { flashList: 'B863A0EC10FE8F5B' },
   ],
   [
     'http://www.youtube.com/p/7BE4DDAC0A0D31AF?hl=es_ES&fs=1',
-    'flashPlaylist',
+    'flash-playlist',
     { flashList: '7BE4DDAC0A0D31AF' },
   ],
   [
     'http://www.youtube.com/p/B863A0EC10FE8F5B&hl=en&fs=1',
-    'flashPlaylist',
+    'flash-playlist',
     {
       host: 'www.youtube.com',
       flashList: 'B863A0EC10FE8F5B',
@@ -552,6 +557,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.youtube.com/watch_popup?v=dQw4w9WgXcQ',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  [
+    'https://www.youtube.com/watch?vi=dQw4w9WgXcQ&start=30',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=30',
   ],
   ['https://www.youtube.com/watch/_aKg3v9KBKo', 'https://www.youtube.com/embed/_aKg3v9KBKo'],
   [
