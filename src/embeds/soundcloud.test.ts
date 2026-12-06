@@ -76,6 +76,56 @@ const playerCases: Array<PlayerCase> = [
     { apiOrigin: 'http://api.soundcloud.com', playlistId: '44018', scheme: 'https' },
   ],
   [
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack%23t=1:30',
+    'track',
+    {
+      pageOrigin: 'https://soundcloud.com',
+      username: 'stingray-edmonton',
+      track: 'bill-henderson-chilliwack',
+      t: '1:30',
+    },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/stingray-edmonton/bill-henderson-chilliwack%23t%3D1%3A30',
+    'track',
+    {
+      pageOrigin: 'https://soundcloud.com',
+      username: 'stingray-edmonton',
+      track: 'bill-henderson-chilliwack',
+      t: '1:30',
+    },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fstingray-edmonton%2Fbill-henderson-chilliwack%3Fsi%3Dfb17def8ba41488e8b761dbbd1e33cf5%26utm_source%3Dclipboard',
+    'track',
+    {
+      pageOrigin: 'https://soundcloud.com',
+      username: 'stingray-edmonton',
+      track: 'bill-henderson-chilliwack',
+      si: 'fb17def8ba41488e8b761dbbd1e33cf5&utm_source=clipboard',
+    },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/sets/soulhack%3Fsi%3Dabc',
+    'playlist',
+    { pageOrigin: 'https://soundcloud.com', username: 'forss', set: 'soulhack', si: 'abc' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss%3Fsi%3Dabc',
+    'user',
+    { pageOrigin: 'https://soundcloud.com', username: 'forss', si: 'abc' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/Playlists/44018',
+    'playlist',
+    { apiOrigin: 'https://api.soundcloud.com', playlists: 'Playlists', playlistId: '44018' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/Playlists/44018',
+    'playlist',
+    { apiOrigin: 'https://api.soundcloud.com', playlists: 'Playlists', playlistId: '44018' },
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/183',
     'user',
     { userId: '183' },
@@ -170,6 +220,16 @@ const playerCases: Array<PlayerCase> = [
 
 const edgePlayerCases: Array<PlayerCase> = [
   [
+    'https://w.soundcloud.com/player?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack?si=fb17def8ba41488e8b761dbbd1e33cf5&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing',
+    'track',
+    {
+      pageOrigin: 'https://soundcloud.com',
+      username: 'stingray-edmonton',
+      track: 'bill-henderson-chilliwack',
+      si: 'fb17def8ba41488e8b761dbbd1e33cf5',
+    },
+  ],
+  [
     'https://w.soundcloud.com/player?url=https%3A//api.soundcloud.com/tracks/293',
     'track',
     { trackId: '293' },
@@ -189,9 +249,8 @@ const edgePlayerCases: Array<PlayerCase> = [
 const refusedPlayerValues: Array<string> = [
   'https://w.soundcloud.com/player/?url=https%3A//example.com/x',
   'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/abc',
-  'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/Playlists/44018',
+  'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1857599997color=%23ff5500auto_play=false',
   'https://w.soundcloud.com/player/?url=https%3A//feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
-  'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood%3Fsi%3Dabc',
   'https://soundcloud.com/robots.txt',
   'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94-jk1b3m',
   'https://evil.test/player/?url=https%3A//api.soundcloud.com/tracks/293',
@@ -244,6 +303,18 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/sets/soulhack&secret_token=s-AbC12',
   ],
   [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/stingray-edmonton/bill-henderson-chilliwack%23t%3D1%3A30',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fforss%2Fsets%2Fsoulhack%3Fsi%3Dabc%26utm_source%3Dclipboard&start_track=2',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/sets/soulhack&start_track=2',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/Playlists/44018',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/44018',
+  ],
+  [
     'https://www.soundcloud.com/forss/flickermood',
     'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/flickermood',
   ],
@@ -266,6 +337,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://w.soundcloud.com/player?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack?si=fb17def8ba41488e8b761dbbd1e33cf5&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack',
+  ],
   [
     'https://soundcloud.com/forss/flickermood/',
     'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/flickermood',

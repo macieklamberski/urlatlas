@@ -6,7 +6,8 @@ import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 // The widget names its item by a URL in `url=`: an API reference on `api` or `api-v2`, over http or
 // https, or a page on any page host. A track, playlist or user ID is digits, and a page's segments
 // are a permalink's letters, digits, underscores and hyphens, so a file such as robots.txt is no
-// page. A private track's token is `s-` followed by word characters.
+// page. A private track's token is `s-` followed by word characters. A playlist reference's route
+// word reads in any case, as `/Playlists/`, and the main URL writes it in lowercase.
 const apiOriginRegex = /^https?:\/\/api(?:-v2)?\.soundcloud\.com$/
 const pageOriginRegex = /^https?:\/\/(?:www\.|m\.)?soundcloud\.com$/
 
@@ -21,6 +22,7 @@ const checks = {
   set: wordOrHyphenRegex,
   secret_token: /^s-\w+$/,
   code: wordRegex,
+  playlists: /^playlists$/i,
 }
 
 // The parameters a widget keeps: a private item's token and the track a list starts on.
@@ -29,6 +31,12 @@ const widgetQuery = '{&secret_token,start_track}'
 // A private item's token inside the URL in `url=`, which the main URL moves into the widget's own
 // query.
 const nestedQuery = '?secret_token={secret_token}{&start_track}'
+
+// A page URL copied from the share dialog carries `?si=` and its utm pairs inside `url=`, and one
+// copied at a position carries `#t=`. The widget's parameters hold no start time, so both are read
+// and dropped.
+const shareQuery = '?si={si}{&start_track}'
+const startFragment = '%23t={t}{&start_track}'
 
 // The widget on w.soundcloud.com is the player: the site answers `x-frame-options: SAMEORIGIN`,
 // so a framed page shows nothing. The widget plays a reference on `api-v2`, over http, or spelled
@@ -59,6 +67,10 @@ const embeds = urlRows([
       `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
       `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/{playlistId}${nestedQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${nestedQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/{playlists}/{playlistId}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/{playlists}/{playlistId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/{playlists}/{playlistId}${nestedQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/{playlists}/{playlistId}${nestedQuery}`,
     ],
   },
   {
@@ -77,6 +89,7 @@ const embeds = urlRows([
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/sets/{set}${widgetQuery}`,
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${nestedQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/sets/{set}${nestedQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${shareQuery}`,
       '{scheme}://{host}/{username}/sets/{set}',
     ],
   },
@@ -88,6 +101,8 @@ const embeds = urlRows([
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/{track}${widgetQuery}`,
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${nestedQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/{track}${nestedQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${shareQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${startFragment}`,
       '{scheme}://{host}/{username}/{track}/{secret_token}',
       '{scheme}://{host}/{username}/{track}',
     ],
@@ -98,6 +113,7 @@ const embeds = urlRows([
     aliases: [
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${widgetQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${shareQuery}`,
       '{scheme}://{host}/{username}',
     ],
   },
