@@ -9,7 +9,8 @@ const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] 
 // share dialog writes it. A post's or a reel's page names the same post, with or without its
 // account in front, and `/reels/` is the plural spelling of the reel. `tv` is the retired IGTV
 // route, and its videos play under `/p/`. The embed plays without the trailing slash, and its
-// route words are lowercase only.
+// route words are lowercase only. A forum's s9e helper frame names a post's shortcode in its
+// fragment, and its own settings in a second fragment behind it.
 const embeds = urlRows([
   {
     key: 'post',
@@ -23,6 +24,8 @@ const embeds = urlRows([
       '{scheme}://{host}/tv/{shortcode}/',
       '{scheme}://{host}/{handle}/tv/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/tv/{shortcode}/',
+      'https://s9e.github.io/iframe/2/instagram.min.html#{shortcode}#{settings}',
+      'https://s9e.github.io/iframe/2/instagram.min.html#{shortcode}',
     ],
   },
   {

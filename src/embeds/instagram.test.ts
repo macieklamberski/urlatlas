@@ -61,6 +61,16 @@ const embedCases: Array<EmbedCase> = [
       shortcode: 'CaUsPbUquKV',
     },
   ],
+  [
+    'https://s9e.github.io/iframe/2/instagram.min.html#CdT-yWXBsI7#theme=auto',
+    'post',
+    { shortcode: 'CdT-yWXBsI7', settings: 'theme=auto' },
+  ],
+  [
+    'https://s9e.github.io/iframe/2/instagram.min.html#CdT-yWXBsI7',
+    'post',
+    { shortcode: 'CdT-yWXBsI7' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -86,6 +96,8 @@ const refusedEmbedValues: Array<string> = [
   'https://www.instagram.com/p/CaUsPbUquKV/embed/extra/',
   'https://instagram.com.evil.test/p/CaUsPbUquKV/',
   'https://evil.test/p/CaUsPbUquKV/embed/',
+  'https://s9e.github.io/iframe/2/instagram.min.html#x/../../reel/CdWN1jeOWr0',
+  'https://example.com/iframe/2/instagram.min.html#CdT-yWXBsI7',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -102,6 +114,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.instagram.com/reels/DGPdABWz84n/',
     'https://www.instagram.com/reel/DGPdABWz84n/embed/',
+  ],
+  [
+    'https://s9e.github.io/iframe/2/instagram.min.html#CdT-yWXBsI7#theme=auto',
+    'https://www.instagram.com/p/CdT-yWXBsI7/embed/',
   ],
 ]
 

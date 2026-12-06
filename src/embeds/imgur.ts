@@ -1,3 +1,4 @@
+import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
@@ -50,4 +51,29 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-export const imgur = /* @__PURE__ */ defineTable(embeds, embedOptions)
+// A forum's s9e helper frame names the post's or the album's page path in its fragment, as
+// `a/{id}`, and reads an encoded `a%2F{id}` as the same path. The first row decodes the escape,
+// and the second reads a path that holds its slashes as written.
+const helperEmbeds = urlRows([
+  { key: 'helper', main: 'https://s9e.github.io/iframe/2/imgur.min.html#{path}' },
+  { key: 'helper', main: 'https://s9e.github.io/iframe/2/imgur.min.html#{+path}' },
+])
+
+const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+const helperTable = /* @__PURE__ */ defineTable(helperEmbeds, {})
+
+const getPageUrl = (url: string): string => {
+  const path = helperTable.readUrl(url)?.values.path
+
+  return path ? `https://imgur.com/${path}` : url
+}
+
+const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
+  return embedTable.readUrl(getPageUrl(url), options)
+}
+
+const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undefined => {
+  return embedTable.getMainUrl(getPageUrl(url), options)
+}
+
+export const imgur = { ...embedTable, readUrl: readEmbedUrl, getMainUrl: getMainEmbedUrl }
