@@ -36,6 +36,8 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { designId: 'DAG62mbEN8w', token: 'Qvs_ZzTGrVyXRpFtzi5plQ' },
   ],
+  ['https://www.canva.com/design/DAF2TVSHHCU/watch?embed', 'video', { designId: 'DAF2TVSHHCU' }],
+  ['https://www.canva.com/design/DAF2TVSHHCU/watch', 'video', { designId: 'DAF2TVSHHCU' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -83,6 +85,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch',
     'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch?embed',
   ],
+  [
+    'https://www.canva.com/design/DAF2TVSHHCU/watch',
+    'https://www.canva.com/design/DAF2TVSHHCU/watch?embed',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -104,6 +110,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch?embed',
     'https://www.canva.com/design/DAG62mbEN8w/Qvs_ZzTGrVyXRpFtzi5plQ/watch',
+  ],
+  [
+    'https://www.canva.com/design/DAF2TVSHHCU/watch?embed',
+    'https://www.canva.com/design/DAF2TVSHHCU/watch',
   ],
 ]
 
