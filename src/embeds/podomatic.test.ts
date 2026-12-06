@@ -12,6 +12,7 @@ const embedCases: Array<EmbedCase> = [
     { podcastId: '5476235', episodeId: '11083318' },
   ],
   ['https://podomatic.com/embed/v2/podcast/5476235', 'podcast', { podcastId: '5476235' }],
+  ['https://www.podomatic.com/episodes/10076958', 'episode', { id: '10076958' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -55,6 +56,22 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.podomatic.com/embed/html5/episode/10076958?style=small',
+    'https://www.podomatic.com/episodes/10076958',
+  ],
+  [
+    'https://podomatic.com/embed/v2/podcast/5476235?episode_id=11083318',
+    'https://www.podomatic.com/episodes/11083318',
+  ],
+]
+
+const pagelessEmbedValues: Array<string> = [
+  'https://podomatic.com/embed/html5/podcast/2295001',
+  'https://podomatic.com/embed/v2/podcast/5476235',
+]
+
 describe('podomatic', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(podomatic, [value, key, params], false)
@@ -66,6 +83,14 @@ describe('podomatic', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(podomatic, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(podomatic.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessEmbedValues)('should build no page for %s', (value) => {
+    expect(podomatic.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
