@@ -18,7 +18,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://e.infogram.com/1pzgr95gw37zqwu295dvlwz9q1c11rrl9kz?src=embed&live',
     'chart',
-    { id: '1pzgr95gw37zqwu295dvlwz9q1c11rrl9kz' },
+    { id: '1pzgr95gw37zqwu295dvlwz9q1c11rrl9kz', live: '' },
   ],
   ['https://e.infogr.am/lobby_w_ue-168048?src=embed', 'chart', { id: 'lobby_w_ue-168048' }],
   ['https://infogr.am/89c927075b35-2930', 'chart', { id: '89c927075b35-2930' }],
