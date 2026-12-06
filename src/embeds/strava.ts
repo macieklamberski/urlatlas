@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The apex and the retired `app` host answer 301 onto `www.strava.com`.
 const pageHosts = { subdomain: ['strava.com'] }
@@ -11,8 +11,10 @@ const pageHosts = { subdomain: ['strava.com'] }
 // capitals and from a trailing slash, the page 301 from a trailing slash. An athlete's summary and
 // latest rides widgets and a club's latest rides widget frame on the page host, and their token is
 // the widget's address: the page answers 404 to another one. A club widget lists its rides for
-// `show_rides=true` and shows its summary otherwise.
-const embeds = urlRows([
+// `show_rides=true` and shows its summary otherwise. A segment's leaderboard frames on the page
+// host alone, `/segments/{segmentId}/embed`, and the segment's page names the same segment. It
+// answers 404 in capitals and 301 from a trailing slash.
+const embeds = embedRows([
   {
     key: 'activity',
     main: 'https://strava-embeds.com/activity/{activityId}{?token}',
@@ -42,6 +44,15 @@ const embeds = urlRows([
     main: 'https://www.strava.com/clubs/{clubId}/latest-rides/{token}{?show_rides}',
     aliases: ['{scheme}://{host}/clubs/{clubId}/latest-rides/{token}{?show_rides}'],
   },
+  {
+    key: 'segment',
+    main: 'https://www.strava.com/segments/{segmentId}/embed',
+    aliases: [
+      '{scheme}://{host}/segments/{segmentId}/embed',
+      '{scheme}://{host}/segments/{segmentId}',
+    ],
+    page: 'https://www.strava.com/segments/{segmentId}',
+  },
 ])
 
 const embedOptions = {
@@ -51,4 +62,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
-export const strava = defineTable(embeds, embedOptions)
+export const strava = defineEmbedUrls(embeds, embedOptions)

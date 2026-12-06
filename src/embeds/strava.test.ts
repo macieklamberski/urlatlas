@@ -84,6 +84,12 @@ const embedCases: Array<EmbedCase> = [
     'club-rides',
     { clubId: 'wtcvathorst', token: 'c762b6e69cad2292482dcc3843a5b77eaeca4135' },
   ],
+  ['https://www.strava.com/segments/5096399/embed', 'segment', { segmentId: '5096399' }],
+  [
+    'https://www.strava.com/segments/5096399',
+    'segment',
+    { scheme: 'https', host: 'www.strava.com', segmentId: '5096399' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -94,12 +100,15 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'activity',
     { scheme: 'https', host: 'www.strava.com', activityId: '2243948928' },
   ],
+  ['https://www.strava.com/SEGMENTS/5096399/EMBED', 'segment', { segmentId: '5096399' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
   'https://www.strava.com/',
   'https://strava-embeds.com/segments/17975533403',
   'https://strava-embeds.com/activity/2243948928/extra',
+  'https://www.strava.com/segments/5096399/leaderboard',
+  'https://www.strava.com/segments/5096399/embed/x',
   'https://evil.test/activities/2243948928/embed/ca9c7',
   'https://strava-embeds.com.evil.test/activity/2243948928',
 ]
@@ -142,6 +151,12 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.strava.com/clubs/1436739/latest-rides/6179b9e56a897daaa96443aa4bbce1c8509d0b0f?show_rides=false',
     'https://www.strava.com/clubs/1436739/latest-rides/6179b9e56a897daaa96443aa4bbce1c8509d0b0f?show_rides=false',
   ],
+  ['http://www.strava.com/segments/5096399/embed', 'https://www.strava.com/segments/5096399/embed'],
+  ['https://strava.com/segments/5096399', 'https://www.strava.com/segments/5096399/embed'],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.strava.com/segments/5096399/embed', 'https://www.strava.com/segments/5096399'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -166,6 +181,10 @@ describe('strava', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(strava, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(strava.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
