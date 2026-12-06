@@ -21,9 +21,16 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://{host}/comments.xml', format: 'rss' },
   { key: 'wiki', main: '{scheme}://{host}/wiki.rdf', format: 'rdf' },
   // A category serves the same items with full text at `{category}_full.xml`. These rows go
-  // after the named files above.
-  { key: 'category', main: '{scheme}://{host}/{category}.xml', format: 'rss' },
+  // after the named files above. The full text file reads first, or `cinema_full` reads as a
+  // category, and a build writes the plain file, from the build-only copy of its row on top.
+  {
+    key: 'category',
+    main: '{scheme}://{host}/{category}.xml',
+    format: 'rss',
+    isBuildOnly: true,
+  },
   { key: 'category', main: '{scheme}://{host}/{category}_full.xml', format: 'rss' },
+  { key: 'category', main: '{scheme}://{host}/{category}.xml', format: 'rss' },
 ])
 
 const pages = urlRows([

@@ -119,8 +119,8 @@ const pathFeeds = defineFeedUrls(
   [
     { key: 'tag', main: 'https://www.example.com/t/{tag}/feed' },
     { key: 'folder', main: 'https://www.example.com{/path*}/feed' },
-    { key: 'category', main: 'https://www.example.com/c{/path*}.rss' },
     { key: 'search', main: 'https://www.example.com/c{/path*}.rss?q={query}' },
+    { key: 'category', main: 'https://www.example.com/c{/path*}.rss' },
     { key: 'site', main: '{scheme}://{host}{/base*}/site{/path*}.rss' },
   ],
   { hosts: { exact: ['example.com', 'www.example.com'] } },

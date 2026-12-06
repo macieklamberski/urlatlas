@@ -9,12 +9,6 @@ const hosts = { exact: ['goodreads.com', 'www.goodreads.com'] }
 const checks = { userId: digitsRegex }
 
 const feeds = feedRows([
-  {
-    key: 'shelf',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?shelf={shelf}',
-  },
-  { key: 'reviews', main: 'https://www.goodreads.com/review/list_rss/{userId}' },
-  { key: 'updates', main: 'https://www.goodreads.com/user/updates_rss/{userId}' },
   // A `key` parameter carries the account owner's private token, which no page gives, so these
   // rows only claim the feed.
   {
@@ -22,13 +16,19 @@ const feeds = feedRows([
     main: 'https://www.goodreads.com/review/list_rss/{userId}?key={key}&shelf={shelf}',
   },
   {
+    key: 'shelf',
+    main: 'https://www.goodreads.com/review/list_rss/{userId}?shelf={shelf}',
+  },
+  {
     key: 'private-reviews',
     main: 'https://www.goodreads.com/review/list_rss/{userId}?key={key}',
   },
+  { key: 'reviews', main: 'https://www.goodreads.com/review/list_rss/{userId}' },
   {
     key: 'private-updates',
     main: 'https://www.goodreads.com/user/updates_rss/{userId}?key={key}',
   },
+  { key: 'updates', main: 'https://www.goodreads.com/user/updates_rss/{userId}' },
 ])
 
 // A user page answers at /user/show/{id} and at its canonical /user/show/{id}-{slug}, and a review

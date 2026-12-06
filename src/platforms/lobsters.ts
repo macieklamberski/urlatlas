@@ -17,17 +17,11 @@ const feeds = feedRows([
   { key: 'tag', main: 'https://lobste.rs/t/{tags}.rss' },
   { key: 'domain', main: 'https://lobste.rs/domains/{domain}.rss' },
   { key: 'user-stories', main: 'https://lobste.rs/~{username}/stories.rss' },
-  { key: 'stories', main: 'https://lobste.rs/rss' },
   // A reader's private feed, filtered by their settings, is claimed and never built.
   { key: 'private', main: 'https://lobste.rs/rss?token={token}' },
-  // Removal candidate: a feed of one setting the reader picks.
-  {
-    key: 'top',
-    main: 'https://lobste.rs/top/{period}.rss',
-    aliases: ['https://lobste.rs/top/{period}/rss'],
-  },
-  // A top feed without a period redirects to the one-week feed. A read prefers this row's fixed
-  // text, so it holds every one-week spelling, and a build picks it by its variant.
+  { key: 'stories', main: 'https://lobste.rs/rss' },
+  // A top feed without a period redirects to the one-week feed. This row goes above the row of
+  // any period, so it holds every one-week spelling, and a build picks it by its variant.
   {
     key: 'top',
     main: 'https://lobste.rs/top/1w.rss',
@@ -37,6 +31,12 @@ const feeds = feedRows([
       'https://lobste.rs/top/rss',
       'https://lobste.rs/top.rss',
     ],
+  },
+  // Removal candidate: a feed of one setting the reader picks.
+  {
+    key: 'top',
+    main: 'https://lobste.rs/top/{period}.rss',
+    aliases: ['https://lobste.rs/top/{period}/rss'],
   },
   { key: 'newest', main: 'https://lobste.rs/newest.rss' },
   { key: 'comments', main: 'https://lobste.rs/comments.rss' },

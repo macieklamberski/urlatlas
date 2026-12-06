@@ -10,13 +10,13 @@ const hosts = { tenant: ['blogger.de'] }
 // `/topics/{topic}/rss` serves the posts feed unfiltered, while `/rss?topic={topic}` narrows it to
 // the topic. `/rss?show=all` adds the comments to the posts.
 const feeds = feedRows([
+  { key: 'posts-comments', main: '{scheme}://{host}/rss?show=all' },
+  { key: 'topic', main: '{scheme}://{host}/rss?topic={topic}' },
   {
     key: 'posts',
     main: '{scheme}://{host}/rss',
     aliases: ['{scheme}://{host}/topics/{topic}/rss'],
   },
-  { key: 'posts-comments', main: '{scheme}://{host}/rss?show=all' },
-  { key: 'topic', main: '{scheme}://{host}/rss?topic={topic}' },
 ])
 
 const pages = urlRows([

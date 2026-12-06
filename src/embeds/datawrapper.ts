@@ -11,15 +11,15 @@ const checks = { version: digitsRegex }
 const embeds = urlRows([
   {
     key: 'chart',
-    main: 'https://datawrapper.dwcdn.net/{id}/{version}/',
-  },
-  {
-    key: 'chart',
     main: 'https://datawrapper.dwcdn.net/{id}/',
     aliases: [
       'https://datawrapper.dwcdn.net/{id}/embed.js',
       'https://datawrapper.dwcdn.net/{id}/full.png',
     ],
+  },
+  {
+    key: 'chart',
+    main: 'https://datawrapper.dwcdn.net/{id}/{version}/',
   },
 ])
 

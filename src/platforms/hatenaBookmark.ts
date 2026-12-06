@@ -36,8 +36,8 @@ const feeds = feedRows([
     key: 'search',
     main: 'https://b.hatena.ne.jp/q/{query}?mode=rss{&target,sort,users,date_range,safe}',
   },
-  { key: 'bookmarks', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss' },
   { key: 'user-tag', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}' },
+  { key: 'bookmarks', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'site', main: 'https://b.hatena.ne.jp/site{/site*}?mode=rss&sort={sort}' },
   { key: 'site', main: 'https://b.hatena.ne.jp/site{/site*}?mode=rss' },

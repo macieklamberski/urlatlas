@@ -202,14 +202,34 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // of its `id`.
 const embeds = urlRows([
   {
-    key: 'playlist',
-    main: 'https://www.youtube.com/embed/videoseries',
-    aliases: ['{scheme}://{host}/embed/videoseries'],
+    key: 'live-stream',
+    main: 'https://www.youtube.com/embed/live_stream?channel={channelId}',
+    aliases: ['{scheme}://{host}/embed/live_stream?channel={channelId}'],
   },
   {
     key: 'live-stream',
     main: 'https://www.youtube.com/embed/live_stream',
     aliases: ['{scheme}://{host}/embed/live_stream'],
+  },
+  {
+    key: 'uploads',
+    main: 'https://www.youtube.com/embed?listType=user_uploads&list={user}',
+  },
+  {
+    key: 'playlist',
+    main: 'https://www.youtube.com/embed/videoseries?list={list}',
+    aliases: [
+      '{scheme}://{host}/embed/videoseries?list={list}',
+      '{scheme}://{host}/embed/playlist?list={list}',
+      '{scheme}://{host}/embed?list={list}',
+      '{scheme}://{host}/embed?listType=playlist&list={list}',
+      '{scheme}://{host}/playlist?list={list}',
+    ],
+  },
+  {
+    key: 'playlist',
+    main: 'https://www.youtube.com/embed/videoseries',
+    aliases: ['{scheme}://{host}/embed/videoseries'],
   },
   {
     key: 'video',
@@ -237,26 +257,6 @@ const embeds = urlRows([
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
       'https://youtube.googleapis.com/v/{videoId}&{settings}',
       '{scheme}://static.fc2.com/misc/blog/view/ext_youtube_player.html?id={videoId}',
-    ],
-  },
-  {
-    key: 'live-stream',
-    main: 'https://www.youtube.com/embed/live_stream?channel={channelId}',
-    aliases: ['{scheme}://{host}/embed/live_stream?channel={channelId}'],
-  },
-  {
-    key: 'uploads',
-    main: 'https://www.youtube.com/embed?listType=user_uploads&list={user}',
-  },
-  {
-    key: 'playlist',
-    main: 'https://www.youtube.com/embed/videoseries?list={list}',
-    aliases: [
-      '{scheme}://{host}/embed/videoseries?list={list}',
-      '{scheme}://{host}/embed/playlist?list={list}',
-      '{scheme}://{host}/embed?list={list}',
-      '{scheme}://{host}/embed?listType=playlist&list={list}',
-      '{scheme}://{host}/playlist?list={list}',
     ],
   },
   {
@@ -297,11 +297,7 @@ const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefi
 
   const values = { list: `PL${read.values.flashList}` }
 
-  // The bare `videoseries` row names no list and would build first.
-  return embedTable.buildUrl('playlist', values, {
-    ...options,
-    select: (row) => row.main.includes('{list}'),
-  })
+  return embedTable.buildUrl('playlist', values, options)
 }
 
 export const youtube = definePlatform({

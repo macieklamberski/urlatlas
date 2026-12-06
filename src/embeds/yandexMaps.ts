@@ -14,18 +14,10 @@ const hosts = { exact: [getBrandDomainCheck('yandex')] }
 // widget from `yandex.ru`. A short link answers 301 to a position
 // the server resolves, on the widget, the maps page and the retired `api-maps.yandex.ru/frame/`
 // route alike. A coordinate frame opens where its query says, and an organisation by its `oid`.
-// The `yandex.ru` rows repeat the spellings of the rows above them, since a `yandex.ru` URL is read
-// by them first. The script's older `sid={id}` frames the widget with `um=constructor:{id}`, and a
-// script naming both reads its `um`.
+// The `yandex.ru` rows repeat the spellings of the rows of any host below them, so a `yandex.ru`
+// URL reads by them first. The script's older `sid={id}` frames the widget with
+// `um=constructor:{id}`, and a script naming both reads its `um`.
 const embeds = urlRows([
-  {
-    key: 'map',
-    main: '{scheme}://{host}/map-widget/v1/?um=constructor:{id}&source=constructor{&ll,z,l,lang}',
-    aliases: [
-      '{scheme}://{host}/map-widget/v1/?um=constructor:{id}&source={source}{&ll,z,l,lang}',
-      '{scheme}://{host}/map-widget/v1/?um=constructor:{id}{&ll,z,l,lang}',
-    ],
-  },
   {
     key: 'map',
     main: 'https://yandex.ru/map-widget/v1/?um=constructor:{id}&source=constructor{&ll,z,l,lang}',
@@ -37,14 +29,22 @@ const embeds = urlRows([
     ],
   },
   {
-    key: 'shortLink',
-    main: '{scheme}://{host}/map-widget/v1/-/{code}',
-    aliases: ['{scheme}://{host}/maps/-/{code}'],
+    key: 'map',
+    main: '{scheme}://{host}/map-widget/v1/?um=constructor:{id}&source=constructor{&ll,z,l,lang}',
+    aliases: [
+      '{scheme}://{host}/map-widget/v1/?um=constructor:{id}&source={source}{&ll,z,l,lang}',
+      '{scheme}://{host}/map-widget/v1/?um=constructor:{id}{&ll,z,l,lang}',
+    ],
   },
   {
     key: 'shortLink',
     main: 'https://yandex.ru/map-widget/v1/-/{code}',
     aliases: ['https://yandex.ru/maps/-/{code}', 'https://api-maps.yandex.ru/frame/v1/-/{code}'],
+  },
+  {
+    key: 'shortLink',
+    main: '{scheme}://{host}/map-widget/v1/-/{code}',
+    aliases: ['{scheme}://{host}/maps/-/{code}'],
   },
   {
     key: 'view',

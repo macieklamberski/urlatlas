@@ -18,6 +18,24 @@ const checks = { id: digitsRegex, h: hexRegex, eventId: digitsRegex, showcaseId:
 // video.
 const embeds = urlRows([
   {
+    key: 'showcase',
+    main: 'https://vimeo.com/showcase/{showcaseId}/embed',
+    aliases: [
+      'https://vimeo.com/showcase/{showcaseId}',
+      'https://vimeo.com/album/{showcaseId}/embed',
+      'https://vimeo.com/album/{showcaseId}',
+    ],
+  },
+  {
+    key: 'event',
+    main: 'https://vimeo.com/event/{eventId}/embed',
+    aliases: [
+      'https://vimeo.com/event/{eventId}/embed/interaction',
+      'https://vimeo.com/event/{eventId}',
+      'https://player.vimeo.com/event/{eventId}',
+    ],
+  },
+  {
     key: 'video',
     main: 'https://player.vimeo.com/video/{id}{?h,loop}',
     aliases: [
@@ -33,29 +51,11 @@ const embeds = urlRows([
     ],
   },
   {
-    key: 'showcase',
-    main: 'https://vimeo.com/showcase/{showcaseId}/embed',
-    aliases: [
-      'https://vimeo.com/showcase/{showcaseId}',
-      'https://vimeo.com/album/{showcaseId}/embed',
-      'https://vimeo.com/album/{showcaseId}',
-    ],
-  },
-  {
     key: 'event',
     main: 'https://vimeo.com/event/{eventId}/embed/{h}',
     aliases: [
       'https://vimeo.com/event/{eventId}/embed/{h}/interaction',
       'https://vimeo.com/event/{eventId}/{h}',
-    ],
-  },
-  {
-    key: 'event',
-    main: 'https://vimeo.com/event/{eventId}/embed',
-    aliases: [
-      'https://vimeo.com/event/{eventId}/embed/interaction',
-      'https://vimeo.com/event/{eventId}',
-      'https://player.vimeo.com/event/{eventId}',
     ],
   },
 ])

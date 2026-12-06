@@ -8,10 +8,6 @@ import { urlRows } from '../utils/rows.js'
 const embeds = urlRows([
   {
     key: 'video',
-    main: 'https://www.1tv.ru/embed/{id}:{type}{?t}',
-  },
-  {
-    key: 'video',
     main: 'https://www.1tv.ru/embed/{id}:1{?t}',
     aliases: ['https://www.1tv.ru/newsvideo/{id}{?t}'],
   },
@@ -24,6 +20,10 @@ const embeds = urlRows([
     key: 'video',
     main: 'https://www.1tv.ru/embed/{id}:15{?t}',
     aliases: ['https://www.1tv.ru/i_video/{id}{?t}', 'https://www.1tv.ru/promoovideo/{id}{?t}'],
+  },
+  {
+    key: 'video',
+    main: 'https://www.1tv.ru/embed/{id}:{type}{?t}',
   },
 ])
 
