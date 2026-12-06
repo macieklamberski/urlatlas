@@ -20,6 +20,11 @@ const embeds = embedRows([
     main: 'https://www.canva.com/design/{designId}/{token}/watch?embed',
     page: 'https://www.canva.com/design/{designId}/{token}/watch',
   },
+  {
+    key: 'video',
+    main: 'https://www.canva.com/design/{designId}/watch?embed',
+    page: 'https://www.canva.com/design/{designId}/watch',
+  },
 ])
 
 // An embed keeps no parameter its rows do not name.
