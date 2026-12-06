@@ -1,6 +1,7 @@
 import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows, urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // The mobile host and www answer 301 onto imgur.com. `i.imgur.com` serves files and names a post
@@ -14,7 +15,7 @@ const checks = { id: wordRegex }
 // page names an album, behind a slug or not, and `/topic/` answers 301 onto `/t/`. A subreddit
 // gallery page answers 301 onto the image, and the retired gifv frame on `i.imgur.com` names the
 // image too. The route words answer 301 to the home page in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'album',
     main: 'https://imgur.com/a/{id}/embed',
@@ -29,6 +30,7 @@ const embeds = urlRows([
       '{scheme}://{host}/topic/{tag}/{slug}-{id}',
       '{scheme}://{host}/topic/{tag}/{id}',
     ],
+    page: 'https://imgur.com/a/{id}',
   },
   {
     key: 'image',
@@ -39,6 +41,7 @@ const embeds = urlRows([
       '{scheme}://{host}/{id}',
       '{scheme}://i.imgur.com/{id}.gifv',
     ],
+    page: 'https://imgur.com/{id}',
   },
 ])
 
@@ -59,21 +62,30 @@ const helperEmbeds = urlRows([
   { key: 'helper', main: 'https://s9e.github.io/iframe/2/imgur.min.html#{+path}' },
 ])
 
-const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
 const helperTable = /* @__PURE__ */ defineTable(helperEmbeds, {})
 
-const getPageUrl = (url: string): string => {
+const unwrapHelperUrl = (url: string): string => {
   const path = helperTable.readUrl(url)?.values.path
 
   return path ? `https://imgur.com/${path}` : url
 }
 
 const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
-  return embedTable.readUrl(getPageUrl(url), options)
+  return embedTable.readUrl(unwrapHelperUrl(url), options)
 }
 
 const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undefined => {
-  return embedTable.getMainUrl(getPageUrl(url), options)
+  return embedTable.getMainUrl(unwrapHelperUrl(url), options)
 }
 
-export const imgur = { ...embedTable, readUrl: readEmbedUrl, getMainUrl: getMainEmbedUrl }
+const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefined => {
+  return embedTable.getPageUrl(unwrapHelperUrl(url), options)
+}
+
+export const imgur = {
+  ...embedTable,
+  readUrl: readEmbedUrl,
+  getMainUrl: getMainEmbedUrl,
+  getPageUrl: getEmbedPageUrl,
+}

@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { hosts, isFlickrNsid } from '../platforms/flickr.js'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A photo, an album and a gallery are named by digits, and a group on the player only by NSID. A
@@ -25,8 +25,9 @@ const checks = {
 // or member in the query, and the album wins over the other two. Flickr's embed script frames the
 // player of the page its link names: a photo, a group's pool, a member by NSID or a gallery,
 // which embedr serves under its curator's id or path alias. embedr answers 404 for a private photo
-// without its `secret`, and a guest pass's photo plays with its `gp` code.
-const embeds = urlRows([
+// without its `secret`, and a guest pass's photo plays with its `gp` code. A stream under a path
+// alias names no page, since a page reads as its row and the script leaves that member link alone.
+const embeds = embedRows([
   {
     key: 'photo',
     main: 'https://www.flickr.com/photos/{userId}/{photoId}/player/',
@@ -38,6 +39,7 @@ const embeds = urlRows([
       '{scheme}://{host}/photos/{userId}/{photoId}',
       '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}',
     ],
+    page: 'https://www.flickr.com/photos/{userId}/{photoId}/',
   },
   {
     key: 'photo',
@@ -53,6 +55,7 @@ const embeds = urlRows([
       '{scheme}://{host}/photos/{userId}/albums/{set}/player',
       '{scheme}://{host}/slideShow/index.gne?set_id={set}',
     ],
+    page: 'https://www.flickr.com/photos/{userId}/sets/{set}',
   },
   {
     key: 'group',
@@ -62,11 +65,13 @@ const embeds = urlRows([
       '{scheme}://{host}/groups/{groupId}/pool',
       '{scheme}://{host}/slideShow/index.gne?group_id={groupId}',
     ],
+    page: 'https://www.flickr.com/groups/{groupId}/',
   },
   {
     key: 'gallery',
     main: 'https://embedr.flickr.com/galleries/{owner}-{galleryId}',
     aliases: ['{scheme}://{host}/photos/{owner}/galleries/{galleryId}'],
+    page: 'https://www.flickr.com/photos/{owner}/galleries/{galleryId}',
   },
   {
     key: 'photostream',
@@ -77,6 +82,7 @@ const embeds = urlRows([
       '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
     checks: { userId: isFlickrNsid },
+    page: 'https://www.flickr.com/photos/{userId}/',
   },
   {
     key: 'photostream',
@@ -98,4 +104,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const flickr = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const flickr = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
