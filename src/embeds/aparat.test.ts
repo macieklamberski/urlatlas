@@ -48,6 +48,15 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.aparat.com/embed/inTtf', 'https://www.aparat.com/v/inTtf'],
+  [
+    'https://www.aparat.com/video/video/embed/videohash/9o8zZ/vt/frame',
+    'https://www.aparat.com/v/9o8zZ',
+  ],
+  ['https://www.aparat.com/v/GrA49', 'https://www.aparat.com/v/GrA49'],
+]
+
 describe('aparat', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(aparat, [value, key, params], false)
@@ -59,6 +68,10 @@ describe('aparat', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(aparat, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(aparat.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

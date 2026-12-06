@@ -1,6 +1,7 @@
 export { defaultPlatforms } from './defaults.js'
 export * from './platforms.js'
 export type {
+  EmbedUrlTable,
   FaviconBuildOptions,
   FaviconEntry,
   FaviconKey,
