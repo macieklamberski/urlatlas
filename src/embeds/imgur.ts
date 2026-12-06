@@ -1,5 +1,5 @@
 import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
-import { defineEmbedUrls } from '../utils/embeds.js'
+import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
@@ -82,9 +82,8 @@ const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefi
   return embedTable.getPageUrl(unwrapHelperUrl(url), options)
 }
 
-export const imgur = {
-  ...embedTable,
+export const imgur = withEmbedMethods(embedTable, {
   readUrl: readEmbedUrl,
   getMainUrl: getMainEmbedUrl,
   getPageUrl: getEmbedPageUrl,
-}
+})
