@@ -256,6 +256,33 @@ describe('livejournal', () => {
       expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
+    it('should build the feed of a journal named on an http page on https', () => {
+      const value = {
+        scheme: 'http',
+        journal: 'ru_lj',
+      }
+      const expected = 'https://ru-lj.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
+    })
+
+    it('should build the feed of a journal named without a scheme on https', () => {
+      const value = { journal: 'alice' }
+      const expected = 'https://alice.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
+    })
+
+    it('should build the users host feed of a journal named on an http page on https', () => {
+      const value = {
+        scheme: 'http',
+        journal: '_alice_',
+      }
+      const expected = 'https://users.livejournal.com/-alice-/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
+    })
+
     it('should build the feed of a journal whose name starts and ends with _ on the users host', () => {
       const value = {
         scheme: 'https',

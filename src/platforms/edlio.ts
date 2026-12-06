@@ -21,7 +21,11 @@ const feeds = feedRows([
 ])
 
 // A school runs on its own domain, and a class page names the class.
-const pages = urlRows([{ key: 'class', main: '{scheme}://{host}/apps/classes/{classId}{/tail*}' }])
+const pages = urlRows([
+  { key: 'class', main: '{scheme}://{host}/apps/classes/{classId}{/tail*}' },
+  // Every school page loads this list script from its own domain.
+  { key: 'asset', main: '{scheme}://{host}/apps/js/common/list-pack.js' },
+])
 
 export const edlio = definePlatform({
   hosts,

@@ -25,6 +25,16 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { videoId: '20150612T5yKXfrt', scheme: 'http' },
   ],
+  [
+    'http://video.fc2.com/ja/content/20130822huqehDnu/',
+    'video',
+    { language: 'ja', videoId: '20130822huqehDnu', scheme: 'http' },
+  ],
+  [
+    'https://video.fc2.com/content/20190922FrnqLhsk/',
+    'video',
+    { videoId: '20190922FrnqLhsk', scheme: 'https' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -45,13 +55,13 @@ const refusedEmbedValues: Array<string> = [
   'https://video.fc2.com/embed/player/20200926MmXGa7y7/extra',
   'https://video.fc2.com/x/embed/player/20200926MmXGa7y7/',
   'https://video.fc2.com/embed/widget/20200926MmXGa7y7/',
-  'https://video.fc2.com/content/20200926MmXGa7y7/',
   'https://example.com/embed/player/20200926MmXGa7y7/',
   'http://video.fc2.com/flv2.swf?d=91&rel=1',
   'http://video.fc2.com/x/flv2.swf?i=20110429BeKRJW90',
   'https://admin.blog.fc2.com/fc2video2.php?uno=12879754',
   'https://evil.test/fc2video2.php?admin.blog.fc2.com/fc2video2.php&id=20230116F3WJd7kn',
   'https://blog.fc2.com/fc2video2.php?id=20230116F3WJd7kn',
+  'https://video.fc2.com/a/content/20190922FrnqLhsk/',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -70,6 +80,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://admin.blog.fc2.com/fc2video2.php?id=20101012GXMya76M&s=1&rel=1&uno=7288880',
     'https://video.fc2.com/embed/player/20101012GXMya76M/',
+  ],
+  [
+    'http://video.fc2.com/ja/content/20130822huqehDnu/',
+    'https://video.fc2.com/embed/player/20130822huqehDnu/',
   ],
 ]
 

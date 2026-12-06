@@ -57,6 +57,10 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'http://www.spreaker.com/embed/player/standard?show_id=1060718&autoplay=false',
+    'https://widget.spreaker.com/player?show_id=1060718',
+  ],
+  [
     'https://widget.spreaker.com/player?episode_id=72762230&theme=light&playlist=false&playlist-continuous=false&chapters-image=true',
     'https://widget.spreaker.com/player?episode_id=72762230&playlist-continuous=false',
   ],

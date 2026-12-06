@@ -21,7 +21,7 @@ const embeds = embedRows([
       '{scheme}://{host}/users/{user}/statuses/{id}/embed',
       '{scheme}://{host}/users/{user}/statuses/{id}',
     ],
-    page: '{scheme}://{host}/@{user}/{id}',
+    page: 'https://{host}/@{user}/{id}',
   },
 ])
 

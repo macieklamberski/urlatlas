@@ -8,8 +8,8 @@ const checks = { episodeId: digitsRegex, showId: digitsRegex, slug: wordOrHyphen
 
 // The player is widget.spreaker.com/player, given an episode or a show, and keeps whether it goes
 // on to the next episode when one ends. `/embed/player/{variant}` on the site host served the
-// player until it was retired and answers 404, and old posts still carry it. An episode's and a
-// show's page answer 301 to their slugged page, which ends with the id.
+// player of an episode or a show until it was retired and answers 404, and old posts still carry
+// it. An episode's and a show's page answer 301 to their slugged page, which ends with the id.
 const embeds = urlRows([
   {
     key: 'episode',
@@ -23,7 +23,11 @@ const embeds = urlRows([
   {
     key: 'show',
     main: 'https://widget.spreaker.com/player?show_id={showId}{&playlist-continuous}',
-    aliases: ['{scheme}://{host}/show/{showId}', '{scheme}://{host}/podcast/{slug}--{showId}'],
+    aliases: [
+      '{scheme}://{host}/embed/player/{variant}?show_id={showId}',
+      '{scheme}://{host}/show/{showId}',
+      '{scheme}://{host}/podcast/{slug}--{showId}',
+    ],
   },
 ])
 

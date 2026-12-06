@@ -177,6 +177,18 @@ const embedCases: Array<EmbedCase> = [
       postId: '1643634053798631',
     },
   ],
+  ['https://fb.watch/GUYDvOdCrO/', 'video', { code: 'GUYDvOdCrO' }],
+  ['https://fb.watch/GUYDvOdCrO', 'video', { code: 'GUYDvOdCrO' }],
+  [
+    'https://www.facebook.com/plugins/video.php?href=https://fb.watch/GUYDvOdCrO/',
+    'video',
+    { code: 'GUYDvOdCrO' },
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://fb.watch/1tQHpQ8Hho/&show_text=true',
+    'video',
+    { scheme: 'https', host: 'www.facebook.com', code: '1tQHpQ8Hho' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -198,7 +210,7 @@ const refusedEmbedValues: Array<string> = [
   'https://www.facebook.com/nasa/videos/',
   'https://www.facebook.com/help/videos/',
   'https://www.facebook.com/watch',
-  'https://www.facebook.com/plugins/video.php?href=https://fb.watch/abcDEF123/',
+  'https://fb.watch/v/123456/',
   'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=../etc',
   'https://www.facebook.com/plugins/video.php?href=https://evil.test/watch/?v=123456',
   'https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fx',
@@ -282,6 +294,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.facebook.com/v17.0/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D317243261734291',
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
+  ],
+  [
+    'https://fb.watch/2tpKgOGUzb/',
+    'https://www.facebook.com/plugins/video.php?href=https://fb.watch/2tpKgOGUzb/',
+  ],
+  [
+    'https://www.facebook.com/plugins/video.php?height=360&href=https://fb.watch/vYrN42vKZX/&show_text=0&t=5',
+    'https://www.facebook.com/plugins/video.php?href=https://fb.watch/vYrN42vKZX/&t=5',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://fb.watch/1tQHpQ8Hho/&show_text=true',
+    'https://www.facebook.com/plugins/video.php?href=https://fb.watch/1tQHpQ8Hho/',
   ],
 ]
 

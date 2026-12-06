@@ -12,7 +12,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://grapheneos.social/@GrapheneOS/113969399692663684',
     'status',
-    { scheme: 'https', host: 'grapheneos.social', user: 'GrapheneOS', id: '113969399692663684' },
+    { host: 'grapheneos.social', user: 'GrapheneOS', id: '113969399692663684' },
   ],
   [
     'https://mastodon.social/users/Gargron/statuses/116535232552529093/embed',

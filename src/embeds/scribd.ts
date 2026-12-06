@@ -12,8 +12,9 @@ const documentQuery = '{?access_key,start_page}'
 // The embed is `/embeds/{id}/content`. Before 2018 the embed sat at `/embeds/{id}` and the page
 // at `/doc/{id}`, and the page is now `/document/{id}`, each read with or without a slug behind the
 // id, and under `/mobile`, the mobile site's prefix. The Flash viewer, dead since 2020, named the
-// same document in `document_id`, on Scribd's hosts and on `d1.scribdassets.com`. The other hosts
-// of `scribdassets.com` serve document images on the same routes, so none of them reads.
+// same document in `document_id`, and the page it opened on in `page`, on Scribd's hosts and on
+// `d1.scribdassets.com`. The other hosts of `scribdassets.com` serve document images on the same
+// routes, so none of them reads.
 const embeds = urlRows([
   {
     key: 'document',
@@ -31,7 +32,9 @@ const embeds = urlRows([
       `{scheme}://{host}/mobile/document/{id}${documentQuery}`,
       `{scheme}://{host}/mobile/doc/{id}/{slug}${documentQuery}`,
       `{scheme}://{host}/mobile/doc/{id}${documentQuery}`,
+      '{scheme}://{host}/ScribdViewer.swf?document_id={id}&page={start_page}{&access_key}',
       '{scheme}://{host}/ScribdViewer.swf?document_id={id}{&access_key}',
+      'https://d1.scribdassets.com/ScribdViewer.swf?document_id={id}&page={start_page}{&access_key}',
       'https://d1.scribdassets.com/ScribdViewer.swf?document_id={id}{&access_key}',
     ],
   },

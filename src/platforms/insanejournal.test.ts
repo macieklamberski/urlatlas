@@ -95,8 +95,8 @@ const pageCases: Array<PageCase> = [
     'pathJournal',
     { journal: 'jane', tag: 'books' },
   ],
-  ['https://asylums.insanejournal.com/club/tag/books', 'asylum', { journal: 'club', tag: 'books' }],
-  ['https://www.insanejournal.com/asylum/club', 'asylum', { journal: 'club' }],
+  ['https://asylums.insanejournal.com/club/tag/books', 'asylum', { asylum: 'club', tag: 'books' }],
+  ['https://www.insanejournal.com/asylum/club', 'asylum', { asylum: 'club' }],
   [
     'https://www.insanejournal.com/~jane/tag/books',
     'pathJournal',
@@ -105,9 +105,9 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.insanejournal.com/asylum/club/tag/books',
     'asylum',
-    { journal: 'club', tag: 'books' },
+    { asylum: 'club', tag: 'books' },
   ],
-  ['https://asylums.insanejournal.com/club', 'asylum', { journal: 'club' }],
+  ['https://asylums.insanejournal.com/club', 'asylum', { asylum: 'club' }],
   ['https://feeds.insanejournal.com/news', 'syndicated', { journal: 'news' }],
   ['https://users.insanejournal.com/_alice_/', 'usersJournal', { journal: '_alice_' }],
   [
@@ -127,9 +127,9 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/~bob', 'pathJournal', { journal: 'bob' }],
-  ['https://www.insanejournal.com/asylum/carol', 'asylum', { journal: 'carol' }],
-  ['https://www.insanejournal.com/community/carol', 'asylum', { journal: 'carol' }],
-  ['https://asylums.insanejournal.com/carol', 'asylum', { journal: 'carol' }],
+  ['https://www.insanejournal.com/asylum/carol', 'asylum', { asylum: 'carol' }],
+  ['https://www.insanejournal.com/community/carol', 'asylum', { asylum: 'carol' }],
+  ['https://asylums.insanejournal.com/carol', 'asylum', { asylum: 'carol' }],
   ['https://feeds.insanejournal.com/example_feed', 'syndicated', { journal: 'example_feed' }],
   ['https://users.insanejournal.com/_bob_/', 'usersJournal', { journal: '_bob_' }],
   ['https://www.insanejournal.com/users/a%20b', 'pathJournal', { journal: 'a b' }],
@@ -153,7 +153,7 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'alice.insanejournal.com', tag: 'café', scheme: 'https' },
   ],
-  ['http://asylums.insanejournal.com/carol', 'asylum', { journal: 'carol' }],
+  ['http://asylums.insanejournal.com/carol', 'asylum', { asylum: 'carol' }],
   ['http://feeds.insanejournal.com/example_feed', 'syndicated', { journal: 'example_feed' }],
   [
     'http://alice.insanejournal.com/',
@@ -170,15 +170,15 @@ const pageCases: Array<PageCase> = [
     'usersJournal',
     { journal: '_alice_' },
   ],
-  ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data' }],
+  ['https://asylums.insanejournal.com/data/rss', 'asylum', { asylum: 'data' }],
   ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data' }],
-  ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { journal: '07example' }],
+  ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { asylum: '07example' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
   ['https://insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/Users/bob', 'pathJournal', { journal: 'bob' }],
-  ['https://www.insanejournal.com/Asylum/carol', 'asylum', { journal: 'carol' }],
+  ['https://www.insanejournal.com/Asylum/carol', 'asylum', { asylum: 'carol' }],
 ]
 
 const refusedPageValues: Array<string> = [

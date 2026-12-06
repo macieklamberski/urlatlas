@@ -51,6 +51,21 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { account: '1234567890', player: 'default', embed: 'default', videoId: '6098765432' },
   ],
+  [
+    'http://c.brightcove.com/services/viewer/federated_f9?&width=500&height=334&flashID=myExperience&bgcolor=%23FFFFFF&playerID=1847322191&publisherID=1749339200&isVid=true&isUI=true&%40videoPlayer=ref%3A1194832268537',
+    'video',
+    { scheme: 'http', account: '1749339200', videoId: 'ref:1194832268537' },
+  ],
+  [
+    'https://secure.brightcove.com/services/viewer/federated_f9?isVid=1&isUI=1&publisherID=196565959&playerID=1101168967001&domain=embed&videoId=2688311070001&secureConnections=true',
+    'video',
+    { scheme: 'https', account: '196565959', videoId: '2688311070001' },
+  ],
+  [
+    'http://c.brightcove.com/services/viewer/federated_f9?publisherID=1612833736&@videoPlayer=31257336001',
+    'video',
+    { scheme: 'http', account: '1612833736', videoId: '31257336001' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -69,6 +84,11 @@ const edgeEmbedCases: Array<EmbedCase> = [
       videoId: '6098765432',
       language: 'es',
     },
+  ],
+  [
+    'http://c.brightcove.com/services/viewer/federated_f9?&amp;width=600&amp;playerID=10035501001&amp;publisherID=1612833736&amp;%40videoPlayer=31257336001',
+    'video',
+    { scheme: 'http', account: '1612833736', videoId: '31257336001' },
   ],
 ]
 
@@ -98,6 +118,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://players.brightcove.net/78144477/rJTUsTUa_default/index.html?playlistId=5542458508001&playlistVideoId=5535319443001&autoplay=1',
     'https://players.brightcove.net/78144477/rJTUsTUa_default/index.html?playlistId=5542458508001&playlistVideoId=5535319443001',
+  ],
+  [
+    'http://c.brightcove.com/services/viewer/federated_f9?&width=640&height=360&flashID=player-1176848236001&playerID=935471789001&publisherID=34295199001&%40videoPlayer=1176848236001&isVid=true',
+    'https://players.brightcove.net/34295199001/default_default/index.html?videoId=1176848236001',
+  ],
+  [
+    'https://secure.brightcove.com/services/viewer/federated_f9?isVid=1&publisherID=196565959&videoId=2688311070001',
+    'https://players.brightcove.net/196565959/default_default/index.html?videoId=2688311070001',
   ],
 ]
 

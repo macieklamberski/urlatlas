@@ -1,3 +1,4 @@
+import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
@@ -33,4 +34,35 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const radioradicale = /* @__PURE__ */ defineTable(embeds, embedOptions)
+// The retired Flash player, `/swf/fp/flowplayer-{version}.swf`, names its Flowplayer config in
+// `config=`, so it reads as the recording that config names.
+const flashEmbeds = urlRows([
+  { key: 'flash', main: 'https://{host}/swf/fp/{player}?config={config}' },
+])
+
+const flashOptions = {
+  hosts: embedHosts,
+  isQueryKept: false,
+  lenient: { hostWww: true, textCase: true },
+}
+
+const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+const flashTable = /* @__PURE__ */ defineTable(flashEmbeds, flashOptions)
+
+const getConfigUrl = (url: string): string => {
+  return flashTable.readUrl(url)?.values.config ?? url
+}
+
+// A Flash link written loosely, as with `&amp;`, keeps that mark on the config URL's read.
+const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
+  const flash = flashTable.readUrl(url)
+  const read = embedTable.readUrl(flash?.values.config ?? url, options)
+
+  return read && flash?.isLenientMatch ? { ...read, isLenientMatch: true } : read
+}
+
+const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undefined => {
+  return embedTable.getMainUrl(getConfigUrl(url), options)
+}
+
+export const radioradicale = { ...embedTable, readUrl: readEmbedUrl, getMainUrl: getMainEmbedUrl }

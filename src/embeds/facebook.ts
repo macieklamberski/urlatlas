@@ -40,7 +40,9 @@ const checks = {
 // frames a post and a photo, each named by its page. A list segment, as `vb.{n}`, may sit between
 // `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's id and its
 // own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid` alone: the
-// plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
+// plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab. An
+// `fb.watch` short link names no id offline, and the video plugin plays it as written, while the
+// post plugin answers 400 for it.
 const embeds = urlRows([
   {
     key: 'video',
@@ -73,6 +75,22 @@ const embeds = urlRows([
       '{scheme}://{host}/v/{videoId}',
       '{scheme}://{host}/reel/{videoId}/',
       '{scheme}://{host}/reel/{videoId}',
+    ],
+  },
+  {
+    key: 'video',
+    main: 'https://www.facebook.com/plugins/video.php?href=https://fb.watch/{code}/{&t}',
+    aliases: [
+      '{scheme}://{host}/plugins/video.php?href=https://fb.watch/{code}/{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href=https://fb.watch/{code}/{&t}',
+      '{scheme}://{host}/plugins/video.php?href=https://fb.watch/{code}{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href=https://fb.watch/{code}{&t}',
+      '{scheme}://{host}/plugins/post.php?href=https://fb.watch/{code}/',
+      '{scheme}://{host}/{version}/plugins/post.php?href=https://fb.watch/{code}/',
+      '{scheme}://{host}/plugins/post.php?href=https://fb.watch/{code}',
+      '{scheme}://{host}/{version}/plugins/post.php?href=https://fb.watch/{code}',
+      'https://fb.watch/{code}/',
+      'https://fb.watch/{code}',
     ],
   },
   {

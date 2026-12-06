@@ -23,7 +23,7 @@ const embeds = embedRows([
     key: 'playlist',
     main: 'https://{host}/video-playlists/embed/{id}{?playlistPosition}',
     aliases: ['{scheme}://{host}/w/p/{id}{?playlistPosition}'],
-    page: '{scheme}://{host}/w/p/{id}',
+    page: 'https://{host}/w/p/{id}',
   },
   {
     key: 'video',
@@ -32,7 +32,7 @@ const embeds = embedRows([
       '{scheme}://{host}/w/{id}{?start,stop,loop}',
       '{scheme}://{host}/videos/watch/{id}{?start,stop,loop}',
     ],
-    page: '{scheme}://{host}/w/{id}',
+    page: 'https://{host}/w/{id}',
   },
 ])
 

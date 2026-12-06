@@ -46,6 +46,17 @@ const embeds = urlRows([
   },
   {
     key: 'video',
+    main: 'https://www.rsi.ch/play/embed?urn=urn:rsi:video:{id}{&startTime}',
+    aliases: [
+      'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rsi:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rsi:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}?urn=urn:rsi:video:{id}{&startTime}',
+      'https://www.rsi.ch/play/tv/{show}/video/{slug}?urn=urn:rsi:video:{id}{&startTime}',
+      'https://www.rsi.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
+    ],
+  },
+  {
+    key: 'video',
     main: 'https://www.rtr.ch/play/embed?urn=urn:rtr:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rtr:video:{id}{&startTime}',

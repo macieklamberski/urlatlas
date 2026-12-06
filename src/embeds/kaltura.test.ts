@@ -112,6 +112,31 @@ const embedCases: Array<EmbedCase> = [
       entryId: '1_1pavfxkg',
     },
   ],
+  [
+    'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_txx4an1j&flashvars[mediaProxy.mediaPlayFrom]=0&wid=1_cpekzs9a',
+    'entry',
+    {
+      partner: '1660902',
+      subpartner: '166090200',
+      uiconf: '25717641',
+      partnerId: '1660902',
+      entryId: '1_txx4an1j',
+      playFrom: '0',
+      wid: '1_cpekzs9a',
+    },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2375811/sp/237581100/embedIframeJs/uiconf_id/41951101/partner_id/2375811?iframeembed=true&entry_id=1_vni6k5wu&flashvars[mediaProxy.mediaPlayTo]=120',
+    'entry',
+    {
+      partner: '2375811',
+      subpartner: '237581100',
+      uiconf: '41951101',
+      partnerId: '2375811',
+      entryId: '1_vni6k5wu',
+      playTo: '120',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -165,6 +190,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://cdnsecakmi.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_1pavfxkg',
     'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_1pavfxkg',
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2375811/sp/237581100/embedIframeJs/uiconf_id/41951101/partner_id/2375811?iframeembed=true&playerId=kplayer&entry_id=1_vni6k5wu&flashvars[streamerType]=auto&flashvars[mediaProxy.mediaPlayTo]=120&flashvars[mediaProxy.mediaPlayFrom]=30',
+    'https://cdnapisec.kaltura.com/p/2375811/sp/237581100/embedIframeJs/uiconf_id/41951101/partner_id/2375811?iframeembed=true&entry_id=1_vni6k5wu&flashvars[mediaProxy.mediaPlayFrom]=30&flashvars[mediaProxy.mediaPlayTo]=120',
   ],
 ]
 

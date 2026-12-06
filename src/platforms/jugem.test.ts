@@ -56,6 +56,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://imaging.jugem.jp/portal/img/favicon.ico', 'asset', { scheme: 'https' }],
   ['http://imaging.jugem.jp/template/js/cookie.js', 'asset', { scheme: 'http' }],
+  [
+    'https://alice.jugem.cc/template/js/cookie.js',
+    'asset',
+    { scheme: 'https', host: 'alice.jugem.cc' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -68,6 +73,16 @@ const anyHostPageCases: Array<PageCase> = [
   ['http://blog.example.com/', 'blog', { scheme: 'http', host: 'blog.example.com' }],
   ['http://blog.example.com/?eid=1029', 'blog', { scheme: 'http', host: 'blog.example.com' }],
   ['https://example.com/favicon.ico', 'blog', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://blog.example.com/template/js/cookie.js',
+    'asset',
+    { scheme: 'https', host: 'blog.example.com' },
+  ],
+  [
+    'https://blog.example.com/template/js/other.js',
+    'blog',
+    { scheme: 'https', host: 'blog.example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
