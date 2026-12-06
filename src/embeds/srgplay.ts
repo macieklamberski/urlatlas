@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The business unit after `urn:` picks the unit's own host. The player answers 404 for a urn in
 // capitals.
@@ -20,7 +20,7 @@ const checks = {
 // does the popup player by the id after `urn:{unit}:video:`. SRF's retired per-show player answers
 // 404, and its ids play on the current one. A video urn is read by the rows that write
 // `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.srf.ch/play/embed?urn=urn:srf:video:{id}{&startTime}',
@@ -32,6 +32,7 @@ const embeds = urlRows([
       'https://www.srf.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
       'https://www.srf.ch/player/tv/{show}/videoembed/{slug}?id={id}{&startTime}',
     ],
+    page: 'https://www.srf.ch/play/tv/-/video/-?urn=urn:srf:video:{id}',
   },
   {
     key: 'video',
@@ -43,6 +44,7 @@ const embeds = urlRows([
       'https://www.rts.ch/play/tv/{show}/video/{slug}?urn=urn:rts:video:{id}{&startTime}',
       'https://www.rts.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
+    page: 'https://www.rts.ch/play/tv/-/video/-?urn=urn:rts:video:{id}',
   },
   {
     key: 'video',
@@ -54,6 +56,7 @@ const embeds = urlRows([
       'https://www.rsi.ch/play/tv/{show}/video/{slug}?urn=urn:rsi:video:{id}{&startTime}',
       'https://www.rsi.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
+    page: 'https://www.rsi.ch/play/tv/-/video/-?urn=urn:rsi:video:{id}',
   },
   {
     key: 'video',
@@ -65,6 +68,7 @@ const embeds = urlRows([
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn=urn:rtr:video:{id}{&startTime}',
       'https://www.rtr.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
+    page: 'https://www.rtr.ch/play/tv/-/video/-?urn=urn:rtr:video:{id}',
   },
   {
     key: 'media',
@@ -115,4 +119,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const srgplay = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const srgplay = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -1,9 +1,9 @@
 import type { UrlMainOptions } from 'urlmason'
-import { defineTable } from 'urlmason'
+import { defineEmbedUrls } from '../utils/embeds.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
+import { embedRows, feedRows, urlRows } from '../utils/rows.js'
 import { ampersandlessRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -202,11 +202,12 @@ const offsetQuery = '{&end,list,index,clip,clipt,playlist,loop}'
 // names the user in `list`, and the Flash player's `/p/` names a playlist without its PL prefix. A
 // bare `videoseries` or `live_stream` names neither, and would read as a video ID of the same
 // length. FC2's blog player shell on static.fc2.com builds the YouTube player of its `id`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'live-stream',
     main: 'https://www.youtube.com/embed/live_stream?channel={channelId}',
     aliases: ['{scheme}://{host}/embed/live_stream?channel={channelId}'],
+    page: 'https://www.youtube.com/channel/{channelId}',
   },
   {
     key: 'live-stream',
@@ -217,6 +218,7 @@ const embeds = urlRows([
     key: 'uploads',
     main: 'https://www.youtube.com/embed?listType=user_uploads&list={user}',
     aliases: ['{scheme}://{host}/embed?listType=user_uploads&list={user}'],
+    page: 'https://www.youtube.com/user/{user}',
   },
   {
     key: 'playlist',
@@ -228,6 +230,7 @@ const embeds = urlRows([
       '{scheme}://{host}/embed?listType=playlist&list={list}',
       '{scheme}://{host}/playlist?list={list}',
     ],
+    page: 'https://www.youtube.com/playlist?list={list}',
   },
   {
     key: 'playlist',
@@ -281,11 +284,13 @@ const embeds = urlRows([
       'https://youtube.googleapis.com/v/{videoId}&{settings}',
       '{scheme}://static.fc2.com/misc/blog/view/ext_youtube_player.html?id={videoId}',
     ],
+    page: 'https://www.youtube.com/watch?v={videoId}',
   },
   {
     key: 'flash-playlist',
     main: 'https://www.youtube.com/p/{flashList}',
     aliases: ['{scheme}://{host}/p/{flashList}', '{scheme}://{host}/p/{flashList}&{settings}'],
+    page: 'https://www.youtube.com/playlist?list=PL{flashList}',
   },
 ])
 
@@ -305,7 +310,7 @@ const embedOptions = {
   },
 }
 
-const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
 
 // The Flash playlist row reads `/p/{flashList}`, and the playlist it names is the PL list of the
 // same ID, so its main URL is the playlist row's. Only the playlist row writes `videoseries`, so an

@@ -1,6 +1,7 @@
 import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows, urlRows } from '../utils/rows.js'
 
 // The apex answers 301 onto `www`.
 const embedHosts = { exact: ['www.radioradicale.it'] }
@@ -13,7 +14,7 @@ const playbackQuery = '{?f,i,p,s,t}'
 // after the id, fold the case of the route words and serve the same player with a trailing
 // slash. The retired Flash player named the recording through its Flowplayer config,
 // `/scheda/embedcfg/{id}/{clip}`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'recording',
     main: `https://www.radioradicale.it/scheda/{id}/iframe${playbackQuery}`,
@@ -24,6 +25,7 @@ const embeds = urlRows([
       '{scheme}://{host}/scheda/{id}/{slug}',
       '{scheme}://{host}/scheda/{id}',
     ],
+    page: 'https://www.radioradicale.it/scheda/{id}',
   },
 ])
 
@@ -46,7 +48,7 @@ const flashOptions = {
   lenient: { hostWww: true, textCase: true },
 }
 
-const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
 const flashTable = /* @__PURE__ */ defineTable(flashEmbeds, flashOptions)
 
 const getConfigUrl = (url: string): string => {
@@ -65,4 +67,13 @@ const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undef
   return embedTable.getMainUrl(getConfigUrl(url), options)
 }
 
-export const radioradicale = { ...embedTable, readUrl: readEmbedUrl, getMainUrl: getMainEmbedUrl }
+const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefined => {
+  return embedTable.getPageUrl(getConfigUrl(url), options)
+}
+
+export const radioradicale = {
+  ...embedTable,
+  readUrl: readEmbedUrl,
+  getMainUrl: getMainEmbedUrl,
+  getPageUrl: getEmbedPageUrl,
+}

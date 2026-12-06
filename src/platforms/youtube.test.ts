@@ -464,6 +464,7 @@ const embedCases: Array<EmbedCase> = [
     'uploads',
     { host: 'www.youtube-nocookie.com', user: 'YouTube', scheme: 'https' },
   ],
+  ['http://www.youtube.com/user/SomeUser#p/u', 'uploads', { user: 'SomeUser' }],
   ['https://www.youtube.com/embed/videoseries', 'playlist', {}],
   [
     'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
@@ -562,7 +563,6 @@ const refusedEmbedValues: Array<string> = [
   'https://www.youtube.com/@MrBeast',
   'https://www.youtube.com/embed/abc',
   'https://example.com/embed/dQw4w9WgXcQ',
-  'http://www.youtube.com/user/SomeUser#p/u',
   'https://pipedrive.example.com/embed/zz5KauCbjPI',
   'https://static.fc2.com/misc/blog/view/other.html?id=dQw4w9WgXcQ',
   'http://www.youtube.com/p/',
@@ -700,6 +700,30 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90s',
   ],
   ['https://youtube.com/watch?v=/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=30',
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  ],
+  ['https://youtu.be/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+  [
+    'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
+    'https://www.youtube.com/playlist?list=PLB863A0EC10FE8F5B',
+  ],
+  [
+    'https://www.youtube.com/p/B863A0EC10FE8F5B',
+    'https://www.youtube.com/playlist?list=PLB863A0EC10FE8F5B',
+  ],
+  [
+    'https://www.youtube.com/embed?listType=user_uploads&list=YouTube',
+    'https://www.youtube.com/user/YouTube',
+  ],
+  [
+    'https://www.youtube.com/embed/live_stream?channel=UCX6OQ3DkcsbYNE6H8uQQuVA',
+    'https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -1062,6 +1086,10 @@ describe('youtube', () => {
 
     it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(youtube.embeds, [value, expected], false)
+    })
+
+    it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+      expect(youtube.embeds.getPageUrl(value)).toBe(expected)
     })
 
     describe('edge spellings', () => {

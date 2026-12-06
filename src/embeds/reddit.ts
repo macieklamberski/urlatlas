@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player serves on embed.reddit.com, and every other host answers 301 to the post page on
 // www.reddit.com or serves it, so a post page reads as the player of the post it names.
@@ -24,7 +24,7 @@ const checks = { postId: hashlessRegex }
 // of the title slug, and the player serves both. The player answers only `/user/`, so `/u/` is
 // read as its alias. A slug is dropped, and so is every query parameter. A forum's s9e MediaEmbed
 // frame names a subreddit's post in its fragment, with its own settings behind a second `#`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'comment',
     main: 'https://embed.reddit.com/r/{subreddit}/comments/{postId}/comment/{commentId}/',
@@ -32,6 +32,7 @@ const embeds = urlRows([
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/comment/{commentId}/',
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/{slug}/{commentId}/',
     ],
+    page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/comment/{commentId}/',
   },
   {
     key: 'comment',
@@ -42,6 +43,7 @@ const embeds = urlRows([
       '{scheme}://{host}/u/{username}/comments/{postId}/comment/{commentId}/',
       '{scheme}://{host}/u/{username}/comments/{postId}/{slug}/{commentId}/',
     ],
+    page: 'https://www.reddit.com/user/{username}/comments/{postId}/comment/{commentId}/',
   },
   {
     key: 'post',
@@ -52,6 +54,7 @@ const embeds = urlRows([
       'https://s9e.github.io/iframe/2/reddit.min.html#{subreddit}/comments/{postId}',
       'https://s9e.github.io/iframe/2/reddit.min.html#{subreddit}/comments/{postId}#{+settings}',
     ],
+    page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/',
   },
   {
     key: 'post',
@@ -62,11 +65,13 @@ const embeds = urlRows([
       '{scheme}://{host}/u/{username}/comments/{postId}/',
       '{scheme}://{host}/u/{username}/comments/{postId}/{slug}/',
     ],
+    page: 'https://www.reddit.com/user/{username}/comments/{postId}/',
   },
   {
     key: 'subreddit',
     main: 'https://embed.reddit.com/r/{subreddit}/',
     aliases: ['{scheme}://{host}/r/{subreddit}/'],
+    page: 'https://www.reddit.com/r/{subreddit}/',
   },
 ])
 
@@ -78,4 +83,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const reddit = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const reddit = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

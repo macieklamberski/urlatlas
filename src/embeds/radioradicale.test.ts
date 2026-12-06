@@ -96,6 +96,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.radioradicale.it/scheda/638609/iframe?f=1&i=251937&p=0&s=120&t=600',
+    'https://www.radioradicale.it/scheda/638609',
+  ],
+  [
+    'http://www.radioradicale.it/swf/fp/flowplayer-3.2.7.swf?30207f&config=http://www.radioradicale.it/scheda/embedcfg/401265/2838705',
+    'https://www.radioradicale.it/scheda/401265',
+  ],
+]
+
 describe('radioradicale', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(radioradicale, [value, key, params], false)
@@ -107,6 +118,10 @@ describe('radioradicale', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(radioradicale, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(radioradicale.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

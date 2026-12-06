@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, signedDigitsRegex } from '../utils/urls.js'
 
 // `vkontakte.ru` answers 301 onto `vk.ru` on the same path, and `vk.com` serves the same players
@@ -14,7 +14,7 @@ const checks = { oid: signedDigitsRegex, id: digitsRegex }
 // player with the same ids. The post, playlist, podcast and poll widgets are the frames
 // `openapi.js` fills a widget's div with. A post answers an error page without its hash, and a
 // poll made under an app without that app's id.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://vk.ru/video_ext.php?oid={oid}&id={id}{&hash,t}',
@@ -23,16 +23,19 @@ const embeds = urlRows([
       '{scheme}://{host}/video_embed?oid={oid}&id={id}{&hash,t}',
       '{scheme}://{host}/video{oid}_{id}{?t}',
     ],
+    page: 'https://vkvideo.ru/video{oid}_{id}',
   },
   {
     key: 'clip',
     main: 'https://vk.ru/clip_ext.php?oid={oid}&id={id}{&hash,t}',
     aliases: ['{scheme}://{host}/clip_ext.php?oid={oid}&id={id}{&hash,t}'],
+    page: 'https://vkvideo.ru/clip{oid}_{id}',
   },
   {
     key: 'post',
     main: 'https://vk.ru/widget_post.php?owner_id={ownerId}&post_id={postId}{&hash}',
     aliases: ['{scheme}://{host}/widget_post.php?owner_id={ownerId}&post_id={postId}{&hash}'],
+    page: 'https://vk.ru/wall{ownerId}_{postId}',
   },
   {
     key: 'playlist',
@@ -60,4 +63,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true },
 }
 
-export const vk = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const vk = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
