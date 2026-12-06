@@ -459,6 +459,11 @@ const playerCases: Array<PlayerCase> = [
     'uploads',
     { user: 'YouTube' },
   ],
+  [
+    'https://www.youtube-nocookie.com/embed?listType=user_uploads&list=YouTube',
+    'uploads',
+    { host: 'www.youtube-nocookie.com', user: 'YouTube', scheme: 'https' },
+  ],
   ['https://www.youtube.com/embed/videoseries', 'playlist', {}],
   [
     'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
@@ -631,6 +636,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.youtube.com/embed/live_stream?autoplay=1',
     'https://www.youtube.com/embed/live_stream',
+  ],
+  [
+    'https://www.youtube-nocookie.com/embed?listType=user_uploads&list=YouTube',
+    'https://www.youtube.com/embed?listType=user_uploads&list=YouTube',
   ],
   ['https://yewtu.be/embed/OINa46HeWg8', 'https://www.youtube.com/embed/OINa46HeWg8'],
   ['https://inv.riverside.rocks/embed/PwV1-wZzT1Y', 'https://www.youtube.com/embed/PwV1-wZzT1Y'],
