@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
-const playerHosts = { exact: ['cdn.jwplayer.com', 'content.jwplatform.com'] }
+const embedHosts = { exact: ['cdn.jwplayer.com', 'content.jwplatform.com'] }
 
 // The first hyphen ends the media id and starts the player id.
 const mediaIdRegex = /^[^-]+$/
@@ -39,9 +39,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter or fragment its rows do not name.
+// An embed keeps no parameter or fragment its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   isFragmentKept: false,

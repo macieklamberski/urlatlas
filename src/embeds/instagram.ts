@@ -4,11 +4,11 @@ import { urlRows } from '../utils/rows.js'
 // instagram.com answers 301 onto www, and instagr.am is the short host the pre-2013 snippets carry.
 const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] }
 
-// The player is the post's page with `/embed/`, and `/embed/captioned/` renders the post's text
-// under it. A post and a reel share one shortcode space, and the player keeps the route, as the
+// The embed is the post's page with `/embed/`, and `/embed/captioned/` renders the post's text
+// under it. A post and a reel share one shortcode space, and the embed keeps the route, as the
 // share dialog writes it. A post's or a reel's page names the same post, with or without its
 // account in front, and `/reels/` is the plural spelling of the reel. `tv` is the retired IGTV
-// route, and its videos play under `/p/`. The player plays without the trailing slash, and its
+// route, and its videos play under `/p/`. The embed plays without the trailing slash, and its
 // route words are lowercase only.
 const embeds = urlRows([
   {
@@ -63,7 +63,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name, and no fragment: the loader's query and hash
+// An embed keeps no parameter its rows do not name, and no fragment: the loader's query and hash
 // describe the page it ran on.
 const embedOptions = {
   hosts: postHosts,

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { anyflip } from './anyflip.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://anyflip.com/ndfrh/mjnh/', 'book', { user: 'ndfrh', book: 'mjnh' }],
   ['https://online.anyflip.com/zruyy/qaan/index.html', 'book', { user: 'zruyy', book: 'qaan' }],
   [
@@ -34,13 +34,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://anyflip.com/czzqm/wtbp', 'book', { user: 'czzqm', book: 'wtbp' }],
   ['https://online.anyflip.com/zruyy/qaan', 'book', { user: 'zruyy', book: 'qaan' }],
   ['https://online.anyflip.com/zruyy/qaan/INDEX.HTML', 'book', { user: 'zruyy', book: 'qaan' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://online.anyflip.com/zruyy/',
   'https://online.anyflip.com/zruyy/qaan/files/shot.jpg',
   'https://s3.amazonaws.com/evil.test/zruyy/qaan/index.html',
@@ -48,7 +48,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/zruyy/qaan/index.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://anyflip.com/ndfrh/mjnh/', 'https://online.anyflip.com/ndfrh/mjnh/index.html'],
   [
     'http://online.anyflip.com/zruyy/qaan/index.html',
@@ -72,30 +72,30 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://anyflip.com/czzqm/wtbp', 'https://online.anyflip.com/czzqm/wtbp/index.html'],
   ['https://online.anyflip.com/vkip/uwqv', 'https://online.anyflip.com/vkip/uwqv/index.html'],
 ]
 
 describe('anyflip', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(anyflip, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(anyflip.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(anyflip, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(anyflip, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(anyflip, [value, expected], true)
     })
   })

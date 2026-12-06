@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
-// The current editor issues a chart id under `_/`, older ones a slug or a uuid. The player answers
+// The current editor issues a chart id under `_/`, older ones a slug or a uuid. The embed answers
 // 301 from no query to `?src=embed`, and 404 with a trailing slash. `live` marks a chart that
 // follows its live data source. The retired `infogr.am` serves the same charts: `e.infogr.am`
 // plays them, and `infogr.am/{id}` answers 301 to the chart's page on `infogram.com`.
@@ -22,7 +22,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,

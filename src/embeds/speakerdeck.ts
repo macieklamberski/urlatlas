@@ -5,7 +5,7 @@ import { dotlessRegex } from '../utils/urls.js'
 // Speaker Deck serves files on its own host, and no deck id holds a dot.
 const checks = { id: dotlessRegex }
 
-// The player opens on `slide`. The legacy `/embed/{id}` frame answers 301 onto the player, and the
+// The embed opens on `slide`. The legacy `/embed/{id}` frame answers 301 onto the embed, and the
 // first embed code's script, `/embed/{id}.js`, names the same deck. www answers 302 onto the bare
 // host.
 const embeds = urlRows([
@@ -19,7 +19,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

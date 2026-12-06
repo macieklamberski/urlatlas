@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { appleMusic } from './appleMusic.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
     'music',
@@ -27,7 +27,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://music.apple.com/us/artist/michael-jackson/32940/see-all',
   'https://music.apple.com/us/curator/apple-music/976439548',
   'https://music.apple.com/us/browse',
@@ -37,7 +37,7 @@ const refusedPlayerValues: Array<string> = [
   'https://embed.podcasts.apple.com/us/podcast/1200361736',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://music.apple.com/us/album/thriller/1440857781?i=1440857785&utm_source=feed',
     'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
@@ -53,15 +53,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('appleMusic', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(appleMusic, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(appleMusic.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(appleMusic, [value, expected], false)
   })
 })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectRead } from '../platforms/cases.js'
 import { powerpress } from './powerpress.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://grrotary.org/?powerpress_embed=61144-podcast&powerpress_player=html5video',
     'episode',
@@ -26,13 +26,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://example.com/?powerpress_pinw=3443-podcast',
   'https://example.com/?powerpress_player=html5video',
   'https://example.com/feed/podcast/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://grrotary.org/?powerpress_embed=61144-podcast&powerpress_player=html5video',
     'https://grrotary.org/?powerpress_embed=61144-podcast',
@@ -46,15 +46,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 describe('powerpress', () => {
   const options = { isAnyHost: true }
 
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(powerpress, [value, key, params], false, options)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(powerpress.readUrl(value, options)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expect(powerpress.getMainUrl(value, options)).toBe(expected)
   })
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { indavideo } from './indavideo.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://indavideo.hu/player/video/c75c95c854', 'video', { id: 'c75c95c854' }],
   [
     'https://embed.indavideo.hu/player/video/3ddcb61602',
@@ -20,7 +20,7 @@ const playerCases: Array<PlayerCase> = [
   ['http://assets.indavideo.hu/swf/player.swf?vID=06aceb75c8', 'video', { id: '06aceb75c8' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://indavideo.hu/player/video/835f3e91e5/', 'video', { id: '835f3e91e5' }],
   [
     'https://embed.indavideo.hu/player/video/835f3e91e5/',
@@ -30,7 +30,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://www.indavideo.hu/player/video/c75c95c854', 'video', { id: 'c75c95c854' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://indavideo.hu/player/video/C75C95C854/',
   'https://indavideo.hu/player/video/..%2Fx/',
   'https://indavideo.hu/player/video/c75c95c854/extra',
@@ -43,7 +43,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/player/video/835f3e91e5/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.indavideo.hu/player/video/3ddcb61602',
     'https://indavideo.hu/player/video/3ddcb61602',
@@ -56,7 +56,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['http://indavideo.hu/player/video/1485aa56be', 'https://indavideo.hu/player/video/1485aa56be'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.indavideo.hu/player/video/7867c1faef/?autostart=0&vol=1&static=1',
     'https://indavideo.hu/player/video/7867c1faef',
@@ -64,24 +64,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('indavideo', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(indavideo, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(indavideo.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(indavideo, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(indavideo, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(indavideo, [value, expected], true)
     })
   })

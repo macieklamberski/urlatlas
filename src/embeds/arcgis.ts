@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The portal answers 301 from `arcgis.com` onto `www.arcgis.com`. An organization's own host,
-// `{org}.maps.arcgis.com`, serves the portal's players on the same paths.
+// `{org}.maps.arcgis.com`, serves the portal's embeds on the same paths.
 const embedHosts = { exact: ['www.arcgis.com'], tenant: ['maps.arcgis.com'] }
 
 // A dashboard is an item id, hex, which tells it from the app shell `index.html` on its route.
@@ -11,12 +11,12 @@ const checks = { dashboardId: hexRegex }
 
 // The start position Map Viewer reads.
 const mapViewerQuery = '{&center,scale,level,locale}'
-// The start position and navigation the classic player reads, `marker` centring on a pin.
+// The start position and navigation the classic embed reads, `marker` centring on a pin.
 const classicEmbedQuery = '{&extent,center,level,marker,find,feature,locale}'
 // The only start position the classic embed viewer reads.
 const embedViewerQuery = '{&extent,locale}'
 
-// Each web map player is a row of its own, since Map Viewer refuses a web map saved before spec
+// Each web map embed is a row of its own, since Map Viewer refuses a web map saved before spec
 // 2.0, which a classic carrier can hold. `configurableview` is what Map Viewer's iframe snippet
 // writes: the map without the viewer's panels. The retired OnePane template answers 404 for every
 // web map, and its `gcsextent` is the box the classic embed viewer reads as `extent`. The portal
@@ -77,7 +77,7 @@ const embeds = urlRows([
   { key: 'experience', main: 'https://experience.arcgis.com/experience/{id}{?locale}' },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: embedHosts,
   checks,

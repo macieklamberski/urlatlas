@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { libsyn } from './libsyn.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://play.libsyn.com/embed/episode/id/41557470/', 'episode', { id: '41557470' }],
   [
     'https://html5-player.libsyn.com/embed/episode/id/41382385/',
@@ -52,7 +52,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://play.libsyn.com/embed/destination/id/380992/', 'destination', { id: '380992' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://play.libsyn.com/embed/episode/id/41557470/theme/modern/time-start/00:12:30/',
     'episode',
@@ -87,7 +87,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://play.libsyn.com/embed/episode/id/abc/',
   'https://play.libsyn.com/embed/show/id/12345/height/200/',
   'https://play.libsyn.com/player/episode/id/5508311/',
@@ -96,7 +96,7 @@ const refusedPlayerValues: Array<string> = [
   'https://libsyn.com.evil.test/embed/episode/id/5508311/height/90/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://play.libsyn.com/embed/episode/id/41557470/height/192/theme/modern/size/large/thumbnail/yes/custom-color/a1a29c/time-start/00:00:00/playlist-height/200/direction/backward/download/yes/font-color/FFFFFF',
     'https://play.libsyn.com/embed/episode/id/41557470/time-start/00:00:00/',
@@ -111,7 +111,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://play.libsyn.com/embed/episode/id/41557470/theme/modern/time-start/00:12:30/',
     'https://play.libsyn.com/embed/episode/id/41557470/time-start/00:12:30/',
@@ -131,24 +131,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('libsyn', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(libsyn, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(libsyn.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(libsyn, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(libsyn, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(libsyn, [value, expected], true)
     })
   })

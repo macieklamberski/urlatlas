@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { mediavine } from './mediavine.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://embed.mediavine.com/videos/dx6ydyrbrjbbu2tncqzi/iframe',
     'video',
@@ -21,7 +21,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://video.mediavine.com/videos/',
   'https://video.mediavine.com/videos/dx6ydyrbrjbbu2tncqzi.js/extra',
   'https://video.mediavine.com/videos/x/videos/dx6ydyrbrjbbu2tncqzi.js',
@@ -29,7 +29,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/videos/dx6ydyrbrjbbu2tncqzi.js',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.mediavine.com/videos/dx6ydyrbrjbbu2tncqzi.js',
     'https://embed.mediavine.com/videos/dx6ydyrbrjbbu2tncqzi/iframe',
@@ -45,15 +45,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('mediavine', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(mediavine, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(mediavine.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(mediavine, [value, expected], false)
   })
 })

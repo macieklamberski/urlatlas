@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { dzen } from './dzen.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://dzen.ru/embed/oW0bt8mcOAAA', 'video', { id: 'oW0bt8mcOAAA' }],
   ['https://dzen.ru/embed/oW0bt8mcOAAA?t=60', 'video', { id: 'oW0bt8mcOAAA', t: '60' }],
   ['https://dzen.ru/embed/vw-kLXE_sRWA', 'video', { id: 'vw-kLXE_sRWA' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://dzen.ru/embed/oW0bt8mcOAAA/', 'video', { id: 'oW0bt8mcOAAA' }],
   ['https://dzen.ru/EMBED/oW0bt8mcOAAA', 'video', { id: 'oW0bt8mcOAAA' }],
   ['https://www.dzen.ru/embed/oW0bt8mcOAAA', 'video', { id: 'oW0bt8mcOAAA' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://dzen.ru/embed/',
   'https://dzen.ru/embed/oW0bt8mcOAAA/extra',
   'https://dzen.ru/embed/..%2Fx',
@@ -25,7 +25,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/oW0bt8mcOAAA',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://dzen.ru/embed/oW0bt8mcOAAA?from_block=partner&t=60',
     'https://dzen.ru/embed/oW0bt8mcOAAA?t=60',
@@ -38,29 +38,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://zen.yandex.ru/embed/oW0bt8mcOAAA?t=60', 'https://dzen.ru/embed/oW0bt8mcOAAA?t=60'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://dzen.ru/EMBED/oW0bt8mcOAAA/', 'https://dzen.ru/embed/oW0bt8mcOAAA'],
 ]
 
 describe('dzen', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(dzen, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(dzen.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(dzen, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(dzen, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(dzen, [value, expected], true)
     })
   })

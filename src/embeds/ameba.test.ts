@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { ameba } from './ameba.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://static.blog-video.jp/?v=t4RyJ77EsGURDnTBfbpkBe1P',
     'video',
@@ -37,7 +37,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://ameblo.jp/s/embed/reblog-card/ncbar/ENTRY-12423195042.html',
     'entry',
@@ -50,7 +50,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://ameblo.jp/s/embed/reblog-card/ncbar/entry-latest.html',
   'https://ameblo.jp/p/embed/sd-milk/image-latest-cover.html',
   'https://ameblo.jp/s/embed/reblog-card/ncbar/entry-12423195042.html/amp',
@@ -61,7 +61,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/p/embed/sd-milk/image-1-2.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://static.blog-video.jp/?v=t4RyJ77EsGURDnTBfbpkBe1P',
     'https://static.blog-video.jp/?v=t4RyJ77EsGURDnTBfbpkBe1P',
@@ -92,7 +92,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.ameblo.jp/P/EMBED/sd-milk/IMAGE-12806733695-15295885078.HTML',
     'https://ameblo.jp/p/embed/sd-milk/image-12806733695-15295885078.html',
@@ -100,24 +100,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('ameba', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ameba, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(ameba.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ameba, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(ameba, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(ameba, [value, expected], true)
     })
   })

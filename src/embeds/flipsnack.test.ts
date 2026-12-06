@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { flipsnack } from './flipsnack.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://cdn.flipsnack.com/widget/v2/widget.html?hash=fxn3qutra',
     'flipbook',
@@ -41,7 +41,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://cdn.flipsnack.com/Widget/v2/Widget.html?hash=fxn3qutra',
     'flipbook',
@@ -49,7 +49,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://cdn.flipsnack.com/widget/v2/widget.html',
   'https://cdn.flipsnack.com/widget/v2/viewer.html?hash=fxn3qutra',
   'https://cdn.flipsnack.com/videos/fxn3qutra.mp4',
@@ -58,7 +58,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/?hash=OURDRThEN0Q3NUUrZHhuc3VqMWd2dQ==',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://cdn.flipsnack.com/widget/v2/widget.html?hash=fxn3qutra&utm_source=newsletter',
     'https://cdn.flipsnack.com/widget/v2/widget.html?hash=fxn3qutra',
@@ -77,7 +77,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://cdn.flipsnack.com/Widget/v2/Widget.html?hash=fxn3qutra',
     'https://cdn.flipsnack.com/widget/v2/widget.html?hash=fxn3qutra',
@@ -85,24 +85,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('flipsnack', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(flipsnack, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(flipsnack.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(flipsnack, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(flipsnack, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(flipsnack, [value, expected], true)
     })
   })

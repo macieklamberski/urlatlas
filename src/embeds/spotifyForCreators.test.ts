@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { spotifyForCreators as spotifyForCreatorsPlatform } from '../platforms/spotifyForCreators.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://creators.spotify.com/pod/profile/axiomwellness/embed/episodes/Setting-Intentions-e11vvkq',
     'episode',
@@ -51,7 +51,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://anchor.fm/turpentine-productions/embed', 'show', { show: 'turpentine-productions' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://creators.spotify.com/pod/PROFILE/axiomwellness/embed/episodes/Setting-Intentions-e11vvkq',
     'episode',
@@ -65,7 +65,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://www.anchor.fm/axiomwellness/embed', 'show', { show: 'axiomwellness' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://anchor.fm/embed',
   'https://anchor.fm/myshow',
   'https://anchor.fm/myshow/embed/episodes',
@@ -79,7 +79,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/myshow/embed/episodes/my-title-e123',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://podcasters.spotify.com/pod/show/angelo-irano/embed/episodes/Il-bias-dellancoraggio-e26o3s7/a-aa3s36i',
     'https://creators.spotify.com/pod/profile/angelo-irano/embed/episodes/Il-bias-dellancoraggio-e26o3s7',
@@ -110,7 +110,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://creators.spotify.com/pod/PROFILE/axiomwellness/embed/episodes/Setting-Intentions-e11vvkq',
     'https://creators.spotify.com/pod/profile/axiomwellness/embed/episodes/Setting-Intentions-e11vvkq',
@@ -122,19 +122,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('spotifyForCreators', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(spotifyForCreators, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(spotifyForCreators.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(spotifyForCreators, [value, expected], false)
   })
 
-  it('should build the player of an episode', () => {
+  it('should build the embed of an episode', () => {
     const value = {
       show: 'axiomwellness',
       episode: 'Setting-Intentions-e11vvkq',
@@ -145,7 +145,7 @@ describe('spotifyForCreators', () => {
     expect(spotifyForCreators.buildUrl('episode', value)).toBe(expected)
   })
 
-  it('should build the player from the values of a show page', () => {
+  it('should build the embed from the values of a show page', () => {
     const value = spotifyForCreatorsPlatform.pages.readUrl(
       'https://creators.spotify.com/pod/show/axiomwellness',
     )?.values
@@ -155,11 +155,11 @@ describe('spotifyForCreators', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(spotifyForCreators, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(spotifyForCreators, [value, expected], true)
     })
   })

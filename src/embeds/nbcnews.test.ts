@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { nbcnews } from './nbcnews.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.nbcnews.com/news/embedded-video/mmvo265959493641', 'video', { id: '265959493641' }],
   ['https://www.nbcnews.com/embedded-video/mmvo713265731534', 'video', { id: '713265731534' }],
   ['http://www.nbcnews.com/widget/video-embed/713265731534', 'video', { id: '713265731534' }],
@@ -29,7 +29,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.nbcnews.com/NEWS/EMBEDDED-VIDEO/MMVO265460805743', 'video', { id: '265460805743' }],
   ['https://www.today.com/TODAY/EMBEDDED-VIDEO/MMVO265460805743', 'video', { id: '265460805743' }],
   ['https://www.nbcnews.com/WIDGET/VIDEO-EMBED/265460805743', 'video', { id: '265460805743' }],
@@ -47,7 +47,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.nbcnews.com/news/embedded-video/265959493641',
   'https://www.nbcnews.com/news/embedded-video/xmmvo265959493641',
   'https://www.today.com/offsite/yard-pong-games-1244547139528abc',
@@ -59,7 +59,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.nbcnews.com.evil.test/news/embedded-video/mmvo265959493641',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.nbcnews.com/news/embedded-video/mmvo265959493641?autoplay=true',
     'https://www.nbcnews.com/news/embedded-video/mmvo265959493641',
@@ -82,7 +82,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.nbcnews.com/NEWS/EMBEDDED-VIDEO/MMVO265460805743',
     'https://www.nbcnews.com/news/embedded-video/mmvo265460805743',
@@ -98,24 +98,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('nbcnews', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(nbcnews, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(nbcnews.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(nbcnews, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(nbcnews, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(nbcnews, [value, expected], true)
     })
   })

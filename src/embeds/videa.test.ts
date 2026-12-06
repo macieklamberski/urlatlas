@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { videa } from './videa.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://videa.hu/player?v=SHLXcKsORfejnD1a', 'video', { id: 'SHLXcKsORfejnD1a' }],
   [
     'https://videa.hu/player?v=RJiqVlMkla4Ckqf3&start=120',
@@ -27,11 +27,11 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.videa.hu/player?v=RJiqVlMkla4Ckqf3', 'video', { id: 'RJiqVlMkla4Ckqf3' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://videa.hu/player?start=120',
   'https://videa.hu/player/?v=RJiqVlMkla4Ckqf3',
   'https://videa.hu/PLAYER?v=RJiqVlMkla4Ckqf3',
@@ -40,7 +40,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/player?v=RJiqVlMkla4Ckqf3',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://videa.hu/player?v=RJiqVlMkla4Ckqf3&start=120&autoplay=1&utm_source=feed',
     'https://videa.hu/player?v=RJiqVlMkla4Ckqf3&start=120',
@@ -55,29 +55,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.videa.hu/player?v=RJiqVlMkla4Ckqf3', 'https://videa.hu/player?v=RJiqVlMkla4Ckqf3'],
 ]
 
 describe('videa', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(videa, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(videa.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(videa, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(videa, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(videa, [value, expected], true)
     })
   })

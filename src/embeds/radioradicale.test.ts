@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { radioradicale } from './radioradicale.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.radioradicale.it/scheda/542812/iframe', 'recording', { id: '542812' }],
   [
     'https://www.radioradicale.it/scheda/638609/iframe?f=1&i=251937&p=0&s=120&t=600',
@@ -42,13 +42,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://radioradicale.it/scheda/761070/iframe', 'recording', { id: '761070' }],
   ['https://www.radioradicale.it/SCHEDA/542812/IFRAME', 'recording', { id: '542812' }],
   ['https://www.radioradicale.it/scheda/542812/iframe/', 'recording', { id: '542812' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.radioradicale.it/x/scheda/542812/iframe',
   'https://www.radioradicale.it/video/542812/iframe',
   'https://www.radioradicale.it/scheda/542812/iframe/extra',
@@ -56,7 +56,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/scheda/542812/iframe',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.radioradicale.it/scheda/523655/iframe?s=120&a=1&m=1&utm_source=feed',
     'https://www.radioradicale.it/scheda/523655/iframe?s=120',
@@ -79,7 +79,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://radioradicale.it/scheda/761070/iframe',
     'https://www.radioradicale.it/scheda/761070/iframe',
@@ -91,24 +91,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('radioradicale', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(radioradicale, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(radioradicale.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(radioradicale, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(radioradicale, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(radioradicale, [value, expected], true)
     })
   })

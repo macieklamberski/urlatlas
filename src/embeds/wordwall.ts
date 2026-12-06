@@ -7,7 +7,7 @@ import { hexRegex } from '../utils/urls.js'
 // `/embed/play/` from reading as one.
 const checks = { locale: isLocaleOrRegion, id: hexRegex }
 
-// The player is `/embed/{id}`, and a locale in front sets the language of its buttons. The older
+// The embed is `/embed/{id}`, and a locale in front sets the language of its buttons. The older
 // share code framed `/embed/play/{idStart}/{idEnd}/{check}`, where the first two numbers are the
 // activity and the third a check the server validates, so it plays only as written and serves no
 // locale. An id with a query glued on by an ampersand names the same activity. `templateId` picks
@@ -28,7 +28,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

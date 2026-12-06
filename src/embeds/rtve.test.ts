@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { rtve } from './rtve.js'
 
 const flvPlayerUrl =
   'http://www.rtve.es/swf/FLVPlayer.swf?nielsen=assetID::383526,title::Mediterraneo&file=http://www.rtve.es/resources/mp3/1/1/1232110176211.mp3&config=http://www.rtve.es/swf/data/rtve_config_audio_embed.xml'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.rtve.es/drmn/embed/video/2474214/', 'video', { id: '2474214' }],
   ['https://www.rtve.es/drmn/embed/audio/1925451/', 'audio', { id: '1925451' }],
   [
@@ -68,12 +68,12 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.rtve.es/drmn/embed/video/2474214', 'video', { id: '2474214' }],
   ['https://rtve.es/drmn/embed/video/2474214/', 'video', { id: '2474214' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.rtve.es/drmn/embed/photo/2474214',
   'https://www.rtve.es/drmn/embed/video/',
   'https://www.rtve.es/player/embed/video/2474214',
@@ -84,7 +84,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/drmn/embed/video/2474214',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.rtve.es/v/2474214/', 'https://www.rtve.es/drmn/embed/video/2474214/'],
   ['https://www.rtve.es/a/1925451/', 'https://www.rtve.es/drmn/embed/audio/1925451/'],
   [
@@ -106,7 +106,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [flvPlayerUrl, 'https://www.rtve.es/drmn/embed/audio/383526/'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://secure-embed.rtve.es/drmn/embed/video/5544716',
     'https://www.rtve.es/drmn/embed/video/5544716/',
@@ -114,24 +114,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('rtve', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(rtve, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(rtve.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(rtve, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(rtve, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(rtve, [value, expected], true)
     })
   })

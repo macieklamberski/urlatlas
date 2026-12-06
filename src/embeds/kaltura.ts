@@ -4,7 +4,7 @@ import { urlRows } from '../utils/rows.js'
 // The SaaS hosts serve every partner's player, and `cdnsecakmi` answers 302 to the same frame as
 // `cdnapisec`. The Canadian API host `api.ca.kaltura.com` serves its own partners only, so its
 // rows keep it.
-const playerHosts = {
+const embedHosts = {
   exact: ['kaltura.com', 'cdnapi.kaltura.com', 'cdnapisec.kaltura.com', 'cdnsecakmi.kaltura.com'],
 }
 
@@ -70,9 +70,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter or fragment its rows do not name.
+// An embed keeps no parameter or fragment its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   isFragmentKept: false,
   lenient: {

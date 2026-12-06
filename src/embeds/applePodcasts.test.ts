@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { applePodcasts as applePodcastsPlatform } from '../platforms/applePodcasts.js'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { applePodcasts } from './applePodcasts.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://embed.podcasts.apple.com/us/podcast/1200361736',
     'podcast',
@@ -33,7 +33,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://embed.podcasts.apple.com/us/Podcast/the-daily/id1200361736',
     'podcast',
@@ -46,12 +46,12 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://embed.podcasts.apple.com/us/toString/the-daily/id1200361736',
   'https://example.com/us/album/thriller/1440857781',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://podcasts.apple.com/us/podcast/the-daily/id1200361736?uo=4',
     'https://embed.podcasts.apple.com/us/podcast/1200361736',
@@ -70,7 +70,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.podcasts.apple.com/us/podcast/the-daily/ID1200361736',
     'https://embed.podcasts.apple.com/us/podcast/1200361736',
@@ -78,19 +78,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('applePodcasts', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(applePodcasts, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(applePodcasts.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(applePodcasts, [value, expected], false)
   })
 
-  it('should build the player from the values of a podcast page', () => {
+  it('should build the embed from the values of a podcast page', () => {
     const value = applePodcastsPlatform.pages.readUrl(
       'https://podcasts.apple.com/us/podcast/the-daily/id1200361736',
     )?.values
@@ -100,11 +100,11 @@ describe('applePodcasts', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(applePodcasts, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(applePodcasts, [value, expected], true)
     })
   })

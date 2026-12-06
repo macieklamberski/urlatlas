@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { wistia } from './wistia.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://fast.wistia.net/embed/iframe/2fg072pftb', 'media', { mediaId: '2fg072pftb' }],
   ['https://fast.wistia.net/embed/iframe/2FG072PFTB', 'media', { mediaId: '2FG072PFTB' }],
   [
@@ -50,11 +50,11 @@ const playerCases: Array<PlayerCase> = [
   ['https://fast.wistia.net/embed/playlists/aodt9etokc', 'playlist', { playlistId: 'aodt9etokc' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://fast.wistia.net/EMBED/IFRAME/2fg072pftb', 'media', { mediaId: '2fg072pftb' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://fast.wistia.com/embed/medias/2fg072pftb.json',
   'https://fast.wistia.net/embed/iframe/..%2Fx',
   'https://fast.wistia.net/embed/constructor/sapab9p6qd',
@@ -65,7 +65,7 @@ const refusedPlayerValues: Array<string> = [
   'https://fast.wistia.net.evil.test/embed/iframe/2fg072pftb',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://fast.wistia.net/embed/iframe/2fg072pftb?web_component=true&seo=false',
     'https://fast.wistia.net/embed/iframe/2fg072pftb',
@@ -89,19 +89,19 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('wistia', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(wistia, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(wistia.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(wistia, [value, expected], false)
   })
 
-  it('should build the player of a channel', () => {
+  it('should build the embed of a channel', () => {
     const value = { channelId: 'sapab9p6qd' }
     const expected = 'https://fast.wistia.net/embed/channel/sapab9p6qd'
 
@@ -109,7 +109,7 @@ describe('wistia', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(wistia, [value, key, params], true)
     })
   })

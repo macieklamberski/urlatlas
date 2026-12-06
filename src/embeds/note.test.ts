@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { note as notePlatform } from '../platforms/note.js'
 import { note } from './note.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://note.com/embed/notes/nf938ce640465', 'note', { note: 'nf938ce640465' }],
   ['https://note.mu/embed/notes/nf938ce640465', 'note', { note: 'nf938ce640465' }],
   [
@@ -25,12 +25,12 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://note.com/Embed/Notes/nf938ce640465', 'note', { note: 'nf938ce640465' }],
   ['https://note.com/embed/notes/nf938ce640465/', 'note', { note: 'nf938ce640465' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://note.com/',
   'https://note.com/katayuma',
   'https://note.com/n/nf938ce640465',
@@ -38,30 +38,30 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/katayuma/n/nf938ce640465',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://note.com/katayuma/n/nf938ce640465', 'https://note.com/embed/notes/nf938ce640465'],
   ['https://note.mu/embed/notes/nf938ce640465', 'https://note.com/embed/notes/nf938ce640465'],
   ['https://biz.note.com/n/n449782c9c270', 'https://note.com/embed/notes/n449782c9c270'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://note.com/Embed/Notes/nf938ce640465/', 'https://note.com/embed/notes/nf938ce640465'],
 ]
 
 describe('note', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(note, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(note.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(note, [value, expected], false)
   })
 
-  it('should build the player from the values of a note page', () => {
+  it('should build the embed from the values of a note page', () => {
     const value = notePlatform.pages.readUrl('https://note.com/katayuma/n/nf938ce640465')?.values
     const expected = 'https://note.com/embed/notes/nf938ce640465'
 
@@ -69,11 +69,11 @@ describe('note', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(note, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(note, [value, expected], true)
     })
   })

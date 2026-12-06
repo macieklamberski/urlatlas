@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { oneTwoThreeFormBuilder } from './123formbuilder.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://form.123formbuilder.com/5013627', 'form', { id: '5013627' }],
   [
     'https://www.123formbuilder.com/my-contact-form-4733692.html',
@@ -37,7 +37,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://form.123formbuilder.com/5013627/', 'form', { id: '5013627' }],
   [
     'https://www.123formbuilder.com/MY-CONTACT-FORM-4733692.HTML',
@@ -46,7 +46,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://form.123formbuilder.com/notaform',
   'https://form.123formbuilder.com/x/5013627',
   'https://form.123formbuilder.com/5013627/extra',
@@ -59,7 +59,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/5013627.js',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://form.123formbuilder.com/5013627?utm_source=post&hasEmbedFormStyle=1',
     'https://form.123formbuilder.com/5013627',
@@ -80,7 +80,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://form.123formbuilder.com/5013627/', 'https://form.123formbuilder.com/5013627'],
   [
     'https://www.123formbuilder.com/MY-CONTACT-FORM-4733692.HTML',
@@ -89,24 +89,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('oneTwoThreeFormBuilder', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(oneTwoThreeFormBuilder, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(oneTwoThreeFormBuilder.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(oneTwoThreeFormBuilder, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(oneTwoThreeFormBuilder, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(oneTwoThreeFormBuilder, [value, expected], true)
     })
   })

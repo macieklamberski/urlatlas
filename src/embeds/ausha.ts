@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The v3 player and the v2 widget take the same ids.
-const playerHosts = { exact: ['player.ausha.co', 'widget.ausha.co'] }
+const embedHosts = { exact: ['player.ausha.co', 'widget.ausha.co'] }
 
 // The widget names its version 2 in `v`, and the player plays an id of either.
 const checks = { version: digitsRegex }
@@ -35,9 +35,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
 }

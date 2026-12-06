@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
 // The loader script serves on api.podcache.net under the player's own path.
-const playerHosts = { exact: ['redcircle.com', 'api.podcache.net'] }
+const embedHosts = { exact: ['redcircle.com', 'api.podcache.net'] }
 
 // A player names its show and episode by uuid: `/ep/latest` renders an empty player.
 const checks = { showUuid: uuidRegex, episodeUuid: uuidRegex }
@@ -31,9 +31,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },

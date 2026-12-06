@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { jwplayer } from './jwplayer.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html',
     'media',
@@ -53,7 +53,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://jwpsrv.com/feed/7kakZqpT.rss', 'media', { mediaId: '7kakZqpT' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://cdn.jwplayer.com/PLAYERS/pMReMeXT-U4CTA3JQ.HTML',
     'media',
@@ -61,7 +61,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://cdn.jwplayer.com/players',
   'https://cdn.jwplayer.com/v2/media/pMReMeXT/poster.jpg',
   'https://cdn.jwplayer.com/thumbs/H4mbSOk5-720.jpg',
@@ -71,7 +71,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/players/H4GXr873-abc12345.html',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://content.jwplatform.com/players/pMReMeXT-U4CTA3JQ.html',
     'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html',
@@ -100,19 +100,19 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('jwplayer', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(jwplayer, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(jwplayer.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(jwplayer, [value, expected], false)
   })
 
-  it('should build the player of a media in its saved player', () => {
+  it('should build the embed of a media in its saved player', () => {
     const value = {
       mediaId: 'pMReMeXT',
       playerId: 'U4CTA3JQ',
@@ -122,7 +122,7 @@ describe('jwplayer', () => {
     expect(jwplayer.buildUrl('media', value)).toBe(expected)
   })
 
-  it('should build the player of a media in the default player', () => {
+  it('should build the embed of a media in the default player', () => {
     const value = { mediaId: 'pMReMeXT' }
     const expected = 'https://cdn.jwplayer.com/players/pMReMeXT.html'
 
@@ -130,7 +130,7 @@ describe('jwplayer', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(jwplayer, [value, key, params], true)
     })
   })

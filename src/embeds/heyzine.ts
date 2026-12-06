@@ -42,7 +42,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter and no fragment its rows do not name.
+// An embed keeps no parameter and no fragment its rows do not name.
 const embedOptions = {
   hosts: customHosts,
   isQueryKept: false,

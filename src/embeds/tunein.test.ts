@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { tunein } from './tunein.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://tunein.com/embed/player/s285269/', 'player', { guideId: 's285269' }],
   ['https://tunein.com/embed/player/p894940/', 'player', { guideId: 'p894940' }],
   ['https://tunein.com/embed/player/t102877112/', 'player', { guideId: 't102877112' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://tunein.com/embed/player/s285269', 'player', { guideId: 's285269' }],
   ['https://tunein.com/EMBED/PLAYER/s285269/', 'player', { guideId: 's285269' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://tunein.com/radio/s285269/',
   'https://tunein.com/embed/follow/p950157/?wmode=opaque',
   'https://tunein.com/foo/player/s285269/',
@@ -25,7 +25,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/player/s285269/',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://tunein.com/embed/player/s285269/', 'https://tunein.com/embed/player/s285269/'],
   [
     'https://tunein.com/embed/player/s285269/?autoplay=true',
@@ -33,29 +33,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://tunein.com/EMBED/PLAYER/s285269', 'https://tunein.com/embed/player/s285269/'],
 ]
 
 describe('tunein', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tunein, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(tunein.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tunein, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(tunein, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(tunein, [value, expected], true)
     })
   })

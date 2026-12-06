@@ -5,9 +5,9 @@ import { dotlessRegex } from '../utils/urls.js'
 // The host serves files too, and no sandbox slug holds a dot.
 const checks = { id: dotlessRegex }
 
-// `/embed/{id}` is the player of a sandbox, and `/s/{id}` its page. A DevBox-era sandbox or devbox
+// `/embed/{id}` is the embed of a sandbox, and `/s/{id}` its page. A DevBox-era sandbox or devbox
 // plays on its page `/p/{kind}/{id}` with `embed=1`, which its `/embed/{id}` answers 307 onto. The
-// player answers 301 from www and serves a trailing slash. `module` and `file` name the file the
+// embed answers 301 from www and serves a trailing slash. `module` and `file` name the file the
 // editor opens on.
 const embeds = urlRows([
   {
@@ -22,7 +22,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

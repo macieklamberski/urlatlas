@@ -15,7 +15,7 @@ const embeds = urlRows([
 ])
 
 // A chart and an explorer pick their view from the whole query, and an explorer names its own
-// controls there, as `Metric` or `Interval`, so a player keeps every parameter. It keeps no
+// controls there, as `Metric` or `Interval`, so an embed keeps every parameter. It keeps no
 // fragment.
 const embedOptions = {
   checks,

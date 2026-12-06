@@ -154,9 +154,9 @@ const pages = urlRows([
 // An Invidious or Piped instance runs on any host, which opens on its software's name.
 const frontendHostRegex = /^(?:invidious|piped)\..+$/
 
-// The hosts that serve the player routes: YouTube's own and its privacy-enhanced host, and the
+// The hosts that serve the embed routes: YouTube's own and its privacy-enhanced host, and the
 // Invidious and Piped instances, which serve YouTube's routes for the same video IDs.
-const playerHosts = {
+const embedHosts = {
   exact: [
     'youtube.com',
     'www.youtube.com',
@@ -174,7 +174,7 @@ const playerHosts = {
 
 // A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens. A
 // Flash playlist ID is a PL list without its prefix, and ends at the `&` that glues on options.
-const playerChecks = {
+const embedChecks = {
   videoId: /^[\w-]{11}$/,
   channelId: channelIdRegex,
   list: wordOrHyphenRegex,
@@ -268,11 +268,11 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
+// An embed keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
 // as `&amp;` or `&#038;`, once or twice, and every spelling reads as `&`.
 const embedOptions = {
-  hosts: playerHosts,
-  checks: playerChecks,
+  hosts: embedHosts,
+  checks: embedChecks,
   isFragmentKept: false,
   isQueryKept: false,
   lenient: {

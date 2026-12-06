@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { airtable } from './airtable.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
     'view',
@@ -18,7 +18,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://airtable.com/shrIBFxXbBGxNv8at', 'view', { shareId: 'shrIBFxXbBGxNv8at' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
     'view',
@@ -27,7 +27,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://airtable.com/embed/shrIBFxXbBGxNv8at/', 'view', { shareId: 'shrIBFxXbBGxNv8at' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://airtable.com/embed/appNrensvKp1phKGL/pag2pXXhhCSeiIsNS',
   'https://airtable.com/embed/APPpn49lnv0PpxG1q/shrXmb9QweRXyZEx5',
   'https://airtable.com/embed/tblintCULGzj4AyEW/shrMnUTYyzmsdX8JT',
@@ -41,7 +41,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://airtable.com/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
     'https://airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
@@ -57,7 +57,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.airtable.com/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT/',
     'https://airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
@@ -65,24 +65,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('airtable', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(airtable, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(airtable.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(airtable, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(airtable, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(airtable, [value, expected], true)
     })
   })

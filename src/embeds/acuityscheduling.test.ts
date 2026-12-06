@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { acuityscheduling } from './acuityscheduling.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://app.acuityscheduling.com/schedule.php?owner=14276092',
     'scheduler',
@@ -51,7 +51,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.acuityscheduling.com/schedule.php?owner=12572531',
     'scheduler',
@@ -59,7 +59,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://app.acuityscheduling.com/schedule.php?appointmentType=28566466',
   'https://app.acuityscheduling.com/catalog.php?owner=14276092',
   'https://embed.acuityscheduling.com/schedule.php?owner=14276092',
@@ -69,7 +69,7 @@ const refusedPlayerValues: Array<string> = [
   'https://app.acuityscheduling.com.evil.test/schedule.php?owner=14276092',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://app.acuityscheduling.com/schedule.php?owner=13184170&appointmentType=54171635&source=website&ref=embedded_csp&utm_source=post',
     'https://app.acuityscheduling.com/schedule.php?owner=13184170&appointmentType=54171635',
@@ -92,7 +92,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.acuityscheduling.com/schedule.php?owner=12493437&location=Studio',
     'https://app.acuityscheduling.com/schedule.php?owner=12493437&location=Studio',
@@ -100,24 +100,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('acuityscheduling', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(acuityscheduling, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(acuityscheduling.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(acuityscheduling, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(acuityscheduling, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(acuityscheduling, [value, expected], true)
     })
   })

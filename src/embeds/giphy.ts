@@ -5,9 +5,9 @@ import { alphanumericRegex } from '../utils/urls.js'
 // A GIF ID holds letters and digits, which is where a page's title slug ends.
 const checks = { id: alphanumericRegex }
 
-// The embed route is the player, and the GIF's page refuses framing. The page, with or without its
+// The embed route frames, and the GIF's page refuses framing. The page, with or without its
 // title slug, the Twitter card frame and the file on a media host name the same GIF. A file URL the
-// API hands out puts a `v1.{cid}` segment before the ID. The player answers 308 from a trailing
+// API hands out puts a `v1.{cid}` segment before the ID. The embed answers 308 from a trailing
 // slash and 404 to its route word in capitals.
 const embeds = urlRows([
   {
@@ -24,7 +24,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

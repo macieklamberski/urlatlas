@@ -2,8 +2,8 @@ import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
-// `tenor.co` serves the same player and answers 301 from its GIF pages onto `tenor.com`.
-// `media.tenor.com` serves the GIF's files and no player.
+// `tenor.co` serves the same embed and answers 301 from its GIF pages onto `tenor.com`.
+// `media.tenor.com` serves the GIF's files and no embed.
 const embedHosts = { exact: ['tenor.com', 'tenor.co'] }
 
 const checks = { language: isLocaleOrRegion }
@@ -25,7 +25,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: embedHosts,
   checks,

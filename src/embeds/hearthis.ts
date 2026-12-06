@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // The player serves on app.hearthis.at and on the site's hosts.
-const playerHosts = { exact: ['hearthis.at', 'www.hearthis.at', 'app.hearthis.at'] }
+const embedHosts = { exact: ['hearthis.at', 'www.hearthis.at', 'app.hearthis.at'] }
 
 // A segment behind a track's id only colours the player. A set's id is `{set}-{user}` on a carrier
 // and the bare set id in the embed dialog, and both play the same set. The player answers the
@@ -20,9 +20,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },
 }

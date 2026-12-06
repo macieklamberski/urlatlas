@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectRead } from '../platforms/cases.js'
 import { umap } from './umap.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://umap.openstreetmap.fr/fr/map/maison-des-associations_203723',
     'map',
@@ -75,7 +75,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://example.org/fr/map/maison_mairie',
   'https://example.org/m/map/maison_203723',
   'https://example.org/blog/map/maison_203723',
@@ -83,7 +83,7 @@ const refusedPlayerValues: Array<string> = [
   'https://umap.openstreetmap.fr/fr/map/maison_203723/extra',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://umap.openstreetmap.fr/en/map/demo-map_1?scaleControl=true&miniMap=false&scrollWheelZoom=true&onLoadPanel=none&captionBar=false#14/-37.7989/145.0003',
     'https://umap.openstreetmap.fr/en/map/demo-map_1#14/-37.7989/145.0003',
@@ -101,15 +101,15 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 describe('umap', () => {
   const options = { isAnyHost: true }
 
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(umap, [value, key, params], false, options)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(umap.readUrl(value, options)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should build %s as its player', (value, expected) => {
+  it.each(embedMainUrlCases)('should build %s as its embed', (value, expected) => {
     const read = umap.readUrl(value, options)
 
     expect(read && umap.buildUrl(read.key, read.values)).toBe(expected)

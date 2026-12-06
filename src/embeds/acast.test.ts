@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { acast as acastPlatform } from '../platforms/acast.js'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { acast } from './acast.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://embed.acast.com/my-show', 'show', { slug: 'my-show' }],
   ['https://embed.acast.com/$/my-show', 'show', { slug: 'my-show' }],
   ['https://player.acast.com/my-show', 'show', { slug: 'my-show' }],
@@ -30,14 +30,14 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://embed.acast.com/$',
   'https://embed.acast.com/my-show/some-episode/extra',
   'https://shows.acast.com/my-show',
   'https://example.com/my-show',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.acast.com/$/my-show/some-episode',
     'https://embed.acast.com/my-show/some-episode',
@@ -50,19 +50,19 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('acast', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(acast, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(acast.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(acast, [value, expected], false)
   })
 
-  it('should build the player of an episode', () => {
+  it('should build the embed of an episode', () => {
     const value = {
       slug: 'my-show',
       episode: 'some-episode',
@@ -72,7 +72,7 @@ describe('acast', () => {
     expect(acast.buildUrl('episode', value)).toBe(expected)
   })
 
-  it('should build the player of a show', () => {
+  it('should build the embed of a show', () => {
     const value = { slug: 'my-show' }
     const expected = 'https://embed.acast.com/my-show'
 
@@ -89,7 +89,7 @@ describe('acast', () => {
     expect(acast.buildUrl('episode', value)).toBe(expected)
   })
 
-  it('should build the player from the values of a page', () => {
+  it('should build the embed from the values of a page', () => {
     const value = acastPlatform.pages.readUrl('https://shows.acast.com/my-show')?.values
     const expected = 'https://embed.acast.com/my-show'
 

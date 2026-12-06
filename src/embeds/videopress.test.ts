@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { videopress } from './videopress.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://video.wordpress.com/embed/gRb7trlt', 'video', { guid: 'gRb7trlt' }],
   [
     'https://videopress.com/embed/gRb7trlt',
@@ -30,7 +30,7 @@ const playerCases: Array<PlayerCase> = [
   ['http://v.wordpress.com/hrPKeL5t', 'video', { guid: 'hrPKeL5t' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.videopress.com/embed/gRb7trlt',
     'video',
@@ -40,7 +40,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://video.wordpress.com/EMBED/gRb7trlt', 'video', { guid: 'gRb7trlt' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://videopress.com/pricing/FLEAXUMB',
   'https://example.wordpress.com/2024/01/01/embed/FLEAXUMB/embed/',
   'https://evil.test/embed/FLEAXUMB',
@@ -54,7 +54,7 @@ const refusedPlayerValues: Array<string> = [
   'http://v0.wordpress.com/hrPKeL5t',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://video.wordpress.com/embed/FLEAXUMB?cover=1&preloadContent=metadata&useAverageColor=1&hd=0',
     'https://video.wordpress.com/embed/FLEAXUMB',
@@ -75,25 +75,25 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['http://v.wordpress.com/hrPKeL5t', 'https://video.wordpress.com/embed/hrPKeL5t'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.videopress.com/embed/gRb7trlt', 'https://video.wordpress.com/embed/gRb7trlt'],
   ['https://video.wordpress.com/EMBED/gRb7trlt/', 'https://video.wordpress.com/embed/gRb7trlt'],
 ]
 
 describe('videopress', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(videopress, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(videopress.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(videopress, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = { guid: 'gRb7trlt' }
     const expected = 'https://video.wordpress.com/embed/gRb7trlt'
 
@@ -101,11 +101,11 @@ describe('videopress', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(videopress, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(videopress, [value, expected], true)
     })
   })

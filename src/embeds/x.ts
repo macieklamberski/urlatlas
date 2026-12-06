@@ -9,7 +9,7 @@ const embedHosts = { exact: ['x.com', 'twitter.com', 'mobile.twitter.com'] }
 // `v1`.
 const checks = { id: digitsRegex, handle: wordRegex, version: versionRegex }
 
-// The player is platform.twitter.com, which platform.x.com answers 302 to. A status page under any
+// The embed is platform.twitter.com, which platform.x.com answers 302 to. A status page under any
 // handle, or under none, names the same post, and the 2015 to 2017 video and card frames do too:
 // they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
 // a photo or video view behind it, as `/photo/1`, to the post.
@@ -34,7 +34,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   hosts: embedHosts,
   checks,

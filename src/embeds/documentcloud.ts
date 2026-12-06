@@ -17,7 +17,7 @@ const checks = {
 
 // The embed host renders every route as an embed. The old viewer's `.html` path redirects to it,
 // and the old snippet's `DV.load` script and the document's page name the same document. A page or
-// a note of a document has a player of its own, and the old host wrote a note as `.html` behind
+// a note of a document has an embed of its own, and the old host wrote a note as `.html` behind
 // the document. The viewer opens on the page its fragment names, `#document/p{n}`, and on the note
 // behind it, `/a{n}`. The retired `beta.` host serves the same document.
 const embeds = urlRows([
@@ -62,7 +62,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

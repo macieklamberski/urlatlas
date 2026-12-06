@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // zen.ai answers 301 for every path onto zencastr.com, and `www` on both onto the apex.
-const playerHosts = { exact: ['zencastr.com', 'zen.ai'] }
+const embedHosts = { exact: ['zencastr.com', 'zen.ai'] }
 
 // The episode page `/z/{episodeId}` names the same episode as the player.
 const embeds = urlRows([
@@ -13,9 +13,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }

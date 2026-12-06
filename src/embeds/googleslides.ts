@@ -12,7 +12,7 @@ const legacyQuery = '{&slide}'
 
 // `/presentation/d/e/{publishedId}` names a deck published to the web and `/presentation/d/{id}`
 // names it by its Drive file id. Each frames on `/embed`, and `/pub` refuses framing with
-// `x-frame-options: SAMEORIGIN`. `/pubembed` serves the same player, and the deck's other pages
+// `x-frame-options: SAMEORIGIN`. `/pubembed` serves the same embed, and the deck's other pages
 // name the same deck. The legacy `/presentation/embed?id={id}` answers 301 onto
 // `/presentation/d/{id}/embed`. A Workspace prefix, `/a/{workspace}/`, and an account index,
 // `/u/{account}/`, only pick the sign-in and serve the same deck. A share link writes the slide it
@@ -119,7 +119,7 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
   checks,
   isQueryKept: false,

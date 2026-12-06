@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { tiktok } from './tiktok.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://www.tiktok.com/player/v1/7633882165272513815', 'video', { id: '7633882165272513815' }],
   [
     'https://tiktok.com/embed/v2/7636550859958045972',
@@ -39,7 +39,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.tiktok.com/embed/v2/7636550859958045972/',
     'video',
@@ -52,7 +52,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.tiktok.com/',
   'https://www.tiktok.com/EMBED/V2/7636550859958045972',
   'https://www.tiktok.com/embed/v2/latest',
@@ -66,7 +66,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/v2/7520573541146692886',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://tiktok.com/@talis.library/photo/7652474036739427606?is_from_webapp=1',
     'https://www.tiktok.com/player/v1/7652474036739427606',
@@ -82,7 +82,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://www.tiktok.com/embed/@pm.yamaha', 'https://www.tiktok.com/embed/@pm.yamaha'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.tiktok.com/embed/v2/7481819442272374018?lang=es-ES&amp;referrer=https%3A%2F%2Fexample.com&amp;embedFrom=oembed',
     'https://www.tiktok.com/player/v1/7481819442272374018?lang=es-ES',
@@ -102,24 +102,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('tiktok', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tiktok, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(tiktok.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tiktok, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(tiktok, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(tiktok, [value, expected], true)
     })
   })

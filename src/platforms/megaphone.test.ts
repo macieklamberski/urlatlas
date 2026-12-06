@@ -43,7 +43,7 @@ const refusedPageValues: Array<string> = [
 
 describe('megaphone', () => {
   describe('hosts', () => {
-    it('should list the feed host and the two player hosts', () => {
+    it('should list the feed host and the two embed hosts', () => {
       const expected = {
         exact: ['feeds.megaphone.fm', 'playlist.megaphone.fm', 'player.megaphone.fm'],
       }

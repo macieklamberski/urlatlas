@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { abcotv } from './abcotv.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://abc7.com/video/embed?pid=5740386',
     'video',
@@ -31,7 +31,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://abc7ny.com/video/embed/?pid=5740386',
     'video',
@@ -54,7 +54,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://abc7.com/video/embed/',
   'https://abc7.com/archive/video/embed/?pid=5740386',
   'https://abc7.com/video/embed/clip/?pid=5740386',
@@ -63,7 +63,7 @@ const refusedPlayerValues: Array<string> = [
   'https://abc7.com.evil.test/video/embed/?pid=5740386',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://abc7.com/video/embed?pid=5740386', 'https://abc7.com/video/embed?pid=5740386'],
   [
     'https://abc11.com/video/embed?pid=10066461&autoplay=true&utm_source=feed',
@@ -73,31 +73,31 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://abc11.com/videoClip/10066461', 'https://abc11.com/video/embed?pid=10066461'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://abc7news.com/video/embed/?pid=5860677', 'https://abc7news.com/video/embed?pid=5860677'],
   ['https://www.abc7.com/video/embed/?pid=5740386', 'https://abc7.com/video/embed?pid=5740386'],
   ['https://6abc.com/videoClip/4708646/', 'https://6abc.com/video/embed?pid=4708646'],
 ]
 
 describe('abcotv', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(abcotv, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(abcotv.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(abcotv, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(abcotv, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(abcotv, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { deezer } from './deezer.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://widget.deezer.com/widget/dark/track/3135556', 'track', { id: '3135556' }],
   ['https://widget.deezer.com/widget/light/album/75337', 'album', { theme: 'light', id: '75337' }],
   ['https://widget.deezer.com/widget/dark/playlist/57888101', 'playlist', { id: '57888101' }],
@@ -27,13 +27,13 @@ const playerCases: Array<PlayerCase> = [
   ['https://www.deezer.com/embed/player?pid=57888101', 'playlist', { id: '57888101' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://widget.deezer.com/widget/dark/track/3135556/', 'track', { id: '3135556' }],
   ['https://widget.deezer.com/widget/dark/Playlist/57888101', 'playlist', { id: '57888101' }],
   ['https://deezer.com/plugins/player?type=album&id=75337', 'album', { id: '75337' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.deezer.com/fr/the-beatles',
   'https://www.deezer.com/fr/album/75337',
   'https://link.deezer.com/s/33aBcDeF',
@@ -47,7 +47,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/widget/dark/track/3135556',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://widget.deezer.com/widget/auto/album/75337',
     'https://widget.deezer.com/widget/dark/album/75337',
@@ -78,7 +78,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://widget.deezer.com/widget/dark/Playlist/57888101',
     'https://widget.deezer.com/widget/dark/playlist/57888101',
@@ -90,24 +90,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('deezer', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(deezer, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(deezer.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(deezer, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(deezer, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(deezer, [value, expected], true)
     })
   })

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { traileraddict } from './traileraddict.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://traileraddict.com/iframe.php?id=20301', 'video', { id: '20301' }],
   ['https://traileraddict.com/emd/13259', 'video', { id: '13259' }],
   ['https://traileraddict.com/emb/15437', 'video', { id: '15437' }],
@@ -18,14 +18,14 @@ const playerCases: Array<PlayerCase> = [
   ['https://v.traileraddict.com/119230a', 'video', { id: '119230a' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['http://www.traileraddict.com/emd/13259', 'video', { id: '13259' }],
   ['https://www.traileraddict.com/iframe.php?id=13259', 'video', { id: '13259' }],
   ['https://traileraddict.com/IFRAME.PHP?id=13259', 'video', { id: '13259' }],
   ['https://traileraddict.com/EMD/13259', 'video', { id: '13259' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://traileraddict.com/iframe.php',
   'https://traileraddict.com/emx/13259',
   'https://traileraddict.com/emd/',
@@ -37,7 +37,7 @@ const refusedPlayerValues: Array<string> = [
   'https://traileraddict.com.evil.test/emd/20301',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://traileraddict.com/iframe.php?id=11188&autoplay=1&utm_source=feed',
     'https://traileraddict.com/iframe.php?id=11188',
@@ -53,7 +53,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://v.traileraddict.com/104947#t=5', 'https://traileraddict.com/iframe.php?id=104947'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://www.traileraddict.com/emd/13259', 'https://traileraddict.com/iframe.php?id=13259'],
   [
     'https://traileraddict.com/IFRAME.PHP?id=13259',
@@ -63,24 +63,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('traileraddict', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(traileraddict, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(traileraddict.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(traileraddict, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(traileraddict, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(traileraddict, [value, expected], true)
     })
   })

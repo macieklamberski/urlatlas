@@ -3,7 +3,7 @@ import { urlRows } from '../utils/rows.js'
 
 // `3cat.cat` serves the players since the 3Cat rebrand. `ccma.cat` and `tv3.cat` answer 301 from
 // every player and page route onto it, with the same id.
-const playerHosts = { exact: ['3cat.cat', 'ccma.cat', 'tv3.cat'] }
+const embedHosts = { exact: ['3cat.cat', 'ccma.cat', 'tv3.cat'] }
 
 // The player answers 308 onto its trailing slash. The frame from before the rebrand, its Super3
 // spelling, which answers 301 onto the `sx3` skin, and a video's page on each host name the same
@@ -30,9 +30,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }

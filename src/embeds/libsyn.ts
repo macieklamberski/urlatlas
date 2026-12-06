@@ -4,7 +4,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 // `html5-player.libsyn.com` served the player before `play.libsyn.com`, and answers 500 for older
 // episodes today.
-const playerHosts = { exact: ['play.libsyn.com', 'html5-player.libsyn.com'] }
+const embedHosts = { exact: ['play.libsyn.com', 'html5-player.libsyn.com'] }
 
 const checks = { id: digitsRegex }
 
@@ -39,9 +39,9 @@ const embeds = urlRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// An embed keeps no parameter its rows do not name.
 const embedOptions = {
-  hosts: playerHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { trailingSlash: true },

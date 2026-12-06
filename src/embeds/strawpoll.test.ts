@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { strawpoll } from './strawpoll.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://strawpoll.com/embed/e7ZJaM1BPg3', 'poll', { pollId: 'e7ZJaM1BPg3' }],
   ['https://strawpoll.com/embed/polls/XOgONJpzrn3', 'poll', { pollId: 'XOgONJpzrn3' }],
   ['https://strawpoll.com/e7ZJaM1BPg3', 'poll', { pollId: 'e7ZJaM1BPg3' }],
   ['https://strawpoll.com/embed/zzzzzzzzzzz', 'poll', { pollId: 'zzzzzzzzzzz' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://strawpoll.com/embed/e7ZJaM1BPg3/', 'poll', { pollId: 'e7ZJaM1BPg3' }],
   ['https://www.strawpoll.com/embed/e7ZJaM1BPg3', 'poll', { pollId: 'e7ZJaM1BPg3' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://strawpoll.com/EMBED/e7ZJaM1BPg3',
   'https://strawpoll.com/x/embed/e7ZJaM1BPg3',
   'https://strawpoll.com/embed/e7ZJaM1BPg3/results',
@@ -24,7 +24,7 @@ const refusedPlayerValues: Array<string> = [
   'https://strawpoll.com.evil.test/embed/e7ZJaM1BPg3',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://strawpoll.com/embed/polls/1Mnwv2Kwjy7', 'https://strawpoll.com/embed/1Mnwv2Kwjy7'],
   ['https://strawpoll.com/e7ZJaM1BPg3', 'https://strawpoll.com/embed/e7ZJaM1BPg3'],
   [
@@ -33,29 +33,29 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.strawpoll.com/embed/polls/XOgONJpzrn3/', 'https://strawpoll.com/embed/XOgONJpzrn3'],
 ]
 
 describe('strawpoll', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(strawpoll, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(strawpoll.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(strawpoll, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(strawpoll, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(strawpoll, [value, expected], true)
     })
   })

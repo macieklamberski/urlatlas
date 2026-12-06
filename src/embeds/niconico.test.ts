@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { niconico } from './niconico.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://embed.nicovideo.jp/watch/sm9', 'video', { videoId: 'sm9' }],
   ['https://embed.nicovideo.jp/watch/sm9?from=30', 'video', { videoId: 'sm9', from: '30' }],
   [
@@ -31,7 +31,7 @@ const playerCases: Array<PlayerCase> = [
   ['https://embed.nicovideo.jp/watch/lv346883570', 'program', { programId: 'lv346883570' }],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.nicovideo.jp/watch/sm9',
     'video',
@@ -41,7 +41,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://embed.nicovideo.jp/watch/sm9/', 'video', { videoId: 'sm9' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://ext.nicovideo.jp/thumb_watch/',
   'https://ext.seiga.nicovideo.jp/thumb/im4572423',
   'https://ext.manga.nicovideo.jp/thumb/mg316785',
@@ -52,7 +52,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/thumb/sm12692698',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://nicovideo.jp/watch/sm28553330', 'https://embed.nicovideo.jp/watch/sm28553330'],
   [
     'http://embed.nicovideo.jp/watch/sm28553330?oldScript=1&referer=http%3A%2F%2Fblog.livedoor.jp%2F&from=0',
@@ -62,43 +62,43 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://live.nicovideo.jp/watch/lv346883570', 'https://live.nicovideo.jp/embed/lv346883570'],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://embed.nicovideo.jp/Watch/sm9/', 'https://embed.nicovideo.jp/watch/sm9'],
   ['https://www.nicovideo.jp/watch/lv346883570', 'https://live.nicovideo.jp/embed/lv346883570'],
 ]
 
 describe('niconico', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(niconico, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(niconico.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(niconico, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = { videoId: 'sm9' }
     const expected = 'https://embed.nicovideo.jp/watch/sm9'
 
     expect(niconico.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should return undefined for the broadcast player of a video id', () => {
+  it('should return undefined for the broadcast embed of a video id', () => {
     const value = { programId: 'sm9' }
 
     expect(niconico.buildUrl('program', value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(niconico, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(niconico, [value, expected], true)
     })
   })

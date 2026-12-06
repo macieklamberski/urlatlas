@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { audioboom } from './audioboom.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://embeds.audioboom.com/posts/8388499/embed/v4', 'post', { postId: '8388499' }],
   [
     'https://embeds.audioboom.com/posts/6479208-eddie-jones-england-s-forward-power/embed/v4',
@@ -84,11 +84,11 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://embeds.audioboom.com/posts/8388499/embed/v4/', 'post', { postId: '8388499' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://embeds.audioboom.com/posts/joyous-jingles/embed',
   'http://audioboo.fm/boos/10535-test-for-hawai-i-arts-workshop.mp3',
   'https://audioboom.com/channels/news',
@@ -98,7 +98,7 @@ const refusedPlayerValues: Array<string> = [
   'https://example.com/posts/8388499/embed/v4',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embeds.audioboom.com/posts/6479208-eddie-jones-england-s-forward-power/embed/v4',
     'https://embeds.audioboom.com/posts/6479208/embed/v4',
@@ -121,7 +121,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embeds.audioboom.com/posts/8388499/embed/v4/',
     'https://embeds.audioboom.com/posts/8388499/embed/v4',
@@ -129,24 +129,24 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('audioboom', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(audioboom, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(audioboom.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(audioboom, [value, expected], false)
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(audioboom, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(audioboom, [value, expected], true)
     })
   })

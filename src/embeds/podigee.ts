@@ -5,7 +5,7 @@ import { urlRows } from '../utils/rows.js'
 // A show's `/embed` and an episode's `/{episode}/embed` answer 302 to the player, and under `http`
 // a 301 to `https` first. Podigee resolves an episode by the number its slug opens with. The embed
 // code writes `?context=external`, and a private show's `token`, which the player's configuration
-// URL carries on. A player keeps no other parameter. An episode's page, `/{episode}`, names the
+// URL carries on. An embed keeps no other parameter. An episode's page, `/{episode}`, names the
 // same episode. The show's fixed `/embed` reads before it.
 const embeds = urlRows([
   {

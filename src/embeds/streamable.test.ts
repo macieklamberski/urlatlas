@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { streamable } from './streamable.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   ['https://streamable.com/e/qun2ij', 'video', { id: 'qun2ij' }],
   ['https://streamable.com/e/qun2ij?t=12&loop=0', 'video', { id: 'qun2ij', t: '12', loop: '0' }],
   ['https://streamable.com/o/qun2ij', 'video', { id: 'qun2ij' }],
@@ -27,13 +27,13 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.streamable.com/e/qun2ij', 'video', { id: 'qun2ij' }],
   ['https://streamable.com/E/qun2ij', 'video', { id: 'qun2ij' }],
   ['https://streamable.com/e/qun2ij/', 'video', { id: 'qun2ij' }],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://streamable.com/',
   'https://streamable.com/x/e/qun2ij',
   'https://streamable.com/e/qun2ij/extra',
@@ -48,7 +48,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.mlb.com/rockies/fans/video/daniel-bard-in-play-out-s-to-will-smith',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://streamable.com/e/qun2ij?t=12&utm_source=feed', 'https://streamable.com/e/qun2ij?t=12'],
   ['https://streamable.com/e/wata?autoplay=1&logo=0&hd=1', 'https://streamable.com/e/wata'],
   ['https://streamable.com/o/0qn9bq#?secret=Rc7Ozk2Zaa', 'https://streamable.com/e/0qn9bq'],
@@ -69,33 +69,33 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.streamable.com/e/3qufhz', 'https://streamable.com/e/3qufhz'],
   ['https://streamable.com/E/qun2ij', 'https://streamable.com/e/qun2ij'],
   ['https://streamable.com/e/qun2ij/', 'https://streamable.com/e/qun2ij'],
 ]
 
 describe('streamable', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(streamable, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(streamable.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(streamable, [value, expected], false)
   })
 
-  it('should build the player of a video', () => {
+  it('should build the embed of a video', () => {
     const value = { id: 'qun2ij' }
     const expected = 'https://streamable.com/e/qun2ij'
 
     expect(streamable.buildUrl('video', value)).toBe(expected)
   })
 
-  it('should build the player of an MLB clip', () => {
+  it('should build the embed of an MLB clip', () => {
     const value = { slug: 'matt-adams-strikes-out-swinging-9eqk7r' }
     const expected = 'https://streamable.com/m/matt-adams-strikes-out-swinging-9eqk7r'
 
@@ -103,11 +103,11 @@ describe('streamable', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(streamable, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(streamable, [value, expected], true)
     })
   })

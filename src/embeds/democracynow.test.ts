@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import type { EmbedCase, EmbedMainUrlCase } from '../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { democracynow } from './democracynow.js'
 
-const playerCases: Array<PlayerCase> = [
+const embedCases: Array<EmbedCase> = [
   [
     'https://www.democracynow.org/embed/story/2014/10/22/in_un_speech_noam_chomsky_blasts',
     'story',
@@ -42,7 +42,7 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
-const edgePlayerCases: Array<PlayerCase> = [
+const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://democracynow.org/embed/show/2023/6/27',
     'show',
@@ -65,7 +65,7 @@ const edgePlayerCases: Array<PlayerCase> = [
   ],
 ]
 
-const refusedPlayerValues: Array<string> = [
+const refusedEmbedValues: Array<string> = [
   'https://www.democracynow.org/es/embed/show/2023/6/27',
   'https://www.democracynow.org/embed/clip/2014/10/22/in_un_speech_noam_chomsky_blasts',
   'https://www.democracynow.org/embed/show/2023/6',
@@ -78,7 +78,7 @@ const refusedPlayerValues: Array<string> = [
   'https://evil.test/embed/show/2023/6/27',
 ]
 
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.democracynow.org/embed/story/2014/10/22/in_un_speech_noam_chomsky_blasts',
     'https://www.democracynow.org/embed/story/2014/10/22/in_un_speech_noam_chomsky_blasts',
@@ -105,7 +105,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
-const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.democracynow.org/EMBED/show/2023/6/27',
     'https://www.democracynow.org/embed/show/2023/6/27',
@@ -117,19 +117,19 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 describe('democracynow', () => {
-  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+  it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(democracynow, [value, key, params], false)
   })
 
-  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+  it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(democracynow.readUrl(value)).toBeUndefined()
   })
 
-  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(democracynow, [value, expected], false)
   })
 
-  it('should build the player of a story', () => {
+  it('should build the embed of a story', () => {
     const value = {
       year: '2014',
       month: '10',
@@ -143,11 +143,11 @@ describe('democracynow', () => {
   })
 
   describe('edge spellings', () => {
-    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+    it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(democracynow, [value, key, params], true)
     })
 
-    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(democracynow, [value, expected], true)
     })
   })
