@@ -23,6 +23,15 @@ const embedCases: Array<EmbedCase> = [
       pageId: 'uG4aIUj8QLO6UpiL3TSTXw-right',
     },
   ],
+  [
+    'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w?nopreview=true',
+    'book',
+    {
+      userId: 'i4ezNipKEjZsQyGcJDdU6xFivW13',
+      bookId: '2kdDcHfHSeCE_mbZW1JZ7w',
+      nopreview: 'true',
+    },
+  ],
   ['https://read.bookcreator.com/..%2Fx/y%3Fz', 'book', { userId: '../x', bookId: 'y?z' }],
   [
     'https://read.bookcreator.com/library/-NaBcDeF123',
@@ -57,7 +66,15 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w?nopreview',
-    'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w',
+    'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w?nopreview',
+  ],
+  [
+    'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w?nopreview=1&utm_source=newsletter',
+    'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w?nopreview=1',
+  ],
+  [
+    'https://read.bookcreator.com/i7TKTVIHuTh4CBMseB6llwnuFI63/JbtbBrj2S9O3iGlDIsSzrg/uG4aIUj8QLO6UpiL3TSTXw-right?nopreview',
+    'https://read.bookcreator.com/i7TKTVIHuTh4CBMseB6llwnuFI63/JbtbBrj2S9O3iGlDIsSzrg/uG4aIUj8QLO6UpiL3TSTXw-right?nopreview',
   ],
 ]
 
@@ -79,6 +96,18 @@ describe('bookcreator', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(bookcreator, [value, expected], false)
+  })
+
+  it('should build the reader without the preview card', () => {
+    const value = {
+      userId: 'i4ezNipKEjZsQyGcJDdU6xFivW13',
+      bookId: '2kdDcHfHSeCE_mbZW1JZ7w',
+      nopreview: 'true',
+    }
+    const expected =
+      'https://read.bookcreator.com/i4ezNipKEjZsQyGcJDdU6xFivW13/2kdDcHfHSeCE_mbZW1JZ7w?nopreview=true'
+
+    expect(bookcreator.buildUrl('book', value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

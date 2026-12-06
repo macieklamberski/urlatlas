@@ -13,8 +13,11 @@ const embedHosts = {
 const embeds = urlRows([
   {
     key: 'video',
-    main: 'https://player.mediadelivery.net/embed/{libraryId}/{videoId}{?t,loop,token,expires}',
+    // The player autoplays unless its library turns it off or the URL writes `autoplay=false`.
+    main: 'https://player.mediadelivery.net/embed/{libraryId}/{videoId}?autoplay=false{&t,loop,token,expires}',
     aliases: [
+      '{scheme}://{host}/embed/{libraryId}/{videoId}?autoplay={autoplay}{&t,loop,token,expires}',
+      '{scheme}://{host}/play/{libraryId}/{videoId}?autoplay={autoplay}{&t,loop,token,expires}',
       '{scheme}://{host}/embed/{libraryId}/{videoId}{?t,loop,token,expires}',
       '{scheme}://{host}/play/{libraryId}/{videoId}{?t,loop,token,expires}',
     ],

@@ -7,7 +7,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
     'video',
-    { libraryId: '490164', videoId: '808903b8-30ff-49df-b389-1f2baeef0ea7' },
+    {
+      scheme: 'https',
+      host: 'player.mediadelivery.net',
+      libraryId: '490164',
+      videoId: '808903b8-30ff-49df-b389-1f2baeef0ea7',
+    },
   ],
   [
     'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?t=1m30s&autoplay=false',
@@ -22,6 +27,7 @@ const embedCases: Array<EmbedCase> = [
       host: 'iframe.mediadelivery.net',
       libraryId: '490164',
       videoId: '808903b8-30ff-49df-b389-1f2baeef0ea7',
+      autoplay: 'false',
       loop: 'false',
     },
   ],
@@ -43,6 +49,7 @@ const embedCases: Array<EmbedCase> = [
       host: 'iframe.mediadelivery.net',
       libraryId: '54257',
       videoId: 'cb983aec-cd8d-4c21-a2a5-937a077ad47f',
+      autoplay: 'true',
       loop: 'false',
     },
   ],
@@ -60,6 +67,8 @@ const embedCases: Array<EmbedCase> = [
     'https://player.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?token=5a5de480db5d14ed30717a3e849c7148a998fa42b0c267774756558e2de99eee&expires=1456761770',
     'video',
     {
+      scheme: 'https',
+      host: 'player.mediadelivery.net',
       libraryId: '759',
       videoId: 'eb1c4f77-0cda-46be-b47d-1118ad7c2ffe',
       token: '5a5de480db5d14ed30717a3e849c7148a998fa42b0c267774756558e2de99eee',
@@ -72,7 +81,12 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://player.mediadelivery.net/EMBED/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
     'video',
-    { libraryId: '490164', videoId: '808903b8-30ff-49df-b389-1f2baeef0ea7' },
+    {
+      scheme: 'https',
+      host: 'player.mediadelivery.net',
+      libraryId: '490164',
+      videoId: '808903b8-30ff-49df-b389-1f2baeef0ea7',
+    },
   ],
 ]
 
@@ -89,23 +103,27 @@ const refusedEmbedValues: Array<string> = [
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://iframe.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&loop=false&muted=false&preload=true&responsive=true',
-    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?loop=false',
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&loop=false',
   ],
   [
     'https://player.mediadelivery.net/play/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
-    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false',
   ],
   [
     'https://video.bunnycdn.com/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?t=90',
-    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?t=90',
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&t=90',
   ],
   [
     'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?utm_source=newsletter',
-    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false',
   ],
   [
     'https://player.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?autoplay=true&token=5a5de480db5d14ed30717a3e849c7148a998fa42b0c267774756558e2de99eee&expires=1456761770',
-    'https://player.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?token=5a5de480db5d14ed30717a3e849c7148a998fa42b0c267774756558e2de99eee&expires=1456761770',
+    'https://player.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?autoplay=false&token=5a5de480db5d14ed30717a3e849c7148a998fa42b0c267774756558e2de99eee&expires=1456761770',
+  ],
+  [
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&t=90',
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&t=90',
   ],
 ]
 
@@ -120,6 +138,18 @@ describe('bunnystream', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(bunnystream, [value, expected], false)
+  })
+
+  it('should build the player with autoplay off', () => {
+    const value = {
+      libraryId: '490164',
+      videoId: '808903b8-30ff-49df-b389-1f2baeef0ea7',
+      t: '90',
+    }
+    const expected =
+      'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&t=90'
+
+    expect(bunnystream.buildUrl('video', value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
