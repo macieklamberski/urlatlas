@@ -1,12 +1,12 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
+import { dottedVersionRegex } from '../utils/urls.js'
+
+const flashPlayerRegex = /^\w*player$/
 
 // The static host's Flash players sat under a version folder, as `v1.0.0080`, and the video
 // players among them are named `player.swf` or end in it, as `qplayer.swf`.
-const versionRegex = /^v[\d.]+$/
-const flashPlayerRegex = /^\w*player$/
-
-const checks = { version: versionRegex, player: flashPlayerRegex }
+const checks = { version: dottedVersionRegex, player: flashPlayerRegex }
 
 // The player answers the same shell for any id, and the video page names the id. The player
 // matches its route word in lowercase only, and serves the same shell with a trailing slash. The
