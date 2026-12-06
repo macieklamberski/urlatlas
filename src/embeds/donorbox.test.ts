@@ -62,6 +62,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.donorbox.org/kde-community/', 'https://donorbox.org/embed/kde-community'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://donorbox.org/embed/donation-form-248?amount=25',
+    'https://donorbox.org/donation-form-248',
+  ],
+]
+
 describe('donorbox', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(donorbox, [value, key, params], false)
@@ -73,6 +80,10 @@ describe('donorbox', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(donorbox, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(donorbox.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

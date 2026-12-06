@@ -9,7 +9,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://asciinema.org/a/BPHdyM6hxcqK0smZc4sq2MxOc',
     'recording',
-    { scheme: 'https', id: 'BPHdyM6hxcqK0smZc4sq2MxOc' },
+    { id: 'BPHdyM6hxcqK0smZc4sq2MxOc' },
   ],
 ]
 
@@ -45,6 +45,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://asciinema.org/A/14/IFRAME', 'https://asciinema.org/a/14/iframe'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://asciinema.org/a/14/iframe', 'https://asciinema.org/a/14'],
+]
+
 describe('asciinema', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(asciinema, [value, key, params], false)
@@ -56,6 +60,10 @@ describe('asciinema', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(asciinema, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(asciinema.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

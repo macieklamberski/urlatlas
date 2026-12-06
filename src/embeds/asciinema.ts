@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A recording ID holds letters and digits, so a file of the recording, as `14.json`, is no ID.
@@ -9,7 +9,7 @@ const checks = { id: alphanumericRegex }
 // loader the embed dialog writes and the SVG and PNG renders name the same recording. The player
 // answers 308 from http, the same page from a trailing slash and 404 to its route words in
 // capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'recording',
     main: 'https://asciinema.org/a/{id}/iframe',
@@ -18,8 +18,8 @@ const embeds = urlRows([
       '{scheme}://asciinema.org/a/{id}.js',
       '{scheme}://asciinema.org/a/{id}.svg',
       '{scheme}://asciinema.org/a/{id}.png',
-      '{scheme}://asciinema.org/a/{id}',
     ],
+    page: 'https://asciinema.org/a/{id}',
   },
 ])
 
@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const asciinema = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const asciinema = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

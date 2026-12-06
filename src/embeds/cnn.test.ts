@@ -136,6 +136,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=arts/2018/07/09/spencer-tunick-nude-art-melbourne.cnn&customer=cnn&edition=domestic&env=prod',
+    'https://www.cnn.com/videos/arts/2018/07/09/spencer-tunick-nude-art-melbourne.cnn',
+  ],
+]
+
 describe('cnn', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(cnn, [value, key, params], false)
@@ -147,6 +154,10 @@ describe('cnn', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(cnn, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(cnn.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

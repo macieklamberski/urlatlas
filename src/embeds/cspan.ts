@@ -1,10 +1,10 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The standalone player names a clip, `c{n}`, or a program, `{program}-{n}`, as the first pair of
 // its query, a pair with no name, and the slug behind the id changes nothing. `start` is where it
 // starts. The video page `/video/?{id}` names the same video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.c-span.org/video/standalone/?{id}{&start}',
@@ -13,6 +13,7 @@ const embeds = urlRows([
       'https://www.c-span.org/video/?{id}/{slug}{&start}',
       'https://www.c-span.org/video/?{id}{&start}',
     ],
+    page: 'https://www.c-span.org/video/?{id}',
   },
 ])
 
@@ -23,4 +24,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true },
 }
 
-export const cspan = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const cspan = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
