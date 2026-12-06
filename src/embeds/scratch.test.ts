@@ -78,6 +78,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://scratch.mit.edu/projects/1308798589/embed',
+    'https://scratch.mit.edu/projects/1308798589/',
+  ],
+  [
+    'http://alpha.scratch.mit.edu/projects/embed/10007053/',
+    'https://scratch.mit.edu/projects/10007053/',
+  ],
+]
+
 describe('scratch', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(scratch, [value, key, params], false)
@@ -89,6 +100,10 @@ describe('scratch', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(scratch, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(scratch.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

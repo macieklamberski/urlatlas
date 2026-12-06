@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // tiktok.com answers 301 onto www.
@@ -13,11 +13,12 @@ const checks = { id: digitsRegex }
 // so does a photo post's page, which the oEmbed answers with the same player. The retired mobile
 // share link `m.tiktok.com/v/{id}.html` answers 301 onto the watch page. The route words answer
 // 404 in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'creator',
     main: 'https://www.tiktok.com/embed/@{handle}',
     aliases: ['{scheme}://{host}/embed/@{handle}', '{scheme}://{host}/@{handle}'],
+    page: 'https://www.tiktok.com/@{handle}',
   },
   {
     key: 'video',
@@ -42,4 +43,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-export const tiktok = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const tiktok = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

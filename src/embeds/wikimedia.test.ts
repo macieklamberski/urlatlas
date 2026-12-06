@@ -80,6 +80,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://commons.wikimedia.org/wiki/File:Example.webm?embedplayer=yes&uselang=de',
+    'https://commons.wikimedia.org/wiki/File:Example.webm',
+  ],
+]
+
 describe('wikimedia', () => {
   const options = { isAnyHost: true }
 
@@ -95,6 +102,10 @@ describe('wikimedia', () => {
     const read = wikimedia.readUrl(value, options)
 
     expect(read && wikimedia.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(wikimedia.getPageUrl(value, options)).toBe(expected)
   })
 
   it('should not read a file page off any host', () => {

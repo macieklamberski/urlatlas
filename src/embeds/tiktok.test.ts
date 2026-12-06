@@ -101,6 +101,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.tiktok.com/embed/@cookingwithlynja', 'https://www.tiktok.com/@cookingwithlynja'],
+]
+
 describe('tiktok', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tiktok, [value, key, params], false)
@@ -112,6 +116,10 @@ describe('tiktok', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tiktok, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(tiktok.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

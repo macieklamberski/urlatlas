@@ -75,6 +75,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://streamable.com/e/qun2ij/', 'https://streamable.com/e/qun2ij'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://streamable.com/e/qun2ij?t=12&loop=0', 'https://streamable.com/qun2ij'],
+  ['https://streamable.com/o/qun2ij', 'https://streamable.com/qun2ij'],
+]
+
 describe('streamable', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(streamable, [value, key, params], false)
@@ -86,6 +91,10 @@ describe('streamable', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(streamable, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(streamable.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a video', () => {

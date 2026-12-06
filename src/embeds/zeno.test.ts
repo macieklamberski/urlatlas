@@ -51,6 +51,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://zeno.fm/player/halshack', 'https://zeno.fm/radio/halshack/'],
+]
+
 describe('zeno', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(zeno, [value, key, params], false)
@@ -62,6 +66,10 @@ describe('zeno', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(zeno, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(zeno.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

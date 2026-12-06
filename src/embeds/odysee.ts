@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The former lbry.tv and open.lbry.com hosts answer 301 to odysee.com with the path kept.
@@ -17,8 +17,9 @@ const checks = {
 // The player plays a claim, a claim inside its channel, or a channel. The legacy
 // `{name}/{claimId}` plays the claim the page path spells `{name}:{claimId}`. A page's `og:video`
 // encodes the slash between a channel and its claim, as `%40{channel}%2F{claim}`. Every spelling
-// reads on each listed host, and a URL a row's checks refuse falls through to the next row.
-const embeds = urlRows([
+// reads on each listed host, and a URL a row's checks refuse falls through to the next row. The
+// page is the claim's path on odysee.com without `$/embed`.
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{channel}/{claim}',
@@ -26,6 +27,7 @@ const embeds = urlRows([
       '{scheme}://{host}/$/embed/{channel}/{claim}',
       '{scheme}://{host}/$/embed/{channel}%2F{claim}',
     ],
+    page: 'https://odysee.com/{channel}/{claim}',
   },
   {
     key: 'video',
@@ -34,11 +36,13 @@ const embeds = urlRows([
       '{scheme}://{host}/$/embed/{name}:{claimId}',
       '{scheme}://{host}/$/embed/{name}/{claimId}',
     ],
+    page: 'https://odysee.com/{name}:{claimId}',
   },
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{claim}',
     aliases: ['{scheme}://{host}/$/embed/{claim}'],
+    page: 'https://odysee.com/{claim}',
   },
 ])
 
@@ -51,4 +55,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const odysee = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const odysee = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

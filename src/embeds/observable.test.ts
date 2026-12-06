@@ -43,6 +43,12 @@ const embedCases: Array<EmbedCase> = [
     'notebook',
     { id: '4e1ffd6d2df015f9', version: 'latest', cell: '*' },
   ],
+  [
+    'https://observablehq.com/@d3/sortable-bar-chart',
+    'notebook',
+    { owner: 'd3', notebook: 'sortable-bar-chart' },
+  ],
+  ['https://observablehq.com/d/9ef3034e9ee8b8c1', 'notebook', { id: '9ef3034e9ee8b8c1' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -57,7 +63,6 @@ const refusedEmbedValues: Array<string> = [
   'https://observablehq.com/embed/x@y/borders?cells=map',
   'https://observablehq.com/embed/x3ac7dfcbdcb1dd2a@248?cells=map,css',
   'https://observablehq.com/embed/3ac7%3fdcbdcb1dd2a',
-  'https://observablehq.com/@d3/sortable-bar-chart',
   'https://observablehq.com.evil.test/embed/@neocartocnrs/borders?cells=map',
 ]
 
@@ -83,6 +88,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://observablehq.com/embed/@neocartocnrs/borders@406?cells=map',
+    'https://observablehq.com/@neocartocnrs/borders',
+  ],
+  [
+    'https://observablehq.com/embed/9ef3034e9ee8b8c1',
+    'https://observablehq.com/d/9ef3034e9ee8b8c1',
+  ],
+]
+
 describe('observable', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(observable, [value, key, params], false)
@@ -94,6 +110,10 @@ describe('observable', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(observable, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(observable.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

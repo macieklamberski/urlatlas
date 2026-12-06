@@ -66,6 +66,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://create.piktochart.com/embed/30289406-new-piktochart-copy',
+    'https://create.piktochart.com/output/30289406-new-piktochart-copy',
+  ],
+]
+
 describe('piktochart', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(piktochart, [value, key, params], false)
@@ -77,6 +84,10 @@ describe('piktochart', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(piktochart, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(piktochart.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

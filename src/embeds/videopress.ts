@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // `video.wordpress.com` is the player host the oEmbed answer writes, and `videopress.com` serves
@@ -15,7 +15,7 @@ const playerQuery = '{?at,loop}'
 // The player serves a trailing slash and sends its route word in capitals to the home page. The
 // `/v/` page names the same video. The retired Flash player named it in `guid` on its query, or
 // as the whole path of `v.wordpress.com`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: `https://video.wordpress.com/embed/{guid}${playerQuery}`,
@@ -26,6 +26,7 @@ const embeds = urlRows([
       'http://s0.videopress.com/player.swf?guid={guid}',
       'http://v.wordpress.com/{guid}',
     ],
+    page: 'https://videopress.com/v/{guid}',
   },
 ])
 
@@ -37,4 +38,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const videopress = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const videopress = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

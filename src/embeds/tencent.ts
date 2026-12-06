@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A vid names a video and never holds a dot, so a file name in it names no player.
@@ -9,17 +9,17 @@ const checks = { vid: dotlessRegex }
 // `/iframe/player.html` is a stub that moves onto it, and `/iframe/preview.html` is the mobile
 // player of the same era. The watch page names the same video. The retired Flash player named the
 // video in `vid` on the static and the image cache host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://v.qq.com/txp/iframe/player.html?vid={vid}',
     aliases: [
       'https://v.qq.com/iframe/player.html?vid={vid}',
       'https://v.qq.com/iframe/preview.html?vid={vid}',
-      'https://v.qq.com/x/page/{vid}.html',
       'http://static.video.qq.com/TPout.swf?vid={vid}',
       'http://imgcache.qq.com/tencentvideo_v1/playerv3/TPout.swf?vid={vid}',
     ],
+    page: 'https://v.qq.com/x/page/{vid}.html',
   },
 ])
 
@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const tencent = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const tencent = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

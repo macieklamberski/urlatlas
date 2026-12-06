@@ -59,6 +59,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://ok.ru/videoembed/8898612431423', 'https://ok.ru/video/8898612431423'],
+]
+
 describe('odnoklassniki', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(odnoklassniki, [value, key, params], false)
@@ -70,6 +74,10 @@ describe('odnoklassniki', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(odnoklassniki, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(odnoklassniki.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

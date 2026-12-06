@@ -82,6 +82,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://ridewithgps.com/embeds?type=event&eventId=215602',
+    'https://ridewithgps.com/events/215602',
+  ],
+  [
+    'https://ridewithgps.com/events/215602-girona-road-2026',
+    'https://ridewithgps.com/events/215602',
+  ],
+]
+
 describe('ridewithgps', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ridewithgps, [value, key, params], false)
@@ -93,6 +104,10 @@ describe('ridewithgps', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ridewithgps, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ridewithgps.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

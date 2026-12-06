@@ -89,6 +89,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.symbaloo.com/embed/tic-tacbasicos-edu',
+    'https://www.symbaloo.com/mix/tic-tacbasicos-edu',
+  ],
+  [
+    'https://edu.symbaloo.com/mix/tic-tacbasicos-edu',
+    'https://www.symbaloo.com/mix/tic-tacbasicos-edu',
+  ],
+]
+
 describe('symbaloo', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(symbaloo, [value, key, params], false)
@@ -100,6 +111,10 @@ describe('symbaloo', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(symbaloo, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(symbaloo.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

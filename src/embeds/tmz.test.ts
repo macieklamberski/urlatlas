@@ -62,6 +62,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://share.tmz.com/videos/2021-12-13-121321-danny-carey-1322198/',
+    'https://www.tmz.com/watch/2021-12-13-121321-danny-carey-1322198/',
+  ],
+]
+
 describe('tmz', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tmz, [value, key, params], false)
@@ -73,6 +80,10 @@ describe('tmz', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tmz, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(tmz.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a video', () => {

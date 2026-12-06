@@ -89,6 +89,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.tickettailor.com/all-tickets/mybox/?widget=true',
+    'https://www.tickettailor.com/all-tickets/mybox/',
+  ],
+  [
+    'https://www.tickettailor.com/events/aneti/2443115/select-date?widget=true',
+    'https://www.tickettailor.com/events/aneti/2443115/select-date',
+  ],
+  [
+    'https://www.tickettailor.com/events/mybox/123456?widget=true',
+    'https://www.tickettailor.com/events/mybox/123456',
+  ],
+]
+
 describe('tickettailor', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tickettailor, [value, key, params], false)
@@ -100,6 +115,10 @@ describe('tickettailor', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tickettailor, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(tickettailor.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

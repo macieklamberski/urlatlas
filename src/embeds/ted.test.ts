@@ -119,6 +119,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.ted.com/talks/ethan_zuckerman_listening_to_global_voices?language=ja',
+    'https://www.ted.com/talks/ethan_zuckerman_listening_to_global_voices',
+  ],
+  [
+    'https://embed.ted.com/talks/lang/ja/ethan_zuckerman.html',
+    'https://www.ted.com/talks/ethan_zuckerman',
+  ],
+]
+
 describe('ted', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ted, [value, key, params], false)
@@ -130,6 +141,10 @@ describe('ted', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ted, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ted.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a talk', () => {
