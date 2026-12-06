@@ -511,6 +511,32 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'https', videoId: 'NBwJR7X3krE' },
   ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '90', scheme: 'https' },
+  ],
+  ['https://youtu.be/dQw4w9WgXcQ?si=abc&t=90', 'video', { videoId: 'dQw4w9WgXcQ', start: '90' }],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ#t=220',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '220', scheme: 'https' },
+  ],
+  [
+    'https://yewtu.be/embed/dQw4w9WgXcQ?time_continue=90',
+    'video',
+    { host: 'yewtu.be', videoId: 'dQw4w9WgXcQ', start: '90', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://youtube.com/watch?v=/dQw4w9WgXcQ',
+    'video',
+    { host: 'youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -655,6 +681,21 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://static.fc2.com/misc/blog/view/ext_youtube_player.html?autoplay=1&id=WpKmsv98HlI&width=560&height=315&title=Fun%20day%20for%20Longers',
     'https://www.youtube.com/embed/WpKmsv98HlI',
   ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90',
+  ],
+  ['https://youtu.be/dQw4w9WgXcQ#t=90', 'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90'],
+  ['https://yewtu.be/embed/dQw4w9WgXcQ?t=90', 'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90'],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90s',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90s',
+  ],
+  ['https://youtube.com/watch?v=/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

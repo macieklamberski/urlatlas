@@ -108,6 +108,8 @@ const refusedEmbedValues: Array<string> = [
   'https://embedr.flickr.com/photos/2341623661/extra',
   'https://embedr.flickr.com/x/photos/2341623661',
   'https://www.flickr.com/photos/17367418@N03/',
+  'https://www.flickr.com/slideShow/index.gne?user_id=24006738@N07&set_id=72157627734131040/',
+  'https://www.flickr.com/slideShow/index.gne?user_id=24006738@N07&group_id=797770@N21/',
   'https://www.flickr.com/apps/slideshow/show.swf?v=104087',
   'https://www.flickr.com/apps/video/stewart.swf?v=71377',
   'https://www.flickr.com/gp/klizana/817M8cnW6u',
