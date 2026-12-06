@@ -12,13 +12,20 @@ const loaderHosts = {
 const checks = { pollId: digitsRegex }
 
 // The poll page names the same poll as its frame, and so does the loader script, which writes the
-// poll into the page. A poll the retired hosts named plays on the frame.
+// poll into the page. A poll the retired hosts named plays on the frame. A survey lives on its
+// account's `survey.fm` subdomain, and `survey.js` frames its page with `iframe=1`. The survey
+// answers 404 behind a trailing slash.
 const embeds = embedRows([
   {
     key: 'poll',
     main: 'https://poll.fm/{pollId}/embed',
     aliases: ['{scheme}://{host}/p/{pollId}.js', '{scheme}://{host}/poll/{pollId}/'],
     page: 'https://poll.fm/{pollId}',
+  },
+  {
+    key: 'survey',
+    main: 'https://{account}.survey.fm/{slug}?iframe=1',
+    page: 'https://{account}.survey.fm/{slug}',
   },
 ])
 
