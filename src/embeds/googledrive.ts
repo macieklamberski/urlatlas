@@ -16,7 +16,9 @@ const fileQuery = '{?resourcekey}'
 // `x-frame-options: SAMEORIGIN`, and a bare `/file/d/{id}`, with or without its slash, redirects
 // to `/edit`. A Workspace prefix, `/a/{workspace}/`, only picks the sign-in and serves the same
 // file. The route words answer 404 in capitals and behind a trailing slash. `/open?id={id}`
-// answers 307 to the file's page on either host.
+// answers 307 to the file's page on either host. `/embeddedfolderview?id={id}` frames a folder's
+// listing on either host, and its page, `/drive/folders/{id}`, refuses framing with `SAMEORIGIN`,
+// as `/drive/u/{account}/folders/{id}` answers 302 onto it.
 const embeds = embedRows([
   {
     key: 'file',
@@ -38,6 +40,16 @@ const embeds = embedRows([
       '{scheme}://{host}/open?id={id}{&resourcekey}',
     ],
     page: 'https://drive.google.com/file/d/{id}/view',
+  },
+  {
+    key: 'folder',
+    main: 'https://drive.google.com/embeddedfolderview?id={id}{&resourcekey}',
+    aliases: [
+      '{scheme}://{host}/embeddedfolderview?id={id}{&resourcekey}',
+      `{scheme}://drive.google.com/drive/folders/{id}${fileQuery}`,
+      `{scheme}://drive.google.com/drive/u/{account}/folders/{id}${fileQuery}`,
+    ],
+    page: 'https://drive.google.com/drive/folders/{id}',
   },
 ])
 
