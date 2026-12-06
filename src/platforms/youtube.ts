@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { hexRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { ampersandlessRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -173,12 +173,12 @@ const playerHosts = {
 }
 
 // A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens. A
-// Flash playlist ID is the hex digits of a PL list without its prefix.
+// Flash playlist ID is a PL list without its prefix, and ends at the `&` that glues on options.
 const playerChecks = {
   videoId: /^[\w-]{11}$/,
   channelId: channelIdRegex,
   list: wordOrHyphenRegex,
-  flashList: hexRegex,
+  flashList: ampersandlessRegex,
   user: wordOrHyphenRegex,
 }
 
@@ -195,11 +195,11 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // `&` and no `?`, as `/v/{id}&hl=en`, and an embed does too, as `/embed/{id}&t=6s`. A live stream
 // embed names its channel. `/apiplayer` is the Flash API's chromeless player, and `/embed/shorts/`
 // cues nothing. The 2010 site kept the video in the fragment, as `/watch#!v={id}` and a channel's
-// grid `/user/{name}#p/u/1/{id}`. A playlist plays as `videoseries`, and an embed of a legacy
-// username's uploads names the user in `list`, and the Flash player's `/p/` names a playlist
-// without its PL prefix. A bare `videoseries` or `live_stream` names neither, and would read as a
-// video ID of the same length. FC2's blog player shell on static.fc2.com builds the YouTube player
-// of its `id`.
+// grid `/user/{name}#p/u/1/{id}`. `/watch?vi={id}` names the video in `vi`, and answers 301 to the
+// home page today. A playlist plays as `videoseries`, and an embed of a legacy username's uploads
+// names the user in `list`, and the Flash player's `/p/` names a playlist without its PL prefix. A
+// bare `videoseries` or `live_stream` names neither, and would read as a video ID of the same
+// length. FC2's blog player shell on static.fc2.com builds the YouTube player of its `id`.
 const embeds = urlRows([
   {
     key: 'live-stream',
@@ -245,6 +245,7 @@ const embeds = urlRows([
       `{scheme}://{host}/w/{videoId}${playerQuery}`,
       `{scheme}://{host}/watch/{videoId}${playerQuery}`,
       `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
+      `{scheme}://{host}/watch?vi={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/shorts/{videoId}${playerQuery}`,
       `{scheme}://{host}/apiplayer?video_id={videoId}${playerAltQuery}`,
@@ -260,7 +261,7 @@ const embeds = urlRows([
     ],
   },
   {
-    key: 'flashPlaylist',
+    key: 'flash-playlist',
     main: 'https://www.youtube.com/p/{flashList}',
     aliases: ['{scheme}://{host}/p/{flashList}', '{scheme}://{host}/p/{flashList}&{settings}'],
   },
@@ -291,7 +292,7 @@ const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
 const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
   const read = embedTable.readUrl(url, options)
 
-  if (read?.key !== 'flashPlaylist') {
+  if (read?.key !== 'flash-playlist') {
     return embedTable.getMainUrl(url, options)
   }
 
