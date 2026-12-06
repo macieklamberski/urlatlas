@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const asciinema = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const asciinema = defineEmbedUrls(embeds, embedOptions)

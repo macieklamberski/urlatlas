@@ -79,4 +79,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const googledocs = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const googledocs = defineEmbedUrls(embeds, embedOptions)

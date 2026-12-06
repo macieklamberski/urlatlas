@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const tableau = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const tableau = defineEmbedUrls(embeds, embedOptions)

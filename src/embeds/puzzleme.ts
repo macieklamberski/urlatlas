@@ -29,4 +29,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const puzzleme = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const puzzleme = defineEmbedUrls(embeds, embedOptions)

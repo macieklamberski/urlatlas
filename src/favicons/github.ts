@@ -7,4 +7,4 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://github.com/{org}.png', isBuildOnly: true },
 ])
 
-export const github = /* @__PURE__ */ defineFaviconUrls('github', favicons)
+export const github = defineFaviconUrls('github', favicons)

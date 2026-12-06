@@ -18,4 +18,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const tmz = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const tmz = defineEmbedUrls(embeds, embedOptions)

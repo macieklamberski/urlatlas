@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The frame and the scripts serve on both hosts.
 const hosts = { exact: ['player.cnevids.com', 'player-backend.cnevids.com'] }
@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const condenast = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const condenast = defineTable(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The retired `video.pbs.org` and the member stations' hosts answer 301 onto `player.pbs.org` on
 // the same path, or serve the same player. `video.nhptv.org` no longer resolves, and its ids play
@@ -55,4 +55,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const pbs = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const pbs = defineTable(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { uuidRegex } from '../utils/urls.js'
 
 // A video is a uuid. The 2012 inline player also wrote `gJQA…` ids, which name no video the
@@ -26,4 +26,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const washingtonpost = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const washingtonpost = defineTable(embeds, embedOptions)

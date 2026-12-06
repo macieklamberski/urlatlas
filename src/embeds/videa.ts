@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player and the retired Flash player match their route in its case only, and answer 404 with
 // a trailing slash. `start` is the position the player starts at. The Flash player's `v` plays on
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const videa = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const videa = defineTable(embeds, embedOptions)

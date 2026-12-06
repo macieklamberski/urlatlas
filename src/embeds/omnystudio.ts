@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { hosts } from '../platforms/omnystudio.js'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A clip's artwork sits beside its page as `image.jpg`, and no slug holds a dot.
@@ -36,4 +36,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const omnystudio = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const omnystudio = defineTable(embeds, embedOptions)

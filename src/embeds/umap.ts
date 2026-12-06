@@ -28,4 +28,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const umap = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const umap = defineEmbedUrls(embeds, embedOptions)

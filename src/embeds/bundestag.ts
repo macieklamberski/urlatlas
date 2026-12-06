@@ -26,4 +26,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const bundestag = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const bundestag = defineEmbedUrls(embeds, embedOptions)

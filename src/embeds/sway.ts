@@ -24,4 +24,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const sway = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const sway = defineEmbedUrls(embeds, embedOptions)

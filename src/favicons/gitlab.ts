@@ -20,4 +20,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const gitlab = /* @__PURE__ */ defineFaviconUrls('gitlab', favicons, { hosts })
+export const gitlab = defineFaviconUrls('gitlab', favicons, { hosts })

@@ -37,4 +37,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const issuu = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const issuu = defineEmbedUrls(embeds, embedOptions)

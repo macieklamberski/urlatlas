@@ -5,4 +5,4 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://lobste.rs/avatars/{username}-100.png' },
 ])
 
-export const lobsters = /* @__PURE__ */ defineFaviconUrls('lobsters', favicons)
+export const lobsters = defineFaviconUrls('lobsters', favicons)

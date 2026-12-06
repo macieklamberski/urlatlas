@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const prezi = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const prezi = defineEmbedUrls(embeds, embedOptions)

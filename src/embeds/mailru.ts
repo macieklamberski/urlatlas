@@ -55,4 +55,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const mailru = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const mailru = defineEmbedUrls(embeds, embedOptions)

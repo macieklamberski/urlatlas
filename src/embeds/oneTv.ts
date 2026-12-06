@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // Channel One's player is `www.1tv.ru/embed/{id}:{type}`, and `t` sets where it starts. The type
 // picks the id space, so the same number names another item under another type, and a key with no
@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const oneTv = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const oneTv = defineTable(embeds, embedOptions)

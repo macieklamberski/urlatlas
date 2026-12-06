@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const steam = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const steam = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The bare host answers 301 onto www, and the numbered hosts serve slide images. The player
 // ignores segments behind the id. The retired Flash player named the deck's movie,
@@ -21,4 +21,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const slideserve = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const slideserve = defineTable(embeds, embedOptions)

@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const aparat = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const aparat = defineEmbedUrls(embeds, embedOptions)

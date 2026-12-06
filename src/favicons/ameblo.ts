@@ -17,4 +17,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const ameblo = /* @__PURE__ */ defineFaviconUrls('ameblo', favicons)
+export const ameblo = defineFaviconUrls('ameblo', favicons)

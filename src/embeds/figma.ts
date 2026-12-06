@@ -1,7 +1,7 @@
 import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
-import { defineTable } from 'urlmason'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www.
@@ -57,8 +57,8 @@ const legacyOptions = {
   lenient: { ampersandEntity: true, hostWww: true },
 }
 
-const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
-const legacyTable = /* @__PURE__ */ defineTable(legacyEmbeds, legacyOptions)
+const embedTable = defineEmbedUrls(embeds, embedOptions)
+const legacyTable = defineTable(legacyEmbeds, legacyOptions)
 
 const unwrapLegacyUrl = (url: string): string => {
   return legacyTable.readUrl(url)?.values.url ?? url

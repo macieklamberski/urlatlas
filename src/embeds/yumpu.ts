@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The interface language in front of the route, which a 301 lowercases.
 const checks = { locale: isLocaleOrRegion }
@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const yumpu = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const yumpu = defineTable(embeds, embedOptions)

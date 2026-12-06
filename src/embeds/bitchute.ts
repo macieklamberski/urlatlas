@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const bitchute = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const bitchute = defineEmbedUrls(embeds, embedOptions)

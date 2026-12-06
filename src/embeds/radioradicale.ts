@@ -1,7 +1,7 @@
 import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
-import { defineTable } from 'urlmason'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The apex answers 301 onto `www`.
 const embedHosts = { exact: ['www.radioradicale.it'] }
@@ -48,8 +48,8 @@ const flashOptions = {
   lenient: { hostWww: true, textCase: true },
 }
 
-const embedTable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
-const flashTable = /* @__PURE__ */ defineTable(flashEmbeds, flashOptions)
+const embedTable = defineEmbedUrls(embeds, embedOptions)
+const flashTable = defineTable(flashEmbeds, flashOptions)
 
 const getConfigUrl = (url: string): string => {
   return flashTable.readUrl(url)?.values.config ?? url

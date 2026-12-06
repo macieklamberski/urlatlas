@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The pickup page is the one frameable player, and builds the scene from `scid` and its key
 // `chsm`: the scene endpoint answers "Scene does not exist" for a wrong key. The older
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const voki = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const voki = defineTable(embeds, embedOptions)

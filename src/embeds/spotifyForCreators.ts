@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player is the show's or the episode's frame under `/pod/profile/`, which `/pod/show/` answers
 // 302 to. `podcasters.spotify.com` answers 301 to `creators.spotify.com`, and `anchor.fm` 302 to
@@ -46,4 +46,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const spotifyForCreators = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const spotifyForCreators = defineTable(embeds, embedOptions)

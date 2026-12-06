@@ -44,4 +44,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const observable = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const observable = defineEmbedUrls(embeds, embedOptions)

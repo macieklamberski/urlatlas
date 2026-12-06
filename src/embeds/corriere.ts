@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const corriere = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const corriere = defineEmbedUrls(embeds, embedOptions)

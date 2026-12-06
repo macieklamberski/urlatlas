@@ -19,4 +19,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const postype = /* @__PURE__ */ defineFaviconUrls('postype', favicons)
+export const postype = defineFaviconUrls('postype', favicons)

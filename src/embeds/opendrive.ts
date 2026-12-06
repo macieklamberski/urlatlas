@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const opendrive = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const opendrive = defineEmbedUrls(embeds, embedOptions)

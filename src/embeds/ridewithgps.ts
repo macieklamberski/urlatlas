@@ -44,4 +44,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-export const ridewithgps = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const ridewithgps = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex, dottedVersionRegex, slashlessRegex } from '../utils/urls.js'
 
 // A post lives on the apex and on www, m, web and business alike.
@@ -147,4 +147,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true },
 }
 
-export const facebook = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const facebook = defineTable(embeds, embedOptions)

@@ -43,4 +43,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-export const tiktok = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const tiktok = defineEmbedUrls(embeds, embedOptions)

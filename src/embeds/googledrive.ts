@@ -49,4 +49,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googledrive = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const googledrive = defineEmbedUrls(embeds, embedOptions)

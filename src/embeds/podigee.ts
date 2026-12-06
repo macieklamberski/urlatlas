@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const podigee = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const podigee = defineEmbedUrls(embeds, embedOptions)

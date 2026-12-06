@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const piktochart = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const piktochart = defineEmbedUrls(embeds, embedOptions)

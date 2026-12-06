@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex, dotlessRegex, versionRegex } from '../utils/urls.js'
 
 // The player serves on embeds.audioboom.com and on the site's own hosts. audioboo.fm was the
@@ -45,4 +45,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const audioboom = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const audioboom = defineTable(embeds, embedOptions)

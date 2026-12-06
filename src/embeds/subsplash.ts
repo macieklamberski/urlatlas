@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
 
 // An app key of the retired route starts with a plus, as `+754a`.
@@ -35,4 +35,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const subsplash = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const subsplash = defineTable(embeds, embedOptions)

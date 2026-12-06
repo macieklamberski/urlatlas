@@ -1,11 +1,11 @@
 import { parseUrl } from 'trousse'
 import type { UrlTableOptions } from 'urlmason'
-import { defineTable } from 'urlmason'
 import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 import { altFeedQuery, blogger, feedQuery } from './blogger.js'
 

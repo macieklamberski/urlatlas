@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
-export const gettyimages = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const gettyimages = defineEmbedUrls(embeds, embedOptions)

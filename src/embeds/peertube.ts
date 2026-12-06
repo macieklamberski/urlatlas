@@ -43,4 +43,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const peertube = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const peertube = defineEmbedUrls(embeds, embedOptions)

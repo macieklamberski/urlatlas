@@ -107,4 +107,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const spotify = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const spotify = defineEmbedUrls(embeds, embedOptions)

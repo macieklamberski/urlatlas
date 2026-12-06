@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The apex answers 301 to www.
 const embedHosts = { exact: ['gofundme.com', 'www.gofundme.com'] }
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, trailingSlash: true },
 }
 
-export const gofundme = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const gofundme = defineTable(embeds, embedOptions)

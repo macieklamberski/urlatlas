@@ -10,4 +10,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const bluesky = /* @__PURE__ */ defineFaviconUrls('bluesky', favicons)
+export const bluesky = defineFaviconUrls('bluesky', favicons)

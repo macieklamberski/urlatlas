@@ -27,4 +27,4 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
 ])
 
-export const medium = /* @__PURE__ */ defineFaviconUrls('medium', favicons)
+export const medium = defineFaviconUrls('medium', favicons)

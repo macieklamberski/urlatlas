@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Every account's own host serves the players under the routes of `fast.wistia.net`, and Wistia's
@@ -47,4 +47,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const wistia = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const wistia = defineTable(embeds, embedOptions)

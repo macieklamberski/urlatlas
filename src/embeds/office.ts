@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The viewer fetches the document from Microsoft's servers, so it needs a URL with a scheme or a
 // protocol-relative one. A path with no host loads nothing.
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const office = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const office = defineTable(embeds, embedOptions)

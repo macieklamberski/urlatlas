@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // A video is named by the account key behind `mdtk` and its id behind `src`, on the generic player
 // route, which answers an empty page for an id it does not hold. The player plays with and without
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const ultimedia = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ultimedia = defineTable(embeds, embedOptions)

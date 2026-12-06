@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const sketchfab = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const sketchfab = defineEmbedUrls(embeds, embedOptions)

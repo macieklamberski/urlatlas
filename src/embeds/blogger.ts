@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The video player serves on www, on the apex, which answers 301 to www, and on the draft host.
 const embedHosts = { exact: ['blogger.com', 'www.blogger.com', 'draft.blogger.com'] }
@@ -20,4 +20,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const blogger = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const blogger = defineTable(embeds, embedOptions)

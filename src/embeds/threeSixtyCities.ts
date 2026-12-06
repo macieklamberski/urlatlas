@@ -19,4 +19,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true },
 }
 
-export const threeSixtyCities = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const threeSixtyCities = defineEmbedUrls(embeds, embedOptions)

@@ -83,4 +83,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const deezer = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const deezer = defineEmbedUrls(embeds, embedOptions)

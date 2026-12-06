@@ -32,4 +32,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const art19 = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const art19 = defineEmbedUrls(embeds, embedOptions)

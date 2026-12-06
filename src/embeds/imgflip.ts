@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const imgflip = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const imgflip = defineEmbedUrls(embeds, embedOptions)

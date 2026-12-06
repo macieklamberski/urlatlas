@@ -32,4 +32,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const mastodon = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const mastodon = defineEmbedUrls(embeds, embedOptions)

@@ -23,6 +23,6 @@ const favicons = faviconRows([
   { key: 'artwork', main: '{scheme}://{host}/artworks-{image}' },
 ])
 
-export const soundcloud = /* @__PURE__ */ defineFaviconUrls('soundcloud', favicons, {
+export const soundcloud = defineFaviconUrls('soundcloud', favicons, {
   hosts: imageHosts,
 })

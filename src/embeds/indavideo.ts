@@ -35,4 +35,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const indavideo = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const indavideo = defineEmbedUrls(embeds, embedOptions)

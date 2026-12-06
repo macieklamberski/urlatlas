@@ -10,4 +10,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const observable = /* @__PURE__ */ defineFaviconUrls('observable', favicons)
+export const observable = defineFaviconUrls('observable', favicons)

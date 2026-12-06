@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A post frame writes its blog key behind `t:`, and `T:` frames another page. The bare key the
@@ -26,4 +26,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const tumblr = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const tumblr = defineTable(embeds, embedOptions)

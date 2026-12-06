@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const garmin = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const garmin = defineEmbedUrls(embeds, embedOptions)

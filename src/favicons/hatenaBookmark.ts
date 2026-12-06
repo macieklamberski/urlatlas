@@ -13,4 +13,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const hatenaBookmark = /* @__PURE__ */ defineFaviconUrls('hatena-bookmark', favicons)
+export const hatenaBookmark = defineFaviconUrls('hatena-bookmark', favicons)

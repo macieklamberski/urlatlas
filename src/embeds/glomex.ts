@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player names an integration, the publisher's saved player, and the playlist it plays: a
 // video's `v-` id, a playlist or a word such as `auto` that lets the integration pick. Without a
@@ -31,4 +31,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const glomex = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const glomex = defineTable(embeds, embedOptions)

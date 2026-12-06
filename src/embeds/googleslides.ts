@@ -130,4 +130,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googleslides = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const googleslides = defineEmbedUrls(embeds, embedOptions)

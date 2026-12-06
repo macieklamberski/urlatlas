@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const googlebooks = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const googlebooks = defineEmbedUrls(embeds, embedOptions)

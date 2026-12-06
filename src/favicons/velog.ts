@@ -47,6 +47,6 @@ const getQueryValues = (values: UrlValues): UrlValues => {
   return { ...values, username: JSON.stringify(values.username).slice(1, -1) }
 }
 
-export const velog = /* @__PURE__ */ withFaviconBuildHooks(defineFaviconUrls('velog', favicons), {
+export const velog = withFaviconBuildHooks(defineFaviconUrls('velog', favicons), {
   values: getQueryValues,
 })

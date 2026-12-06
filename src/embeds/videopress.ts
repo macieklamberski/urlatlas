@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const videopress = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const videopress = defineEmbedUrls(embeds, embedOptions)

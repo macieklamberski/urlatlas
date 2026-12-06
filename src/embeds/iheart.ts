@@ -51,4 +51,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const iheart = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const iheart = defineEmbedUrls(embeds, embedOptions)

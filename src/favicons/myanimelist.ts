@@ -8,4 +8,4 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://cdn.myanimelist.net/images/questionmark_{size}.gif' },
 ])
 
-export const myanimelist = /* @__PURE__ */ defineFaviconUrls('myanimelist', favicons)
+export const myanimelist = defineFaviconUrls('myanimelist', favicons)

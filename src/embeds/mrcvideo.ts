@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The former `mrctv.org` and `www.mrctv.org` answer 301 onto the player with the id kept. The
 // route word in another case and a trailing slash answer 301 onto the player too.
@@ -17,4 +17,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const mrcvideo = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const mrcvideo = defineTable(embeds, embedOptions)

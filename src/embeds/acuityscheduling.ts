@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // `secure.` and the apex answer 302 onto `app.` with the query kept, and so does `www.`.
 // Squarespace Scheduling's host serves the same scheduler under the same owners.
@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const acuityscheduling = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const acuityscheduling = defineTable(embeds, embedOptions)

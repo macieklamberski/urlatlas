@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const zeno = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const zeno = defineEmbedUrls(embeds, embedOptions)

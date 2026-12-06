@@ -18,4 +18,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const matterport = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const matterport = defineEmbedUrls(embeds, embedOptions)

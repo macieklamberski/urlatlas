@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // Every publisher plays its videos on its own `customer-{code}` label.
 const accountHosts = { tenant: ['cloudflarestream.com'] }
@@ -36,4 +36,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const cloudflarestream = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const cloudflarestream = defineTable(embeds, embedOptions)

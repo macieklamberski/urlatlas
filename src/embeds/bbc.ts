@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `bbc.co.uk` answers 301 from the news and World Service players onto `bbc.com`, and `bbc.com`
@@ -51,4 +51,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const bbc = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const bbc = defineTable(embeds, embedOptions)

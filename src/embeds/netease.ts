@@ -51,4 +51,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const netease = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const netease = defineEmbedUrls(embeds, embedOptions)

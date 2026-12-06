@@ -8,4 +8,4 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
 ])
 
-export const naverBlog = /* @__PURE__ */ defineFaviconUrls('naver-blog', favicons)
+export const naverBlog = defineFaviconUrls('naver-blog', favicons)

@@ -44,4 +44,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const ameba = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const ameba = defineEmbedUrls(embeds, embedOptions)

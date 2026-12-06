@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const flourish = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const flourish = defineEmbedUrls(embeds, embedOptions)

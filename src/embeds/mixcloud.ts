@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const mixcloud = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const mixcloud = defineEmbedUrls(embeds, embedOptions)

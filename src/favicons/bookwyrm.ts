@@ -18,6 +18,6 @@ const favicons = faviconRows([
   },
 ])
 
-export const bookwyrm = /* @__PURE__ */ defineFaviconUrls('bookwyrm', favicons, {
+export const bookwyrm = defineFaviconUrls('bookwyrm', favicons, {
   checks: { hash: hexRegex },
 })

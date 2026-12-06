@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The page hosts only, since `files.jotform.com` and other subdomains serve uploads. Every
@@ -40,4 +40,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const jotform = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const jotform = defineTable(embeds, embedOptions)

@@ -20,4 +20,4 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://{host}/lazy-static/avatars/{file}' },
 ])
 
-export const peertube = /* @__PURE__ */ defineFaviconUrls('peertube', favicons)
+export const peertube = defineFaviconUrls('peertube', favicons)

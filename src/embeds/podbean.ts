@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // An episode id is hyphen-joined runs of letters and digits, as `wyvke-1aefb6c-pb`, so the route
 // words `audio` and `multi` under `/media/player/` name no episode.
@@ -21,4 +21,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const podbean = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const podbean = defineTable(embeds, embedOptions)

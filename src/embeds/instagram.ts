@@ -79,4 +79,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const instagram = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const instagram = defineEmbedUrls(embeds, embedOptions)

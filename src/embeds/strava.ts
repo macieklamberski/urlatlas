@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The apex and the retired `app` host answer 301 onto `www.strava.com`.
 const pageHosts = { subdomain: ['strava.com'] }
@@ -52,4 +52,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
-export const strava = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const strava = defineTable(embeds, embedOptions)

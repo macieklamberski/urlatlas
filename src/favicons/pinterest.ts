@@ -6,4 +6,4 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://s.pinimg.com/images/user/default_{size}.png' },
 ])
 
-export const pinterest = /* @__PURE__ */ defineFaviconUrls('pinterest', favicons)
+export const pinterest = defineFaviconUrls('pinterest', favicons)

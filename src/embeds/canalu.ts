@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // The player answers 301 from a trailing slash and reads `t` as the start position. The id is the
 // video's node id on both routes. The older `/embed/{id}` answers 301 to the channel the server
@@ -16,4 +16,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const canalu = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const canalu = defineTable(embeds, embedOptions)

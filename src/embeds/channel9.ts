@@ -58,4 +58,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const channel9 = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const channel9 = defineEmbedUrls(embeds, embedOptions)

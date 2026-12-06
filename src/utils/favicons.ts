@@ -133,7 +133,7 @@ export type FaviconBuildHooks = {
 
 // A table whose builds run through hooks, on the table and on the table of each site, for a value
 // no row can say, as a letter taken from a name.
-export const withFaviconBuildHooks = <Key extends FaviconKey, Row>(
+export const withFaviconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends FaviconKey, Row>(
   table: FaviconUrlTable<Key, Row>,
   hooks: FaviconBuildHooks,
 ): FaviconUrlTable<Key, Row> => {

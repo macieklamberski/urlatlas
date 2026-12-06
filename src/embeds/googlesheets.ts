@@ -112,4 +112,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googlesheets = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const googlesheets = defineEmbedUrls(embeds, embedOptions)

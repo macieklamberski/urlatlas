@@ -31,4 +31,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const scratch = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const scratch = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `html5-player.libsyn.com` served the player before `play.libsyn.com`, and answers 500 for older
@@ -47,4 +47,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const libsyn = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const libsyn = defineTable(embeds, embedOptions)

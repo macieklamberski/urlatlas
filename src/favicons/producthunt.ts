@@ -17,4 +17,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const producthunt = /* @__PURE__ */ defineFaviconUrls('producthunt', favicons)
+export const producthunt = defineFaviconUrls('producthunt', favicons)

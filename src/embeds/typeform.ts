@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // Every account host serves its forms, as `form.typeform.com` does. The apex redirects to www,
 // which serves no form.
@@ -31,4 +31,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const typeform = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const typeform = defineTable(embeds, embedOptions)

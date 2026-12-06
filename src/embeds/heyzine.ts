@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // An account's own domain serves its books at the root. A book there can live on that domain
 // alone, so the main URL keeps it.
@@ -50,4 +50,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const heyzine = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const heyzine = defineTable(embeds, embedOptions)

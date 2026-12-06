@@ -52,4 +52,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const geogebra = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const geogebra = defineEmbedUrls(embeds, embedOptions)

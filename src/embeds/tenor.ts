@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const tenor = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const tenor = defineEmbedUrls(embeds, embedOptions)

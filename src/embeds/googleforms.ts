@@ -40,4 +40,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const googleforms = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const googleforms = defineEmbedUrls(embeds, embedOptions)

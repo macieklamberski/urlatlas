@@ -25,4 +25,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const ardmediathek = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const ardmediathek = defineEmbedUrls(embeds, embedOptions)

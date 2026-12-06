@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // 123ContactForm is the platform's former name, and its www host answers 301 to the same paths on
@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const oneTwoThreeFormBuilder = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const oneTwoThreeFormBuilder = defineTable(embeds, embedOptions)

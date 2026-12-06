@@ -14,4 +14,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const gravatar = /* @__PURE__ */ defineFaviconUrls('gravatar', favicons)
+export const gravatar = defineFaviconUrls('gravatar', favicons)

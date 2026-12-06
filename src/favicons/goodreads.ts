@@ -14,4 +14,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const goodreads = /* @__PURE__ */ defineFaviconUrls('goodreads', favicons)
+export const goodreads = defineFaviconUrls('goodreads', favicons)

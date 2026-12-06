@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The viewer host serves a book's files under its account, so a book holds no dot.
@@ -26,4 +26,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const fliphtml5 = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const fliphtml5 = defineTable(embeds, embedOptions)

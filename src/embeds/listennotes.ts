@@ -66,4 +66,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const listennotes = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const listennotes = defineEmbedUrls(embeds, embedOptions)

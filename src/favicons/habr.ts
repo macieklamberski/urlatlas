@@ -6,4 +6,4 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://assets.habr.com{/release*}/img/avatars/{number}.png' },
 ])
 
-export const habr = /* @__PURE__ */ defineFaviconUrls('habr', favicons)
+export const habr = defineFaviconUrls('habr', favicons)

@@ -1,6 +1,6 @@
-import { defineTable } from 'urlmason'
 import { hosts } from '../platforms/soundcloud.js'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 // The widget names its item by a URL in `url=`: an API reference on `api` or `api-v2`, over http or
@@ -132,4 +132,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const soundcloud = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const soundcloud = defineTable(embeds, embedOptions)

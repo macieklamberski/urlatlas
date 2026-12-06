@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A board id is letters and digits, which ends it at the last hyphen of a board page's slug and
@@ -26,4 +26,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const padlet = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const padlet = defineTable(embeds, embedOptions)

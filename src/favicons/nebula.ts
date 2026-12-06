@@ -10,4 +10,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const nebula = /* @__PURE__ */ defineFaviconUrls('nebula', favicons)
+export const nebula = defineFaviconUrls('nebula', favicons)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
 
 // A fiddle is `{author}/{slug}/{version}`, the author and the version each optional, so two
 // segments are `{author}/{slug}` or `{slug}/{version}`. The loader script at `/embed/` frames
@@ -25,4 +25,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const jsfiddle = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const jsfiddle = defineTable(embeds, embedOptions)

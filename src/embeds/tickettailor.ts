@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-export const tickettailor = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
+export const tickettailor = defineEmbedUrls(embeds, embedOptions)
