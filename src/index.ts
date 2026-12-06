@@ -2,6 +2,7 @@ export { defaultPlatforms } from './defaults.js'
 export { isFlickrNsid } from './platforms/flickr.js'
 export * from './platforms.js'
 export type {
+  EmbedUrlTable,
   FaviconBuildOptions,
   FaviconEntry,
   FaviconKey,

@@ -30,6 +30,19 @@ export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
   format?: FeedFormat
 }
 
+// An embed row, with the template of its item's page beside its player.
+export type EmbedUrlRow<Key extends string = string> = UrlRow<Key> & {
+  page?: string
+}
+
+// An embeds table, which also builds the page of the item a player URL plays.
+export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = UrlTable<
+  Key,
+  Row
+> & {
+  getPageUrl: (url: string, options?: UrlReadOptions) => string | undefined
+}
+
 // The options of a feed table or a page table.
 export type PlatformTableOptions = UrlTableOptions
 
