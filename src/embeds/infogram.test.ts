@@ -22,6 +22,7 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://e.infogr.am/lobby_w_ue-168048?src=embed', 'chart', { id: 'lobby_w_ue-168048' }],
   ['https://infogr.am/89c927075b35-2930', 'chart', { id: '89c927075b35-2930' }],
+  ['https://infogram.com/_/xCt9tZZlJeRza5h27e5F', 'chart', { id: 'xCt9tZZlJeRza5h27e5F' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -29,7 +30,6 @@ const refusedEmbedValues: Array<string> = [
   'https://e.infogram.com/js/dist/embed.js',
   'https://e.infogram.com/_/xCt9tZZlJeRza5h27e5F/extra?src=embed',
   'https://e.infogram.com/x/_/xCt9tZZlJeRza5h27e5F?src=embed',
-  'https://infogram.com/_/xCt9tZZlJeRza5h27e5F',
   'https://evil.test/_/xCt9tZZlJeRza5h27e5F?src=embed',
 ]
 
@@ -58,6 +58,17 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://e.infogr.am/galaxy_s6_memoria', 'https://e.infogram.com/galaxy_s6_memoria?src=embed'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://e.infogram.com/_/K2LVRZCfsFME6VqmR2xg?src=embed',
+    'https://infogram.com/_/K2LVRZCfsFME6VqmR2xg',
+  ],
+  [
+    'https://e.infogram.com/e8eda814-7ea2-4d8f-b8ab-1010d45de70e?src=embed',
+    'https://infogram.com/e8eda814-7ea2-4d8f-b8ab-1010d45de70e',
+  ],
+]
+
 describe('infogram', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(infogram, [value, key, params], false)
@@ -69,5 +80,9 @@ describe('infogram', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(infogram, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(infogram.getPageUrl(value)).toBe(expected)
   })
 })

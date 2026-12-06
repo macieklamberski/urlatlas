@@ -65,6 +65,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://mastodon.social/@Gargron/116535232552529093/embed',
+    'https://mastodon.social/@Gargron/116535232552529093',
+  ],
+]
+
 describe('mastodon', () => {
   const options = { isAnyHost: true }
 
@@ -80,6 +87,10 @@ describe('mastodon', () => {
     const read = mastodon.readUrl(value, options)
 
     expect(read && mastodon.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(mastodon.getPageUrl(value, options)).toBe(expected)
   })
 
   it('should not read an embed off any host', () => {

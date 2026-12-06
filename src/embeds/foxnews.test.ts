@@ -80,6 +80,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://video.foxnews.com/v/video-embed.html?video_id=5406119088001',
+    'https://www.foxnews.com/video/5406119088001',
+  ],
+  [
+    'https://video.foxbusiness.com/v/video-embed.html?video_id=6355436296112',
+    'https://www.foxbusiness.com/video/6355436296112',
+  ],
+]
+
 describe('foxnews', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(foxnews, [value, key, params], false)
@@ -91,6 +102,10 @@ describe('foxnews', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(foxnews, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(foxnews.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the Fox Business embed of a video', () => {

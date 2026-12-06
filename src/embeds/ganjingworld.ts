@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // ganjing.com and both apexes answer 301 onto www.ganjingworld.com for the same path.
@@ -13,7 +13,7 @@ const checks = { locale: isLocaleOrRegion, id: wordRegex }
 // The player answers 301 from a locale the site serves in front of its route to the bare route,
 // and 308 from a trailing slash. The video page names the same video. The route words are
 // lowercase only.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.ganjingworld.com/embed/{id}',
@@ -22,6 +22,7 @@ const embeds = urlRows([
       '{scheme}://{host}/{locale}/embed/{id}',
       '{scheme}://{host}/video/{id}',
     ],
+    page: 'https://www.ganjingworld.com/video/{id}',
   },
 ])
 
@@ -33,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const ganjingworld = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const ganjingworld = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
