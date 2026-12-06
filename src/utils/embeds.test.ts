@@ -62,6 +62,16 @@ describe('defineEmbedUrls', () => {
     expect(mainUrl).toBe('https://player.example.com/alice/notes')
   })
 
+  it('should read a page on any host when the caller asks for any host', () => {
+    const value = embedRows([
+      { key: 'post', main: '{scheme}://{host}/embed/{id}', page: '{scheme}://{host}/@{user}/{id}' },
+    ])
+    const table = defineEmbedUrls(value)
+    const read = table.readUrl('https://social.example/@alice/123', { isAnyHost: true })
+
+    expect(read?.values).toEqual({ scheme: 'https', host: 'social.example', id: '123' })
+  })
+
   it('should build the page of a player URL', () => {
     const value = 'https://player.example.com/video/abc'
     const expected = 'https://example.com/watch/abc'
