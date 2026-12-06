@@ -22,9 +22,9 @@ const isJournalHost = (host: string): boolean => {
   return !isPathHost(host) && !isAnyOf(host, siteHosts)
 }
 
-// A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
-// site.
-const checks = { journal: dotlessRegex }
+// A journal or asylum name carries no dot, so a dotted segment such as `robots.txt` is a file
+// of the site.
+const checks = { journal: dotlessRegex, asylum: dotlessRegex }
 // A feed under a journal's path is a feed on a path host alone, and `www` in front of one is no
 // path host.
 const pathChecks = { host: isPathHost }
@@ -212,22 +212,22 @@ const pages = urlRows([
   },
   {
     key: 'asylum',
-    main: 'https://www.insanejournal.com/asylum/{journal}/tag/{tag}{/tail*}',
+    main: 'https://www.insanejournal.com/asylum/{asylum}/tag/{tag}{/tail*}',
     aliases: [
-      'https://www.insanejournal.com/community/{journal}/tag/{tag}{/tail*}',
-      'https://insanejournal.com/asylum/{journal}/tag/{tag}{/tail*}',
-      'https://insanejournal.com/community/{journal}/tag/{tag}{/tail*}',
-      'https://asylums.insanejournal.com/{journal}/tag/{tag}{/tail*}',
+      'https://www.insanejournal.com/community/{asylum}/tag/{tag}{/tail*}',
+      'https://insanejournal.com/asylum/{asylum}/tag/{tag}{/tail*}',
+      'https://insanejournal.com/community/{asylum}/tag/{tag}{/tail*}',
+      'https://asylums.insanejournal.com/{asylum}/tag/{tag}{/tail*}',
     ],
   },
   {
     key: 'asylum',
-    main: 'https://www.insanejournal.com/asylum/{journal}{/tail*}',
+    main: 'https://www.insanejournal.com/asylum/{asylum}{/tail*}',
     aliases: [
-      'https://www.insanejournal.com/community/{journal}{/tail*}',
-      'https://insanejournal.com/asylum/{journal}{/tail*}',
-      'https://insanejournal.com/community/{journal}{/tail*}',
-      'https://asylums.insanejournal.com/{journal}{/tail*}',
+      'https://www.insanejournal.com/community/{asylum}{/tail*}',
+      'https://insanejournal.com/asylum/{asylum}{/tail*}',
+      'https://insanejournal.com/community/{asylum}{/tail*}',
+      'https://asylums.insanejournal.com/{asylum}{/tail*}',
     ],
   },
   { key: 'syndicated', main: 'https://feeds.insanejournal.com/{journal}/tag/{tag}{/tail*}' },

@@ -91,6 +91,10 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'http://d1.scribdassets.com/ScribdViewer.swf?document_id=12236822&access_key=key-196wuw8zci2vzyzu1ifb&page=1&version=1&viewMode=list',
+    'https://www.scribd.com/embeds/12236822/content?access_key=key-196wuw8zci2vzyzu1ifb&start_page=1',
+  ],
+  [
     'https://fr.scribd.com/embeds/488306777/content?start_page=1&view_mode=scroll&access_key=key-ZJXG4sWak4icye8tCa8g',
     'https://www.scribd.com/embeds/488306777/content?access_key=key-ZJXG4sWak4icye8tCa8g&start_page=1',
   ],
@@ -103,10 +107,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.scribd.com/mobile/doc/173385168',
     'https://www.scribd.com/embeds/173385168/content',
-  ],
-  [
-    'http://d1.scribdassets.com/ScribdViewer.swf?document_id=12236822&access_key=key-196wuw8zci2vzyzu1ifb&page=1&version=1&viewMode=list',
-    'https://www.scribd.com/embeds/12236822/content?access_key=key-196wuw8zci2vzyzu1ifb',
   ],
 ]
 

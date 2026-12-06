@@ -146,6 +146,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.arcgis.com/apps/dashboards/bda7594740fd40299423467b48e9ecf6',
   ],
   [
+    'https://www.arcgis.com/apps/dashboards/index.html#/bda7594740fd40299423467b48e9ecf6#home',
+    'https://www.arcgis.com/apps/dashboards/bda7594740fd40299423467b48e9ecf6',
+  ],
+  [
     'https://storymaps.arcgis.com/collections/984d18ba39934a2095bb793b28ad697e?item=2&header=false',
     'https://storymaps.arcgis.com/collections/984d18ba39934a2095bb793b28ad697e?item=2',
   ],

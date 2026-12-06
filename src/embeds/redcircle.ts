@@ -29,6 +29,12 @@ const embeds = urlRows([
       'https://api.podcache.net/embedded-show-player/sh/{showUuid}',
     ],
   },
+  // A show's player and page also take its name, as `wabi-sabi-lifestyle`, and load the same show.
+  {
+    key: 'show',
+    main: 'https://redcircle.com/embedded-show-webplayer/{show}',
+    aliases: ['https://redcircle.com/shows/{show}'],
+  },
 ])
 
 // An embed keeps no parameter its rows do not name.

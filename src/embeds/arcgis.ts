@@ -48,13 +48,14 @@ const embeds = urlRows([
     main: 'https://www.arcgis.com/apps/instant/{template}/index.html?appid={id}{&locale}',
     aliases: ['{scheme}://{host}/apps/instant/{template}/index.html?appid={id}{&locale}'],
   },
-  // The app shell names the dashboard in the fragment, with the dashboard's settings behind it,
-  // and the retired Operations Dashboard shell answers 301 onto it.
+  // The app shell names the dashboard in the fragment, with the dashboard's settings behind it
+  // after a `?` or a second `#`, and the retired Operations Dashboard shell answers 301 onto it.
   {
     key: 'dashboard',
     main: 'https://www.arcgis.com/apps/dashboards/{dashboardId}{?locale}',
     aliases: [
       '{scheme}://{host}/apps/dashboards/index.html#/{dashboardId}?{settings}',
+      '{scheme}://{host}/apps/dashboards/index.html#/{dashboardId}#{settings}',
       '{scheme}://{host}/apps/dashboards/index.html#/{dashboardId}',
       '{scheme}://{host}/apps/opsdashboard/index.html#/{dashboardId}?{settings}',
       '{scheme}://{host}/apps/opsdashboard/index.html#/{dashboardId}',

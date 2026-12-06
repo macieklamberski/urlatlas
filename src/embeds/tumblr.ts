@@ -2,10 +2,9 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// A blog key in a post frame is written `t:` and the key, and `T:` frames another page. The bare
-// key the older frame wrote names the same post, but its embed adds the prefix, which no row
-// writes.
-const blogKeyRegex = /^t:.+$/
+// A post frame writes its blog key behind `t:`, and `T:` frames another page. The bare key the
+// older frame wrote serves the same post, so the key holds no colon and the rows write the `t:`.
+const blogKeyRegex = /^[^:]+$/
 
 const checks = { blogKey: blogKeyRegex, postId: digitsRegex }
 
@@ -13,8 +12,11 @@ const checks = { blogKey: blogKeyRegex, postId: digitsRegex }
 const embeds = urlRows([
   {
     key: 'post',
-    main: 'https://embed.tumblr.com/embed/post/{blogKey}/{postId}/v2',
-    aliases: ['https://embed.tumblr.com/embed/post/{blogKey}/{postId}'],
+    main: 'https://embed.tumblr.com/embed/post/t:{blogKey}/{postId}/v2',
+    aliases: [
+      'https://embed.tumblr.com/embed/post/t:{blogKey}/{postId}',
+      'https://embed.tumblr.com/embed/post/{blogKey}/{postId}',
+    ],
   },
 ])
 

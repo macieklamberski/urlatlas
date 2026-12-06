@@ -163,6 +163,32 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const anyHostEmbedCases: Array<EmbedCase> = [
+  [
+    'http://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch&id=778885359811911680',
+    'post',
+    { scheme: 'http', host: 'www.example.com', id: '778885359811911680' },
+  ],
+  [
+    'https://www.example.com/res/community/twitter_embed/?id=778885359811911680',
+    'post',
+    { scheme: 'https', host: 'www.example.com', id: '778885359811911680' },
+  ],
+]
+
+const edgeAnyHostEmbedCases: Array<EmbedCase> = [
+  [
+    'http://www.example.com/res/community/twitter_embed/?iframe_id=twitter-embed-778885359811911680&amp;screen_name=EcoWatch&amp;id=778885359811911680&amp;name=EcoWatch',
+    'post',
+    { scheme: 'http', host: 'www.example.com', id: '778885359811911680' },
+  ],
+]
+
+const refusedAnyHostEmbedValues: Array<string> = [
+  'https://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch',
+  'https://www.example.com/res/community/twitter_embed/?id=not-a-status',
+]
+
 describe('x', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(x, [value, key, params], false)
@@ -183,6 +209,38 @@ describe('x', () => {
 
     it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainUrl(x, [value, expected], true)
+    })
+  })
+
+  describe('RebelMouse frame', () => {
+    const options = { isAnyHost: true }
+
+    it.each(anyHostEmbedCases)('should read %s as the %s embed', (value, key, params) => {
+      expectRead(x, [value, key, params], false, options)
+    })
+
+    it.each(edgeAnyHostEmbedCases)('should read %s as the %s embed', (value, key, params) => {
+      expectRead(x, [value, key, params], true, options)
+    })
+
+    it.each(refusedAnyHostEmbedValues)('should return undefined for %s', (value) => {
+      expect(x.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should build the player of the post the frame names', () => {
+      const value =
+        'http://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch&id=778885359811911680'
+      const values = x.readUrl(value, options)?.values ?? {}
+      const expected = 'https://platform.twitter.com/embed/Tweet.html?id=778885359811911680'
+
+      expect(x.buildUrl('post', values)).toBe(expected)
+    })
+
+    it('should not read the frame off any host', () => {
+      const value =
+        'http://www.example.com/res/community/twitter_embed/?screen_name=EcoWatch&id=778885359811911680'
+
+      expect(x.readUrl(value)).toBeUndefined()
     })
   })
 })

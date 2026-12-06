@@ -85,6 +85,14 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://www.irtve.es/drmn/embed/video/1429661/',
+    'https://www.rtve.es/drmn/embed/video/1429661/',
+  ],
+  [
+    'http://www.irtve.es/swf/v2/RTVEPlayer.swf?assetID=1429661_es_videos',
+    'https://www.rtve.es/drmn/embed/video/1429661/',
+  ],
   ['https://www.rtve.es/v/2474214/', 'https://www.rtve.es/drmn/embed/video/2474214/'],
   ['https://www.rtve.es/a/1925451/', 'https://www.rtve.es/drmn/embed/audio/1925451/'],
   [
