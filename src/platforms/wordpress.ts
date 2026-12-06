@@ -71,7 +71,7 @@ const isPostPath = (path: string): boolean => {
   )
 }
 
-const getFeedRows = (
+const getFeedRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
   page: string,
   formats: Array<FeedFormat>,
@@ -90,7 +90,7 @@ const getFeedRows = (
 }
 
 // The /feed/rss/ row comes first, so a host its check refuses builds and reads the plain row.
-const getTenantRows = (
+const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
   page: string,
   formats: Array<FeedFormat>,
@@ -104,7 +104,11 @@ const getTenantRows = (
 }
 
 // A site on its own domain, where nothing in the URL names WordPress.
-const getSiteRows = (key: string, page: string, formats: Array<FeedFormat>): Array<FeedUrlRow> => {
+const getSiteRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  page: string,
+  formats: Array<FeedFormat>,
+): Array<FeedUrlRow> => {
   return getFeedRows(key, `{scheme}://{host}{/base*}${page}`, formats).map((row) => ({
     ...row,
     variant: 'site',

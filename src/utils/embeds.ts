@@ -107,3 +107,12 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
 
   return { ...table, readUrl, getMainUrl, getPageUrl }
 }
+
+// A table with some of its methods replaced by the provider's own, for a read or a rewrite no row
+// can say.
+export const withEmbedMethods = /* #__NO_SIDE_EFFECTS__ */ <Key extends string, Row>(
+  table: EmbedUrlTable<Key, Row>,
+  methods: Partial<EmbedUrlTable<Key, Row>>,
+): EmbedUrlTable<Key, Row> => {
+  return { ...table, ...methods }
+}

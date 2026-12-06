@@ -119,7 +119,7 @@ export type FeedBuildHooks = {
 
 // A table whose builds run through hooks, on the table and on the table of each site, for a value
 // or a spelling no row can say, as a name turned into a host label.
-export const withFeedBuildHooks = <Key extends string, Row>(
+export const withFeedBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string, Row>(
   table: FeedUrlTable<Key, Row>,
   hooks: FeedBuildHooks,
 ): FeedUrlTable<Key, Row> => {
