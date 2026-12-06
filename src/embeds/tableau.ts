@@ -1,11 +1,10 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { questionlessRegex } from '../utils/urls.js'
 
 // The older viz page writes the player's query behind the sheet in its fragment, and no sheet
 // name holds a `?`.
-const sheetRegex = /^[^?]+$/
-
-const checks = { sheet: sheetRegex }
+const checks = { sheet: questionlessRegex }
 
 // The player is `/views/{workbook}/{sheet}` with `:embed=y` and `:showVizHome=no`, as the share
 // snippet's loader writes it. Without `:showVizHome=no` the route answers 302 to the viz page,
