@@ -31,6 +31,8 @@ const embedCases: Array<EmbedCase> = [
     'illust',
     { scheme: 'https', id: '68454421' },
   ],
+  ['https://embed.pixiv.net/oembed_iframe.php?type=novel&id=21843457', 'novel', { id: '21843457' }],
+  ['https://www.pixiv.net/novel/show.php?id=21843457', 'novel', { id: '21843457' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -38,7 +40,9 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://embed.pixiv.net/oembed_iframe.php?type=novel&id=93349282',
+  'https://embed.pixiv.net/oembed_iframe.php?type=zzqx&id=21843457',
+  'https://embed.pixiv.net/oembed_iframe.php?type=NOVEL&id=21843457',
+  'https://embed.pixiv.net/oembed_iframe.php?type=novel&id=1%262',
   'https://embed.pixiv.net/OEMBED_IFRAME.PHP?type=illust&id=149288339',
   'https://embed.pixiv.net/oembed_iframe.php?type=illust&id=../other',
   'https://embed.pixiv.net/framed.php?type=illust&id=93349282',
@@ -67,6 +71,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.pixiv.net/artworks/32104226',
     'https://embed.pixiv.net/oembed_iframe.php?type=illust&id=32104226',
   ],
+  [
+    'https://www.pixiv.net/novel/show.php?id=21843457',
+    'https://embed.pixiv.net/oembed_iframe.php?type=novel&id=21843457',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -84,6 +92,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.pixiv.net/embed_mk2.php?id=21083839_8595a4d2c55cbfd73b6d1bcd386bde6e',
     'https://www.pixiv.net/artworks/21083839',
+  ],
+  [
+    'https://embed.pixiv.net/oembed_iframe.php?type=novel&id=21843457',
+    'https://www.pixiv.net/novel/show.php?id=21843457',
   ],
 ]
 
