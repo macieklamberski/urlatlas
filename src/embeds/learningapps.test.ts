@@ -65,7 +65,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://learningapps.org/12554379', 'https://learningapps.org/12554379'],
+  ['https://learningapps.org/watch?app=12554379', 'https://learningapps.org/12554379'],
+  ['https://learningapps.org/show?v=12554379', 'https://learningapps.org/12554379'],
 ]
+
+const pagelessValues: Array<string> = ['https://learningapps.org/watch?app=pg9hvgqr522']
 
 describe('learningapps', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
@@ -82,6 +86,10 @@ describe('learningapps', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(learningapps.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessValues)('should build no page for %s', (value) => {
+    expect(learningapps.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {

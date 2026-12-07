@@ -39,6 +39,21 @@ const embedCases: Array<EmbedCase> = [
       rkey: '3mpk4zwbyxs2t',
     },
   ],
+  [
+    'https://bsky.app/profile/alice.bsky.social/post/3kgaz2bsxbs2y',
+    'post',
+    {
+      scheme: 'https',
+      host: 'bsky.app',
+      handle: 'alice.bsky.social',
+      rkey: '3kgaz2bsxbs2y',
+    },
+  ],
+  [
+    'https://embed.bsky.app/embed/bsky.app/app.bsky.feed.post/3kgaz2bsxbs2y',
+    'post',
+    { handle: 'bsky.app', rkey: '3kgaz2bsxbs2y' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -50,8 +65,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://bsky.app/profile/alice.bsky.social/post/3kgaz2bsxbs2y',
-  'https://embed.bsky.app/embed/bsky.app/app.bsky.feed.post/3kgaz2bsxbs2y',
+  'https://bsky.app/profile/alice/post/3kgaz2bsxbs2y',
   'https://embed.bsky.app/embed/alice.bsky.social/app.bsky.feed.like/3kgaz2bsxbs2y',
   'https://bsky.app/profile/did:plc:bgfdt2ekglwcly5wuclxdecw',
   'https://www.bsky.app/profile/did:plc:bgfdt2ekglwcly5wuclxdecw/post/3mpk4zwbyxs2t',
@@ -72,6 +86,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://main.bsky.dev/profile/did:plc:bgfdt2ekglwcly5wuclxdecw/post/3mpk4zwbyxs2t',
     'https://embed.bsky.app/embed/did:plc:bgfdt2ekglwcly5wuclxdecw/app.bsky.feed.post/3mpk4zwbyxs2t',
   ],
+  [
+    'https://deer.social/profile/alice.bsky.social/post/3kgaz2bsxbs2y?ref_src=embed',
+    'https://embed.bsky.app/embed/alice.bsky.social/app.bsky.feed.post/3kgaz2bsxbs2y',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -85,6 +103,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.bsky.app/embed/did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3kq7aeuwbg42k',
     'https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3kq7aeuwbg42k',
+  ],
+  [
+    'https://embed.bsky.app/embed/bsky.app/app.bsky.feed.post/3kgaz2bsxbs2y',
+    'https://bsky.app/profile/bsky.app/post/3kgaz2bsxbs2y',
   ],
 ]
 

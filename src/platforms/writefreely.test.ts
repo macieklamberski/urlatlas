@@ -14,7 +14,7 @@ const feedValues: Array<string> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  ['https://example.org/alice', 'blog', { blog: 'alice', scheme: 'https', host: 'example.org' }],
+  ['https://example.org/alice/', 'blog', { blog: 'alice', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/alice/a-post',
     'blog',
@@ -47,6 +47,7 @@ const rootPageCases: Array<PageCase> = [
 ]
 
 const edgeRootPageCases: Array<PageCase> = [
+  ['https://example.org/alice', 'blog', { blog: 'alice', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/TAG:coolify',
     'tag',
@@ -265,6 +266,30 @@ describe('writefreely', () => {
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(writefreely.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it('should read the root of a blog as its root variant', () => {
+      const value = 'https://example.org/alice/'
+      const options = { isAnyHost: true }
+      const page = writefreely.pages.readUrl(value, options)
+
+      expect(page?.row.variant).toBe('root')
+    })
+
+    it('should read the root of a blog without its trailing slash as its root variant', () => {
+      const value = 'https://example.org/alice'
+      const options = { isAnyHost: true }
+      const page = writefreely.pages.readUrl(value, options)
+
+      expect(page?.row.variant).toBe('root')
+    })
+
+    it('should read a post of a blog as no root variant', () => {
+      const value = 'https://example.org/alice/a-post'
+      const options = { isAnyHost: true }
+      const page = writefreely.pages.readUrl(value, options)
+
+      expect(page?.row.variant).toBeUndefined()
     })
 
     it('should read another stylesheet as a blog', () => {

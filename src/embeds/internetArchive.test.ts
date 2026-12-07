@@ -166,7 +166,7 @@ describe('internetArchive', () => {
   })
 
   it('should hide no row behind a check refusal', () => {
-    expect(findHiddenRows(internetArchive)).toEqual([])
+    expect(findHiddenRows(internetArchive)).toHaveLength(0)
   })
 
   it('should build the embed of a file inside an item', () => {

@@ -305,6 +305,13 @@ describe('substack', () => {
       expect(substack.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
 
+    it('should build the newsletter feed of a custom domain over https from its host', () => {
+      const value = { customDomain: 'www.example.com' }
+      const expected = 'https://www.example.com/feed'
+
+      expect(substack.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
+    })
+
     it('should return undefined for the newsletter feed of the apex host', () => {
       const value = {
         scheme: 'https',

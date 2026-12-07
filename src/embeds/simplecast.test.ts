@@ -21,6 +21,8 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://embed.simplecast.com/fc9a4d22', 'episode', { legacyId: 'fc9a4d22' }],
   ['http://embed.simplecast.com/fc9a4d22?color=fff', 'episode', { legacyId: 'fc9a4d22' }],
+  ['https://simplecast.com/e/1234567', 'episode', { legacyNumber: '1234567' }],
+  ['https://simplecast.com/e/144908?style=light', 'episode', { legacyNumber: '144908' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -33,6 +35,7 @@ const refusedEmbedValues: Array<string> = [
   'https://embed.simplecast.com/06de288b-8b48-49a1-8de1-32cedc5a2ee9',
   'https://player.simplecast.com/..%2Fa1b2c3d4',
   'https://simplecast.com/pricing',
+  'https://simplecast.com/e/abc123',
   'https://simplecast.com/',
   'https://simplecast.com.evil.test/e/1234567',
 ]
@@ -47,6 +50,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.simplecast.com/ac66d04c-a132-40b5-8f30-bd1f277b5521',
   ],
   ['http://embed.simplecast.com/fc9a4d22?color=fff', 'https://embed.simplecast.com/fc9a4d22'],
+  ['https://simplecast.com/e/144908?style=light', 'https://simplecast.com/e/144908'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

@@ -142,6 +142,9 @@ export type PlatformBase = {
   sites?: AnyUrlTable
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
   pages: AnyUrlTable
+  // The closed sets of values the platform publishes, by placeholder name, as Lemmy's sorts. A
+  // check still reads any value of the right shape, so a value the platform adds later reads too.
+  values?: Record<string, ReadonlyArray<string>>
 }
 
 // Any favicon table. A table takes only its own keys, so only a table of no keys stands for every

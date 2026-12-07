@@ -82,6 +82,22 @@ describe('infogram', () => {
     expectMainUrl(infogram, [value, expected], false)
   })
 
+  it('should build a current chart by default', () => {
+    expect(infogram.buildUrl('chart', { id: 'xCt9tZZlJeRza5h27e5F' })).toBe(
+      'https://e.infogram.com/_/xCt9tZZlJeRza5h27e5F?src=embed',
+    )
+  })
+
+  it('should build a legacy chart through its variant', () => {
+    const read = infogram.readUrl('https://e.infogr.am/lobby_w_ue-168048?src=embed')
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read?.row.variant).toBe('legacy')
+    expect(infogram.buildUrl('chart', read?.values, { select })).toBe(
+      'https://e.infogram.com/lobby_w_ue-168048?src=embed',
+    )
+  })
+
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(infogram.getPageUrl(value)).toBe(expected)
   })

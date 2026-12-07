@@ -5,6 +5,30 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 
+// The sorts Lemmy serves, in the one letter case it accepts: `sort=TopWeek` answers the feed and
+// `sort=topweek` a 400.
+const sorts = [
+  'Active',
+  'Hot',
+  'New',
+  'Old',
+  'TopHour',
+  'TopSixHour',
+  'TopTwelveHour',
+  'TopDay',
+  'TopWeek',
+  'TopMonth',
+  'TopThreeMonths',
+  'TopSixMonths',
+  'TopNineMonths',
+  'TopYear',
+  'TopAll',
+  'Controversial',
+  'Scaled',
+  'MostComments',
+  'NewComments',
+] as const
+
 // Lemmy is self-hosted, so nothing in a feed URL names it and the table only builds. A sort and a
 // limit from the page carry into the feed, and the row with the most of them filled is built.
 const feeds = feedRows([
@@ -56,30 +80,6 @@ const pages = urlRows([
 
 const table = defineFeedUrls('lemmy', feeds)
 
-// The sorts Lemmy serves, in the one letter case it accepts: `sort=TopWeek` answers the feed and
-// `sort=topweek` a 400.
-const sorts = [
-  'Active',
-  'Hot',
-  'New',
-  'Old',
-  'TopHour',
-  'TopSixHour',
-  'TopTwelveHour',
-  'TopDay',
-  'TopWeek',
-  'TopMonth',
-  'TopThreeMonths',
-  'TopSixMonths',
-  'TopNineMonths',
-  'TopYear',
-  'TopAll',
-  'Controversial',
-  'Scaled',
-  'MostComments',
-  'NewComments',
-]
-
 // A sort in any letter case is built in Lemmy's, and a word that is no sort is left out, so the
 // row without a sort is built.
 const getSortValues = (values: UrlValues): UrlValues => {
@@ -93,4 +93,5 @@ const getSortValues = (values: UrlValues): UrlValues => {
 export const lemmy = definePlatform({
   feeds: withFeedBuildHooks(table, { values: getSortValues }),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
+  values: { sort: sorts },
 })

@@ -34,6 +34,8 @@ const pages = urlRows([
   },
   { key: 'blog', main: '{scheme}://{host}{/base*}/archive' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/{blog}/tag:{tag}{/tail*}' },
+  // The root of a blog, which its title links, read apart from a post under it.
+  { key: 'blog', main: '{scheme}://{host}{/base*}/{blog}/', variant: 'root' },
   { key: 'blog', main: '{scheme}://{host}{/base*}/{blog}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])

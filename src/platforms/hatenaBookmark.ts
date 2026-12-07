@@ -12,7 +12,21 @@ const usernameRegex = /^[a-z][\w-]*$/i
 // The old search path names a text or a title search, which the search keeps as its `target`.
 const searchTargetRegex = /^(?:text|title)$/
 
-// A category is one word. The `all` category is the whole list, which has rows of its own.
+// The categories a hot or new entry list serves. The `all` category is the whole list, which has
+// rows of its own.
+const categories = [
+  'economics',
+  'entertainment',
+  'fun',
+  'game',
+  'general',
+  'it',
+  'knowledge',
+  'life',
+  'social',
+] as const
+
+// A category is one word.
 const checks = { category: wordRegex, username: usernameRegex }
 
 // A search feed carries the filters its page carries into its own feed link, and drops `page` and
@@ -78,4 +92,5 @@ export const hatenaBookmark = definePlatform({
     checks,
     lenient: { trailingSlash: true, textCase: true },
   }),
+  values: { category: categories },
 })

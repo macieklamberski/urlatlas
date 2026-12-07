@@ -6,10 +6,12 @@ import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['discourse.group', 'trydiscourse.com'] }
 
+// The periods a top list serves. Any other word builds a feed that answers 400.
+const periods = ['daily', 'weekly', 'monthly', 'quarterly', 'yearly', 'all'] as const
+
 const feedChecks = { topicId: digitsRegex }
 
-// A top list page names its period as a word, read in any letter case. Discourse serves six,
-// and a word it does not serve builds a feed that answers 400.
+// A top list page names its period as a word, read in any letter case.
 const pageChecks = { topicId: digitsRegex, period: wordRegex }
 
 // The feeds of a forum from its root, which a platform subdomain serves from and an install on its
@@ -62,4 +64,5 @@ export const discourse = definePlatform({
     checks: pageChecks,
     lenient: { valueCase: ['period'], trailingSlash: true, textCase: true },
   }),
+  values: { period: periods },
 })
