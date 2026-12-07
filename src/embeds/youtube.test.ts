@@ -234,6 +234,11 @@ const embedCases: Array<EmbedCase> = [
     { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '90', scheme: 'https' },
   ],
   [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ#t=24',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '24', scheme: 'https' },
+  ],
+  [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s',
     'video',
     { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '1m30s', scheme: 'https' },
@@ -273,7 +278,14 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.youtube.com/embed/dQw4w9WgXcQ&t=6s', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
-  ['https://www.youtube.com/embed/dQw4w9WgXcQ#t=24', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ#t=24',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=24',
+  ],
+  [
+    'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?end=60#t=24',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=24&end=60',
+  ],
   [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10#t=24',
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
