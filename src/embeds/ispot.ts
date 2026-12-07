@@ -1,11 +1,11 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player is `/share/{id}`, and the apex answers 301 onto www. The id is case-sensitive:
 // another casing names another spot or none. The spot's page `/ad/{id}/{slug}` names the same
 // spot, and answers 302 to its own slug for any other. The route answers 404 in capitals and with
 // a trailing slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'spot',
     main: 'https://www.ispot.tv/share/{id}',
@@ -19,4 +19,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const ispot = defineTable(embeds, embedOptions)
+export const ispot = defineEmbedUrls(embeds, embedOptions)

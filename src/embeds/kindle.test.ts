@@ -111,6 +111,13 @@ describe('kindle', () => {
     expectMainUrl(kindle, [value, expected], false)
   })
 
+  it('should write a card read on any host as the card on that host', () => {
+    const value = 'https://read.example.com/kp/card?asin=B08DGQCKF3&preview=inline'
+    const expected = 'https://read.example.com/kp/card?asin=B08DGQCKF3'
+
+    expect(kindle.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(kindle, [value, key, params], true)

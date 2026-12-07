@@ -1,9 +1,9 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The former `mrctv.org` and `www.mrctv.org` answer 301 onto the player with the id kept. The
 // route word in another case and a trailing slash answer 301 onto the player too.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://mrcvideo.org/embed/{id}',
@@ -16,4 +16,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const mrcvideo = defineTable(embeds, embedOptions)
+export const mrcvideo = defineEmbedUrls(embeds, embedOptions)
