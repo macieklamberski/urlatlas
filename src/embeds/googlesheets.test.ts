@@ -222,6 +222,21 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://docs.google.com/spreadsheets/d/abc/pubhtml',
+    'https://docs.google.com/spreadsheets/d/abc/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/abc/edit',
+    'https://docs.google.com/spreadsheets/d/abc/preview',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/abc/gviz/chartiframe?oid=1',
+    'https://docs.google.com/spreadsheets/d/abc/gviz/chartiframe?oid=1',
+  ],
+]
+
 describe('googlesheets', () => {
   it.each(embedCases)('should read %s as the %s frame', (value, key, params) => {
     expectRead(googlesheets, [value, key, params], false)
@@ -235,20 +250,7 @@ describe('googlesheets', () => {
     expectMainUrl(googlesheets, [value, expected], false)
   })
 
-  it.each([
-    [
-      'https://docs.google.com/spreadsheets/d/abc/pubhtml',
-      'https://docs.google.com/spreadsheets/d/abc/pubhtml',
-    ],
-    [
-      'https://docs.google.com/spreadsheets/d/abc/edit',
-      'https://docs.google.com/spreadsheets/d/abc/preview',
-    ],
-    [
-      'https://docs.google.com/spreadsheets/d/abc/gviz/chartiframe?oid=1',
-      'https://docs.google.com/spreadsheets/d/abc/gviz/chartiframe?oid=1',
-    ],
-  ])('should build %s back through its variant', (value, expected) => {
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
     const read = googlesheets.readUrl(value)
     const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
 

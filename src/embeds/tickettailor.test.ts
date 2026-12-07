@@ -104,6 +104,13 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.tickettailor.com/events/box/123?widget=true',
+    'https://www.tickettailor.com/events/box/123?widget=true',
+  ],
+]
+
 describe('tickettailor', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tickettailor, [value, key, params], false)
@@ -121,12 +128,7 @@ describe('tickettailor', () => {
     expect(tickettailor.getPageUrl(value)).toBe(expected)
   })
 
-  it.each([
-    [
-      'https://www.tickettailor.com/events/box/123?widget=true',
-      'https://www.tickettailor.com/events/box/123?widget=true',
-    ],
-  ])('should build %s back through its variant', (value, expected) => {
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
     const read = tickettailor.readUrl(value)
     const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
 
