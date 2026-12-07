@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The host serves files too, and no slug holds a dot. `preview` is no slug: the token row reads
@@ -12,25 +12,23 @@ const checks = {
 // of the 2.0 editor. The player serves a pen under any word there. `embed/preview/` is the
 // deferred player of the same pen, and the pen's page names it too. A private pen carries its
 // token as a segment behind the slug or as `token`, and the share dialog's `key` opens it.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'pen',
     main: 'https://codepen.io{/owner*}/embed/{id}/{token}{?key}',
     aliases: [
       'https://codepen.io{/owner*}/embed/preview/{id}/{token}{?key}',
-      'https://codepen.io{/owner*}/pen/{id}/{token}{?key}',
       'https://codepen.io{/owner*}/embed/{id}?token={token}{&key}',
       'https://codepen.io{/owner*}/embed/preview/{id}?token={token}{&key}',
       'https://codepen.io{/owner*}/pen/{id}?token={token}{&key}',
     ],
+    page: 'https://codepen.io{/owner*}/pen/{id}/{token}{?key}',
   },
   {
     key: 'pen',
     main: 'https://codepen.io{/owner*}/embed/{id}{?key}',
-    aliases: [
-      'https://codepen.io{/owner*}/embed/preview/{id}{?key}',
-      'https://codepen.io{/owner*}/pen/{id}{?key}',
-    ],
+    aliases: ['https://codepen.io{/owner*}/embed/preview/{id}{?key}'],
+    page: 'https://codepen.io{/owner*}/pen/{id}{?key}',
   },
 ])
 
@@ -42,4 +40,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
-export const codepen = defineTable(embeds, embedOptions)
+export const codepen = defineEmbedUrls(embeds, embedOptions)
