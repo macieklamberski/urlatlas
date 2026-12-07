@@ -63,32 +63,8 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     }
   }
 
-  // A read on any host or under a base writes its main URL on the URL's own host, so a row whose
-  // main URL writes a host of its own gets none there. Its player is that row's main URL, built
-  // from the values of the read, as X's post for a publisher's tweet frame.
-  const buildReadMainUrl = (url: string, mainOptions: UrlMainOptions): string | undefined => {
-    if (!mainOptions.isAnyHost && mainOptions.base === undefined) {
-      return
-    }
-
-    const read = table.readUrl(url, mainOptions)
-
-    if (!read) {
-      return
-    }
-
-    return table.buildUrl(read.key, read.values, {
-      encoding: mainOptions.encoding,
-      rawValues: read.rawValues,
-    })
-  }
-
   const getMainUrl = (url: string, mainOptions: UrlMainOptions = {}): string | undefined => {
-    return (
-      table.getMainUrl(url, mainOptions) ??
-      buildReadMainUrl(url, mainOptions) ??
-      buildPageMainUrl(pages.readUrl(url), mainOptions)
-    )
+    return table.getMainUrl(url, mainOptions) ?? buildPageMainUrl(pages.readUrl(url), mainOptions)
   }
 
   const getPageUrl = (url: string, readOptions?: UrlReadOptions): string | undefined => {

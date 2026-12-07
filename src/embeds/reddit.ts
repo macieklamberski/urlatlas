@@ -14,16 +14,10 @@ const embedHosts = {
   ],
 }
 
-// An s9e frame glues its settings onto the post ID behind a second `#`, where the ID ends.
-const hashlessRegex = /^[^#]+$/
-
-const checks = { postId: hashlessRegex }
-
 // The player takes the whole permalink, the subreddit or account in front of the post: the post id
 // alone answers the not-found shell. A comment's permalink writes `/comment/{commentId}/` in place
 // of the title slug, and the player serves both. The player answers only `/user/`, so `/u/` is
-// read as its alias. A slug is dropped, and so is every query parameter. A forum's s9e MediaEmbed
-// frame names a subreddit's post in its fragment, with its own settings behind a second `#`.
+// read as its alias. A slug is dropped, and so is every query parameter.
 const embeds = embedRows([
   {
     key: 'comment',
@@ -51,8 +45,6 @@ const embeds = embedRows([
     aliases: [
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/',
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/{slug}/',
-      'https://s9e.github.io/iframe/2/reddit.min.html#{subreddit}/comments/{postId}',
-      'https://s9e.github.io/iframe/2/reddit.min.html#{subreddit}/comments/{postId}#{+settings}',
     ],
     page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/',
   },
@@ -77,7 +69,6 @@ const embeds = embedRows([
 
 const embedOptions = {
   hosts: embedHosts,
-  checks,
   isQueryKept: false,
   lenient: { trailingSlash: true },
 }

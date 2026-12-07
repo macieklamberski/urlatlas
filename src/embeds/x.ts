@@ -12,8 +12,7 @@ const checks = { id: digitsRegex, handle: wordRegex, version: versionRegex }
 // The embed is platform.twitter.com, which platform.x.com answers 302 to. A status page under any
 // handle, or under none, names the same post, and the 2015 to 2017 video and card frames do too:
 // they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
-// a photo or video view behind it, as `/photo/1`, to the post. RebelMouse frames a post on its
-// publisher's own site by `id` alone, and nothing in that host names X, so it reads on any host.
+// a photo or video view behind it, as `/photo/1`, to the post.
 // The page takes `i` for the handle, which x.com answers 307 onto the post under its handle.
 const embeds = embedRows([
   {
@@ -32,7 +31,6 @@ const embeds = embedRows([
       '{scheme}://{host}/i/videos/tweet/{id}',
       '{scheme}://{host}/i/videos/{id}',
       '{scheme}://{host}/i/cards/tfw/{version}/{id}',
-      '{scheme}://{host}/res/community/twitter_embed/?id={id}',
     ],
     page: 'https://x.com/i/status/{id}',
   },
