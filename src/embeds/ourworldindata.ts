@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A chart's image and data sit beside its page as `{slug}.png`, `.svg` and `.csv`, and no slug
@@ -9,7 +9,7 @@ const checks = { slug: dotlessRegex }
 // The embed dialog frames the chart's or the explorer's own page. The route words answer in
 // lowercase only, `/GRAPHER/` with 404, a trailing slash and www with 301. An explorer the site
 // moved to a chart answers 301 or 302 to a chart slug it picks, so the explorer row keeps its own.
-const embeds = urlRows([
+const embeds = embedRows([
   { key: 'chart', main: 'https://ourworldindata.org/grapher/{slug}' },
   { key: 'explorer', main: 'https://ourworldindata.org/explorers/{slug}' },
 ])
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const ourworldindata = defineTable(embeds, embedOptions)
+export const ourworldindata = defineEmbedUrls(embeds, embedOptions)

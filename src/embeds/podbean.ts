@@ -1,12 +1,12 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // An episode id is hyphen-joined runs of letters and digits, as `wyvke-1aefb6c-pb`, so the route
 // words `audio` and `multi` under `/media/player/` name no episode.
 const checks = { id: /^[\da-z]+(?:-[\da-z]+)+$/i }
 
 // The legacy `/media/player/{id}` answers 301 to the v2 player of the same episode.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://www.podbean.com/player-v2/?i={id}',
@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const podbean = defineTable(embeds, embedOptions)
+export const podbean = defineEmbedUrls(embeds, embedOptions)
