@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Speaker Deck serves files on its own host, and no deck id holds a dot.
@@ -8,7 +8,7 @@ const checks = { id: dotlessRegex }
 // The embed opens on `slide`. The legacy `/embed/{id}` frame answers 301 onto the embed, and the
 // first embed code's script, `/embed/{id}.js`, names the same deck. www answers 302 onto the bare
 // host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'deck',
     main: 'https://speakerdeck.com/player/{id}{?slide}',
@@ -25,4 +25,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const speakerdeck = defineTable(embeds, embedOptions)
+export const speakerdeck = defineEmbedUrls(embeds, embedOptions)
