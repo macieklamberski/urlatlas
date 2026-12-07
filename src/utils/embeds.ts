@@ -87,7 +87,7 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     return (
       table.getMainUrl(url, mainOptions) ??
       buildReadMainUrl(url, mainOptions) ??
-      buildPageMainUrl(pages.readUrl(url), mainOptions)
+      buildPageMainUrl(pages.readUrl(url, mainOptions), mainOptions)
     )
   }
 

@@ -2180,6 +2180,21 @@ describe('defineFeedUrls', () => {
 
       expect(selfHostedRootFeeds.getMainFeedUrl(value)).toBeUndefined()
     })
+
+    it('should return the hint of a feed read on any host', () => {
+      const value = 'https://example.org/forum/latest.rss'
+      const options = { isAnyHost: true }
+      const expected: FeedHint = { key: 'example:latest' }
+
+      expect(selfHostedRootFeeds.getFeedHint(value, options)).toEqual(expected)
+    })
+
+    it('should return the main URL of a feed read on any host', () => {
+      const value = 'https://example.org/forum/latest.rss'
+      const options = { isAnyHost: true }
+
+      expect(selfHostedRootFeeds.getMainFeedUrl(value, options)).toBe(value)
+    })
   })
 })
 
@@ -2301,6 +2316,17 @@ describe('withFeedBuildHooks', () => {
     const expected: FeedHint = { key: 'example:posts' }
 
     expect(hooked.getFeedHint(value)).toEqual(expected)
+  })
+
+  it('should respell the main URL of a feed read on any host', () => {
+    const selfHosted = withFeedBuildHooks(selfHostedRootFeeds, {
+      url: (url, key) => `${url}#${key}`,
+    })
+    const value = 'https://example.org/forum/latest.rss'
+    const options = { isAnyHost: true }
+    const expected = 'https://example.org/forum/latest.rss#latest'
+
+    expect(selfHosted.getMainFeedUrl(value, options)).toBe(expected)
   })
 
   it('should return undefined for a build the values do not fill', () => {

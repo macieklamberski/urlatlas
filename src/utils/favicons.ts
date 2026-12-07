@@ -100,14 +100,15 @@ export const defineFaviconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends F
     ...onPage(urls),
     // Read then build: the main URL writes the values it names and drops the rest, so another size
     // or crop of the same image becomes the one the main URL writes.
-    getMainFaviconUrl: (url) => {
-      const match = urls.readUrl(url)
+    getMainFaviconUrl: (url, mainOptions = {}) => {
+      const match = urls.readUrl(url, mainOptions)
 
       if (match?.key !== 'icon') {
         return
       }
 
       return urls.buildUrl(match.key, match.values, {
+        encoding: mainOptions.encoding,
         rawValues: match.rawValues,
         select: (row) => row.main === match.row.main,
       })

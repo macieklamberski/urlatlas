@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
@@ -127,6 +127,14 @@ describe('redmine', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expectFeedHint(redmine, [value, expected], false)
+    })
+
+    it('should return the hint of a filtered issues feed on any host', () => {
+      const value = 'https://tracker.example.org/projects/acme/issues.atom?tracker_id=1'
+      const options = { isAnyHost: true }
+      const expected: FeedHint = { key: 'redmine:project-filtered-issues' }
+
+      expect(redmine.feeds.getFeedHint(value, options)).toEqual(expected)
     })
 
     it('should return undefined for a page on a site subdomain', () => {

@@ -83,8 +83,8 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
     platform,
     rows: urls.rows,
     ...onPage(urls),
-    getFeedHint: (url) => {
-      const match = urls.readUrl(url)
+    getFeedHint: (url, readOptions) => {
+      const match = urls.readUrl(url, readOptions)
 
       if (!match) {
         return
@@ -205,9 +205,9 @@ export const withFeedBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string
   return {
     ...table,
     ...onPage(table),
-    getMainFeedUrl: (url) => {
-      const mainUrl = table.getMainFeedUrl(url)
-      const key = table.readUrl(url)?.key
+    getMainFeedUrl: (url, mainOptions) => {
+      const mainUrl = table.getMainFeedUrl(url, mainOptions)
+      const key = table.readUrl(url, mainOptions)?.key
 
       return mainUrl === undefined || key === undefined ? mainUrl : respellUrl(key, mainUrl)
     },

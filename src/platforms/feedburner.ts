@@ -1,5 +1,4 @@
 import { startsWithAnyOf } from 'trousse'
-import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -27,14 +26,14 @@ const table = defineFeedUrls('feedburner', feeds, { isQueryKept: false })
 
 // A path that starts with `~` is a click-through link to a post, as `/~r/{feed}/~3/{id}`. It is
 // no feed, and it still moves to the main host as every FeedBurner URL does.
-const getFeedHint = (url: string): FeedHint | undefined => {
-  const [segment] = table.readUrl(url)?.values.path ?? []
+const getFeedHint: typeof table.getFeedHint = (url, options) => {
+  const [segment] = table.readUrl(url, options)?.values.path ?? []
 
   if (!segment || startsWithAnyOf(segment, '~')) {
     return
   }
 
-  return table.getFeedHint(url)
+  return table.getFeedHint(url, options)
 }
 
 export const feedburner = definePlatform({
