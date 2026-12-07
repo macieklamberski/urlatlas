@@ -2,10 +2,11 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { dottedVersionRegex } from '../utils/urls.js'
 
-const flashPlayerRegex = /^\w*player$/
+const flashPlayerRegex = /^(?:\w*player|loader)$/
 
 // The static host's Flash players sat under a version folder, as `v1.0.0080`, and the video
-// players among them are named `player.swf` or end in it, as `qplayer.swf`.
+// players among them are named `player.swf` or end in it, as `qplayer.swf`, or are the
+// `loader.swf` Youku's own pages and embed codes used, which names the video in `VideoIDS` too.
 const checks = { version: dottedVersionRegex, player: flashPlayerRegex }
 
 // The player answers the same shell for any id, and the video page names the id. The player

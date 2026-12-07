@@ -12,6 +12,11 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { version: 'v1.0.0080', player: 'qplayer', id: 'XMTE4Mzc2NTcy' },
   ],
+  [
+    'http://static.youku.com/v1.0.0638/v/swf/loader.swf?VideoIDS=XMTQ3OTM4MzMxMg',
+    'video',
+    { version: 'v1.0.0638', player: 'loader', id: 'XMTQ3OTM4MzMxMg' },
+  ],
   ['https://v.youku.com/v_show/id_XMzcyOTE3NDQ=.html', 'video', { id: 'XMzcyOTE3NDQ=' }],
   [
     'http://player.youku.com/player.php/Type/Folder/Fid/3973501/Ob/1/Pt/2/sid/XMTM0ODQyODI0/v.swf',
@@ -36,7 +41,6 @@ const refusedEmbedValues: Array<string> = [
   'https://player.youku.com/embed/XODczMzU0NTAw/v.swf',
   'http://player.youku.com/v/player.php/sid/XODczMzU0NTAw/v.swf',
   'http://player.youku.com/player.php/sid/XODczMzU0NTAw/v.swf/extra',
-  'http://static.youku.com/v1.0.0080/v/swf/loader.swf?VideoIDS=XMTE4Mzc2NTcy',
   'http://static.youku.com/x/v1.0.0080/v/swf/qplayer.swf?VideoIDS=XMTE4Mzc2NTcy',
   'http://static.youku.com/v1.0.0080/v/swf/qplayer.swf/extra?VideoIDS=XMTE4Mzc2NTcy',
   'https://evil.test/embed/XODczMzU0NTAw',
@@ -54,6 +58,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'http://static.youku.com/v1.0.0080/v/swf/qplayer.swf?VideoIDS=XMTE4Mzc2NTcy&embedid=-&showAd=0',
+    'https://player.youku.com/embed/XMTE4Mzc2NTcy',
+  ],
+  [
+    'http://static.youku.com/v1.0.0149/v/swf/loader.swf?VideoIDS=XMTE4Mzc2NTcy&winType=adshow&isAutoPlay=true',
     'https://player.youku.com/embed/XMTE4Mzc2NTcy',
   ],
   [
