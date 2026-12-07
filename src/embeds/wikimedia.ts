@@ -1,10 +1,20 @@
+import { audioExtensions, isAnyOf, videoExtensions } from 'trousse'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // A file name ends in its extension, which tells a file page from any other page of a wiki.
-const fileNameRegex = /^[^/:]+\.\w+$/
+const fileNameRegex = /^[^/:]+\.(?<extension>\w+)$/
 
-const checks = { name: fileNameRegex }
+// The embed player plays an audio or a video file, and frames an image file as the image.
+const mediaExtensions = [...audioExtensions, ...videoExtensions]
+
+const isMediaFileName = (value: string): boolean => {
+  const extension = fileNameRegex.exec(value)?.groups?.extension
+
+  return isAnyOf(extension, mediaExtensions)
+}
+
+const checks = { name: isMediaFileName }
 
 // Any MediaWiki frames its player at the file page with `embedplayer=yes`, as Commons' embed dialog
 // writes it. Every wiki answers to `File:`, and a local namespace name such as `Datei:` names the
