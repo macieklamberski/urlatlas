@@ -55,6 +55,16 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { id: '08fa24c07c55aa24504f0ac93f7c2d01', p: 'KKiFZe0ka-lmMTIbZyvWig' },
   ],
+  [
+    'http://video.rutube.ru/7b94924b886f4e4197e2c51d79281c67',
+    'video',
+    { id: '7b94924b886f4e4197e2c51d79281c67' },
+  ],
+  [
+    'http://rutube.ru/player.swf?hash=c7cadcdf05ecd5edb6b22745663ab1db',
+    'video',
+    { id: 'c7cadcdf05ecd5edb6b22745663ab1db' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -98,7 +108,6 @@ const refusedEmbedValues: Array<string> = [
   'https://rutube.ru/api/play/embed/c91d5d8847c7c5391a090fff38c86f34/',
   'https://rutube.ru/api/pl/?pl_video=20a54e4a6f61441d808db45f823a7809',
   'https://rutube.ru/pl/?pl_id=1234&pl_type=user',
-  'http://video.rutube.ru/2d0970f507fe8ecf63c5e570a2ddc74a',
   'https://evil.test/play/embed/c91d5d8847c7c5391a090fff38c86f34/',
 ]
 
@@ -124,6 +133,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://rutube.ru/video/private/08fa24c07c55aa24504f0ac93f7c2d01/?p=KKiFZe0ka-lmMTIbZyvWig',
     'https://rutube.ru/play/embed/08fa24c07c55aa24504f0ac93f7c2d01?p=KKiFZe0ka-lmMTIbZyvWig',
   ],
+  [
+    'http://video.rutube.ru/7b94924b886f4e4197e2c51d79281c67',
+    'https://rutube.ru/play/embed/7b94924b886f4e4197e2c51d79281c67',
+  ],
+  [
+    'http://rutube.ru/player.swf?hash=c7cadcdf05ecd5edb6b22745663ab1db',
+    'https://rutube.ru/play/embed/c7cadcdf05ecd5edb6b22745663ab1db',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -145,6 +162,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://rutube.ru/pl/?pl_video=73502f04b326cc20937a65e122a88cf8',
     'https://rutube.ru/video/73502f04b326cc20937a65e122a88cf8/',
+  ],
+  [
+    'http://video.rutube.ru/7b94924b886f4e4197e2c51d79281c67',
+    'https://rutube.ru/video/7b94924b886f4e4197e2c51d79281c67/',
   ],
 ]
 
