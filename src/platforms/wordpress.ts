@@ -52,6 +52,8 @@ const feedRssSpellings: Array<[FeedFormat, Array<string>]> = [
   ['rss', ['/feed/', '/?feed=rss', '/feed/rss2/', '/?feed=rss2', '/feed/rss/']],
 ]
 
+const siteSpellings = [...feedRssSpellings, ...feedSpellings.filter(([format]) => format !== 'rss')]
+
 const postsFormats: Array<FeedFormat> = ['rss', 'atom', 'rdf']
 // WordPress has no RDF comment template, so the RDF form of a comment feed lists posts.
 const commentsFormats: Array<FeedFormat> = ['rss', 'atom']
@@ -103,13 +105,16 @@ const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   ]
 }
 
-// A site on its own domain, where nothing in the URL names WordPress.
+// A site on its own domain, where nothing in the URL names WordPress. On 46zoo.xii.jp on
+// 2026-12-07, /feed/rss/ served the posts of /feed/ in the RSS 0.92 template, the same body as
+// ?feed=rss. Its comment feeds take no /feed/rss/: /comments/feed/rss/ served the posts there.
 const getSiteRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
   page: string,
   formats: Array<FeedFormat>,
+  spellings = siteSpellings,
 ): Array<FeedUrlRow> => {
-  return getFeedRows(key, `{scheme}://{host}{/base*}${page}`, formats).map((row) => ({
+  return getFeedRows(key, `{scheme}://{host}{/base*}${page}`, formats, spellings).map((row) => ({
     ...row,
     variant: 'site',
     isBuildOnly: true,
@@ -185,7 +190,7 @@ const feeds = feedRows([
   }),
   ...getTenantRows('post-comments', '{/post*}', commentsFormats),
   ...archiveKeys.flatMap((key) => getSiteRows(key, '{/path*}', postsFormats)),
-  ...getSiteRows('post-comments', '{/path*}', commentsFormats),
+  ...getSiteRows('post-comments', '{/path*}', commentsFormats, feedSpellings),
   ...getSiteRows('posts', '', postsFormats),
   {
     key: 'comments',
