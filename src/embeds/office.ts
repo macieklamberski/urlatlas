@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The viewer fetches the document from Microsoft's servers, so it needs a URL with a scheme or a
 // protocol-relative one. A path with no host loads nothing.
@@ -10,7 +10,7 @@ const checks = { src: documentUrlRegex }
 // The viewer renders somebody else's document, named whole by `src`. The embed snippet writes
 // `embed.aspx` and the share link `view.aspx`, and both render the same document. The viewer
 // answers 200 for any document and shows the failure inside the frame.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'document',
     main: 'https://view.officeapps.live.com/op/embed.aspx?src={src}',
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const office = defineTable(embeds, embedOptions)
+export const office = defineEmbedUrls(embeds, embedOptions)

@@ -1,11 +1,11 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The story player names a story and one of its audio files, the video player a story and one of
 // its videos. The retired video template and video player page name the same pair, and so does the
 // retired Flash player, `t=video` for a video and `t=audio` or none for audio. Some Flash carriers
 // join its query with `;`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.npr.org/embedded-video?storyId={storyId}&mediaId={mediaId}',
@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { semicolonSeparator: true },
 }
 
-export const npr = defineTable(embeds, embedOptions)
+export const npr = defineEmbedUrls(embeds, embedOptions)

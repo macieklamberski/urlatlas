@@ -1,10 +1,10 @@
 import { checks } from '../platforms/megaphone.js'
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The playlist host plays an episode named in `e` and a show named in `p`, from where it starts.
 // The legacy player plays an episode named in `e` or in its path.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://playlist.megaphone.fm/?e={episodeId}{&start}',
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const megaphone = defineTable(embeds, embedOptions)
+export const megaphone = defineEmbedUrls(embeds, embedOptions)
