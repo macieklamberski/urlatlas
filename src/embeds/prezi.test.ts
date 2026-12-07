@@ -34,6 +34,12 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://prezi.com/p/..%2Fx/embed', 'presentation', { id: '../x' }],
   ['https://prezi.com/pricing/business/', 'presentation', { id: 'pricing', slug: 'business' }],
+  ['https://prezi.com/i/embed/9rZzVvgrtTrThSwtXks2', 'design', { id: '9rZzVvgrtTrThSwtXks2' }],
+  [
+    'https://prezi-nocookies.com/i/embed/9rZzVvgrtTrThSwtXks2',
+    'design',
+    { id: '9rZzVvgrtTrThSwtXks2' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -42,6 +48,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ['https://prezi.com/p/n3rtkeyhvckt/embed/', 'presentation', { id: 'n3rtkeyhvckt' }],
   ['https://prezi.com/p/embed/07fqanglwhcw', 'presentation', { id: '07fqanglwhcw' }],
   ['https://prezi.com/V/EMBED/q88cqSPKvGcJH9t97Nmm', 'video', { id: 'q88cqSPKvGcJH9t97Nmm' }],
+  ['https://prezi.com/i/embed/9rZzVvgrtTrThSwtXks2/', 'design', { id: '9rZzVvgrtTrThSwtXks2' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -49,6 +56,9 @@ const refusedEmbedValues: Array<string> = [
   'https://prezi.com/v/watch/q88cqSPKvGcJH9t97Nmm/',
   'https://prezi.com/x/AmsY8GrnVuyJbYDH8QXI/embed',
   'https://prezi.com/x/embed/07fqanglwhcw/',
+  'https://prezi-nocookies.com/i/embed/',
+  'https://prezi-nocookies.com/i/view/9rZzVvgrtTrThSwtXks2',
+  'https://prezi-nocookies.com/x/i/embed/9rZzVvgrtTrThSwtXks2',
   'https://evil.test/p/n3rtkeyhvckt/embed',
   'https://prezi.com.evil.test/p/n3rtkeyhvckt/embed',
 ]
@@ -77,6 +87,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://prezi.com/v/view/q88cqSPKvGcJH9t97Nmm/',
     'https://prezi.com/v/embed/q88cqSPKvGcJH9t97Nmm/',
+  ],
+  [
+    'https://prezi-nocookies.com/i/embed/9rZzVvgrtTrThSwtXks2?parent_url=https%3A%2F%2Fexample.com%2Fpost',
+    'https://prezi.com/i/embed/9rZzVvgrtTrThSwtXks2',
   ],
 ]
 
