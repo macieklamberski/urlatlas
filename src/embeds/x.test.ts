@@ -89,6 +89,46 @@ const embedCases: Array<EmbedCase> = [
     'post',
     { scheme: 'https', host: 'twitter.com', version: 'v1', id: '1593251129147920386' },
   ],
+  [
+    'https://nitter.net/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'nitter.net', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://nitter.d420.de/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'nitter.d420.de', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://xcancel.com/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'xcancel.com', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://fxtwitter.com/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'fxtwitter.com', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://vxtwitter.com/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'vxtwitter.com', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://fixupx.com/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'fixupx.com', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://fixvx.com/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'fixvx.com', handle: 'user', id: '123456789012345' },
+  ],
+  [
+    'https://twittpr.com/user/status/123456789012345',
+    'post',
+    { scheme: 'https', host: 'twittpr.com', handle: 'user', id: '123456789012345' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -121,7 +161,9 @@ const refusedEmbedValues: Array<string> = [
   'https://x.com/search?q=feeds',
   'https://x.com/hashtag/feeds',
   'https://x.com/',
-  'https://vxtwitter.com/mattarderne/status/1593251129147920386',
+  'https://theordinaryknitter.net/user/status/123456789012345',
+  'https://nitter.net/user',
+  'https://nitter.net/pic/media%2FABC.jpg',
   'https://twitter.com.evil.test/mattarderne/status/1593251129147920386',
 ]
 
@@ -149,6 +191,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://x.com/mattarderne/status/1593251129147920386/video/1?s=20',
     'https://platform.twitter.com/embed/Tweet.html?id=1593251129147920386',
+  ],
+  [
+    'https://nitter.net/user/status/123456789012345#m',
+    'https://platform.twitter.com/embed/Tweet.html?id=123456789012345',
+  ],
+  [
+    'https://xcancel.com/user/status/123456789012345',
+    'https://platform.twitter.com/embed/Tweet.html?id=123456789012345',
+  ],
+  [
+    'https://fxtwitter.com/user/status/123456789012345',
+    'https://platform.twitter.com/embed/Tweet.html?id=123456789012345',
   ],
 ]
 

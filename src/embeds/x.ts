@@ -2,8 +2,26 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, versionRegex, wordRegex } from '../utils/urls.js'
 
-// A post's status page also answers on the mobile host.
-const embedHosts = { exact: ['x.com', 'twitter.com', 'mobile.twitter.com'] }
+// Nitter is self-hosted, so its instances cannot be listed: `nitter` is read as a whole host label,
+// never as a substring, which would claim theordinaryknitter.net.
+const nitterHostRegex = /^(?:.+\.)?nitter\..+$/
+
+// A post's status page also answers on the mobile host. The mirrors republish a post at the same
+// path under its id, and fxtwitter, fixupx, fixvx and twittpr send a browser to x.com themselves.
+const embedHosts = {
+  exact: [
+    'x.com',
+    'twitter.com',
+    'mobile.twitter.com',
+    nitterHostRegex,
+    'xcancel.com', // Nitter
+    'fxtwitter.com',
+    'vxtwitter.com',
+    'fixupx.com',
+    'fixvx.com',
+    'twittpr.com',
+  ],
+}
 
 // A post id is digits and a handle word characters. The retired card frame names its version as
 // `v1`.
@@ -36,9 +54,11 @@ const embeds = embedRows([
   },
 ])
 
+// A Nitter status link ends on `#m`, which the player does not read.
 const embedOptions = {
   hosts: embedHosts,
   checks,
+  isFragmentKept: false,
   isQueryKept: false,
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
