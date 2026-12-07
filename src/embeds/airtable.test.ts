@@ -103,6 +103,13 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const builtMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
+    'https://airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
+  ],
+]
+
 describe('airtable', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(airtable, [value, key, params], false)
@@ -118,6 +125,18 @@ describe('airtable', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(airtable.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(builtMainUrlCases)('should build %s back from its values', (value, expected) => {
+    const read = airtable.readUrl(value)
+
+    expect(read && airtable.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it('should build a view without its base', () => {
+    expect(airtable.buildUrl('view', { shareId: 'shrMnUTYyzmsdX8JT' })).toBe(
+      'https://airtable.com/embed/shrMnUTYyzmsdX8JT',
+    )
   })
 
   describe('edge spellings', () => {

@@ -143,6 +143,13 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const builtMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://stackblitz.com/github/transloadit/uppy/tree/main/examples/react',
+    'https://stackblitz.com/github/transloadit/uppy/tree/main/examples/react?embed=1',
+  ],
+]
+
 describe('stackblitz', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(stackblitz, [value, key, params], false)
@@ -158,6 +165,18 @@ describe('stackblitz', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(stackblitz.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(builtMainUrlCases)('should build %s back from its values', (value, expected) => {
+    const read = stackblitz.readUrl(value)
+
+    expect(read && stackblitz.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it('should build a repository without its path', () => {
+    expect(stackblitz.buildUrl('github', { owner: 'transloadit', repo: 'uppy' })).toBe(
+      'https://stackblitz.com/github/transloadit/uppy?embed=1',
+    )
   })
 
   describe('edge spellings', () => {

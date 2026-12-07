@@ -63,6 +63,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const builtMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE',
+    'https://www.yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE',
+  ],
+]
+
 describe('yumpu', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(yumpu, [value, key, params], false)
@@ -74,6 +81,18 @@ describe('yumpu', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(yumpu, [value, expected], false)
+  })
+
+  it.each(builtMainUrlCases)('should build %s back from its values', (value, expected) => {
+    const read = yumpu.readUrl(value)
+
+    expect(read && yumpu.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it('should build a document without its locale', () => {
+    expect(yumpu.buildUrl('document', { hash: 'z4xYaRXnsDqwc2GE' })).toBe(
+      'https://www.yumpu.com/en/embed/view/z4xYaRXnsDqwc2GE',
+    )
   })
 
   describe('edge spellings', () => {

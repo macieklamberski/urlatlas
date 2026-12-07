@@ -14,6 +14,16 @@ const customHosts = { tenant: ['aflip.in', 'hflip.co'] }
 const embeds = embedRows([
   {
     key: 'flipbook',
+    main: 'https://{host}/{name}#page/{page}',
+    aliases: ['{scheme}://{host}/{name}.html#page/{page}'],
+  },
+  {
+    key: 'flipbook',
+    main: 'https://{host}/{name}',
+    aliases: ['{scheme}://{host}/{name}.html'],
+  },
+  {
+    key: 'flipbook',
     main: 'https://heyzine.com/flip-book/{name}#page/{page}',
     aliases: [
       'https://heyzine.com/flip-book/{name}.html#page/{page}',
@@ -29,16 +39,6 @@ const embeds = embedRows([
       'https://cdn.heyzine.com/flip-book/{name}.html',
       'https://cdn.heyzine.com/flip-book/{name}',
     ],
-  },
-  {
-    key: 'flipbook',
-    main: 'https://{host}/{name}#page/{page}',
-    aliases: ['{scheme}://{host}/{name}.html#page/{page}'],
-  },
-  {
-    key: 'flipbook',
-    main: 'https://{host}/{name}',
-    aliases: ['{scheme}://{host}/{name}.html'],
   },
 ])
 

@@ -170,9 +170,20 @@ const embedOptions = {
 const embedTable = defineEmbedUrls(embeds, embedOptions)
 
 // The Flash playlist row reads `/p/{flashList}`, and the playlist it names is the PL list of the
-// same ID, so its main URL is the playlist row's. Only the playlist row writes `videoseries`, so an
-// ordinary `videoseries?list=` URL still reads as a playlist.
+// same ID, so its main URL and its build are the playlist row's. Only the playlist row writes
+// `videoseries`, so an ordinary `videoseries?list=` URL still reads as a playlist.
 // TODO: Revisit once urlmason has value transforms, urlmason#267.
+const buildEmbedUrl: typeof embedTable.buildUrl = (key, values, options) => {
+  if (key !== 'flash-playlist') {
+    return embedTable.buildUrl(key, values, options)
+  }
+
+  const playlistValues = { list: `PL${values?.flashList}` }
+
+  // A row filter names the Flash row, which the playlist build never reaches.
+  return embedTable.buildUrl('playlist', playlistValues, { ...options, select: undefined })
+}
+
 const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
   const read = embedTable.readUrl(url, options)
 
@@ -180,9 +191,10 @@ const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefi
     return embedTable.getMainUrl(url, options)
   }
 
-  const values = { list: `PL${read.values.flashList}` }
-
-  return embedTable.buildUrl('playlist', values, options)
+  return buildEmbedUrl(read.key, read.values, options)
 }
 
-export const youtube = withEmbedMethods(embedTable, { getMainUrl: getMainEmbedUrl })
+export const youtube = withEmbedMethods(embedTable, {
+  buildUrl: buildEmbedUrl,
+  getMainUrl: getMainEmbedUrl,
+})

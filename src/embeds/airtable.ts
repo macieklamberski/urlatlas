@@ -17,13 +17,13 @@ const checks = {
 const embeds = embedRows([
   {
     key: 'view',
-    main: 'https://airtable.com/embed/{shareId}',
-    page: 'https://airtable.com/{shareId}',
+    main: 'https://airtable.com/embed/{baseId}/{shareId}',
+    page: 'https://airtable.com/{baseId}/{shareId}',
   },
   {
     key: 'view',
-    main: 'https://airtable.com/embed/{baseId}/{shareId}',
-    page: 'https://airtable.com/{baseId}/{shareId}',
+    main: 'https://airtable.com/embed/{shareId}',
+    page: 'https://airtable.com/{shareId}',
   },
   {
     key: 'form',

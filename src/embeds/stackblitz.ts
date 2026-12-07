@@ -23,17 +23,17 @@ const embeds = embedRows([
   },
   {
     key: 'github',
-    main: 'https://stackblitz.com/github/{owner}/{repo}?embed=1{&file,initialpath,startScript}',
-    aliases: ['https://stackblitz.com/github/{owner}/{repo}{?file,initialpath,startScript}'],
-    page: 'https://stackblitz.com/github/{owner}/{repo}',
-  },
-  {
-    key: 'github',
     main: 'https://stackblitz.com/github/{owner}/{repo}{/path*}?embed=1{&file,initialpath,startScript}',
     aliases: [
       'https://stackblitz.com/github/{owner}/{repo}{/path*}{?file,initialpath,startScript}',
     ],
     page: 'https://stackblitz.com/github/{owner}/{repo}{/path*}',
+  },
+  {
+    key: 'github',
+    main: 'https://stackblitz.com/github/{owner}/{repo}?embed=1{&file,initialpath,startScript}',
+    aliases: ['https://stackblitz.com/github/{owner}/{repo}{?file,initialpath,startScript}'],
+    page: 'https://stackblitz.com/github/{owner}/{repo}',
   },
 ])
 
