@@ -24,6 +24,21 @@ const embedCases: Array<EmbedCase> = [
     'talk',
     { scheme: 'https', host: 'media.ccc.de', slug: 'why2025-23-tic-80-byte-jam' },
   ],
+  [
+    'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754',
+    'talk',
+    { slug: 'why2025-23-tic-80-byte-jam', t: '754' },
+  ],
+  [
+    'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754&l=deu&s=eng',
+    'talk',
+    { slug: 'why2025-23-tic-80-byte-jam', t: '754', options: 'l=deu&s=eng' },
+  ],
+  [
+    'https://media.ccc.de/v/why2025-23-tic-80-byte-jam#t=754',
+    'talk',
+    { scheme: 'https', host: 'media.ccc.de', slug: 'why2025-23-tic-80-byte-jam', t: '754' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -52,6 +67,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754',
     'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754',
+  ],
+  [
+    'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754&l=deu&s=eng',
+    'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754&l=deu&s=eng',
   ],
   [
     'https://app.media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed',
@@ -88,6 +107,16 @@ describe('mediaccc', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(mediaccc, [value, expected], false)
+  })
+
+  it('should write the start of a talk into the fragment', () => {
+    const value = {
+      slug: 'why2025-23-tic-80-byte-jam',
+      t: '754',
+    }
+    const expected = 'https://media.ccc.de/v/why2025-23-tic-80-byte-jam/oembed#t=754'
+
+    expect(mediaccc.buildUrl('talk', value)).toBe(expected)
   })
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {

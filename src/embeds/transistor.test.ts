@@ -7,6 +7,12 @@ const embedCases: Array<EmbedCase> = [
   ['https://share.transistor.fm/e/c3be87f9', 'episode', { id: 'c3be87f9' }],
   ['https://share.transistor.fm/e/c3be87f9/dark', 'episode', { id: 'c3be87f9', option: 'dark' }],
   ['https://share.transistor.fm/s/c3be87f9', 'episode', { id: 'c3be87f9' }],
+  ['https://share.transistor.fm/e/9c9c187c#t=20m55s', 'episode', { id: '9c9c187c', t: '20m55s' }],
+  [
+    'https://share.transistor.fm/e/9c9c187c/dark#t=20m55s',
+    'episode',
+    { id: '9c9c187c', option: 'dark', t: '20m55s' },
+  ],
   ['https://share.transistor.fm/e/megamaker/latest', 'latest', { slug: 'megamaker' }],
   ['https://share.transistor.fm/e/megamaker/playlist', 'playlist', { slug: 'megamaker' }],
 ]
@@ -30,6 +36,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://share.transistor.fm/e/c3be87f9/dark', 'https://share.transistor.fm/e/c3be87f9'],
   [
     'https://share.transistor.fm/e/9c9c187c#t=20m55s',
+    'https://share.transistor.fm/e/9c9c187c#t=20m55s',
+  ],
+  [
+    'https://share.transistor.fm/e/9c9c187c/dark#t=20m55s',
     'https://share.transistor.fm/e/9c9c187c#t=20m55s',
   ],
 ]
@@ -56,6 +66,16 @@ describe('transistor', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(transistor, [value, expected], false)
+  })
+
+  it('should write the start of an episode into the fragment', () => {
+    const value = {
+      id: '9c9c187c',
+      t: '20m55s',
+    }
+    const expected = 'https://share.transistor.fm/e/9c9c187c#t=20m55s'
+
+    expect(transistor.buildUrl('episode', value)).toBe(expected)
   })
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
