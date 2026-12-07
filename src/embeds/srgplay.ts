@@ -19,10 +19,12 @@ const checks = {
 // 301 onto it from any route words after the unit, or none. A video's page names the same urn, as
 // does the popup player by the id after `urn:{unit}:video:`. SRF's retired per-show player answers
 // 404, and its ids play on the current one. A video urn is read by the rows that write
-// `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL.
+// `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL. A video
+// id does not say its unit, so a build writes SRF's player unless it selects the unit's variant.
 const embeds = embedRows([
   {
     key: 'video',
+    variant: 'srf',
     main: 'https://www.srf.ch/play/embed?urn=urn:srf:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:srf:video:{id}{&startTime}',
@@ -36,6 +38,7 @@ const embeds = embedRows([
   },
   {
     key: 'video',
+    variant: 'rts',
     main: 'https://www.rts.ch/play/embed?urn=urn:rts:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rts:video:{id}{&startTime}',
@@ -48,6 +51,7 @@ const embeds = embedRows([
   },
   {
     key: 'video',
+    variant: 'rsi',
     main: 'https://www.rsi.ch/play/embed?urn=urn:rsi:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rsi:video:{id}{&startTime}',
@@ -60,6 +64,7 @@ const embeds = embedRows([
   },
   {
     key: 'video',
+    variant: 'rtr',
     main: 'https://www.rtr.ch/play/embed?urn=urn:rtr:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rtr:video:{id}{&startTime}',

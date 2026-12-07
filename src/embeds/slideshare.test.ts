@@ -75,6 +75,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const profileCases: Array<[string, Record<string, string>]> = [
+  ['http://www.slideshare.net/haraldf', { account: 'haraldf' }],
+  ['http://www.slideshare.net/PSFK', { account: 'PSFK' }],
+]
+
 describe('slideshare', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(slideshare, [value, key, params], false)
@@ -86,6 +91,12 @@ describe('slideshare', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(slideshare, [value, expected], false)
+  })
+
+  it.each(profileCases)('should read %s as the author profile', (value, expected) => {
+    const profile = slideshare.readProfileUrl(value)
+
+    expect(profile?.values).toEqual(expected)
   })
 
   describe('edge spellings', () => {

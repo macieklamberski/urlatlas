@@ -204,6 +204,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://api.ca.kaltura.com/p/123/sp/12300/embedIframeJs/uiconf_id/456/partner_id/123?iframeembed=true&entry_id=1_abc',
+    'https://api.ca.kaltura.com/p/123/sp/12300/embedIframeJs/uiconf_id/456/partner_id/123?iframeembed=true&entry_id=1_abc',
+  ],
+  [
+    'https://api.ca.kaltura.com/p/123/embedPlaykitJs/uiconf_id/456?iframeembed=true&entry_id=1_abc',
+    'https://api.ca.kaltura.com/p/123/embedPlaykitJs/uiconf_id/456?iframeembed=true&entry_id=1_abc',
+  ],
+]
+
 describe('kaltura', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(kaltura, [value, key, params], false)
@@ -228,6 +239,13 @@ describe('kaltura', () => {
     // `/index.php/extwidget/embedIframe/entry_id/{entryId}/widget_id/_{partner}/uiconf_id/{uiconf}`
     // name the player `/p/{partner}/sp/{partner}00/embedIframeJs/…`, the main URL of another row
     // for most URLs, which no alias may write.
+  })
+
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
+    const read = kaltura.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && kaltura.buildUrl(read.key, read.values, { select })).toBe(expected)
   })
 
   describe('edge spellings', () => {
