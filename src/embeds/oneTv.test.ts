@@ -45,6 +45,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://1tv.ru/embed/34890:12', 'https://www.1tv.ru/embed/34890:12'],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.1tv.ru/i_newsvideo/123', 'https://www.1tv.ru/embed/123:17'],
+  ['https://www.1tv.ru/i_video/123', 'https://www.1tv.ru/embed/123:15'],
+]
+
 describe('oneTv', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(oneTv, [value, key, params], false)
@@ -56,6 +61,13 @@ describe('oneTv', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(oneTv, [value, expected], false)
+  })
+
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
+    const read = oneTv.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && oneTv.buildUrl(read.key, read.values, { select })).toBe(expected)
   })
 
   describe('edge spellings', () => {
