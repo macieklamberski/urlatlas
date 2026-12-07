@@ -11,6 +11,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dblp.org/feed/new.rss', { key: 'dblp:updates' }],
   ['https://dblp.org/feed/', { key: 'dblp:updates' }],
   ['http://dblp.org/feed/new.rss', { key: 'dblp:updates' }],
+  ['https://dblp.uni-trier.de/pid/10/3248.rss', { key: 'dblp:person' }],
+  ['https://dblp.uni-trier.de/feed/streams/conf/igarss.rss', { key: 'dblp:venue' }],
+  ['https://dblp.uni-trier.de/feed/new.rss', { key: 'dblp:updates' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -21,6 +24,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dblp.org/feed/', 'https://dblp.org/feed/new.rss'],
   ['http://dblp.org/feed/new.rss', 'https://dblp.org/feed/new.rss'],
   ['http://dblp.org/pid/10/3248.rss', 'https://dblp.org/pid/10/3248.rss'],
+  ['https://dblp.uni-trier.de/pid/10/3248.rss', 'https://dblp.org/pid/10/3248.rss'],
+  [
+    'https://dblp.uni-trier.de/feed/streams/conf/igarss.rss',
+    'https://dblp.org/feed/streams/conf/igarss.rss',
+  ],
+  ['https://dblp.uni-trier.de/feed/', 'https://dblp.org/feed/new.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -59,6 +68,16 @@ const pageCases: Array<PageCase> = [
   ['https://dblp.org/Rec/Conf/igarss/HuTJZY23', 'home', {}],
   ['https://dblp.org/DB/Conf/igarss/index.html', 'home', {}],
   ['https://dblp.org/', 'home', {}],
+  ['https://dblp.uni-trier.de/pid/10/3248.html', 'person', { group: '10', personId: '3248' }],
+  ['https://dblp.uni-trier.de/pid/10/3248', 'person', { group: '10', personId: '3248' }],
+  ['https://dblp.uni-trier.de/db/conf/igarss/', 'venue', { type: 'conf', venue: 'igarss' }],
+  [
+    'https://dblp.uni-trier.de/rec/conf/igarss/HuTJZY23',
+    'venue',
+    { type: 'conf', venue: 'igarss' },
+  ],
+  ['https://dblp.uni-trier.de/streams/conf/igarss', 'venue', { type: 'conf', venue: 'igarss' }],
+  ['https://dblp.uni-trier.de/', 'home', {}],
 ]
 
 const edgePageCases: Array<PageCase> = [
