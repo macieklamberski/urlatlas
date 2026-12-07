@@ -33,11 +33,11 @@ const embedCases: Array<EmbedCase> = [
       slug: 'add-to-your-godliness-brotherly-kindness-love-for-the-brethren',
     },
   ],
-  ['https://subsplash.com/+754a/embed/mi/+r58c2x5', 'media', { app: '+754a', item: '+r58c2x5' }],
+  ['https://subsplash.com/+754a/embed/mi/+r58c2x5', 'media', { app: '+754a', item: 'r58c2x5' }],
   [
     'https://subsplash.com/+754a/lb/mi/+r58c2x5?autoplay=true',
     'media',
-    { app: '+754a', item: '+r58c2x5' },
+    { app: '+754a', item: 'r58c2x5' },
   ],
 ]
 
@@ -90,8 +90,9 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://subsplash.com/u/cbcponca/media/d/zrgcjnm-add-to-your-godliness-brotherly-kindness-love-for-the-brethren',
     'https://subspla.sh/zrgcjnm',
   ],
-  ['https://subsplash.com/+754a/embed/mi/+r58c2x5', 'https://subspla.sh/+r58c2x5'],
-  ['https://subsplash.com/+754a/lb/mi/+r58c2x5?autoplay=true', 'https://subspla.sh/+r58c2x5'],
+  ['https://subsplash.com/+754a/embed/mi/+r58c2x5', 'https://subspla.sh/r58c2x5'],
+  ['https://subsplash.com/+754a/embed/mi/%2Br58c2x5', 'https://subspla.sh/r58c2x5'],
+  ['https://subsplash.com/+754a/lb/mi/+r58c2x5?autoplay=true', 'https://subspla.sh/r58c2x5'],
 ]
 
 describe('subsplash', () => {

@@ -145,6 +145,37 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://codepen.io/leaverou/embed/OJYzQjN?token=c8ec7595b68381e99d38441487db546f',
     'https://codepen.io/leaverou/pen/OJYzQjN/c8ec7595b68381e99d38441487db546f',
   ],
+  [
+    'https://codepen.io/editor/sturobson/embed/019f138e-9a52-7a4f-8fe8-39db4b632944',
+    'https://codepen.io/sturobson/pen/019f138e-9a52-7a4f-8fe8-39db4b632944',
+  ],
+  [
+    'https://codepen.io/editor/team/keyframers/embed/XJpKqXm',
+    'https://codepen.io/team/keyframers/pen/XJpKqXm',
+  ],
+  ['https://codepen.io/api/embed/XJpKqXm', 'https://codepen.io/anon/pen/XJpKqXm'],
+  ['https://codepen.io/anon/embed/preview/XJpKqXm', 'https://codepen.io/anon/pen/XJpKqXm'],
+  ['https://codepen.io/editor/project/embed/XJpKqXm', 'https://codepen.io/anon/pen/XJpKqXm'],
+]
+
+const pagelessValues: Array<string> = [
+  'https://codepen.io/api/embed/OJYzQjN/c8ec7595b68381e99d38441487db546f',
+  'https://codepen.io/anon/embed/XJpKqXm?key=abc123XYZ',
+]
+
+const embedBuildCases: Array<[Record<string, string | Array<string>>, string]> = [
+  [
+    { owner: ['argyleink'], id: 'XJpKqXm', token: '..' },
+    'https://codepen.io/argyleink/embed/XJpKqXm',
+  ],
+  [
+    { owner: ['argyleink'], id: 'XJpKqXm', token: '.' },
+    'https://codepen.io/argyleink/embed/XJpKqXm',
+  ],
+  [
+    { owner: ['argyleink'], id: 'XJpKqXm', token: 'abc' },
+    'https://codepen.io/argyleink/embed/XJpKqXm/abc',
+  ],
 ]
 
 describe('codepen', () => {
@@ -162,6 +193,14 @@ describe('codepen', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(codepen.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessValues)('should build no page for %s', (value) => {
+    expect(codepen.getPageUrl(value)).toBeUndefined()
+  })
+
+  it.each(embedBuildCases)('should build %o as %s', (values, expected) => {
+    expect(codepen.buildUrl('pen', values)).toBe(expected)
   })
 
   describe('edge spellings', () => {

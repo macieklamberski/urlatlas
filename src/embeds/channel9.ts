@@ -1,5 +1,6 @@
-import { isLocaleOrRegion } from 'trousse'
-import { defineEmbedUrls } from '../utils/embeds.js'
+import { isLocaleOrRegion, isString } from 'trousse'
+import type { UrlMainOptions } from 'urlmason'
+import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // Microsoft Learn took over Channel 9's videos, and `docs.microsoft.com` answers 301 onto
@@ -58,4 +59,40 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const channel9 = defineEmbedUrls(embeds, embedOptions)
+const embedTable = defineEmbedUrls(embeds, embedOptions)
+
+// Learn joins an event and its edition with a hyphen either may hold, as
+// `ev=net-fringe-net-fringe-2016`, and a read of the frame splits them at the last hyphen. A build
+// refuses values that read back split elsewhere, so a session is built from the split a read
+// gives, which writes the same frame.
+const buildEmbedUrl: typeof embedTable.buildUrl = (key, values, options) => {
+  const built = embedTable.buildUrl(key, values, options)
+  const event = values?.event
+  const edition = values?.edition
+
+  if (built || key !== 'session' || !isString(event) || !isString(edition)) {
+    return built
+  }
+
+  const joined = `${event}-${edition}`
+  const splitAt = joined.lastIndexOf('-')
+  const readValues = {
+    ...values,
+    event: joined.slice(0, splitAt),
+    edition: joined.slice(splitAt + 1),
+  }
+
+  return embedTable.buildUrl(key, readValues, options)
+}
+
+const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
+  const mainUrl = embedTable.getMainUrl(url, options)
+  const read = mainUrl ? undefined : embedTable.readUrl(url, options)
+
+  return read?.key === 'session' ? buildEmbedUrl(read.key, read.values, options) : mainUrl
+}
+
+export const channel9 = withEmbedMethods(embedTable, {
+  buildUrl: buildEmbedUrl,
+  getMainUrl: getMainEmbedUrl,
+})
