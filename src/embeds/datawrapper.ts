@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { version: digitsRegex }
@@ -8,7 +8,7 @@ const checks = { version: digitsRegex }
 // latest. A chart ID is case-sensitive: `8SK4Y` answers 404 where `8sk4Y` plays. The loader script
 // and the static PNG name the chart without a version. A path without its trailing slash answers
 // 307 to the one with it. An unpublished chart's preview carries its token in the fragment.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'chart',
     main: 'https://datawrapper.dwcdn.net/{id}/',
@@ -29,4 +29,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const datawrapper = defineTable(embeds, embedOptions)
+export const datawrapper = defineEmbedUrls(embeds, embedOptions)

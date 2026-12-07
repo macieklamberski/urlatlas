@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The viewer host serves a book's files under its account, so a book holds no dot.
@@ -7,7 +7,7 @@ const checks = { book: dotlessRegex }
 
 // The viewer answers 302 from a book without its trailing slash, and plays over `http` too. It
 // reads the page it opens on from `#p=`, the fragment the share dialog writes.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'book',
     main: 'https://online.fliphtml5.com/{account}/{book}/#p={page}',
@@ -25,4 +25,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const fliphtml5 = defineTable(embeds, embedOptions)
+export const fliphtml5 = defineEmbedUrls(embeds, embedOptions)

@@ -128,6 +128,13 @@ describe('heyzine', () => {
     expectMainUrl(heyzine, [value, expected], false)
   })
 
+  it('should write a book read on any host as the book on that host', () => {
+    const value = 'https://books.example.com/breakmag4.html#page/3'
+    const expected = 'https://books.example.com/breakmag4#page/3'
+
+    expect(heyzine.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(heyzine, [value, key, params], true)
