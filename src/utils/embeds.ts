@@ -1,11 +1,10 @@
 import {
   defineTable,
   type UrlMainOptions,
-  type UrlReadOptions,
   type UrlTableOptions,
   type UrlWriteOptions,
 } from 'urlmason'
-import type { EmbedUrlRow, EmbedUrlTable } from '../types.js'
+import type { EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
 import type { ExactRow } from './rows.js'
 
 // One table of a provider's embed URLs. A row's `page` names the page of the item its player
@@ -70,15 +69,18 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     )
   }
 
-  const getPageUrl = (url: string, readOptions?: UrlReadOptions): string | undefined => {
-    const read = readUrl(url, readOptions)
+  const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
+    const read = readUrl(url, pageOptions)
     const page = read?.row.page
 
     if (!read || !page) {
       return
     }
 
-    return pages.buildUrl(read.key, read.values, {
+    // A value the player URL carries wins over one the caller passes.
+    const values = { ...pageOptions?.values, ...read.values }
+
+    return pages.buildUrl(read.key, values, {
       rawValues: read.rawValues,
       select: (row) => row.main === page,
     })
