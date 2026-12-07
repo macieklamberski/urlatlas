@@ -2,16 +2,17 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, hexRegex } from '../utils/urls.js'
 
-// A start never holds a `?` or an `&`, so player settings glued onto the fragment, as
+// A start or an end never holds a `?` or an `&`, so player settings glued onto the fragment, as
 // `#t=4m16s?title=0` or `#t=4m16s&title=0`, are read apart from it.
-const startRegex = /^[^?&]+$/
+const timeRegex = /^[^?&]+$/
 
 // An unlisted video or event carries a hash beside its id, and the player takes a video's hash
 // only as `h=`. A page path names it as a segment after the id.
 const checks = {
   id: digitsRegex,
   h: hexRegex,
-  t: startRegex,
+  t: timeRegex,
+  end: timeRegex,
   eventId: digitsRegex,
   showcaseId: digitsRegex,
 }
@@ -41,6 +42,69 @@ const embeds = embedRows([
       'https://player.vimeo.com/event/{eventId}',
     ],
     page: 'https://vimeo.com/event/{eventId}',
+  },
+  // The player pauses at an `end` in the fragment, with or without a start before it.
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}',
+    aliases: [
+      'https://player.vimeo.com/video/{id}?t={queryT}&h={h}{&loop}#t={+t}&end={+end}',
+      'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}?{+glued}',
+      'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}&{+glued}',
+      'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&end={+end}&{+glued}',
+      'https://player2.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{user}/review/{id}/{h}{?loop}#t={+t}&end={+end}',
+    ],
+    page: 'https://vimeo.com/{id}/{h}',
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}{?loop}#t={+t}&end={+end}',
+    aliases: [
+      'https://player.vimeo.com/video/{id}?t={queryT}{&loop}#t={+t}&end={+end}',
+      'https://player.vimeo.com/video/{id}{?loop}#t={+t}&end={+end}?{+glued}',
+      'https://player.vimeo.com/video/{id}{?loop}#t={+t}&end={+end}&{+glued}',
+      'https://vimeo.com/{id}?t={queryT}{&loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{id}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{id}{?loop}#t={+t}&end={+end}&{+glued}',
+      'https://player2.vimeo.com/video/{id}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/channels/{channel}/{id}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/groups/{group}/videos/{id}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/album/{showcaseId}/video/{id}{?loop}#t={+t}&end={+end}',
+    ],
+    page: 'https://vimeo.com/{id}',
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#end={+end}',
+    aliases: [
+      'https://player.vimeo.com/video/{id}?h={h}{&loop}#end={+end}?{+glued}',
+      'https://player.vimeo.com/video/{id}?h={h}{&loop}#end={+end}&{+glued}',
+      'https://vimeo.com/{id}/{h}{?loop}#end={+end}',
+      'https://vimeo.com/{id}/{h}{?loop}#end={+end}&{+glued}',
+      'https://player2.vimeo.com/video/{id}?h={h}{&loop}#end={+end}',
+      'https://vimeo.com/{user}/review/{id}/{h}{?loop}#end={+end}',
+    ],
+    page: 'https://vimeo.com/{id}/{h}',
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}{?loop}#end={+end}',
+    aliases: [
+      'https://player.vimeo.com/video/{id}{?loop}#end={+end}?{+glued}',
+      'https://player.vimeo.com/video/{id}{?loop}#end={+end}&{+glued}',
+      'https://vimeo.com/{id}{?loop}#end={+end}',
+      'https://vimeo.com/{id}{?loop}#end={+end}&{+glued}',
+      'https://player2.vimeo.com/video/{id}{?loop}#end={+end}',
+      'https://vimeo.com/channels/{channel}/{id}{?loop}#end={+end}',
+      'https://vimeo.com/groups/{group}/videos/{id}{?loop}#end={+end}',
+      'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}#end={+end}',
+      'https://vimeo.com/album/{showcaseId}/video/{id}{?loop}#end={+end}',
+    ],
+    page: 'https://vimeo.com/{id}',
   },
   // A page or a player shared at a position carries it as `t` in the query, which the player
   // ignores, so the main URL moves it into the fragment as written. Where the fragment names a
