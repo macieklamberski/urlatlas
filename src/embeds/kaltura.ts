@@ -3,7 +3,8 @@ import { defineTable } from '../utils/tables.js'
 
 // The SaaS hosts serve every partner's player, and `cdnsecakmi` answers 302 to the same frame as
 // `cdnapisec`. The Canadian API host `api.ca.kaltura.com` serves its own partners only, so its
-// rows keep it.
+// rows keep it. A partner id does not say its host, so a build writes `cdnapisec` unless it selects
+// the `ca` variant.
 const embedHosts = {
   exact: ['kaltura.com', 'cdnapi.kaltura.com', 'cdnapisec.kaltura.com', 'cdnsecakmi.kaltura.com'],
 }
@@ -33,71 +34,86 @@ const scriptQuery = `?entry_id={entryId}${keptQuery}`
 const embeds = urlRows([
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${iframePath}${tokenQuery}`,
     aliases: [`{scheme}://{host}/${iframePath}${tokenQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${iframePath}${clipQuery}`,
     aliases: [`{scheme}://{host}/${iframePath}${clipQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${iframePath}${clipStartQuery}`,
     aliases: [`{scheme}://{host}/${iframePath}${clipStartQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${iframePath}${clipEndQuery}`,
     aliases: [`{scheme}://{host}/${iframePath}${clipEndQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${iframePath}${playerQuery}`,
     aliases: [`{scheme}://{host}/${iframePath}${scriptQuery}`],
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${iframePath}${tokenQuery}`,
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${iframePath}${clipQuery}`,
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${iframePath}${clipStartQuery}`,
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${iframePath}${clipEndQuery}`,
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${iframePath}${playerQuery}`,
     aliases: [`{scheme}://api.ca.kaltura.com/${iframePath}${scriptQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${playkitPath}${tokenQuery}`,
     aliases: [`{scheme}://{host}/${playkitPath}${tokenQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${playkitPath}${providerQuery}`,
     aliases: [`{scheme}://{host}/${playkitPath}${providerQuery}`],
   },
   {
     key: 'entry',
+    variant: 'saas',
     main: `https://cdnapisec.kaltura.com/${playkitPath}${playerQuery}`,
     aliases: [`{scheme}://{host}/${playkitPath}${scriptQuery}`],
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${playkitPath}${tokenQuery}`,
   },
   {
     key: 'entry',
+    variant: 'ca',
     main: `https://api.ca.kaltura.com/${playkitPath}${playerQuery}`,
     aliases: [`{scheme}://api.ca.kaltura.com/${playkitPath}${scriptQuery}`],
   },

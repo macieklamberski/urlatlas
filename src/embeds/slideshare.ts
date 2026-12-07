@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Every language host of slideshare.net, as `de.` and `fr.`, serves the same routes.
@@ -10,12 +10,14 @@ const checks = { deckId: digitsRegex }
 
 // The embed names a deck by its embed key. The route it replaced names the deck by its numeric
 // id and answers with a redirect to a key the server assigns, so it stays its own main URL. Some
-// feeds put `&doc=` where the `?` belonged, behind the id.
-const embeds = urlRows([
+// feeds put `&doc=` where the `?` belonged, behind the id. The owner's page, `/{account}`, is the
+// author's profile.
+const embeds = embedRows([
   {
     key: 'deck',
     main: 'https://www.slideshare.net/slideshow/embed_code/key/{embedKey}',
     aliases: ['{scheme}://{host}/slideshow/embed_code/key/{embedKey}'],
+    profile: 'https://www.slideshare.net/{account}',
   },
   {
     key: 'deck',
@@ -24,6 +26,7 @@ const embeds = urlRows([
       '{scheme}://{host}/slideshow/embed_code/{deckId}',
       '{scheme}://{host}/slideshow/embed_code/{deckId}&{settings}',
     ],
+    profile: 'https://www.slideshare.net/{account}',
   },
 ])
 
@@ -34,4 +37,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const slideshare = defineTable(embeds, embedOptions)
+export const slideshare = defineEmbedUrls(embeds, embedOptions)

@@ -8,6 +8,7 @@ describe('defineEmbedUrls', () => {
       key: 'video',
       main: 'https://player.example.com/video/{id}',
       page: 'https://example.com/watch/{id}',
+      profile: 'https://example.com/{user}',
     },
     { key: 'live', main: 'https://player.example.com/live/{channel}' },
   ])
@@ -100,6 +101,30 @@ describe('defineEmbedUrls', () => {
 
   it('should return undefined for a URL no row reads', () => {
     expect(table.getPageUrl('https://evil.test/video/abc')).toBeUndefined()
+  })
+
+  it('should read a row profile as its author', () => {
+    const value = 'https://example.com/alice'
+
+    const read = table.readProfileUrl(value)
+
+    expect(read?.values).toEqual({ user: 'alice' })
+  })
+
+  it('should read no embed from a row profile', () => {
+    expect(table.readUrl('https://example.com/alice')).toBeUndefined()
+  })
+
+  it('should read no profile from a player URL', () => {
+    expect(table.readProfileUrl('https://player.example.com/video/abc')).toBeUndefined()
+  })
+
+  it('should read no profile for a table whose rows name none', () => {
+    const value = embedRows([{ key: 'live', main: 'https://player.example.com/live/{channel}' }])
+
+    const profileless = defineEmbedUrls(value)
+
+    expect(profileless.readProfileUrl('https://example.com/alice')).toBeUndefined()
   })
 
   it('should build no page for a table whose rows name none', () => {

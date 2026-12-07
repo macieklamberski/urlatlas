@@ -14,11 +14,14 @@ const sections = [
   'physical-games',
   'books',
   'comics',
+  'game-mods',
   'misc',
 ] as const
 
 // The orders itch.io sorts a listing by, each the first filter of a sorted listing's path.
 const sorts = [
+  'new-and-popular',
+  'featured',
   'newest',
   'top-rated',
   'top-sellers',

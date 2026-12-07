@@ -273,6 +273,30 @@ describe('flickr', () => {
     expect(flickr.getPageUrl(value)).toBe(expected)
   })
 
+  describe('an owner the caller passes', () => {
+    it('should build the page of an album player under that owner', () => {
+      const value = 'https://embedr.flickr.com/photosets/72157704164072492'
+      const pageOptions = { values: { userId: '112691023@N04' } }
+      const expected = 'https://www.flickr.com/photos/112691023@N04/sets/72157704164072492'
+
+      expect(flickr.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should keep the owner an album URL already names', () => {
+      const value = 'https://www.flickr.com/photos/112691023@N04/albums/72157704164072492/player'
+      const pageOptions = { values: { userId: 'corinnedangas' } }
+      const expected = 'https://www.flickr.com/photos/112691023@N04/sets/72157704164072492'
+
+      expect(flickr.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build no page for an album player without one', () => {
+      const value = 'https://embedr.flickr.com/photosets/72157704164072492'
+
+      expect(flickr.getPageUrl(value)).toBeUndefined()
+    })
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(flickr, [value, key, params], true)
