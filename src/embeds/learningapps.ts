@@ -9,7 +9,7 @@ const checks = { id: alphanumericRegex }
 // `app`, `v` or `id`, and `app` takes the number and the public key alike. The player `/view{id}`
 // and the page `/display?v={id}` name the same exercise. `www` answers 302 to the home page, and
 // the route words answer in lowercase only. The exercise's page `/{number}` names it by its number
-// alone.
+// alone, so the row for a number reads first and carries the page.
 const embeds = embedRows([
   {
     key: 'exercise',
@@ -22,14 +22,23 @@ const embeds = embedRows([
       'https://learningapps.org/show?id={id}',
       'https://learningapps.org/display?v={id}',
       'https://learningapps.org/view{id}',
+      'https://learningapps.org/{id}',
     ],
+    checks: { id: digitsRegex },
+    page: 'https://learningapps.org/{id}',
   },
   {
     key: 'exercise',
     main: 'https://learningapps.org/watch?app={id}',
-    aliases: ['https://learningapps.org/{id}'],
-    checks: { id: digitsRegex },
-    page: 'https://learningapps.org/{id}',
+    aliases: [
+      'https://learningapps.org/watch?v={id}',
+      'https://learningapps.org/watch?id={id}',
+      'https://learningapps.org/show?app={id}',
+      'https://learningapps.org/show?v={id}',
+      'https://learningapps.org/show?id={id}',
+      'https://learningapps.org/display?v={id}',
+      'https://learningapps.org/view{id}',
+    ],
   },
 ])
 

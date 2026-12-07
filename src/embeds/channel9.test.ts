@@ -165,6 +165,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://learn.microsoft.com/en-us/events/build/2017/t6064/player',
     'https://learn-video.azurefd.net/vod/player?ev=build-2017&session=t6064',
   ],
+  [
+    'https://learn.microsoft.com/events/net-fringe/net-fringe-2016/net-fringe-2016/player',
+    'https://learn-video.azurefd.net/vod/player?ev=net-fringe-net-fringe-2016&session=net-fringe-2016',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -183,6 +187,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://channel9.msdn.com/Events/Build/2017/T6064/player',
     'https://learn-video.azurefd.net/vod/player?ev=Build-2017&session=T6064',
+  ],
+  [
+    'https://channel9.msdn.com/Events/NET-Fringe/NET-Fringe-2016/NET-Fringe-2016/player',
+    'https://learn-video.azurefd.net/vod/player?ev=NET-Fringe-NET-Fringe-2016&session=NET-Fringe-2016',
   ],
 ]
 
@@ -220,9 +228,16 @@ describe('channel9', () => {
     })
   })
 
-  it.todo('should write a sub-event whose name holds a hyphen as its main URL', () => {
-    // `/Events/NET-Fringe/NET-Fringe-2016/NET-Fringe-2016/player` reads, but the main URL joins the
-    // event and its edition with a hyphen and reads back split elsewhere, so it gets no main URL.
+  it('should build a session whose edition holds a hyphen', () => {
+    const values = {
+      event: 'net-fringe',
+      edition: 'net-fringe-2016',
+      session: 'net-fringe-2016',
+    }
+
+    expect(channel9.buildUrl('session', values)).toBe(
+      'https://learn-video.azurefd.net/vod/player?ev=net-fringe-net-fringe-2016&session=net-fringe-2016',
+    )
   })
 
   it.todo('should return undefined for a show embed that names no episode', () => {

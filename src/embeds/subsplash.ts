@@ -12,7 +12,7 @@ const checks = { code: wordRegex, app: appKeyRegex }
 // item's page names the same item. The retired app route answers 301 onto the org's player, and the
 // app key does not map to the org offline, so its row keeps it. Its lightbox answers 301 onto the
 // item's page. The `subspla.sh` share link names the item by its code alone, and answers 302 onto
-// the item's page with or without the app's plus.
+// the item's page with or without the plus the app route writes before it.
 const embeds = embedRows([
   {
     key: 'media',
@@ -25,8 +25,8 @@ const embeds = embedRows([
   },
   {
     key: 'media',
-    main: 'https://subsplash.com/{app}/embed/mi/{item}',
-    aliases: ['https://subsplash.com/{app}/lb/mi/{item}'],
+    main: 'https://subsplash.com/{app}/embed/mi/+{item}',
+    aliases: ['https://subsplash.com/{app}/lb/mi/+{item}'],
     page: 'https://subspla.sh/{item}',
   },
 ])
