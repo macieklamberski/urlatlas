@@ -1,18 +1,25 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A podcast and an episode are named by numeric ids. `episode_id=latest` plays the podcast alone.
 const checks = { id: digitsRegex, podcastId: digitsRegex, episodeId: digitsRegex }
 
 // The html5 player names an episode or a podcast in its path. The player Podomatic's snippet
-// writes today names the podcast in its path and one episode of it in `episode_id`.
-const embeds = urlRows([
-  { key: 'episode', main: 'https://podomatic.com/embed/html5/episode/{id}' },
+// writes today names the podcast in its path and one episode of it in `episode_id`. The html5
+// player plays any episode by its id. `/episodes/{id}` answers 308 onto the episode's page, which
+// is keyed on its publish time.
+const embeds = embedRows([
+  {
+    key: 'episode',
+    main: 'https://podomatic.com/embed/html5/episode/{id}',
+    page: 'https://www.podomatic.com/episodes/{id}',
+  },
   { key: 'podcast', main: 'https://podomatic.com/embed/html5/podcast/{id}' },
   {
     key: 'episode',
     main: 'https://podomatic.com/embed/v2/podcast/{podcastId}?episode_id={episodeId}',
+    page: 'https://www.podomatic.com/episodes/{episodeId}',
   },
   { key: 'podcast', main: 'https://podomatic.com/embed/v2/podcast/{podcastId}' },
 ])
@@ -23,4 +30,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const podomatic = defineTable(embeds, embedOptions)
+export const podomatic = defineEmbedUrls(embeds, embedOptions)
