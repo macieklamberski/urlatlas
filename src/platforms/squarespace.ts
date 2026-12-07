@@ -131,12 +131,12 @@ const readPageUrl = (url: string, options?: UrlReadOptions) => {
 
 // ponytail: a path value with `+` is built from its values, so the main URL drops the other query
 // parameters a rewrite keeps. Respell the URL itself if a feed needs one of them.
-const getMainFeedUrl = (url: string): string | undefined => {
-  const match = table.readUrl(url)
+const getMainFeedUrl: typeof table.getMainFeedUrl = (url, options) => {
+  const match = table.readUrl(url, options)
   const read = readPlusAsSpace(match, valueNames)
 
   if (!read || read === match) {
-    return table.getMainFeedUrl(url)
+    return table.getMainFeedUrl(url, options)
   }
 
   return table.getFeedUrl(read.key, { values: read.values, format: read.row.format })

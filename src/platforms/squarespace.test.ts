@@ -686,6 +686,22 @@ describe('squarespace', () => {
 
       expect(getMainFeedUrl(value, [squarespace])).toBe(expected)
     })
+
+    it('should write a tag feed on any host as its main URL', () => {
+      const value = 'https://blog.example.org/journal/tag/cats?format=rss'
+      const options = { isAnyHost: true }
+      const expected = 'https://blog.example.org/journal?tag=cats&format=rss'
+
+      expect(squarespace.feeds.getMainFeedUrl(value, options)).toBe(expected)
+    })
+
+    it('should write a tag with a plus on any host as its main URL', () => {
+      const value = 'https://blog.example.org/journal/tag/big+cats?format=rss'
+      const options = { isAnyHost: true }
+      const expected = 'https://blog.example.org/journal?tag=big%20cats&format=rss'
+
+      expect(squarespace.feeds.getMainFeedUrl(value, options)).toBe(expected)
+    })
   })
 
   describe('pages', () => {

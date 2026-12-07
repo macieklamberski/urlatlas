@@ -1,5 +1,4 @@
 import { isAnyOf, parseUrl } from 'trousse'
-import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -69,8 +68,8 @@ const table = defineFeedUrls('redmine', feeds, { hosts, checks })
 // `/issues.atom?set_filter=1&tracker_id=1`.
 const layoutParams = ['sort', 'per_page', 'page', 'c', 'group_by', 't', 'utf8', 'set_filter', 'key']
 
-const getFeedHint = (url: string): FeedHint | undefined => {
-  const hint = table.getFeedHint(url)
+const getFeedHint: typeof table.getFeedHint = (url, options) => {
+  const hint = table.getFeedHint(url, options)
   const parsedUrl = parseUrl(url)
 
   if (!parsedUrl || (hint?.key !== 'redmine:issues' && hint?.key !== 'redmine:project-issues')) {
