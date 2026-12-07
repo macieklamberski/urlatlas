@@ -103,9 +103,9 @@ const embeds = embedRows([
       // page reads the slash as the ID's first character and plays nothing.
       `{scheme}://{host}/watch?v=/{videoId}${playerAltQuery}`,
       // A watch or share link spells its start as `t`, in the query or the fragment, and an embed
-      // as `t` or `time_continue`. The player ignores both and reads `start`, in whole seconds
-      // only: `t=90` starts at 90, while `1m30s` or `1:04` moves over as written and starts at 0,
-      // as it did as `t`. A `start` beside a `t` wins.
+      // as `t` or `time_continue` in the query, or `t` in the fragment. The player ignores them all
+      // and reads `start`, in whole seconds only: `t=90` starts at 90, while `1m30s` or `1:04`
+      // moves over as written and starts at 0, as it did as `t`. A `start` beside a `t` wins.
       `{scheme}://{host}/watch?v={videoId}&start={start}&t={t}${offsetQuery}`,
       `{scheme}://{host}/watch?v={videoId}&start={start}${offsetQuery}#t={t}`,
       `{scheme}://{host}/watch?v={videoId}&t={start}${offsetQuery}`,
@@ -118,6 +118,8 @@ const embeds = embedRows([
       `{scheme}://{host}/embed/{videoId}?start={start}&time_continue={t}${offsetQuery}`,
       `{scheme}://{host}/embed/{videoId}?t={start}${offsetQuery}`,
       `{scheme}://{host}/embed/{videoId}?time_continue={start}${offsetQuery}`,
+      `{scheme}://{host}/embed/{videoId}?start={start}${offsetQuery}#t={t}`,
+      '{scheme}://{host}/embed/{videoId}{?end,list,index,clip,clipt,playlist,loop}#t={start}',
       `{scheme}://{host}/shorts/{videoId}${playerQuery}`,
       `{scheme}://{host}/live/{videoId}${playerQuery}`,
       `{scheme}://{host}/v/{videoId}${playerQuery}`,

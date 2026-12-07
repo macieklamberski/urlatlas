@@ -8,10 +8,16 @@ const checks = { id: dotlessRegex, slug: dotlessRegex }
 // An episode plays at `/e/{id}`, and its share page is `/s/{id}`. Any other segment after an
 // episode id is a display option, as `/dark`. A show plays its newest episode at
 // `/e/{slug}/latest` and its whole list at `/e/{slug}/playlist`, under the embed slug, which is
-// not the show's subdomain. The player seeks to the `#t=` in its fragment.
+// not the show's subdomain. The player seeks to the `#t=` in an episode's fragment, as `#t=20m55s`.
 const embeds = embedRows([
   { key: 'latest', main: 'https://share.transistor.fm/e/{slug}/latest' },
   { key: 'playlist', main: 'https://share.transistor.fm/e/{slug}/playlist' },
+  {
+    key: 'episode',
+    main: 'https://share.transistor.fm/e/{id}#t={t}',
+    aliases: ['https://share.transistor.fm/e/{id}/{option}#t={t}'],
+    page: 'https://share.transistor.fm/s/{id}',
+  },
   {
     key: 'episode',
     main: 'https://share.transistor.fm/e/{id}',
