@@ -207,6 +207,21 @@ const embedCases: Array<EmbedCase> = [
     { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
   ],
   [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/likes',
+    'user',
+    { pageOrigin: 'https://soundcloud.com', username: 'forss', tab: 'likes' },
+  ],
+  [
+    'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Fforss%2Ftracks',
+    'user',
+    { pageOrigin: 'http://soundcloud.com', username: 'forss', tab: 'tracks', scheme: 'http' },
+  ],
+  [
+    'https://soundcloud.com/forss/popular-tracks',
+    'user',
+    { host: 'soundcloud.com', username: 'forss', tab: 'popular-tracks', scheme: 'https' },
+  ],
+  [
     'https://on.soundcloud.com/0najajuRGrJ1TMJv89',
     'share',
     { code: '0najajuRGrJ1TMJv89', scheme: 'https' },
@@ -333,6 +348,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://on.soundcloud.com/oc32m?utm_source=clipboard',
     'https://w.soundcloud.com/player/?url=https://on.soundcloud.com/oc32m',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/likes&color=%23ff5500',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss',
+  ],
+  [
+    'https://soundcloud.com/forss/reposts',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss',
   ],
 ]
 
