@@ -38,13 +38,19 @@ export type EmbedUrlRow<Key extends string = string> = UrlRow<Key> & {
   profile?: string
 }
 
+// The values a page needs that the player URL lacks, which a consumer reads off the markup around
+// the player, as the owner of a Flickr album.
+export type EmbedPageOptions = UrlReadOptions & {
+  values?: UrlValues
+}
+
 // An embeds table, which also builds the page of the item a player URL plays and reads the
 // author's profile an item links.
 export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = UrlTable<
   Key,
   Row
 > & {
-  getPageUrl: (url: string, options?: UrlReadOptions) => string | undefined
+  getPageUrl: (url: string, options?: EmbedPageOptions) => string | undefined
   readProfileUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined
 }
 
