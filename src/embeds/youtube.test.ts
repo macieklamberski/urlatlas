@@ -218,6 +218,31 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://www.youtube.com/embed/live_stream', 'live-stream', {}],
   [
+    'https://yewtu.be/embed/OINa46HeWg8',
+    'video',
+    { host: 'yewtu.be', videoId: 'OINa46HeWg8', scheme: 'https' },
+  ],
+  [
+    'https://invidious.fdn.fr/embed/uC7h7pku900',
+    'video',
+    { host: 'invidious.fdn.fr', videoId: 'uC7h7pku900', scheme: 'https' },
+  ],
+  [
+    'https://piped.adminforge.de/embed/-oschd3Jshk',
+    'video',
+    { host: 'piped.adminforge.de', videoId: '-oschd3Jshk', scheme: 'https' },
+  ],
+  [
+    'https://inv.nadeko.net/embed/jTL_7Dhv6ww',
+    'video',
+    { host: 'inv.nadeko.net', videoId: 'jTL_7Dhv6ww', scheme: 'https' },
+  ],
+  [
+    'https://yewtu.be/embed/4hDbhjgsAHg?t=7',
+    'video',
+    { host: 'yewtu.be', videoId: '4hDbhjgsAHg', start: '7', scheme: 'https' },
+  ],
+  [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90',
     'video',
     { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', start: '90', scheme: 'https' },
@@ -269,6 +294,9 @@ const refusedEmbedValues: Array<string> = [
   'https://www.youtube.com/embed/abc',
   'https://example.com/embed/dQw4w9WgXcQ',
   'http://www.youtube.com/p/',
+  'https://pipedrive.example.com/embed/zz5KauCbjPI',
+  'https://notyewtu.be/embed/fHKJ6IXcJ0I',
+  'https://iv.melmac.space/embed/fHKJ6IXcJ0I',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -370,6 +398,21 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.youtube-nocookie.com/embed?listType=user_uploads&list=YouTube',
     'https://www.youtube.com/embed?listType=user_uploads&list=YouTube',
   ],
+  ['https://yewtu.be/embed/OINa46HeWg8', 'https://www.youtube.com/embed/OINa46HeWg8'],
+  ['https://inv.riverside.rocks/embed/PwV1-wZzT1Y', 'https://www.youtube.com/embed/PwV1-wZzT1Y'],
+  [
+    'https://invidious.snopyta.org/embed/CjOT3CFy15Y?start=1009',
+    'https://www.youtube.com/embed/CjOT3CFy15Y?start=1009',
+  ],
+  [
+    'https://inv.nadeko.net/embed/videoseries?list=OLAK5uy_nVrjWQJmbCwPk4l9KSh3t-zh46M7hs9tU',
+    'https://www.youtube.com/embed/videoseries?list=OLAK5uy_nVrjWQJmbCwPk4l9KSh3t-zh46M7hs9tU',
+  ],
+  ['https://yewtu.be/embed/4hDbhjgsAHg?t=7', 'https://www.youtube.com/embed/4hDbhjgsAHg?start=7'],
+  [
+    'https://invidious.silkky.cloud/embed/hZaQfnW1djo?time_continue=2&hl=en-US&local=true&autoplay=0&subtitles=%2C%2C',
+    'https://www.youtube.com/embed/hZaQfnW1djo?start=2',
+  ],
   [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90',
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90',
@@ -429,6 +472,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://www.youtube.com/embed//dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://www.youtube.com/Watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.yewtu.be/embed/3YzRyjDLov8?autoplay=0&rel=0',
+    'https://www.youtube.com/embed/3YzRyjDLov8',
+  ],
+  ['https://www.invidio.us/embed/i1IKnWDecwA', 'https://www.youtube.com/embed/i1IKnWDecwA'],
 ]
 
 describe('youtube', () => {

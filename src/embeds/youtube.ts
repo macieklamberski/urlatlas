@@ -6,7 +6,12 @@ import { ampersandlessRegex, wordOrHyphenRegex } from '../utils/urls.js'
 // A channel ID is UC and then word characters and hyphens.
 export const youtubeChannelIdRegex = /^UC[\w-]+$/
 
-// The hosts that serve the embed routes: YouTube's own and its privacy-enhanced host.
+// An Invidious or Piped instance runs on any host, which opens on its software's name.
+const frontendHostRegex = /^(?:invidious|piped)\..+$/
+
+// The hosts that serve the embed routes: YouTube's own and its privacy-enhanced host, and the
+// Invidious and Piped instances, which serve YouTube's routes for the same video IDs and read as
+// YouTube's own player.
 const embedHosts = {
   exact: [
     'youtube.com',
@@ -15,6 +20,11 @@ const embedHosts = {
     'music.youtube.com',
     'youtube-nocookie.com',
     'www.youtube-nocookie.com',
+    frontendHostRegex,
+    'invidio.us', // Invidious
+    'yewtu.be', // Invidious
+    'inv.nadeko.net', // Invidious
+    'inv.riverside.rocks', // Invidious
   ],
 }
 
