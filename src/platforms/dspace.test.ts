@@ -1,13 +1,40 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { dspace } from './dspace.js'
 
 const feedValues: Array<string> = [
   'https://example.com/server/opensearch/search?format=atom&query=*',
   'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*',
+]
+
+// A legacy feed path printed in another case reads as the lowercase path, which serves the feed.
+const edgeFeedReadCases: Array<PageCase> = [
+  ['https://example.com/Feed/RSS_2.0/Site', 'site', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/FEED/Atom_1.0/123456789/1',
+    'collection',
+    { scheme: 'https', host: 'example.com', prefix: '123456789', suffix: '1' },
+  ],
+  [
+    'https://example.com/OpenSearch/Search?Format=RSS&query=*',
+    'site',
+    { scheme: 'https', host: 'example.com' },
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://example.com/Feed/RSS_2.0/Site', 'https://example.com/feed/rss_2.0/site'],
+  [
+    'https://example.com/FEED/Atom_1.0/123456789/1',
+    'https://example.com/feed/atom_1.0/123456789/1',
+  ],
+  [
+    'https://example.com/OpenSearch/Search?Format=RSS&query=*',
+    'https://example.com/opensearch/search?format=rss&query=*',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -312,6 +339,24 @@ describe('dspace', () => {
       const match = dspace.feeds.readUrl(value, options)
 
       expect(match?.values).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedReadCases)('should read %s as the %s feed', (value, key, params) => {
+        expectRead(dspace.feeds, [value, key, params], true, { isAnyHost: true })
+      })
+
+      it.each(edgeFeedMainUrlCases)('should build the main URL of %s', (value, expected) => {
+        const match = dspace.feeds.readUrl(value, { isAnyHost: true })
+        const options = {
+          values: match?.values,
+          format: match?.row.format,
+          variant: match?.row.variant,
+        }
+        const mainUrl = match && dspace.feeds.getFeedUrl(match.key, options)
+
+        expect(mainUrl).toBe(expected)
+      })
     })
   })
 

@@ -82,7 +82,8 @@ const feeds = feedRows([
     isBuildOnly: true,
   },
   // DSpace 6 and older names a collection or community by the prefix and suffix of its handle,
-  // and the URL does not tell the two apart.
+  // and the URL does not tell the two apart. A page may print the path capitalised, as
+  // `/Feed/RSS_2.0/Site`, which answers 404 where the lowercase path serves the feed.
   {
     key: 'collection',
     main: '{scheme}://{host}{/base*}/feed/atom_1.0/{prefix}/{suffix}',
@@ -158,6 +159,6 @@ const pages = urlRows([
 ])
 
 export const dspace = definePlatform({
-  feeds: defineFeedUrls('dspace', feeds),
+  feeds: defineFeedUrls('dspace', feeds, { lenient: { textCase: true } }),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })
