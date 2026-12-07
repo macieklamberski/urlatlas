@@ -1,4 +1,5 @@
 import { isAnyOf, parseUrl } from 'trousse'
+import type { UrlReadOptions } from 'urlmason'
 import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -114,24 +115,40 @@ const table = defineFeedUrls('omeka', feeds, {
 // `/items/browse?collection=10&output=rss2` is the filtered items feed.
 const unfilteredParams = ['page', 'submit_search', 'output', 'sort_dir', 'sort_field']
 
-const getFeedHint = (url: string): FeedHint | undefined => {
-  const hint = table.getFeedHint(url)
-  const parsedUrl = parseUrl(url)
-
-  if (hint?.key !== 'omeka:items' || !parsedUrl) {
-    return hint
-  }
-
-  const isUnfiltered = [...parsedUrl.searchParams.keys()].every((name) => {
+const isFilteredBrowse = (url: string): boolean => {
+  const names = parseUrl(url)?.searchParams.keys() ?? []
+  const isUnfiltered = [...names].every((name) => {
     return isAnyOf(name, unfilteredParams)
   })
 
-  return isUnfiltered ? hint : { ...hint, key: 'omeka:filtered-items' }
+  return !isUnfiltered
+}
+
+// A self-hosted install is read with `{ isAnyHost: true }`, so its filtered browse feed reads as
+// the filtered items feed too.
+const readUrl = (url: string, options?: UrlReadOptions) => {
+  const match = table.readUrl(url, options)
+
+  if (match?.key !== 'items' || !isFilteredBrowse(url)) {
+    return match
+  }
+
+  return { ...match, key: 'filtered-items' as const }
+}
+
+const getFeedHint = (url: string): FeedHint | undefined => {
+  const hint = table.getFeedHint(url)
+
+  if (hint?.key !== 'omeka:items' || !isFilteredBrowse(url)) {
+    return hint
+  }
+
+  return { ...hint, key: 'omeka:filtered-items' }
 }
 
 export const omeka = definePlatform({
   hosts,
-  feeds: { ...table, getFeedHint },
+  feeds: { ...table, readUrl, getFeedHint },
   pages: definePageUrls(pages, {
     hosts,
     checks,
