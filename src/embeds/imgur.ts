@@ -1,4 +1,4 @@
-import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
+import type { UrlMainOptions, UrlReadOptions } from 'urlmason'
 import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
@@ -74,7 +74,7 @@ const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
   return embedTable.readUrl(unwrapHelperUrl(url), options)
 }
 
-const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undefined => {
+const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
   return embedTable.getMainUrl(unwrapHelperUrl(url), options)
 }
 
