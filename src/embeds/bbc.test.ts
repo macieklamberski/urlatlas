@@ -84,6 +84,19 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.bbc.co.uk/programmes/p01tclqw/player', 'https://www.bbc.co.uk/programmes/p01tclqw'],
+  [
+    'http://www.bbc.co.uk/iplayer/playlist/p00l180n/suppress_masterbrand/suppress_related_episodes',
+    'https://www.bbc.co.uk/programmes/p00l180n',
+  ],
+]
+
+const pagelessEmbedValues: Array<string> = [
+  'https://www.bbc.com/news/av-embeds/46292361/vpid/p06sf6tr',
+  'https://www.bbc.com/ws/av-embeds/articles/cy8k2nd7e9no/p0lq8w8f/en-GB',
+]
+
 describe('bbc', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(bbc, [value, key, params], false)
@@ -105,6 +118,14 @@ describe('bbc', () => {
     const expected = 'https://www.bbc.com/news/av-embeds/46292361/vpid/p06sf6tr'
 
     expect(bbc.buildUrl('news', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(bbc.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessEmbedValues)('should build no page for %s', (value) => {
+    expect(bbc.getPageUrl(value)).toBeUndefined()
   })
 
   it('should build the programmes embed of a clip', () => {

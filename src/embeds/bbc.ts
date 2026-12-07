@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `bbc.co.uk` answers 301 from the news and World Service players onto `bbc.com`, and `bbc.com`
@@ -16,7 +16,7 @@ const checks = { articleNumber: digitsRegex }
 // names the same one. The retired Flash player named the pid in an iPlayer or comedy playlist URL,
 // and those pids play on the programmes player, with or without the Flash player's switches behind
 // the pid. The route words answer 404 in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'news',
     main: 'https://www.bbc.com/news/av-embeds/{articleNumber}/vpid/{pid}',
@@ -40,6 +40,7 @@ const embeds = urlRows([
       '{scheme}://{host}/iplayer/playlist/{pid}{/tail*}',
       '{scheme}://{host}/comedy/forge-assets/extra/playlist/{pid}.xml',
     ],
+    page: 'https://www.bbc.co.uk/programmes/{pid}',
   },
 ])
 
@@ -50,4 +51,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const bbc = defineTable(embeds, embedOptions)
+export const bbc = defineEmbedUrls(embeds, embedOptions)
