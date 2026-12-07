@@ -1,9 +1,9 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player is `/videos/{id}/iframe`, and the route without `/iframe` refuses framing. The older
 // snippet's loader script names the same video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://embed.mediavine.com/videos/{id}/iframe',
@@ -16,4 +16,4 @@ const embedOptions = {
   isFragmentKept: false,
 }
 
-export const mediavine = defineTable(embeds, embedOptions)
+export const mediavine = defineEmbedUrls(embeds, embedOptions)

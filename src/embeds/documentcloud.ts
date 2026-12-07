@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 // A document is its numeric id and its slug. The slug holds no dot, so a file behind the document's
@@ -20,7 +20,7 @@ const checks = {
 // a note of a document has an embed of its own, and the old host wrote a note as `.html` behind
 // the document. The viewer opens on the page its fragment names, `#document/p{n}`, and on the note
 // behind it, `/a{n}`. The retired `beta.` host serves the same document.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'document',
     main: 'https://embed.documentcloud.org/documents/{documentId}-{slug}/#document/{pageFragment}/{noteFragment}',
@@ -69,4 +69,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, trailingSlash: true },
 }
 
-export const documentcloud = defineTable(embeds, embedOptions)
+export const documentcloud = defineEmbedUrls(embeds, embedOptions)

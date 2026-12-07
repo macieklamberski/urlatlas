@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A media token is `av:` and a hex id, in lowercase: the player answers 500 for it in capitals.
 // The check ends the decorative slug in front of the token.
@@ -10,7 +10,7 @@ const checks = { id: /^av:[0-9a-f]+$/ }
 // 404, while the token plays on the player. The retired video page `/mediathek/video/{slug}-{id}`
 // answers 301 onto the ARD Mediathek's landing page, and its tokens play on the player. The route
 // words answer 404 in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.br.de/mediathek/embed/{id}',
@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const br = defineTable(embeds, embedOptions)
+export const br = defineEmbedUrls(embeds, embedOptions)

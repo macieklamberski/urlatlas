@@ -1,6 +1,6 @@
 import { parseUrl } from 'trousse'
 import type { UrlTableOptions } from 'urlmason'
-import type { FeedHint } from '../types.js'
+import type { FeedUrlTable } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -15,28 +15,28 @@ const hosts = { tenant: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
 
 const blogIdPathRegex = /^\/feeds\/[^/]+\//i
 
-type HintTable = { getFeedHint: (url: string) => FeedHint | undefined }
+type HintTable = Pick<FeedUrlTable, 'getFeedHint'>
 
 // Blogger serves a blog's feeds under its id on www.blogger.com too, where the path after the id
 // names the feed as it does on the blog's own host.
 const withBloggerFeedHint = <Table extends HintTable>(table: Table): Table => {
   return {
     ...table,
-    getFeedHint: (url: string) => {
-      const hint = table.getFeedHint(url)
+    getFeedHint: (url, options) => {
+      const hint = table.getFeedHint(url, options)
       const parsedUrl = parseUrl(url)
 
       if (hint) {
         return hint
       }
 
-      if (!parsedUrl || !blogger.feeds.readUrl(url)) {
+      if (!parsedUrl || !blogger.feeds.readUrl(url, options)) {
         return
       }
 
       const path = parsedUrl.pathname.replace(blogIdPathRegex, '/feeds/')
 
-      return table.getFeedHint(`https://blog.blogspot.com${path}${parsedUrl.search}`)
+      return table.getFeedHint(`https://blog.blogspot.com${path}${parsedUrl.search}`, options)
     },
   }
 }

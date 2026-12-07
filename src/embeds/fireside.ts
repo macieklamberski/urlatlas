@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // An episode token is `{show}+{episode}`, the `+` raw: `%2B` in its place answers 404. A player
 // version is `v` and a digit.
@@ -9,7 +9,7 @@ const checks = { token: /^[^+]+\+[^+]+$/, version: /^v\d$/i }
 // to the same path on player.fireside.fm. `fireside.fm/s/{token}/iframe` was the share route: it
 // answers 301 to share.fireside.fm, which answers 404 for every token, and the token plays on the
 // player.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://player.fireside.fm/v3/{token}',
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const fireside = defineTable(embeds, embedOptions)
+export const fireside = defineEmbedUrls(embeds, embedOptions)

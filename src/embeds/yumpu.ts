@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The interface language in front of the route, which a 301 lowercases.
 const checks = { locale: isLocaleOrRegion }
@@ -9,7 +9,7 @@ const checks = { locale: isLocaleOrRegion }
 // document in its own interface language, and a path with none answers 301 onto `/en/`. The
 // older `/{locale}/document/embed/{hash}` names the same hash, which plays on the current route.
 // The document's own page sits in a numeric id space no row joins to the hash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'document',
     main: 'https://www.yumpu.com/en/embed/view/{hash}',
@@ -28,4 +28,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const yumpu = defineTable(embeds, embedOptions)
+export const yumpu = defineEmbedUrls(embeds, embedOptions)

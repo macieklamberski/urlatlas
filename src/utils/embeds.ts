@@ -64,7 +64,10 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
   }
 
   const getMainUrl = (url: string, mainOptions: UrlMainOptions = {}): string | undefined => {
-    return table.getMainUrl(url, mainOptions) ?? buildPageMainUrl(pages.readUrl(url), mainOptions)
+    return (
+      table.getMainUrl(url, mainOptions) ??
+      buildPageMainUrl(pages.readUrl(url, mainOptions), mainOptions)
+    )
   }
 
   const getPageUrl = (url: string, readOptions?: UrlReadOptions): string | undefined => {

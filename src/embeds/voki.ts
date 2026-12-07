@@ -1,11 +1,11 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The pickup page is the one frameable player, and builds the scene from `scid` and its key
 // `chsm`: the scene endpoint answers "Scene does not exist" for a wrong key. The older
 // `/pickup.php` answers 302 to the pickup page. The route words answer in any case.
 // The retired Flash player on either oddcast host names the scene in its `doc` URL.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'scene',
     main: 'https://www.voki.com/site/pickup?scid={scid}&chsm={chsm}',
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const voki = defineTable(embeds, embedOptions)
+export const voki = defineEmbedUrls(embeds, embedOptions)

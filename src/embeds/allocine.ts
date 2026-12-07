@@ -1,12 +1,12 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The trailer player is `player.allocine.fr/{cmedia}.html`, the embed the video page names. The
 // blog player, `iblogvision.aspx?cmedia={cmedia}`, and the retired Flash player,
 // `/blogvision/{cmedia}`, which answers 410, take the same id. The video page names the trailer by
 // `cmedia` beside the film's id, and plays the trailer whatever film id it carries. The server
 // answers the route words in lowercase only.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://player.allocine.fr/{cmedia}.html',
@@ -23,4 +23,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const allocine = defineTable(embeds, embedOptions)
+export const allocine = defineEmbedUrls(embeds, embedOptions)

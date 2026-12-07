@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedSpellings } from '../types.js'
+import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -173,6 +173,14 @@ describe('omeka', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expectFeedHint(omeka, [value, expected], false)
+    })
+
+    it('should return the hint of a filtered items feed on any host', () => {
+      const value = 'https://archive.example.org/items/browse?tags=maps&output=rss2'
+      const options = { isAnyHost: true }
+      const expected: FeedHint = { key: 'omeka:filtered-items', format: 'rss' }
+
+      expect(omeka.feeds.getFeedHint(value, options)).toEqual(expected)
     })
 
     it('should return undefined for an item page', () => {

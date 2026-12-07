@@ -1,10 +1,10 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A fiddle is `{author}/{slug}/{version}`, the author and the version each optional, so two
 // segments are `{author}/{slug}` or `{slug}/{version}`. The loader script at `/embed/` frames
 // `/embedded/`, and both take the panels and the theme behind the fiddle.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'fiddle',
     main: 'https://jsfiddle.net{/fiddle*}/embedded/',
@@ -24,4 +24,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const jsfiddle = defineTable(embeds, embedOptions)
+export const jsfiddle = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The first underscore of the `{player}_{embed}` segment ends the player id.
 const playerIdRegex = /^[^_]+$/
@@ -12,7 +12,7 @@ const checks = { player: playerIdRegex }
 // keeps the video it opens on, and both keep the player's language. The Flash-era federated
 // player, whose hosts no longer resolve, names the account in `publisherID` and the video in
 // `@videoPlayer` or the older `videoId`, and plays on the account's default player.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://players.brightcove.net/{account}/{player}_{embed}/index.html?videoId={videoId}{&language}',
@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true, ampersandEntity: true },
 }
 
-export const brightcove = defineTable(embeds, embedOptions)
+export const brightcove = defineEmbedUrls(embeds, embedOptions)

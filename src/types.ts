@@ -1,5 +1,6 @@
 import type {
   UrlHosts,
+  UrlMainOptions,
   UrlMatch,
   UrlRawValues,
   UrlReadOptions,
@@ -63,9 +64,8 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   getFeedUrl: (key: Key, options?: FeedBuildOptions) => string | undefined
   getFeedEntry: (key: Key, options?: FeedBuildOptions) => FeedEntry | undefined
   getFeedSpellings: (key: Key, options?: FeedBuildOptions) => FeedSpellings | undefined
-  getFeedHint: (url: string) => FeedHint | undefined
-  getMainFeedUrl: (url: string) => string | undefined
-  // A feed on a host no row names gets no hint and no main URL: only `readUrl` takes the options.
+  getFeedHint: (url: string, options?: UrlReadOptions) => FeedHint | undefined
+  getMainFeedUrl: (url: string, options?: UrlMainOptions) => string | undefined
   readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, Row> | undefined
   // Whether a URL is on a host the table's rows or hosts name, by the host matching of its reads.
   isOwnHost: (url: string) => boolean
@@ -113,7 +113,7 @@ export type FaviconUrlTable<Key extends FaviconKey = FaviconKey, Row = FaviconUr
   getFaviconEntry: (key: Key, options?: FaviconBuildOptions) => FaviconEntry | undefined
   getFaviconSpellings: (key: Key, options?: FaviconBuildOptions) => FaviconSpellings | undefined
   // An image URL an `icon` row reads, written as that row's main URL.
-  getMainFaviconUrl: (url: string) => string | undefined
+  getMainFaviconUrl: (url: string, options?: UrlMainOptions) => string | undefined
   // A table with no hosts, as a self-hosted platform's, reads its `{host}` rows only with
   // `{ isAnyHost: true }`, so a placeholder check on BookWyrm, Pixelfed or PeerTube passes it.
   readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, Row> | undefined

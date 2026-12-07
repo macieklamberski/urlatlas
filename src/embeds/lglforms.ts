@@ -1,9 +1,9 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The loader script `{key}.js` writes the form page in a frame, with the host page's address in
 // `origin`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'form',
     main: 'https://secure.lglforms.com/form_engine/s/{key}',
@@ -16,4 +16,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const lglforms = defineTable(embeds, embedOptions)
+export const lglforms = defineEmbedUrls(embeds, embedOptions)

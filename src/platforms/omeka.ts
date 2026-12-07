@@ -1,6 +1,5 @@
 import { isAnyOf, parseUrl } from 'trousse'
 import type { UrlReadOptions } from 'urlmason'
-import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -136,8 +135,8 @@ const readUrl = (url: string, options?: UrlReadOptions) => {
   return { ...match, key: 'filtered-items' as const }
 }
 
-const getFeedHint = (url: string): FeedHint | undefined => {
-  const hint = table.getFeedHint(url)
+const getFeedHint: typeof table.getFeedHint = (url, options) => {
+  const hint = table.getFeedHint(url, options)
 
   if (hint?.key !== 'omeka:items' || !isFilteredBrowse(url)) {
     return hint

@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex }
@@ -7,7 +7,7 @@ const checks = { id: digitsRegex }
 // NBC News and TODAY share one player and one id space, `mmvo{digits}`, and the server reads the
 // prefix and the route words in any case. The widget and offsite routes answer 301 onto
 // `/embedded-video/mmvo{digits}`, and a video page names the video by its trailing digits.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.nbcnews.com/news/embedded-video/mmvo{id}',
@@ -34,4 +34,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const nbcnews = defineTable(embeds, embedOptions)
+export const nbcnews = defineEmbedUrls(embeds, embedOptions)

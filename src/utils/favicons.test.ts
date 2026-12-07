@@ -203,6 +203,24 @@ describe('defineFaviconUrls', () => {
 
       expect(favicons.getMainFaviconUrl(value)).toBeUndefined()
     })
+
+    it('should write the main URL of an image read on any host', () => {
+      const selfHosted = defineFaviconUrls(
+        'example',
+        faviconRows([
+          {
+            key: 'icon',
+            main: '{scheme}://{host}/avatars/{username}/large.png',
+            aliases: ['{scheme}://{host}/avatars/{username}/small.png'],
+          },
+        ]),
+      )
+      const value = 'https://social.example/avatars/alice/small.png'
+      const options = { isAnyHost: true }
+      const expected = 'https://social.example/avatars/alice/large.png'
+
+      expect(selfHosted.getMainFaviconUrl(value, options)).toBe(expected)
+    })
   })
 
   describe('readUrl', () => {

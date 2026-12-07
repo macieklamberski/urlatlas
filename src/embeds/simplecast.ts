@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexRegex, uuidRegex } from '../utils/urls.js'
 
 // An episode is a uuid, and the retired embed host's id is a hex run.
@@ -7,7 +7,7 @@ const checks = { episodeId: uuidRegex, legacyId: hexRegex }
 
 // The share host names the same episode as the player. The retired embed host answers 301 to the
 // player under a uuid the server assigns, which no row can compute, so its URL is its own main.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://player.simplecast.com/{episodeId}',
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const simplecast = defineTable(embeds, embedOptions)
+export const simplecast = defineEmbedUrls(embeds, embedOptions)

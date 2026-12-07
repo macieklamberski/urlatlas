@@ -1,10 +1,10 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The bare host answers 301 onto www, and the numbered hosts serve slide images. The player
 // ignores segments behind the id. The retired Flash player named the deck's movie,
 // `/video/{id}.swf`, whose id the player plays.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'deck',
     main: 'https://www.slideserve.com/embed/{id}',
@@ -20,4 +20,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const slideserve = defineTable(embeds, embedOptions)
+export const slideserve = defineEmbedUrls(embeds, embedOptions)
