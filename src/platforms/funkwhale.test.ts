@@ -110,6 +110,16 @@ describe('funkwhale', () => {
       expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
     })
 
+    it('should build the feed of a remote channel over https from its instance', () => {
+      const value = {
+        instance: 'example.com',
+        channel: 'alice',
+      }
+      const expected = 'https://example.com/api/v1/channels/alice/rss'
+
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
+    })
+
     it('should encode a stray percent sign in a channel name', () => {
       const value = {
         scheme: 'https',

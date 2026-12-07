@@ -36,6 +36,9 @@ const feeds = feedRows([
   // A profile names its publication by the label of its host, which the row above reads. Substack
   // serves its own domain over https.
   { key: 'newsletter', main: 'https://{username}.substack.com/feed', isBuildOnly: true },
+  // A profile names its custom domain only in the page, and Substack serves every custom domain
+  // over https.
+  { key: 'newsletter', main: 'https://{customDomain}/feed', isBuildOnly: true },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
   // no page URL gives. A private or Spotify feed adds a listener token.
   {
