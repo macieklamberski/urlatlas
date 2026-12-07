@@ -5,8 +5,7 @@ import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-const mirrorHosts = ['old.reddit.com', 'new.reddit.com']
-const hosts = { exact: ['reddit.com', 'www.reddit.com', ...mirrorHosts] }
+const hosts = { exact: ['reddit.com', 'www.reddit.com', 'old.reddit.com', 'new.reddit.com'] }
 
 const sorts = ['hot', 'new', 'rising', 'controversial', 'top', 'best']
 const subredditsSorts = ['new', 'popular']
@@ -35,8 +34,8 @@ const feeds = feedRows([
     key: 'subreddit-search',
     main: 'https://www.reddit.com/r/{subreddit}/search.rss?q={query}&restrict_sr=on',
     aliases: [
-      // Each `{host}` row is the feed above it on old. and new., which the page parser reads as
-      // pages. `resolve` passes no `host`, so it builds on www.
+      // Each `{host}` row is the feed above it on any Reddit host, old. and new. among them, which
+      // the page parser reads as pages. `resolve` passes no `host`, so it builds on www.
       '{scheme}://{host}/r/{subreddit}/search.rss?q={query}&restrict_sr=on',
     ],
   },
@@ -253,6 +252,6 @@ const pages = urlRows([
 
 export const reddit = definePlatform({
   hosts,
-  feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
+  feeds: defineFeedUrls('reddit', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true, trailingSlash: true } }),
 })
