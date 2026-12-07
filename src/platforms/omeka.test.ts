@@ -260,6 +260,51 @@ describe('omeka', () => {
     })
   })
 
+  describe('readUrl', () => {
+    const options = { isAnyHost: true }
+
+    it('should read a filtered browse feed on a custom domain as the filtered items feed', () => {
+      const value = 'https://example.edu/items/browse?collection=10&output=rss2'
+      const key = omeka.feeds.readUrl(value, options)?.key
+
+      expect(key).toBe('filtered-items')
+    })
+
+    it('should read a filtered feed on the short route below a folder as the filtered items feed', () => {
+      const value = 'https://example.edu/archive/items?output=atom&tags=maps'
+      const key = omeka.feeds.readUrl(value, options)?.key
+
+      expect(key).toBe('filtered-items')
+    })
+
+    it('should read a sorted browse feed on a custom domain as the items feed', () => {
+      const value = 'https://example.edu/items/browse?output=rss2&sort_field=added&sort_dir=d'
+      const key = omeka.feeds.readUrl(value, options)?.key
+
+      expect(key).toBe('items')
+    })
+
+    it('should read a paged browse feed on a custom domain as the items feed', () => {
+      const value = 'https://example.edu/items/browse?output=atom&page=2'
+      const key = omeka.feeds.readUrl(value, options)?.key
+
+      expect(key).toBe('items')
+    })
+
+    it('should read a filtered browse feed on omeka.net as the filtered items feed', () => {
+      const value = 'https://alice.omeka.net/items/browse?collection=10&output=rss2'
+      const key = omeka.feeds.readUrl(value)?.key
+
+      expect(key).toBe('filtered-items')
+    })
+
+    it('should return undefined for a filtered browse feed on a custom domain without any host', () => {
+      const value = 'https://example.edu/items/browse?collection=10&output=rss2'
+
+      expect(omeka.feeds.readUrl(value)).toBeUndefined()
+    })
+  })
+
   describe('getFeedUrl', () => {
     it('should build the RSS items feed of a site on a custom domain', () => {
       const value = {
