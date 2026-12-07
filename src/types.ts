@@ -36,6 +36,26 @@ export type EmbedUrlRow<Key extends string = string> = UrlRow<Key> & {
   page?: string
 }
 
+// The URL facts a reader needs to draw an embeds table's player. Each sits in a file of its own
+// that imports nothing, so importing it pulls in no table and no URL engine.
+export type EmbedHintUrls = {
+  // The origin the player's messages arrive from, for a reader to check `event.origin` against.
+  // Absent where the player is served from the publisher's own host or a Mastodon instance, and
+  // the frame's own origin is the one to match.
+  origin?: string
+  // Query parameters the player wants on every load, not only the one after a click. A reader
+  // sets each over whatever the embed URL carries. They stay off the URL itself, since a reader
+  // that draws the frame differently, or draws none, should not be handed them.
+  params?: Record<string, string>
+  // Query parameters that start playback, for a load that follows a person's click. They never go
+  // on the embed URL, since an embed must not start on page load.
+  autoplayParams?: Record<string, string>
+  // Query parameters a reader sets to the frame's drawn size in CSS pixels, over whatever the embed
+  // URL carries, when it loads the player after a click, so the player picks a size that fits the
+  // frame. A reader never writes them onto the embed URL.
+  sizeParams?: { width?: string; height?: string }
+}
+
 // An embeds table, which also builds the page of the item a player URL plays.
 export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = UrlTable<
   Key,

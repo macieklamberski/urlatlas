@@ -139,9 +139,14 @@ const platformTableCases = Object.entries<Platform>(platforms).flatMap(([name, p
   ]
 })
 
-const embedTableCases = Object.entries(embeds).map(([name, table]) => {
-  return { name: `${name} embeds`, rows: table.rows }
-})
+// The entry also exports each table's hint data, which holds no rows.
+const embedTableCases: Array<TableCase> = []
+
+for (const [name, table] of Object.entries(embeds)) {
+  if ('rows' in table) {
+    embedTableCases.push({ name: `${name} embeds`, rows: table.rows })
+  }
+}
 
 const faviconTableCases = Object.entries(favicons).map(([name, table]) => {
   return { name: `${name} favicons`, rows: table.rows }
