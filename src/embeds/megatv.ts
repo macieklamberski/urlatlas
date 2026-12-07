@@ -1,10 +1,8 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-import { sixOrMoreDigitsRegex } from '../utils/urls.js'
+import { digitsRegex } from '../utils/urls.js'
 
-// A post under six digits predates the player plugin and plays under an unprefixed `38…` id, and
-// `2020` before it plays a fallback episode: post 32750 plays as `?p=38587075`, not `?p=202032750`.
-const checks = { post: sixOrMoreDigitsRegex }
+const checks = { post: digitsRegex }
 
 // The player answers 200 for any `p` and plays another post's video for an unknown one. The apex
 // and `/embed?p=` answer 301 onto the player. The route word and the query name in another case

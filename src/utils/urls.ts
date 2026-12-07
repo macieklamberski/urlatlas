@@ -14,8 +14,6 @@ export const ampersandlessRegex = /^[^&]+$/
 export const questionlessRegex = /^[^?]+$/
 // A whole number from 1 up, with no leading zero.
 export const positiveIntegerRegex = /^[1-9]\d*$/
-// Six or more digits.
-export const sixOrMoreDigitsRegex = /^\d{6,}$/
 // Letters, digits and underscores.
 export const wordRegex = /^\w+$/
 // Letters, digits, underscores and hyphens.
