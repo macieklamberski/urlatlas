@@ -22,6 +22,21 @@ const embedCases: Array<EmbedCase> = [
     'poll',
     { scheme: 'https', host: 'polldaddy.com', pollId: '1804433' },
   ],
+  [
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles?iframe=1',
+    'survey',
+    { account: '15866845', slug: 'policies-on-updating-wikipedia-articles' },
+  ],
+  [
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles',
+    'survey',
+    { account: '15866845', slug: 'policies-on-updating-wikipedia-articles' },
+  ],
+  [
+    'https://davidthobbs.survey.fm/new-survey',
+    'survey',
+    { account: 'davidthobbs', slug: 'new-survey' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -58,6 +73,10 @@ const refusedEmbedValues: Array<string> = [
   'https://polldaddy.com/x/poll/1804433/',
   'http://www.polldaddy.com/poll.swf',
   'https://evil.test/17125374/embed',
+  'https://15866845.survey.fm/',
+  'https://15866845.survey.fm/policies-on-updating-wikipedia-articles/extra',
+  'https://survey.fm/policies-on-updating-wikipedia-articles',
+  'https://15866845.survey.fm.evil.test/policies-on-updating-wikipedia-articles',
   'https://evil.test/p/13332507.js',
 ]
 
@@ -67,15 +86,27 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://poll.fm/15364010/embed?fontsize=medium', 'https://poll.fm/15364010/embed'],
   ['https://secure.polldaddy.com/p/17125374.js', 'https://poll.fm/17125374/embed'],
   ['https://polldaddy.com/poll/1804433/', 'https://poll.fm/1804433/embed'],
+  [
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles',
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles?iframe=1',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://poll.fm/17125374/embed/', 'https://poll.fm/17125374/embed'],
   ['http://www.polldaddy.com/p/63575.js', 'https://poll.fm/63575/embed'],
+  [
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles/?iframe=1',
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles?iframe=1',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://poll.fm/17125374/embed', 'https://poll.fm/17125374'],
+  [
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles?iframe=1',
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles',
+  ],
 ]
 
 describe('crowdsignal', () => {
