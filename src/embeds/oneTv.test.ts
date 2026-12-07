@@ -58,6 +58,16 @@ describe('oneTv', () => {
     expectMainUrl(oneTv, [value, expected], false)
   })
 
+  it.each([
+    ['https://www.1tv.ru/i_newsvideo/123', 'https://www.1tv.ru/embed/123:17'],
+    ['https://www.1tv.ru/i_video/123', 'https://www.1tv.ru/embed/123:15'],
+  ])('should build %s back through its variant', (value, expected) => {
+    const read = oneTv.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && oneTv.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(oneTv, [value, key, params], true)

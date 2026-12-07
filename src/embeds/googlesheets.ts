@@ -18,10 +18,12 @@ const chartQuery = '{?oid}'
 // it is shared. `/edit` draws the editor's chrome, and a bare `/spreadsheets/d/{id}` redirects to
 // it, so both frame on `/preview`, where the tab a fragment names stays. The Visualization API's
 // `gviz/chartiframe` frames a chart by its Drive file id as `pubchart` does. The route words answer
-// 404 in capitals and with a trailing slash.
+// 404 in capitals and with a trailing slash. A build writes the first route its values fill unless
+// it selects a route's variant, as `preview` for a sheet that is shared and not published.
 const embeds = embedRows([
   {
     key: 'sheet',
+    variant: 'sheet',
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
@@ -31,6 +33,7 @@ const embeds = embedRows([
   },
   {
     key: 'sheet',
+    variant: 'pubhtml',
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml${sheetQuery}`,
@@ -40,6 +43,7 @@ const embeds = embedRows([
   },
   {
     key: 'sheet',
+    variant: 'sheet',
     main: `https://docs.google.com/spreadsheets/d/{id}/pubhtml/sheet${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml/sheet${sheetQuery}`,
@@ -49,6 +53,7 @@ const embeds = embedRows([
   },
   {
     key: 'sheet',
+    variant: 'pubhtml',
     main: `https://docs.google.com/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`,
@@ -58,6 +63,7 @@ const embeds = embedRows([
   },
   {
     key: 'sheet',
+    variant: 'preview',
     main: `https://docs.google.com/spreadsheets/d/{id}/preview${sheetQuery}#gid={tab}`,
     aliases: [
       `https://docs.google.com/spreadsheets/d/{id}/edit${sheetQuery}#gid={tab}`,
@@ -73,6 +79,7 @@ const embeds = embedRows([
   },
   {
     key: 'sheet',
+    variant: 'preview',
     main: `https://docs.google.com/spreadsheets/d/{id}/preview${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/d/{id}/edit${sheetQuery}`,
@@ -88,6 +95,7 @@ const embeds = embedRows([
   },
   {
     key: 'chart',
+    variant: 'pubchart',
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubchart${chartQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubchart${chartQuery}`,
@@ -97,6 +105,7 @@ const embeds = embedRows([
   },
   {
     key: 'chart',
+    variant: 'pubchart',
     main: `https://docs.google.com/spreadsheets/d/{id}/pubchart${chartQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`,
@@ -106,6 +115,7 @@ const embeds = embedRows([
   },
   {
     key: 'chart',
+    variant: 'chartiframe',
     main: `https://docs.google.com/spreadsheets/d/{id}/gviz/chartiframe${chartQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/gviz/chartiframe${chartQuery}`,

@@ -121,6 +121,18 @@ describe('tickettailor', () => {
     expect(tickettailor.getPageUrl(value)).toBe(expected)
   })
 
+  it.each([
+    [
+      'https://www.tickettailor.com/events/box/123?widget=true',
+      'https://www.tickettailor.com/events/box/123?widget=true',
+    ],
+  ])('should build %s back through its variant', (value, expected) => {
+    const read = tickettailor.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && tickettailor.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(tickettailor, [value, key, params], true)

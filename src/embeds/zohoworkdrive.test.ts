@@ -112,6 +112,19 @@ describe('zohoworkdrive', () => {
     expectMainUrl(zohoworkdrive, [value, expected], false)
   })
 
+  it.each([
+    ['https://workdrive.zohopublic.eu/embed/abc', 'https://workdrive.zohopublic.eu/embed/abc'],
+    [
+      'https://workdrive.zohoexternal.in/external/abc/embed',
+      'https://workdrive.zohoexternal.in/external/abc',
+    ],
+  ])('should build %s back through its variant', (value, expected) => {
+    const read = zohoworkdrive.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && zohoworkdrive.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(zohoworkdrive, [value, key, params], true)

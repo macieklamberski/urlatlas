@@ -60,6 +60,15 @@ describe('formmailer', () => {
     expectMainUrl(formmailer, [value, expected], false)
   })
 
+  it.each([
+    ['https://pro.form-mailer.jp/fms/1a2b3c4d5e6f', 'https://pro.form-mailer.jp/fms/1a2b3c4d5e6f'],
+  ])('should build %s back through its variant', (value, expected) => {
+    const read = formmailer.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && formmailer.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(formmailer, [value, key, params], true)

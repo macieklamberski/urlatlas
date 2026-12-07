@@ -230,6 +230,26 @@ describe('srgplay', () => {
     expect(srgplay.buildUrl('media', value)).toBe(expected)
   })
 
+  it.each([
+    [
+      'https://www.rts.ch/play/embed?urn=urn:rts:video:123',
+      'https://www.rts.ch/play/embed?urn=urn:rts:video:123',
+    ],
+    [
+      'https://www.rsi.ch/play/tv/popupvideoplayer?id=123',
+      'https://www.rsi.ch/play/embed?urn=urn:rsi:video:123',
+    ],
+    [
+      'https://www.rtr.ch/play/embed?urn=urn:rtr:video:123',
+      'https://www.rtr.ch/play/embed?urn=urn:rtr:video:123',
+    ],
+  ])('should build %s back through its variant', (value, expected) => {
+    const read = srgplay.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && srgplay.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(srgplay, [value, key, params], true)

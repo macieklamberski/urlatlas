@@ -235,6 +235,26 @@ describe('googlesheets', () => {
     expectMainUrl(googlesheets, [value, expected], false)
   })
 
+  it.each([
+    [
+      'https://docs.google.com/spreadsheets/d/abc/pubhtml',
+      'https://docs.google.com/spreadsheets/d/abc/pubhtml',
+    ],
+    [
+      'https://docs.google.com/spreadsheets/d/abc/edit',
+      'https://docs.google.com/spreadsheets/d/abc/preview',
+    ],
+    [
+      'https://docs.google.com/spreadsheets/d/abc/gviz/chartiframe?oid=1',
+      'https://docs.google.com/spreadsheets/d/abc/gviz/chartiframe?oid=1',
+    ],
+  ])('should build %s back through its variant', (value, expected) => {
+    const read = googlesheets.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && googlesheets.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(googlesheets.getPageUrl(value)).toBe(expected)
   })
