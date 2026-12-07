@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex, episodeId: digitsRegex }
@@ -8,7 +8,7 @@ const checks = { id: digitsRegex, episodeId: digitsRegex }
 // player host, to `/{locale}/podcast/{id}` or `/{locale}/episode/{episodeId}` on the player host.
 // A path with no locale writes `us`, where the player sends it with 301. An episode is its page's
 // `i` and keeps no show.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://embed.podcasts.apple.com/{locale}/episode/{episodeId}',
@@ -59,4 +59,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const applePodcasts = defineTable(embeds, embedOptions)
+export const applePodcasts = defineEmbedUrls(embeds, embedOptions)
