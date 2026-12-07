@@ -168,6 +168,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=30s',
   ],
   ['https://player.vimeo.com/video/76979871#title=0', 'https://player.vimeo.com/video/76979871'],
+  [
+    'https://vimeo.com/286432501?fl=pl&fe=sh#t=4m48s&end=5m43s',
+    'https://player.vimeo.com/video/286432501#t=4m48s',
+  ],
+  [
+    'https://vimeo.com/intelpr/review/250228872/716bb14dd0#t=1h11m25s',
+    'https://player.vimeo.com/video/250228872?h=716bb14dd0#t=1h11m25s',
+  ],
+  [
+    'https://vimeo.com/showcase/6531379/video/369120970#t=1852s',
+    'https://player.vimeo.com/video/369120970#t=1852s',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/121649600#t=13s',
+    'https://player.vimeo.com/video/121649600#t=13s',
+  ],
   ['https://vimeo.com/76979871', 'https://player.vimeo.com/video/76979871'],
   ['https://vimeo.com/76979871/a52724358e', 'https://player.vimeo.com/video/76979871?h=a52724358e'],
   [
