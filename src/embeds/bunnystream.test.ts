@@ -127,6 +127,17 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&t=90',
+    'https://player.mediadelivery.net/play/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
+  ],
+  [
+    'https://video.bunnycdn.com/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?t=90',
+    'https://player.mediadelivery.net/play/490164/808903b8-30ff-49df-b389-1f2baeef0ea7',
+  ],
+]
+
 describe('bunnystream', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(bunnystream, [value, key, params], false)
@@ -150,6 +161,17 @@ describe('bunnystream', () => {
       'https://player.mediadelivery.net/embed/490164/808903b8-30ff-49df-b389-1f2baeef0ea7?autoplay=false&t=90'
 
     expect(bunnystream.buildUrl('video', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(bunnystream.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should build no page for a video with a token', () => {
+    const value =
+      'https://player.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?token=5a5de480db5d14ed30717a3e849c7148a998fa42b0c267774756558e2de99eee&expires=1456761770'
+
+    expect(bunnystream.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
