@@ -15,7 +15,7 @@ const sections = [
   'books',
   'comics',
   'misc',
-]
+] as const
 
 // The orders itch.io sorts a listing by, each the first filter of a sorted listing's path.
 const sorts = [
@@ -26,7 +26,7 @@ const sorts = [
   'free',
   'released',
   'in-development',
-]
+] as const
 
 const isSection = (value: string): boolean => {
   return isAnyOf(value, sections)
@@ -140,4 +140,5 @@ export const itchio = definePlatform({
     checks,
     lenient: { trailingSlash: true, textCase: true },
   }),
+  values: { section: sections, sort: sorts },
 })
