@@ -34,8 +34,10 @@ const embeds = embedRows([
     aliases: ['https://vimeo.com/album/{showcaseId}/embed', 'https://vimeo.com/album/{showcaseId}'],
     page: 'https://vimeo.com/showcase/{showcaseId}',
   },
+  // A build writes a public event unless it selects the `unlisted` variant, which keeps the hash.
   {
     key: 'event',
+    variant: 'public',
     main: 'https://vimeo.com/event/{eventId}/embed',
     aliases: [
       'https://vimeo.com/event/{eventId}/embed/interaction',
@@ -176,6 +178,7 @@ const embeds = embedRows([
   },
   {
     key: 'event',
+    variant: 'unlisted',
     main: 'https://vimeo.com/event/{eventId}/embed/{h}',
     aliases: ['https://vimeo.com/event/{eventId}/embed/{h}/interaction'],
     page: 'https://vimeo.com/event/{eventId}/{h}',

@@ -115,6 +115,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://heyzine.com/FLIP-BOOK/4db16f598c.html', 'https://heyzine.com/flip-book/4db16f598c'],
 ]
 
+const builtMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://mcneelmiami.hflip.co/e31020cf2b.html#page/10',
+    'https://mcneelmiami.hflip.co/e31020cf2b#page/10',
+  ],
+  ['https://biggertable.aflip.in/4e86b7e3ab', 'https://biggertable.aflip.in/4e86b7e3ab'],
+]
+
 describe('heyzine', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(heyzine, [value, key, params], false)
@@ -133,6 +141,18 @@ describe('heyzine', () => {
     const expected = 'https://books.example.com/breakmag4#page/3'
 
     expect(heyzine.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
+
+  it.each(builtMainUrlCases)('should build %s back from its values', (value, expected) => {
+    const read = heyzine.readUrl(value)
+
+    expect(read && heyzine.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it('should build a flipbook without its host', () => {
+    expect(heyzine.buildUrl('flipbook', { name: 'breakmag4' })).toBe(
+      'https://heyzine.com/flip-book/breakmag4',
+    )
   })
 
   describe('edge spellings', () => {

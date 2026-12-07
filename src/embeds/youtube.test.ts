@@ -494,6 +494,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.invidio.us/embed/i1IKnWDecwA', 'https://www.youtube.com/embed/i1IKnWDecwA'],
 ]
 
+const builtMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://www.youtube.com/p/B863A0EC10FE8F5B&hl=en&fs=1',
+    'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
+  ],
+]
+
 describe('youtube', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(youtube, [value, key, params], false)
@@ -509,6 +516,12 @@ describe('youtube', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(youtube.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(builtMainUrlCases)('should build %s back from its values', (value, expected) => {
+    const read = youtube.readUrl(value)
+
+    expect(read && youtube.buildUrl(read.key, read.values)).toBe(expected)
   })
 
   describe('edge spellings', () => {

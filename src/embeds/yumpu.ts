@@ -12,13 +12,13 @@ const checks = { locale: isLocaleOrRegion }
 const embeds = embedRows([
   {
     key: 'document',
-    main: 'https://www.yumpu.com/en/embed/view/{hash}',
-    aliases: ['https://www.yumpu.com/embed/view/{hash}'],
+    main: 'https://www.yumpu.com/{locale}/embed/view/{hash}',
+    aliases: ['https://www.yumpu.com/{locale}/document/embed/{hash}'],
   },
   {
     key: 'document',
-    main: 'https://www.yumpu.com/{locale}/embed/view/{hash}',
-    aliases: ['https://www.yumpu.com/{locale}/document/embed/{hash}'],
+    main: 'https://www.yumpu.com/en/embed/view/{hash}',
+    aliases: ['https://www.yumpu.com/embed/view/{hash}'],
   },
 ])
 

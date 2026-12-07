@@ -36,6 +36,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://datawrapper.dwcdn.net/8sk4Y', 'https://datawrapper.dwcdn.net/8sk4Y/'],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://datawrapper.dwcdn.net/8sk4Y/3/', 'https://datawrapper.dwcdn.net/8sk4Y/3/'],
+]
+
 describe('datawrapper', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(datawrapper, [value, key, params], false)
@@ -47,6 +51,19 @@ describe('datawrapper', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(datawrapper, [value, expected], false)
+  })
+
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
+    const read = datawrapper.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && datawrapper.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
+  it('should build the latest chart by default', () => {
+    expect(datawrapper.buildUrl('chart', { id: '8sk4Y', version: '3' })).toBe(
+      'https://datawrapper.dwcdn.net/8sk4Y/',
+    )
   })
 
   describe('edge spellings', () => {

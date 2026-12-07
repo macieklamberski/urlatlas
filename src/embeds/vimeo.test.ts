@@ -325,6 +325,13 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://vimeo.com/event/4936964/embed/8e4964f838',
+    'https://vimeo.com/event/4936964/embed/8e4964f838',
+  ],
+]
+
 describe('vimeo', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(vimeo, [value, key, params], false)
@@ -340,6 +347,19 @@ describe('vimeo', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(vimeo.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
+    const read = vimeo.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && vimeo.buildUrl(read.key, read.values, { select })).toBe(expected)
+  })
+
+  it('should build a public event by default', () => {
+    expect(vimeo.buildUrl('event', { eventId: '4936964', h: '8e4964f838' })).toBe(
+      'https://vimeo.com/event/4936964/embed',
+    )
   })
 
   describe('edge spellings', () => {
