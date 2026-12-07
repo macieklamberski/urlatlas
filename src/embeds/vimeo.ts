@@ -1,14 +1,17 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-import { digitsRegex, hexRegex, questionlessRegex } from '../utils/urls.js'
+import { digitsRegex, hexRegex } from '../utils/urls.js'
+
+// A start never holds a `?` or an `&`, so player settings glued onto the fragment, as
+// `#t=4m16s?title=0` or `#t=4m16s&title=0`, are read apart from it.
+const startRegex = /^[^?&]+$/
 
 // An unlisted video or event carries a hash beside its id, and the player takes a video's hash
-// only as `h=`. A page path names it as a segment after the id. A start never holds a `?`, so a
-// query glued onto the fragment, `#t=4m16s?title=0`, is read apart from it.
+// only as `h=`. A page path names it as a segment after the id.
 const checks = {
   id: digitsRegex,
   h: hexRegex,
-  t: questionlessRegex,
+  t: startRegex,
   eventId: digitsRegex,
   showcaseId: digitsRegex,
 }
@@ -49,7 +52,9 @@ const embeds = embedRows([
     aliases: [
       'https://player.vimeo.com/video/{id}?t={queryT}&h={h}{&loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}?{+glued}',
+      'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&{+glued}',
       'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?t={t}&h={h}{&loop}',
       'https://vimeo.com/{id}/{h}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}&h={h}{&loop}',
@@ -62,7 +67,9 @@ const embeds = embedRows([
     aliases: [
       'https://player.vimeo.com/video/{id}?t={queryT}{&loop}#t={+t}',
       'https://player.vimeo.com/video/{id}{?loop}#t={+t}?{+glued}',
+      'https://player.vimeo.com/video/{id}{?loop}#t={+t}&{+glued}',
       'https://vimeo.com/{id}?t={queryT}{&loop}#t={+t}',
+      'https://vimeo.com/{id}{?loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}{&loop}',
     ],
@@ -105,6 +112,7 @@ const embeds = embedRows([
 const embedOptions = {
   checks,
   isQueryKept: false,
+  isFragmentKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }
 
