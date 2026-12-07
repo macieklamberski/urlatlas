@@ -23,6 +23,9 @@ const feedDomains = [...domains, 'meta.stackexchange.com', 'meta.stackoverflow.c
 
 const hosts = { exact: domains, tenant: feedDomains }
 
+// The sorts a tag feed serves. Any other sort, as `week` or `hot`, serves the active sort.
+const sorts = ['newest', 'active', 'votes'] as const
+
 // A question id and a user id are digits.
 const checks = { questionId: digitsRegex, userId: digitsRegex }
 
@@ -83,4 +86,5 @@ export const stackExchange = definePlatform({
     lenient: { tenantWww: true, trailingSlash: true },
   }),
   pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
+  values: { sort: sorts },
 })

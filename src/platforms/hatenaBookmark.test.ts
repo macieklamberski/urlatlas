@@ -349,6 +349,15 @@ describe('hatenaBookmark', () => {
       expect(hatenaBookmark.feeds.getFeedUrl('hot-category', { values: value })).toBe(expected)
     })
 
+    it.each(hatenaBookmark.values.category)(
+      'should build the hot entries feed of the listed category %s',
+      (category) => {
+        const value = { category }
+
+        expect(hatenaBookmark.feeds.getFeedUrl('hot-category', { values: value })).toBeDefined()
+      },
+    )
+
     it('should return undefined for the hot category feed without a category', () => {
       const value = {}
 
