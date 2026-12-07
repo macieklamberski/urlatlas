@@ -1,4 +1,4 @@
-import type { UrlReadOptions, UrlWriteOptions } from 'urlmason'
+import type { UrlMainOptions, UrlReadOptions } from 'urlmason'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
@@ -71,7 +71,7 @@ const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
   return read && legacy?.isLenientMatch ? { ...read, isLenientMatch: true } : read
 }
 
-const getMainEmbedUrl = (url: string, options?: UrlWriteOptions): string | undefined => {
+const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
   return embedTable.getMainUrl(unwrapLegacyUrl(url), options)
 }
 
