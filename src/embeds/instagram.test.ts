@@ -124,6 +124,12 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const profileCases: Array<[string, Record<string, string>]> = [
+  ['https://www.instagram.com/jervoisakl/', { handle: 'jervoisakl' }],
+  ['https://www.instagram.com/Anthony.Albrecht/', { handle: 'Anthony.Albrecht' }],
+  ['https://www.instagram.com/lucie.__fs/', { handle: 'lucie.__fs' }],
+]
+
 describe('instagram', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(instagram, [value, key, params], false)
@@ -155,6 +161,12 @@ describe('instagram', () => {
     )
 
     expect(value).toBe('https://www.instagram.com/p/CaUsPbUquKV/embed/captioned/')
+  })
+
+  it.each(profileCases)('should read %s as the author profile', (value, expected) => {
+    const profile = instagram.readProfileUrl(value)
+
+    expect(profile?.values).toEqual(expected)
   })
 
   describe('edge spellings', () => {

@@ -144,6 +144,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://embed.reddit.com/r/pics/', 'https://www.reddit.com/r/pics/'],
 ]
 
+const profileCases: Array<[string, Record<string, string>]> = [
+  ['https://www.reddit.com/user/photo_poster/', { username: 'photo_poster' }],
+  ['https://www.reddit.com/user/some.one/', { username: 'some.one' }],
+]
+
 describe('reddit', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(reddit, [value, key, params], false)
@@ -168,6 +173,12 @@ describe('reddit', () => {
     const expected = 'https://embed.reddit.com/r/pics/comments/dq4m1v/'
 
     expect(reddit.buildUrl('post', value?.values)).toBe(expected)
+  })
+
+  it.each(profileCases)('should read %s as the author profile', (value, expected) => {
+    const profile = reddit.readProfileUrl(value)
+
+    expect(profile?.values).toEqual(expected)
   })
 
   describe('edge spellings', () => {
