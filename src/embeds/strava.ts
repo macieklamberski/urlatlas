@@ -7,8 +7,9 @@ const pageHosts = { subdomain: ['strava.com'] }
 // `embed.js` frames an activity on `/activity/{activityId}` and a route on `/route/{routeId}`, and
 // the activity's and the route's pages name the same item. The retired apex embed,
 // `/activities/{activityId}/embed/{embedToken}`, and its older `/runs/` spelling answer 404, and
-// their ids play on the embed. `token` opens an item that is not public, so a row with it names no
-// page. The embed answers in capitals and from a trailing slash, the page 301 from a trailing
+// their ids play on the embed. `token` opens an activity that is not public, so an activity row
+// with it names no page. Strava embeds only a public route, which plays the same with its token, a
+// made-up one or none, so a route's token is dropped and every route names its page. The embed answers in capitals and from a trailing slash, the page 301 from a trailing
 // slash. An athlete's summary and latest rides widgets and a club's latest rides widget frame on
 // the page host, and their token is the widget's address: the page answers 404 to another one. A
 // club widget lists its rides for `show_rides=true` and shows its summary otherwise. A segment's
@@ -28,10 +29,6 @@ const embeds = embedRows([
       '{scheme}://{host}/activities/{activityId}',
     ],
     page: 'https://www.strava.com/activities/{activityId}',
-  },
-  {
-    key: 'route',
-    main: 'https://strava-embeds.com/route/{routeId}?token={token}',
   },
   {
     key: 'route',
