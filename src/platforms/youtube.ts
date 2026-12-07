@@ -88,6 +88,7 @@ const feeds = feedRows([
   { key: 'member-videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMO') } },
   { key: 'member-shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMS') } },
   { key: 'member-live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMV') } },
+  { key: 'all', main: `${feedUrl}?playlist_id=UU{channel}`, isBuildOnly: true },
   { key: 'videos', main: `${feedUrl}?playlist_id=UULF{channel}`, isBuildOnly: true },
   { key: 'shorts', main: `${feedUrl}?playlist_id=UUSH{channel}`, isBuildOnly: true },
   { key: 'live', main: `${feedUrl}?playlist_id=UULV{channel}`, isBuildOnly: true },
