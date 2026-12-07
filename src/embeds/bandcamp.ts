@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { album: digitsRegex, track: digitsRegex, start: digitsRegex }
@@ -13,7 +13,7 @@ const layout = 'size=large/tracklist=false/artwork=small/'
 
 // Read in the order written, so a list of signed tracks the track row refuses reads as the album.
 // The video player names a track only, and answers 404 for an album.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'track',
     main: `${player}/album={album}/${layout}track={track}/`,
@@ -67,4 +67,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const bandcamp = defineTable(embeds, embedOptions)
+export const bandcamp = defineEmbedUrls(embeds, embedOptions)

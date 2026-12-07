@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The player names an episode by its id, as a path or as `podcast_id`, or plays a file it is given
@@ -7,7 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 // its playlist opens on `selectedId`. The player matches its route words in lowercase only.
 // An episode's page names its show and the episode id the player takes, and answers 301 to its
 // podcast.show page.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'media',
     main: 'https://player.blubrry.com/?media_url={mediaUrl}',
@@ -33,4 +33,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const blubrry = defineTable(embeds, embedOptions)
+export const blubrry = defineEmbedUrls(embeds, embedOptions)
