@@ -6,7 +6,10 @@ import { embedRows } from '../utils/rows.js'
 // to a handle, and a handle maps onto no DID offline.
 const didRegex = /^did:[a-z]+:[\w.:%-]+$/
 
-const checks = { did: didRegex }
+// A handle is a domain name of two or more labels, as `alice.bsky.social`.
+const handleRegex = /^[a-z\d-]+(?:\.[a-z\d-]+)+$/i
+
+const checks = { did: didRegex, handle: handleRegex }
 
 // The embed lives on embed.bsky.app alone, whatever host the post was read on. The post page on
 // any app host names the same post under the same DID. The embed answers 302 from a trailing
@@ -17,6 +20,15 @@ const embeds = embedRows([
     main: 'https://embed.bsky.app/embed/{did}/app.bsky.feed.post/{rkey}',
     aliases: ['{scheme}://{host}/profile/{did}/post/{rkey}'],
     page: 'https://bsky.app/profile/{did}/post/{rkey}',
+  },
+  // A post addressed by its author's handle, as a `<bluesky-post>` element's blockquote links it.
+  // The main URL writes the embed with the handle, which answers 400 until the handle is resolved
+  // to a DID, and the page shows the post under either.
+  {
+    key: 'post',
+    main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}',
+    aliases: ['{scheme}://{host}/profile/{handle}/post/{rkey}'],
+    page: 'https://bsky.app/profile/{handle}/post/{rkey}',
   },
 ])
 
