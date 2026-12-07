@@ -25,9 +25,36 @@ const rootPageCases: Array<PageCase> = [
     { board: '11', start: '0', scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
   [
+    'https://example.com/forum/index.php?action=forum;board=11.0',
+    'board',
+    { board: '11', start: '0', scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
+  ],
+  [
+    'https://example.com/forum/index.php?PHPSESSID=abc123;board=11.20',
+    'board',
+    {
+      board: '11',
+      start: '20',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum', 'index.php'],
+    },
+  ],
+  [
     'https://example.com/forum/index.php?board=11',
     'board',
     { board: '11', scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
+  ],
+  [
+    'https://example.com/forum/index.php?board=11.new',
+    'board',
+    {
+      board: '11',
+      start: 'new',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum', 'index.php'],
+    },
   ],
   [
     'https://example.com/forum/index.php?topic=5.0',
