@@ -168,6 +168,10 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://cdnapisec.kaltura.com/index.php/kwidget/wid/_557781/uiconf_id/22845202/entry_id/1_plr1syf3',
+    'https://cdnapisec.kaltura.com/p/557781/sp/55778100/embedIframeJs/uiconf_id/22845202/partner_id/557781?iframeembed=true&entry_id=1_plr1syf3',
+  ],
+  [
     'http://cdnapi.kaltura.com/p/483511/sp/48351100/embedIframeJs/uiconf_id/5590821/partner_id/483511?iframeembed=true&entry_id=0_hjiuf078',
     'https://cdnapisec.kaltura.com/p/483511/sp/48351100/embedIframeJs/uiconf_id/5590821/partner_id/483511?iframeembed=true&entry_id=0_hjiuf078',
   ],
@@ -198,6 +202,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://www.kaltura.com/index.php/kwidget/cache_st/1296118817/wid/_423851/uiconf_id/3351381/entry_id/1_uida6ix6',
+    'https://cdnapisec.kaltura.com/p/423851/sp/42385100/embedIframeJs/uiconf_id/3351381/partner_id/423851?iframeembed=true&entry_id=1_uida6ix6',
+  ],
   [
     'https://www.kaltura.com//p/662741/embedPlaykitJs/uiconf_id/52649342?iframeembed=true&amp;entry_id=1_nszp16c7',
     'https://cdnapisec.kaltura.com/p/662741/embedPlaykitJs/uiconf_id/52649342?iframeembed=true&entry_id=1_nszp16c7',
@@ -234,11 +242,9 @@ describe('kaltura', () => {
     // name cannot go in a query list, so the main URL drops them.
   })
 
-  it.todo('should read the Flash kwidget and extwidget routes as the embedIframeJs player', () => {
-    // `/index.php/kwidget/wid/_{partner}/uiconf_id/{uiconf}/entry_id/{entryId}` and
+  it.todo('should read the extwidget route as the embedIframeJs player', () => {
     // `/index.php/extwidget/embedIframe/entry_id/{entryId}/widget_id/_{partner}/uiconf_id/{uiconf}`
-    // name the player `/p/{partner}/sp/{partner}00/embedIframeJs/…`, the main URL of another row
-    // for most URLs, which no alias may write.
+    // names the player `/p/{partner}/sp/{partner}00/embedIframeJs/…`, as the kwidget row does.
   })
 
   it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {

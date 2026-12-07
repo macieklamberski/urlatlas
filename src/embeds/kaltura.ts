@@ -117,6 +117,17 @@ const embeds = urlRows([
     main: `https://api.ca.kaltura.com/${playkitPath}${playerQuery}`,
     aliases: [`{scheme}://api.ca.kaltura.com/${playkitPath}${scriptQuery}`],
   },
+  // The Flash player's kwidget path names the partner, the player config and the entry. Its
+  // subpartner is the partner followed by `00`, so the frame it rewrites to is built from the
+  // partner alone.
+  {
+    key: 'entry',
+    main: 'https://cdnapisec.kaltura.com/p/{partner}/sp/{partner}00/embedIframeJs/uiconf_id/{uiconf}/partner_id/{partner}?iframeembed=true&entry_id={entryId}',
+    aliases: [
+      '{scheme}://{host}/index.php/kwidget/wid/_{partner}/uiconf_id/{uiconf}/entry_id/{entryId}',
+      '{scheme}://{host}/index.php/kwidget/cache_st/{cacheSt}/wid/_{partner}/uiconf_id/{uiconf}/entry_id/{entryId}',
+    ],
+  },
 ])
 
 const embedOptions = {

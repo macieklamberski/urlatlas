@@ -9,15 +9,22 @@ export const youtubeChannelIdRegex = /^UC[\w-]+$/
 // An Invidious or Piped instance runs on any host, which opens on its software's name.
 const frontendHostRegex = /^(?:invidious|piped)\..+$/
 
-// The hosts that serve the embed routes: YouTube's own and its privacy-enhanced host, and the
-// Invidious and Piped instances, which serve YouTube's routes for the same video IDs and read as
-// YouTube's own player.
+// The 2008 site ran a host per country, as `br.youtube.com` and `uk.youtube.com`, which old Flash
+// embeds still name. Each answers 301 to the same path on `www.youtube.com`.
+const countryHostRegex = /^[a-z]{2}\.youtube\.com$/
+
+// The hosts that serve the embed routes: YouTube's own, its country hosts and its
+// privacy-enhanced host, and the Invidious and Piped instances, which serve YouTube's routes for
+// the same video IDs and read as YouTube's own player. `web1.nyc.youtube.com` no longer resolves,
+// and old feeds still carry its Flash player.
 const embedHosts = {
   exact: [
     'youtube.com',
     'www.youtube.com',
     'm.youtube.com',
     'music.youtube.com',
+    countryHostRegex,
+    'web1.nyc.youtube.com',
     'youtube-nocookie.com',
     'www.youtube-nocookie.com',
     frontendHostRegex,
