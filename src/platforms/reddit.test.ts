@@ -41,6 +41,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://old.reddit.com/r/examplesub/.rss', { key: 'reddit:subreddit' }],
   ['https://old.reddit.com/r/examplesub.rss', { key: 'reddit:subreddit' }],
   ['https://new.reddit.com/r/examplesub.rss', { key: 'reddit:subreddit' }],
+  ['https://www.reddit.com/r/examplesub.rss', { key: 'reddit:subreddit' }],
   ['https://old.reddit.com/r/examplesub/top/.rss?t=month', { key: 'reddit:subreddit' }],
   ['https://old.reddit.com/r/examplesub/top/.rss', { key: 'reddit:subreddit' }],
   ['https://old.reddit.com/user/alice/.rss', { key: 'reddit:user' }],
@@ -85,6 +86,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://old.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['https://new.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['http://old.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
+  ['https://www.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   [
     'https://old.reddit.com/r/examplesub/.rss?limit=5',
     'https://www.reddit.com/r/examplesub/.rss?limit=5',
