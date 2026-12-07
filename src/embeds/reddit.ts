@@ -17,7 +17,8 @@ const embedHosts = {
 // The player takes the whole permalink, the subreddit or account in front of the post: the post id
 // alone answers the not-found shell. A comment's permalink writes `/comment/{commentId}/` in place
 // of the title slug, and the player serves both. The player answers only `/user/`, so `/u/` is
-// read as its alias. A slug is dropped, and so is every query parameter.
+// read as its alias. A slug is dropped, and so is every query parameter. A post or a comment links
+// its author's profile, `/user/{username}/`.
 const embeds = embedRows([
   {
     key: 'comment',
@@ -27,6 +28,7 @@ const embeds = embedRows([
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/{slug}/{commentId}/',
     ],
     page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/comment/{commentId}/',
+    profile: 'https://www.reddit.com/user/{username}/',
   },
   {
     key: 'comment',
@@ -38,6 +40,7 @@ const embeds = embedRows([
       '{scheme}://{host}/u/{username}/comments/{postId}/{slug}/{commentId}/',
     ],
     page: 'https://www.reddit.com/user/{username}/comments/{postId}/comment/{commentId}/',
+    profile: 'https://www.reddit.com/user/{username}/',
   },
   {
     key: 'post',
@@ -47,6 +50,7 @@ const embeds = embedRows([
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/{slug}/',
     ],
     page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/',
+    profile: 'https://www.reddit.com/user/{username}/',
   },
   {
     key: 'post',
@@ -58,6 +62,7 @@ const embeds = embedRows([
       '{scheme}://{host}/u/{username}/comments/{postId}/{slug}/',
     ],
     page: 'https://www.reddit.com/user/{username}/comments/{postId}/',
+    profile: 'https://www.reddit.com/user/{username}/',
   },
   {
     key: 'subreddit',

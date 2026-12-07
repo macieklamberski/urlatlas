@@ -31,17 +31,21 @@ export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
   format?: FeedFormat
 }
 
-// An embed row, with the template of its item's page beside its player.
+// An embed row, with the template of its item's page beside its player, and the template of the
+// author's profile its item links.
 export type EmbedUrlRow<Key extends string = string> = UrlRow<Key> & {
   page?: string
+  profile?: string
 }
 
-// An embeds table, which also builds the page of the item a player URL plays.
+// An embeds table, which also builds the page of the item a player URL plays and reads the
+// author's profile an item links.
 export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = UrlTable<
   Key,
   Row
 > & {
   getPageUrl: (url: string, options?: UrlReadOptions) => string | undefined
+  readProfileUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined
 }
 
 // The options of a feed table or a page table.

@@ -309,6 +309,11 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const profileCases: Array<[string, Record<string, string>]> = [
+  ['https://www.facebook.com/PageName', { page: 'PageName' }],
+  ['https://www.facebook.com/spiritalivegr/', { page: 'spiritalivegr' }],
+]
+
 describe('facebook', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(facebook, [value, key, params], false)
@@ -320,6 +325,12 @@ describe('facebook', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(facebook, [value, expected], false)
+  })
+
+  it.each(profileCases)('should read %s as the author profile', (value, expected) => {
+    const profile = facebook.readProfileUrl(value)
+
+    expect(profile?.values).toEqual(expected)
   })
 
   describe('edge spellings', () => {

@@ -9,7 +9,7 @@ const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] 
 // share dialog writes it. A post's or a reel's page names the same post, with or without its
 // account in front, and `/reels/` is the plural spelling of the reel. `tv` is the retired IGTV
 // route, and its videos play under `/p/`. The embed plays without the trailing slash, and its
-// route words are lowercase only.
+// route words are lowercase only. The account's page, `/{handle}/`, is the author's profile.
 const embeds = embedRows([
   {
     key: 'post',
@@ -25,6 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/tv/{shortcode}/',
     ],
     page: 'https://www.instagram.com/p/{shortcode}/',
+    profile: 'https://www.instagram.com/{handle}/',
   },
   {
     key: 'post',
@@ -37,6 +38,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/tv/{shortcode}/embed/captioned/',
     ],
     page: 'https://www.instagram.com/p/{shortcode}/',
+    profile: 'https://www.instagram.com/{handle}/',
   },
   {
     key: 'reel',
@@ -52,6 +54,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/reels/{shortcode}/',
     ],
     page: 'https://www.instagram.com/reel/{shortcode}/',
+    profile: 'https://www.instagram.com/{handle}/',
   },
   {
     key: 'reel',
@@ -64,6 +67,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/reels/{shortcode}/embed/captioned/',
     ],
     page: 'https://www.instagram.com/reel/{shortcode}/',
+    profile: 'https://www.instagram.com/{handle}/',
   },
 ])
 
