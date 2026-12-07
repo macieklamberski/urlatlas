@@ -120,6 +120,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const pageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.gofundme.com/f/burundi-education-foundation/widget/large',
+    'https://www.gofundme.com/f/burundi-education-foundation',
+  ],
+  [
+    'https://gofundme.com/f/burundi-education-foundation/widget/small?sharesheet=campaign_page',
+    'https://www.gofundme.com/f/burundi-education-foundation',
+  ],
+  [
+    'https://www.gofundme.com/f/burundi-education-foundation/donate',
+    'https://www.gofundme.com/f/burundi-education-foundation',
+  ],
+]
+
 describe('gofundme', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(gofundme, [value, key, params], false)
@@ -131,6 +146,10 @@ describe('gofundme', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(gofundme, [value, expected], false)
+  })
+
+  it.each(pageUrlCases)('should build the page of %s', (value, expected) => {
+    expect(gofundme.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
