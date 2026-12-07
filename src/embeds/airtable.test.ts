@@ -16,6 +16,16 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://airtable.com/embed/shrIBFxXbBGxNv8at', 'view', { shareId: 'shrIBFxXbBGxNv8at' }],
   ['https://airtable.com/shrIBFxXbBGxNv8at', 'view', { shareId: 'shrIBFxXbBGxNv8at' }],
+  [
+    'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form',
+    'form',
+    { baseId: 'appomwbUakbe7zbhp', interfaceId: 'pagEufaCpgI8znFlq' },
+  ],
+  [
+    'https://airtable.com/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form',
+    'form',
+    { baseId: 'appomwbUakbe7zbhp', interfaceId: 'pagEufaCpgI8znFlq' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -25,10 +35,19 @@ const edgeEmbedCases: Array<EmbedCase> = [
     { baseId: 'appmHSMnV4Q1S4cWh', shareId: 'shrMnUTYyzmsdX8JT' },
   ],
   ['https://airtable.com/embed/shrIBFxXbBGxNv8at/', 'view', { shareId: 'shrIBFxXbBGxNv8at' }],
+  [
+    'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form/',
+    'form',
+    { baseId: 'appomwbUakbe7zbhp', interfaceId: 'pagEufaCpgI8znFlq' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
   'https://airtable.com/embed/appNrensvKp1phKGL/pag2pXXhhCSeiIsNS',
+  'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/grid',
+  'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/FORM',
+  'https://airtable.com/embed/appomwbUakbe7zbhp/shrEufaCpgI8znFlq/form',
+  'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form/extra',
   'https://airtable.com/embed/APPpn49lnv0PpxG1q/shrXmb9QweRXyZEx5',
   'https://airtable.com/embed/tblintCULGzj4AyEW/shrMnUTYyzmsdX8JT',
   'https://airtable.com/embed/SHRIBFxXbBGxNv8at',
@@ -55,6 +74,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://airtable.com/embed/shrE7dlveXvI2pz1S?backgroundColor=gray&layout=card',
     'https://airtable.com/embed/shrE7dlveXvI2pz1S',
   ],
+  [
+    'https://airtable.com/embed/appWPTGqZmUcs3NWu/pagZEn4i6lgq9wnwh/form?layout=responsive',
+    'https://airtable.com/embed/appWPTGqZmUcs3NWu/pagZEn4i6lgq9wnwh/form',
+  ],
+  [
+    'https://airtable.com/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form',
+    'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -69,6 +96,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://airtable.com/embed/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
     'https://airtable.com/appmHSMnV4Q1S4cWh/shrMnUTYyzmsdX8JT',
+  ],
+  [
+    'https://airtable.com/embed/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form',
+    'https://airtable.com/appomwbUakbe7zbhp/pagEufaCpgI8znFlq/form',
   ],
 ]
 
