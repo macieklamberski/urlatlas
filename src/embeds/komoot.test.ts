@@ -129,6 +129,12 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://www.komoot.com/tour/727321743/embed?profile=1',
+    'https://www.komoot.com/tour/727321743',
+  ],
+  ['https://www.komoot.com/de-de/tour/727321743/embed', 'https://www.komoot.com/tour/727321743'],
+  ['https://en.komoot.de/tour/14022454/embed', 'https://www.komoot.com/tour/14022454'],
+  [
     'https://www.komoot.com/de-de/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed',
     'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',
   ],
@@ -136,6 +142,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed',
     'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',
   ],
+]
+
+const pagelessEmbedValues: Array<string> = [
+  'https://www.komoot.com/tour/3055667226/embed?share_token=aFCLXUxhhEfqsWzhS25hO07CKF8AD7IEY8jdgcSp24c6iS2cR0',
+  'https://www.komoot.com/de-de/tour/3055667226/embed?share_token=aFCLXUxhhEfqsWzhS25hO07CKF8AD7IEY8jdgcSp24c6iS2cR0',
 ]
 
 describe('komoot', () => {
@@ -153,6 +164,10 @@ describe('komoot', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(komoot.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(pagelessEmbedValues)('should build no page for the private tour %s', (value) => {
+    expect(komoot.getPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
