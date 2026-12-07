@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, dottedVersionRegex, slashlessRegex } from '../utils/urls.js'
 
 // A post lives on the apex and on www, m, web and business alike.
@@ -38,8 +38,8 @@ const checks = {
 // own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid` alone: the
 // plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab. An
 // `fb.watch` short link names no id offline, and the video plugin plays it as written, while the
-// post plugin answers 400 for it.
-const embeds = urlRows([
+// post plugin answers 400 for it. The page's own address, `/{page}`, is the author's profile.
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v={videoId}{&t}',
@@ -72,6 +72,7 @@ const embeds = urlRows([
       '{scheme}://{host}/reel/{videoId}/',
       '{scheme}://{host}/reel/{videoId}',
     ],
+    profile: 'https://www.facebook.com/{page}',
   },
   {
     key: 'video',
@@ -88,6 +89,7 @@ const embeds = urlRows([
       'https://fb.watch/{code}/',
       'https://fb.watch/{code}',
     ],
+    profile: 'https://www.facebook.com/{page}',
   },
   {
     key: 'post',
@@ -106,6 +108,7 @@ const embeds = urlRows([
       '{scheme}://{host}/permalink.php?story_fbid={postId}&id={page}',
       '{scheme}://{host}/story.php?story_fbid={postId}&id={page}',
     ],
+    profile: 'https://www.facebook.com/{page}',
   },
   {
     key: 'photo',
@@ -136,6 +139,7 @@ const embeds = urlRows([
       '{scheme}://{host}/{page}/photos/{photoId}/',
       '{scheme}://{host}/{page}/photos/{photoId}',
     ],
+    profile: 'https://www.facebook.com/{page}',
   },
 ])
 
@@ -143,7 +147,7 @@ const embedOptions = {
   hosts: embedHosts,
   checks,
   isQueryKept: false,
-  lenient: { ampersandEntity: true },
+  lenient: { ampersandEntity: true, trailingSlash: true },
 }
 
-export const facebook = defineTable(embeds, embedOptions)
+export const facebook = defineEmbedUrls(embeds, embedOptions)

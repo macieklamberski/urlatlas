@@ -13,6 +13,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/newest/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/top-rated/tag-pixel-art.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/new-and-popular/tag-horror.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/featured/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/newest/tag-foo.bar.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/platform-web.xml', { key: 'itchio:platform' }],
   ['https://itch.io/games/genre-puzzle.xml', { key: 'itchio:genre' }],
@@ -29,6 +31,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://itch.io/feed/new.xml', { key: 'itchio:new' }],
   ['https://itch.io/feed/sales.xml', { key: 'itchio:sales' }],
   ['https://itch.io/tools.xml', { key: 'itchio:section' }],
+  ['https://itch.io/game-mods.xml', { key: 'itchio:section' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [

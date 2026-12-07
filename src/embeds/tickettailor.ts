@@ -6,7 +6,8 @@ import { digitsRegex, hexRegex } from '../utils/urls.js'
 const checks = { eventId: digitsRegex, checksum: hexRegex }
 
 // The inline widget frames the page its `data-url` names with `widget=true`: a box office's event
-// list, an event, its date picker or a checkout.
+// list, an event, its date picker or a checkout. A build of an event writes its date picker unless
+// it selects the `event` variant.
 const embeds = embedRows([
   {
     key: 'boxOffice',
@@ -15,11 +16,13 @@ const embeds = embedRows([
   },
   {
     key: 'event',
+    variant: 'selectDate',
     main: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date?widget=true',
     page: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date',
   },
   {
     key: 'event',
+    variant: 'event',
     main: 'https://www.tickettailor.com/events/{box}/{eventId}?widget=true',
     page: 'https://www.tickettailor.com/events/{box}/{eventId}',
   },

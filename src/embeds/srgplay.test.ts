@@ -197,6 +197,21 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const variantMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.rts.ch/play/embed?urn=urn:rts:video:123',
+    'https://www.rts.ch/play/embed?urn=urn:rts:video:123',
+  ],
+  [
+    'https://www.rsi.ch/play/tv/popupvideoplayer?id=123',
+    'https://www.rsi.ch/play/embed?urn=urn:rsi:video:123',
+  ],
+  [
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:video:123',
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:video:123',
+  ],
+]
+
 describe('srgplay', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(srgplay, [value, key, params], false)
@@ -228,6 +243,13 @@ describe('srgplay', () => {
       'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1'
 
     expect(srgplay.buildUrl('media', value)).toBe(expected)
+  })
+
+  it.each(variantMainUrlCases)('should build %s back through its variant', (value, expected) => {
+    const read = srgplay.readUrl(value)
+    const select = (row: NonNullable<typeof read>['row']) => row.variant === read?.row.variant
+
+    expect(read && srgplay.buildUrl(read.key, read.values, { select })).toBe(expected)
   })
 
   describe('edge spellings', () => {
