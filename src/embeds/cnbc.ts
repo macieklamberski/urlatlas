@@ -1,10 +1,10 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player answers 200 for any player name and 404 without `playertype=synd`, and
 // `cnbc_global` is the name CNBC's share snippet writes. Another account answers 404, so the
 // account stays as written. A trailing slash serves the same player.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://player.cnbc.com/p/{account}/cnbc_global?playertype=synd&byGuid={id}',
@@ -17,4 +17,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const cnbc = defineTable(embeds, embedOptions)
+export const cnbc = defineEmbedUrls(embeds, embedOptions)

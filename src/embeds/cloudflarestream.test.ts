@@ -163,6 +163,14 @@ describe('cloudflarestream', () => {
     expect(value).toBe('https://iframe.videodelivery.net/5653cfd537db1edbed98c5c0119f390c')
   })
 
+  it('should write a player read on any host as the player on that host', () => {
+    const value = 'https://videos.example.com/beb50392b3f14f49b01fb75b20d4cef7/watch?startTime=90'
+    const expected =
+      'https://videos.example.com/beb50392b3f14f49b01fb75b20d4cef7/iframe?startTime=90'
+
+    expect(cloudflarestream.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(cloudflarestream, [value, key, params], true)

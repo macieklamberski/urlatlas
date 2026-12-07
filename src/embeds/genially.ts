@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A creation id is hex, which refuses a site page such as `genially.com/pricing`.
@@ -9,7 +9,7 @@ const checks = { id: hexRegex }
 // share link. The retired `view.genial.ly` host, `genially.com/{id}` and the retired
 // `/View/Index/{id}` route on `genial.ly` and `genially.com` answer 301 onto the embed.
 // `genially.com/view/{id}` answers 404, while the same id plays on the embed.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'creation',
     main: 'https://view.genially.com/{id}',
@@ -31,4 +31,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const genially = defineTable(embeds, embedOptions)
+export const genially = defineEmbedUrls(embeds, embedOptions)
