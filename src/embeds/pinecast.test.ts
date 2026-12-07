@@ -19,6 +19,16 @@ const embedCases: Array<EmbedCase> = [
     'episode',
     { episodeId: '463fa99c-b84c-464e-95fe-d679dd91c938' },
   ],
+  [
+    'https://pinecast.com/embed/player_playlist/hallo-hvem-er-det',
+    'playlist',
+    { slug: 'hallo-hvem-er-det' },
+  ],
+  [
+    'https://pinecast.com/embed/player_playlist/untangling-ourselves?color.primary=ff0000',
+    'playlist',
+    { slug: 'untangling-ourselves' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -39,7 +49,9 @@ const refusedEmbedValues: Array<string> = [
   'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471/extra',
   'https://pinecast.com/player/',
   'https://pinecast.com/listen/463fa99c-b84c-464e-95fe-d679dd91c938.mp3',
-  'https://pinecast.com/embed/player_playlist/testcast',
+  'https://pinecast.com/embed/player_playlist/',
+  'https://pinecast.com/embed/player_playlist/untangling-ourselves/extra',
+  'https://pinecast.com/x/embed/player_playlist/untangling-ourselves',
   'https://www.pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
   'https://evil.test/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
 ]
@@ -53,6 +65,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
     'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
   ],
+  [
+    'https://pinecast.com/embed/player_playlist/hallo-hvem-er-det?color.primary=ff0000',
+    'https://pinecast.com/embed/player_playlist/hallo-hvem-er-det',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -63,6 +79,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://pinecast.com/PLAYER/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
     'https://pinecast.com/player/fd8fd547-b572-4ff7-ae71-b8c944b7a471',
+  ],
+  [
+    'https://pinecast.com/embed/player_playlist/hallo-hvem-er-det/',
+    'https://pinecast.com/embed/player_playlist/hallo-hvem-er-det',
+  ],
+  [
+    'https://pinecast.com/EMBED/player_playlist/hallo-hvem-er-det',
+    'https://pinecast.com/embed/player_playlist/hallo-hvem-er-det',
   ],
 ]
 
