@@ -1,7 +1,5 @@
-import type { UrlMainOptions, UrlReadOptions } from 'urlmason'
-import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // The mobile host and www answer 301 onto imgur.com. `i.imgur.com` serves files and names a post
@@ -53,37 +51,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
 }
 
-// A forum's s9e helper frame names the post's or the album's page path in its fragment, as
-// `a/{id}`, and reads an encoded `a%2F{id}` as the same path. The first row decodes the escape,
-// and the second reads a path that holds its slashes as written.
-const helperEmbeds = urlRows([
-  { key: 'helper', main: 'https://s9e.github.io/iframe/2/imgur.min.html#{path}' },
-  { key: 'helper', main: 'https://s9e.github.io/iframe/2/imgur.min.html#{+path}' },
-])
-
-const embedTable = defineEmbedUrls(embeds, embedOptions)
-const helperTable = defineTable(helperEmbeds, {})
-
-const unwrapHelperUrl = (url: string): string => {
-  const path = helperTable.readUrl(url)?.values.path
-
-  return path ? `https://imgur.com/${path}` : url
-}
-
-const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
-  return embedTable.readUrl(unwrapHelperUrl(url), options)
-}
-
-const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
-  return embedTable.getMainUrl(unwrapHelperUrl(url), options)
-}
-
-const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefined => {
-  return embedTable.getPageUrl(unwrapHelperUrl(url), options)
-}
-
-export const imgur = withEmbedMethods(embedTable, {
-  readUrl: readEmbedUrl,
-  getMainUrl: getMainEmbedUrl,
-  getPageUrl: getEmbedPageUrl,
-})
+export const imgur = defineEmbedUrls(embeds, embedOptions)

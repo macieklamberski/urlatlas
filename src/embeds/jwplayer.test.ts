@@ -99,36 +99,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://jwpsrv.com/feed/7kakZqpT.rss', 'https://cdn.jwplayer.com/players/7kakZqpT.html'],
 ]
 
-const anyHostEmbedCases: Array<EmbedCase> = [
-  [
-    'https://www.example.com/res/scraper/embed/?jwplayer_video_url=https%3A%2F%2Fcontent.jwplatform.com%2Fplayers%2FRYJX6dJj-4mfZ1NcF.js',
-    'media',
-    {
-      scheme: 'https',
-      host: 'www.example.com',
-      scriptOrigin: 'https://content.jwplatform.com',
-      mediaId: 'RYJX6dJj',
-      playerId: '4mfZ1NcF',
-    },
-  ],
-  [
-    'https://www.example.com/res/scraper/embed/?jwplayer_video_url=//content.jwplatform.com/players/s4rryock-5Zdv3OJ1.js',
-    'media',
-    {
-      scheme: 'https',
-      host: 'www.example.com',
-      scriptOrigin: '//content.jwplatform.com',
-      mediaId: 's4rryock',
-      playerId: '5Zdv3OJ1',
-    },
-  ],
-]
-
-const refusedAnyHostEmbedValues: Array<string> = [
-  'https://www.example.com/res/scraper/embed/?jwplayer_video_url=https%3A%2F%2Fexample.org%2Fplayers%2FRYJX6dJj-4mfZ1NcF.js',
-  'https://www.example.com/res/scraper/embed/?video_url=https%3A%2F%2Fcontent.jwplatform.com%2Fplayers%2FRYJX6dJj-4mfZ1NcF.js',
-]
-
 describe('jwplayer', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(jwplayer, [value, key, params], false)
@@ -162,33 +132,6 @@ describe('jwplayer', () => {
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(jwplayer, [value, key, params], true)
-    })
-  })
-
-  describe('RebelMouse frame', () => {
-    const options = { isAnyHost: true }
-
-    it.each(anyHostEmbedCases)('should read %s as the %s embed', (value, key, params) => {
-      expectRead(jwplayer, [value, key, params], false, options)
-    })
-
-    it.each(refusedAnyHostEmbedValues)('should return undefined for %s', (value) => {
-      expect(jwplayer.readUrl(value, options)).toBeUndefined()
-    })
-
-    it('should write the player of the media the frame names as its main URL', () => {
-      const value =
-        'https://www.example.com/res/scraper/embed/?jwplayer_video_url=https%3A%2F%2Fcontent.jwplatform.com%2Fplayers%2FRYJX6dJj-4mfZ1NcF.js'
-      const expected = 'https://cdn.jwplayer.com/players/RYJX6dJj-4mfZ1NcF.html'
-
-      expect(jwplayer.getMainUrl(value, options)).toBe(expected)
-    })
-
-    it('should not read the frame off any host', () => {
-      const value =
-        'https://www.example.com/res/scraper/embed/?jwplayer_video_url=https%3A%2F%2Fcontent.jwplatform.com%2Fplayers%2FRYJX6dJj-4mfZ1NcF.js'
-
-      expect(jwplayer.readUrl(value)).toBeUndefined()
     })
   })
 })

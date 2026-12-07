@@ -6,11 +6,7 @@ import { ampersandlessRegex, wordOrHyphenRegex } from '../utils/urls.js'
 // A channel ID is UC and then word characters and hyphens.
 export const youtubeChannelIdRegex = /^UC[\w-]+$/
 
-// An Invidious or Piped instance runs on any host, which opens on its software's name.
-const frontendHostRegex = /^(?:invidious|piped)\..+$/
-
-// The hosts that serve the embed routes: YouTube's own and its privacy-enhanced host, and the
-// Invidious and Piped instances, which serve YouTube's routes for the same video IDs.
+// The hosts that serve the embed routes: YouTube's own and its privacy-enhanced host.
 const embedHosts = {
   exact: [
     'youtube.com',
@@ -19,11 +15,6 @@ const embedHosts = {
     'music.youtube.com',
     'youtube-nocookie.com',
     'www.youtube-nocookie.com',
-    frontendHostRegex,
-    'invidio.us', // Invidious
-    'yewtu.be', // Invidious
-    'inv.nadeko.net', // Invidious
-    'inv.riverside.rocks', // Invidious
   ],
 }
 
@@ -56,7 +47,7 @@ const offsetQuery = '{&end,list,index,clip,clipt,playlist,loop}'
 // home page today. A playlist plays as `videoseries`, and an embed of a legacy username's uploads
 // names the user in `list`, and the Flash player's `/p/` names a playlist without its PL prefix. A
 // bare `videoseries` or `live_stream` names neither, and would read as a video ID of the same
-// length. FC2's blog player shell on static.fc2.com builds the YouTube player of its `id`.
+// length.
 const embeds = embedRows([
   {
     key: 'live-stream',
@@ -101,10 +92,10 @@ const embeds = embedRows([
       // A share link copied with a slash before the ID is broken at its source: YouTube's watch
       // page reads the slash as the ID's first character and plays nothing.
       `{scheme}://{host}/watch?v=/{videoId}${playerAltQuery}`,
-      // A watch or share link spells its start as `t`, in the query or the fragment, and an
-      // Invidious or Piped embed as `t` or `time_continue`. The player ignores both and reads
-      // `start`, in whole seconds only: `t=90` starts at 90, while `1m30s` or `1:04` moves over as
-      // written and starts at 0, as it did as `t`. A `start` beside a `t` wins.
+      // A watch or share link spells its start as `t`, in the query or the fragment, and an embed
+      // as `t` or `time_continue`. The player ignores both and reads `start`, in whole seconds
+      // only: `t=90` starts at 90, while `1m30s` or `1:04` moves over as written and starts at 0,
+      // as it did as `t`. A `start` beside a `t` wins.
       `{scheme}://{host}/watch?v={videoId}&start={start}&t={t}${offsetQuery}`,
       `{scheme}://{host}/watch?v={videoId}&start={start}${offsetQuery}#t={t}`,
       `{scheme}://{host}/watch?v={videoId}&t={start}${offsetQuery}`,
@@ -137,7 +128,6 @@ const embeds = embedRows([
       `https://youtu.be/{videoId}${playerQuery}`,
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
       'https://youtube.googleapis.com/v/{videoId}&{settings}',
-      '{scheme}://static.fc2.com/misc/blog/view/ext_youtube_player.html?id={videoId}',
     ],
     page: 'https://www.youtube.com/watch?v={videoId}',
   },

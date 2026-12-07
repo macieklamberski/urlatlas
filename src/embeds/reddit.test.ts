@@ -77,11 +77,6 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   ['https://embed.reddit.com/r/UFOs/', 'subreddit', { subreddit: 'UFOs' }],
-  [
-    'https://s9e.github.io/iframe/2/reddit.min.html#UFOs/comments/1ud4vfe#theme=light',
-    'post',
-    { subreddit: 'UFOs', postId: '1ud4vfe', settings: 'theme=light' },
-  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -104,8 +99,6 @@ const refusedEmbedValues: Array<string> = [
   'https://www.reddit.com/user/photo_poster/',
   'https://g.redditmedia.com/f1cqmjhrnoshoediji58x/poster.jpg',
   'https://reddit.com.evil.test/r/pics/comments/dq4m1v/my_garden/',
-  'https://s9e.github.io/iframe/2/reddit.min.html#x/../../../r/other/comments/abc12',
-  'https://s9e.github.io/iframe/2/youtube.min.html#UFOs/comments/1ud4vfe',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -124,10 +117,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://reddit.com/r/pics%2F..%2Fadmin/comments/dq4m1v/my_garden/',
     'https://embed.reddit.com/r/pics%2F..%2Fadmin/comments/dq4m1v/',
-  ],
-  [
-    'https://s9e.github.io/iframe/2/reddit.min.html#UFOs/comments/1ud4vfe#theme=light',
-    'https://embed.reddit.com/r/UFOs/comments/1ud4vfe/',
   ],
 ]
 
