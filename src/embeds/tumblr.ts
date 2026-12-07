@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A post frame writes its blog key behind `t:`, and `T:` frames another page. The bare key the
@@ -9,7 +9,7 @@ const blogKeyRegex = /^[^:]+$/
 const checks = { blogKey: blogKeyRegex, postId: digitsRegex }
 
 // The post frame answers with or without its `/v2`, and `/v2/` answers 404.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'post',
     main: 'https://embed.tumblr.com/embed/post/t:{blogKey}/{postId}/v2',
@@ -25,4 +25,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const tumblr = defineTable(embeds, embedOptions)
+export const tumblr = defineEmbedUrls(embeds, embedOptions)

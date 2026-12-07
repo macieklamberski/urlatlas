@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A file lives in one data centre, and only that centre's public domain serves it. The app host
 // `workdrive.zoho.com` answers 302 from `/embed/{fileId}` to `workdrive.zohoexternal.com`, and
@@ -7,7 +7,7 @@ import { defineTable } from '../utils/tables.js'
 // and `/external/{linkId}` a share link's page, whose `/embed` suffix serves the same page. Both
 // routes answer 500 in capitals and with a trailing slash. `loop` is the only playback parameter
 // the dialog writes besides autoplay.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'file',
     main: 'https://workdrive.zohoexternal.com/embed/{fileId}{?loop}',
@@ -47,4 +47,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const zohoworkdrive = defineTable(embeds, embedOptions)
+export const zohoworkdrive = defineEmbedUrls(embeds, embedOptions)
