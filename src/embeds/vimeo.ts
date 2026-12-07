@@ -1,10 +1,17 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-import { digitsRegex, hexRegex } from '../utils/urls.js'
+import { digitsRegex, hexRegex, questionlessRegex } from '../utils/urls.js'
 
 // An unlisted video or event carries a hash beside its id, and the player takes a video's hash
-// only as `h=`. A page path names it as a segment after the id.
-const checks = { id: digitsRegex, h: hexRegex, eventId: digitsRegex, showcaseId: digitsRegex }
+// only as `h=`. A page path names it as a segment after the id. A start never holds a `?`, so a
+// query glued onto the fragment, `#t=4m16s?title=0`, is read apart from it.
+const checks = {
+  id: digitsRegex,
+  h: hexRegex,
+  t: questionlessRegex,
+  eventId: digitsRegex,
+  showcaseId: digitsRegex,
+}
 
 // The player keeps the hash and whether it loops. It seeks to the start offset in the fragment,
 // which a main URL keeps. A video page, a channel's, a group's or a showcase's frame of it, and the
@@ -33,12 +40,16 @@ const embeds = embedRows([
     page: 'https://vimeo.com/event/{eventId}',
   },
   // A page or a player shared at a position carries it as `t` in the query, which the player
-  // ignores, so the main URL moves it into the fragment as written. An unlisted video's page names
-  // its hash after the id, so a player with a hash has rows of its own.
+  // ignores, so the main URL moves it into the fragment as written. Where the fragment names a
+  // start too, the fragment's is read, since that is the one the player seeks to. An unlisted
+  // video's page names its hash after the id, so a player with a hash has rows of its own.
   {
     key: 'video',
     main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}',
     aliases: [
+      'https://player.vimeo.com/video/{id}?t={queryT}&h={h}{&loop}#t={+t}',
+      'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}?{+glued}',
+      'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?t={t}&h={h}{&loop}',
       'https://vimeo.com/{id}/{h}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}&h={h}{&loop}',
@@ -49,6 +60,9 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://player.vimeo.com/video/{id}{?loop}#t={+t}',
     aliases: [
+      'https://player.vimeo.com/video/{id}?t={queryT}{&loop}#t={+t}',
+      'https://player.vimeo.com/video/{id}{?loop}#t={+t}?{+glued}',
+      'https://vimeo.com/{id}?t={queryT}{&loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}{&loop}',
     ],

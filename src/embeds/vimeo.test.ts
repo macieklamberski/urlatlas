@@ -11,6 +11,17 @@ const embedCases: Array<EmbedCase> = [
     { id: '76979871', h: 'a52724358e' },
   ],
   ['https://player.vimeo.com/video/76979871?loop=1', 'video', { id: '76979871', loop: '1' }],
+  ['https://player.vimeo.com/video/39880751#t=64', 'video', { id: '39880751', t: '64' }],
+  [
+    'https://player.vimeo.com/video/39880751?t=10s#t=64',
+    'video',
+    { id: '39880751', queryT: '10s', t: '64' },
+  ],
+  [
+    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
+    'video',
+    { id: '1183093083', t: '4m16s', glued: 'title=0&byline=0' },
+  ],
   ['https://player2.vimeo.com/video/242463839', 'video', { id: '242463839' }],
   ['https://vimeo.com/76979871', 'video', { id: '76979871' }],
   ['https://vimeo.com/76979871/a52724358e', 'video', { id: '76979871', h: 'a52724358e' }],
@@ -112,8 +123,25 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://vimeo.com/76979871?t=1m30s', 'https://player.vimeo.com/video/76979871#t=1m30s'],
   [
+    'https://player.vimeo.com/video/39880751?t=10s#t=64',
+    'https://player.vimeo.com/video/39880751#t=64',
+  ],
+  ['https://vimeo.com/39880751?t=10s#t=64', 'https://player.vimeo.com/video/39880751#t=64'],
+  [
+    'https://vimeo.com/76979871/a52724358e?t=10#t=64',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=64',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e&t=10#t=64',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=64',
+  ],
+  [
     'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
-    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
+    'https://player.vimeo.com/video/1183093083#t=4m16s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m',
   ],
   ['https://vimeo.com/76979871', 'https://player.vimeo.com/video/76979871'],
   ['https://vimeo.com/76979871/a52724358e', 'https://player.vimeo.com/video/76979871?h=a52724358e'],
