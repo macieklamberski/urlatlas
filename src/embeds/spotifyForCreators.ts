@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player is the show's or the episode's frame under `/pod/profile/`, which `/pod/show/` answers
 // 302 to. `podcasters.spotify.com` answers 301 to `creators.spotify.com`, and `anchor.fm` 302 to
@@ -7,7 +7,7 @@ import { defineTable } from '../utils/tables.js'
 // the same episode. The player reads the show from the segment after any one word behind `/pod/`,
 // and an episode only behind `profile` or `show`: behind any other word it plays the show. An
 // episode's page on `anchor.fm` names the same episode as its player.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://creators.spotify.com/pod/profile/{show}/embed/episodes/{episode}',
@@ -46,4 +46,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const spotifyForCreators = defineTable(embeds, embedOptions)
+export const spotifyForCreators = defineEmbedUrls(embeds, embedOptions)

@@ -1,11 +1,11 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player and the retired Flash player match their route in its case only, and answer 404 with
 // a trailing slash. `start` is the position the player starts at. The Flash player's `v` plays on
 // the current player. A video's page ends in its id after the slug, with or without the category
 // in front, and any category or slug answers 301 onto the video's own page.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://videa.hu/player?v={id}{&start}',
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { hostWww: true },
 }
 
-export const videa = defineTable(embeds, embedOptions)
+export const videa = defineEmbedUrls(embeds, embedOptions)

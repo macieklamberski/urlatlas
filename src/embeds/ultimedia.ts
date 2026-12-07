@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // A video is named by the account key behind `mdtk` and its id behind `src`, on the generic player
 // route, which answers an empty page for an id it does not hold. The player plays with and without
@@ -7,7 +7,7 @@ import { defineTable } from '../utils/tables.js'
 // The retired `/swf/iframe_pub.php` player's ids answer that empty page on the generic player, so
 // it reads as nothing. Placement and flag segments behind the id, as `/zone/1/showtitle/1/`, play
 // the same video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.ultimedia.com/deliver/generic/iframe/mdtk/{accountKey}/src/{videoId}/',
@@ -22,4 +22,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const ultimedia = defineTable(embeds, embedOptions)
+export const ultimedia = defineEmbedUrls(embeds, embedOptions)
