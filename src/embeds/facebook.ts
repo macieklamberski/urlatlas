@@ -55,12 +55,12 @@ const wrappers = urlRows([
   },
 ])
 
-// The video plugin plays a video named by its watch page as it plays it named by its page under
-// the publisher. The watch page answers 302 to the publisher's page, and both refuse framing. The
+// The video plugin plays a video named by its watch page as it plays it named by its page under the
+// publisher. The watch page answers 302 to the publisher's page, and both refuse framing. The
 // pre-plugin frame names the video in `video_id`, and the Flash player in the path. A reel's id is
-// its video's id, and a plugin plays it named by its reel page. A list segment, as `vb.{n}`, may sit
-// between `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's id
-// and its own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid`
+// its video's id, and a plugin plays it named by its reel page. A list segment, as `vb.{n}`, may
+// sit between `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's
+// id and its own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid`
 // alone: the plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
 // An `fb.watch` short link names no id offline, and the video plugin plays it as written, while the
 // post plugin answers 400 for it. A build-only row on top writes each item's page on www. The
