@@ -195,6 +195,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const profileCases: Array<[string, Record<string, string>]> = [
+  ['https://music.yandex.ru/artist/292912', { artist: '292912' }],
+  ['https://music.yandex.ru/artist/292912/', { artist: '292912' }],
+]
+
 describe('yandexMusic', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(yandexMusic, [value, key, params], false)
@@ -210,6 +215,12 @@ describe('yandexMusic', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(yandexMusic.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(profileCases)('should read %s as the author profile', (value, expected) => {
+    const profile = yandexMusic.readProfileUrl(value)
+
+    expect(profile?.values).toEqual(expected)
   })
 
   describe('edge spellings', () => {
