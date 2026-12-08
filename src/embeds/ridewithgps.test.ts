@@ -22,6 +22,11 @@ const embedCases: Array<EmbedCase> = [
     { id: '38758142', privacyCode: 'gFIyoiFuxy3rYBFA' },
   ],
   ['https://ridewithgps.com/trips/372416891', 'trip', { id: '372416891' }],
+  [
+    'https://ridewithgps.com/embeds?type=route&id=46929481&title=2023%20Niseko%20Classic',
+    'route',
+    { id: '46929481', title: '2023 Niseko Classic' },
+  ],
   ['https://ridewithgps.com/events/215602', 'event', { eventId: '215602' }],
   [
     'https://ridewithgps.com/events/215602-girona-road-2026',
@@ -51,7 +56,7 @@ const refusedEmbedValues: Array<string> = [
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://ridewithgps.com/embeds?type=route&id=10953871&sampleGraph=true&title=Day%201',
-    'https://ridewithgps.com/embeds?type=route&id=10953871',
+    'https://ridewithgps.com/embeds?type=route&id=10953871&title=Day%201',
   ],
   [
     'https://ridewithgps.com/embeds?id=10953871&sampleGraph=true&type=route',
@@ -60,6 +65,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://ridewithgps.com/embeds?type=route&id=38758142&privacyCode=gFIyoiFuxy3rYBFA&metricUnits=true',
     'https://ridewithgps.com/embeds?type=route&id=38758142&privacyCode=gFIyoiFuxy3rYBFA',
+  ],
+  [
+    'https://ridewithgps.com/embeds?type=route&id=34497677&title=Loop&privacyCode=Kq7WdN2hPzVmT4rY',
+    'https://ridewithgps.com/embeds?type=route&id=34497677&privacyCode=Kq7WdN2hPzVmT4rY&title=Loop',
   ],
   [
     'http://ridewithgps.com/routes/10953871/embed',

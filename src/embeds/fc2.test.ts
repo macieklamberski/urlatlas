@@ -13,7 +13,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'http://video.fc2.com/flv2.swf?i=20110429BeKRJW90&d=91&movie_stop=off&rel=1',
     'video',
-    { videoId: '20110429BeKRJW90', scheme: 'http' },
+    { videoId: '20110429BeKRJW90', d: '91', scheme: 'http' },
+  ],
+  [
+    'http://video.fc2.com/flv2.swf?i=20140101rnmrPW9W&d=5774&tl=%E5%A4%A7%E6%99%A6%E6%97%A5SP',
+    'video',
+    { videoId: '20140101rnmrPW9W', d: '5774', tl: '大晦日SP', scheme: 'http' },
   ],
   [
     'https://admin.blog.fc2.com/fc2video2.php?id=20230116F3WJd7kn&uno=12879754',
