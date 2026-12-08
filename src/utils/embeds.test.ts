@@ -191,6 +191,55 @@ describe('defineEmbedUrls with wrapper rows', () => {
     expect(read?.values).toEqual(expected)
   })
 
+  it('should report a read inside a wrapper written unlike its main URL as inexact', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice/song'
+    const expected = {
+      isAliasMatch: false,
+      isExactMatch: false,
+    }
+
+    expect(table.readUrl(value)).toMatchObject(expected)
+  })
+
+  it('should report a read of the main URL a wrapper builds as exact', () => {
+    const value = 'https://player.example.com/?url=https://example.com/alice/song'
+    const expected = {
+      isAliasMatch: false,
+      isExactMatch: true,
+    }
+
+    expect(table.readUrl(value)).toMatchObject(expected)
+  })
+
+  it('should report a bare URL of an item a wrapper builds as an inexact alias', () => {
+    const value = 'https://example.com/alice/song'
+    const expected = {
+      isAliasMatch: true,
+      isExactMatch: false,
+    }
+
+    expect(table.readUrl(value)).toMatchObject(expected)
+  })
+
+  it('should read through a later wrapper of the same template whose item reads', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://player.example.com/{?url,src}', unwrap: 'url' },
+      { key: 'track', main: 'https://player.example.com/{?url,src}', unwrap: 'src' },
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+    ])
+    const shared = defineEmbedUrls(rows)
+    const value =
+      'https://player.example.com/?url=https%3A//evil.test/alice/song&src=https%3A//example.com/alice/song'
+    const expected = {
+      user: 'alice',
+      track: 'song',
+    }
+
+    const read = shared.readUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
+  })
+
   it('should return undefined for a wrapper whose URL no row reads', () => {
     const value = 'https://player.example.com/?url=https%3A//evil.test/alice/song'
 
@@ -275,5 +324,16 @@ describe('defineEmbedUrls with wrapper rows', () => {
     const throwing = () => defineEmbedUrls(value)
 
     expect(throwing).toThrow()
+  })
+
+  it('should throw for a wrapper row whose key has no item row', () => {
+    const value = embedRows([
+      { key: 'track', main: 'https://player.example.com/{?url}', unwrap: 'url' },
+      { key: 'video', main: 'https://example.com/{id}' },
+    ])
+
+    const throwing = () => defineEmbedUrls(value)
+
+    expect(throwing).toThrow('The track row unwraps url, which no track row without unwrap reads')
   })
 })
