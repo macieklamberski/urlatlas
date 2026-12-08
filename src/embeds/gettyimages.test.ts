@@ -7,15 +7,36 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://embed.gettyimages.com/embed/492381322?et=cDxg5NFcRMx1XLFxZDgc0w&tld=com&viewMoreLink=on&sig=VHEk4Nmc0V832P7TTYFTGYLHOid_pXnO05LCJzLgVIY=&caption=true',
     'image',
-    { id: '492381322' },
+    {
+      id: '492381322',
+      query: {
+        et: 'cDxg5NFcRMx1XLFxZDgc0w',
+        tld: 'com',
+        viewMoreLink: 'on',
+        sig: 'VHEk4Nmc0V832P7TTYFTGYLHOid_pXnO05LCJzLgVIY=',
+        caption: 'true',
+      },
+    },
   ],
-  ['https://embed.gettyimages.com/embed/123456789?et=abc&sig=def=', 'image', { id: '123456789' }],
+  [
+    'https://embed.gettyimages.com/embed/123456789?et=abc&sig=def=',
+    'image',
+    { id: '123456789', query: { et: 'abc', sig: 'def=' } },
+  ],
   ['https://www.gettyimages.com/detail/491183014', 'image', { id: '491183014' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
-  ['https://embed.gettyimages.com/EMBED/674950774?et=abc&sig=def=', 'image', { id: '674950774' }],
-  ['https://embed.gettyimages.com/embed/674950774/?et=abc&sig=def=', 'image', { id: '674950774' }],
+  [
+    'https://embed.gettyimages.com/EMBED/674950774?et=abc&sig=def=',
+    'image',
+    { id: '674950774', query: { et: 'abc', sig: 'def=' } },
+  ],
+  [
+    'https://embed.gettyimages.com/embed/674950774/?et=abc&sig=def=',
+    'image',
+    { id: '674950774', query: { et: 'abc', sig: 'def=' } },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
