@@ -22,7 +22,17 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://podcasts.apple.com/podcast/id1200361736', 'podcast', { id: '1200361736' }],
   [
+    'https://podcasts.apple.com/us/podcast/id1200361736',
+    'podcast',
+    { locale: 'us', id: '1200361736' },
+  ],
+  [
     'https://embed.podcasts.apple.com/us/episode/1000664459889',
+    'episode',
+    { locale: 'us', episodeId: '1000664459889' },
+  ],
+  [
+    'https://podcasts.apple.com/us/episode/1000664459889',
     'episode',
     { locale: 'us', episodeId: '1000664459889' },
   ],
@@ -77,6 +87,25 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.podcasts.apple.com/us/podcast/1200361736',
+    'https://podcasts.apple.com/us/podcast/id1200361736',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/the-daily/id1200361736',
+    'https://podcasts.apple.com/podcast/id1200361736',
+  ],
+  [
+    'https://embed.podcasts.apple.com/us/episode/1000664459889',
+    'https://podcasts.apple.com/us/episode/1000664459889',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/undertone/id1693303954?i=1000664459889',
+    'https://podcasts.apple.com/us/episode/1000664459889',
+  ],
+]
+
 describe('applePodcasts', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(applePodcasts, [value, key, params], false)
@@ -88,6 +117,10 @@ describe('applePodcasts', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(applePodcasts, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(applePodcasts.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed from the values of a podcast page', () => {

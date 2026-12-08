@@ -99,6 +99,7 @@ const embeds = embedRows([
     key: 'user',
     main: 'https://soundcloud.com/{username}',
     aliases: ['{scheme}://{host}/{username}', '{scheme}://{host}/{username}/{tab}'],
+    page: 'https://soundcloud.com/{username}',
   },
   {
     key: 'track',
