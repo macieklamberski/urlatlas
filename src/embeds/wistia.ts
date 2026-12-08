@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Every account's own host serves the players under the routes of `fast.wistia.net`, and Wistia's
@@ -13,7 +13,7 @@ const checks = { mediaId: dotlessRegex, channelId: dotlessRegex, playlistId: dot
 // own: the media route answers 200 with an error body for a channel's id. The media route of the
 // loader script names the same media, and so does the account's media page, the channel page the
 // same channel. `time` sets where the media starts.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'media',
     main: 'https://fast.wistia.net/embed/iframe/{mediaId}{?time}',
@@ -21,8 +21,11 @@ const embeds = urlRows([
       '{scheme}://{host}/embed/iframe/{mediaId}{?time}',
       '{scheme}://{host}/embed/medias/{mediaId}{?time}',
       '{scheme}://{host}/embed/medias/{mediaId}.jsonp',
-      '{scheme}://{host}/medias/{mediaId}',
+      '{scheme}://{account}.wistia.com/medias/{mediaId}',
     ],
+    // No player URL names the account, so a caller passes it. Another account's host answers with
+    // its sign-in page.
+    page: 'https://{account}.wistia.com/medias/{mediaId}',
   },
   {
     key: 'channel',
@@ -46,4 +49,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const wistia = defineTable(embeds, embedOptions)
+export const wistia = defineEmbedUrls(embeds, embedOptions)

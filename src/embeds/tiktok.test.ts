@@ -103,6 +103,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.tiktok.com/embed/@cookingwithlynja', 'https://www.tiktok.com/@cookingwithlynja'],
+  [
+    'https://tiktok.com/@pm.yamaha/video/7636550859958045972',
+    'https://www.tiktok.com/@pm.yamaha/video/7636550859958045972',
+  ],
+  [
+    'https://tiktok.com/@talis.library/photo/7652474036739427606',
+    'https://www.tiktok.com/@talis.library/video/7652474036739427606',
+  ],
 ]
 
 describe('tiktok', () => {
@@ -120,6 +128,30 @@ describe('tiktok', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(tiktok.getPageUrl(value)).toBe(expected)
+  })
+
+  describe('a handle the caller passes', () => {
+    it('should build the page of a video player under that handle', () => {
+      const value = 'https://www.tiktok.com/player/v1/7636550859958045972'
+      const pageOptions = { values: { handle: 'pm.yamaha' } }
+      const expected = 'https://www.tiktok.com/@pm.yamaha/video/7636550859958045972'
+
+      expect(tiktok.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should keep the handle a watch page already names', () => {
+      const value = 'https://www.tiktok.com/@pm.yamaha/video/7636550859958045972'
+      const pageOptions = { values: { handle: 'talis.library' } }
+      const expected = 'https://www.tiktok.com/@pm.yamaha/video/7636550859958045972'
+
+      expect(tiktok.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build no page for a video player without one', () => {
+      const value = 'https://www.tiktok.com/player/v1/7636550859958045972'
+
+      expect(tiktok.getPageUrl(value)).toBeUndefined()
+    })
   })
 
   describe('edge spellings', () => {

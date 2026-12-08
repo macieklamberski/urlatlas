@@ -32,6 +32,9 @@ const embeds = embedRows([
       '{scheme}://{host}/video/{id}',
       'https://m.tiktok.com/v/{id}.html',
     ],
+    // No player URL names the handle, so a caller passes it. A photo post's id serves the post on
+    // the video page too.
+    page: 'https://www.tiktok.com/@{handle}/video/{id}',
   },
 ])
 
