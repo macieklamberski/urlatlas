@@ -7,7 +7,7 @@ import * as favicons from './favicons.js'
 import * as platforms from './platforms.js'
 import type { FeedUrlRow, Platform } from './types.js'
 
-const placeholderRegex = /\{\/?(\w+)\*?\}/g
+const placeholderRegex = /\{[/+]?(\w+)\*?\}/g
 // A host of several labels whose last label is a placeholder, as `api.{domain}`.
 const tenantDomainRegex = /^[^:]+:\/\/[^/?#]+\.\{(\w+)\}/
 

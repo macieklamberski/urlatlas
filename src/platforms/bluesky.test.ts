@@ -42,9 +42,16 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://main.bsky.dev/profile/alice.bsky.social/rss',
     'https://main.bsky.dev/profile/alice.bsky.social/rss',
   ],
+  [
+    'https://web-cdn.bsky.app/profile/did:web:localhost%3A2583/rss',
+    'https://bsky.app/profile/did:web:localhost%3A2583/rss',
+  ],
 ]
 
-const feedLeftAloneUrls = ['https://bsky.app/profile/alice.bsky.social/rss/']
+const feedLeftAloneUrls = [
+  'https://bsky.app/profile/alice.bsky.social/rss/',
+  'https://bsky.app/profile/alice.bsky.social/post/rss',
+]
 
 const pageCases: Array<PageCase> = [
   [
@@ -161,11 +168,17 @@ describe('bluesky', () => {
       expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode spaces in a handle', () => {
-      const value = { handle: 'bob.bsky.social  ' }
-      const expected = 'https://bsky.app/profile/bob.bsky.social%20%20/rss'
+    it('should build the posts feed of a did:web DID with its port escaped as written', () => {
+      const value = { handle: 'did:web:localhost%3A2583' }
+      const expected = 'https://bsky.app/profile/did:web:localhost%3A2583/rss'
 
       expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
+    })
+
+    it('should return undefined for a handle with spaces', () => {
+      const value = { handle: 'bob.bsky.social  ' }
+
+      expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a handle', () => {
