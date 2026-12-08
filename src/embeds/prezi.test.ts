@@ -103,6 +103,23 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://prezi.com/v/embed/q88cqSPKvGcJH9t97Nmm/',
     'https://prezi.com/v/view/q88cqSPKvGcJH9t97Nmm/',
   ],
+  [
+    'https://prezi.com/p/AmsY8GrnVuyJbYDH8QXI/embed',
+    'https://prezi.com/view/AmsY8GrnVuyJbYDH8QXI/',
+  ],
+  [
+    'https://prezi.com/view/1V9KGplGyVkwW3H8OaaA/embed',
+    'https://prezi.com/view/1V9KGplGyVkwW3H8OaaA/',
+  ],
+  ['https://prezi.com/embed/AmsY8GrnVuyJbYDH8QXI/', 'https://prezi.com/view/AmsY8GrnVuyJbYDH8QXI/'],
+  ['https://prezi.com/view/AmsY8GrnVuyJbYDH8QXI/', 'https://prezi.com/view/AmsY8GrnVuyJbYDH8QXI/'],
+  ['https://prezi.com/p/n3rtkeyhvckt/embed', 'https://prezi.com/p/n3rtkeyhvckt/'],
+  ['https://prezi.com/embed/px__0uiyxndk/', 'https://prezi.com/p/px__0uiyxndk/'],
+  ['https://prezi.com/view/n3rtkeyhvckt/', 'https://prezi.com/p/n3rtkeyhvckt/'],
+  [
+    'https://prezi.com/n3rtkeyhvckt/gateau-fondant-au-chocolat-sans-beurre/',
+    'https://prezi.com/p/n3rtkeyhvckt/',
+  ],
 ]
 
 describe('prezi', () => {
