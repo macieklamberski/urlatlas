@@ -8,7 +8,8 @@ const checks = { album: digitsRegex, track: digitsRegex, start: digitsRegex }
 // main URL writes the large player with small artwork and no tracklist. A player naming an album
 // and a track plays the track off the album, and `t` the track number an album opens on. A signed
 // `tracks` of one track names that track, and the retired `v=2/` path names the track first.
-// The retired Flash player `EmbeddedPlayer.swf` takes the same segments.
+// The layout may come ahead of the release, as `size=large/…/track={track}/`, and the player plays
+// the same release. The retired Flash player `EmbeddedPlayer.swf` takes the same segments.
 const player = 'https://bandcamp.com/EmbeddedPlayer'
 const layout = 'size=large/tracklist=false/artwork=small/'
 
@@ -45,6 +46,8 @@ const embeds = embedRows([
       `${player}/album={album}/{+rest}`,
       `${player}/album={album}/`,
       `${player}/?album={album}`,
+      `${player}/{+options}/album={album}/{+rest}`,
+      `${player}/{+options}/album={album}/`,
       `${player}.swf/album={album}/{+rest}`,
       `${player}.swf/album={album}/`,
       `${player}.swf/{+options}/album={album}/{+rest}`,
@@ -59,6 +62,8 @@ const embeds = embedRows([
       `${player}/track={track}/{+rest}`,
       `${player}/track={track}/`,
       `${player}/?track={track}`,
+      `${player}/{+options}/track={track}/{+rest}`,
+      `${player}/{+options}/track={track}/`,
       `${player}.swf/track={track}/{+rest}`,
       `${player}.swf/track={track}/`,
       `${player}.swf/{+options}/track={track}/{+rest}`,
