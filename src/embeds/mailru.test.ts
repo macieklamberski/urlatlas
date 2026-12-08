@@ -46,10 +46,9 @@ const embedCases: Array<EmbedCase> = [
     'http://img.mail.ru/r/video2/player_v2.swf?par=http://content.video.mail.ru/mail/gsavinich/10/$44$0$143',
     'video',
     {
-      scheme: 'http',
       host: 'img.mail.ru',
       player: 'player_v2',
-      parOrigin: 'http://content.video.mail.ru',
+      scheme: 'http',
       type: 'mail',
       user: 'gsavinich',
       album: '10',
@@ -61,10 +60,9 @@ const embedCases: Array<EmbedCase> = [
     'http://img.mail.ru/r/video/player_full_size.swf?par=http://video.mail.ru/mail/vi-talik/kazantip-2006/$262$0$348',
     'video',
     {
-      scheme: 'http',
       host: 'img.mail.ru',
       player: 'player_full_size',
-      parOrigin: 'http://video.mail.ru',
+      scheme: 'http',
       type: 'mail',
       user: 'vi-talik',
       album: 'kazantip-2006',
