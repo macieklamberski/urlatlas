@@ -74,6 +74,21 @@ const embedCases: Array<EmbedCase> = [
     'track',
     { id: '2ikQOoW9SMmgec0xdU94B0' },
   ],
+  [
+    'https://embed.spotify.com/?uri=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F3pJDkE7dIetwRfg9Q97PTM',
+    'track',
+    { id: '3pJDkE7dIetwRfg9Q97PTM' },
+  ],
+  [
+    'https://play.spotify.com/album/4JqsS6Xy0UEdYbOogZyxh2',
+    'album',
+    { id: '4JqsS6Xy0UEdYbOogZyxh2' },
+  ],
+  [
+    'https://play.spotify.com/user/pgarvin/playlist/0kIIitgk59kQIL3NxnYugs',
+    'playlist',
+    { user: 'pgarvin', id: '0kIIitgk59kQIL3NxnYugs' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -96,6 +111,7 @@ const refusedEmbedValues: Array<string> = [
   'https://embed.spotify.com/?uri=spotify:track',
   'https://embed.spotify.com/?uri=notspotify:track:4cOdK2wGLETKBW3PvgPWqT',
   'https://open.spotify.com/embed?uri=https%3A%2F%2Fexample.com%2Ftrack%2F2ikQOoW9SMmgec0xdU94B0',
+  'https://embed.spotify.com/?uri=https%3A%2F%2Fexample.com%2Ftrack%2F2ikQOoW9SMmgec0xdU94B0',
   'https://evil.test/embed/track/4cOdK2wGLETKBW3PvgPWqT',
 ]
 
@@ -135,6 +151,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.spotify.com/?uri=spotify%3Atrack%3A4cOdK2wGLETKBW3PvgPWqT',
     'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+  ],
+  [
+    'https://embed.spotify.com/?uri=https://play.spotify.com/album/4JqsS6Xy0UEdYbOogZyxh2',
+    'https://open.spotify.com/embed/album/4JqsS6Xy0UEdYbOogZyxh2',
+  ],
+  [
+    'https://embed.spotify.com/?uri=http%3A%2F%2Fopen.spotify.com%2Ftrack%2F1YN0e1g07IGbKDeZL37MQF',
+    'https://open.spotify.com/embed/track/1YN0e1g07IGbKDeZL37MQF',
+  ],
+  [
+    'https://play.spotify.com/track/3pJDkE7dIetwRfg9Q97PTM',
+    'https://open.spotify.com/embed/track/3pJDkE7dIetwRfg9Q97PTM',
   ],
   [
     'http://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
