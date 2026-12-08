@@ -3,9 +3,9 @@ import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A post frame writes its blog key behind `t:`, and `T:` frames another page. The bare key the
-// older frame wrote serves the same post, so the rows write the `t:`. A key is 22 characters with
-// an uppercase letter, and a blog's name is lowercase, so a bare name reads as the name it is.
-const blogKeyRegex = /^(?=[\w-]*[A-Z])[\w-]{22}$/
+// older frame wrote serves the same post, so the rows write the `t:`. A key holds an uppercase
+// letter and a blog's name is lowercase, so a bare name reads as the name it is.
+const blogKeyRegex = /^[\w-]*[A-Z][\w-]*$/
 
 // A blog's name holds no colon.
 const colonlessRegex = /^[^:]+$/
