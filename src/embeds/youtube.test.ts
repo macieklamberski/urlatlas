@@ -318,6 +318,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10#t=24',
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
   ],
+  [
+    'https://www.youtube.com/embed/0813gcZ1Uw8#t=98?wmode=opaque',
+    'https://www.youtube.com/embed/0813gcZ1Uw8?start=98',
+  ],
+  [
+    'https://www.youtube.com/embed/0813gcZ1Uw8#t=98&wmode=opaque',
+    'https://www.youtube.com/embed/0813gcZ1Uw8?start=98',
+  ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ#t=220?wmode=opaque',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=220',
+  ],
+  [
+    'https://youtu.be/dQw4w9WgXcQ?start=10#t=24&autoplay=1',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
+  ],
   ['https://www.youtube.com/v/___FQjFSEQ8&hl=en', 'https://www.youtube.com/embed/___FQjFSEQ8'],
   [
     'https://youtube.googleapis.com/v/dQw4w9WgXcQ&fs=1',
