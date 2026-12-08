@@ -12,7 +12,8 @@ const checks = { id: itemIdRegex, language: isLocale }
 // podcast player's `embed-podcast` route and a show's or an episode's `/video` player play the same
 // item. A playlist under its owner answers 301 to the playlist. The `uri` parameter names the item
 // as a Spotify URI, on the player route and on the retired `embed.spotify.com`, whose owner
-// spelling answers 404 today.
+// spelling answers 404 today. The retired web player on `play.spotify.com` answers 301 to the
+// item's page on `open.spotify.com`, the same path.
 const embeds = embedRows([
   {
     key: 'track',
@@ -21,6 +22,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed-podcast/track/{id}{?t}',
       'https://open.spotify.com/intl-{language}/track/{id}{?t}',
       'https://open.spotify.com/track/{id}{?t}',
+      'https://play.spotify.com/track/{id}',
       'https://open.spotify.com/Track/{id}{?t}',
       'https://open.spotify.com/embed?uri=spotify:track:{id}',
       'https://embed.spotify.com/?uri=spotify:track:{id}',
@@ -34,6 +36,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed-podcast/album/{id}{?t}',
       'https://open.spotify.com/intl-{language}/album/{id}{?t}',
       'https://open.spotify.com/album/{id}{?t}',
+      'https://play.spotify.com/album/{id}',
       'https://open.spotify.com/embed?uri=spotify:album:{id}',
       'https://embed.spotify.com/?uri=spotify:album:{id}',
     ],
@@ -46,8 +49,10 @@ const embeds = embedRows([
       'https://open.spotify.com/embed-podcast/playlist/{id}{?t}',
       'https://open.spotify.com/intl-{language}/playlist/{id}{?t}',
       'https://open.spotify.com/playlist/{id}{?t}',
+      'https://play.spotify.com/playlist/{id}',
       'https://open.spotify.com/embed/user/{user}/playlist/{id}{?t}',
       'https://open.spotify.com/user/{user}/playlist/{id}{?t}',
+      'https://play.spotify.com/user/{user}/playlist/{id}',
       'https://open.spotify.com/embed?uri=spotify:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:user:{user}:playlist:{id}',
@@ -61,6 +66,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed-podcast/artist/{id}{?t}',
       'https://open.spotify.com/intl-{language}/artist/{id}{?t}',
       'https://open.spotify.com/artist/{id}{?t}',
+      'https://play.spotify.com/artist/{id}',
       'https://open.spotify.com/embed?uri=spotify:artist:{id}',
       'https://embed.spotify.com/?uri=spotify:artist:{id}',
     ],
@@ -73,6 +79,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed-podcast/show/{id}{?t}',
       'https://open.spotify.com/intl-{language}/show/{id}{?t}',
       'https://open.spotify.com/show/{id}{?t}',
+      'https://play.spotify.com/show/{id}',
       'https://open.spotify.com/embed/show/{id}/video{?t}',
       'https://open.spotify.com/embed?uri=spotify:show:{id}',
       'https://embed.spotify.com/?uri=spotify:show:{id}',
@@ -86,14 +93,21 @@ const embeds = embedRows([
       'https://open.spotify.com/embed-podcast/episode/{id}{?t}',
       'https://open.spotify.com/intl-{language}/episode/{id}{?t}',
       'https://open.spotify.com/episode/{id}{?t}',
+      'https://play.spotify.com/episode/{id}',
       'https://open.spotify.com/embed/episode/{id}/video{?t}',
       'https://open.spotify.com/embed?uri=spotify:episode:{id}',
       'https://embed.spotify.com/?uri=spotify:episode:{id}',
     ],
     page: 'https://open.spotify.com/episode/{id}',
   },
-  // The player's `uri` also holds the item's page URL, of any kind of item.
-  { key: 'track', main: 'https://open.spotify.com/embed{?uri}', unwrap: 'uri' },
+  // The player's `uri` also holds the item's page URL, of any kind of item, and so does the
+  // retired player's.
+  {
+    key: 'track',
+    main: 'https://open.spotify.com/embed{?uri}',
+    aliases: ['https://embed.spotify.com/{?uri}'],
+    unwrap: 'uri',
+  },
 ])
 
 const embedOptions = {
