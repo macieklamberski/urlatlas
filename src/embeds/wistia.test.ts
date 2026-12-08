@@ -34,7 +34,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://acme.wistia.com/medias/jjxva47kic',
     'media',
-    { scheme: 'https', host: 'acme.wistia.com', mediaId: 'jjxva47kic' },
+    { scheme: 'https', account: 'acme', mediaId: 'jjxva47kic' },
   ],
   ['https://fast.wistia.net/embed/channel/sapab9p6qd', 'channel', { channelId: 'sapab9p6qd' }],
   [
@@ -88,6 +88,17 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://mercatus.wistia.com/medias/0jf8bzrj13',
+    'https://mercatus.wistia.com/medias/0jf8bzrj13',
+  ],
+  [
+    'http://mercatus.wistia.com/medias/0jf8bzrj13?wvideo=0jf8bzrj13',
+    'https://mercatus.wistia.com/medias/0jf8bzrj13',
+  ],
+]
+
 describe('wistia', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(wistia, [value, key, params], false)
@@ -106,6 +117,34 @@ describe('wistia', () => {
     const expected = 'https://fast.wistia.net/embed/channel/sapab9p6qd'
 
     expect(wistia.buildUrl('channel', value)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(wistia.getPageUrl(value)).toBe(expected)
+  })
+
+  describe('an account the caller passes', () => {
+    it('should build the page of a media player under that account', () => {
+      const value = 'https://fast.wistia.net/embed/iframe/0jf8bzrj13'
+      const pageOptions = { values: { account: 'mercatus' } }
+      const expected = 'https://mercatus.wistia.com/medias/0jf8bzrj13'
+
+      expect(wistia.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should keep the account a media page already names', () => {
+      const value = 'https://mercatus.wistia.com/medias/0jf8bzrj13'
+      const pageOptions = { values: { account: 'firstpromoter' } }
+      const expected = 'https://mercatus.wistia.com/medias/0jf8bzrj13'
+
+      expect(wistia.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build no page for a media player without one', () => {
+      const value = 'https://fast.wistia.net/embed/iframe/0jf8bzrj13'
+
+      expect(wistia.getPageUrl(value)).toBeUndefined()
+    })
   })
 
   describe('edge spellings', () => {
