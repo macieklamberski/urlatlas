@@ -18,12 +18,13 @@ import type { ExactRow } from './rows.js'
 // its row only when no player template reads the URL, so a page never outranks a row's own
 // spellings, and rows that share a page build the first main URL their values fill. A row's
 // `profile` names the profile of the author its item links, which `readProfileUrl` reads and
-// `readUrl` never does: a profile plays nothing.
+// `readUrl` never does: a profile plays nothing. `readPageUrl` reads a page alone, with the values
+// it gives, so a page whose values fill no main URL still reads.
 const defineItemUrls = <const Row extends EmbedUrlRow>(
   rows: Array<Row>,
   options: UrlTableOptions,
 ): EmbedUrlTable<Row['key'], Row> => {
-  const pageRows = rows.flatMap((row) => {
+  const pageRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
     return row.page ? [{ key: row.key, main: row.page }] : []
   })
 
@@ -99,7 +100,14 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     })
   }
 
-  return { ...table, readUrl, getMainUrl, getPageUrl, readProfileUrl: profiles.readUrl }
+  return {
+    ...table,
+    readUrl,
+    getMainUrl,
+    getPageUrl,
+    readPageUrl: pages.readUrl,
+    readProfileUrl: profiles.readUrl,
+  }
 }
 
 const queryListRegex = /\{[?&]([^}]+)\}/g
