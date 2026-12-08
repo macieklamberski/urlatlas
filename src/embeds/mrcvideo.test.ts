@@ -5,12 +5,20 @@ import { mrcvideo } from './mrcvideo.js'
 
 const embedCases: Array<EmbedCase> = [
   ['https://mrcvideo.org/embed/101728', 'video', { id: '101728' }],
-  ['https://mrctv.org/embed/101728', 'video', { scheme: 'https', id: '101728' }],
+  ['https://mrctv.org/embed/101728', 'video', { scheme: 'https', host: 'mrctv.org', id: '101728' }],
+  [
+    'http://www.mrctv.org/embed/118355',
+    'video',
+    { scheme: 'http', host: 'www.mrctv.org', id: '118355' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
-  ['http://www.mrctv.org/embed/109422', 'video', { scheme: 'http', id: '109422' }],
-  ['https://www.mrctv.org/EMBED/101728', 'video', { scheme: 'https', id: '101728' }],
+  [
+    'https://www.mrctv.org/EMBED/101728',
+    'video',
+    { scheme: 'https', host: 'www.mrctv.org', id: '101728' },
+  ],
   ['https://mrcvideo.org/embed/101728/', 'video', { id: '101728' }],
 ]
 
@@ -27,12 +35,12 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://mrctv.org/embed/101728', 'https://mrcvideo.org/embed/101728'],
+  ['http://www.mrctv.org/embed/118355', 'https://mrcvideo.org/embed/118355'],
   ['https://mrcvideo.org/embed/101728?autoplay=1', 'https://mrcvideo.org/embed/101728'],
   ['https://mrcvideo.org/embed/101728?utm_source=example', 'https://mrcvideo.org/embed/101728'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
-  ['http://www.mrctv.org/embed/109422', 'https://mrcvideo.org/embed/109422'],
   ['https://www.mrctv.org/EMBED/101728', 'https://mrcvideo.org/embed/101728'],
   ['https://mrcvideo.org/embed/101728/', 'https://mrcvideo.org/embed/101728'],
 ]
