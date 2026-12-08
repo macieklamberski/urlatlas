@@ -54,6 +54,11 @@ const embedCases: Array<EmbedCase> = [
     'post',
     { handle: 'bsky.app', rkey: '3kgaz2bsxbs2y' },
   ],
+  [
+    'https://embed.bsky.app/embed/did:web:localhost%3A2583/app.bsky.feed.post/3kgaz2bsxbs2y',
+    'post',
+    { did: 'did:web:localhost%3A2583', rkey: '3kgaz2bsxbs2y' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -90,6 +95,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://deer.social/profile/alice.bsky.social/post/3kgaz2bsxbs2y?ref_src=embed',
     'https://embed.bsky.app/embed/alice.bsky.social/app.bsky.feed.post/3kgaz2bsxbs2y',
   ],
+  [
+    'https://bsky.app/profile/did:web:localhost%3A2583/post/3kgaz2bsxbs2y',
+    'https://embed.bsky.app/embed/did:web:localhost%3A2583/app.bsky.feed.post/3kgaz2bsxbs2y',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -107,6 +116,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.bsky.app/embed/bsky.app/app.bsky.feed.post/3kgaz2bsxbs2y',
     'https://bsky.app/profile/bsky.app/post/3kgaz2bsxbs2y',
+  ],
+  [
+    'https://embed.bsky.app/embed/did:web:localhost%3A2583/app.bsky.feed.post/3kgaz2bsxbs2y',
+    'https://bsky.app/profile/did:web:localhost%3A2583/post/3kgaz2bsxbs2y',
   ],
 ]
 

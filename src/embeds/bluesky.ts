@@ -3,7 +3,8 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // A DID is `did:{method}:{id}`, as `did:plc:…` or `did:web:example.com`. The embed answers 400
-// to a handle, and a handle maps onto no DID offline.
+// to a handle, and a handle maps onto no DID offline. A did:web DID escapes its port's colon as
+// `%3A`, which is part of the DID, so the rows read and write it as written.
 const didRegex = /^did:[a-z]+:[\w.:%-]+$/
 
 // A handle is a domain name of two or more labels, as `alice.bsky.social`.
@@ -17,9 +18,9 @@ const checks = { did: didRegex, handle: handleRegex }
 const embeds = embedRows([
   {
     key: 'post',
-    main: 'https://embed.bsky.app/embed/{did}/app.bsky.feed.post/{rkey}',
-    aliases: ['{scheme}://{host}/profile/{did}/post/{rkey}'],
-    page: 'https://bsky.app/profile/{did}/post/{rkey}',
+    main: 'https://embed.bsky.app/embed/{+did}/app.bsky.feed.post/{rkey}',
+    aliases: ['{scheme}://{host}/profile/{+did}/post/{rkey}'],
+    page: 'https://bsky.app/profile/{+did}/post/{rkey}',
   },
   // A post addressed by its author's handle, as a `<bluesky-post>` element's blockquote links it.
   // The main URL writes the embed with the handle, which answers 400 until the handle is resolved
