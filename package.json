@@ -57,6 +57,6 @@
     "check"
   ],
   "dependencies": {
-    "urlmason": "^2.0.4"
+    "urlmason": "^2.1.0"
   }
 }
