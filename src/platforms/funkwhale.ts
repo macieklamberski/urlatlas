@@ -1,8 +1,9 @@
 import { isHostname } from 'trousse'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
+import { dropMalformedHost } from '../utils/urls.js'
 
 // The domain of a remote channel is the host its feed is fetched from.
 const checks = { domain: isHostname }
@@ -25,6 +26,8 @@ const pages = urlRows([
 ])
 
 export const funkwhale = definePlatform({
-  feeds: defineFeedUrls('funkwhale', feeds),
+  feeds: withFeedBuildHooks(defineFeedUrls('funkwhale', feeds), {
+    values: dropMalformedHost('instance'),
+  }),
   pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

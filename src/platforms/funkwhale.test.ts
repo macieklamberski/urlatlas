@@ -50,6 +50,16 @@ const refusedPageValues: Array<string> = [
   'https://open.audio/library/albums',
 ]
 
+// A whole-host value that is no hostname, or ends in a dot.
+const malformedInstances: Array<string> = [
+  'alice:8080',
+  '...example.com',
+  'a,b.example.com',
+  'a~b.example.com',
+  `${'a'.repeat(64)}.example.com`,
+  'social.example.com.',
+]
+
 describe('funkwhale', () => {
   describe('getFeedHint', () => {
     it('should return undefined for a channel feed, which names no platform', () => {
@@ -119,6 +129,19 @@ describe('funkwhale', () => {
 
       expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
+
+    it.each(malformedInstances)(
+      'should build no feed of a remote channel on the instance %s',
+      (instance) => {
+        const value = {
+          instance,
+          channel: 'alice',
+        }
+        const feedUrl = funkwhale.feeds.getFeedUrl('channel', { values: value })
+
+        expect(feedUrl).toBeUndefined()
+      },
+    )
 
     it('should encode a stray percent sign in a channel name', () => {
       const value = {

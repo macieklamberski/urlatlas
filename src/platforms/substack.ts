@@ -1,9 +1,9 @@
 import { isAnyOf } from 'trousse'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
+import { digitsRegex, dropMalformedHost, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['substack.com'] }
 
@@ -74,6 +74,9 @@ const pages = urlRows([
 
 export const substack = definePlatform({
   hosts,
-  feeds: defineFeedUrls('substack', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
+  feeds: withFeedBuildHooks(
+    defineFeedUrls('substack', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
+    { values: dropMalformedHost('customDomain') },
+  ),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })
