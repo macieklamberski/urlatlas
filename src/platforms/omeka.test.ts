@@ -58,7 +58,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.omeka.net/items?output=atom', 'https://alice.omeka.net/items/browse?output=atom'],
   [
     'https://alice.omeka.net/items?output=atom&sort_dir=a&sort_field=added',
-    'https://alice.omeka.net/items/browse?output=atom&sort_dir=a&sort_field=added',
+    'https://alice.omeka.net/items/browse?sort_dir=a&sort_field=added&output=atom',
+  ],
+  [
+    'https://alice.omeka.net/items/browse?output=rss2&search=old+maps&tags=art%2Cdesign',
+    'https://alice.omeka.net/items/browse?search=old+maps&tags=art%2Cdesign&output=rss2',
+  ],
+  [
+    'https://alice.omeka.net/items/browse?search=old+maps&tags=art%2Cdesign&output=rss2',
+    'https://alice.omeka.net/items/browse?search=old+maps&tags=art%2Cdesign&output=rss2',
   ],
   ['https://alice.omeka.net/?output=rss2', 'https://alice.omeka.net/items/browse?output=rss2'],
   ['https://alice.omeka.net/?output=atom', 'https://alice.omeka.net/items/browse?output=atom'],
@@ -353,9 +361,67 @@ describe('omeka', () => {
         query: { collection: '3', sort_field: 'added' },
       }
       const expected =
-        'https://example.com/archive/items/browse?output=atom&collection=3&sort_field=added'
+        'https://example.com/archive/items/browse?collection=3&sort_field=added&output=atom'
 
       expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the items feed of a filtered browse page as Omeka prints it', () => {
+      const value = {
+        scheme: 'https',
+        host: 'cb51-16.omeka.fas.harvard.edu',
+        query: { search: 'old maps', tags: 'art,design' },
+      }
+      const expected =
+        'https://cb51-16.omeka.fas.harvard.edu/items/browse?search=old+maps&tags=art%2Cdesign&output=rss2'
+
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBe(expected)
+    })
+
+    it('should build the items feed of a filtered browse page in the order of its query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'omeka.test.extinctionrebellion.uk',
+        query: { tags: 'art,design', search: 'old maps' },
+      }
+      const expected =
+        'https://omeka.test.extinctionrebellion.uk/items/browse?tags=art%2Cdesign&search=old+maps&output=atom'
+
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the items feed of a filtered browse page from its raw query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'cb51-16.omeka.fas.harvard.edu',
+        query: { search: 'old maps', tags: 'art,design' },
+      }
+      const rawValue = {
+        query: {
+          search: 'old+maps',
+          tags: 'art%2Cdesign',
+        },
+      }
+      const options = {
+        values: value,
+        rawValues: rawValue,
+        format: 'rss' as const,
+      }
+      const expected =
+        'https://cb51-16.omeka.fas.harvard.edu/items/browse?search=old+maps&tags=art%2Cdesign&output=rss2'
+
+      expect(omeka.feeds.getFeedUrl('items', options)).toBe(expected)
+    })
+
+    it('should encode a plus a browse query value holds', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        query: { search: 'a+b' },
+      }
+      const expected = 'https://example.com/items/browse?search=a%2Bb&output=rss2'
+
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the items feed of the site a page is on', () => {

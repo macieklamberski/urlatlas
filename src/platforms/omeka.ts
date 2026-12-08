@@ -1,6 +1,6 @@
-import { isAnyOf, parseUrl } from 'trousse'
+import { endsWithAnyOf, getQueryParam, isAnyOf, parseUrl } from 'trousse'
 import type { UrlReadOptions } from 'urlmason'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
@@ -123,6 +123,37 @@ const isFilteredBrowse = (url: string): boolean => {
   return !isUnfiltered
 }
 
+const formReservedRegex = /[!'()*~]/g
+
+// PHP's `urlencode`, which Omeka's `http_build_query` applies to each name and value.
+const encodeFormPart = (value: string): string => {
+  return encodeURIComponent(value)
+    .replace(formReservedRegex, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)
+    .replaceAll('%20', '+')
+}
+
+// Omeka prints a browse feed link as the page's query in its order, form-encoded, then `output`:
+// a page on `?tags=art,design&search=old%20maps` prints
+// `?tags=art%2Cdesign&search=old+maps&output=rss2`.
+const respellBrowseUrl = (url: string): string => {
+  const parsedUrl = parseUrl(url)
+  const output = getQueryParam(parsedUrl, 'output')
+
+  if (!parsedUrl || !endsWithAnyOf(parsedUrl.pathname, '/items/browse') || !output) {
+    return url
+  }
+
+  parsedUrl.searchParams.delete('output')
+
+  const query = [...parsedUrl.searchParams, ['output', output]].map(([name, value]) => {
+    return `${encodeFormPart(name)}=${encodeFormPart(value)}`
+  })
+
+  parsedUrl.search = query.join('&')
+
+  return parsedUrl.href
+}
+
 // A self-hosted install is read with `{ isAnyHost: true }`, so its filtered browse feed reads as
 // the filtered items feed too.
 const readUrl = (url: string, options?: UrlReadOptions) => {
@@ -147,7 +178,7 @@ const getFeedHint: typeof table.getFeedHint = (url, options) => {
 
 export const omeka = definePlatform({
   hosts,
-  feeds: { ...table, readUrl, getFeedHint },
+  feeds: { ...withFeedBuildHooks(table, { url: respellBrowseUrl }), readUrl, getFeedHint },
   pages: definePageUrls(pages, {
     hosts,
     checks,
