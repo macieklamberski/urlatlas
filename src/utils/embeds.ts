@@ -101,6 +101,8 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
   return { ...table, readUrl, getMainUrl, getPageUrl, readProfileUrl: profiles.readUrl }
 }
 
+const queryListRegex = /\{[?&]([^}]+)\}/g
+
 // The embeds of a provider whose player names the item by the item's own URL, in the query
 // parameter `param` of a wrapper row.
 export type NestedEmbedUrls<Row extends EmbedUrlRow> = {
@@ -125,6 +127,13 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
 
   const isWrapped = (key: string): boolean => {
     return wrappers.rows.some((row) => row.key === key)
+  }
+
+  // The names a key's wrapper writes in its own query, which stay out of the item's URL.
+  const getWrapperNames = (key: string): Array<string> => {
+    const main = wrappers.rows.find((row) => row.key === key)?.main ?? ''
+
+    return [...main.matchAll(queryListRegex)].flatMap((match) => match[1].split(','))
   }
 
   // The item's URL a wrapper holds, when the item's rows read it.
@@ -180,7 +189,8 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
   }
 
   const buildUrl: typeof table.buildUrl = (key, values, buildOptions) => {
-    const itemUrl = table.buildUrl(key, values, buildOptions)
+    const itemValues = isWrapped(key) ? omit(values ?? {}, getWrapperNames(key)) : values
+    const itemUrl = table.buildUrl(key, itemValues, buildOptions)
 
     if (!itemUrl) {
       return
@@ -190,7 +200,9 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
   }
 
   const buildUrls: typeof table.buildUrls = (key, values, buildOptions) => {
-    return table.buildUrls(key, values, buildOptions).flatMap((itemUrl) => {
+    const itemValues = isWrapped(key) ? omit(values ?? {}, getWrapperNames(key)) : values
+
+    return table.buildUrls(key, itemValues, buildOptions).flatMap((itemUrl) => {
       return wrapUrl(key, values, itemUrl, buildOptions) ?? []
     })
   }
@@ -208,6 +220,7 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
     return buildUrl(read.key, read.values, {
       encoding: mainOptions.encoding,
       rawValues: read.rawValues,
+      select: (row) => row.main === read.row.main,
     })
   }
 

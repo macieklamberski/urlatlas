@@ -58,12 +58,11 @@ const wrappers = urlRows([
 // URN `soundcloud:tracks:{id}` or `soundcloud:playlists:{id}`, as it plays the plain one. It plays
 // a page on www or m as the page on the apex, and answers 404 for a page URL with a trailing slash.
 // A private item's token, in the query of the URL in `url=` or in a page's path, is the widget's
-// `secret_token`, so a build-only row on top writes the item's URL without it. A share link on
+// `secret_token`, which the widget's own query writes. A share link on
 // on.soundcloud.com redirects to the page it names, and the widget plays it. A tab of a user's
 // profile, as `/likes`, plays nothing in the widget, and the profile's player plays, so a tab reads
 // as the user above the track row that would read it as a track.
 const embeds = embedRows([
-  { key: 'track', main: 'https://api.soundcloud.com/tracks/{trackId}', isBuildOnly: true },
   {
     key: 'track',
     main: 'https://api.soundcloud.com/tracks/{trackId}{?secret_token}',
@@ -73,7 +72,12 @@ const embeds = embedRows([
       'https://api-v2.soundcloud.com/tracks/soundcloud:tracks:{trackId}',
     ],
   },
-  { key: 'playlist', main: 'https://api.soundcloud.com/playlists/{playlistId}', isBuildOnly: true },
+  {
+    key: 'user',
+    main: 'https://api.soundcloud.com/users/{userId}',
+    aliases: ['https://api-v2.soundcloud.com/users/{userId}'],
+  },
+  // Below the users row, since `{playlists}` reads `/users/{id}` and its check refuses it.
   {
     key: 'playlist',
     main: 'https://api.soundcloud.com/playlists/{playlistId}{?secret_token}',
@@ -81,39 +85,36 @@ const embeds = embedRows([
       'https://api-v2.soundcloud.com/playlists/{playlistId}{?secret_token}',
       'https://api.soundcloud.com/playlists/soundcloud:playlists:{playlistId}',
       'https://api-v2.soundcloud.com/playlists/soundcloud:playlists:{playlistId}',
+      'https://api.soundcloud.com/{playlists}/{playlistId}{?secret_token}',
+      'https://api-v2.soundcloud.com/{playlists}/{playlistId}{?secret_token}',
+    ],
+  },
+  {
+    key: 'playlist',
+    main: 'https://soundcloud.com/{username}/sets/{set}{?secret_token}',
+    aliases: [
+      '{scheme}://{host}/{username}/sets/{set}/{secret_token}',
+      '{scheme}://{host}/{username}/sets/{set}{?secret_token}',
     ],
   },
   {
     key: 'user',
-    main: 'https://api.soundcloud.com/users/{userId}',
-    aliases: ['https://api-v2.soundcloud.com/users/{userId}'],
+    main: 'https://soundcloud.com/{username}',
+    aliases: ['{scheme}://{host}/{username}', '{scheme}://{host}/{username}/{tab}'],
   },
-  // Below the users row, since this row reads `/users/{id}` and its check refuses it.
-  {
-    key: 'playlist',
-    main: 'https://api.soundcloud.com/{playlists}/{playlistId}{?secret_token}',
-    aliases: ['https://api-v2.soundcloud.com/{playlists}/{playlistId}{?secret_token}'],
-  },
-  { key: 'playlist', main: 'https://soundcloud.com/{username}/sets/{set}', isBuildOnly: true },
-  {
-    key: 'playlist',
-    main: '{scheme}://{host}/{username}/sets/{set}/{secret_token}',
-    aliases: ['{scheme}://{host}/{username}/sets/{set}{?secret_token}'],
-  },
-  { key: 'user', main: 'https://soundcloud.com/{username}', isBuildOnly: true },
-  {
-    key: 'user',
-    main: '{scheme}://{host}/{username}',
-    aliases: ['{scheme}://{host}/{username}/{tab}'],
-  },
-  { key: 'track', main: 'https://soundcloud.com/{username}/{track}', isBuildOnly: true },
   {
     key: 'track',
-    main: '{scheme}://{host}/{username}/{track}/{secret_token}',
-    aliases: ['{scheme}://{host}/{username}/{track}{?secret_token}'],
+    main: 'https://soundcloud.com/{username}/{track}{?secret_token}',
+    aliases: [
+      '{scheme}://{host}/{username}/{track}/{secret_token}',
+      '{scheme}://{host}/{username}/{track}{?secret_token}',
+    ],
   },
-  { key: 'share', main: 'https://on.soundcloud.com/{code}', isBuildOnly: true },
-  { key: 'share', main: '{scheme}://on.soundcloud.com/{code}' },
+  {
+    key: 'share',
+    main: 'https://on.soundcloud.com/{code}',
+    aliases: ['{scheme}://on.soundcloud.com/{code}'],
+  },
 ])
 
 const embedOptions = {

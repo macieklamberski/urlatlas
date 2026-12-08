@@ -145,10 +145,18 @@ describe('defineNestedEmbedUrls', () => {
       { key: 'legacy', main: 'https://example.com/player.swf{?url}' },
     ]),
     embeds: embedRows([
-      { key: 'track', main: 'https://example.com/{user}/{track}' },
+      {
+        key: 'track',
+        main: 'https://example.com/{user}/{track}{?start}',
+        aliases: ['{scheme}://{host}/{user}/{track}/{?start}'],
+      },
       { key: 'video', main: 'https://video.example.com/{id}' },
     ]),
-    options: { checks: { user: wordOrHyphenRegex }, isQueryKept: false },
+    options: {
+      hosts: { exact: ['example.com', 'www.example.com'] },
+      checks: { user: wordOrHyphenRegex },
+      isQueryKept: false,
+    },
   })
 
   it('should read the URL in a wrapper with the escapes the URL holds', () => {
@@ -217,5 +225,29 @@ describe('defineNestedEmbedUrls', () => {
     const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
 
     expect(table.buildUrl('track', value)).toBe(expected)
+  })
+
+  it('should build the main URL from the row it read with the wrapper values in the wrapper', () => {
+    const value =
+      'https://player.example.com/?url=https%3A//www.example.com/alice/song/%3Fstart%3D2'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
+
+    const read = table.readUrl(value)
+    const builtUrl =
+      read &&
+      table.buildUrl(read.key, read.values, {
+        rawValues: read.rawValues,
+        select: (row) => row.main === read.row.main,
+      })
+
+    expect(builtUrl).toBe(expected)
+  })
+
+  it('should write the main URL a build from the row it read writes', () => {
+    const value =
+      'https://player.example.com/?url=https%3A//www.example.com/alice/song/%3Fstart%3D2'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
+
+    expect(table.getMainUrl(value)).toBe(expected)
   })
 })

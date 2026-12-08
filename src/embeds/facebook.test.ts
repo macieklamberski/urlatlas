@@ -7,7 +7,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=10153231379946729',
     'video',
-    { host: 'www.facebook.com', videoId: '10153231379946729', scheme: 'https' },
+    { videoId: '10153231379946729' },
   ],
   [
     'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/dale.ghent/videos/1547460739144960/&t=1',
@@ -20,11 +20,7 @@ const embedCases: Array<EmbedCase> = [
       scheme: 'https',
     },
   ],
-  [
-    'https://www.facebook.com/watch/?v=835543906514182',
-    'video',
-    { scheme: 'https', host: 'www.facebook.com', videoId: '835543906514182' },
-  ],
+  ['https://www.facebook.com/watch/?v=835543906514182', 'video', { videoId: '835543906514182' }],
   [
     'https://www.facebook.com/100067727304035/videos/797784661900446/',
     'video',
@@ -63,12 +59,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/BlowflyOfficial/posts/10153426898243990',
     'post',
-    {
-      host: 'www.facebook.com',
-      page: 'BlowflyOfficial',
-      postId: '10153426898243990',
-      scheme: 'https',
-    },
+    { page: 'BlowflyOfficial', postId: '10153426898243990' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://m.facebook.com/BlowflyOfficial/posts/10153426898243990/',
@@ -83,27 +74,17 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/BlowflyOfficial/posts/10153426898243990:0',
     'post',
-    {
-      scheme: 'https',
-      host: 'www.facebook.com',
-      page: 'BlowflyOfficial',
-      postId: '10153426898243990:0',
-    },
+    { page: 'BlowflyOfficial', postId: '10153426898243990:0' },
   ],
   [
     'https://www.facebook.com/xyzcontagion/posts/pfbid02XbT4GZsmw5Azhi',
     'post',
-    {
-      scheme: 'https',
-      host: 'www.facebook.com',
-      page: 'xyzcontagion',
-      postId: 'pfbid02XbT4GZsmw5Azhi',
-    },
+    { page: 'xyzcontagion', postId: 'pfbid02XbT4GZsmw5Azhi' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
     'photo',
-    { host: 'www.facebook.com', photoId: '317243261734291', scheme: 'https' },
+    { photoId: '317243261734291' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo.php?fbid=2957968630947197%26type=3',
@@ -121,11 +102,7 @@ const embedCases: Array<EmbedCase> = [
       scheme: 'https',
     },
   ],
-  [
-    'https://www.facebook.com/photo/?fbid=1234567890&set=a.1',
-    'photo',
-    { scheme: 'https', host: 'www.facebook.com', photoId: '1234567890' },
-  ],
+  ['https://www.facebook.com/photo/?fbid=1234567890&set=a.1', 'photo', { photoId: '1234567890' }],
   [
     'https://www.facebook.com/photo.php?fbid=10153504300545348',
     'photo',

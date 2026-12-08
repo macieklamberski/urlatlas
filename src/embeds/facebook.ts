@@ -63,14 +63,14 @@ const wrappers = urlRows([
 // id and its own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid`
 // alone: the plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
 // An `fb.watch` short link names no id offline, and the video plugin plays it as written, while the
-// post plugin answers 400 for it. A build-only row on top writes each item's page on www. The
+// post plugin answers 400 for it. The
 // page's own address, `/{page}`, is the author's profile.
 const embeds = embedRows([
-  { key: 'video', main: 'https://www.facebook.com/watch/?v={videoId}', isBuildOnly: true },
   {
     key: 'video',
-    main: '{scheme}://{host}/watch/?v={videoId}{&t}',
+    main: 'https://www.facebook.com/watch/?v={videoId}{&t}',
     aliases: [
+      '{scheme}://{host}/watch/?v={videoId}{&t}',
       '{scheme}://{host}/{page}/videos/{videoId}/',
       '{scheme}://{host}/{page}/videos/{videoId}',
       '{scheme}://{host}/{page}/videos/{list}/{videoId}/',
@@ -88,22 +88,22 @@ const embeds = embedRows([
     aliases: ['https://fb.watch/{code}'],
     profile: 'https://www.facebook.com/{page}',
   },
-  { key: 'post', main: 'https://www.facebook.com/{page}/posts/{postId}', isBuildOnly: true },
   {
     key: 'post',
-    main: '{scheme}://{host}/{page}/posts/{postId}/',
+    main: 'https://www.facebook.com/{page}/posts/{postId}',
     aliases: [
+      '{scheme}://{host}/{page}/posts/{postId}/',
       '{scheme}://{host}/{page}/posts/{postId}',
       '{scheme}://{host}/permalink.php?story_fbid={postId}&id={page}',
       '{scheme}://{host}/story.php?story_fbid={postId}&id={page}',
     ],
     profile: 'https://www.facebook.com/{page}',
   },
-  { key: 'photo', main: 'https://www.facebook.com/photo/?fbid={photoId}', isBuildOnly: true },
   {
     key: 'photo',
-    main: '{scheme}://{host}/photo/?fbid={photoId}',
+    main: 'https://www.facebook.com/photo/?fbid={photoId}',
     aliases: [
+      '{scheme}://{host}/photo/?fbid={photoId}',
       '{scheme}://{host}/photo?fbid={photoId}',
       '{scheme}://{host}/photo.php?fbid={photoId}{&type}',
       '{scheme}://{host}/{page}/photos/{album}/{photoId}/',

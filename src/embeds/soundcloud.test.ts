@@ -69,11 +69,9 @@ const embedCases: Array<EmbedCase> = [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy%3Fsecret_token%3Ds-vd94Qjk1b3m',
     'track',
     {
-      host: 'soundcloud.com',
       username: 'porzadnyagile',
       track: '063-ocena-stanu-zwinnosci-firmy',
       secret_token: 's-vd94Qjk1b3m',
-      scheme: 'https',
     },
   ],
   [
@@ -89,42 +87,27 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://w.soundcloud.com/player/?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack%23t=1:30',
     'track',
-    {
-      host: 'soundcloud.com',
-      username: 'stingray-edmonton',
-      track: 'bill-henderson-chilliwack',
-      scheme: 'https',
-    },
+    { username: 'stingray-edmonton', track: 'bill-henderson-chilliwack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/stingray-edmonton/bill-henderson-chilliwack%23t%3D1%3A30',
     'track',
-    {
-      host: 'soundcloud.com',
-      username: 'stingray-edmonton',
-      track: 'bill-henderson-chilliwack',
-      scheme: 'https',
-    },
+    { username: 'stingray-edmonton', track: 'bill-henderson-chilliwack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fstingray-edmonton%2Fbill-henderson-chilliwack%3Fsi%3Dfb17def8ba41488e8b761dbbd1e33cf5%26utm_source%3Dclipboard',
     'track',
-    {
-      host: 'soundcloud.com',
-      username: 'stingray-edmonton',
-      track: 'bill-henderson-chilliwack',
-      scheme: 'https',
-    },
+    { username: 'stingray-edmonton', track: 'bill-henderson-chilliwack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/sets/soulhack%3Fsi%3Dabc',
     'playlist',
-    { host: 'soundcloud.com', username: 'forss', set: 'soulhack', scheme: 'https' },
+    { username: 'forss', set: 'soulhack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss%3Fsi%3Dabc',
     'user',
-    { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
+    { username: 'forss' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/Playlists/44018',
@@ -149,32 +132,27 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/sets/soulhack',
     'playlist',
-    { host: 'soundcloud.com', username: 'forss', set: 'soulhack', scheme: 'https' },
+    { username: 'forss', set: 'soulhack' },
   ],
   [
     'https://soundcloud.com/forss/sets/soulhack',
     'playlist',
-    { host: 'soundcloud.com', username: 'forss', set: 'soulhack', scheme: 'https' },
+    { username: 'forss', set: 'soulhack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood',
     'track',
-    { host: 'soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+    { username: 'forss', track: 'flickermood' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/stingray%252Dedmonton/bill-henderson-chilliwack',
     'track',
-    {
-      scheme: 'https',
-      host: 'soundcloud.com',
-      username: 'stingray-edmonton',
-      track: 'bill-henderson-chilliwack',
-    },
+    { username: 'stingray-edmonton', track: 'bill-henderson-chilliwack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/%2573ets/soulhack',
     'playlist',
-    { scheme: 'https', host: 'soundcloud.com', username: 'forss', set: 'soulhack' },
+    { username: 'forss', set: 'soulhack' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//www.soundcloud.com/forss/flickermood',
@@ -189,17 +167,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Ferwtenpeller%2Fwar-of-the-worlds',
     'track',
-    {
-      scheme: 'http',
-      host: 'soundcloud.com',
-      username: 'erwtenpeller',
-      track: 'war-of-the-worlds',
-    },
+    { scheme: 'http', username: 'erwtenpeller', track: 'war-of-the-worlds' },
   ],
   [
     'https://soundcloud.com/forss/flickermood',
     'track',
-    { host: 'soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+    { username: 'forss', track: 'flickermood' },
   ],
   [
     'https://www.soundcloud.com/forss/flickermood',
@@ -236,13 +209,9 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss',
     'user',
-    { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
+    { username: 'forss' },
   ],
-  [
-    'https://soundcloud.com/forss',
-    'user',
-    { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
-  ],
+  ['https://soundcloud.com/forss', 'user', { username: 'forss' }],
   [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/likes',
     'user',
@@ -258,15 +227,11 @@ const embedCases: Array<EmbedCase> = [
     'user',
     { host: 'soundcloud.com', username: 'forss', tab: 'popular-tracks', scheme: 'https' },
   ],
-  [
-    'https://on.soundcloud.com/0najajuRGrJ1TMJv89',
-    'share',
-    { code: '0najajuRGrJ1TMJv89', scheme: 'https' },
-  ],
+  ['https://on.soundcloud.com/0najajuRGrJ1TMJv89', 'share', { code: '0najajuRGrJ1TMJv89' }],
   [
     'https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/oc32m',
     'share',
-    { code: 'oc32m', scheme: 'https' },
+    { code: 'oc32m' },
   ],
 ]
 
@@ -274,12 +239,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://w.soundcloud.com/player?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack?si=fb17def8ba41488e8b761dbbd1e33cf5&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing',
     'track',
-    {
-      host: 'soundcloud.com',
-      username: 'stingray-edmonton',
-      track: 'bill-henderson-chilliwack',
-      scheme: 'https',
-    },
+    { username: 'stingray-edmonton', track: 'bill-henderson-chilliwack' },
   ],
   [
     'https://w.soundcloud.com/player?url=https%3A//api.soundcloud.com/tracks/293',
@@ -289,13 +249,9 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://soundcloud.com/forss/flickermood/',
     'track',
-    { host: 'soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+    { username: 'forss', track: 'flickermood' },
   ],
-  [
-    'https://soundcloud.com/forss/',
-    'user',
-    { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
-  ],
+  ['https://soundcloud.com/forss/', 'user', { username: 'forss' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
