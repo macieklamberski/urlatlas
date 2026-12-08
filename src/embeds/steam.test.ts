@@ -10,6 +10,11 @@ const embedCases: Array<EmbedCase> = [
     'app',
     { appId: '249610', subId: '30245' },
   ],
+  [
+    'https://store.steampowered.com/widget/249610/?t=Top-down%20action',
+    'app',
+    { appId: '249610', t: 'Top-down action' },
+  ],
   ['https://store.steampowered.com/app/355060/', 'app', { appId: '355060' }],
   [
     'https://store.steampowered.com/app/355060/Sebastien_Loeb_Rally_EVO/',
@@ -34,7 +39,7 @@ const refusedEmbedValues: Array<string> = [
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://store.steampowered.com/widget/249610/30245/?t=Top-down%2C%202.5D%20action&l=german',
-    'https://store.steampowered.com/widget/249610/30245/',
+    'https://store.steampowered.com/widget/249610/30245/?t=Top-down,%202.5D%20action',
   ],
   [
     'https://store.steampowered.com/app/355060/Sebastien_Loeb_Rally_EVO/',
