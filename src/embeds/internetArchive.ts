@@ -1,5 +1,5 @@
-import { defineEmbedUrls } from '../utils/embeds.js'
-import { embedRows } from '../utils/rows.js'
+import { defineNestedEmbedUrls } from '../utils/embeds.js'
+import { embedRows, urlRows } from '../utils/rows.js'
 import { ampersandlessRegex, wordDotOrHyphenRegex } from '../utils/urls.js'
 
 // An identifier is letters, digits, underscores, dots and hyphens, so a player query glued onto it
@@ -14,11 +14,8 @@ const checks = {
 // `list_height` sizes that list, and `start` and `end` name a span of a recording.
 const playerQuery = '{?playlist,list_height,start,end}'
 
-// The XSPF player's `playlist_url` and Flowplayer's `config`, percent-encoded as the players took
-// them: `http://www.archive.org/audio/xspf-maker.php?identifier={id}` and
+// Flowplayer's `config`, percent-encoded as the player took it:
 // `{playList:[{url:'http://www.archive.org/download/{id}/{file}'}]}`.
-const xspfPlayerStart =
-  'https://archive.org/audio/xspf_player.swf?playlist_url=http%3A%2F%2Fwww.archive.org%2Faudio%2Fxspf-maker.php%3Fidentifier%3D'
 const flowPlayerStart =
   'https://archive.org/flow/FlowPlayerLight.swf?config=%7BplayList%3A%5B%7Burl%3A%27http%3A%2F%2Fwww.archive.org%2Fdownload%2F'
 const flowPlayerEnd = '%27%7D%5D%7D'
@@ -46,13 +43,17 @@ const embeds = embedRows([
       'https://archive.org/embed/{id}&playlist={playlist}',
       'https://archive.org/embed/{id}&playlist={playlist}&{+settings}',
       'https://archive.org/embed/{id}&{+settings}',
-      // The Flash players named the item inside their query.
-      `${xspfPlayerStart}{id}`,
-      `${xspfPlayerStart}{id}%26{settings}`,
+      // The XSPF playlist of the item, and Flowplayer's config naming the item's file.
+      'https://www.archive.org/audio/xspf-maker.php?identifier={id}',
       `${flowPlayerStart}{id}%2F{flowFile}${flowPlayerEnd}`,
     ],
     page: 'https://archive.org/details/{id}',
   },
+])
+
+// The XSPF player named the item's playlist in `playlist_url`.
+const wrappers = urlRows([
+  { key: 'xspf', main: 'https://archive.org/audio/xspf_player.swf{?playlist_url}' },
 ])
 
 // A glued query holding a slash, as `&poster=https://…`, reads first as a file path whose id the
@@ -64,4 +65,9 @@ const embedOptions = {
   lenient: { hostWww: true, slashRun: true, textCase: true, trailingSlash: true },
 }
 
-export const internetArchive = defineEmbedUrls(embeds, embedOptions)
+export const internetArchive = defineNestedEmbedUrls({
+  param: 'playlist_url',
+  wrappers,
+  embeds,
+  options: embedOptions,
+})
