@@ -135,6 +135,47 @@ describe('defineEmbedUrls', () => {
 
     expect(pageless.getPageUrl('https://player.example.com/live/news')).toBeUndefined()
   })
+
+  it('should read a row page whose values fill no main URL', () => {
+    const value = embedRows([
+      {
+        key: 'article',
+        main: 'https://player.example.com/{article}/{clip}',
+        page: 'https://example.com/{section}/{article}',
+      },
+    ])
+    const expected = {
+      key: 'article',
+      values: { section: 'science', article: '123' },
+    }
+
+    const pageTable = defineEmbedUrls(value)
+    const read = pageTable.readPageUrl('https://example.com/science/123')
+
+    expect(read).toMatchObject(expected)
+  })
+
+  it('should read a row page whose values fill a main URL', () => {
+    const value = 'https://example.com/watch/abc'
+    const expected = {
+      key: 'video',
+      values: { id: 'abc' },
+    }
+
+    expect(table.readPageUrl(value)).toMatchObject(expected)
+  })
+
+  it('should read no page from a player URL', () => {
+    expect(table.readPageUrl('https://player.example.com/video/abc')).toBeUndefined()
+  })
+
+  it('should read no page for a table whose rows name none', () => {
+    const value = embedRows([{ key: 'live', main: 'https://player.example.com/live/{channel}' }])
+
+    const pageless = defineEmbedUrls(value)
+
+    expect(pageless.readPageUrl('https://example.com/watch/abc')).toBeUndefined()
+  })
 })
 
 describe('defineEmbedUrls with wrapper rows', () => {
@@ -255,6 +296,24 @@ describe('defineEmbedUrls with wrapper rows', () => {
     const read = shared.readUrl(value)
 
     expect(read?.values).toMatchObject(expected)
+  })
+
+  it('should read a row page on a table with wrapper rows', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://player.example.com/{?url}', unwrap: 'url' },
+      {
+        key: 'track',
+        main: 'https://example.com/{user}/{track}/{token}',
+        page: 'https://example.com/{user}/{track}',
+      },
+    ])
+    const wrapped = defineEmbedUrls(rows)
+    const expected = {
+      key: 'track',
+      values: { user: 'alice', track: 'song' },
+    }
+
+    expect(wrapped.readPageUrl('https://example.com/alice/song')).toMatchObject(expected)
   })
 
   it('should return undefined for a wrapper whose URL no row reads', () => {

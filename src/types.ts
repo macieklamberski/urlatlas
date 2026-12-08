@@ -46,13 +46,15 @@ export type EmbedPageOptions = UrlReadOptions & {
   values?: UrlValues
 }
 
-// An embeds table, which also builds the page of the item a player URL plays and reads the
-// author's profile an item links.
+// An embeds table, which also builds the page of the item a player URL plays, reads that page
+// apart from its players and reads the author's profile an item links.
 export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = UrlTable<
   Key,
   Row
 > & {
   getPageUrl: (url: string, options?: EmbedPageOptions) => string | undefined
+  // The page of an item with the values it gives, which a consumer completes to build a player.
+  readPageUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined
   readProfileUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined
 }
 

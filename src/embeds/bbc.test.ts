@@ -128,6 +128,16 @@ describe('bbc', () => {
     expect(bbc.getPageUrl(value)).toBeUndefined()
   })
 
+  it('should read the section and article number of a news page', () => {
+    const value = 'https://www.bbc.com/news/technology-13614478'
+    const expected = {
+      key: 'news',
+      values: { section: 'technology', articleNumber: '13614478' },
+    }
+
+    expect(bbc.readPageUrl(value)).toMatchObject(expected)
+  })
+
   describe('a section the caller passes', () => {
     it('should build the page of a news player under that section', () => {
       const value = 'https://www.bbc.com/news/av-embeds/13614478/vpid/p00h8wqt'
