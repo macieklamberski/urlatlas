@@ -137,6 +137,14 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     wrapperRows.push(row)
   }
 
+  for (const row of wrapperRows) {
+    if (!row.unwrap || itemRows.some((itemRow) => itemRow.key === row.key)) {
+      continue
+    }
+
+    throw new Error(t(locales.errors.unwrapKeyItemless, { key: row.key, name: row.unwrap }))
+  }
+
   const table = defineItemUrls<Row>(itemRows, options)
 
   if (wrapperRows.length === 0) {
@@ -144,6 +152,9 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
   }
 
   const wrappers = defineTable<Row>(wrapperRows, options)
+
+  // A table per wrapper row, so a read can try each wrapper whose template matches in turn.
+  const wrapperTables = wrapperRows.map((row) => defineTable<Row>([row], options))
 
   // The wrapper row that builds a key's main URL, when it is the key's first row.
   const getBuildingWrapper = (key: string): Row | undefined => {
@@ -167,19 +178,21 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     return omit(values ?? {}, getQueryNames(wrapper.main))
   }
 
-  // The item's URL a wrapper holds, when the item's rows read it.
+  // The item's URL the first matching wrapper holds whose item the item's rows read.
   const unwrapUrl = (url: string, readOptions?: UrlReadOptions) => {
-    const wrapper = wrappers.readUrl(url, readOptions)
-    const name = wrapper?.row.unwrap
-    const wrapperValues: UrlValues = wrapper?.values ?? {}
-    const itemUrl = name ? wrapperValues[name] : undefined
-    const read = isString(itemUrl) ? table.readUrl(itemUrl, readOptions) : undefined
+    for (const wrapperTable of wrapperTables) {
+      const wrapper = wrapperTable.readUrl(url, readOptions)
+      const name = wrapper?.row.unwrap
+      const wrapperValues: UrlValues = wrapper?.values ?? {}
+      const itemUrl = name ? wrapperValues[name] : undefined
+      const read = isString(itemUrl) ? table.readUrl(itemUrl, readOptions) : undefined
 
-    if (!wrapper || !name || !isString(itemUrl) || !read) {
-      return
+      if (!wrapper || !name || !isString(itemUrl) || !read) {
+        continue
+      }
+
+      return { wrapper, wrapperValues, name, itemUrl, read }
     }
-
-    return { wrapper, wrapperValues, name, itemUrl, read }
   }
 
   // A read inside a wrapper, with the wrapper's own values beside the item's.
@@ -191,17 +204,32 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     }
 
     const { wrapper, wrapperValues, name, read } = unwrapped
+    const isBuildingWrapper = getBuildingWrapper(read.key)?.main === wrapper.row.main
 
     return {
       ...read,
       values: { ...omit(wrapperValues, [name]), ...read.values },
       rawValues: { ...omit(wrapper.rawValues ?? {}, [name]), ...read.rawValues },
+      isAliasMatch: !isBuildingWrapper || wrapper.isAliasMatch || read.isAliasMatch,
       isLenientMatch: wrapper.isLenientMatch || read.isLenientMatch,
     }
   }
 
+  // A read inside a wrapper, or a bare read of a key a wrapper builds, is exact only as the main
+  // URL the table writes for it, and a bare item URL of such a key is an alias of that main URL.
   const readUrl: typeof table.readUrl = (url, readOptions) => {
-    return readNestedUrl(url, readOptions) ?? table.readUrl(url, readOptions)
+    const nestedRead = readNestedUrl(url, readOptions)
+    const read = nestedRead ?? table.readUrl(url, readOptions)
+
+    if (!read || (!nestedRead && !getBuildingWrapper(read.key))) {
+      return read
+    }
+
+    return {
+      ...read,
+      isAliasMatch: nestedRead?.isAliasMatch ?? true,
+      isExactMatch: getMainUrl(url, readOptions) === url,
+    }
   }
 
   const wrapUrl = (

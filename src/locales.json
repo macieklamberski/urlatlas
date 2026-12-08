@@ -1,5 +1,6 @@
 {
   "errors": {
-    "unwrapNameUnwritten": "The {{key}} row unwraps {{name}}, which the template {{template}} writes in no query"
+    "unwrapNameUnwritten": "The {{key}} row unwraps {{name}}, which the template {{template}} writes in no query",
+    "unwrapKeyItemless": "The {{key}} row unwraps {{name}}, which no {{key}} row without unwrap reads"
   }
 }
