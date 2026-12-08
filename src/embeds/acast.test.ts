@@ -28,6 +28,11 @@ const embedCases: Array<EmbedCase> = [
     'episode',
     { slug: 'my-show', episode: 'some-episode' },
   ],
+  [
+    'https://embed.acast.com/my-show/some-episode?seek=120',
+    'episode',
+    { slug: 'my-show', episode: 'some-episode', seek: '120' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -47,6 +52,26 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://embed.acast.com/my-show/some-episode',
   ],
   ['https://player.acast.com/$/my-show', 'https://embed.acast.com/my-show'],
+  [
+    'https://embed.acast.com/$/my-show/some-episode?seek=120&utm_source=feed',
+    'https://embed.acast.com/my-show/some-episode?seek=120',
+  ],
+  [
+    'https://embed.acast.com/my-show?episode-order=asc&feed=true&theme=light',
+    'https://embed.acast.com/my-show?feed=true&episode-order=asc',
+  ],
+  [
+    'https://embed.acast.com/my-show?token=abc123&locked=false',
+    'https://embed.acast.com/my-show?token=abc123&locked=false',
+  ],
+  [
+    'https://embed.acast.com/my-show/some-episode?playlistId=abc123',
+    'https://embed.acast.com/my-show/some-episode?playlistId=abc123',
+  ],
+  [
+    'https://player.acast.com/my-show/episodes/some-episode?theme=default&cover=1&latest=1',
+    'https://embed.acast.com/my-show/some-episode',
+  ],
 ]
 
 describe('acast', () => {
