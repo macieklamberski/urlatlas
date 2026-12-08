@@ -1,5 +1,5 @@
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { ampersandlessRegex, wordDotOrHyphenRegex } from '../utils/urls.js'
 
 // An identifier is letters, digits, underscores, dots and hyphens, so a player query glued onto it
@@ -49,11 +49,12 @@ const embeds = embedRows([
     ],
     page: 'https://archive.org/details/{id}',
   },
-])
-
-// The XSPF player named the item's playlist in `playlist_url`.
-const wrappers = urlRows([
-  { key: 'xspf', main: 'https://archive.org/audio/xspf_player.swf{?playlist_url}' },
+  // The XSPF player's `playlist_url` holds the URL of the item's playlist.
+  {
+    key: 'item',
+    main: 'https://archive.org/audio/xspf_player.swf{?playlist_url}',
+    unwrap: 'playlist_url',
+  },
 ])
 
 // A glued query holding a slash, as `&poster=https://…`, reads first as a file path whose id the
@@ -65,9 +66,4 @@ const embedOptions = {
   lenient: { hostWww: true, slashRun: true, textCase: true, trailingSlash: true },
 }
 
-export const internetArchive = defineNestedEmbedUrls({
-  param: 'playlist_url',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const internetArchive = defineEmbedUrls(embeds, embedOptions)

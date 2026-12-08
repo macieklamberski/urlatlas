@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 const checks = { language: isLocale }
 
@@ -19,15 +19,14 @@ const embeds = embedRows([
     ],
     page: 'https://www.arte.tv/{language}/videos/{id}/',
   },
-])
-
-// The retired players took the config URL in `json_url`, under `/player/{playerVersion}/` or no
-// version, as `index.html` or `index.php`. The versioned ones answer 301 onto the unversioned one.
-const wrappers = urlRows([
+  // The retired players hold the program's config URL in `json_url`, under
+  // `/player/{playerVersion}/` or no version, as `index.html` or `index.php`. The versioned ones
+  // answer 301 onto the unversioned one.
   {
-    key: 'player',
+    key: 'program',
     main: 'https://www.arte.tv/player/index.{extension}{?json_url}',
     aliases: ['https://www.arte.tv/player/{playerVersion}/index.{extension}{?json_url}'],
+    unwrap: 'json_url',
   },
 ])
 
@@ -37,9 +36,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const arte = defineNestedEmbedUrls({
-  param: 'json_url',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const arte = defineEmbedUrls(embeds, embedOptions)

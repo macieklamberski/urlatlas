@@ -1,5 +1,5 @@
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
 // The retired players named a video by its feed on the widget host. The regional
@@ -24,12 +24,12 @@ const embeds = embedRows([
     ],
     page: 'https://video.corriere.it/x/{id}',
   },
-])
-
-// The retired frame `/widget/players/` names the video by its feed in `videoId`, on any of the
-// widget hosts.
-const wrappers = urlRows([
-  { key: 'frame', main: 'https://video.corriere.it/widget/players/{player}{?videoId}' },
+  // The retired frame `/widget/players/` holds the video's feed URL in `videoId`.
+  {
+    key: 'video',
+    main: 'https://video.corriere.it/widget/players/{player}{?videoId}',
+    unwrap: 'videoId',
+  },
 ])
 
 const embedOptions = {
@@ -39,9 +39,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const corriere = defineNestedEmbedUrls({
-  param: 'videoId',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const corriere = defineEmbedUrls(embeds, embedOptions)

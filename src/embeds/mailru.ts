@@ -1,5 +1,5 @@
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, signedDigitsRegex, wordDotOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 // img.mail.ru served the Flash player, and the imgsmail.ru asset hosts answer 301 onto it.
@@ -41,14 +41,12 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://my.mail.ru/video/embed/{videoId}',
   },
-])
-
-// The Flash players also named the video's file in `par`.
-const wrappers = urlRows([
+  // The Flash players' `par` holds the URL of the video's file.
   {
-    key: 'flash',
+    key: 'video',
     main: '{scheme}://{host}/r/video2/{player}.swf{?par}',
     aliases: ['{scheme}://{host}/r/video/{player}.swf{?par}'],
+    unwrap: 'par',
   },
 ])
 
@@ -59,9 +57,4 @@ const embedOptions = {
   lenient: { hostWww: true, trailingSlash: true },
 }
 
-export const mailru = defineNestedEmbedUrls({
-  param: 'par',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const mailru = defineEmbedUrls(embeds, embedOptions)

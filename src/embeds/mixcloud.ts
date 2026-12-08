@@ -1,5 +1,5 @@
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { slashlessRegex } from '../utils/urls.js'
 
 // The widget's own route, `/widget/iframe/`, is the player and names no account.
@@ -18,13 +18,14 @@ const embeds = embedRows([
     aliases: ['https://player-widget.mixcloud.com/widget/iframe/?feed=/{user}/{slug}/'],
     page: 'https://www.mixcloud.com/{user}/{slug}/',
   },
-])
-
-// The widget also names a show by its whole page URL in `feed`, and the retired Flash loader by the
-// page URL, so each reads as that page.
-const wrappers = urlRows([
-  { key: 'widget', main: 'https://www.mixcloud.com/widget/iframe/{?feed}' },
-  { key: 'flash', main: 'https://www.mixcloud.com/media/swf/player/mixcloudLoader.swf{?feed}' },
+  // The widget's `feed` also holds the show's whole page URL, and so does the retired Flash
+  // loader's.
+  {
+    key: 'show',
+    main: 'https://www.mixcloud.com/widget/iframe/{?feed}',
+    aliases: ['https://www.mixcloud.com/media/swf/player/mixcloudLoader.swf{?feed}'],
+    unwrap: 'feed',
+  },
 ])
 
 const embedOptions = {
@@ -34,9 +35,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const mixcloud = defineNestedEmbedUrls({
-  param: 'feed',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const mixcloud = defineEmbedUrls(embeds, embedOptions)

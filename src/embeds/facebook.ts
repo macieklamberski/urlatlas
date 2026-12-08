@@ -1,5 +1,5 @@
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, dottedVersionRegex, slashlessRegex } from '../utils/urls.js'
 
 // A post lives on the apex and on www, m, web and business alike.
@@ -28,33 +28,6 @@ const checks = {
 const videoPlugin = '{?href,t}'
 const postPlugin = '{?href}'
 
-const wrappers = urlRows([
-  {
-    key: 'video',
-    main: `https://www.facebook.com/plugins/video.php${videoPlugin}`,
-    aliases: [
-      `{scheme}://{host}/plugins/video.php${videoPlugin}`,
-      `{scheme}://{host}/{version}/plugins/video.php${videoPlugin}`,
-    ],
-  },
-  {
-    key: 'post',
-    main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
-    aliases: [
-      `{scheme}://{host}/plugins/post.php${postPlugin}`,
-      `{scheme}://{host}/{version}/plugins/post.php${postPlugin}`,
-    ],
-  },
-  {
-    key: 'photo',
-    main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
-    aliases: [
-      `{scheme}://{host}/plugins/post.php${postPlugin}`,
-      `{scheme}://{host}/{version}/plugins/post.php${postPlugin}`,
-    ],
-  },
-])
-
 // The video plugin plays a video named by its watch page as it plays it named by its page under the
 // publisher. The watch page answers 302 to the publisher's page, and both refuse framing. The
 // pre-plugin frame names the video in `video_id`, and the Flash player in the path. A reel's id is
@@ -66,6 +39,35 @@ const wrappers = urlRows([
 // post plugin answers 400 for it. The
 // page's own address, `/{page}`, is the author's profile.
 const embeds = embedRows([
+  // The video plugin's `href` holds the video's page URL.
+  {
+    key: 'video',
+    main: `https://www.facebook.com/plugins/video.php${videoPlugin}`,
+    aliases: [
+      `{scheme}://{host}/plugins/video.php${videoPlugin}`,
+      `{scheme}://{host}/{version}/plugins/video.php${videoPlugin}`,
+    ],
+    unwrap: 'href',
+  },
+  // The post plugin's `href` holds the page URL of the post or the photo.
+  {
+    key: 'post',
+    main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
+    aliases: [
+      `{scheme}://{host}/plugins/post.php${postPlugin}`,
+      `{scheme}://{host}/{version}/plugins/post.php${postPlugin}`,
+    ],
+    unwrap: 'href',
+  },
+  {
+    key: 'photo',
+    main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
+    aliases: [
+      `{scheme}://{host}/plugins/post.php${postPlugin}`,
+      `{scheme}://{host}/{version}/plugins/post.php${postPlugin}`,
+    ],
+    unwrap: 'href',
+  },
   {
     key: 'video',
     main: 'https://www.facebook.com/watch/?v={videoId}{&t}',
@@ -121,9 +123,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, trailingSlash: true },
 }
 
-export const facebook = defineNestedEmbedUrls({
-  param: 'href',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const facebook = defineEmbedUrls(embeds, embedOptions)

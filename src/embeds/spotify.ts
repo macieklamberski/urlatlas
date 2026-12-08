@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // An item id is letters and digits.
 const itemIdRegex = /^[\da-z]+$/i
@@ -92,10 +92,9 @@ const embeds = embedRows([
     ],
     page: 'https://open.spotify.com/episode/{id}',
   },
+  // The player's `uri` also holds the item's page URL, of any kind of item.
+  { key: 'track', main: 'https://open.spotify.com/embed{?uri}', unwrap: 'uri' },
 ])
-
-// The player's `uri` parameter also names the item by its page, and reads as that page.
-const wrappers = urlRows([{ key: 'uri', main: 'https://open.spotify.com/embed{?uri}' }])
 
 const embedOptions = {
   checks,
@@ -103,9 +102,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const spotify = defineNestedEmbedUrls({
-  param: 'uri',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const spotify = defineEmbedUrls(embeds, embedOptions)

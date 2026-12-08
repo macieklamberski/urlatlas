@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import { defineEmbedUrls, defineNestedEmbedUrls } from './embeds.js'
-import { embedRows, urlRows } from './rows.js'
+import { defineEmbedUrls } from './embeds.js'
+import { embedRows } from './rows.js'
 import { wordOrHyphenRegex } from './urls.js'
 
 describe('defineEmbedUrls', () => {
@@ -137,26 +137,21 @@ describe('defineEmbedUrls', () => {
   })
 })
 
-describe('defineNestedEmbedUrls', () => {
-  const table = defineNestedEmbedUrls({
-    param: 'url',
-    wrappers: urlRows([
-      { key: 'track', main: 'https://player.example.com/{?url,start}' },
-      { key: 'legacy', main: 'https://example.com/player.swf{?url}' },
-    ]),
-    embeds: embedRows([
-      {
-        key: 'track',
-        main: 'https://example.com/{user}/{track}{?start}',
-        aliases: ['{scheme}://{host}/{user}/{track}/{?start}'],
-      },
-      { key: 'video', main: 'https://video.example.com/{id}' },
-    ]),
-    options: {
-      hosts: { exact: ['example.com', 'www.example.com'] },
-      checks: { user: wordOrHyphenRegex },
-      isQueryKept: false,
+describe('defineEmbedUrls with wrapper rows', () => {
+  const rows = embedRows([
+    { key: 'track', main: 'https://player.example.com/{?url,start}', unwrap: 'url' },
+    {
+      key: 'track',
+      main: 'https://example.com/{user}/{track}{?start}',
+      aliases: ['{scheme}://{host}/{user}/{track}/{?start}'],
     },
+    { key: 'video', main: 'https://video.example.com/{id}' },
+    { key: 'video', main: 'https://example.com/player.swf{?url}', unwrap: 'url' },
+  ])
+  const table = defineEmbedUrls(rows, {
+    hosts: { exact: ['example.com', 'www.example.com'] },
+    checks: { user: wordOrHyphenRegex },
+    isQueryKept: false,
   })
 
   it('should read the URL in a wrapper with the escapes the URL holds', () => {
@@ -202,21 +197,21 @@ describe('defineNestedEmbedUrls', () => {
     expect(table.readUrl(value)).toBeUndefined()
   })
 
-  it('should write the main URL of a key with a wrapper inside that wrapper', () => {
+  it('should write the main URL of a key whose first row is a wrapper inside that wrapper', () => {
     const value = 'https://example.com/alice/song'
     const expected = 'https://player.example.com/?url=https://example.com/alice/song'
 
     expect(table.getMainUrl(value)).toBe(expected)
   })
 
-  it('should write the main URL of a key with no wrapper bare', () => {
+  it('should write the main URL of a key whose wrapper follows its rows bare', () => {
     const value = 'https://example.com/player.swf?url=https%3A//video.example.com/abc'
     const expected = 'https://video.example.com/abc'
 
     expect(table.getMainUrl(value)).toBe(expected)
   })
 
-  it('should build a key with a wrapper inside that wrapper', () => {
+  it('should build a key whose first row is a wrapper inside that wrapper', () => {
     const value = {
       user: 'alice',
       track: 'song',
@@ -249,5 +244,16 @@ describe('defineNestedEmbedUrls', () => {
     const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
 
     expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should throw for a wrapper row whose template writes its unwrap name in no query', () => {
+    const value = embedRows([
+      { key: 'track', main: 'https://player.example.com/{url}', unwrap: 'url' },
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+    ])
+
+    const throwing = () => defineEmbedUrls(value)
+
+    expect(throwing).toThrow()
   })
 })

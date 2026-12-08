@@ -32,10 +32,12 @@ export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
 }
 
 // An embed row, with the template of its item's page beside its player, and the template of the
-// author's profile its item links.
+// author's profile its item links. A wrapper row names in `unwrap` the query parameter of its own
+// templates that holds the item's URL.
 export type EmbedUrlRow<Key extends string = string> = UrlRow<Key> & {
   page?: string
   profile?: string
+  unwrap?: string
 }
 
 // The values a page needs that the player URL lacks, which a consumer reads off the markup around

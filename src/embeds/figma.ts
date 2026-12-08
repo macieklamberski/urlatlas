@@ -1,5 +1,5 @@
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www.
@@ -35,11 +35,10 @@ const embeds = embedRows([
     ],
     page: 'https://www.figma.com/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
   },
+  // The legacy embed, `www.figma.com/embed`, holds the file's page URL in `url`, with whatever
+  // query that page carries.
+  { key: 'file', main: 'https://{host}/embed{?url}', unwrap: 'url' },
 ])
-
-// The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with whatever query that
-// page carries, so it reads as that page.
-const wrappers = urlRows([{ key: 'legacy', main: 'https://{host}/embed{?url}' }])
 
 const embedOptions = {
   hosts: pageHosts,
@@ -48,9 +47,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true },
 }
 
-export const figma = defineNestedEmbedUrls({
-  param: 'url',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const figma = defineEmbedUrls(embeds, embedOptions)

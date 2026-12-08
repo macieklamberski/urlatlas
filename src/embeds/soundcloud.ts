@@ -1,7 +1,7 @@
 import { isAnyOf } from 'trousse'
 import { hosts } from '../platforms/soundcloud.js'
-import { defineNestedEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 // The tabs of a user's profile page, each the second segment of its path.
@@ -47,13 +47,6 @@ const checks = {
 const widgetUrl = 'https://w.soundcloud.com/player/{?url,secret_token,start_track}'
 const flashUrl = '{scheme}://player.soundcloud.com/player.swf{?url,secret_token,start_track}'
 
-const wrappers = urlRows([
-  { key: 'track', main: widgetUrl, aliases: [flashUrl] },
-  { key: 'playlist', main: widgetUrl, aliases: [flashUrl] },
-  { key: 'user', main: widgetUrl, aliases: [flashUrl] },
-  { key: 'share', main: widgetUrl, aliases: [flashUrl] },
-])
-
 // The widget plays an API reference on `api` or `api-v2`, over http or https, or spelled as the
 // URN `soundcloud:tracks:{id}` or `soundcloud:playlists:{id}`, as it plays the plain one. It plays
 // a page on www or m as the page on the apex, and answers 404 for a page URL with a trailing slash.
@@ -63,6 +56,11 @@ const wrappers = urlRows([
 // profile, as `/likes`, plays nothing in the widget, and the profile's player plays, so a tab reads
 // as the user above the track row that would read it as a track.
 const embeds = embedRows([
+  // The widget's and the Flash player's `url` holds the item's API reference or page URL.
+  { key: 'track', main: widgetUrl, aliases: [flashUrl], unwrap: 'url' },
+  { key: 'playlist', main: widgetUrl, aliases: [flashUrl], unwrap: 'url' },
+  { key: 'user', main: widgetUrl, aliases: [flashUrl], unwrap: 'url' },
+  { key: 'share', main: widgetUrl, aliases: [flashUrl], unwrap: 'url' },
   {
     key: 'track',
     main: 'https://api.soundcloud.com/tracks/{trackId}{?secret_token}',
@@ -124,9 +122,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const soundcloud = defineNestedEmbedUrls({
-  param: 'url',
-  wrappers,
-  embeds,
-  options: embedOptions,
-})
+export const soundcloud = defineEmbedUrls(embeds, embedOptions)
