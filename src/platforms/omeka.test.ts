@@ -491,17 +491,20 @@ describe('omeka', () => {
         query: { sort_field: 'Dublin Core,Title', page: '2' },
       }
 
-      expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })).toBe(
-        undefined,
-      )
+      const feedUrl = omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })
+
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build no filtered items feed with no tag or query', () => {
-      const value = { scheme: 'https', host: 'alice.omeka.net' }
+      const value = {
+        scheme: 'https',
+        host: 'alice.omeka.net',
+      }
 
-      expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })).toBe(
-        undefined,
-      )
+      const feedUrl = omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })
+
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should keep the spelling of a tag read from its page', () => {
