@@ -7,18 +7,17 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=10153231379946729',
     'video',
-    { videoId: '10153231379946729' },
+    { host: 'www.facebook.com', videoId: '10153231379946729', scheme: 'https' },
   ],
   [
     'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/dale.ghent/videos/1547460739144960/&t=1',
     'video',
     {
-      scheme: 'https',
+      t: '1',
       host: 'www.facebook.com',
-      origin: 'https://www.facebook.com',
       page: 'dale.ghent',
       videoId: '1547460739144960',
-      t: '1',
+      scheme: 'https',
     },
   ],
   [
@@ -54,37 +53,31 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/873906321076441/',
     'video',
-    {
-      scheme: 'https',
-      host: 'www.facebook.com',
-      origin: 'https://www.facebook.com',
-      videoId: '873906321076441',
-    },
+    { host: 'www.facebook.com', videoId: '873906321076441', scheme: 'https' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/reel/873906321076441',
     'video',
-    {
-      scheme: 'https',
-      host: 'www.facebook.com',
-      origin: 'https://www.facebook.com',
-      videoId: '873906321076441',
-    },
+    { host: 'www.facebook.com', videoId: '873906321076441', scheme: 'https' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/BlowflyOfficial/posts/10153426898243990',
     'post',
-    { page: 'BlowflyOfficial', postId: '10153426898243990' },
+    {
+      host: 'www.facebook.com',
+      page: 'BlowflyOfficial',
+      postId: '10153426898243990',
+      scheme: 'https',
+    },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://m.facebook.com/BlowflyOfficial/posts/10153426898243990/',
     'post',
     {
-      scheme: 'https',
-      host: 'www.facebook.com',
-      origin: 'https://m.facebook.com',
+      host: 'm.facebook.com',
       page: 'BlowflyOfficial',
       postId: '10153426898243990',
+      scheme: 'https',
     },
   ],
   [
@@ -110,29 +103,22 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
     'photo',
-    { photoId: '317243261734291' },
+    { host: 'www.facebook.com', photoId: '317243261734291', scheme: 'https' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo.php?fbid=2957968630947197%26type=3',
     'photo',
-    {
-      scheme: 'https',
-      host: 'www.facebook.com',
-      origin: 'https://www.facebook.com',
-      photoId: '2957968630947197',
-      type: '3',
-    },
+    { host: 'www.facebook.com', photoId: '2957968630947197', type: '3', scheme: 'https' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/renodancecompany/photos/317243261734291/?type=1',
     'photo',
     {
-      scheme: 'https',
       host: 'www.facebook.com',
-      origin: 'https://www.facebook.com',
       page: 'renodancecompany',
       photoId: '317243261734291',
       type: '1',
+      scheme: 'https',
     },
   ],
   [
@@ -187,7 +173,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/post.php?href=https://fb.watch/1tQHpQ8Hho/&show_text=true',
     'video',
-    { scheme: 'https', host: 'www.facebook.com', code: '1tQHpQ8Hho' },
+    { code: '1tQHpQ8Hho' },
   ],
 ]
 
@@ -196,12 +182,11 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'https://www.facebook.com/plugins/video.php?height=314&amp;href=https%3A%2F%2Fwww.facebook.com%2Fnolimitblades%2Fvideos%2F835543906514182%2F&amp;t=0',
     'video',
     {
-      scheme: 'https',
+      t: '0',
       host: 'www.facebook.com',
-      origin: 'https://www.facebook.com',
       page: 'nolimitblades',
       videoId: '835543906514182',
-      t: '0',
+      scheme: 'https',
     },
   ],
 ]
