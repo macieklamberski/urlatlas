@@ -93,6 +93,37 @@ describe('podomatic', () => {
     expect(podomatic.getPageUrl(value)).toBeUndefined()
   })
 
+  describe('a subdomain the caller passes', () => {
+    it('should build the page of a podcast player under that subdomain', () => {
+      const value = 'https://podomatic.com/embed/v2/podcast/5476235'
+      const pageOptions = { values: { subdomain: 'truthloveparent' } }
+      const expected = 'https://www.podomatic.com/podcasts/truthloveparent'
+
+      expect(podomatic.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build the page of an html5 podcast player under that subdomain', () => {
+      const value = 'https://podomatic.com/embed/html5/podcast/5476235'
+      const pageOptions = { values: { subdomain: 'truthloveparent' } }
+      const expected = 'https://www.podomatic.com/podcasts/truthloveparent'
+
+      expect(podomatic.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build no page for a subdomain that is no host label', () => {
+      const value = 'https://podomatic.com/embed/v2/podcast/5476235'
+      const pageOptions = { values: { subdomain: 'truth/love' } }
+
+      expect(podomatic.getPageUrl(value, pageOptions)).toBeUndefined()
+    })
+
+    it('should read no player from a podcast page', () => {
+      const value = 'https://www.podomatic.com/podcasts/truthloveparent'
+
+      expect(podomatic.readUrl(value)).toBeUndefined()
+    })
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(podomatic, [value, key, params], true)
