@@ -6,12 +6,16 @@ import { embedRows } from '../utils/rows.js'
 const pageHosts = { exact: ['theguardian.com', 'guardian.co.uk'] }
 
 // The player's path is the video page's own, behind `/embed/video`. The server answers 404 to a
-// route word in another case and to a trailing slash.
+// route word in another case and to a trailing slash. The retired Flash player named its video by
+// the page's JSON endpoint, the page's path with `/json` after it.
 const embeds = embedRows([
   {
     key: 'video',
     main: 'https://embed.theguardian.com/embed/video/{section}/video/{year}/{month}/{day}/{slug}',
-    aliases: ['{scheme}://{host}/{section}/video/{year}/{month}/{day}/{slug}'],
+    aliases: [
+      '{scheme}://{host}/{section}/video/{year}/{month}/{day}/{slug}/json',
+      '{scheme}://{host}/{section}/video/{year}/{month}/{day}/{slug}',
+    ],
     page: 'https://www.theguardian.com/{section}/video/{year}/{month}/{day}/{slug}',
   },
 ])

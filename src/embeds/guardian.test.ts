@@ -52,6 +52,19 @@ const embedCases: Array<EmbedCase> = [
       slug: 'london-riots-london',
     },
   ],
+  [
+    'http://guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json',
+    'video',
+    {
+      scheme: 'http',
+      host: 'guardian.co.uk',
+      section: 'uk',
+      year: '2011',
+      month: 'aug',
+      day: '09',
+      slug: 'london-riots-london',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -81,6 +94,19 @@ const edgeEmbedCases: Array<EmbedCase> = [
       slug: 'london-riots-london',
     },
   ],
+  [
+    'http://www.guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json',
+    'video',
+    {
+      scheme: 'http',
+      host: 'guardian.co.uk',
+      section: 'uk',
+      year: '2011',
+      month: 'aug',
+      day: '09',
+      slug: 'london-riots-london',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -89,6 +115,7 @@ const refusedEmbedValues: Array<string> = [
   'https://embed.theguardian.com/embed/video/society/2015/jun/18/superbugs',
   'https://embed.theguardian.com/EMBED/VIDEO/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
   'http://www.guardian.co.uk/video/embed',
+  'http://www.guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json/extra',
   'https://evil.test/embed/video/world/video/2015/oct/08/syria-video',
   'https://embed.theguardian.com.evil.test/embed/video/world/video/2015/oct/08/syria-video',
 ]
@@ -114,6 +141,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://guardian.co.uk/uk/video/2011/aug/09/london-riots-london',
     'https://embed.theguardian.com/embed/video/uk/video/2011/aug/09/london-riots-london',
   ],
+  [
+    'http://guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json',
+    'https://embed.theguardian.com/embed/video/uk/video/2011/aug/09/london-riots-london',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -131,6 +162,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://embed.theguardian.com/embed/video/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
     'https://www.theguardian.com/society/video/2015/jun/18/superbugs-la-mrsa-pigs-antibiotics-video',
+  ],
+  [
+    'http://www.guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json',
+    'https://www.theguardian.com/uk/video/2011/aug/09/london-riots-london',
   ],
 ]
 
