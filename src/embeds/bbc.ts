@@ -28,6 +28,14 @@ const embeds = embedRows([
     // article answers 404 under another section or none.
     page: 'https://www.bbc.com/news/{section}-{articleNumber}',
   },
+  // `bbc.co.uk` serves the same news article as `bbc.com`, so its page reads as the news player's.
+  {
+    key: 'news',
+    variant: 'ukPage',
+    main: 'https://www.bbc.com/news/av-embeds/{articleNumber}/vpid/{pid}',
+    page: 'https://www.bbc.co.uk/news/{section}-{articleNumber}',
+    isBuildOnly: true,
+  },
   {
     key: 'worldService',
     main: 'https://www.bbc.com/ws/av-embeds/articles/{article}/{pid}/{language}',

@@ -99,6 +99,16 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   [
+    'https://music.yandex.kg/album/6965469/track/152405368',
+    'track',
+    { scheme: 'https', host: 'music.yandex.kg', album: '6965469', track: '152405368' },
+  ],
+  [
+    'https://music.yandex.uz/album/6965469',
+    'album',
+    { scheme: 'https', host: 'music.yandex.uz', album: '6965469' },
+  ],
+  [
     'https://music.yandex.ru/users/gigabyte-artur/playlists/1016',
     'playlist',
     { scheme: 'https', host: 'music.yandex.ru', owner: 'gigabyte-artur', playlist: '1016' },
@@ -120,6 +130,8 @@ const refusedEmbedValues: Array<string> = [
   'https://music.yandex.ru/iframe/#track/:221094',
   'https://music.yandex.ru/iframe/playlist/yandexmusic',
   'https://music.yandex.ru/artist/292912',
+  'https://music.yandex.ru/album/6965469/foo',
+  'https://music.yandex.com.tr/album/6965469',
   'http://music.yandex.ru/embed/18992685/album.swf',
   'http://music.yandex.ru/embed/',
 ]
@@ -196,8 +208,16 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const profileCases: Array<[string, Record<string, string>]> = [
-  ['https://music.yandex.ru/artist/292912', { artist: '292912' }],
-  ['https://music.yandex.ru/artist/292912/', { artist: '292912' }],
+  ['https://music.yandex.ru/artist/292912', { host: 'music.yandex.ru', artist: '292912' }],
+  ['https://music.yandex.ru/artist/292912/', { host: 'music.yandex.ru', artist: '292912' }],
+  ['https://music.yandex.kg/artist/292912', { host: 'music.yandex.kg', artist: '292912' }],
+  ['https://music.yandex.ru/artist/292912/tracks', { host: 'music.yandex.ru', artist: '292912' }],
+]
+
+const refusedProfileValues: Array<string> = [
+  'https://music.yandex.com.tr/artist/292912',
+  'https://evil.test/artist/292912',
+  'https://music.yandex.ru/artist/',
 ]
 
 describe('yandexMusic', () => {
@@ -221,6 +241,10 @@ describe('yandexMusic', () => {
     const profile = yandexMusic.readProfileUrl(value)
 
     expect(profile?.values).toEqual(expected)
+  })
+
+  it.each(refusedProfileValues)('should read no profile for %s', (value) => {
+    expect(yandexMusic.readProfileUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {

@@ -228,6 +228,11 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'http', host: 'soundcloud.com', username: 'forss', tab: 'tracks' },
   ],
   [
+    'https://soundcloud.com/anjunadeep/sets',
+    'user',
+    { host: 'soundcloud.com', username: 'anjunadeep', tab: 'sets', scheme: 'https' },
+  ],
+  [
     'https://soundcloud.com/forss/popular-tracks',
     'user',
     { host: 'soundcloud.com', username: 'forss', tab: 'popular-tracks', scheme: 'https' },

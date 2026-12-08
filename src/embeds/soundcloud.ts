@@ -4,7 +4,8 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
-// The tabs of a user's profile page, each the second segment of its path.
+// The tabs of a user's profile page, each the second segment of its path. `sets` alone is the
+// playlists tab, and a playlist under it is a row of its own above the user row.
 const userTabs = [
   'albums',
   'comments',
@@ -15,6 +16,7 @@ const userTabs = [
   'likes',
   'popular-tracks',
   'reposts',
+  'sets',
   'spotlight',
   'tracks',
 ]

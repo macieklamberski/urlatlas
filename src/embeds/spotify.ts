@@ -101,11 +101,19 @@ const embeds = embedRows([
     page: 'https://open.spotify.com/episode/{id}',
   },
   // The player's `uri` also holds the item's page URL, of any kind of item, and so does the
-  // retired player's.
+  // retired player's. A kind's player plays the item its `uri` names, of whatever kind.
   {
     key: 'track',
     main: 'https://open.spotify.com/embed{?uri}',
-    aliases: ['https://embed.spotify.com/{?uri}'],
+    aliases: [
+      'https://open.spotify.com/embed/track{?uri}',
+      'https://open.spotify.com/embed/album{?uri}',
+      'https://open.spotify.com/embed/playlist{?uri}',
+      'https://open.spotify.com/embed/artist{?uri}',
+      'https://open.spotify.com/embed/show{?uri}',
+      'https://open.spotify.com/embed/episode{?uri}',
+      'https://embed.spotify.com/{?uri}',
+    ],
     unwrap: 'uri',
   },
 ])

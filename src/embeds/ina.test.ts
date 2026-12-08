@@ -76,6 +76,26 @@ const embedCases: Array<EmbedCase> = [
       height: '319',
     },
   ],
+  [
+    'https://player.ina.fr/player/embed/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21',
+    'video',
+    {
+      scheme: 'https',
+      id: 'I04224962',
+      playerId: '1',
+      playerKey: '1b0bd203fbcd702f9bc9b10ac3d0fc21',
+    },
+  ],
+  [
+    'https://www.ina.fr/video/embed/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394',
+    'video',
+    {
+      scheme: 'https',
+      id: 'CPC82053053',
+      playerId: '1019544',
+      playerKey: 'f6d4ef1e5d2a7f5359b350d693da3394',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -85,6 +105,9 @@ const edgeEmbedCases: Array<EmbedCase> = [
 const refusedEmbedValues: Array<string> = [
   'https://player.ina.fr/EMBED/I04224962',
   'https://player.ina.fr/player/embed/I04224962',
+  'https://player.ina.fr/player/embed/I04224962/1',
+  'https://player.ina.fr/player/embed/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460',
+  'https://www.ina.fr/video/embed/CPC82053053/1019544',
   'https://player.ina.fr/player/watch/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
   'https://www.ina.fr/video/watch/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394/425/319',
   'https://www.ina.fr/audio/embed/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394/425/319',
@@ -127,6 +150,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'http://www.ina.fr/video/embed/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394/425/319/0',
+    'https://player.ina.fr/embed/CPC82053053',
+  ],
+  [
+    'https://player.ina.fr/player/embed/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21',
+    'https://player.ina.fr/embed/I04224962',
+  ],
+  [
+    'https://www.ina.fr/video/embed/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394',
     'https://player.ina.fr/embed/CPC82053053',
   ],
 ]
