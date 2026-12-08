@@ -271,6 +271,29 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/nolimitblades/videos/835543906514182/&t=5',
+    'https://www.facebook.com/watch/?v=835543906514182',
+  ],
+  [
+    'https://www.facebook.com/plugins/video.php?href=https://fb.watch/vYrN42vKZX/',
+    'https://fb.watch/vYrN42vKZX/',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FBlowflyOfficial%2Fposts%2F10153426898243990',
+    'https://www.facebook.com/BlowflyOfficial/posts/10153426898243990',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo.php?fbid=317243261734291%26type=3',
+    'https://www.facebook.com/photo/?fbid=317243261734291',
+  ],
+  [
+    'https://www.facebook.com/BlowflyOfficial/posts/10153426898243990/',
+    'https://www.facebook.com/BlowflyOfficial/posts/10153426898243990',
+  ],
+]
+
 const profileCases: Array<[string, Record<string, string>]> = [
   ['https://www.facebook.com/PageName', { page: 'PageName' }],
   ['https://www.facebook.com/spiritalivegr/', { page: 'spiritalivegr' }],
@@ -287,6 +310,10 @@ describe('facebook', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(facebook, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(facebook.getPageUrl(value)).toBe(expected)
   })
 
   it.each(profileCases)('should read %s as the author profile', (value, expected) => {

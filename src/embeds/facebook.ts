@@ -82,12 +82,14 @@ const embeds = embedRows([
       '{scheme}://{host}/reel/{videoId}/',
       '{scheme}://{host}/reel/{videoId}',
     ],
+    page: 'https://www.facebook.com/watch/?v={videoId}',
     profile: 'https://www.facebook.com/{page}',
   },
   {
     key: 'video',
     main: 'https://fb.watch/{code}/',
     aliases: ['https://fb.watch/{code}'],
+    page: 'https://fb.watch/{code}/',
     profile: 'https://www.facebook.com/{page}',
   },
   {
@@ -99,6 +101,7 @@ const embeds = embedRows([
       '{scheme}://{host}/permalink.php?story_fbid={postId}&id={page}',
       '{scheme}://{host}/story.php?story_fbid={postId}&id={page}',
     ],
+    page: 'https://www.facebook.com/{page}/posts/{postId}',
     profile: 'https://www.facebook.com/{page}',
   },
   {
@@ -112,6 +115,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{page}/photos/{photoId}/{?type}',
       '{scheme}://{host}/{page}/photos/{photoId}',
     ],
+    page: 'https://www.facebook.com/photo/?fbid={photoId}',
     profile: 'https://www.facebook.com/{page}',
   },
 ])
