@@ -51,6 +51,11 @@ const embedCases: Array<EmbedCase> = [
     { trackId: '293' },
   ],
   [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%3Atracks%3A2303446937%3Fsecret_token%3Ds-O3CYk6xbvED',
+    'track',
+    { trackId: '2303446937', secret_token: 's-O3CYk6xbvED' },
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1973903363&secret_token=s-fBVlZAx2dIY',
     'track',
     { trackId: '1973903363', secret_token: 's-fBVlZAx2dIY' },
@@ -309,6 +314,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F42888746%3Fsecret_token%3Ds-zV49D&secret_url=true',
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/42888746&secret_token=s-zV49D',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%3Atracks%3A2303446937%3Fsecret_token%3Ds-O3CYk6xbvED&color=%23ff5500',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/2303446937&secret_token=s-O3CYk6xbvED',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2Fsoundcloud%3Aplaylists%3A44018%3Fsecret_token%3Ds-AbC12',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/44018&secret_token=s-AbC12',
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F44018%3Fsecret_token%3Ds-AbC12&start_track=2',
