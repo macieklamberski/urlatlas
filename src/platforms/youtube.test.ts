@@ -473,6 +473,14 @@ describe('youtube', () => {
       },
     )
 
+    it('should build the channel feed of a channel as its uploads list', () => {
+      const value = { channel: 'aBcDeFgHiJkLmNoPqRsTuV' }
+      const expected =
+        'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV'
+
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
+    })
+
     it('should build the feed of a channel given its uploads list too', () => {
       const value = {
         channelId: 'UCaBcDeFgHiJkLmNoPqRsTuV',

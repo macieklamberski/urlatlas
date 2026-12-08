@@ -40,6 +40,9 @@ const embeds = embedRows([
       `https://rutube.ru/embed/{id}${playerQuery}`,
       `https://rutube.ru/pl/?pl_video={id}${playerAltQuery}`,
       `https://rutube.ru/video/private/{id}/${playerQuery}`,
+      // The Flash player and its old host, which answers 301 onto it, take the same id.
+      'https://rutube.ru/player.swf?hash={id}',
+      'https://video.rutube.ru/{id}',
     ],
     page: 'https://rutube.ru/video/{id}/',
   },
