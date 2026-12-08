@@ -1,5 +1,5 @@
-import { getRegistrableDomain, isBrandDomainOf } from 'trousse'
-import type { UrlHostCheck } from 'urlmason'
+import { getRegistrableDomain, isBrandDomainOf, isHostname, isString } from 'trousse'
+import type { UrlHostCheck, UrlValues } from 'urlmason'
 
 export const digitsRegex = /^\d+$/
 // Digits, with an optional minus in front.
@@ -39,6 +39,26 @@ export const versionRegex = /^v\d+$/
 // `v`, digits and dots, as a version written `v2.5`.
 export const dottedVersionRegex = /^v[\d.]+$/
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+// A value a row writes as the whole host of a URL. A trailing dot names the same host in DNS, but
+// the URL keeps it, so `social.example.com.` builds a feed URL no page links.
+export const isWholeHost = (value: string): boolean => {
+  return isHostname(value) && !value.endsWith('.')
+}
+
+// A build hook that drops a value a row writes as the whole host when it is no whole host. A check
+// on that value sees only the part before a port, so `alice:8080` passes one and builds the port.
+export const dropMalformedHost = (name: string): ((values: UrlValues) => UrlValues) => {
+  return (values: UrlValues): UrlValues => {
+    const value = values[name]
+
+    if (value === undefined || (isString(value) && isWholeHost(value))) {
+      return values
+    }
+
+    return { ...values, [name]: undefined }
+  }
+}
 
 // A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and
 // `example.com.br`, and for no host under one.

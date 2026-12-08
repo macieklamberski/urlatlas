@@ -134,6 +134,16 @@ const refusedPageValues: Array<string> = [
   'not-a-url',
 ]
 
+// A whole-host value that is no hostname, or ends in a dot.
+const malformedCustomDomains: Array<string> = [
+  'alice:8080',
+  '...example.com',
+  'a,b.example.com',
+  'a~b.example.com',
+  `${'a'.repeat(64)}.example.com`,
+  'social.example.com.',
+]
+
 describe('substack', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -311,6 +321,15 @@ describe('substack', () => {
 
       expect(substack.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
+
+    it.each(malformedCustomDomains)(
+      'should build no newsletter feed of the custom domain %s',
+      (customDomain) => {
+        const feedUrl = substack.feeds.getFeedUrl('newsletter', { values: { customDomain } })
+
+        expect(feedUrl).toBeUndefined()
+      },
+    )
 
     it('should return undefined for the newsletter feed of the apex host', () => {
       const value = {
