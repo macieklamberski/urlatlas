@@ -14,11 +14,8 @@ const checks = {
 // `list_height` sizes that list, and `start` and `end` name a span of a recording.
 const playerQuery = '{?playlist,list_height,start,end}'
 
-// The XSPF player's `playlist_url` and Flowplayer's `config`, percent-encoded as the players took
-// them: `http://www.archive.org/audio/xspf-maker.php?identifier={id}` and
+// Flowplayer's `config`, percent-encoded as the player took it:
 // `{playList:[{url:'http://www.archive.org/download/{id}/{file}'}]}`.
-const xspfPlayerStart =
-  'https://archive.org/audio/xspf_player.swf?playlist_url=http%3A%2F%2Fwww.archive.org%2Faudio%2Fxspf-maker.php%3Fidentifier%3D'
 const flowPlayerStart =
   'https://archive.org/flow/FlowPlayerLight.swf?config=%7BplayList%3A%5B%7Burl%3A%27http%3A%2F%2Fwww.archive.org%2Fdownload%2F'
 const flowPlayerEnd = '%27%7D%5D%7D'
@@ -46,12 +43,17 @@ const embeds = embedRows([
       'https://archive.org/embed/{id}&playlist={playlist}',
       'https://archive.org/embed/{id}&playlist={playlist}&{+settings}',
       'https://archive.org/embed/{id}&{+settings}',
-      // The Flash players named the item inside their query.
-      `${xspfPlayerStart}{id}`,
-      `${xspfPlayerStart}{id}%26{settings}`,
+      // The XSPF playlist of the item, and Flowplayer's config naming the item's file.
+      'https://www.archive.org/audio/xspf-maker.php?identifier={id}',
       `${flowPlayerStart}{id}%2F{flowFile}${flowPlayerEnd}`,
     ],
     page: 'https://archive.org/details/{id}',
+  },
+  // The XSPF player's `playlist_url` holds the URL of the item's playlist.
+  {
+    key: 'item',
+    main: 'https://archive.org/audio/xspf_player.swf{?playlist_url}',
+    unwrap: 'playlist_url',
   },
 ])
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { defineEmbedUrls } from './embeds.js'
 import { embedRows } from './rows.js'
+import { wordOrHyphenRegex } from './urls.js'
 
 describe('defineEmbedUrls', () => {
   const rows = embedRows([
@@ -133,5 +134,146 @@ describe('defineEmbedUrls', () => {
     const pageless = defineEmbedUrls(value)
 
     expect(pageless.getPageUrl('https://player.example.com/live/news')).toBeUndefined()
+  })
+})
+
+describe('defineEmbedUrls with wrapper rows', () => {
+  const rows = embedRows([
+    { key: 'track', main: 'https://player.example.com/{?url,start}', unwrap: 'url' },
+    {
+      key: 'track',
+      main: 'https://example.com/{user}/{track}{?start}',
+      aliases: ['{scheme}://{host}/{user}/{track}/{?start}'],
+    },
+    { key: 'video', main: 'https://video.example.com/{id}' },
+    { key: 'video', main: 'https://example.com/player.swf{?url}', unwrap: 'url' },
+  ])
+  const table = defineEmbedUrls(rows, {
+    hosts: { exact: ['example.com', 'www.example.com'] },
+    checks: { user: wordOrHyphenRegex },
+    isQueryKept: false,
+  })
+
+  it('should read the URL in a wrapper with the escapes the URL holds', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice%252Dsmith/song'
+    const expected = {
+      user: 'alice-smith',
+      track: 'song',
+    }
+
+    const read = table.readUrl(value)
+
+    expect(read?.values).toEqual(expected)
+  })
+
+  it('should read the values the wrapper holds beside the URL', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice/song&start=2'
+    const expected = {
+      start: '2',
+      user: 'alice',
+      track: 'song',
+    }
+
+    const read = table.readUrl(value)
+
+    expect(read?.values).toEqual(expected)
+  })
+
+  it('should read a bare URL of the item', () => {
+    const value = 'https://example.com/alice/song'
+    const expected = {
+      user: 'alice',
+      track: 'song',
+    }
+
+    const read = table.readUrl(value)
+
+    expect(read?.values).toEqual(expected)
+  })
+
+  it('should return undefined for a wrapper whose URL no row reads', () => {
+    const value = 'https://player.example.com/?url=https%3A//evil.test/alice/song'
+
+    expect(table.readUrl(value)).toBeUndefined()
+  })
+
+  it('should write the main URL of a key whose first row is a wrapper inside that wrapper', () => {
+    const value = 'https://example.com/alice/song'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song'
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should write the main URL of a key whose wrapper follows its rows bare', () => {
+    const value = 'https://example.com/player.swf?url=https%3A//video.example.com/abc'
+    const expected = 'https://video.example.com/abc'
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should keep the fragment of a wrapper on the main URL', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice/song#t=30'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song#t=30'
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should drop the fragment of a wrapper on a table that keeps no fragment', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice/song#t=30'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song'
+    const fragmentless = defineEmbedUrls(rows, {
+      hosts: { exact: ['example.com', 'www.example.com'] },
+      checks: { user: wordOrHyphenRegex },
+      isQueryKept: false,
+      isFragmentKept: false,
+    })
+
+    expect(fragmentless.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should build a key whose first row is a wrapper inside that wrapper', () => {
+    const value = {
+      user: 'alice',
+      track: 'song',
+      start: '2',
+    }
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
+
+    expect(table.buildUrl('track', value)).toBe(expected)
+  })
+
+  it('should build the main URL from the row it read with the wrapper values in the wrapper', () => {
+    const value =
+      'https://player.example.com/?url=https%3A//www.example.com/alice/song/%3Fstart%3D2'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
+
+    const read = table.readUrl(value)
+    const builtUrl =
+      read &&
+      table.buildUrl(read.key, read.values, {
+        rawValues: read.rawValues,
+        select: (row) => row.main === read.row.main,
+      })
+
+    expect(builtUrl).toBe(expected)
+  })
+
+  it('should write the main URL a build from the row it read writes', () => {
+    const value =
+      'https://player.example.com/?url=https%3A//www.example.com/alice/song/%3Fstart%3D2'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should throw for a wrapper row whose template writes its unwrap name in no query', () => {
+    const value = embedRows([
+      { key: 'track', main: 'https://player.example.com/{url}', unwrap: 'url' },
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+    ])
+
+    const throwing = () => defineEmbedUrls(value)
+
+    expect(throwing).toThrow()
   })
 })

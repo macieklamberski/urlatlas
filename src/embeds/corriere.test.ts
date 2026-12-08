@@ -37,8 +37,9 @@ const embedCases: Array<EmbedCase> = [
     'video',
     {
       player: 'player_tv_video_iFrame.shtml',
-      feedOrigin: 'http://static2.video.corriereobjects.it',
+      host: 'static2.video.corriereobjects.it',
       id: '184654',
+      scheme: 'http',
     },
   ],
 ]

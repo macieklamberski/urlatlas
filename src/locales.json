@@ -1,0 +1,5 @@
+{
+  "errors": {
+    "unwrapNameUnwritten": "The {{key}} row unwraps {{name}}, which the template {{template}} writes in no query"
+  }
+}

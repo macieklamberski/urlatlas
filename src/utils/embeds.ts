@@ -1,22 +1,27 @@
+import { isString, omit, parseUrl, t } from 'trousse'
 import {
   defineTable,
+  type UrlBuildOptions,
   type UrlMainOptions,
+  type UrlReadOptions,
   type UrlRow,
   type UrlTableOptions,
+  type UrlValues,
   type UrlWriteOptions,
 } from 'urlmason'
+import locales from '../locales.json' with { type: 'json' }
 import type { EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
 import type { ExactRow } from './rows.js'
 
-// One table of a provider's embed URLs. A row's `page` names the page of the item its player
+// The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
 // its row only when no player template reads the URL, so a page never outranks a row's own
 // spellings, and rows that share a page build the first main URL their values fill. A row's
 // `profile` names the profile of the author its item links, which `readProfileUrl` reads and
 // `readUrl` never does: a profile plays nothing.
-export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends EmbedUrlRow>(
-  rows: Array<ExactRow<Row, EmbedUrlRow>>,
-  options: UrlTableOptions = {},
+const defineItemUrls = <const Row extends EmbedUrlRow>(
+  rows: Array<Row>,
+  options: UrlTableOptions,
 ): EmbedUrlTable<Row['key'], Row> => {
   const pageRows = rows.flatMap((row) => {
     return row.page ? [{ key: row.key, main: row.page }] : []
@@ -95,6 +100,181 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
   }
 
   return { ...table, readUrl, getMainUrl, getPageUrl, readProfileUrl: profiles.readUrl }
+}
+
+const queryListRegex = /\{[?&]([^}]+)\}/g
+
+// The names a template writes in its query.
+const getQueryNames = (template: string): Array<string> => {
+  return [...template.matchAll(queryListRegex)].flatMap((match) => match[1].split(','))
+}
+
+// One table of a provider's embed URLs. A row with `unwrap` names its item by the item's own URL
+// in that query parameter: a read takes the value whole and reads it through the other rows, so
+// each escape in the item's URL reads as it reads bare. A wrapper row listed first among its key's
+// rows builds the key's main URL around the item's, and one listed after them only reads.
+export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends EmbedUrlRow>(
+  rows: Array<ExactRow<Row, EmbedUrlRow>>,
+  options: UrlTableOptions = {},
+): EmbedUrlTable<Row['key'], Row> => {
+  const itemRows: Array<Row> = []
+  const wrapperRows: Array<Row> = []
+
+  for (const row of rows) {
+    if (!row.unwrap) {
+      itemRows.push(row)
+      continue
+    }
+
+    for (const template of [row.main, ...(row.aliases ?? [])]) {
+      if (!getQueryNames(template).includes(row.unwrap)) {
+        throw new Error(
+          t(locales.errors.unwrapNameUnwritten, { key: row.key, name: row.unwrap, template }),
+        )
+      }
+    }
+
+    wrapperRows.push(row)
+  }
+
+  const table = defineItemUrls<Row>(itemRows, options)
+
+  if (wrapperRows.length === 0) {
+    return table
+  }
+
+  const wrappers = defineTable<Row>(wrapperRows, options)
+
+  // The wrapper row that builds a key's main URL, when it is the key's first row.
+  const getBuildingWrapper = (key: string): Row | undefined => {
+    const row = rows.find((candidate) => candidate.key === key)
+
+    if (!row?.unwrap) {
+      return
+    }
+
+    return row
+  }
+
+  // The values of a key's item URL, without the names its building wrapper writes.
+  const getItemValues = (key: string, values: UrlValues | undefined): UrlValues | undefined => {
+    const wrapper = getBuildingWrapper(key)
+
+    if (!wrapper) {
+      return values
+    }
+
+    return omit(values ?? {}, getQueryNames(wrapper.main))
+  }
+
+  // The item's URL a wrapper holds, when the item's rows read it.
+  const unwrapUrl = (url: string, readOptions?: UrlReadOptions) => {
+    const wrapper = wrappers.readUrl(url, readOptions)
+    const name = wrapper?.row.unwrap
+    const wrapperValues: UrlValues = wrapper?.values ?? {}
+    const itemUrl = name ? wrapperValues[name] : undefined
+    const read = isString(itemUrl) ? table.readUrl(itemUrl, readOptions) : undefined
+
+    if (!wrapper || !name || !isString(itemUrl) || !read) {
+      return
+    }
+
+    return { wrapper, wrapperValues, name, itemUrl, read }
+  }
+
+  // A read inside a wrapper, with the wrapper's own values beside the item's.
+  const readNestedUrl = (url: string, readOptions?: UrlReadOptions) => {
+    const unwrapped = unwrapUrl(url, readOptions)
+
+    if (!unwrapped) {
+      return
+    }
+
+    const { wrapper, wrapperValues, name, read } = unwrapped
+
+    return {
+      ...read,
+      values: { ...omit(wrapperValues, [name]), ...read.values },
+      rawValues: { ...omit(wrapper.rawValues ?? {}, [name]), ...read.rawValues },
+      isLenientMatch: wrapper.isLenientMatch || read.isLenientMatch,
+    }
+  }
+
+  const readUrl: typeof table.readUrl = (url, readOptions) => {
+    return readNestedUrl(url, readOptions) ?? table.readUrl(url, readOptions)
+  }
+
+  const wrapUrl = (
+    key: Row['key'],
+    values: UrlValues | undefined,
+    itemUrl: string,
+    buildOptions?: UrlBuildOptions<Row>,
+  ): string | undefined => {
+    const wrapper = getBuildingWrapper(key)
+
+    if (!wrapper?.unwrap) {
+      return itemUrl
+    }
+
+    return wrappers.buildUrl(
+      key,
+      { ...values, [wrapper.unwrap]: itemUrl },
+      {
+        encoding: buildOptions?.encoding,
+        rawValues: buildOptions?.rawValues,
+        select: (row) => row.main === wrapper.main,
+      },
+    )
+  }
+
+  const buildUrl: typeof table.buildUrl = (key, values, buildOptions) => {
+    const itemUrl = table.buildUrl(key, getItemValues(key, values), buildOptions)
+
+    if (!itemUrl) {
+      return
+    }
+
+    return wrapUrl(key, values, itemUrl, buildOptions)
+  }
+
+  const buildUrls: typeof table.buildUrls = (key, values, buildOptions) => {
+    return table.buildUrls(key, getItemValues(key, values), buildOptions).flatMap((itemUrl) => {
+      return wrapUrl(key, values, itemUrl, buildOptions) ?? []
+    })
+  }
+
+  // A read inside a wrapper, or of a key a wrapper builds, builds its main URL from the values it
+  // took, so a query of the item's URL that no row reads stays out of the main URL.
+  const getMainUrl = (url: string, mainOptions: UrlMainOptions = {}): string | undefined => {
+    const nestedRead = readNestedUrl(url, mainOptions)
+    const read = nestedRead ?? table.readUrl(url, mainOptions)
+
+    if (!read || (!nestedRead && !getBuildingWrapper(read.key))) {
+      return table.getMainUrl(url, mainOptions)
+    }
+
+    const mainUrl = buildUrl(read.key, read.values, {
+      encoding: mainOptions.encoding,
+      rawValues: read.rawValues,
+      select: (row) => row.main === read.row.main,
+    })
+
+    // The player's own fragment, as a start time, stays on the main URL wherever the table keeps
+    // one.
+    const fragment = nestedRead && options.isFragmentKept !== false ? parseUrl(url)?.hash : ''
+
+    return mainUrl && fragment && !mainUrl.includes('#') ? `${mainUrl}${fragment}` : mainUrl
+  }
+
+  const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
+    return table.getPageUrl(unwrapUrl(url, pageOptions)?.itemUrl ?? url, pageOptions)
+  }
+
+  const isOwnHost = (url: string): boolean => {
+    return table.isOwnHost(url) || wrappers.isOwnHost(url)
+  }
+
+  return { ...table, rows, readUrl, buildUrl, buildUrls, getMainUrl, getPageUrl, isOwnHost }
 }
 
 // A table with some of its methods replaced by the provider's own, for a read or a rewrite no row

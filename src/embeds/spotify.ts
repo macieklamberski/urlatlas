@@ -11,8 +11,8 @@ const checks = { id: itemIdRegex, language: isLocale }
 // item's page names the same item, and its `intl-{language}` spelling answers 302 to it. The
 // podcast player's `embed-podcast` route and a show's or an episode's `/video` player play the same
 // item. A playlist under its owner answers 301 to the playlist. The `uri` parameter names the item
-// as a Spotify URI or as its page, on the player route and on the retired `embed.spotify.com`,
-// whose owner spelling answers 404 today.
+// as a Spotify URI, on the player route and on the retired `embed.spotify.com`, whose owner
+// spelling answers 404 today.
 const embeds = embedRows([
   {
     key: 'track',
@@ -23,7 +23,6 @@ const embeds = embedRows([
       'https://open.spotify.com/track/{id}{?t}',
       'https://open.spotify.com/Track/{id}{?t}',
       'https://open.spotify.com/embed?uri=spotify:track:{id}',
-      'https://open.spotify.com/embed?uri=https://open.spotify.com/track/{id}',
       'https://embed.spotify.com/?uri=spotify:track:{id}',
     ],
     page: 'https://open.spotify.com/track/{id}',
@@ -36,7 +35,6 @@ const embeds = embedRows([
       'https://open.spotify.com/intl-{language}/album/{id}{?t}',
       'https://open.spotify.com/album/{id}{?t}',
       'https://open.spotify.com/embed?uri=spotify:album:{id}',
-      'https://open.spotify.com/embed?uri=https://open.spotify.com/album/{id}',
       'https://embed.spotify.com/?uri=spotify:album:{id}',
     ],
     page: 'https://open.spotify.com/album/{id}',
@@ -51,7 +49,6 @@ const embeds = embedRows([
       'https://open.spotify.com/embed/user/{user}/playlist/{id}{?t}',
       'https://open.spotify.com/user/{user}/playlist/{id}{?t}',
       'https://open.spotify.com/embed?uri=spotify:playlist:{id}',
-      'https://open.spotify.com/embed?uri=https://open.spotify.com/playlist/{id}',
       'https://embed.spotify.com/?uri=spotify:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:user:{user}:playlist:{id}',
     ],
@@ -65,7 +62,6 @@ const embeds = embedRows([
       'https://open.spotify.com/intl-{language}/artist/{id}{?t}',
       'https://open.spotify.com/artist/{id}{?t}',
       'https://open.spotify.com/embed?uri=spotify:artist:{id}',
-      'https://open.spotify.com/embed?uri=https://open.spotify.com/artist/{id}',
       'https://embed.spotify.com/?uri=spotify:artist:{id}',
     ],
     page: 'https://open.spotify.com/artist/{id}',
@@ -79,7 +75,6 @@ const embeds = embedRows([
       'https://open.spotify.com/show/{id}{?t}',
       'https://open.spotify.com/embed/show/{id}/video{?t}',
       'https://open.spotify.com/embed?uri=spotify:show:{id}',
-      'https://open.spotify.com/embed?uri=https://open.spotify.com/show/{id}',
       'https://embed.spotify.com/?uri=spotify:show:{id}',
     ],
     page: 'https://open.spotify.com/show/{id}',
@@ -93,11 +88,12 @@ const embeds = embedRows([
       'https://open.spotify.com/episode/{id}{?t}',
       'https://open.spotify.com/embed/episode/{id}/video{?t}',
       'https://open.spotify.com/embed?uri=spotify:episode:{id}',
-      'https://open.spotify.com/embed?uri=https://open.spotify.com/episode/{id}',
       'https://embed.spotify.com/?uri=spotify:episode:{id}',
     ],
     page: 'https://open.spotify.com/episode/{id}',
   },
+  // The player's `uri` also holds the item's page URL, of any kind of item.
+  { key: 'track', main: 'https://open.spotify.com/embed{?uri}', unwrap: 'uri' },
 ])
 
 const embedOptions = {

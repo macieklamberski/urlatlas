@@ -44,14 +44,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.arte.tv/player/v3/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv1%2Fconfig%2Ffr%2F025816-000-A%3Fautostart%3D0%26lifeCycle%3D1&lang=fr_FR&mute=0',
     'program',
-    {
-      playerVersion: 'v3',
-      extension: 'php',
-      version: 'v1',
-      language: 'fr',
-      id: '025816-000-A',
-      configQuery: 'autostart=0&lifeCycle=1',
-    },
+    { playerVersion: 'v3', extension: 'php', version: 'v1', language: 'fr', id: '025816-000-A' },
   ],
   [
     'https://www.arte.tv/player/index.html?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fconfig%2Ffr%2F090637-075-A&lang=fr',
