@@ -66,8 +66,8 @@ const embeds = embedRows([
     main: 'https://api.soundcloud.com/tracks/{trackId}{?secret_token}',
     aliases: [
       'https://api-v2.soundcloud.com/tracks/{trackId}{?secret_token}',
-      'https://api.soundcloud.com/tracks/soundcloud:tracks:{trackId}',
-      'https://api-v2.soundcloud.com/tracks/soundcloud:tracks:{trackId}',
+      'https://api.soundcloud.com/tracks/soundcloud:tracks:{trackId}{?secret_token}',
+      'https://api-v2.soundcloud.com/tracks/soundcloud:tracks:{trackId}{?secret_token}',
     ],
   },
   {
@@ -81,8 +81,8 @@ const embeds = embedRows([
     main: 'https://api.soundcloud.com/playlists/{playlistId}{?secret_token}',
     aliases: [
       'https://api-v2.soundcloud.com/playlists/{playlistId}{?secret_token}',
-      'https://api.soundcloud.com/playlists/soundcloud:playlists:{playlistId}',
-      'https://api-v2.soundcloud.com/playlists/soundcloud:playlists:{playlistId}',
+      'https://api.soundcloud.com/playlists/soundcloud:playlists:{playlistId}{?secret_token}',
+      'https://api-v2.soundcloud.com/playlists/soundcloud:playlists:{playlistId}{?secret_token}',
       'https://api.soundcloud.com/{playlists}/{playlistId}{?secret_token}',
       'https://api-v2.soundcloud.com/{playlists}/{playlistId}{?secret_token}',
     ],
