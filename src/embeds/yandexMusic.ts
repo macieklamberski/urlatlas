@@ -2,9 +2,9 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// The player serves on each country host, as `.by` and `.com`, and `music.yandex.ua` no
-// longer resolves: a retired host reads as the player it named, and the main URL writes the one
-// that plays.
+// The player and the pages serve on each country host, as `.by`, `.com`, `.kg`, `.kz` and `.uz`,
+// and `music.yandex.ua` no longer resolves: a retired host reads as the player it named, and the
+// main URL writes the one that plays.
 const embedHosts = { exact: [/^music\.yandex\.[a-z]+$/] }
 
 // A track is a number, so `#track/:221094` names no track.
@@ -14,7 +14,8 @@ const checks = { track: digitsRegex }
 // album, a track, an album, or a user's playlist. The old share dialog wrote the route in the
 // fragment, with color and layout segments behind it, and the player still reads it there. The
 // retired Flash player named a track in its path, and the page of an item names the same item. A
-// track's or an album's author is its artist, on `/artist/{id}`.
+// track's or an album's author is its artist, on `/artist/{id}` on any of the hosts, and a tab of
+// the artist, as `/artist/{id}/tracks`, names the same artist.
 const embeds = embedRows([
   {
     key: 'track',
@@ -31,7 +32,7 @@ const embeds = embedRows([
       '{scheme}://{host}/album/{album}/track/{track}',
     ],
     page: 'https://music.yandex.ru/album/{album}/track/{track}',
-    profile: 'https://music.yandex.ru/artist/{artist}',
+    profile: 'https://{host}/artist/{artist}{/tail*}',
   },
   {
     key: 'track',
@@ -43,7 +44,7 @@ const embeds = embedRows([
       '{scheme}://{host}/track/{track}',
     ],
     page: 'https://music.yandex.ru/track/{track}',
-    profile: 'https://music.yandex.ru/artist/{artist}',
+    profile: 'https://{host}/artist/{artist}{/tail*}',
   },
   {
     key: 'album',
@@ -56,7 +57,7 @@ const embeds = embedRows([
       '{scheme}://{host}/album/{album}',
     ],
     page: 'https://music.yandex.ru/album/{album}',
-    profile: 'https://music.yandex.ru/artist/{artist}',
+    profile: 'https://{host}/artist/{artist}{/tail*}',
   },
   {
     key: 'playlist',
