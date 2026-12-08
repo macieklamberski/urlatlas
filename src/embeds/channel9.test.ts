@@ -103,6 +103,13 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
+  // A show's player URL with no episode reads as an episode named `player`, which Learn answers
+  // with 404. A route word is no value a check refuses, so the read stays shallow.
+  [
+    'https://channel9.msdn.com/Shows/Azure-Friday/player',
+    'episode',
+    { show: 'Azure-Friday', episode: 'player' },
+  ],
   [
     'https://channel9.msdn.com/Shows/Azure-Friday/Introducing-Azure-Analysis-Services/player',
     'episode',
@@ -238,10 +245,5 @@ describe('channel9', () => {
     expect(channel9.buildUrl('session', values)).toBe(
       'https://learn-video.azurefd.net/vod/player?ev=net-fringe-net-fringe-2016&session=net-fringe-2016',
     )
-  })
-
-  it.todo('should return undefined for a show embed that names no episode', () => {
-    // `channel9.msdn.com/Shows/Azure-Friday/player` reads as the episode page of an episode named
-    // `player`, and its main URL plays nothing.
   })
 })
