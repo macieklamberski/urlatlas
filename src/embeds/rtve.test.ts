@@ -64,7 +64,13 @@ const embedCases: Array<EmbedCase> = [
   [
     flvPlayerUrl,
     'audio',
-    { scheme: 'http', host: 'www.rtve.es', id: '383526', title: 'Mediterraneo' },
+    {
+      scheme: 'http',
+      host: 'www.rtve.es',
+      id: '383526',
+      title: 'Mediterraneo',
+      config: 'http://www.rtve.es/swf/data/rtve_config_audio_embed.xml',
+    },
   ],
 ]
 
