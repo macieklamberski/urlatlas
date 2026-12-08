@@ -23,11 +23,11 @@ const checks = { id: digitsRegex }
 const embeds = urlRows([
   {
     key: 'form',
-    main: 'https://form.jotform.com/{id}',
+    main: 'https://form.jotform.com/{id}{?query*}',
     aliases: [
-      '{scheme}://{host}/{id}',
-      '{scheme}://{host}/form/{id}',
-      '{scheme}://{host}/jsform/{id}',
+      '{scheme}://{host}/{id}{?query*}',
+      '{scheme}://{host}/form/{id}{?query*}',
+      '{scheme}://{host}/jsform/{id}{?query*}',
     ],
   },
 ])

@@ -6,7 +6,7 @@ import { embedRows } from '../utils/rows.js'
 const embeds = embedRows([
   {
     key: 'image',
-    main: 'https://embed.gettyimages.com/embed/{id}',
+    main: 'https://embed.gettyimages.com/embed/{id}{?query*}',
     page: 'https://www.gettyimages.com/detail/{id}',
   },
 ])

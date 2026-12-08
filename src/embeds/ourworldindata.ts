@@ -10,8 +10,8 @@ const checks = { slug: dotlessRegex }
 // lowercase only, `/GRAPHER/` with 404, a trailing slash and www with 301. An explorer the site
 // moved to a chart answers 301 or 302 to a chart slug it picks, so the explorer row keeps its own.
 const embeds = embedRows([
-  { key: 'chart', main: 'https://ourworldindata.org/grapher/{slug}' },
-  { key: 'explorer', main: 'https://ourworldindata.org/explorers/{slug}' },
+  { key: 'chart', main: 'https://ourworldindata.org/grapher/{slug}{?query*}' },
+  { key: 'explorer', main: 'https://ourworldindata.org/explorers/{slug}{?query*}' },
 ])
 
 // A chart and an explorer pick their view from the whole query, and an explorer names its own

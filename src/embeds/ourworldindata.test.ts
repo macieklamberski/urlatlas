@@ -7,7 +7,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://ourworldindata.org/grapher/fertilizer-use-per-hectare-of-cropland?tab=map',
     'chart',
-    { slug: 'fertilizer-use-per-hectare-of-cropland' },
+    { slug: 'fertilizer-use-per-hectare-of-cropland', query: { tab: 'map' } },
   ],
   ['https://ourworldindata.org/grapher/CO2-by-source', 'chart', { slug: 'CO2-by-source' }],
   [
