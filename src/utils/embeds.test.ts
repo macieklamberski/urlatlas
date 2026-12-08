@@ -211,6 +211,26 @@ describe('defineEmbedUrls with wrapper rows', () => {
     expect(table.getMainUrl(value)).toBe(expected)
   })
 
+  it('should keep the fragment of a wrapper on the main URL', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice/song#t=30'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song#t=30'
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should drop the fragment of a wrapper on a table that keeps no fragment', () => {
+    const value = 'https://player.example.com/?url=https%3A//example.com/alice/song#t=30'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song'
+    const fragmentless = defineEmbedUrls(rows, {
+      hosts: { exact: ['example.com', 'www.example.com'] },
+      checks: { user: wordOrHyphenRegex },
+      isQueryKept: false,
+      isFragmentKept: false,
+    })
+
+    expect(fragmentless.getMainUrl(value)).toBe(expected)
+  })
+
   it('should build a key whose first row is a wrapper inside that wrapper', () => {
     const value = {
       user: 'alice',

@@ -1,4 +1,4 @@
-import { isString, omit, t } from 'trousse'
+import { isString, omit, parseUrl, t } from 'trousse'
 import {
   defineTable,
   type UrlBuildOptions,
@@ -253,11 +253,17 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
       return table.getMainUrl(url, mainOptions)
     }
 
-    return buildUrl(read.key, read.values, {
+    const mainUrl = buildUrl(read.key, read.values, {
       encoding: mainOptions.encoding,
       rawValues: read.rawValues,
       select: (row) => row.main === read.row.main,
     })
+
+    // The player's own fragment, as a start time, stays on the main URL wherever the table keeps
+    // one.
+    const fragment = nestedRead && options.isFragmentKept !== false ? parseUrl(url)?.hash : ''
+
+    return mainUrl && fragment && !mainUrl.includes('#') ? `${mainUrl}${fragment}` : mainUrl
   }
 
   const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
