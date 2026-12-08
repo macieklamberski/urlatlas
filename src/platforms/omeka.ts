@@ -127,9 +127,11 @@ const table = defineFeedUrls('omeka', feeds, {
 const unfilteredParams = ['page', 'submit_search', 'output', 'sort_dir', 'sort_field']
 
 const isFilteringQuery = (names: Iterable<string>): boolean => {
-  return [...names].some((name) => {
-    return !isAnyOf(name, unfilteredParams)
+  const isUnfiltered = [...names].every((name) => {
+    return isAnyOf(name, unfilteredParams)
   })
+
+  return !isUnfiltered
 }
 
 const isFilteredBrowse = (url: string): boolean => {
