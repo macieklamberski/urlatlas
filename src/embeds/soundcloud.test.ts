@@ -368,6 +368,21 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const privateEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94Qjk1b3m',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy&secret_token=s-vd94Qjk1b3m',
+  ],
+  [
+    'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy?secret_token=s-vd94Qjk1b3m',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy&secret_token=s-vd94Qjk1b3m',
+  ],
+  [
+    'https://soundcloud.com/forss/sets/soulhack?secret_token=s-AbC12',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/sets/soulhack&secret_token=s-AbC12',
+  ],
+]
+
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://w.soundcloud.com/player?url=https://soundcloud.com/stingray-edmonton/bill-henderson-chilliwack?si=fb17def8ba41488e8b761dbbd1e33cf5&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing',
@@ -392,10 +407,21 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/likes&color=%23ff5500',
     'https://soundcloud.com/forss',
   ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood',
+    'https://soundcloud.com/forss/flickermood',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/sets/soulhack',
+    'https://soundcloud.com/forss/sets/soulhack',
+  ],
 ]
 
 const pagelessEmbedValues: Array<string> = [
   'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/183',
+  'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy%3Fsecret_token%3Ds-vd94Qjk1b3m',
+  'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94Qjk1b3m',
+  'https://soundcloud.com/vision-music-promotions/sets/lettie-featuring-dave-barbarossa-crossroads-ep/s-EDW2b',
 ]
 
 describe('soundcloud', () => {
@@ -410,6 +436,13 @@ describe('soundcloud', () => {
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(soundcloud, [value, expected], false)
   })
+
+  it.each(privateEmbedMainUrlCases)(
+    'should keep the token of %s in its main URL',
+    (value, expected) => {
+      expectMainUrl(soundcloud, [value, expected], false)
+    },
+  )
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(soundcloud.getPageUrl(value)).toBe(expected)

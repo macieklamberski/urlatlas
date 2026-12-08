@@ -89,10 +89,26 @@ const embeds = embedRows([
   },
   {
     key: 'playlist',
-    main: 'https://soundcloud.com/{username}/sets/{set}{?secret_token}',
+    main: 'https://soundcloud.com/{username}/sets/{set}?secret_token={secret_token}',
     aliases: [
       '{scheme}://{host}/{username}/sets/{set}/{secret_token}',
-      '{scheme}://{host}/{username}/sets/{set}{?secret_token}',
+      '{scheme}://{host}/{username}/sets/{set}?secret_token={secret_token}',
+    ],
+  },
+  {
+    key: 'playlist',
+    main: 'https://soundcloud.com/{username}/sets/{set}',
+    aliases: ['{scheme}://{host}/{username}/sets/{set}'],
+    page: 'https://soundcloud.com/{username}/sets/{set}',
+  },
+  // Above the user row: once its tab check refuses a track, only templates of the same shape read,
+  // and a token in the query is another shape.
+  {
+    key: 'track',
+    main: 'https://soundcloud.com/{username}/{track}?secret_token={secret_token}',
+    aliases: [
+      '{scheme}://{host}/{username}/{track}/{secret_token}',
+      '{scheme}://{host}/{username}/{track}?secret_token={secret_token}',
     ],
   },
   {
@@ -103,11 +119,9 @@ const embeds = embedRows([
   },
   {
     key: 'track',
-    main: 'https://soundcloud.com/{username}/{track}{?secret_token}',
-    aliases: [
-      '{scheme}://{host}/{username}/{track}/{secret_token}',
-      '{scheme}://{host}/{username}/{track}{?secret_token}',
-    ],
+    main: 'https://soundcloud.com/{username}/{track}',
+    aliases: ['{scheme}://{host}/{username}/{track}'],
+    page: 'https://soundcloud.com/{username}/{track}',
   },
   {
     key: 'share',

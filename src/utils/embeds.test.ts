@@ -221,6 +221,23 @@ describe('defineEmbedUrls with wrapper rows', () => {
     expect(table.readUrl(value)).toMatchObject(expected)
   })
 
+  it('should build the main URL of an item row that needs a name its wrapper writes', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://player.example.com/{?url,token}', unwrap: 'url' },
+      {
+        key: 'track',
+        main: 'https://example.com/{user}/{track}?token={token}',
+        aliases: ['{scheme}://{host}/{user}/{track}/{token}'],
+      },
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+    ])
+    const tokened = defineEmbedUrls(rows, { hosts: { exact: ['example.com'] }, isQueryKept: false })
+    const value = 'https://example.com/alice/song/s-1'
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song&token=s-1'
+
+    expect(tokened.getMainUrl(value)).toBe(expected)
+  })
+
   it('should read through a later wrapper of the same template whose item reads', () => {
     const rows = embedRows([
       { key: 'track', main: 'https://player.example.com/{?url,src}', unwrap: 'url' },
