@@ -1,7 +1,5 @@
-import type { UrlMainOptions, UrlReadOptions } from 'urlmason'
-import { defineEmbedUrls } from '../utils/embeds.js'
+import { defineNestedEmbedUrls } from '../utils/embeds.js'
 import { embedRows, urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www.
@@ -39,6 +37,10 @@ const embeds = embedRows([
   },
 ])
 
+// The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with whatever query that
+// page carries, so it reads as that page.
+const wrappers = urlRows([{ key: 'legacy', main: 'https://{host}/embed{?url}' }])
+
 const embedOptions = {
   hosts: pageHosts,
   checks,
@@ -46,42 +48,9 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true },
 }
 
-// The legacy embed, `www.figma.com/embed`, plays the page URL in `url=`, with whatever query that
-// page carries, so it reads as that page.
-const legacyEmbeds = urlRows([{ key: 'legacy', main: 'https://{host}/embed{?url}' }])
-
-const legacyOptions = {
-  hosts: pageHosts,
-  isQueryKept: false,
-  lenient: { ampersandEntity: true, hostWww: true },
-}
-
-const embedTable = defineEmbedUrls(embeds, embedOptions)
-const legacyTable = defineTable(legacyEmbeds, legacyOptions)
-
-const unwrapLegacyUrl = (url: string): string => {
-  return legacyTable.readUrl(url)?.values.url ?? url
-}
-
-// A legacy link written loosely, as with `&amp;`, keeps that mark on the page URL's read.
-const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
-  const legacy = legacyTable.readUrl(url)
-  const read = embedTable.readUrl(legacy?.values.url ?? url, options)
-
-  return read && legacy?.isLenientMatch ? { ...read, isLenientMatch: true } : read
-}
-
-const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
-  return embedTable.getMainUrl(unwrapLegacyUrl(url), options)
-}
-
-const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefined => {
-  return embedTable.getPageUrl(unwrapLegacyUrl(url), options)
-}
-
-export const figma = {
-  ...embedTable,
-  readUrl: readEmbedUrl,
-  getMainUrl: getMainEmbedUrl,
-  getPageUrl: getEmbedPageUrl,
-}
+export const figma = defineNestedEmbedUrls({
+  param: 'url',
+  wrappers,
+  embeds,
+  options: embedOptions,
+})
