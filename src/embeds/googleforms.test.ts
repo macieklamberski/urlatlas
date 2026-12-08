@@ -12,12 +12,27 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?usp=sharing&ouid=104067553983310287128',
     'form',
-    { id: '1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q' },
+    {
+      id: '1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q',
+      query: { usp: 'sharing', ouid: '104067553983310287128' },
+    },
+  ],
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?usp=pp_url&entry.553414390=SMA+Negeri+1&hl=en',
+    'form',
+    {
+      id: '1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg',
+      query: { usp: 'pp_url', 'entry.553414390': 'SMA Negeri 1', hl: 'en' },
+    },
   ],
   [
     'https://docs.google.com/forms/u/0/d/e/1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA/viewform?embedded=true',
     'form',
-    { account: '0', id: '1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA' },
+    {
+      account: '0',
+      id: '1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA',
+      embedded: 'true',
+    },
   ],
   [
     'https://docs.google.com/a/ncps-k12.org/forms/d/e/1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ/viewform?embedded=true',
@@ -25,6 +40,7 @@ const embedCases: Array<EmbedCase> = [
     {
       workspace: 'ncps-k12.org',
       id: '1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ',
+      embedded: 'true',
     },
   ],
   [
@@ -67,7 +83,15 @@ const refusedEmbedValues: Array<string> = [
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?usp=sharing&ouid=104067553983310287128',
-    'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?embedded=true',
+    'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?embedded=true&usp=sharing&ouid=104067553983310287128',
+  ],
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?usp=pp_url&entry.553414390=SMA+Negeri+1&hl=en',
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true&usp=pp_url&entry.553414390=SMA%20Negeri%201&hl=en',
+  ],
+  [
+    'https://docs.google.com/forms/u/0/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true&entry.553414390=SMA+Negeri+1',
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true&entry.553414390=SMA%20Negeri%201',
   ],
   [
     'https://docs.google.com/forms/u/0/d/e/1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA/viewform?embedded=true',
@@ -79,7 +103,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'http://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
-    'https://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true',
+    'https://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
   ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
 ]
@@ -92,6 +116,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://docs.google.com/forms/d/10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0/viewform?embedded=true',
     'https://docs.google.com/forms/d/10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0/viewform',
+  ],
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true&entry.553414390=SMA+Negeri+1',
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?entry.553414390=SMA%20Negeri%201',
   ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
 ]
@@ -111,11 +139,5 @@ describe('googleforms', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(googleforms.getPageUrl(value)).toBe(expected)
-  })
-
-  it.todo('should keep the prefilled answers on the main URL', () => {
-    // A form reads every `entry.{question}` pair as a prefilled answer, under any question id.
-    // Expected: `viewform?usp=pp_url&entry.553414390=SMA+Negeri+1` writes the pair behind
-    // `embedded=true`, once a row can name a parameter family by its prefix.
   })
 })

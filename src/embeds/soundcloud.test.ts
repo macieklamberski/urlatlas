@@ -31,6 +31,11 @@ const embedCases: Array<EmbedCase> = [
     { apiOrigin: 'https://api.soundcloud.com', trackId: '293' },
   ],
   [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2313626475&color=%23ff5500',
+    'playlist',
+    { apiOrigin: 'https://api.soundcloud.com', playlistId: '2313626475' },
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%3Atracks%3A293',
     'track',
     { apiOrigin: 'https://api.soundcloud.com', trackId: '293' },
@@ -197,6 +202,17 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   [
+    'https://soundcloud.com/vision-music-promotions/sets/lettie-featuring-dave-barbarossa-crossroads-ep/s-EDW2b',
+    'playlist',
+    {
+      host: 'soundcloud.com',
+      username: 'vision-music-promotions',
+      set: 'lettie-featuring-dave-barbarossa-crossroads-ep',
+      secret_token: 's-EDW2b',
+      scheme: 'https',
+    },
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss',
     'user',
     { username: 'forss' },
@@ -290,6 +306,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/293',
   ],
   [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2313626475&color=%23ff5500',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/2313626475',
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%253Atracks%253A293',
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/293',
   ],
@@ -340,6 +360,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94Qjk1b3m',
     'https://w.soundcloud.com/player/?url=https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy&secret_token=s-vd94Qjk1b3m',
+  ],
+  [
+    'https://soundcloud.com/vision-music-promotions/sets/lettie-featuring-dave-barbarossa-crossroads-ep/s-EDW2b',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/vision-music-promotions/sets/lettie-featuring-dave-barbarossa-crossroads-ep&secret_token=s-EDW2b',
   ],
   [
     'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Ferwtenpeller%2Fwar-of-the-worlds',

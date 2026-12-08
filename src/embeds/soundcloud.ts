@@ -61,14 +61,14 @@ const startFragment = '%23t={t}{&start_track}'
 
 // The widget on w.soundcloud.com is the player: the site answers `x-frame-options: SAMEORIGIN`,
 // so a framed page shows nothing. The widget plays a reference on `api-v2`, over http, or spelled
-// as the URN `soundcloud:tracks:{id}`, its colons escaped or not, as it plays the plain one.
-// player.soundcloud.com served the Flash player under the same `url=` and has no DNS record, and
-// old posts still carry it. A page on www or m plays as the page on the apex, and a private
-// track's token in the page's path is the widget's `secret_token`. The widget answers 404 for a
-// page URL with a trailing slash, so the main URL writes none. A share link on on.soundcloud.com
-// redirects to the page it names, and the widget plays it as its `url=`. A tab of a user's profile,
-// as `/likes`, plays nothing in the widget, and the profile's player plays, so a tab reads as the
-// user above the track row that would read it as a track.
+// as the URN `soundcloud:tracks:{id}` or `soundcloud:playlists:{id}`, its colons escaped or not,
+// as it plays the plain one. player.soundcloud.com served the Flash player under the same `url=`
+// and has no DNS record, and old posts still carry it. A page on www or m plays as the page on the
+// apex, and a private track's or set's token in the page's path is the widget's `secret_token`.
+// The widget answers 404 for a page URL with a trailing slash, so the main URL writes none. A
+// share link on on.soundcloud.com redirects to the page it names, and the widget plays it as its
+// `url=`. A tab of a user's profile, as `/likes`, plays nothing in the widget, and the profile's
+// player plays, so a tab reads as the user above the track row that would read it as a track.
 const embeds = urlRows([
   {
     key: 'track',
@@ -87,6 +87,8 @@ const embeds = urlRows([
     main: `https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/{playlistId}${widgetQuery}`,
     aliases: [
       `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/soundcloud:playlists:{playlistId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/soundcloud%253Aplaylists%253A{playlistId}${widgetQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
       `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/{playlistId}${nestedQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${nestedQuery}`,
@@ -113,6 +115,7 @@ const embeds = urlRows([
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${nestedQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/sets/{set}${nestedQuery}`,
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${shareQuery}`,
+      '{scheme}://{host}/{username}/sets/{set}/{secret_token}',
       '{scheme}://{host}/{username}/sets/{set}',
     ],
   },
