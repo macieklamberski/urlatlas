@@ -3,11 +3,14 @@ import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A post frame writes its blog key behind `t:`, and `T:` frames another page. The bare key the
-// older frame wrote serves the same post, so the key holds no colon and the rows write the `t:`.
-// A blog's name holds none either.
+// older frame wrote serves the same post, so the rows write the `t:`. A key holds an uppercase
+// letter and a blog's name is lowercase, so a bare name reads as the name it is.
+const blogKeyRegex = /^[\w-]*[A-Z][\w-]*$/
+
+// A blog's name holds no colon.
 const colonlessRegex = /^[^:]+$/
 
-const checks = { blogKey: colonlessRegex, blog: colonlessRegex, postId: digitsRegex }
+const checks = { blogKey: blogKeyRegex, blog: colonlessRegex, postId: digitsRegex }
 
 // The post frame answers with or without its `/v2`, and `/v2/` answers 404. The frame also takes
 // the blog's name in place of its key, bare and never behind `t:`. A post page names the blog by
@@ -26,6 +29,7 @@ const embeds = embedRows([
     key: 'post',
     main: 'https://embed.tumblr.com/embed/post/{blog}/{postId}/v2',
     aliases: [
+      'https://embed.tumblr.com/embed/post/{blog}/{postId}',
       '{scheme}://www.tumblr.com/{blog}/{postId}{/tail*}',
       '{scheme}://{blog}.tumblr.com/post/{postId}{/tail*}',
     ],

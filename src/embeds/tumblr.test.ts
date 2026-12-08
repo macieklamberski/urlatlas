@@ -20,6 +20,11 @@ const embedCases: Array<EmbedCase> = [
     { blogKey: '9NYQOutKOEXi4aopdzCr9A', postId: '144854447139' },
   ],
   [
+    'https://embed.tumblr.com/embed/post/envfriendlyroofing/817007082420289536',
+    'post',
+    { blog: 'envfriendlyroofing', postId: '817007082420289536' },
+  ],
+  [
     'https://www.tumblr.com/classicprogrammerpaintings/144854447139/go-programmer-claims-he-doesnt-need-generics',
     'post',
     { scheme: 'https', blog: 'classicprogrammerpaintings', postId: '144854447139' },
@@ -38,6 +43,7 @@ const refusedEmbedValues: Array<string> = [
   'https://embed.tumblr.com/embed/post/t:AbCd/v2',
   'https://embed.tumblr.com/embed/blog/t:AbCd/144854447139',
   'https://embed.tumblr.com/share/post/t:AbCd/144854447139/v2',
+  'https://embed.tumblr.com/embed/post/t:envfriendlyroofing/817007082420289536/v2',
   'https://www.tumblr.com/classicprogrammerpaintings',
   'https://classicprogrammerpaintings.tumblr.com/tagged/144854447139',
 ]
@@ -56,6 +62,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://embed.tumblr.com/embed/post/t:9NYQOutKOEXi4aopdzCr9A/144854447139/v2',
   ],
   [
+    'https://embed.tumblr.com/embed/post/envfriendlyroofing/817007082420289536',
+    'https://embed.tumblr.com/embed/post/envfriendlyroofing/817007082420289536/v2',
+  ],
+  [
     'https://www.tumblr.com/classicprogrammerpaintings/144854447139/go-programmer-claims-he-doesnt-need-generics',
     'https://embed.tumblr.com/embed/post/classicprogrammerpaintings/144854447139/v2',
   ],
@@ -66,6 +76,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.tumblr.com/embed/post/envfriendlyroofing/817007082420289536',
+    'https://www.tumblr.com/envfriendlyroofing/817007082420289536',
+  ],
   [
     'http://classicprogrammerpaintings.tumblr.com/post/144854447139/go-programmer-claims-he-doesnt-need-generics',
     'https://www.tumblr.com/classicprogrammerpaintings/144854447139',
