@@ -128,6 +128,22 @@ describe('bbc', () => {
     expect(bbc.getPageUrl(value)).toBeUndefined()
   })
 
+  describe('a section the caller passes', () => {
+    it('should build the page of a news player under that section', () => {
+      const value = 'https://www.bbc.com/news/av-embeds/13614478/vpid/p00h8wqt'
+      const pageOptions = { values: { section: 'technology' } }
+      const expected = 'https://www.bbc.com/news/technology-13614478'
+
+      expect(bbc.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build no page for a news player without one', () => {
+      const value = 'https://www.bbc.com/news/av-embeds/13614478/vpid/p00h8wqt'
+
+      expect(bbc.getPageUrl(value)).toBeUndefined()
+    })
+  })
+
   it('should build the programmes embed of a clip', () => {
     const value = { pid: 'p017rsj2' }
     const expected = 'https://www.bbc.co.uk/programmes/p017rsj2/player'

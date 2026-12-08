@@ -24,6 +24,9 @@ const embeds = embedRows([
       '{scheme}://{host}/news/av-embeds/{articleNumber}/vpid/{pid}',
       '{scheme}://{host}/news/av/embed/{pid}/{articleNumber}',
     ],
+    // No player URL names the article's section, as `technology`, so a caller passes it. The
+    // article answers 404 under another section or none.
+    page: 'https://www.bbc.com/news/{section}-{articleNumber}',
   },
   {
     key: 'worldService',

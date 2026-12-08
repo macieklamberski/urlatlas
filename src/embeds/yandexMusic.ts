@@ -13,7 +13,8 @@ const checks = { track: digitsRegex }
 // The player answers the same shell for any route and reads it in the browser: a track in its
 // album, a track, an album, or a user's playlist. The old share dialog wrote the route in the
 // fragment, with color and layout segments behind it, and the player still reads it there. The
-// retired Flash player named a track in its path, and the page of an item names the same item.
+// retired Flash player named a track in its path, and the page of an item names the same item. A
+// track's or an album's author is its artist, on `/artist/{id}`.
 const embeds = embedRows([
   {
     key: 'track',
@@ -30,6 +31,7 @@ const embeds = embedRows([
       '{scheme}://{host}/album/{album}/track/{track}',
     ],
     page: 'https://music.yandex.ru/album/{album}/track/{track}',
+    profile: 'https://music.yandex.ru/artist/{artist}',
   },
   {
     key: 'track',
@@ -41,6 +43,7 @@ const embeds = embedRows([
       '{scheme}://{host}/track/{track}',
     ],
     page: 'https://music.yandex.ru/track/{track}',
+    profile: 'https://music.yandex.ru/artist/{artist}',
   },
   {
     key: 'album',
@@ -53,6 +56,7 @@ const embeds = embedRows([
       '{scheme}://{host}/album/{album}',
     ],
     page: 'https://music.yandex.ru/album/{album}',
+    profile: 'https://music.yandex.ru/artist/{artist}',
   },
   {
     key: 'playlist',
