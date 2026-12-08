@@ -1,5 +1,5 @@
-import { endsWithAnyOf, getQueryParam, isAnyOf, parseUrl } from 'trousse'
-import type { UrlReadOptions } from 'urlmason'
+import { endsWithAnyOf, getQueryParam, isAnyOf, isObject, parseUrl } from 'trousse'
+import type { UrlReadOptions, UrlValues } from 'urlmason'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -61,6 +61,18 @@ const feeds = feedRows([
     main: '{scheme}://{host}{/base*}/items/browse/tag/{tag}?output=atom',
     format: 'atom',
   },
+  // A browse query that filters the items builds the filtered items feed. Reads take the items
+  // rows above first and name the filtered feed from the query.
+  {
+    key: 'filtered-items',
+    main: '{scheme}://{host}{/base*}/items/browse?output=rss2{&query*}',
+    format: 'rss',
+  },
+  {
+    key: 'filtered-items',
+    main: '{scheme}://{host}{/base*}/items/browse?output=atom{&query*}',
+    format: 'atom',
+  },
   {
     key: 'item',
     main: '{scheme}://{host}{/base*}/items/show/{id}?output=atom',
@@ -114,13 +126,28 @@ const table = defineFeedUrls('omeka', feeds, {
 // `/items/browse?collection=10&output=rss2` is the filtered items feed.
 const unfilteredParams = ['page', 'submit_search', 'output', 'sort_dir', 'sort_field']
 
-const isFilteredBrowse = (url: string): boolean => {
-  const names = parseUrl(url)?.searchParams.keys() ?? []
+const isFilteringQuery = (names: Iterable<string>): boolean => {
   const isUnfiltered = [...names].every((name) => {
     return isAnyOf(name, unfilteredParams)
   })
 
   return !isUnfiltered
+}
+
+const isFilteredBrowse = (url: string): boolean => {
+  return isFilteringQuery(parseUrl(url)?.searchParams.keys() ?? [])
+}
+
+// A filtered items build names a tag or a query that filters. Without either it would write the
+// items feed under the filtered key, so it gets no values and builds nothing.
+const getFilteredValues = (values: UrlValues, key: string): UrlValues => {
+  if (key !== 'filtered-items' || values.tag) {
+    return values
+  }
+
+  const query = isObject(values.query) ? Object.keys(values.query) : []
+
+  return isFilteringQuery(query) ? values : {}
 }
 
 const formReservedRegex = /[!'()*~]/g
@@ -178,7 +205,11 @@ const getFeedHint: typeof table.getFeedHint = (url, options) => {
 
 export const omeka = definePlatform({
   hosts,
-  feeds: { ...withFeedBuildHooks(table, { url: respellBrowseUrl }), readUrl, getFeedHint },
+  feeds: {
+    ...withFeedBuildHooks(table, { values: getFilteredValues, url: respellBrowseUrl }),
+    readUrl,
+    getFeedHint,
+  },
   pages: definePageUrls(pages, {
     hosts,
     checks,

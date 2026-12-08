@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -456,6 +456,55 @@ describe('omeka', () => {
       expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'atom' })).toBe(
         expected,
       )
+    })
+
+    it('should build the filtered items feed of a browse query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.omeka.net',
+        query: { tags: 'art,design', search: 'old maps' },
+      }
+      const expected: FeedEntry = {
+        uri: 'https://alice.omeka.net/items/browse?tags=art%2Cdesign&search=old+maps&output=rss2',
+        hint: { key: 'omeka:filtered-items', format: 'rss' },
+      }
+
+      expect(omeka.feeds.getFeedEntry('filtered-items', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
+    })
+
+    it('should build the filtered items feed of a browse page', () => {
+      const pageFeeds = omeka.feeds.forSite('https://alice.omeka.net/items/browse?collection=10')
+      const value = { query: { collection: '10' } }
+      const expected = 'https://alice.omeka.net/items/browse?collection=10&output=atom'
+
+      expect(pageFeeds?.getFeedUrl('filtered-items', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
+    })
+
+    it('should build no filtered items feed for a query that only sorts or pages', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.omeka.net',
+        query: { sort_field: 'Dublin Core,Title', page: '2' },
+      }
+
+      const feedUrl = omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })
+
+      expect(feedUrl).toBeUndefined()
+    })
+
+    it('should build no filtered items feed with no tag or query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.omeka.net',
+      }
+
+      const feedUrl = omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })
+
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should keep the spelling of a tag read from its page', () => {
