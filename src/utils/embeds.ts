@@ -140,11 +140,12 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
     return { wrapper, itemUrl, read }
   }
 
-  const readUrl: typeof table.readUrl = (url, readOptions) => {
+  // A read inside a wrapper, with the wrapper's own values beside the item's.
+  const readNestedUrl = (url: string, readOptions?: UrlReadOptions) => {
     const unwrapped = unwrapUrl(url, readOptions)
 
     if (!unwrapped) {
-      return table.readUrl(url, readOptions)
+      return
     }
 
     const { wrapper, read } = unwrapped
@@ -155,6 +156,10 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
       rawValues: { ...omit(wrapper.rawValues ?? {}, [param]), ...read.rawValues },
       isLenientMatch: wrapper.isLenientMatch || read.isLenientMatch,
     }
+  }
+
+  const readUrl: typeof table.readUrl = (url, readOptions) => {
+    return readNestedUrl(url, readOptions) ?? table.readUrl(url, readOptions)
   }
 
   const wrapUrl = (
@@ -190,17 +195,20 @@ export const defineNestedEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row exten
     })
   }
 
+  // A read inside a wrapper, or of a key with a wrapper, builds its main URL from the values it
+  // took, so a query of the item's URL that no row reads stays out of the main URL.
   const getMainUrl = (url: string, mainOptions: UrlMainOptions = {}): string | undefined => {
-    const read = readUrl(url, mainOptions)
+    const nestedRead = readNestedUrl(url, mainOptions)
+    const read = nestedRead ?? table.readUrl(url, mainOptions)
 
-    if (read && isWrapped(read.key)) {
-      return buildUrl(read.key, read.values, {
-        encoding: mainOptions.encoding,
-        rawValues: read.rawValues,
-      })
+    if (!read || (!nestedRead && !isWrapped(read.key))) {
+      return table.getMainUrl(url, mainOptions)
     }
 
-    return table.getMainUrl(unwrapUrl(url, mainOptions)?.itemUrl ?? url, mainOptions)
+    return buildUrl(read.key, read.values, {
+      encoding: mainOptions.encoding,
+      rawValues: read.rawValues,
+    })
   }
 
   const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
