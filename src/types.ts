@@ -46,12 +46,17 @@ export type EmbedPageOptions = UrlReadOptions & {
   values?: UrlValues
 }
 
+// The rows a read returns. A wrapper row reads the item inside it, so its match is the item's row,
+// with the item's values, and the wrapper's templates make none of them optional.
+export type EmbedItemRow<Row> = Exclude<Row, { unwrap: string }>
+
 // An embeds table, which also builds the page of the item a player URL plays, reads that page
 // apart from its players and reads the author's profile an item links.
-export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = UrlTable<
-  Key,
-  Row
+export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> = Omit<
+  UrlTable<Key, Row>,
+  'readUrl'
 > & {
+  readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, EmbedItemRow<Row>> | undefined
   getPageUrl: (url: string, options?: EmbedPageOptions) => string | undefined
   // The page of an item with the values it gives, which a consumer completes to build a player.
   readPageUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined

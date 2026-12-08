@@ -207,6 +207,17 @@ describe('defineEmbedUrls with wrapper rows', () => {
     expect(read?.values).toEqual(expected)
   })
 
+  it('should type the values of a key holding a wrapper row as its item row gives them', () => {
+    const value = 'https://example.com/player.swf?url=https%3A//video.example.com/abc'
+    const expected = ['abc']
+
+    const read = table.readUrl(value)
+    // The wrapper's template holds no `id`, and it would make the item's `id` optional.
+    const ids: Array<string> = read?.key === 'video' ? [read.values.id] : []
+
+    expect(ids).toEqual(expected)
+  })
+
   it('should read the values the wrapper holds beside the URL', () => {
     const value = 'https://player.example.com/?url=https%3A//example.com/alice/song&start=2'
     const expected = {
