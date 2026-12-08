@@ -1,4 +1,4 @@
-import { isString, omit, parseUrl, t } from 'trousse'
+import { filterQuery, isString, omit, parseUrl, t } from 'trousse'
 import {
   defineTable,
   type UrlBuildOptions,
@@ -103,6 +103,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
 }
 
 const queryListRegex = /\{[?&]([^}]+)\}/g
+const queryStartRegex = /[?#]/
 
 // The names a template writes in its query.
 const getQueryNames = (template: string): Array<string> => {
@@ -167,15 +168,21 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     return row
   }
 
-  // The values of a key's item URL, without the names its building wrapper writes.
-  const getItemValues = (key: string, values: UrlValues | undefined): UrlValues | undefined => {
+  // A key's item URL without the query names its building wrapper writes. The item's row builds
+  // from all its values, as a private item's row needs its token, and the wrapper carries them.
+  const omitWrapperQuery = (key: string, itemUrl: string): string => {
     const wrapper = getBuildingWrapper(key)
+    const url = parseUrl(itemUrl)
 
-    if (!wrapper) {
-      return values
+    if (!wrapper || !url) {
+      return itemUrl
     }
 
-    return omit(values ?? {}, getQueryNames(wrapper.main))
+    const names = getQueryNames(wrapper.main)
+    const [base] = itemUrl.split(queryStartRegex)
+    const query = filterQuery(url, (name) => !names.includes(name))
+
+    return `${base}${query}${url.hash}`
   }
 
   // The item's URL the first matching wrapper holds whose item the item's rows read.
@@ -256,17 +263,21 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
   }
 
   const buildUrl: typeof table.buildUrl = (key, values, buildOptions) => {
-    const itemUrl = table.buildUrl(key, getItemValues(key, values), buildOptions)
+    const itemUrl = table.buildUrl(key, values, buildOptions)
 
     if (!itemUrl) {
       return
     }
 
-    return wrapUrl(key, values, itemUrl, buildOptions)
+    return wrapUrl(key, values, omitWrapperQuery(key, itemUrl), buildOptions)
   }
 
   const buildUrls: typeof table.buildUrls = (key, values, buildOptions) => {
-    return table.buildUrls(key, getItemValues(key, values), buildOptions).flatMap((itemUrl) => {
+    const itemUrls = table.buildUrls(key, values, buildOptions).map((itemUrl) => {
+      return omitWrapperQuery(key, itemUrl)
+    })
+
+    return [...new Set(itemUrls)].flatMap((itemUrl) => {
       return wrapUrl(key, values, itemUrl, buildOptions) ?? []
     })
   }
