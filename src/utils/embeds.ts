@@ -3,6 +3,7 @@ import {
   defineTable,
   type UrlBuildOptions,
   type UrlMainOptions,
+  type UrlMatch,
   type UrlReadOptions,
   type UrlRow,
   type UrlTableOptions,
@@ -10,8 +11,15 @@ import {
   type UrlWriteOptions,
 } from 'urlmason'
 import locales from '../locales.json' with { type: 'json' }
-import type { EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
+import type { EmbedItemRow, EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
 import type { ExactRow } from './rows.js'
+
+// A match of an item row. A read inside a wrapper returns the item's row too, never the wrapper's.
+const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
+  match: UrlMatch<Key, Row>,
+): match is UrlMatch<Key, EmbedItemRow<Row>> => {
+  return !match.row.unwrap
+}
 
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
@@ -53,7 +61,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     })
   }
 
-  const readUrl: typeof table.readUrl = (url, readOptions) => {
+  const readRowUrl: typeof table.readUrl = (url, readOptions) => {
     const read = table.readUrl(url, readOptions)
 
     if (read) {
@@ -74,6 +82,16 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
       isExactMatch: false,
       isLenientMatch: page.isLenientMatch,
     }
+  }
+
+  const readUrl: EmbedUrlTable<Row['key'], Row>['readUrl'] = (url, readOptions) => {
+    const read = readRowUrl(url, readOptions)
+
+    if (!read || !isItemMatch(read)) {
+      return
+    }
+
+    return read
   }
 
   const getMainUrl = (url: string, mainOptions: UrlMainOptions = {}): string | undefined => {
