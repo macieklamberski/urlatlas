@@ -1,4 +1,4 @@
-import { getRegistrableDomain, isBrandDomainOf, isHostname, isString } from 'trousse'
+import { getRegistrableDomain, isBrandDomainOf, isHostname, isRegion, isString } from 'trousse'
 import type { UrlHostCheck, UrlValues } from 'urlmason'
 
 export const digitsRegex = /^\d+$/
@@ -69,5 +69,23 @@ export const getBrandDomainCheck = /* #__NO_SIDE_EFFECTS__ */ (
     const url = `https://${host}`
 
     return getRegistrableDomain(url) === host.toLowerCase() && isBrandDomainOf(url, brands)
+  }
+}
+
+// A host entry for a country code in front of a domain, as `de.example.com` or `mx.example.com`,
+// through trousse's `isRegion`, so a label that names no country, as `go`, is no host.
+export const getRegionHostCheck = /* #__NO_SIDE_EFFECTS__ */ (domain: string): UrlHostCheck => {
+  const suffix = `.${domain}`
+
+  return (host) => {
+    const lowerHost = host.toLowerCase()
+
+    if (!lowerHost.endsWith(suffix)) {
+      return false
+    }
+
+    const label = lowerHost.slice(0, -suffix.length)
+
+    return !label.includes('.') && isRegion(label)
   }
 }

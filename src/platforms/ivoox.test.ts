@@ -44,6 +44,7 @@ const feedUnknownLocaleValues: Array<string> = [
 
 const feedForeignHostValues: Array<string> = [
   'https://abc.ivoox.com/es/example_fg_f12345_filtro_1.xml',
+  'https://go.ivoox.com/es/example_fg_f12345_filtro_1.xml',
   'https://de.ivoox.com.example.com/es/example_fg_f12345_filtro_1.xml',
   'https://de.example.com/es/example_fg_f12345_filtro_1.xml',
 ]

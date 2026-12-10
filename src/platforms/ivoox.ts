@@ -3,16 +3,13 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, getRegionHostCheck } from '../utils/urls.js'
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
 // A country host, as `de.ivoox.com` or `mx.ivoox.com`, serves the feed paths of `www`: a show's
-// feed redirects to the feed host, and a group's or playlist's answers with the same bytes. A
-// two-letter label that names no country, as `uk`, redirects to the home page.
-const countryHostRegex = /^[a-z]{2}\.ivoox\.com$/
-
-const feedHosts = { exact: [countryHostRegex] }
+// feed redirects to the feed host, and a group's or playlist's answers with the same bytes.
+const feedHosts = { exact: [getRegionHostCheck('ivoox.com')] }
 
 const checks = { locale: isLocale }
 
