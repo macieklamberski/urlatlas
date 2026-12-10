@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedSpellings } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -11,11 +11,23 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/en/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
+  ['https://www.ivoox.com/_fg_f1874278_filtro_1.xml', { key: 'ivoox:podcast' }],
+  ['https://de.ivoox.com/es/puedario-eleazar_fg_f1916740_filtro_1.xml', { key: 'ivoox:podcast' }],
+  [
+    'https://br.ivoox.com/es/espodcast-pakugamers-com_fg_f133686_filtro_1.xml',
+    { key: 'ivoox:podcast' },
+  ],
+  ['https://mx.ivoox.com/puedario-eleazar_fg_f1916740_filtro_1.xml', { key: 'ivoox:podcast' }],
+  ['https://de.ivoox.com/_fg_f1916740_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['https://www.ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['http://www.ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
+  ['https://de.ivoox.com/feed_fl_287_1.xml', { key: 'ivoox:group' }],
+  ['https://de.ivoox.com/es/feed_fl_287_1.xml', { key: 'ivoox:group' }],
   ['https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
   ['https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
+  ['https://de.ivoox.com/itunes-feed_fp_2156902-_24062013_1.xml', { key: 'ivoox:playlist' }],
+  ['https://de.ivoox.com/en/itunes-feed_fp_2156902-_24062013_1.xml', { key: 'ivoox:playlist' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -28,6 +40,12 @@ const feedUnknownLocaleValues: Array<string> = [
   'https://www.ivoox.com/xx/feed_fl_12345_1.xml',
   'https://www.ivoox.com/xx/example_fg_f12345_filtro_1.xml',
   'https://www.ivoox.com/xx/itunes-feed_fp_12345-_24062013_1.xml',
+]
+
+const feedForeignHostValues: Array<string> = [
+  'https://abc.ivoox.com/es/example_fg_f12345_filtro_1.xml',
+  'https://de.ivoox.com.example.com/es/example_fg_f12345_filtro_1.xml',
+  'https://de.example.com/es/example_fg_f12345_filtro_1.xml',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -47,11 +65,28 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
     'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   ],
+  [
+    'https://www.ivoox.com/_fg_f1874278_filtro_1.xml',
+    'https://feeds.ivoox.com/feed_fg_f1874278_filtro_1.xml',
+  ],
+  [
+    'https://de.ivoox.com/es/puedario-eleazar_fg_f1916740_filtro_1.xml',
+    'https://feeds.ivoox.com/feed_fg_f1916740_filtro_1.xml',
+  ],
+  [
+    'http://de.ivoox.com/_fg_f1916740_filtro_1.xml',
+    'https://feeds.ivoox.com/feed_fg_f1916740_filtro_1.xml',
+  ],
   ['https://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
+  ['https://de.ivoox.com/es/feed_fl_287_1.xml', 'https://www.ivoox.com/feed_fl_287_1.xml'],
   ['http://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
   [
     'https://www.ivoox.com/es/itunes-feed_fp_12345-_24062013_1.xml',
     'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
+  ],
+  [
+    'https://de.ivoox.com/en/itunes-feed_fp_2156902-_24062013_1.xml',
+    'https://www.ivoox.com/itunes-feed_fp_2156902-_24062013_1.xml',
   ],
 ]
 
@@ -126,6 +161,13 @@ describe('ivoox', () => {
     it.each(feedUnknownLocaleValues)('should return undefined for unknown locale %s', (value) => {
       expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it.each(feedForeignHostValues)(
+      'should return undefined for a host of no country %s',
+      (value) => {
+        expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
+      },
+    )
 
     it('should return undefined for a group feed on the feed host', () => {
       const value = 'https://feeds.ivoox.com/en/feed_fl_12345_1.xml'
@@ -228,10 +270,13 @@ describe('ivoox', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should list only the feed host spelling of a podcast known by its id', () => {
+    it('should list the slugless spellings of a podcast known by its id', () => {
       const value = ivoox.feeds.getFeedSpellings('podcast', { values: { podcastId: '12345' } })
-      const expected: FeedEntry = {
-        uri: 'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
+      const expected: FeedSpellings = {
+        uri: [
+          'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
+          'https://www.ivoox.com/_fg_f12345_filtro_1.xml',
+        ],
         hint: { key: 'ivoox:podcast' },
       }
 
@@ -252,6 +297,7 @@ describe('ivoox', () => {
           'https://feeds.ivoox.com/example_fg_f12345_filtro_1.xml',
           'https://www.ivoox.com/example_fg_f12345_filtro_1.xml',
           'https://www.ivoox.com/en/example_fg_f12345_filtro_1.xml',
+          'https://www.ivoox.com/_fg_f12345_filtro_1.xml',
         ],
         hint: { key: 'ivoox:podcast' },
       }

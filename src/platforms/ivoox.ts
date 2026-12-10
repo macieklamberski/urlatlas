@@ -7,6 +7,13 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
+// A country host, as `de.ivoox.com` or `mx.ivoox.com`, serves the feed paths of `www` and redirects
+// each to the same feed. A two-letter label that names no country, as `uk`, redirects to the home
+// page, so its feed fails validation.
+const countryHostRegex = /^[a-z]{2}\.ivoox\.com$/
+
+const feedHosts = { exact: [countryHostRegex] }
+
 const checks = { locale: isLocale }
 
 const feeds = feedRows([
@@ -18,6 +25,12 @@ const feeds = feedRows([
       'https://feeds.ivoox.com/{slug}_fg_f{podcastId}_filtro_1.xml',
       'https://www.ivoox.com/{slug}_fg_f{podcastId}_filtro_1.xml',
       'https://www.ivoox.com/{locale}/{slug}_fg_f{podcastId}_filtro_1.xml',
+      // The same feed with no slug at all, the spelling podcast directories list.
+      'https://www.ivoox.com/_fg_f{podcastId}_filtro_1.xml',
+      // The country hosts, which `{host}` stands for alone, so a build never writes one.
+      '{scheme}://{host}/{slug}_fg_f{podcastId}_filtro_1.xml',
+      '{scheme}://{host}/{locale}/{slug}_fg_f{podcastId}_filtro_1.xml',
+      '{scheme}://{host}/_fg_f{podcastId}_filtro_1.xml',
     ],
   },
   // A group of shows, and a listener's playlist, under ids only their own pages give. The same feed
@@ -25,12 +38,20 @@ const feeds = feedRows([
   {
     key: 'group',
     main: 'https://www.ivoox.com/feed_fl_{groupId}_{page}.xml',
-    aliases: ['https://www.ivoox.com/{locale}/feed_fl_{groupId}_{page}.xml'],
+    aliases: [
+      'https://www.ivoox.com/{locale}/feed_fl_{groupId}_{page}.xml',
+      '{scheme}://{host}/feed_fl_{groupId}_{page}.xml',
+      '{scheme}://{host}/{locale}/feed_fl_{groupId}_{page}.xml',
+    ],
   },
   {
     key: 'playlist',
     main: 'https://www.ivoox.com/itunes-feed_fp_{playlistId}-_{date}_{page}.xml',
-    aliases: ['https://www.ivoox.com/{locale}/itunes-feed_fp_{playlistId}-_{date}_{page}.xml'],
+    aliases: [
+      'https://www.ivoox.com/{locale}/itunes-feed_fp_{playlistId}-_{date}_{page}.xml',
+      '{scheme}://{host}/itunes-feed_fp_{playlistId}-_{date}_{page}.xml',
+      '{scheme}://{host}/{locale}/itunes-feed_fp_{playlistId}-_{date}_{page}.xml',
+    ],
   },
 ])
 
@@ -53,6 +74,6 @@ const pages = urlRows([
 
 export const ivoox = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ivoox', feeds, { checks }),
+  feeds: defineFeedUrls('ivoox', feeds, { hosts: feedHosts, checks }),
   pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })
