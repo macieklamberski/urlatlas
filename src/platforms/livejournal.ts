@@ -38,8 +38,8 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/atom', format: 'atom' },
   { key: 'userpics', main: '{scheme}://{host}{/base*}/data/userpics', format: 'atom' },
-  // A `{host}` row claims a feed on a journal's subdomain, so the feeds the users or community host
-  // serves under a journal's path are claimed by their own rows, on that host alone.
+  // A `{host}` row claims a feed on a journal's subdomain, so the feeds the users, community or www
+  // host serves under a journal's path are claimed by their own rows, on that host alone.
   {
     key: 'posts-tag',
     main: '{scheme}://users.livejournal.com/{journal}/data/rss?tag={tag}',
@@ -77,6 +77,38 @@ const feeds = feedRows([
     key: 'userpics',
     main: '{scheme}://community.livejournal.com/{journal}/data/userpics',
     format: 'atom',
+  },
+  // The www host serves a journal's feeds under `/users/{journal}` and `/~{journal}`, each
+  // answering 301 to the same feed on the journal's subdomain.
+  {
+    key: 'posts-tag',
+    main: '{scheme}://www.livejournal.com/users/{journal}/data/rss?tag={tag}',
+    format: 'rss',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}/data/rss?tag={tag}'],
+  },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://www.livejournal.com/users/{journal}/data/atom?tag={tag}',
+    format: 'atom',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}/data/atom?tag={tag}'],
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://www.livejournal.com/users/{journal}/data/rss',
+    format: 'rss',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}/data/rss'],
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://www.livejournal.com/users/{journal}/data/atom',
+    format: 'atom',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}/data/atom'],
+  },
+  {
+    key: 'userpics',
+    main: '{scheme}://www.livejournal.com/users/{journal}/data/userpics',
+    format: 'atom',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}/data/userpics'],
   },
 ])
 

@@ -1131,13 +1131,19 @@
   "livejournal": {
     "livejournal:posts": [
       "https://news.livejournal.com/data/rss",
-      "https://news.livejournal.com/data/atom"
+      "https://news.livejournal.com/data/atom",
+      "https://www.livejournal.com/users/sbisson/data/rss",
+      "https://www.livejournal.com/~bagira/data/rss"
     ],
     "livejournal:posts-tag": [
       "https://vintage-ads.livejournal.com/data/rss?tag=food",
-      "https://vintage-ads.livejournal.com/data/atom?tag=food"
+      "https://vintage-ads.livejournal.com/data/atom?tag=food",
+      "https://www.livejournal.com/users/sbisson/data/rss?tag=books"
     ],
-    "livejournal:userpics": "https://news.livejournal.com/data/userpics"
+    "livejournal:userpics": [
+      "https://news.livejournal.com/data/userpics",
+      "https://www.livejournal.com/users/sbisson/data/userpics"
+    ]
   },
   "lobsters": {
     "lobsters:comments": "https://lobste.rs/comments.rss",

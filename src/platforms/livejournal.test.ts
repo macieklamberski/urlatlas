@@ -48,6 +48,28 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     { key: 'livejournal:posts-tag', format: 'rss' },
   ],
+  [
+    'http://www.livejournal.com/users/sbisson/data/rss',
+    { key: 'livejournal:posts', format: 'rss' },
+  ],
+  [
+    'https://www.livejournal.com/users/debaday/data/atom',
+    { key: 'livejournal:posts', format: 'atom' },
+  ],
+  ['http://www.livejournal.com/~bagira/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  ['http://www.livejournal.com/~_bagira/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  [
+    'https://www.livejournal.com/users/sbisson/data/rss?tag=books',
+    { key: 'livejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://www.livejournal.com/~sbisson/data/atom?tag=books',
+    { key: 'livejournal:posts-tag', format: 'atom' },
+  ],
+  [
+    'https://www.livejournal.com/users/sbisson/data/userpics',
+    { key: 'livejournal:userpics', format: 'atom' },
+  ],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -61,6 +83,7 @@ const feedMainUrls = [
   'https://alice.livejournal.com/data/userpics',
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
+  'https://www.livejournal.com/users/sbisson/data/rss',
 ]
 
 const feedLeftAloneUrls = [
@@ -72,6 +95,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
+  ],
+  [
+    'http://www.livejournal.com/~bagira/data/rss',
+    'http://www.livejournal.com/users/bagira/data/rss',
+  ],
+  [
+    'https://www.livejournal.com/~sbisson/data/atom?tag=books',
+    'https://www.livejournal.com/users/sbisson/data/atom?tag=books',
   ],
 ]
 
@@ -210,12 +241,6 @@ describe('livejournal', () => {
 
     it('should return undefined for a feed path on www', () => {
       const value = 'https://www.livejournal.com/data/rss'
-
-      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed under a users path on www', () => {
-      const value = 'https://www.livejournal.com/users/bob/data/rss'
 
       expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
     })
