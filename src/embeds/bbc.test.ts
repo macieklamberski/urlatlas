@@ -157,6 +157,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.bbc.com/news/av/uk-48753590/naomi-campbell-on-diversity-colourism-and-windrush',
     'https://www.bbc.com/news/av/uk-48753590',
   ],
+  [
+    'https://www.bbc.com/portuguese/av-embeds/brasil-47879036',
+    'https://www.bbc.com/portuguese/brasil-47879036',
+  ],
+  ['https://www.bbc.com/persian/arts-54563954/embed', 'https://www.bbc.com/persian/arts-54563954'],
 ]
 
 const pagelessEmbedValues: Array<string> = [
@@ -211,6 +216,16 @@ describe('bbc', () => {
     const expected = {
       key: 'news',
       values: { section: 'technology', articleNumber: '13614478' },
+    }
+
+    expect(bbc.readPageUrl(value)).toMatchObject(expected)
+  })
+
+  it('should read the language, section and article number of a World Service page', () => {
+    const value = 'https://www.bbc.com/portuguese/brasil-47879036'
+    const expected = {
+      key: 'worldServiceArticle',
+      values: { language: 'portuguese', section: 'brasil', articleNumber: '47879036' },
     }
 
     expect(bbc.readPageUrl(value)).toMatchObject(expected)

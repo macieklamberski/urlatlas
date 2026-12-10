@@ -64,6 +64,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{language}/av-embeds/{section}-{articleNumber}',
       '{scheme}://{host}/{language}/{section}-{articleNumber}/embed',
     ],
+    page: 'https://www.bbc.com/{language}/{section}-{articleNumber}',
   },
   {
     key: 'programme',
