@@ -6,11 +6,11 @@ const embedHosts = { exact: ['cdn.jwplayer.com', 'content.jwplatform.com'] }
 // The first hyphen ends the media id and starts the player id.
 const mediaIdRegex = /^[^-]+$/
 
-const checks = { mediaId: mediaIdRegex }
-
 // A JW Player media id is 8 characters. Thrasher's frame also takes a 32-character Ooyala id under
 // `ooyalaId` and maps it to a JW media id on its own server, so only the length tells them apart.
 const thrasherMediaIdRegex = /^[^-]{8}$/
+
+const checks = { mediaId: mediaIdRegex }
 
 // The player plays a media or a playlist under one id grammar, and answers 404 for an unknown
 // one. The player id picks the publisher's saved player, whose config decides ads and autostart,
