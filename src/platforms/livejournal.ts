@@ -33,6 +33,10 @@ const isJournalName = (journal: string): boolean => {
   return dotlessRegex.test(journal) && isJournalSubdomain(host) && host !== 'www.livejournal.com'
 }
 
+// A community whose name starts or ends with `-` or `_` serves its feeds on the community host
+// itself, and its path on the users host redirects there.
+const edgeNameRegex = /^(?:[-_][^.]*|[^.]*[-_])$/
+
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
 // site.
 const checks = { host: isJournalHost, journal: dotlessRegex }
@@ -46,6 +50,36 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/atom', format: 'atom' },
   { key: 'userpics', main: '{scheme}://{host}{/base*}/data/userpics', format: 'atom' },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/rss?tag={tag}',
+    format: 'rss',
+    checks: { edgeJournal: edgeNameRegex },
+  },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/atom?tag={tag}',
+    format: 'atom',
+    checks: { edgeJournal: edgeNameRegex },
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/rss',
+    format: 'rss',
+    checks: { edgeJournal: edgeNameRegex },
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/atom',
+    format: 'atom',
+    checks: { edgeJournal: edgeNameRegex },
+  },
+  {
+    key: 'userpics',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/userpics',
+    format: 'atom',
+    checks: { edgeJournal: edgeNameRegex },
+  },
   // The users and community hosts serve a journal's feeds under its name, and the www host under
   // `/users/{journal}` and `/~{journal}`, each redirecting to the journal's subdomain, where they
   // are stored. A `{host}` row above claims a feed on the subdomain itself.

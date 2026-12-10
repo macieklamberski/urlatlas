@@ -85,6 +85,8 @@ const feedMainUrls = [
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
   'https://sbisson.livejournal.com/data/rss',
+  'https://community.livejournal.com/--doll--/data/rss',
+  'https://community.livejournal.com/alice_/data/atom',
 ]
 
 const feedLeftAloneUrls = [
@@ -99,11 +101,7 @@ const feedLeftAloneUrls = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
-    'https://users.livejournal.com/-alice/data/rss?tag=title:%20example',
-  ],
-  [
-    'https://community.livejournal.com/alice_/data/atom',
-    'https://users.livejournal.com/alice-/data/atom',
+    'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
   [
     'https://community.livejournal.com/vintage_ads/data/rss',
