@@ -301,6 +301,7 @@ const refusedEmbedValues: Array<string> = [
   'http://www.youtube.com/p/',
   'https://pipedrive.example.com/embed/zz5KauCbjPI',
   'https://notyewtu.be/embed/fHKJ6IXcJ0I',
+  'http://openyoutube.co/watch?v=QE_akHs8um0',
   'https://iv.melmac.space/embed/fHKJ6IXcJ0I',
 ]
 
@@ -368,6 +369,8 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['http://br.youtube.com/v/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['http://uk.youtube.com/v/dQw4w9WgXcQ&hl=en', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['http://web1.nyc.youtube.com/v/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['http://www.youtube.co/embed/obLA4ZagGew', 'https://www.youtube.com/embed/obLA4ZagGew'],
+  ['https://youtube.co/watch?v=QE_akHs8um0', 'https://www.youtube.com/embed/QE_akHs8um0'],
   ['https://www.youtube.com/e/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://www.youtube.com/video/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://www.youtube.com/w/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
