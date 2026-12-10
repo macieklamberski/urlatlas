@@ -56,7 +56,7 @@ const embeds = embedRows([
     aliases: ['{scheme}://{host}/ws/av-embeds/articles/{article}/{pid}/{language}'],
   },
   // The World Service player also plays an article's clip by its language, section and number, and
-  // `/{language}/{section}-{article}/embed` answers 301 onto it.
+  // `/{language}/{section}-{articleNumber}/embed` answers 301 onto it.
   {
     key: 'worldServiceArticle',
     main: 'https://www.bbc.com/{language}/av-embeds/{section}-{articleNumber}',
