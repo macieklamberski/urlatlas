@@ -115,6 +115,14 @@ const embeds = embedRows([
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn={rtrUrn}{&startTime}',
     ],
   },
+  // RTS's short code answers 301 onto its player by a urn only the server knows. TSR's retired
+  // host answers 404, and its codes, under `/embed/` and the Flash player's `/v/embed/`, play on
+  // RTS's.
+  {
+    key: 'shortLink',
+    main: 'https://www.rts.ch/embed/{code}',
+    aliases: ['https://www.tsr.ch/embed/{code}', 'https://www.tsr.ch/v/embed/{code}'],
+  },
 ])
 
 const embedOptions = {

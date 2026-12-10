@@ -115,7 +115,8 @@ const refusedEmbedValues: Array<string> = [
   'https://www.srf.ch/x/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
   'https://www.srf.ch/play/tv/popupvideoplayer',
   'https://www.srf.ch/play/tv',
-  'https://www.rts.ch/embed/NSLL',
+  'https://www.rts.ch/embed/',
+  'https://www.tsr.ch/v/embed/',
   'https://download-media.srf.ch/world/audio/2014/03/episode.mp3',
   'https://srf.ch.evil.test/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
 ]
@@ -175,6 +176,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const shortLinkMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.rts.ch/embed/FtP4', 'https://www.rts.ch/embed/FtP4'],
+  ['http://www.tsr.ch/embed/FtP4', 'https://www.rts.ch/embed/FtP4'],
+  ['https://www.tsr.ch/embed/FtP4', 'https://www.rts.ch/embed/FtP4'],
+  ['http://www.tsr.ch/embed/FvR6', 'https://www.rts.ch/embed/FvR6'],
+  ['http://www.tsr.ch/v/embed/DqYk', 'https://www.rts.ch/embed/DqYk'],
+]
+
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://srf.ch/play/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
@@ -224,6 +233,13 @@ describe('srgplay', () => {
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(srgplay, [value, expected], false)
   })
+
+  it.each(shortLinkMainUrlCases)(
+    'should write the short code %s as its main URL',
+    (value, expected) => {
+      expectMainUrl(srgplay, [value, expected], false)
+    },
+  )
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(srgplay.getPageUrl(value)).toBe(expected)
