@@ -84,11 +84,12 @@ const feedMainUrls = [
   'https://alice.livejournal.com/data/userpics',
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
-  'https://www.livejournal.com/users/sbisson/data/rss',
+  'https://sbisson.livejournal.com/data/rss',
 ]
 
 const feedLeftAloneUrls = [
   'https://alice.livejournal.com/tag/music',
+  'https://www.livejournal.com/users/m/data/rss',
   'https://example.com/data/rss',
 ]
 
@@ -97,14 +98,25 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
+  ['http://www.livejournal.com/~bagira/data/rss', 'http://bagira.livejournal.com/data/rss'],
   [
-    'http://www.livejournal.com/~bagira/data/rss',
-    'http://www.livejournal.com/users/bagira/data/rss',
+    'https://www.livejournal.com/users/sbisson/data/rss',
+    'https://sbisson.livejournal.com/data/rss',
   ],
   [
     'https://www.livejournal.com/~sbisson/data/atom?tag=books',
-    'https://www.livejournal.com/users/sbisson/data/atom?tag=books',
+    'https://sbisson.livejournal.com/data/atom?tag=books',
   ],
+  [
+    'https://www.livejournal.com/users/sbisson/data/userpics',
+    'https://sbisson.livejournal.com/data/userpics',
+  ],
+  [
+    'https://www.livejournal.com/users/vintage_ads/data/rss',
+    'https://vintage-ads.livejournal.com/data/rss',
+  ],
+  ['http://www.livejournal.com/~_bagira/data/rss', 'http://users.livejournal.com/-bagira/data/rss'],
+  ['https://vintage_ads.livejournal.com/data/rss', 'https://vintage-ads.livejournal.com/data/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
