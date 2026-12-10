@@ -5,7 +5,7 @@ import { feedRows, urlRows } from '../utils/rows.js'
 import { noLeadingAtRegex } from '../utils/urls.js'
 
 // cors.archive.org serves every feed path archive.org serves. The retired web1, feeds, webdev,
-// recall and movie0 hosts answer 301 to the same path on archive.org.
+// recall and movie0 hosts redirect to the same path on archive.org.
 const hosts = {
   exact: [
     'archive.org',
