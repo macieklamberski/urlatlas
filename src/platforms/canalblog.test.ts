@@ -8,13 +8,18 @@ import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
+  ['http://survols.canalblog.com/rss.xml', { key: 'canalblog:posts' }],
+  ['https://helau.canalblog.com/rss.xml', { key: 'canalblog:posts' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = []
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://survols.canalblog.com/rss.xml', 'http://survols.canalblog.com/rss'],
+  ['https://helau.canalblog.com/rss.xml', 'https://helau.canalblog.com/rss'],
+]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.canalblog.com/rss/', 'https://alice.canalblog.com/rss'],
