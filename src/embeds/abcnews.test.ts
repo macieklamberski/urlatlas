@@ -31,6 +31,11 @@ const embedCases: Array<EmbedCase> = [
       id: '39415146',
     },
   ],
+  [
+    'https://www.goodmorningamerica.com/video/embed/82130989',
+    'video',
+    { scheme: 'https', id: '82130989' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -43,11 +48,23 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'https', host: 'abcnews.com', id: '39415146' },
   ],
+  [
+    'https://goodmorningamerica.com/video/embed/80073758',
+    'video',
+    { scheme: 'https', id: '80073758' },
+  ],
+  [
+    'https://www.goodmorningamerica.com/video/82130989',
+    'video',
+    { scheme: 'https', host: 'www.goodmorningamerica.com', id: '82130989' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
   'https://abcnews.go.com/video/embed',
   'https://abcnews.com/video/embed?id=39415146a',
+  'https://abcnews.com/video/embed/39415146',
+  'https://www.goodmorningamerica.com/video/embed/82130989a',
   'https://abcnews.go.com/archive/video/embed?id=39415146',
   'https://abcnews.go.com/video/embed/clip?id=39415146',
   'http://abcnews.go.com/assets/player/walt2.6/flash/SFP_Walt_2_65.swf',
@@ -68,6 +85,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://abcnews.go.com/Health/video/cdc-warns-superbug-39415146',
     'https://abcnews.com/video/embed?id=39415146',
   ],
+  [
+    'https://www.goodmorningamerica.com/video/embed/82130989',
+    'https://abcnews.com/video/embed?id=82130989',
+  ],
+  [
+    'https://www.goodmorningamerica.com/video/embed/80073758',
+    'https://abcnews.com/video/embed?id=80073758',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -77,6 +102,7 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://abcnews.com/video/embed?id=39415146', 'https://abcnews.com/video/39415146'],
+  ['https://www.goodmorningamerica.com/video/embed/82130989', 'https://abcnews.com/video/82130989'],
 ]
 
 describe('abcnews', () => {
