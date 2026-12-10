@@ -25,6 +25,14 @@ const isJournalSubdomain = (host: string): boolean => {
   return !isAnyOf(host, [...pathOnlyHosts, ...hosts.exact])
 }
 
+// A journal's name becomes its subdomain, so a name that is one of the site's own hosts, as `m`,
+// names no journal.
+const isJournalName = (journal: string): boolean => {
+  const host = `${journal}.livejournal.com`
+
+  return dotlessRegex.test(journal) && isJournalSubdomain(host) && host !== 'www.livejournal.com'
+}
+
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
 // site.
 const checks = { host: isJournalHost, journal: dotlessRegex }
@@ -38,8 +46,8 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/atom', format: 'atom' },
   { key: 'userpics', main: '{scheme}://{host}{/base*}/data/userpics', format: 'atom' },
-  // A `{host}` row claims a feed on a journal's subdomain, so the feeds the users or community host
-  // serves under a journal's path are claimed by their own rows, on that host alone.
+  // A `{host}` row claims a feed on a journal's subdomain, so the feeds the users, community or www
+  // host serves under a journal's path are claimed by their own rows, on that host alone.
   {
     key: 'posts-tag',
     main: '{scheme}://users.livejournal.com/{journal}/data/rss?tag={tag}',
@@ -77,6 +85,58 @@ const feeds = feedRows([
     key: 'userpics',
     main: '{scheme}://community.livejournal.com/{journal}/data/userpics',
     format: 'atom',
+  },
+  // The www host serves a journal's feeds under `/users/{journal}` and `/~{journal}`, each
+  // answering with a redirect to the same feed on the journal's subdomain, where they are stored.
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{journal}.livejournal.com/data/rss?tag={tag}',
+    format: 'rss',
+    aliases: [
+      '{scheme}://www.livejournal.com/users/{journal}/data/rss?tag={tag}',
+      '{scheme}://www.livejournal.com/~{journal}/data/rss?tag={tag}',
+    ],
+    checks: { journal: isJournalName },
+  },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{journal}.livejournal.com/data/atom?tag={tag}',
+    format: 'atom',
+    aliases: [
+      '{scheme}://www.livejournal.com/users/{journal}/data/atom?tag={tag}',
+      '{scheme}://www.livejournal.com/~{journal}/data/atom?tag={tag}',
+    ],
+    checks: { journal: isJournalName },
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{journal}.livejournal.com/data/rss',
+    format: 'rss',
+    aliases: [
+      '{scheme}://www.livejournal.com/users/{journal}/data/rss',
+      '{scheme}://www.livejournal.com/~{journal}/data/rss',
+    ],
+    checks: { journal: isJournalName },
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{journal}.livejournal.com/data/atom',
+    format: 'atom',
+    aliases: [
+      '{scheme}://www.livejournal.com/users/{journal}/data/atom',
+      '{scheme}://www.livejournal.com/~{journal}/data/atom',
+    ],
+    checks: { journal: isJournalName },
+  },
+  {
+    key: 'userpics',
+    main: '{scheme}://{journal}.livejournal.com/data/userpics',
+    format: 'atom',
+    aliases: [
+      '{scheme}://www.livejournal.com/users/{journal}/data/userpics',
+      '{scheme}://www.livejournal.com/~{journal}/data/userpics',
+    ],
+    checks: { journal: isJournalName },
   },
 ])
 
@@ -131,9 +191,26 @@ const getJournalValues = (values: UrlValues): UrlValues => {
   return { ...otherValues, scheme: 'https', host: `${label}.livejournal.com` }
 }
 
+// LiveJournal redirects a subdomain with `_` in its name to the same path with `-`, as
+// `vintage_ads.livejournal.com` to `vintage-ads.livejournal.com`, and a name that then starts or
+// ends with `-` to its path on the users host, as `getJournalValues` builds it.
+const journalHostRegex = /^(\w+:\/\/)([^/.]+)\.livejournal\.com(?=[/?#]|$)/i
+
+const respellJournalHost = (url: string): string => {
+  return url.replace(journalHostRegex, (_match, scheme, name) => {
+    const label = getHostLabel(name)
+
+    if (label.startsWith('-') || label.endsWith('-')) {
+      return `${scheme}users.livejournal.com/${label}`
+    }
+
+    return `${scheme}${label}.livejournal.com`
+  })
+}
+
 export const livejournal = definePlatform({
   hosts,
-  feeds: withFeedBuildHooks(table, { values: getJournalValues }),
+  feeds: withFeedBuildHooks(table, { values: getJournalValues, url: respellJournalHost }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
     checks,

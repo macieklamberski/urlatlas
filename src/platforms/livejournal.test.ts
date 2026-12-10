@@ -48,9 +48,32 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     { key: 'livejournal:posts-tag', format: 'rss' },
   ],
+  [
+    'http://www.livejournal.com/users/sbisson/data/rss',
+    { key: 'livejournal:posts', format: 'rss' },
+  ],
+  [
+    'https://www.livejournal.com/users/debaday/data/atom',
+    { key: 'livejournal:posts', format: 'atom' },
+  ],
+  ['http://www.livejournal.com/~bagira/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  ['http://www.livejournal.com/~_bagira/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  [
+    'https://www.livejournal.com/users/sbisson/data/rss?tag=books',
+    { key: 'livejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://www.livejournal.com/~sbisson/data/atom?tag=books',
+    { key: 'livejournal:posts-tag', format: 'atom' },
+  ],
+  [
+    'https://www.livejournal.com/users/sbisson/data/userpics',
+    { key: 'livejournal:userpics', format: 'atom' },
+  ],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://livejournal.com/users/sbisson/data/rss', { key: 'livejournal:posts', format: 'rss' }],
   ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
 ]
 
@@ -61,10 +84,12 @@ const feedMainUrls = [
   'https://alice.livejournal.com/data/userpics',
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
+  'https://sbisson.livejournal.com/data/rss',
 ]
 
 const feedLeftAloneUrls = [
   'https://alice.livejournal.com/tag/music',
+  'https://www.livejournal.com/users/m/data/rss',
   'https://example.com/data/rss',
 ]
 
@@ -73,6 +98,25 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
+  ['http://www.livejournal.com/~bagira/data/rss', 'http://bagira.livejournal.com/data/rss'],
+  [
+    'https://www.livejournal.com/users/sbisson/data/rss',
+    'https://sbisson.livejournal.com/data/rss',
+  ],
+  [
+    'https://www.livejournal.com/~sbisson/data/atom?tag=books',
+    'https://sbisson.livejournal.com/data/atom?tag=books',
+  ],
+  [
+    'https://www.livejournal.com/users/sbisson/data/userpics',
+    'https://sbisson.livejournal.com/data/userpics',
+  ],
+  [
+    'https://www.livejournal.com/users/vintage_ads/data/rss',
+    'https://vintage-ads.livejournal.com/data/rss',
+  ],
+  ['http://www.livejournal.com/~_bagira/data/rss', 'http://users.livejournal.com/-bagira/data/rss'],
+  ['https://vintage_ads.livejournal.com/data/rss', 'https://vintage-ads.livejournal.com/data/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -210,12 +254,6 @@ describe('livejournal', () => {
 
     it('should return undefined for a feed path on www', () => {
       const value = 'https://www.livejournal.com/data/rss'
-
-      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed under a users path on www', () => {
-      const value = 'https://www.livejournal.com/users/bob/data/rss'
 
       expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
     })
