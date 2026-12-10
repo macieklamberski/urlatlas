@@ -63,6 +63,36 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'internet-archive:forum' },
   ],
   ['https://archive.org/bookmarks/alice?output=rss', { key: 'internet-archive:bookmarks' }],
+  ['https://cors.archive.org/bookmarks/brewster?output=rss', { key: 'internet-archive:bookmarks' }],
+  [
+    'https://cors.archive.org/advancedsearch.php?q=collection%3Aetree&output=rss',
+    { key: 'internet-archive:search' },
+  ],
+  [
+    'http://web1.archive.org/services/collection-rss.php?collection=adviews_unguentine',
+    { key: 'internet-archive:collection' },
+  ],
+  [
+    'http://feeds.archive.org/services/collection-rss.php?collection=zeste',
+    { key: 'internet-archive:collection' },
+  ],
+  [
+    'http://webdev.archive.org/services/collection-rss.php?mediatype=software',
+    { key: 'internet-archive:mediatype' },
+  ],
+  [
+    'http://recall.archive.org/services/collection-rss.php?mediatype=movies',
+    { key: 'internet-archive:mediatype' },
+  ],
+  [
+    'http://movie0.archive.org/services/collection-rss.php?collection=etree',
+    { key: 'internet-archive:collection' },
+  ],
+  [
+    'http://web1.archive.org/iathreads/posts-display-new.php?forum=etree&mode=rss',
+    { key: 'internet-archive:forum' },
+  ],
+  ['http://web1.archive.org/bookmarks/brewster?output=rss', { key: 'internet-archive:bookmarks' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -109,6 +139,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
     'https://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
+  ],
+  [
+    'http://web1.archive.org/services/collection-rss.php?collection=adviews_unguentine',
+    'https://archive.org/services/collection-rss.php?collection=adviews_unguentine',
+  ],
+  [
+    'http://movie0.archive.org/services/collection-rss.php?collection=etree',
+    'https://archive.org/services/collection-rss.php?collection=etree',
+  ],
+  [
+    'https://cors.archive.org/bookmarks/brewster?output=rss',
+    'https://archive.org/bookmarks/brewster?output=rss',
   ],
 ]
 
@@ -228,6 +270,13 @@ describe('internetArchive', () => {
     it('should return undefined for a feed path on another archive.org subdomain', () => {
       const value =
         'https://web.archive.org/services/collection-rss.php?collection=example-collection'
+
+      expect(internetArchive.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a site stub host', () => {
+      const value =
+        'https://www.shameface.com.wstub.archive.org/services/collection-rss.php?collection=example'
 
       expect(internetArchive.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -377,9 +426,9 @@ describe('internetArchive', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should list the cors host spelling of a search feed', () => {
+    it('should list the spelling of a search feed on the mirror host it is given', () => {
       const value = internetArchive.feeds.getFeedSpellings('search', {
-        values: { query: 'example' },
+        values: { query: 'example', scheme: 'https', host: 'cors.archive.org' },
       })
       const expected: FeedSpellings = {
         uri: [
