@@ -1,7 +1,11 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
-const embedHosts = { exact: ['cdn.jwplayer.com', 'content.jwplatform.com'] }
+// Bits on the Run, JW Player's former name, served the same player routes on its own host, and
+// its media and player ids play on `cdn.jwplayer.com`.
+const embedHosts = {
+  exact: ['cdn.jwplayer.com', 'content.jwplatform.com', 'content.bitsontherun.com'],
+}
 
 // The first hyphen ends the media id and starts the player id.
 const mediaIdRegex = /^[^-]+$/
@@ -11,9 +15,9 @@ const checks = { mediaId: mediaIdRegex }
 // The player plays a media or a playlist under one id grammar, and answers 404 for an unknown
 // one. The player id picks the publisher's saved player, whose config decides ads and autostart,
 // so it is kept. A player id left empty answers 404, where the default player plays. The preview
-// page and the loader script name the same player. The setup script names the media through the
-// media API or a retired playlist feed, and `jwpsrv.com/feed/` answers 404 for ids the player
-// plays.
+// page, the loader script and the retired Flash player name the same player. The setup script
+// names the media through the media API or a retired playlist feed, and `jwpsrv.com/feed/` answers
+// 404 for ids the player plays.
 const embeds = embedRows([
   {
     key: 'media',
@@ -21,6 +25,7 @@ const embeds = embedRows([
     aliases: [
       '{scheme}://{host}/players/{mediaId}-{playerId}.html',
       '{scheme}://{host}/players/{mediaId}-{playerId}.js',
+      '{scheme}://{host}/players/{mediaId}-{playerId}.swf',
       '{scheme}://{host}/previews/{mediaId}-{playerId}',
     ],
   },

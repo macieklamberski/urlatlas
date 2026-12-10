@@ -81,6 +81,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://cdn.jwplayer.com/players/3yxeA1jN-owKqLLyJ.html',
   ],
   [
+    'http://content.bitsontherun.com/players/kh6HD3GG-ikv9kGND.js',
+    'https://cdn.jwplayer.com/players/kh6HD3GG-ikv9kGND.html',
+  ],
+  [
+    'http://content.bitsontherun.com/players/6paob9u5-Wbo3CRaF.js',
+    'https://cdn.jwplayer.com/players/6paob9u5-Wbo3CRaF.html',
+  ],
+  [
+    'http://content.bitsontherun.com/players/H3Nggg6c-svqBtzyp.swf',
+    'https://cdn.jwplayer.com/players/H3Nggg6c-svqBtzyp.html',
+  ],
+  [
     'https://cdn.jwplayer.com/previews/XtkmEUkk-mFslriqe',
     'https://cdn.jwplayer.com/players/XtkmEUkk-mFslriqe.html',
   ],
