@@ -23,7 +23,14 @@ const isTenantHost: UrlHostCheck = (host) => {
 
 const hosts = { tenant: [isBrand, 'over.blog'], subdomain: [isTenantHost] }
 
-const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
+const feeds = feedRows([
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/rss',
+    // The old file name, which redirects to `/rss`.
+    aliases: ['{scheme}://{host}/rss-articles.xml'],
+  },
+])
 
 const pages = urlRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 

@@ -136,6 +136,15 @@ const getQueryNames = (template: string): Array<string> => {
   return [...template.matchAll(queryListRegex)].flatMap((match) => match[1].split(','))
 }
 
+// The item's URL a wrapper holds, a relative one resolved against the wrapper row's `unwrapBase`.
+const resolveItemUrl = (value: string, base: string | undefined): string | undefined => {
+  if (!base || parseUrl(value)) {
+    return value
+  }
+
+  return parseUrl(value, base)?.href
+}
+
 // One table of a provider's embed URLs. A row with `unwrap` names its item by the item's own URL
 // in that query parameter: a read takes the value whole and reads it through the other rows, so
 // each escape in the item's URL reads as it reads bare. A wrapper row listed first among its key's
@@ -217,7 +226,8 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
       const wrapper = wrapperTable.readUrl(url, readOptions)
       const name = wrapper?.row.unwrap
       const wrapperValues: UrlValues = wrapper?.values ?? {}
-      const itemUrl = name ? wrapperValues[name] : undefined
+      const value = name ? wrapperValues[name] : undefined
+      const itemUrl = isString(value) ? resolveItemUrl(value, wrapper?.row.unwrapBase) : undefined
       const read = isString(itemUrl) ? table.readUrl(itemUrl, readOptions) : undefined
 
       if (!wrapper || !name || !isString(itemUrl) || !read) {

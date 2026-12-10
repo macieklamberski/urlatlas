@@ -10,7 +10,8 @@ const checks = { slug: slugRegex }
 const query = '{?token,playlistId,feed,episode-order,locked,seek}'
 
 // player.acast.com answers 302 to embed.acast.com, and the retired player wrote `episodes` in front
-// of the episode. The show rows sit above the episode rows, so `$/{slug}` reads as a show.
+// of the episode. Pippa's player.pippa.io answers 302 onto player.acast.com with the path kept. The
+// show rows sit above the episode rows, so `$/{slug}` reads as a show.
 const embeds = embedRows([
   {
     key: 'show',
@@ -19,6 +20,7 @@ const embeds = embedRows([
       `https://embed.acast.com/$/{slug}${query}`,
       `https://player.acast.com/{slug}${query}`,
       `https://player.acast.com/$/{slug}${query}`,
+      `https://player.pippa.io/{slug}${query}`,
     ],
   },
   {
@@ -29,6 +31,7 @@ const embeds = embedRows([
       `https://player.acast.com/{slug}/episodes/{episode}${query}`,
       `https://player.acast.com/{slug}/{episode}${query}`,
       `https://player.acast.com/$/{slug}/{episode}${query}`,
+      `https://player.pippa.io/{slug}/episodes/{episode}${query}`,
     ],
   },
 ])

@@ -14,6 +14,13 @@ const feedClaimCases = [
   'http://eaum.services.overblog.com/rss',
   'http://mythologie.grecque.over-blog.fr/rss',
   'http://tuto-informatique.seb30.overblog.com/rss',
+  'http://passionbio.over-blog.com/rss-articles.xml',
+  'http://polyborus.over-blog.com/rss-articles.xml',
+]
+
+const feedAliasUrlCases: Array<FeedMainUrlCase> = [
+  ['http://passionbio.over-blog.com/rss-articles.xml', 'http://passionbio.over-blog.com/rss'],
+  ['https://polyborus.over-blog.com/rss-articles.xml', 'https://polyborus.over-blog.com/rss'],
 ]
 
 const feedMainUrlCases = ['https://example.com/rss']
@@ -190,6 +197,10 @@ describe('overblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
       expectMainFeedUrl(overblog, [value, value], false)
+    })
+
+    it.each(feedAliasUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(overblog, [value, expected], false)
     })
 
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {

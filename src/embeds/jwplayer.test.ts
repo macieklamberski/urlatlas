@@ -51,6 +51,16 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', host: 'content.jwplatform.com', mediaId: 'm6LgPTlO' },
   ],
   ['https://jwpsrv.com/feed/7kakZqpT.rss', 'media', { mediaId: '7kakZqpT' }],
+  [
+    'https://www.thrashermagazine.com/Embed.php?jwId=E7ottPyU&Remote=1&Width=610',
+    'media',
+    { scheme: 'https', mediaId: 'E7ottPyU' },
+  ],
+  [
+    'https://www.thrashermagazine.com/Embed.php?ooyalaId=FrQIYjjR&Remote=1&Width=610',
+    'media',
+    { scheme: 'https', mediaId: 'FrQIYjjR' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -69,6 +79,10 @@ const refusedEmbedValues: Array<string> = [
   'https://cdn.jwplayer.com/videos/H4mbSOk5-480.mp4',
   'https://www.jwplayer.com/products',
   'https://evil.test/players/H4GXr873-abc12345.html',
+  'https://www.thrashermagazine.com/Embed.php?ooyalaId=VwNTgxNTE6ZJf5TAzV66Br86xZ6DPyPZ&Remote=1&Width=610',
+  'https://www.thrashermagazine.com/Embed.php?VideoId=2311&Remote=1&Width=610',
+  'https://www.thrashermagazine.com/Embed.php?jwId=E7ottPy&Remote=1&Width=610', // Constructed.
+  'https://www.thrashermagazine.com/Embed.php?jwId=E7ottPyUx&Remote=1&Width=610', // Constructed.
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -79,6 +93,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://cdn.jwplayer.com/players/3yxeA1jN-owKqLLyJ.js',
     'https://cdn.jwplayer.com/players/3yxeA1jN-owKqLLyJ.html',
+  ],
+  [
+    'http://content.bitsontherun.com/players/kh6HD3GG-ikv9kGND.js',
+    'https://cdn.jwplayer.com/players/kh6HD3GG-ikv9kGND.html',
+  ],
+  [
+    'http://content.bitsontherun.com/players/6paob9u5-Wbo3CRaF.js',
+    'https://cdn.jwplayer.com/players/6paob9u5-Wbo3CRaF.html',
+  ],
+  [
+    'http://content.bitsontherun.com/players/H3Nggg6c-svqBtzyp.swf',
+    'https://cdn.jwplayer.com/players/H3Nggg6c-svqBtzyp.html',
   ],
   [
     'https://cdn.jwplayer.com/previews/XtkmEUkk-mFslriqe',
@@ -97,6 +123,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://cdn.jwplayer.com/players/NEnylXdA.html',
   ],
   ['http://jwpsrv.com/feed/7kakZqpT.rss', 'https://cdn.jwplayer.com/players/7kakZqpT.html'],
+  [
+    'https://www.thrashermagazine.com/Embed.php?jwId=E7ottPyU&Remote=1&Width=610',
+    'https://cdn.jwplayer.com/players/E7ottPyU-kojh3gD4.html',
+  ],
+  [
+    'https://www.thrashermagazine.com/Embed.php?ooyalaId=FrQIYjjR&Remote=1&Width=610',
+    'https://cdn.jwplayer.com/players/FrQIYjjR-kojh3gD4.html',
+  ],
 ]
 
 describe('jwplayer', () => {

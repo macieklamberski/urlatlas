@@ -11,11 +11,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://blog.sme.sk/rss', { key: 'sme-blog:site' }],
   ['https://blog.sme.sk/alice/rss', { key: 'sme-blog:posts' }],
   ['http://blog.sme.sk/alice/rss', { key: 'sme-blog:posts' }],
+  ['https://samuelsmrek.blog.sme.sk/rss', { key: 'sme-blog:posts' }],
+  ['http://zambor.blog.sme.sk/rss', { key: 'sme-blog:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://blog.sme.sk/rss', 'https://blog.sme.sk/rss'],
   ['http://blog.sme.sk/alice/rss', 'https://blog.sme.sk/alice/rss'],
+  ['https://samuelsmrek.blog.sme.sk/rss', 'https://blog.sme.sk/samuelsmrek/rss'],
+  ['http://zambor.blog.sme.sk/rss', 'https://blog.sme.sk/zambor/rss'],
 ]
 
 const feedLeftAloneUrls = ['https://blog.sme.sk/alice/rss/']

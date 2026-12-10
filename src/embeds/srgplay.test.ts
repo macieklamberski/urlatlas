@@ -115,7 +115,8 @@ const refusedEmbedValues: Array<string> = [
   'https://www.srf.ch/x/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
   'https://www.srf.ch/play/tv/popupvideoplayer',
   'https://www.srf.ch/play/tv',
-  'https://www.rts.ch/embed/NSLL',
+  'https://www.rts.ch/embed/',
+  'https://www.tsr.ch/v/embed/',
   'https://download-media.srf.ch/world/audio/2014/03/episode.mp3',
   'https://srf.ch.evil.test/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
 ]
@@ -173,6 +174,26 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://www.srf.ch/player/tv/tagesschau--vom-19-07-2013/videoembed/g20-will-steuerschlupfloecher-stopfen?id=620986d4-4b67-4c35-9be7-e80ef4baa706&mode=embed',
     'https://www.srf.ch/play/embed?urn=urn:srf:video:620986d4-4b67-4c35-9be7-e80ef4baa706',
   ],
+  [
+    'http://www.sf.tv/videoplayer/embed/8a968c8a-f925-4167-97c6-328efb6b171a',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:8a968c8a-f925-4167-97c6-328efb6b171a',
+  ],
+  [
+    'http://www.sf.tv/videoplayer/embed/664db893-90ae-4f69-913d-ad2b6960cbb2&live=false',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:664db893-90ae-4f69-913d-ad2b6960cbb2',
+  ],
+  [
+    'http://videoportal.sf.tv/video?id=8a968c8a-f925-4167-97c6-328efb6b171a',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:8a968c8a-f925-4167-97c6-328efb6b171a',
+  ],
+]
+
+const shortLinkMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.rts.ch/embed/FtP4', 'https://www.rts.ch/embed/FtP4'],
+  ['http://www.tsr.ch/embed/FtP4', 'https://www.rts.ch/embed/FtP4'],
+  ['https://www.tsr.ch/embed/FtP4', 'https://www.rts.ch/embed/FtP4'],
+  ['http://www.tsr.ch/embed/FvR6', 'https://www.rts.ch/embed/FvR6'],
+  ['http://www.tsr.ch/v/embed/DqYk', 'https://www.rts.ch/embed/DqYk'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -224,6 +245,13 @@ describe('srgplay', () => {
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(srgplay, [value, expected], false)
   })
+
+  it.each(shortLinkMainUrlCases)(
+    'should write the short code %s as its main URL',
+    (value, expected) => {
+      expectMainUrl(srgplay, [value, expected], false)
+    },
+  )
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(srgplay.getPageUrl(value)).toBe(expected)

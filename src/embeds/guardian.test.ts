@@ -65,6 +65,45 @@ const embedCases: Array<EmbedCase> = [
       slug: 'london-riots-london',
     },
   ],
+  [
+    'http://embedded-video.guardianapps.co.uk/?a=false&u=/politics/video/2014/feb/04/ukip-mep-gerard-batten-explosion-mosques-video',
+    'video',
+    {
+      scheme: 'https',
+      host: 'theguardian.com',
+      section: 'politics',
+      year: '2014',
+      month: 'feb',
+      day: '04',
+      slug: 'ukip-mep-gerard-batten-explosion-mosques-video',
+    },
+  ],
+  [
+    'http://embedded-video.guardianapps.co.uk/?a=false&u=/world/video/2013/mar/17/monster-eggs-miracle-chicken-china-video',
+    'video',
+    {
+      scheme: 'https',
+      host: 'theguardian.com',
+      section: 'world',
+      year: '2013',
+      month: 'mar',
+      day: '17',
+      slug: 'monster-eggs-miracle-chicken-china-video',
+    },
+  ],
+  [
+    'http://embedded-video.guardianapps.co.uk/?a=false&u=/world/video/2013/sep/03/malala-yousafzai-opens-library-birmingham-video',
+    'video',
+    {
+      scheme: 'https',
+      host: 'theguardian.com',
+      section: 'world',
+      year: '2013',
+      month: 'sep',
+      day: '03',
+      slug: 'malala-yousafzai-opens-library-birmingham-video',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -118,6 +157,8 @@ const refusedEmbedValues: Array<string> = [
   'http://www.guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json/extra',
   'https://evil.test/embed/video/world/video/2015/oct/08/syria-video',
   'https://embed.theguardian.com.evil.test/embed/video/world/video/2015/oct/08/syria-video',
+  'http://embedded-video.guardianapps.co.uk/?a=false',
+  'http://embedded-video.guardianapps.co.uk/?a=false&u=//evil.test/world/video/2013/mar/17/monster-eggs-miracle-chicken-china-video',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -145,6 +186,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json',
     'https://embed.theguardian.com/embed/video/uk/video/2011/aug/09/london-riots-london',
   ],
+  [
+    'http://embedded-video.guardianapps.co.uk/?a=false&u=/politics/video/2014/feb/04/ukip-mep-gerard-batten-explosion-mosques-video',
+    'https://embed.theguardian.com/embed/video/politics/video/2014/feb/04/ukip-mep-gerard-batten-explosion-mosques-video',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -166,6 +211,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.guardian.co.uk/uk/video/2011/aug/09/london-riots-london/json',
     'https://www.theguardian.com/uk/video/2011/aug/09/london-riots-london',
+  ],
+  [
+    'http://embedded-video.guardianapps.co.uk/?a=false&u=/world/video/2013/sep/03/malala-yousafzai-opens-library-birmingham-video',
+    'https://www.theguardian.com/world/video/2013/sep/03/malala-yousafzai-opens-library-birmingham-video',
   ],
 ]
 

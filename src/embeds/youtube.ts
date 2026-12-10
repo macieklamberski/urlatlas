@@ -16,13 +16,16 @@ const countryHostRegex = /^[a-z]{2}\.youtube\.com$/
 // The hosts that serve the embed routes: YouTube's own, its country hosts and its
 // privacy-enhanced host, and the Invidious and Piped instances, which serve YouTube's routes for
 // the same video IDs and read as YouTube's own player. `web1.nyc.youtube.com` no longer resolves,
-// and old feeds still carry its Flash player.
+// and old feeds still carry its Flash player. `youtube.co`, YouTube's Colombian domain, answers
+// 301 to the same path on `www.youtube.com`.
 const embedHosts = {
   exact: [
     'youtube.com',
     'www.youtube.com',
     'm.youtube.com',
     'music.youtube.com',
+    'youtube.co',
+    'www.youtube.co',
     countryHostRegex,
     'web1.nyc.youtube.com',
     'youtube-nocookie.com',

@@ -36,10 +36,35 @@ const embeds = embedRows([
     page: 'https://www.bbc.co.uk/news/{section}-{articleNumber}',
     isBuildOnly: true,
   },
+  // The news player plays an article's clip by its number, with or without its section, and answers
+  // 404 for a made-up one. The clip's page under `/news/av/` refuses framing.
+  {
+    key: 'newsArticle',
+    main: 'https://www.bbc.com/news/av-embeds/{articleNumber}',
+    aliases: [
+      '{scheme}://{host}/news/av-embeds/{articleNumber}',
+      '{scheme}://{host}/news/av-embeds/{section}-{articleNumber}',
+      '{scheme}://{host}/news/{section}-{articleNumber}/embed',
+      '{scheme}://{host}/news/av/{section}-{articleNumber}',
+      '{scheme}://{host}/news/av/{section}-{articleNumber}/{slug}',
+    ],
+    page: 'https://www.bbc.com/news/av/{section}-{articleNumber}',
+  },
   {
     key: 'worldService',
     main: 'https://www.bbc.com/ws/av-embeds/articles/{article}/{pid}/{language}',
     aliases: ['{scheme}://{host}/ws/av-embeds/articles/{article}/{pid}/{language}'],
+  },
+  // The World Service player also plays an article's clip by its language, section and number, and
+  // `/{language}/{section}-{articleNumber}/embed` answers 301 onto it.
+  {
+    key: 'worldServiceArticle',
+    main: 'https://www.bbc.com/{language}/av-embeds/{section}-{articleNumber}',
+    aliases: [
+      '{scheme}://{host}/{language}/av-embeds/{section}-{articleNumber}',
+      '{scheme}://{host}/{language}/{section}-{articleNumber}/embed',
+    ],
+    page: 'https://www.bbc.com/{language}/{section}-{articleNumber}',
   },
   {
     key: 'programme',

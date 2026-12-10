@@ -18,9 +18,11 @@ const checks = {
 // Each unit's player is `www.{host}/play/embed?urn=`. The shared player on `tp.srgssr.ch` answers
 // 301 onto it from any route words after the unit, or none. A video's page names the same urn, as
 // does the popup player by the id after `urn:{unit}:video:`. SRF's retired per-show player answers
-// 404, and its ids play on the current one. A video urn is read by the rows that write
-// `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL. A video
-// id does not say its unit, so a build writes SRF's player unless it selects the unit's variant.
+// 404, and its ids play on the current one. So do the ids of SF's Flash player and video portal on
+// `sf.tv`, which no longer resolves, and whose Flash player glues its options on with `&`. A video
+// urn is read by the rows that write `urn:{unit}:video:` themselves, so the popup player's id
+// builds the same main URL. A video id does not say its unit, so a build writes SRF's player
+// unless it selects the unit's variant.
 const embeds = embedRows([
   {
     key: 'video',
@@ -33,6 +35,9 @@ const embeds = embedRows([
       'https://www.srf.ch/play/tv/{show}/video/{slug}?urn=urn:srf:video:{id}{&startTime}',
       'https://www.srf.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
       'https://www.srf.ch/player/tv/{show}/videoembed/{slug}?id={id}{&startTime}',
+      'https://www.sf.tv/videoplayer/embed/{id}',
+      'https://www.sf.tv/videoplayer/embed/{id}&{settings}',
+      'https://videoportal.sf.tv/video?id={id}',
     ],
     page: 'https://www.srf.ch/play/tv/-/video/-?urn=urn:srf:video:{id}',
   },
@@ -114,6 +119,14 @@ const embeds = embedRows([
       'https://tp.srgssr.ch/p/{unit}?urn={rtrUrn}{&startTime}',
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn={rtrUrn}{&startTime}',
     ],
+  },
+  // RTS's short code answers 301 onto its player by a urn only the server knows. TSR's retired
+  // host answers 404, and its codes, under `/embed/` and the Flash player's `/v/embed/`, play on
+  // RTS's.
+  {
+    key: 'shortLink',
+    main: 'https://www.rts.ch/embed/{code}',
+    aliases: ['https://www.tsr.ch/embed/{code}', 'https://www.tsr.ch/v/embed/{code}'],
   },
 ])
 

@@ -928,11 +928,26 @@
     ]
   },
   "internetArchive": {
-    "internet-archive:bookmarks": "https://archive.org/bookmarks/despond?output=rss",
-    "internet-archive:collection": "https://archive.org/services/collection-rss.php?collection=oldtimeradio",
-    "internet-archive:forum": "https://archive.org/iathreads/posts-display-new.php?forum=prelinger&mode=rss",
-    "internet-archive:mediatype": "https://archive.org/services/collection-rss.php?mediatype=etree",
-    "internet-archive:search": "https://archive.org/services/collection-rss.php?query=subject%3Atrance"
+    "internet-archive:bookmarks": [
+      "https://archive.org/bookmarks/despond?output=rss",
+      "https://cors.archive.org/bookmarks/despond?output=rss"
+    ],
+    "internet-archive:collection": [
+      "https://archive.org/services/collection-rss.php?collection=oldtimeradio",
+      "https://cors.archive.org/services/collection-rss.php?collection=oldtimeradio"
+    ],
+    "internet-archive:forum": [
+      "https://archive.org/iathreads/posts-display-new.php?forum=prelinger&mode=rss",
+      "https://cors.archive.org/iathreads/posts-display-new.php?forum=prelinger&mode=rss"
+    ],
+    "internet-archive:mediatype": [
+      "https://archive.org/services/collection-rss.php?mediatype=etree",
+      "https://cors.archive.org/services/collection-rss.php?mediatype=etree"
+    ],
+    "internet-archive:search": [
+      "https://archive.org/services/collection-rss.php?query=subject%3Atrance",
+      "https://cors.archive.org/services/collection-rss.php?query=subject%3Atrance"
+    ]
   },
   "isProgrammer": {
     "is-programmer:comments": "http://bachue.is-programmer.com/comments.rss",
@@ -1131,13 +1146,19 @@
   "livejournal": {
     "livejournal:posts": [
       "https://news.livejournal.com/data/rss",
-      "https://news.livejournal.com/data/atom"
+      "https://news.livejournal.com/data/atom",
+      "https://www.livejournal.com/users/sbisson/data/rss",
+      "https://www.livejournal.com/~bagira/data/rss"
     ],
     "livejournal:posts-tag": [
       "https://vintage-ads.livejournal.com/data/rss?tag=food",
-      "https://vintage-ads.livejournal.com/data/atom?tag=food"
+      "https://vintage-ads.livejournal.com/data/atom?tag=food",
+      "https://www.livejournal.com/users/sbisson/data/rss?tag=books"
     ],
-    "livejournal:userpics": "https://news.livejournal.com/data/userpics"
+    "livejournal:userpics": [
+      "https://news.livejournal.com/data/userpics",
+      "https://www.livejournal.com/users/sbisson/data/userpics"
+    ]
   },
   "lobsters": {
     "lobsters:comments": "https://lobste.rs/comments.rss",
@@ -1896,7 +1917,8 @@
   "sourceforge": {
     "sourceforge:activity": [
       "https://sourceforge.net/p/filezilla/activity/feed",
-      "https://sourceforge.net/p/nmap/activity/feed"
+      "https://sourceforge.net/p/nmap/activity/feed",
+      "https://sourceforge.net/export/rss2_keepsake.php?group_id=190375"
     ],
     "sourceforge:bugs": "https://sourceforge.net/p/sevenzip/bugs/feed.rss",
     "sourceforge:discussion": [
@@ -1907,7 +1929,8 @@
     "sourceforge:discussion-thread": "https://sourceforge.net/p/lzmautils/discussion/708858/thread/96520b67/feed.rss",
     "sourceforge:files": [
       "https://sourceforge.net/projects/filezilla/rss",
-      "https://sourceforge.net/projects/nmap/rss"
+      "https://sourceforge.net/projects/nmap/rss",
+      "https://sourceforge.net/api/file/index/project-id/1922577/mtime/desc/limit/20/rss"
     ],
     "sourceforge:files-folder": "https://sourceforge.net/projects/mingw-w64/rss?path=/Toolchains%20targetting%20Win64",
     "sourceforge:news": [
@@ -1952,7 +1975,10 @@
     "spotify-for-creators:podcast": "https://anchor.fm/s/133d445c/podcast/rss"
   },
   "spreaker": {
-    "spreaker:podcast": "https://www.spreaker.com/show/1433865/episodes/feed"
+    "spreaker:podcast": [
+      "https://www.spreaker.com/show/1433865/episodes/feed",
+      "https://www.spreaker.com/user/7251878/episodes/feed"
+    ]
   },
   "squarespace": {
     "squarespace:category": "https://tierra-youngbloodfield-3ytp.squarespace.com/blog?category=Talks+With+T&format=rss",

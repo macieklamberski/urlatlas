@@ -19,6 +19,13 @@ const feeds = feedRows([
     main: 'https://sourceforge.net/p/{project}/activity/feed.atom',
     format: 'atom',
   },
+  // The old keepsake export names the project by its numeric id and answers 301 to the activity
+  // feed.
+  {
+    key: 'activity',
+    main: 'https://sourceforge.net/export/rss2_keepsake.php?group_id={projectId}',
+    format: 'rss',
+  },
   {
     key: 'project-feed',
     main: 'https://sourceforge.net/p/{project}/feed',
@@ -34,6 +41,12 @@ const feeds = feedRows([
     key: 'files',
     main: 'https://sourceforge.net/projects/{project}/rss',
     aliases: ['https://sourceforge.net/projects/{project}/rss?path=/'],
+  },
+  // The old file API names the project by its numeric id and answers 301 to the files feed.
+  {
+    key: 'files',
+    main: 'https://sourceforge.net/api/file/index/project-id/{projectId}/mtime/desc/limit/20/rss',
+    lenient: { trailingSlash: true },
   },
   // A folder path starts at the root folder, as `/Win64/Release`.
   {
