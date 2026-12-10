@@ -17,6 +17,9 @@ const feeds = feedRows([
     key: 'podcast',
     main: 'https://www.spreaker.com/show/{showId}/episodes/feed/items/{count}',
   },
+  // A user with one show answers 301 to that show's feed. A user with no show or with several
+  // answers 404.
+  { key: 'podcast', main: 'https://www.spreaker.com/user/{userId}/episodes/feed' },
 ])
 
 // `/show/{showId}` answers 301 to the show's page, which ends its slug with the show id.

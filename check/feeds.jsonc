@@ -1952,7 +1952,10 @@
     "spotify-for-creators:podcast": "https://anchor.fm/s/133d445c/podcast/rss"
   },
   "spreaker": {
-    "spreaker:podcast": "https://www.spreaker.com/show/1433865/episodes/feed"
+    "spreaker:podcast": [
+      "https://www.spreaker.com/show/1433865/episodes/feed",
+      "https://www.spreaker.com/user/7251878/episodes/feed"
+    ]
   },
   "squarespace": {
     "squarespace:category": "https://tierra-youngbloodfield-3ytp.squarespace.com/blog?category=Talks+With+T&format=rss",

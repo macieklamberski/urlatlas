@@ -8,10 +8,12 @@ const feedClaimUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
   'http://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+  'https://www.spreaker.com/user/7251878/episodes/feed',
 ]
 
 const edgeFeedClaimUrls = [
   'https://spreaker.com/show/12345/episodes/feed',
+  'http://spreaker.com/user/9560906/episodes/feed',
   'https://spreaker.com/show/12345/episodes/feed/items/1',
 ]
 
@@ -19,6 +21,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.spreaker.com/show/12345/episodes/feed',
     'https://www.spreaker.com/show/12345/episodes/feed',
+  ],
+  [
+    'http://www.spreaker.com/user/8960064/episodes/feed',
+    'https://www.spreaker.com/user/8960064/episodes/feed',
   ],
 ]
 
@@ -31,16 +37,22 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://spreaker.com/show/12345/episodes/feed/items/1',
     'https://www.spreaker.com/show/12345/episodes/feed/items/1',
   ],
+  [
+    'http://spreaker.com/user/9560906/episodes/feed',
+    'https://www.spreaker.com/user/9560906/episodes/feed',
+  ],
 ]
 
 const feedMainUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+  'https://www.spreaker.com/user/7251878/episodes/feed',
 ]
 
 const feedLeftAloneUrls = [
   'https://www.spreaker.com/show/12345/episodes',
   'https://example.com/show/12345/episodes/feed',
+  'https://www.spreaker.com/user/7251878/episodes/feed/',
 ]
 
 const pageCases: Array<PageCase> = [
