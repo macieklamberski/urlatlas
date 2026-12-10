@@ -23,6 +23,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'sourceforge:activity', format: 'rss' },
   ],
   [
+    'https://sourceforge.net/export/rss2_keepsake.php?group_id=190375',
+    { key: 'sourceforge:activity', format: 'rss' },
+  ],
+  [
     'https://sourceforge.net/mirror/example/activity/feed',
     { key: 'sourceforge:activity', format: 'rss' },
   ],
@@ -45,6 +49,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
   ['https://sourceforge.net/projects/example/rss?path=/', { key: 'sourceforge:files' }],
+  [
+    'https://sourceforge.net/api/file/index/project-id/1922577/mtime/desc/limit/20/rss',
+    { key: 'sourceforge:files' },
+  ],
   [
     'https://sourceforge.net/projects/example/rss?path=%2FExpect',
     { key: 'sourceforge:files-folder' },
@@ -133,6 +141,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
+  [
+    'https://sourceforge.net/api/file/index/project-id/1922577/mtime/desc/limit/20/rss/',
+    { key: 'sourceforge:files' },
+  ],
 ]
 
 const feedMainUrls = [
@@ -141,6 +153,8 @@ const feedMainUrls = [
   'https://sourceforge.net/p/example/feed.atom',
   'https://sourceforge.net/projects/example/rss',
   'https://sourceforge.net/projects/example/rss?path=/Expect',
+  'https://sourceforge.net/api/file/index/project-id/1922577/mtime/desc/limit/20/rss',
+  'https://sourceforge.net/export/rss2_keepsake.php?group_id=190375',
   'https://sourceforge.net/p/example/news/feed.rss',
   'https://sourceforge.net/p/example/bugs/feed.rss',
   'https://sourceforge.net/p/example/wiki/feed.rss',
@@ -205,6 +219,14 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.sourceforge.net/projects/example/rss',
     'https://sourceforge.net/projects/example/rss',
+  ],
+  [
+    'http://sourceforge.net/api/file/index/project-id/126892/mtime/desc/limit/20/rss/',
+    'https://sourceforge.net/api/file/index/project-id/126892/mtime/desc/limit/20/rss',
+  ],
+  [
+    'http://www.sourceforge.net/export/rss2_keepsake.php?group_id=190375',
+    'https://sourceforge.net/export/rss2_keepsake.php?group_id=190375',
   ],
 ]
 

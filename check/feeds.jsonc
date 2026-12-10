@@ -1896,7 +1896,8 @@
   "sourceforge": {
     "sourceforge:activity": [
       "https://sourceforge.net/p/filezilla/activity/feed",
-      "https://sourceforge.net/p/nmap/activity/feed"
+      "https://sourceforge.net/p/nmap/activity/feed",
+      "https://sourceforge.net/export/rss2_keepsake.php?group_id=190375"
     ],
     "sourceforge:bugs": "https://sourceforge.net/p/sevenzip/bugs/feed.rss",
     "sourceforge:discussion": [
@@ -1907,7 +1908,8 @@
     "sourceforge:discussion-thread": "https://sourceforge.net/p/lzmautils/discussion/708858/thread/96520b67/feed.rss",
     "sourceforge:files": [
       "https://sourceforge.net/projects/filezilla/rss",
-      "https://sourceforge.net/projects/nmap/rss"
+      "https://sourceforge.net/projects/nmap/rss",
+      "https://sourceforge.net/api/file/index/project-id/1922577/mtime/desc/limit/20/rss"
     ],
     "sourceforge:files-folder": "https://sourceforge.net/projects/mingw-w64/rss?path=/Toolchains%20targetting%20Win64",
     "sourceforge:news": [
