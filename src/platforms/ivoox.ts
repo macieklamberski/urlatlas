@@ -7,9 +7,9 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
-// A country host, as `de.ivoox.com` or `mx.ivoox.com`, serves the feed paths of `www` and redirects
-// each to the same feed. A two-letter label that names no country, as `uk`, redirects to the home
-// page, so its feed fails validation.
+// A country host, as `de.ivoox.com` or `mx.ivoox.com`, serves the feed paths of `www`: a show's
+// feed redirects to the feed host, and a group's or playlist's answers with the same bytes. A
+// two-letter label that names no country, as `uk`, redirects to the home page.
 const countryHostRegex = /^[a-z]{2}\.ivoox\.com$/
 
 const feedHosts = { exact: [countryHostRegex] }
