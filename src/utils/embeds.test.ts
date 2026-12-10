@@ -309,6 +309,50 @@ describe('defineEmbedUrls with wrapper rows', () => {
     expect(read?.values).toMatchObject(expected)
   })
 
+  it('should read a relative URL in a wrapper against its base', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+      {
+        key: 'track',
+        main: 'https://player.example.com/{?path}',
+        unwrap: 'path',
+        unwrapBase: 'https://example.com',
+      },
+    ])
+    const based = defineEmbedUrls(rows)
+    const value = 'https://player.example.com/?path=/alice/song'
+    const expected = 'https://example.com/alice/song'
+
+    expect(based.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should return undefined for a relative URL in a wrapper with no base', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://player.example.com/{?path}', unwrap: 'path' },
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+    ])
+    const baseless = defineEmbedUrls(rows)
+    const value = 'https://player.example.com/?path=/alice/song'
+
+    expect(baseless.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a host-relative URL in a wrapper that resolves off its base', () => {
+    const rows = embedRows([
+      {
+        key: 'track',
+        main: 'https://player.example.com/{?path}',
+        unwrap: 'path',
+        unwrapBase: 'https://example.com',
+      },
+      { key: 'track', main: 'https://example.com/{user}/{track}' },
+    ])
+    const based = defineEmbedUrls(rows)
+    const value = 'https://player.example.com/?path=//evil.test/alice/song'
+
+    expect(based.readUrl(value)).toBeUndefined()
+  })
+
   it('should read a row page on a table with wrapper rows', () => {
     const rows = embedRows([
       { key: 'track', main: 'https://player.example.com/{?url}', unwrap: 'url' },
