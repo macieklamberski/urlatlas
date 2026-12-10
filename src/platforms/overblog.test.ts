@@ -10,6 +10,10 @@ const feedClaimCases = [
   'https://alice.over-blog.ch/rss',
   'https://alice.over-blog.co.uk/rss',
   'https://alice.overblog.com/rss',
+  'http://imam.almahdi.over-blog.com/rss',
+  'http://eaum.services.overblog.com/rss',
+  'http://mythologie.grecque.over-blog.fr/rss',
+  'http://tuto-informatique.seb30.overblog.com/rss',
   'http://passionbio.over-blog.com/rss-articles.xml',
   'http://polyborus.over-blog.com/rss-articles.xml',
 ]
@@ -31,12 +35,27 @@ const pageCases: Array<PageCase> = [
   ['https://alice.over.blog/', 'blog', { host: 'alice.over.blog', scheme: 'https' }],
   ['http://alice.over-blog.fr/', 'blog', { host: 'alice.over-blog.fr', scheme: 'http' }],
   ['https://alice.over-blog.co.uk/', 'blog', { host: 'alice.over-blog.co.uk', scheme: 'https' }],
+  [
+    'http://imam.almahdi.over-blog.com/',
+    'blog',
+    { host: 'imam.almahdi.over-blog.com', scheme: 'http' },
+  ],
+  [
+    'http://www.manuelnhuf801.over.blog/',
+    'blog',
+    { host: 'www.manuelnhuf801.over.blog', scheme: 'http' },
+  ],
+  [
+    'http://www.imam-almahdi.over-blog.com/',
+    'blog',
+    { host: 'www.imam-almahdi.over-blog.com', scheme: 'http' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://over-blog.com/',
   'https://www.over-blog.com/',
-  'https://a.b.over-blog.com/',
+  'https://over-blog.example.com/',
   'https://example.com/',
   'not-a-url',
 ]
@@ -45,6 +64,28 @@ const feedMainUrls = [
   'https://alice.over-blog.com/rss',
   'http://alice.over-blog.fr/rss',
   'https://alice.over.blog/rss',
+]
+
+const dottedTenantMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://imam.almahdi.over-blog.com/rss', 'http://imam-almahdi.over-blog.com/rss'],
+  ['http://imam.almahdi.overblog.com/rss', 'http://imam-almahdi.overblog.com/rss'],
+  [
+    'http://mes.loisirs.creatifs.over-blog.com/rss',
+    'http://mes-loisirs-creatifs.over-blog.com/rss',
+  ],
+  ['http://mes.loisirs.creatifs.overblog.com/rss', 'http://mes-loisirs-creatifs.overblog.com/rss'],
+  ['http://eaum.services.over-blog.com/rss', 'http://eaum-services.over-blog.com/rss'],
+  ['http://eaum.services.overblog.com/rss', 'http://eaum-services.overblog.com/rss'],
+  [
+    'http://tuto-informatique.seb30.over-blog.com/rss',
+    'http://tuto-informatique-seb30.over-blog.com/rss',
+  ],
+  [
+    'http://tuto-informatique.seb30.overblog.com/rss',
+    'http://tuto-informatique-seb30.overblog.com/rss',
+  ],
+  ['http://mythologie.grecque.over-blog.fr/rss', 'http://mythologie-grecque.over-blog.fr/rss'],
+  ['http://www.imam.almahdi.over-blog.com/rss', 'http://imam-almahdi.over-blog.com/rss'],
 ]
 
 describe('overblog', () => {
@@ -83,8 +124,14 @@ describe('overblog', () => {
       expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed on a nested subdomain', () => {
-      const value = 'https://blog.alice.over-blog.com/rss'
+    it('should return undefined for a feed on the www host of over.blog', () => {
+      const value = 'https://www.over.blog/rss'
+
+      expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another domain under a brand label', () => {
+      const value = 'https://alice.over-blog.example.com/rss'
 
       expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -105,6 +152,14 @@ describe('overblog', () => {
   })
 
   describe('forSite', () => {
+    it('should build the feed of a dotted tenant with hyphens for dots', () => {
+      const value = 'http://imam.almahdi.over-blog.com/2019/01/post.html'
+      const expected = 'http://imam-almahdi.over-blog.com/rss'
+      const feedUrl = overblog.feeds.forSite(value)?.getFeedUrl('posts')
+
+      expect(feedUrl).toBe(expected)
+    })
+
     it('should build the posts feed of the blog of a page', () => {
       const value = 'https://alice.over-blog.com/2014/02/example-post.html'
       const expected = 'https://alice.over-blog.com/rss'
@@ -151,6 +206,13 @@ describe('overblog', () => {
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [overblog])).toBeUndefined()
     })
+
+    it.each(dottedTenantMainUrlCases)(
+      'should write %s with hyphens for dots',
+      (value, expected) => {
+        expectMainFeedUrl(overblog, [value, expected], false)
+      },
+    )
 
     it('should drop www in front of a blog under http', () => {
       const value = 'http://www.alice.over-blog.fr/rss'
