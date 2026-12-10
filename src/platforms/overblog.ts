@@ -6,7 +6,14 @@ import { getBrandDomainCheck } from '../utils/urls.js'
 
 const hosts = { tenant: [getBrandDomainCheck(['over-blog', 'overblog']), 'over.blog'] }
 
-const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
+const feeds = feedRows([
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/rss',
+    // The old file name, which redirects to `/rss`.
+    aliases: ['{scheme}://{host}/rss-articles.xml'],
+  },
+])
 
 const pages = urlRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
