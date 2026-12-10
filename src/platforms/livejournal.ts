@@ -33,6 +33,10 @@ const isJournalName = (journal: string): boolean => {
   return dotlessRegex.test(journal) && isJournalSubdomain(host) && host !== 'www.livejournal.com'
 }
 
+// A community whose name starts or ends with `-` or `_` serves its feeds on the community host
+// itself, and its path on the users host redirects there.
+const edgeNameRegex = /^(?:[-_][^.]*|[^.]*[-_])$/
+
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
 // site.
 const checks = { host: isJournalHost, journal: dotlessRegex }
@@ -46,53 +50,46 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}{/base*}/data/atom', format: 'atom' },
   { key: 'userpics', main: '{scheme}://{host}{/base*}/data/userpics', format: 'atom' },
-  // A `{host}` row claims a feed on a journal's subdomain, so the feeds the users, community or www
-  // host serves under a journal's path are claimed by their own rows, on that host alone.
   {
     key: 'posts-tag',
-    main: '{scheme}://users.livejournal.com/{journal}/data/rss?tag={tag}',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/rss?tag={tag}',
     format: 'rss',
+    checks: { edgeJournal: edgeNameRegex },
   },
   {
     key: 'posts-tag',
-    main: '{scheme}://users.livejournal.com/{journal}/data/atom?tag={tag}',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/atom?tag={tag}',
     format: 'atom',
+    checks: { edgeJournal: edgeNameRegex },
   },
-  { key: 'posts', main: '{scheme}://users.livejournal.com/{journal}/data/rss', format: 'rss' },
-  { key: 'posts', main: '{scheme}://users.livejournal.com/{journal}/data/atom', format: 'atom' },
-  {
-    key: 'userpics',
-    main: '{scheme}://users.livejournal.com/{journal}/data/userpics',
-    format: 'atom',
-  },
-  {
-    key: 'posts-tag',
-    main: '{scheme}://community.livejournal.com/{journal}/data/rss?tag={tag}',
-    format: 'rss',
-  },
-  {
-    key: 'posts-tag',
-    main: '{scheme}://community.livejournal.com/{journal}/data/atom?tag={tag}',
-    format: 'atom',
-  },
-  { key: 'posts', main: '{scheme}://community.livejournal.com/{journal}/data/rss', format: 'rss' },
   {
     key: 'posts',
-    main: '{scheme}://community.livejournal.com/{journal}/data/atom',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/rss',
+    format: 'rss',
+    checks: { edgeJournal: edgeNameRegex },
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/atom',
     format: 'atom',
+    checks: { edgeJournal: edgeNameRegex },
   },
   {
     key: 'userpics',
-    main: '{scheme}://community.livejournal.com/{journal}/data/userpics',
+    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/userpics',
     format: 'atom',
+    checks: { edgeJournal: edgeNameRegex },
   },
-  // The www host serves a journal's feeds under `/users/{journal}` and `/~{journal}`, each
-  // answering with a redirect to the same feed on the journal's subdomain, where they are stored.
+  // The users and community hosts serve a journal's feeds under its name, and the www host under
+  // `/users/{journal}` and `/~{journal}`, each redirecting to the journal's subdomain, where they
+  // are stored. A `{host}` row above claims a feed on the subdomain itself.
   {
     key: 'posts-tag',
     main: '{scheme}://{journal}.livejournal.com/data/rss?tag={tag}',
     format: 'rss',
     aliases: [
+      '{scheme}://users.livejournal.com/{journal}/data/rss?tag={tag}',
+      '{scheme}://community.livejournal.com/{journal}/data/rss?tag={tag}',
       '{scheme}://www.livejournal.com/users/{journal}/data/rss?tag={tag}',
       '{scheme}://www.livejournal.com/~{journal}/data/rss?tag={tag}',
     ],
@@ -103,6 +100,8 @@ const feeds = feedRows([
     main: '{scheme}://{journal}.livejournal.com/data/atom?tag={tag}',
     format: 'atom',
     aliases: [
+      '{scheme}://users.livejournal.com/{journal}/data/atom?tag={tag}',
+      '{scheme}://community.livejournal.com/{journal}/data/atom?tag={tag}',
       '{scheme}://www.livejournal.com/users/{journal}/data/atom?tag={tag}',
       '{scheme}://www.livejournal.com/~{journal}/data/atom?tag={tag}',
     ],
@@ -113,6 +112,8 @@ const feeds = feedRows([
     main: '{scheme}://{journal}.livejournal.com/data/rss',
     format: 'rss',
     aliases: [
+      '{scheme}://users.livejournal.com/{journal}/data/rss',
+      '{scheme}://community.livejournal.com/{journal}/data/rss',
       '{scheme}://www.livejournal.com/users/{journal}/data/rss',
       '{scheme}://www.livejournal.com/~{journal}/data/rss',
     ],
@@ -123,6 +124,8 @@ const feeds = feedRows([
     main: '{scheme}://{journal}.livejournal.com/data/atom',
     format: 'atom',
     aliases: [
+      '{scheme}://users.livejournal.com/{journal}/data/atom',
+      '{scheme}://community.livejournal.com/{journal}/data/atom',
       '{scheme}://www.livejournal.com/users/{journal}/data/atom',
       '{scheme}://www.livejournal.com/~{journal}/data/atom',
     ],
@@ -133,6 +136,8 @@ const feeds = feedRows([
     main: '{scheme}://{journal}.livejournal.com/data/userpics',
     format: 'atom',
     aliases: [
+      '{scheme}://users.livejournal.com/{journal}/data/userpics',
+      '{scheme}://community.livejournal.com/{journal}/data/userpics',
       '{scheme}://www.livejournal.com/users/{journal}/data/userpics',
       '{scheme}://www.livejournal.com/~{journal}/data/userpics',
     ],

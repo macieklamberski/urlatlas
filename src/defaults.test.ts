@@ -19,6 +19,7 @@ const valuesPassingChecks: UrlValues = {
   clanId: '42',
   locale: 'en',
   language: 'en',
+  edgeJournal: '-alice-',
 }
 
 const getClaimedHost = ({ hosts }: Platform): string => {

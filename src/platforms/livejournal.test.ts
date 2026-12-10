@@ -85,11 +85,16 @@ const feedMainUrls = [
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
   'https://sbisson.livejournal.com/data/rss',
+  'https://community.livejournal.com/--doll--/data/rss',
+  'https://community.livejournal.com/alice_/data/atom',
 ]
 
 const feedLeftAloneUrls = [
   'https://alice.livejournal.com/tag/music',
   'https://www.livejournal.com/users/m/data/rss',
+  'https://users.livejournal.com/m/data/rss',
+  'https://community.livejournal.com/m/data/rss',
+  'https://community.livejournal.com/www/data/rss',
   'https://example.com/data/rss',
 ]
 
@@ -98,6 +103,41 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
+  [
+    'https://community.livejournal.com/vintage_ads/data/rss',
+    'https://vintage-ads.livejournal.com/data/rss',
+  ],
+  [
+    'https://community.livejournal.com/vintage_ads/data/atom',
+    'https://vintage-ads.livejournal.com/data/atom',
+  ],
+  [
+    'https://community.livejournal.com/vintage_ads/data/rss?tag=food',
+    'https://vintage-ads.livejournal.com/data/rss?tag=food',
+  ],
+  [
+    'https://community.livejournal.com/vintage_ads/data/atom?tag=food',
+    'https://vintage-ads.livejournal.com/data/atom?tag=food',
+  ],
+  [
+    'https://community.livejournal.com/vintage_ads/data/userpics',
+    'https://vintage-ads.livejournal.com/data/userpics',
+  ],
+  ['http://community.livejournal.com/ru_lj/data/rss', 'http://ru-lj.livejournal.com/data/rss'],
+  [
+    'https://community.livejournal.com/ohnotheydidnt/data/rss',
+    'https://ohnotheydidnt.livejournal.com/data/rss',
+  ],
+  ['https://users.livejournal.com/bagira/data/rss', 'https://bagira.livejournal.com/data/rss'],
+  [
+    'https://users.livejournal.com/sbisson/data/atom?tag=books',
+    'https://sbisson.livejournal.com/data/atom?tag=books',
+  ],
+  [
+    'https://users.livejournal.com/sbisson/data/userpics',
+    'https://sbisson.livejournal.com/data/userpics',
+  ],
+  ['http://users.livejournal.com/ru_lj/data/rss', 'http://ru-lj.livejournal.com/data/rss'],
   ['http://www.livejournal.com/~bagira/data/rss', 'http://bagira.livejournal.com/data/rss'],
   [
     'https://www.livejournal.com/users/sbisson/data/rss',
