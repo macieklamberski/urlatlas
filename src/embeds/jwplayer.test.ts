@@ -81,6 +81,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://cdn.jwplayer.com/players/3yxeA1jN-owKqLLyJ.html',
   ],
   [
+    'http://content.bitsontherun.com/players/kh6HD3GG-ikv9kGND.js',
+    'https://cdn.jwplayer.com/players/kh6HD3GG-ikv9kGND.html',
+  ],
+  [
     'https://cdn.jwplayer.com/previews/XtkmEUkk-mFslriqe',
     'https://cdn.jwplayer.com/players/XtkmEUkk-mFslriqe.html',
   ],
