@@ -10,6 +10,10 @@ const feedClaimCases = [
   'https://alice.over-blog.ch/rss',
   'https://alice.over-blog.co.uk/rss',
   'https://alice.overblog.com/rss',
+  'http://imam.almahdi.over-blog.com/rss',
+  'http://eaum.services.overblog.com/rss',
+  'http://mythologie.grecque.over-blog.fr/rss',
+  'http://blog.imam.almahdi.over-blog.com/rss',
 ]
 
 const feedMainUrlCases = ['https://example.com/rss']
@@ -24,12 +28,17 @@ const pageCases: Array<PageCase> = [
   ['https://alice.over.blog/', 'blog', { host: 'alice.over.blog', scheme: 'https' }],
   ['http://alice.over-blog.fr/', 'blog', { host: 'alice.over-blog.fr', scheme: 'http' }],
   ['https://alice.over-blog.co.uk/', 'blog', { host: 'alice.over-blog.co.uk', scheme: 'https' }],
+  [
+    'http://imam.almahdi.over-blog.com/',
+    'blog',
+    { host: 'imam.almahdi.over-blog.com', scheme: 'http' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://over-blog.com/',
   'https://www.over-blog.com/',
-  'https://a.b.over-blog.com/',
+  'https://over-blog.example.com/',
   'https://example.com/',
   'not-a-url',
 ]
@@ -38,6 +47,7 @@ const feedMainUrls = [
   'https://alice.over-blog.com/rss',
   'http://alice.over-blog.fr/rss',
   'https://alice.over.blog/rss',
+  'http://imam.almahdi.over-blog.com/rss',
 ]
 
 describe('overblog', () => {
@@ -76,8 +86,14 @@ describe('overblog', () => {
       expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed on a nested subdomain', () => {
-      const value = 'https://blog.alice.over-blog.com/rss'
+    it('should return undefined for a feed on the www host of over.blog', () => {
+      const value = 'https://www.over.blog/rss'
+
+      expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another domain under a brand label', () => {
+      const value = 'https://alice.over-blog.example.com/rss'
 
       expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
     })
