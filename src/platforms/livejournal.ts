@@ -79,7 +79,7 @@ const feeds = feedRows([
     format: 'atom',
   },
   // The www host serves a journal's feeds under `/users/{journal}` and `/~{journal}`, each
-  // answering 301 to the same feed on the journal's subdomain.
+  // answering with a redirect to the same feed on the journal's subdomain.
   {
     key: 'posts-tag',
     main: '{scheme}://www.livejournal.com/users/{journal}/data/rss?tag={tag}',

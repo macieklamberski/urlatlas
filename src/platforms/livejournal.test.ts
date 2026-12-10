@@ -73,6 +73,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://livejournal.com/users/sbisson/data/rss', { key: 'livejournal:posts', format: 'rss' }],
   ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
 ]
 
