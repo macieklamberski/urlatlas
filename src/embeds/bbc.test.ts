@@ -15,6 +15,12 @@ const embedCases: Array<EmbedCase> = [
     { article: 'cy8k2nd7e9no', pid: 'p0lq8w8f', language: 'en-GB' },
   ],
   ['https://www.bbc.co.uk/programmes/p01tclqw/player', 'programme', { pid: 'p01tclqw' }],
+  ['https://www.bbc.com/news/av-embeds/48753590', 'newsArticle', { articleNumber: '48753590' }],
+  [
+    'https://www.bbc.com/portuguese/av-embeds/brasil-47879036',
+    'worldServiceArticle',
+    { language: 'portuguese', section: 'brasil', articleNumber: '47879036' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -29,6 +35,38 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'programme',
     { scheme: 'http', host: 'www.bbc.co.uk', pid: 'p00l180n' },
   ],
+  [
+    'https://www.bbc.com/news/av/uk-48753590/naomi-campbell-on-diversity-colourism-and-windrush',
+    'newsArticle',
+    {
+      scheme: 'https',
+      host: 'www.bbc.com',
+      section: 'uk',
+      articleNumber: '48753590',
+      slug: 'naomi-campbell-on-diversity-colourism-and-windrush',
+    },
+  ],
+  [
+    'https://www.bbc.com/news/av/science-environment-47799042',
+    'newsArticle',
+    {
+      scheme: 'https',
+      host: 'www.bbc.com',
+      section: 'science-environment',
+      articleNumber: '47799042',
+    },
+  ],
+  [
+    'https://www.bbc.com/portuguese/brasil-47879036/embed',
+    'worldServiceArticle',
+    {
+      scheme: 'https',
+      host: 'www.bbc.com',
+      language: 'portuguese',
+      section: 'brasil',
+      articleNumber: '47879036',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -36,7 +74,6 @@ const refusedEmbedValues: Array<string> = [
   'https://www.bbc.com/news/av/embed/p06sf6tr/av-embeds',
   'https://www.bbc.com/news/av/embed/p06sf6tr',
   'https://www.bbc.com/news/av-embeds/46292361/vpid/',
-  'https://www.bbc.com/news/av/science-environment-47799042',
   'https://www.bbc.com/ws/av-embeds/articles/cy8k2nd7e9no/en-GB/',
   'https://www.bbc.co.uk/PROGRAMMES/p01tclqw/PLAYER',
   'https://www.bbc.co.uk/syndicationportal/playlist/index/value/15064396',
@@ -82,6 +119,21 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.bbc.com/programmes/p01tclqw/player',
     'https://www.bbc.co.uk/programmes/p01tclqw/player',
   ],
+  [
+    'https://www.bbc.com/news/av/uk-48753590/naomi-campbell-on-diversity-colourism-and-windrush',
+    'https://www.bbc.com/news/av-embeds/48753590',
+  ],
+  [
+    'https://www.bbc.com/news/av/business-49155693/would-you-take-time-out-to-watch-someone-eat-on-youtube',
+    'https://www.bbc.com/news/av-embeds/49155693',
+  ],
+  ['https://www.bbc.co.uk/news/av/uk-48753590', 'https://www.bbc.com/news/av-embeds/48753590'],
+  ['https://www.bbc.com/news/av-embeds/uk-48753590', 'https://www.bbc.com/news/av-embeds/48753590'],
+  ['https://www.bbc.com/news/uk-48753590/embed', 'https://www.bbc.com/news/av-embeds/48753590'],
+  [
+    'https://www.bbc.com/portuguese/brasil-47879036/embed',
+    'https://www.bbc.com/portuguese/av-embeds/brasil-47879036',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
@@ -90,11 +142,16 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'http://www.bbc.co.uk/iplayer/playlist/p00l180n/suppress_masterbrand/suppress_related_episodes',
     'https://www.bbc.co.uk/programmes/p00l180n',
   ],
+  [
+    'https://www.bbc.com/news/av/uk-48753590/naomi-campbell-on-diversity-colourism-and-windrush',
+    'https://www.bbc.com/news/av/uk-48753590',
+  ],
 ]
 
 const pagelessEmbedValues: Array<string> = [
   'https://www.bbc.com/news/av-embeds/46292361/vpid/p06sf6tr',
   'https://www.bbc.com/ws/av-embeds/articles/cy8k2nd7e9no/p0lq8w8f/en-GB',
+  'https://www.bbc.com/news/av-embeds/48753590',
 ]
 
 describe('bbc', () => {
@@ -153,6 +210,14 @@ describe('bbc', () => {
       const value = 'https://www.bbc.com/news/av-embeds/13614478/vpid/p00h8wqt'
       const pageOptions = { values: { section: 'technology' } }
       const expected = 'https://www.bbc.com/news/technology-13614478'
+
+      expect(bbc.getPageUrl(value, pageOptions)).toBe(expected)
+    })
+
+    it('should build the clip page of a news player by article number under that section', () => {
+      const value = 'https://www.bbc.com/news/av-embeds/48753590'
+      const pageOptions = { values: { section: 'uk' } }
+      const expected = 'https://www.bbc.com/news/av/uk-48753590'
 
       expect(bbc.getPageUrl(value, pageOptions)).toBe(expected)
     })
