@@ -6,7 +6,8 @@ import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, getRegionHostCheck } from '../utils/urls.js'
 
 // A country host, as `de.ivoox.com` or `mx.ivoox.com`, serves the paths of `www`: a show's feed
-// redirects to the feed host, and a group's or playlist's answers with the same bytes.
+// redirects to the feed host, and a group's or playlist's answers with the same bytes. A show's or
+// episode's page redirects to its `www` page.
 const countryHostCheck = getRegionHostCheck('ivoox.com')
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com', countryHostCheck] }
