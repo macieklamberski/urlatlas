@@ -11,6 +11,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://s3.amazonaws.com/feed.podbean.com/erinnotes/feed.xml', { key: 'podbean:podcast' }],
   ['https://dave1show.podbean.com/feed.xml', { key: 'podbean:podcast' }],
   ['http://dave1show.podbean.com/feed.xml', { key: 'podbean:podcast' }],
+  ['http://detroitwae.podbean.com/feed/', { key: 'podbean:podcast' }],
+  ['https://detroitwae.podbean.com/feed', { key: 'podbean:podcast' }],
+  ['https://weddedtohenry.podbean.com/last1/feed.xml', { key: 'podbean:podcast' }],
+  ['https://feedsrc.podbean.com/smiles8796/feed.xml', { key: 'podbean:podcast' }],
   ['https://feed.podbean.com/alice/last1/feed.xml', { key: 'podbean:latest' }],
   ['http://feed.podbean.com/alice/last1/feed.xml', { key: 'podbean:latest' }],
 ]
@@ -23,6 +27,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   ['http://feed.podbean.com/alice/last1/feed.xml', 'https://feed.podbean.com/alice/last1/feed.xml'],
   ['http://alice.podbean.com/feed.xml', 'https://feed.podbean.com/alice/feed.xml'],
+  ['http://detroitwae.podbean.com/feed/', 'https://feed.podbean.com/detroitwae/feed.xml'],
+  [
+    'https://weddedtohenry.podbean.com/last1/feed.xml',
+    'https://feed.podbean.com/weddedtohenry/feed.xml',
+  ],
+  [
+    'https://feedsrc.podbean.com/smiles8796/feed.xml',
+    'https://feed.podbean.com/smiles8796/feed.xml',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -31,6 +44,7 @@ const pageCases: Array<PageCase> = [
   ['http://alice.podbean.com/e/some-episode', 'podcast', { show: 'alice' }],
   ['https://feed.podbean.com/myshow/feed.xml', 'feedHost', {}],
   ['https://feed.podbean.com', 'feedHost', {}],
+  ['https://feedsrc.podbean.com/smiles8796/feed.xml', 'feedHost', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -141,12 +155,13 @@ describe('podbean', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the podcast feed on the feed host and in its S3 bucket', () => {
+    it('should return the podcast feed on both feed hosts and in its S3 bucket', () => {
       const value = { show: 'alice' }
       const expected: FeedSpellings = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',
+          'https://feedsrc.podbean.com/alice/feed.xml',
         ],
         hint: { key: 'podbean:podcast' },
       }
@@ -154,14 +169,18 @@ describe('podbean', () => {
       expect(podbean.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
 
-    it('should include the old feed path of the show subdomain', () => {
+    it('should include the old feed paths of the show subdomain', () => {
       const value = 'https://alice.podbean.com/e/some-episode'
       const params = { show: 'alice' }
       const expected: FeedSpellings = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',
+          'https://feedsrc.podbean.com/alice/feed.xml',
           'https://alice.podbean.com/feed.xml',
+          'https://alice.podbean.com/feed/',
+          'https://alice.podbean.com/feed',
+          'https://alice.podbean.com/last1/feed.xml',
         ],
         hint: { key: 'podbean:podcast' },
       }
