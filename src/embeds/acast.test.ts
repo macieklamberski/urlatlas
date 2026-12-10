@@ -33,6 +33,12 @@ const embedCases: Array<EmbedCase> = [
     'episode',
     { slug: 'my-show', episode: 'some-episode', seek: '120' },
   ],
+  ['https://player.pippa.io/natalie-sisson', 'show', { slug: 'natalie-sisson' }],
+  [
+    'https://player.pippa.io/jackson-fuller/episodes/angela-alioto-talks-flintstone-house?theme=default&cover=1&latest=1',
+    'episode',
+    { slug: 'jackson-fuller', episode: 'angela-alioto-talks-flintstone-house' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -71,6 +77,11 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://player.acast.com/my-show/episodes/some-episode?theme=default&cover=1&latest=1',
     'https://embed.acast.com/my-show/some-episode',
+  ],
+  ['https://player.pippa.io/natalie-sisson', 'https://embed.acast.com/natalie-sisson'],
+  [
+    'https://player.pippa.io/jackson-fuller/episodes/angela-alioto-talks-flintstone-house?theme=default&cover=1&latest=1',
+    'https://embed.acast.com/jackson-fuller/angela-alioto-talks-flintstone-house',
   ],
 ]
 
