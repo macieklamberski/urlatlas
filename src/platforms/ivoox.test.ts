@@ -135,6 +135,52 @@ const pageCases: Array<PageCase> = [
     'episode',
     { slug: 'example-episode-audios-mp3', episodeId: '5678', page: '1' },
   ],
+  [
+    'https://mx.ivoox.com/podcast-puedario-eleazar_sq_f1916740_1.html',
+    'podcast',
+    {
+      scheme: 'https',
+      host: 'mx.ivoox.com',
+      slug: 'podcast-puedario-eleazar',
+      podcastId: '1916740',
+      page: '1',
+    },
+  ],
+  [
+    'https://de.ivoox.com/es/podcast-puedario-eleazar_sq_f1916740_1.html',
+    'podcast',
+    {
+      scheme: 'https',
+      host: 'de.ivoox.com',
+      locale: 'es',
+      slug: 'podcast-puedario-eleazar',
+      podcastId: '1916740',
+      page: '1',
+    },
+  ],
+  [
+    'https://mx.ivoox.com/episodio-1-perfeccion-audios-mp3_rf_62376627_1.html',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'mx.ivoox.com',
+      slug: 'episodio-1-perfeccion-audios-mp3',
+      episodeId: '62376627',
+      page: '1',
+    },
+  ],
+  [
+    'https://de.ivoox.com/es/episodio-1-perfeccion-audios-mp3_rf_62376627_1.html',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'de.ivoox.com',
+      locale: 'es',
+      slug: 'episodio-1-perfeccion-audios-mp3',
+      episodeId: '62376627',
+      page: '1',
+    },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -150,6 +196,9 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com/podcast-name_sq_f1234_1.html',
   'https://example.com/podcast-example-show_sq_f1234_1.html',
+  'https://go.ivoox.com/podcast-puedario-eleazar_sq_f1916740_1.html',
+  'https://abc.ivoox.com/episodio-1-perfeccion-audios-mp3_rf_62376627_1.html',
+  'https://de.ivoox.com.example.com/podcast-puedario-eleazar_sq_f1916740_1.html',
   'not-a-url',
 ]
 
