@@ -128,11 +128,22 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.bbc.com/news/av-embeds/49155693',
   ],
   ['https://www.bbc.co.uk/news/av/uk-48753590', 'https://www.bbc.com/news/av-embeds/48753590'],
-  ['https://www.bbc.com/news/av-embeds/uk-48753590', 'https://www.bbc.com/news/av-embeds/48753590'],
-  ['https://www.bbc.com/news/uk-48753590/embed', 'https://www.bbc.com/news/av-embeds/48753590'],
+  [
+    'https://www.bbc.com/news/science-environment-35172409/embed',
+    'https://www.bbc.com/news/av-embeds/35172409',
+  ],
+  [
+    'https://www.bbc.com/news/av-embeds/science-environment-35172409',
+    'https://www.bbc.com/news/av-embeds/35172409',
+  ],
+  ['https://www.bbc.co.uk/news/av-embeds/46767850', 'https://www.bbc.com/news/av-embeds/46767850'],
   [
     'https://www.bbc.com/portuguese/brasil-47879036/embed',
     'https://www.bbc.com/portuguese/av-embeds/brasil-47879036',
+  ],
+  [
+    'https://www.bbc.com/persian/arts-54563954/embed',
+    'https://www.bbc.com/persian/av-embeds/arts-54563954',
   ],
 ]
 
