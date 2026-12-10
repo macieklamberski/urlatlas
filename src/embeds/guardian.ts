@@ -18,6 +18,14 @@ const embeds = embedRows([
     ],
     page: 'https://www.theguardian.com/{section}/video/{year}/{month}/{day}/{slug}',
   },
+  // The retired player host answers 404 to every frame. Its `u` holds the video page's path, which
+  // resolves against the page host.
+  {
+    key: 'video',
+    main: 'https://embedded-video.guardianapps.co.uk/{?u}',
+    unwrap: 'u',
+    unwrapBase: 'https://theguardian.com',
+  },
 ])
 
 const embedOptions = {
