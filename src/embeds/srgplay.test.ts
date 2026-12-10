@@ -173,6 +173,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://www.srf.ch/player/tv/tagesschau--vom-19-07-2013/videoembed/g20-will-steuerschlupfloecher-stopfen?id=620986d4-4b67-4c35-9be7-e80ef4baa706&mode=embed',
     'https://www.srf.ch/play/embed?urn=urn:srf:video:620986d4-4b67-4c35-9be7-e80ef4baa706',
   ],
+  [
+    'http://www.sf.tv/videoplayer/embed/8a968c8a-f925-4167-97c6-328efb6b171a',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:8a968c8a-f925-4167-97c6-328efb6b171a',
+  ],
+  [
+    'http://www.sf.tv/videoplayer/embed/664db893-90ae-4f69-913d-ad2b6960cbb2&live=false',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:664db893-90ae-4f69-913d-ad2b6960cbb2',
+  ],
+  [
+    'http://videoportal.sf.tv/video?id=8a968c8a-f925-4167-97c6-328efb6b171a',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:8a968c8a-f925-4167-97c6-328efb6b171a',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
