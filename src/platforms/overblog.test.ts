@@ -13,7 +13,7 @@ const feedClaimCases = [
   'http://imam.almahdi.over-blog.com/rss',
   'http://eaum.services.overblog.com/rss',
   'http://mythologie.grecque.over-blog.fr/rss',
-  'http://blog.imam.almahdi.over-blog.com/rss',
+  'http://tuto-informatique.seb30.overblog.com/rss',
 ]
 
 const feedMainUrlCases = ['https://example.com/rss']
@@ -32,6 +32,16 @@ const pageCases: Array<PageCase> = [
     'http://imam.almahdi.over-blog.com/',
     'blog',
     { host: 'imam.almahdi.over-blog.com', scheme: 'http' },
+  ],
+  [
+    'http://www.manuelnhuf801.over.blog/',
+    'blog',
+    { host: 'www.manuelnhuf801.over.blog', scheme: 'http' },
+  ],
+  [
+    'http://www.imam-almahdi.over-blog.com/',
+    'blog',
+    { host: 'www.imam-almahdi.over-blog.com', scheme: 'http' },
   ],
 ]
 
