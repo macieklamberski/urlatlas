@@ -108,6 +108,12 @@ const embedCases: Array<EmbedCase> = [
     'album',
     { scheme: 'https', host: 'music.yandex.uz', album: '6965469' },
   ],
+  // Constructed: no real host has a two-label ending, so this pins the any-ending read.
+  [
+    'https://music.yandex.com.tr/album/6965469',
+    'album',
+    { scheme: 'https', host: 'music.yandex.com.tr', album: '6965469' },
+  ],
   [
     'https://music.yandex.ru/users/gigabyte-artur/playlists/1016',
     'playlist',
@@ -131,7 +137,9 @@ const refusedEmbedValues: Array<string> = [
   'https://music.yandex.ru/iframe/playlist/yandexmusic',
   'https://music.yandex.ru/artist/292912',
   'https://music.yandex.ru/album/6965469/foo',
-  'https://music.yandex.com.tr/album/6965469',
+  'https://music.yandex.yandex.ru/album/6965469',
+  'https://music.notyandex.ru/album/6965469',
+  'https://yandex.ru/album/6965469',
   'http://music.yandex.ru/embed/18992685/album.swf',
   'http://music.yandex.ru/embed/',
 ]
@@ -212,10 +220,12 @@ const profileCases: Array<[string, Record<string, string>]> = [
   ['https://music.yandex.ru/artist/292912/', { host: 'music.yandex.ru', artist: '292912' }],
   ['https://music.yandex.kg/artist/292912', { host: 'music.yandex.kg', artist: '292912' }],
   ['https://music.yandex.ru/artist/292912/tracks', { host: 'music.yandex.ru', artist: '292912' }],
+  // Constructed: no real host has a two-label ending, so this pins the any-ending read.
+  ['https://music.yandex.com.tr/artist/292912', { host: 'music.yandex.com.tr', artist: '292912' }],
 ]
 
 const refusedProfileValues: Array<string> = [
-  'https://music.yandex.com.tr/artist/292912',
+  'https://music.yandex.yandex.ru/artist/292912',
   'https://evil.test/artist/292912',
   'https://music.yandex.ru/artist/',
 ]

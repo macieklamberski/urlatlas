@@ -1,13 +1,20 @@
+import { startsWithAnyOf } from 'trousse'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 
-// The page hosts only, since `files.jotform.com` and other subdomains serve uploads. Every
-// regional and legacy host serves the same form ids.
+// The form host on jotform.com, .ca, .co, .me and .us, and on the regional and legacy
+// jotformeu.com, jotformpro.com and jotformz.com, all serving the same form ids.
+const brandDomainCheck = getBrandDomainCheck(['jotform', 'jotformeu', 'jotformpro', 'jotformz'])
+
+const isFormHost = (host: string): boolean => {
+  return startsWithAnyOf(host, 'form.') && brandDomainCheck(host.slice(host.indexOf('.') + 1))
+}
+
+// The page hosts only, since `files.jotform.com` and other subdomains serve uploads.
 const embedHosts = {
   exact: [
-    // The form host on jotform.com, .co, .me, .us, jotformeu.com, jotformpro.com, jotformz.com.
-    /^form\.jotform[a-z]*\.[a-z]+$/,
+    isFormHost,
     'italian.jotform.com',
     'oembed.jotform.com',
     'pci.jotform.com',

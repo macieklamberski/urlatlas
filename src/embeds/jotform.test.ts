@@ -35,6 +35,27 @@ const embedCases: Array<EmbedCase> = [
     'form',
     { scheme: 'https', host: 'form.jotform.co', id: '260493476454061' },
   ],
+  [
+    'https://form.jotformpro.com/260493476454061',
+    'form',
+    { scheme: 'https', host: 'form.jotformpro.com', id: '260493476454061' },
+  ],
+  [
+    'https://form.jotformz.com/260493476454061',
+    'form',
+    { scheme: 'https', host: 'form.jotformz.com', id: '260493476454061' },
+  ],
+  [
+    'https://form.jotform.ca/260493476454061',
+    'form',
+    { scheme: 'https', host: 'form.jotform.ca', id: '260493476454061' },
+  ],
+  // Constructed: no real host has a two-label ending, so this pins the any-ending read.
+  [
+    'https://form.jotform.co.uk/260493476454061',
+    'form',
+    { scheme: 'https', host: 'form.jotform.co.uk', id: '260493476454061' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -62,6 +83,8 @@ const refusedEmbedValues: Array<string> = [
   'https://form.jotform.com/x/jsform/260493476454061',
   'https://form.jotform.com/jsform/260493476454061/extra',
   'https://files.jotform.com/260493476454061',
+  'https://form.jotformfoo.com/260493476454061',
+  'https://form.jotform.jotform.com/260493476454061',
   'https://evil.test/260493476454061',
 ]
 
