@@ -5,7 +5,7 @@
     "": {
       "name": "urlatlas",
       "dependencies": {
-        "urlmason": "^2.1.1",
+        "urlmason": "^2.1.3",
       },
       "devDependencies": {
         "@types/bun": "^1.4.5",
@@ -735,7 +735,7 @@
 
     "urlatlas-check": ["urlatlas-check@workspace:check"],
 
-    "urlmason": ["urlmason@2.1.1", "", {}, "sha512-Bqa9fHIzz0I3TCnjNKEmTZkomt3AKY9586jRoj+Qmrs0iYLijqXrMKufKlncvyoC/OtpWk7y2iLs4kxv5QY9pg=="],
+    "urlmason": ["urlmason@2.1.3", "", {}, "sha512-PPMCaBt/5ZeS+1G0F/k5a2lBwg3mvYC2ZvLckohYzEAlUQVJ98IxUn1/kNyRFnsdK2oXN6Wcf5uz4/HJbJ1yhQ=="],
 
     "util-deprecate": ["util-deprecate@1.0.2", "", {}, "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw=="],
 

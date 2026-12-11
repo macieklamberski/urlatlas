@@ -12,12 +12,9 @@ const isFormHost = (host: string): boolean => {
 }
 
 // The page hosts only, since `files.jotform.com` and other subdomains serve uploads.
-// `jotform.com` is listed beside `www.jotform.com`, since a list holding a function reads no
-// bare apex of a `www.` host on the `hostWww` mark.
 const embedHosts = {
   exact: [
     isFormHost,
-    'jotform.com',
     'italian.jotform.com',
     'oembed.jotform.com',
     'pci.jotform.com',
