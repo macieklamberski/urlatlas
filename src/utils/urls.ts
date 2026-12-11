@@ -68,13 +68,21 @@ export const dropMalformedHost = (name: string): ((values: UrlValues) => UrlValu
 }
 
 // A host entry for a brand's own domain under any ending, as `example.de`, `example.co.uk` and
-// `example.com.br`, and for no host under one, as `www.example.de`.
+// `example.com.br`, and for no host under one, as `www.example.de` or `example.example.de`.
 export const getBrandDomainCheck = /* #__NO_SIDE_EFFECTS__ */ (
   brands: string | Array<string>,
 ): UrlHostCheck => {
   const prefixes = coerceArray(brands).map((brand) => `${brand}.`)
 
-  return (host) => startsWithAnyOf(host, prefixes) && isBrandDomainOf(`https://${host}`, brands)
+  return (host) => {
+    const parent = host.slice(host.indexOf('.') + 1)
+
+    return (
+      startsWithAnyOf(host, prefixes) &&
+      isBrandDomainOf(`https://${host}`, brands) &&
+      !isBrandDomainOf(`https://${parent}`, brands)
+    )
+  }
 }
 
 // A host entry for a country code in front of a domain, as `de.example.com` or `mx.example.com`,

@@ -1,11 +1,14 @@
-import { isBrandDomainOf, startsWithAnyOf } from 'trousse'
+import { startsWithAnyOf } from 'trousse'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
+import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Google serves the viewer from every country domain it runs, as books.google.de and
 // books.google.co.uk, and the volume ID is the same on all of them.
+const countryDomainCheck = getBrandDomainCheck('google')
+
 const isViewerHost = (host: string): boolean => {
-  return startsWithAnyOf(host, 'books.google.') && isBrandDomainOf(`https://${host}`, 'google')
+  return startsWithAnyOf(host, 'books.') && countryDomainCheck(host.slice(host.indexOf('.') + 1))
 }
 
 const embedHosts = { exact: [isViewerHost] }

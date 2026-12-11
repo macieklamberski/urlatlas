@@ -1,13 +1,13 @@
-import { isBrandDomainOf } from 'trousse'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
+import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Each store serves the card on its own reader host, `{verb}.amazon.{store tld}`, as
 // `read.amazon.co.uk` or `lesen.amazon.de`, and answers only for a book it sells.
-const readerHostRegex = /^[^.]+\.amazon\./i
+const storeDomainCheck = getBrandDomainCheck('amazon')
 
 const isReaderHost = (host: string): boolean => {
-  return readerHostRegex.test(host) && isBrandDomainOf(`https://${host}`, 'amazon')
+  return storeDomainCheck(host.slice(host.indexOf('.') + 1))
 }
 
 const readerHosts = { exact: [isReaderHost] }
