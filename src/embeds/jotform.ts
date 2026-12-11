@@ -11,9 +11,9 @@ const isFormHost = (host: string): boolean => {
   return startsWithAnyOf(host, 'form.') && brandDomainCheck(host.slice(host.indexOf('.') + 1))
 }
 
-// The page hosts only, since `files.jotform.com` and other subdomains serve uploads. The bare
-// `jotform.com` is listed beside `www.jotform.com`, since a list holding a function reads no host
-// without `www` on the `hostWww` mark.
+// The page hosts only, since `files.jotform.com` and other subdomains serve uploads.
+// `jotform.com` is listed beside `www.jotform.com`, since a list holding a function reads no
+// bare apex of a `www.` host on the `hostWww` mark.
 const embedHosts = {
   exact: [
     isFormHost,

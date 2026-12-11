@@ -46,10 +46,16 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', host: 'form.jotformz.com', id: '260493476454061' },
   ],
   [
+    'https://form.jotform.ca/260493476454061',
+    'form',
+    { scheme: 'https', host: 'form.jotform.ca', id: '260493476454061' },
+  ],
+  [
     'https://jotform.com/260493476454061',
     'form',
     { scheme: 'https', host: 'jotform.com', id: '260493476454061' },
   ],
+  // constructed: no real host has a two-label ending, this pins the any-ending read
   [
     'https://form.jotform.co.uk/260493476454061',
     'form',
