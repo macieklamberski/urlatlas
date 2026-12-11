@@ -273,6 +273,11 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { host: 'youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
   ],
+  [
+    'https://music.youtube.com/watch?v=dQw4w9WgXcQ',
+    'video',
+    { scheme: 'https', host: 'music.youtube.com', videoId: 'dQw4w9WgXcQ' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

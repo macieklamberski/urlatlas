@@ -66,6 +66,14 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://example.com/archives//13/',
+    'page',
+    { directory: ['archives', '13'], scheme: 'https', host: 'example.com' },
+  ],
+]
+
 describe('typecho', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -347,6 +355,15 @@ describe('typecho', () => {
         expectRead(typecho.pages, [value, key, params], false, { base: [] })
       },
     )
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(typecho.pages, [value, key, params], true, { base: [] })
+        },
+      )
+    })
 
     it('should read a page under the root its assets name', () => {
       const value = 'https://example.com/blog/category/news/'

@@ -63,6 +63,11 @@ const pageCases: Array<PageCase> = [
     'note',
     { host: 'note.com', username: 'bob_smith', note: 'n1234567890ab', scheme: 'https' },
   ],
+  [
+    'https://note.com/alice/followings',
+    'user',
+    { host: 'note.com', username: 'alice', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

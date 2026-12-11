@@ -43,6 +43,7 @@ const refusedPageValues: Array<string> = [
   'https://example.org/@alice@example.com',
   'https://example.org/',
   'not-a-url',
+  'example://example.org/@podcast',
 ]
 
 describe('castopod', () => {

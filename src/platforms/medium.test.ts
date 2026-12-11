@@ -142,6 +142,7 @@ const pageCases: Array<PageCase> = [
     'subdomain',
     { subdomain: 'alice', domain: 'medium.com', scheme: 'http' },
   ],
+  ['https://medium.com/tag/caf%C3%A9', 'tag', { tag: 'café' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

@@ -152,6 +152,21 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { code: '1tQHpQ8Hho' },
   ],
+  [
+    'https://web.facebook.com/dale.ghent/videos/1547460739144960/',
+    'video',
+    { scheme: 'https', host: 'web.facebook.com', page: 'dale.ghent', videoId: '1547460739144960' },
+  ],
+  [
+    'https://business.facebook.com/dale.ghent/videos/1547460739144960/',
+    'video',
+    {
+      scheme: 'https',
+      host: 'business.facebook.com',
+      page: 'dale.ghent',
+      videoId: '1547460739144960',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

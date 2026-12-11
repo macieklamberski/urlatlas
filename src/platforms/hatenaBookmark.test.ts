@@ -164,6 +164,47 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://b.hatena.ne.jp/1alice', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   ['https://b.hatena.ne.jp/', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
+  [
+    'https://b.hatena.ne.jp/site/example.com/caf%C3%A9',
+    'site',
+    { site: ['example.com', 'café'], scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/site/example.com/news%2Fweekly',
+    'site',
+    { site: ['example.com', 'news/weekly'], scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/bob-dev_jp',
+    'user',
+    { username: 'bob-dev_jp', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/ALice',
+    'user',
+    { username: 'ALice', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/ab',
+    'user',
+    { username: 'ab', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/abcdefghijklmnopqrstuvwxyzabcdefghijklmn',
+    'user',
+    {
+      username: 'abcdefghijklmnopqrstuvwxyzabcdefghijklmn',
+      scheme: 'https',
+      host: 'b.hatena.ne.jp',
+    },
+  ],
+  [
+    'https://b.hatena.ne.jp/abc-',
+    'user',
+    { username: 'abc-', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  ['https://b.hatena.ne.jp/favicon.ico', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
+  ['https://b.hatena.ne.jp/-/my/config', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -179,12 +220,34 @@ const edgePageCases: Array<PageCase> = [
     'site',
     { site: ['example.com'], scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
+  [
+    'https://b.hatena.ne.jp/Q/rss',
+    'search',
+    { query: ['rss'], scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/Site/example.com',
+    'site',
+    { site: ['example.com'], scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/Hotentry/it',
+    'hotentry',
+    { category: 'it', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/alice.RSS',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://hatena.ne.jp/alice',
   'https://f.hatena.ne.jp/alice',
   'https://example.com/hotentry/it',
+  'https://b.hatena.ne.jp.example.com/alice',
+  'not-a-url',
 ]
 
 describe('hatenaBookmark', () => {
@@ -499,6 +562,13 @@ describe('hatenaBookmark', () => {
     it('should build the feed of a site with a path', () => {
       const value = { site: ['example.com', 'news'] }
       const expected = 'https://b.hatena.ne.jp/site/example.com/news?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('site', { values: value })).toBe(expected)
+    })
+
+    it('should encode a slash inside a site path segment', () => {
+      const value = { site: ['example.com', 'news/weekly'] }
+      const expected = 'https://b.hatena.ne.jp/site/example.com/news%2Fweekly?mode=rss'
 
       expect(hatenaBookmark.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })

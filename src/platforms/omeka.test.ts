@@ -157,6 +157,33 @@ const rootPageCases: Array<PageCase> = [
     'page',
     { scheme: 'https', host: 'example.edu', base: ['archive'] },
   ],
+  [
+    'https://example.edu/archive/exhibits/show/maps/item',
+    'page',
+    { scheme: 'https', host: 'example.edu', base: ['archive'] },
+  ],
+  [
+    'https://example.edu/archive/items/browse?tags=poes%C3%ADa',
+    'browse',
+    { scheme: 'https', host: 'example.edu', base: ['archive'], query: { tags: 'poesía' } },
+  ],
+  [
+    'https://example.edu/archive/items/browse?tags=maps&submit_search=Search&page=2',
+    'browse',
+    {
+      scheme: 'https',
+      host: 'example.edu',
+      base: ['archive'],
+      page: '2',
+      submit_search: 'Search',
+      query: { tags: 'maps' },
+    },
+  ],
+  [
+    'https://example.edu/archive/collections/browse?tags=1931',
+    'page',
+    { scheme: 'https', host: 'example.edu', base: ['archive'] },
+  ],
 ]
 
 const edgeRootPageCases: Array<PageCase> = [
@@ -169,6 +196,18 @@ const edgeRootPageCases: Array<PageCase> = [
     'https://example.edu/archive/Items/Browse/',
     'browse',
     { scheme: 'https', host: 'example.edu', base: ['archive'] },
+  ],
+  [
+    'https://example.edu/archive/items/browse?tags=maps&Submit_Search=Search&PAGE=2',
+    'browse',
+    {
+      scheme: 'https',
+      host: 'example.edu',
+      base: ['archive'],
+      page: '2',
+      submit_search: 'Search',
+      query: { tags: 'maps' },
+    },
   ],
 ]
 

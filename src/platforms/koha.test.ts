@@ -115,6 +115,11 @@ const anyHostPageCases: Array<PageCase> = [
     'opac',
     { scheme: 'http', host: 'example.edu', script: 'detail' },
   ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-shelves.pl?op=list&public=1',
+    'opac',
+    { scheme: 'https', host: 'example.edu', script: 'shelves' },
+  ],
 ]
 
 const refusedAnyHostPageValues: Array<string> = [

@@ -43,6 +43,11 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeAnyHostPageCases: Array<PageCase> = [
+  ['https://example.org/Custom_CSS', 'stylesheet', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org//custom_css', 'stylesheet', { scheme: 'https', host: 'example.org' }],
+]
+
 const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('gancio', () => {
@@ -265,6 +270,15 @@ describe('gancio', () => {
 
       expect(page?.key).toBe('tag')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(gancio.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

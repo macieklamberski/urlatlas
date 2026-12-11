@@ -60,6 +60,18 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   ['https://example.com/news/', 'view', { scheme: 'https', host: 'example.com', base: ['news'] }],
   ['https://example.com/', 'view', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/index.php?option=com_content&view=category&id=8%3Anews',
+    'view',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      page: 'index.php',
+      option: 'com_content',
+      view: 'category',
+      id: '8:news',
+    },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/news', 'not-a-url']
@@ -92,6 +104,21 @@ describe('joomla', () => {
       const expected = 'https://example.com/news?format=feed&type=atom'
 
       expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'atom' })).toBe(expected)
+    })
+
+    it('should write a colon in a routing value as is', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        page: 'index.php',
+        option: 'com_content',
+        view: 'category',
+        id: '8:news',
+      }
+      const expected =
+        'https://example.com/index.php?format=feed&type=rss&option=com_content&view=category&id=8:news'
+
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the feed of a view in a folder', () => {

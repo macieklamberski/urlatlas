@@ -59,7 +59,11 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
+const refusedPageValues: Array<string> = [
+  'https://example.org/',
+  'web+snac://example.org/alice',
+  'not-a-url',
+]
 
 describe('snac', () => {
   describe('getFeedHint', () => {

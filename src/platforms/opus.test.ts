@@ -123,6 +123,12 @@ const refusedPageValues: Array<string> = [
   'https://example.com/solrsearch/index/search/searchtype/latest',
   'https://example.com/solrsearch/index/search',
   'https://example.com/layouts/opus4/js/search.js',
+  'https://example.com/solrsearch/index/search/searchtype/Collection/id/112',
+  'https://example.com/solrsearch/index/search/searchtype/collection/id/abc',
+  'https://example.com/solrsearch/index/search/searchtype/series/id/3',
+  'https://example.com/solrsearch/index/search/searchtype/simple',
+  'https://example.com/solrsearch/index/search/searchtype/simple/query/*:*/yearfq/',
+  'https://example.com/solrsearch/index/search/searchtype/simple/query/*:*/yearfq//doctypefq/article/start/0/rows/10',
 ]
 
 describe('opus', () => {
@@ -214,6 +220,37 @@ describe('opus', () => {
       }
 
       expect(opus.feeds.getFeedUrl('search', options)).toBe(expected)
+    })
+
+    it('should spell a space in the query as %20', () => {
+      const value =
+        'https://example.com/solrsearch/index/search/searchtype/simple/query/data%20mining'
+      const expected = 'https://example.com/rss/index/index/searchtype/simple/query/data%20mining'
+      const page = opus.pages.readUrl(value, { isAnyHost: true })
+
+      expect(opus.feeds.getFeedUrl('search', { values: page?.values })).toBe(expected)
+    })
+
+    it('should keep the escaped non-ASCII letters and quote of a query a page wrote', () => {
+      const value =
+        'https://example.com/solrsearch/index/search/searchtype/simple/query/K%C3%BCnstliche+Intelligenz%22'
+      const expected =
+        'https://example.com/rss/index/index/searchtype/simple/query/K%C3%BCnstliche+Intelligenz%22'
+      const page = opus.pages.readUrl(value, { isAnyHost: true })
+      const options = {
+        values: page?.values,
+        rawValues: page?.rawValues,
+      }
+
+      expect(opus.feeds.getFeedUrl('search', options)).toBe(expected)
+    })
+
+    it('should encode the stray percent of a malformed query', () => {
+      const value = 'https://example.com/solrsearch/index/search/searchtype/simple/query/%E0%A4%A'
+      const expected = 'https://example.com/rss/index/index/searchtype/simple/query/%E0%A4%25A'
+      const page = opus.pages.readUrl(value, { isAnyHost: true })
+
+      expect(opus.feeds.getFeedUrl('search', { values: page?.values })).toBe(expected)
     })
   })
 

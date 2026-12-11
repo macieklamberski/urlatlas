@@ -301,6 +301,15 @@ describe('sapoBlogs', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
+    it('should keep a slash in a tag as written', () => {
+      const value = 'https://alice.blogs.sapo.pt/'
+      const params = { tag: 'fim de ano 2010/11' }
+      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=fim%20de%20ano%202010/11'
+      const pageFeeds = sapoBlogs.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
+    })
+
     it('should encode a space and a non-ASCII letter in a tag', () => {
       const value = 'https://alice.blogs.sapo.pt/'
       const params = { tag: 'antónio costa' }

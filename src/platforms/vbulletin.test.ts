@@ -73,6 +73,14 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/forumdisplay.php?F=28',
+    'forum',
+    { forumId: '28', scheme: 'https', host: 'example.com' },
+  ],
+]
+
 describe('vbulletin', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -327,6 +335,15 @@ describe('vbulletinLegacy', () => {
 
       expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: page?.values ?? {} })).toBe(
         expected,
+      )
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(vbulletinLegacy.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
     })
   })

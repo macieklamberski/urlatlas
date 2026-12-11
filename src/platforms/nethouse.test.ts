@@ -42,6 +42,11 @@ const pageCases: Array<PageCase> = [
   ['http://alice.nethouse.ru/', 'site', { site: 'alice', domain: 'nethouse.ru', scheme: 'http' }],
   ['https://www.nethouse.ru/', 'platform', { host: 'www.nethouse.ru', scheme: 'https' }],
   ['https://www.nethouse.me/', 'platform', { host: 'www.nethouse.me', scheme: 'https' }],
+  [
+    'https://www.geography.nethouse.ru/',
+    'platform',
+    { host: 'www.geography.nethouse.ru', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

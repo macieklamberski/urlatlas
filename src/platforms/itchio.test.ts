@@ -148,6 +148,14 @@ const pageCases: Array<PageCase> = [
   ['https://itch.io/games.xml', 'games', {}],
   ['https://itch.io/devlogs.xml', 'devlogs', {}],
   ['https://itch.io/tools.xml', 'section', { section: 'tools' }],
+  ['https://itch.io/games/tag-caf%C3%A9', 'tag', { tag: 'café' }],
+  ['https://itch.io/games/featured', 'games', { sort: 'featured' }],
+  ['https://itch.io/game-mods', 'section', { section: 'game-mods' }],
+  [
+    'https://itch.io/games/tag-horror%2Fgore/tag-pixel-art',
+    'listing',
+    { filters: ['tag-horror/gore', 'tag-pixel-art'] },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -405,6 +413,13 @@ describe('itchio', () => {
     it('should build the sorted games feed', () => {
       const value = { sort: 'newest' }
       const expected = 'https://itch.io/games/newest.xml'
+
+      expect(itchio.feeds.getFeedUrl('games', { values: value })).toBe(expected)
+    })
+
+    it('should encode a slash inside a listing filter', () => {
+      const value = { filters: ['tag-horror/gore', 'tag-pixel-art'] }
+      const expected = 'https://itch.io/games/tag-horror%2Fgore/tag-pixel-art.xml'
 
       expect(itchio.feeds.getFeedUrl('games', { values: value })).toBe(expected)
     })

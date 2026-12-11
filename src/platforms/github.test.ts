@@ -105,6 +105,7 @@ const pageCases: Array<PageCase> = [
     'discussions',
     { org: 'acme', category: 'announcements' },
   ],
+  ['https://github.com/octocat/Discussions', 'repo', { owner: 'octocat', repo: 'Discussions' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

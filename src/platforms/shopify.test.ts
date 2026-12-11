@@ -80,6 +80,11 @@ const rootPageCases: Array<PageCase> = [
     'blog',
     { locale: 'fr', handle: 'news', scheme: 'http', host: 'example.myshopify.com' },
   ],
+  [
+    'https://example.com/fil/blogs/news',
+    'blog',
+    { locale: 'fil', handle: 'news', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const edgeRootPageCases: Array<PageCase> = [
@@ -96,6 +101,9 @@ const refusedPageValues: Array<string> = [
   'https://example.com/collections/shoes.atom',
   'https://example.myshopify.com/en-us/collections/all/blue.atom',
   'not-a-url',
+  'https://example.com/xx/blogs/news',
+  'https://example.com/blogs/.atom',
+  'https://example.com/blogs',
 ]
 
 describe('shopify', () => {

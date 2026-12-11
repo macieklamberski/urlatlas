@@ -43,6 +43,16 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.postype.com/@example', 'channel', { channel: 'example' }],
   ['https://www.postype.com/@example/post/23216701', 'post', { channel: 'example' }],
+  [
+    'https://example.postype.com/series',
+    'subdomain',
+    { channel: 'example', domain: 'postype.com', scheme: 'https' },
+  ],
+  [
+    'https://example.postype.com/rss',
+    'subdomain',
+    { channel: 'example', domain: 'postype.com', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

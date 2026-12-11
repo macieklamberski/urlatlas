@@ -119,6 +119,16 @@ describe('podomatic', () => {
       expect(feedUrl).toBe(expected)
     })
 
+    it('should write a capitalized show in lowercase on its subdomain', () => {
+      const value = {
+        scheme: 'https',
+        show: 'Example-Show',
+      }
+      const expected = 'https://example-show.podomatic.com/rss2.xml'
+
+      expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBe(expected)
+    })
+
     it('should build the show feed on the subdomain of a show page', () => {
       const value = 'https://example-show.podomatic.com/'
       const expected = 'https://example-show.podomatic.com/rss2.xml'

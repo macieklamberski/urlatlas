@@ -70,6 +70,22 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'greasyfork.org', locale: 'de' },
   ],
   ['https://greasyfork.org/', 'home', { scheme: 'https', host: 'greasyfork.org' }],
+  [
+    'https://greasyfork.org/es-419/users/1-jasonbarnabe',
+    'user',
+    {
+      scheme: 'https',
+      host: 'greasyfork.org',
+      locale: 'es-419',
+      userId: '1',
+      name: 'jasonbarnabe',
+    },
+  ],
+  [
+    'http://greasyfork.org/users/1-jasonbarnabe',
+    'user',
+    { scheme: 'http', host: 'greasyfork.org', userId: '1', name: 'jasonbarnabe' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -311,6 +327,27 @@ describe('greasyFork', () => {
       const pageFeeds = greasyFork.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('new', { values: params })).toBe(expected)
+    })
+
+    it('should build the user feed over https for a page over http', () => {
+      const value = 'http://greasyfork.org/users/1-alice'
+      const params = { userId: '1' }
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
+      const pageFeeds = greasyFork.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('user', { values: params })).toBe(expected)
+    })
+
+    it('should build the user feed under a locale with a region number', () => {
+      const value = 'https://greasyfork.org/es-419/users/1-alice'
+      const params = {
+        locale: 'es-419',
+        userId: '1',
+      }
+      const expected = 'https://api.greasyfork.org/es-419/scripts.atom?by=1&filter_locale=0'
+      const pageFeeds = greasyFork.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('user', { values: params })).toBe(expected)
     })
 
     it('should build the user feed on the api host of a page on www', () => {

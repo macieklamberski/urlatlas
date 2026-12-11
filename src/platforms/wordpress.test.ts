@@ -748,6 +748,7 @@ const refusedPageValues: Array<string> = [
   'https://a.b.wordpress.com/',
   'https://example.com/',
   'not-a-url',
+  'example://example.wordpress.com/',
 ]
 
 describe('wordpress', () => {

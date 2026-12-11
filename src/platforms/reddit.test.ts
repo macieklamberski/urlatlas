@@ -421,6 +421,41 @@ const pageCases: Array<PageCase> = [
     'user',
     { host: 'www.reddit.com', username: 'alice', extension: 'rss', scheme: 'https' },
   ],
+  [
+    'https://reddit.com/r/programming/',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming?sort=new',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/r/programming.atom',
+    'subreddit',
+    { host: 'www.reddit.com', subreddit: 'programming', extension: 'atom', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/rising',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', sort: 'rising', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/controversial',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', sort: 'controversial', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/best',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', sort: 'best', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/top?t=garbage',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', sort: 'top', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -454,6 +489,21 @@ const edgePageCases: Array<PageCase> = [
     'site-sort',
     { host: 'www.reddit.com', sort: 'new', scheme: 'https' },
   ],
+  [
+    'https://reddit.com/Domain/example.com',
+    'domain',
+    { host: 'reddit.com', domain: 'example.com', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/Search?q=rust',
+    'search',
+    { host: 'reddit.com', subreddit: 'programming', query: 'rust', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/AskReddit/Comments/abc123/whats_your_favorite',
+    'post',
+    { host: 'reddit.com', subreddit: 'AskReddit', postId: 'abc123', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -466,6 +516,7 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
   'not-a-url',
+  'https://www.reddit.com/subredditsfoo',
 ]
 
 describe('reddit', () => {

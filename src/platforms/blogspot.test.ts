@@ -303,6 +303,26 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://example.blogspot.zz',
+    'blog',
+    { blog: 'example', domain: 'blogspot.zz', scheme: 'https' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.blogspot.com/2024/01/some-post.HTML',
+    'post',
+    {
+      blog: 'example',
+      domain: 'blogspot.com',
+      year: '2024',
+      month: '01',
+      slug: 'some-post',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -657,6 +677,12 @@ describe('blogspot', () => {
       const options = { isAnyHost: true }
 
       expect(blogspot.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(blogspot.pages, [value, key, params], true)
+      })
     })
   })
 })

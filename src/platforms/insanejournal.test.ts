@@ -269,6 +269,12 @@ describe('insanejournal', () => {
       expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for an asylum feed with www before the asylums host', () => {
+      const value = 'https://www.asylums.insanejournal.com/example/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a tag page of a journal', () => {
       const value = 'https://alice.insanejournal.com/tag/photography'
 

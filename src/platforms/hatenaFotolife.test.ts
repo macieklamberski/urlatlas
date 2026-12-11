@@ -107,6 +107,7 @@ const pageCases: Array<PageCase> = [
     { username: 'carolshots', model: 'SC-04F' },
   ],
   ['https://f.hatena.ne.jp/alice_photos/20201010101010', 'user', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice-/starfriends', 'star-friends', { username: 'alice-' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -118,6 +119,7 @@ const refusedPageValues: Array<string> = [
   'https://f.hatena.ne.jp/',
   'https://d.hatena.ne.jp/alice_photos/',
   'not-a-url',
+  'https://f.hatena.ne.jp/favicon.ico',
 ]
 
 describe('hatenaFotolife', () => {
@@ -367,6 +369,13 @@ describe('hatenaFotolife', () => {
     it('should build the Star Friends feed of a user', () => {
       const value = { username: 'alice_photos' }
       const expected = 'https://f.hatena.ne.jp/alice_photos/starfriends?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('star-friends', { values: value })).toBe(expected)
+    })
+
+    it('should keep a hyphen at the end of the user in the Star Friends feed', () => {
+      const value = { username: 'alice-' }
+      const expected = 'https://f.hatena.ne.jp/alice-/starfriends?mode=rss'
 
       expect(hatenaFotolife.feeds.getFeedUrl('star-friends', { values: value })).toBe(expected)
     })

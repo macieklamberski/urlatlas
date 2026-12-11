@@ -44,6 +44,7 @@ const pageCases: Array<PageCase> = [
     'message',
     { inbox: 'all', messageId: '20200511194017.313c2881@xps13' },
   ],
+  ['https://lore.kernel.org/linux-pci/_/text/help/', 'inbox', { inbox: 'linux-pci' }],
 ]
 
 const refusedPageValues: Array<string> = [

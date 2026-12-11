@@ -83,6 +83,11 @@ const edgeAnyHostPageCases: Array<PageCase> = [
     'article',
     { id: '12', scheme: 'https', host: 'example.org' },
   ],
+  [
+    'https://example.org/spip.php?page=Article&id_article=25',
+    'article',
+    { id: '25', scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 describe('spip', () => {
