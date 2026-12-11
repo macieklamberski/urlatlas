@@ -207,6 +207,11 @@ const pageCases: Array<PageCase> = [
     'tag',
     { scheme: 'https', host: 'alice.livejournal.com', tag: 'film' },
   ],
+  [
+    'https://www.livejournal.com/users/john%20smith/',
+    'journal',
+    { journal: 'john smith', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -224,6 +229,7 @@ const refusedPageValues: Array<string> = [
   'https://community.livejournal.com',
   'https://example.com/users/alice/',
   'not-a-url',
+  'https://www.livejournal.com/~..',
 ]
 
 describe('livejournal', () => {
@@ -359,6 +365,17 @@ describe('livejournal', () => {
       const expected = 'https://users.livejournal.com/-alice-/data/rss'
 
       expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
+    })
+
+    it('should return undefined for the feed of a journal named with a space', () => {
+      const value = {
+        scheme: 'https',
+        journal: 'john smith',
+      }
+
+      const feedUrl = livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
+
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the feed of a journal whose name starts and ends with _ on the users host', () => {

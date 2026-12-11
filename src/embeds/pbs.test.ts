@@ -37,6 +37,21 @@ const embedCases: Array<EmbedCase> = [
     'partner',
     { slug: '4NNV3qAO5mfQ_x-7ruXhEw==' },
   ],
+  [
+    'https://video.rmpbs.org/widget/partnerplayer/2365620920/',
+    'widget',
+    { scheme: 'https', host: 'video.rmpbs.org', id: '2365620920' },
+  ],
+  [
+    'https://video.unctv.org/widget/partnerplayer/2365620920/',
+    'widget',
+    { scheme: 'https', host: 'video.unctv.org', id: '2365620920' },
+  ],
+  [
+    'https://video.whyy.org/widget/partnerplayer/2365620920/',
+    'widget',
+    { scheme: 'https', host: 'video.whyy.org', id: '2365620920' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

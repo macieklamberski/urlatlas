@@ -238,6 +238,15 @@ const pageCases: Array<PageCase> = [
     'playlist',
     { scheme: 'https', host: 'www.youtube.com', list: 'PL1234567890' },
   ],
+  ['https://youtube.com/', 'other', { scheme: 'https', host: 'youtube.com' }],
+  ['https://youtu.be/', 'other', { scheme: 'https', host: 'youtu.be' }],
+  ['https://youtube.com/channel/abc', 'other', { scheme: 'https', host: 'youtube.com' }],
+  ['https://youtube.com/watch', 'other', { scheme: 'https', host: 'youtube.com' }],
+  [
+    'https://music.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
+    'channel',
+    { scheme: 'https', host: 'music.youtube.com', channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

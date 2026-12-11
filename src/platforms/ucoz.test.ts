@@ -91,6 +91,7 @@ const refusedPageValues: Array<string> = [
   'http://example.com/news/',
   'https://example.com/forum/108-107-1',
   'not-a-url',
+  'https://example.at.ua/',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -116,6 +117,17 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://example.ucoz.kz/forum/0-0-0-37', 'forum', { scheme: 'https', host: 'example.ucoz.kz' }],
   ['http://www.example.ucoz.ru/news/rss', 'news', { scheme: 'http', host: 'www.example.ucoz.ru' }],
+  ['https://example.at.ua/', 'home', { scheme: 'https', host: 'example.at.ua' }],
+  [
+    'https://example.at.ua/news/pro_shiny_shumnye_i_tikhie',
+    'news',
+    { scheme: 'https', host: 'example.at.ua' },
+  ],
+  [
+    'https://example.at.ua/forum/108',
+    'forum-section',
+    { sectionId: '108', scheme: 'https', host: 'example.at.ua' },
+  ],
 ]
 
 const edgeRootPageCases: Array<PageCase> = [

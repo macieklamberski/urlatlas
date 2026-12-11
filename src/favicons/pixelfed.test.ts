@@ -23,6 +23,14 @@ describe('pixelfed', () => {
     expect(key).toBe(expected)
   })
 
+  it('should read the default PNG avatar with a version query as a placeholder', () => {
+    const value = 'https://pixelfed.social/storage/avatars/default.png?v=0'
+    const expected = 'placeholder'
+    const key = pixelfed.readUrl(value, { isAnyHost: true })?.key
+
+    expect(key).toBe(expected)
+  })
+
   it('should not read an uploaded avatar', () => {
     const value =
       'https://pixelfed.social/storage/avatars/000/000/000/000/000/000/2/mLZr2R47XEwbmasH2M3P_avatar.jpg?v=57'

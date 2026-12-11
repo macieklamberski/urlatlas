@@ -75,6 +75,16 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.org/collections/not_hex', 'home', { scheme: 'https', host: 'example.org' }],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/collections/376236b0-16ee-4ede-a680-dfa9c0b88e70abc',
+    'collection',
+    { uuid: '376236b0-16ee-4ede-a680-dfa9c0b88e70abc', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/items/6d99b708-56f6-4009-a700-b0f6aa2d671b',
+    'home',
+    { scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

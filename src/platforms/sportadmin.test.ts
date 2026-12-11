@@ -65,6 +65,11 @@ const pageCases: Array<PageCase> = [
     'club',
     { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
   ],
+  [
+    'https://exampleclub.web.sportadmin.se/?SID=abc1002',
+    'home',
+    { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

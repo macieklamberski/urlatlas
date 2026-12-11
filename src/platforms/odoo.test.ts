@@ -157,6 +157,17 @@ describe('odoo', () => {
       expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
+    it('should drop the language the page values carry', () => {
+      const value = {
+        language: 'fr_FR',
+        blog: 'actualites-5',
+      }
+      const expected = 'https://example.com/blog/actualites-5/feed'
+      const pageFeeds = odoo.feeds.forSite('https://example.com/fr_FR/blog/actualites-5')
+
+      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
+    })
+
     it('should build the blog feed on a custom domain', () => {
       const value = { blog: 'news-1' }
       const expected = 'https://www.example.com/blog/news-1/feed'

@@ -166,6 +166,13 @@ describe('nebula', () => {
       expect(nebula.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
+    it('should encode a slash inside a category', () => {
+      const value = { category: 'science/tech' }
+      const expected = 'https://rss.nebula.app/video/categories/science%2Ftech.rss'
+
+      expect(nebula.feeds.getFeedUrl('category', { values: value })).toBe(expected)
+    })
+
     it('should return undefined for the category feed without a category', () => {
       const value = {}
 

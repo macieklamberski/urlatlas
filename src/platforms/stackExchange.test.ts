@@ -83,6 +83,31 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'music.meta.stackexchange.com' },
   ],
   ['https://stackexchange.com/', 'home', { scheme: 'https' }],
+  [
+    'https://stackoverflow.com/questions/1',
+    'question',
+    { scheme: 'https', host: 'stackoverflow.com', questionId: '1' },
+  ],
+  [
+    'https://serverfault.com/questions/123/title',
+    'question',
+    { scheme: 'https', host: 'serverfault.com', questionId: '123' },
+  ],
+  [
+    'https://superuser.com/users/42/alice',
+    'user',
+    { scheme: 'https', host: 'superuser.com', userId: '42' },
+  ],
+  [
+    'https://stackapps.com/questions/tagged/script',
+    'tag',
+    { scheme: 'https', host: 'stackapps.com', tag: 'script' },
+  ],
+  [
+    'https://mathoverflow.net/questions/tagged/ag.algebraic-geometry',
+    'tag',
+    { scheme: 'https', host: 'mathoverflow.net', tag: 'ag.algebraic-geometry' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -101,6 +126,8 @@ const refusedPageValues: Array<string> = [
   'https://a.b.stackoverflow.com/',
   'https://example.com/',
   'not-a-url',
+  'https://stackoverflow.com/questions/12345abc',
+  'https://superuser.com/users/42abc',
 ]
 
 describe('stackExchange', () => {

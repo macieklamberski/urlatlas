@@ -77,6 +77,17 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   ['https://embed.reddit.com/r/UFOs/', 'subreddit', { subreddit: 'UFOs' }],
+  [
+    'https://new.reddit.com/r/pics/comments/dq4m1v/my_garden/',
+    'post',
+    {
+      scheme: 'https',
+      host: 'new.reddit.com',
+      subreddit: 'pics',
+      postId: 'dq4m1v',
+      slug: 'my_garden',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

@@ -152,6 +152,21 @@ const pageCases: Array<PageCase> = [
     'latest',
     { scheme: 'https', host: 'example.trydiscourse.com' },
   ],
+  [
+    'https://example.discourse.group/tag/news%2Fweekly',
+    'tag',
+    { slug: 'news/weekly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top/daily?period=weekly',
+    'top',
+    { period: 'daily', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/about',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -164,6 +179,11 @@ const edgePageCases: Array<PageCase> = [
     'https://example.discourse.group/top/Monthly/',
     'top',
     { period: 'monthly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top?period=Weekly',
+    'top',
+    { period: 'weekly', scheme: 'https', host: 'example.discourse.group' },
   ],
 ]
 
@@ -417,6 +437,17 @@ describe('discourse', () => {
         slug: '日本',
       }
       const expected = 'https://example.com/tag/%E6%97%A5%E6%9C%AC.rss'
+
+      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
+    })
+
+    it('should encode a slash inside a tag slug', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        slug: 'news/weekly',
+      }
+      const expected = 'https://example.com/tag/news%2Fweekly.rss'
 
       expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })

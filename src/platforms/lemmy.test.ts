@@ -52,6 +52,21 @@ const anyHostPageCases: Array<PageCase> = [
     'user',
     { scheme: 'https', host: 'example.com', username: 'alice' },
   ],
+  [
+    'https://example.com/c/news%40lemmy.example.org',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'news@lemmy.example.org' },
+  ],
+  [
+    'https://example.com/c/programming/hot',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'programming' },
+  ],
+  [
+    'https://example.com/u/alice/posts',
+    'user',
+    { scheme: 'https', host: 'example.com', username: 'alice' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/c/technology', 'not-a-url']

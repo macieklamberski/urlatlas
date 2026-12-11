@@ -86,7 +86,7 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
+const refusedPageValues: Array<string> = ['example://example.org/viewforum.php?id=3', 'not-a-url']
 
 describe('fluxbb', () => {
   describe('getFeedHint', () => {

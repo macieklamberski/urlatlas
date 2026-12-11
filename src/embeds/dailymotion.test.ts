@@ -29,6 +29,36 @@ const embedCases: Array<EmbedCase> = [
     'playlist',
     { id: 'x6zqmk', slug: 'some-playlist' },
   ],
+  [
+    'https://dailymotion.co.uk/embed/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.co.uk', id: 'x7tgad0' },
+  ],
+  [
+    'https://dailymotion.es/embed/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.es', id: 'x7tgad0' },
+  ],
+  [
+    'https://dailymotion.it/embed/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.it', id: 'x7tgad0' },
+  ],
+  [
+    'https://yacast.dailymotion.com/embed/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'yacast.dailymotion.com', id: 'x7tgad0' },
+  ],
+  [
+    'https://betaplayer.dailymotion.com/embed/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'betaplayer.dailymotion.com', id: 'x7tgad0' },
+  ],
+  [
+    'https://openvideo.dailymotion.com/embed/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'openvideo.dailymotion.com', id: 'x7tgad0' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

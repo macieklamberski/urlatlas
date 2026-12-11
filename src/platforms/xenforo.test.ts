@@ -41,6 +41,8 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
+const refusedAnyHostPageValues: Array<string> = ['example://example.com/forums/news.2/']
+
 describe('xenforo', () => {
   describe('getFeedHint', () => {
     it.each(feedUnclaimedUrls)(
@@ -279,6 +281,12 @@ describe('xenforo', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(xenforo.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(xenforo.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

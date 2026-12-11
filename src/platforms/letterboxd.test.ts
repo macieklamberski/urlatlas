@@ -41,6 +41,7 @@ const pageCases: Array<PageCase> = [
   ['https://letterboxd.com/journal/', 'journal', {}],
   ['https://letterboxd.com/journal', 'journal', {}],
   ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
+  ['https://letterboxd.com/dave/rss/', 'member', { username: 'dave' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
