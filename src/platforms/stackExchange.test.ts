@@ -68,6 +68,46 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'stackoverflow.com', tag: 'c#' },
   ],
   [
+    'https://askubuntu.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'askubuntu.com', tag: 'bash' },
+  ],
+  [
+    'https://unix.stackexchange.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'unix.stackexchange.com', tag: 'bash' },
+  ],
+  [
+    'https://meta.stackexchange.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'meta.stackexchange.com', tag: 'bash' },
+  ],
+  [
+    'https://ru.meta.stackoverflow.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'ru.meta.stackoverflow.com', tag: 'bash' },
+  ],
+  [
+    'https://meta.serverfault.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'meta.serverfault.com', tag: 'bash' },
+  ],
+  [
+    'https://meta.superuser.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'meta.superuser.com', tag: 'bash' },
+  ],
+  [
+    'https://meta.askubuntu.com/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'meta.askubuntu.com', tag: 'bash' },
+  ],
+  [
+    'https://meta.mathoverflow.net/questions/tagged/bash',
+    'tag',
+    { scheme: 'https', host: 'meta.mathoverflow.net', tag: 'bash' },
+  ],
+  [
     'https://ru.stackoverflow.com/users/1/alice',
     'user',
     { scheme: 'https', host: 'ru.stackoverflow.com', userId: '1' },

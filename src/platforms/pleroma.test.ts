@@ -27,6 +27,11 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', scheme: 'https', host: 'pleroma.example' },
   ],
   [
+    'https://pleroma.example/about',
+    'profile',
+    { username: 'about', scheme: 'https', host: 'pleroma.example' },
+  ],
+  [
     'https://pleroma.example/api/pleroma/frontend_configurations',
     'api',
     { scheme: 'https', host: 'pleroma.example' },
