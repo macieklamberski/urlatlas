@@ -568,6 +568,50 @@ describe('redmine', () => {
       expect(page?.values).toEqual(expected)
     })
 
+    it('should read a news item as the home page at the install root', () => {
+      const value = 'https://example.com/news/165'
+      const options = { isAnyHost: true }
+      const expected = {
+        newsId: '165',
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const page = redmine.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('home')
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should read a version as the home page at the install root', () => {
+      const value = 'https://example.com/versions/100'
+      const options = { isAnyHost: true }
+      const expected = {
+        versionId: '100',
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const page = redmine.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('home')
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should read a forum topic under a folder as the home page of that folder', () => {
+      const value = 'https://example.com/redmine/boards/2/topics/72308'
+      const options = { isAnyHost: true }
+      const expected = {
+        boardId: '2',
+        topicId: '72308',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['redmine'],
+      }
+      const page = redmine.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('home')
+      expect(page?.values).toEqual(expected)
+    })
+
     it('should read an issue under the root the home link names', () => {
       const value = 'https://example.com/redmine/issues/42'
       const options = { base: '/redmine' }
