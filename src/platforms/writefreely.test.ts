@@ -15,6 +15,7 @@ const feedValues: Array<string> = [
 
 const rootPageCases: Array<PageCase> = [
   ['https://example.org/alice/', 'blog', { blog: 'alice', scheme: 'https', host: 'example.org' }],
+  ['https://example.org/a-post', 'post', { slug: 'a-post', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/alice/a-post',
     'blog',
@@ -47,7 +48,6 @@ const rootPageCases: Array<PageCase> = [
 ]
 
 const edgeRootPageCases: Array<PageCase> = [
-  ['https://example.org/alice', 'blog', { blog: 'alice', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/TAG:coolify',
     'tag',
@@ -276,12 +276,12 @@ describe('writefreely', () => {
       expect(page?.row.variant).toBe('root')
     })
 
-    it('should read the root of a blog without its trailing slash as its root variant', () => {
+    it('should read a single segment without a trailing slash as a post that names no blog', () => {
       const value = 'https://example.org/alice'
       const options = { isAnyHost: true }
       const page = writefreely.pages.readUrl(value, options)
 
-      expect(page?.row.variant).toBe('root')
+      expect(page?.key).toBe('post')
     })
 
     it('should read a post of a blog as no root variant', () => {
