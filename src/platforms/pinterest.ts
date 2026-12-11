@@ -1,22 +1,18 @@
-import { getSubdomain, isHostOf, isRegion, parseUrl } from 'trousse'
+import { isHostOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
+import { dotlessRegex, getRegionHostCheck } from '../utils/urls.js'
 
 const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenant: ['pinterest.com'] }
 
 // A country site such as pinterest.co.uk redirects to its label on pinterest.com, uk.pinterest.com,
 // which serves the same profiles and boards.
+const countryHostCheck = getRegionHostCheck('pinterest.com')
+
 const isPinterestHost = (host: string): boolean => {
-  const parsedUrl = parseUrl(`https://${host}`)
-
-  if (!parsedUrl) {
-    return false
-  }
-
-  return isHostOf(parsedUrl, hosts.exact) || isRegion(getSubdomain(parsedUrl, hosts.tenant) ?? '')
+  return isHostOf(`https://${host}`, hosts.exact) || countryHostCheck(host)
 }
 
 const checks = { host: isPinterestHost }

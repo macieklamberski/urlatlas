@@ -303,6 +303,7 @@ const refusedEmbedValues: Array<string> = [
   'https://notyewtu.be/embed/fHKJ6IXcJ0I',
   'http://openyoutube.co/watch?v=QE_akHs8um0',
   'https://iv.melmac.space/embed/fHKJ6IXcJ0I',
+  'http://go.youtube.com/v/dQw4w9WgXcQ',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [

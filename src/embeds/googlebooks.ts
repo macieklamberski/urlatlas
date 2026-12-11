@@ -1,11 +1,14 @@
+import { isBrandDomainOf, startsWithAnyOf } from 'trousse'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // Google serves the viewer from every country domain it runs, as books.google.de and
 // books.google.co.uk, and the volume ID is the same on all of them.
-const viewerHostRegex = /^books\.google\.[a-z]{2,3}(?:\.[a-z]{2})?$/
+const isViewerHost = (host: string): boolean => {
+  return startsWithAnyOf(host, 'books.google.') && isBrandDomainOf(`https://${host}`, 'google')
+}
 
-const embedHosts = { exact: [viewerHostRegex] }
+const embedHosts = { exact: [isViewerHost] }
 
 // The viewer frames a volume with `output=embed`, and the volume's page refuses framing. The
 // viewer keeps the page it opens on and the search whose terms it highlights. books.google.com
