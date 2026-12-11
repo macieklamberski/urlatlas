@@ -52,6 +52,7 @@ const pageCases: Array<PageCase> = [
   ['https://zenn.dev/topics/react', 'topic', { topic: 'react' }],
   ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react' }],
   ['https://zenn.dev/p/team_zenn', 'publication', { publication: 'team_zenn' }],
+  ['https://zenn.dev/scraps/new', 'scraps', { route: 'new' }],
   ['https://zenn.dev/', 'home', {}],
   ['https://zenn.dev', 'home', {}],
 ]
