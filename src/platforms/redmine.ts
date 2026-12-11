@@ -58,6 +58,10 @@ const pages = urlRows([
   { key: 'issues', main: '{scheme}://{host}{/base*}/issues' },
   { key: 'news', main: '{scheme}://{host}{/base*}/news' },
   { key: 'activity', main: '{scheme}://{host}{/base*}/activity' },
+  // A news item, a version and a forum topic sit under the install root and never name a folder.
+  { key: 'home', main: '{scheme}://{host}{/base*}/news/{newsId}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/versions/{versionId}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/boards/{boardId}/topics/{topicId}' },
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
