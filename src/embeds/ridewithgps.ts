@@ -2,6 +2,9 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
+// The retired embed host `rwgps-embeds.com` answers 301 onto the same path on `ridewithgps.com`.
+const embedHosts = { exact: ['ridewithgps.com', 'rwgps-embeds.com'] }
+
 // An event's page answers 301 onto `/events/{eventId}-{slug}`, and the digits end the id there.
 const checks = { eventId: digitsRegex }
 
@@ -16,42 +19,54 @@ const embeds = embedRows([
     key: 'route',
     main: 'https://ridewithgps.com/embeds?type=route&id={id}&privacyCode={privacyCode}{&title}',
     aliases: [
-      'https://ridewithgps.com/routes/{id}/embed?privacyCode={privacyCode}',
-      'https://ridewithgps.com/routes/{id}?privacyCode={privacyCode}',
+      '{scheme}://{host}/embeds?type=route&id={id}&privacyCode={privacyCode}{&title}',
+      '{scheme}://{host}/routes/{id}/embed?privacyCode={privacyCode}',
+      '{scheme}://{host}/routes/{id}?privacyCode={privacyCode}',
     ],
   },
   {
     key: 'route',
     main: 'https://ridewithgps.com/embeds?type=route&id={id}{&title}',
-    aliases: ['https://ridewithgps.com/routes/{id}/embed', 'https://ridewithgps.com/routes/{id}'],
+    aliases: [
+      '{scheme}://{host}/embeds?type=route&id={id}{&title}',
+      '{scheme}://{host}/routes/{id}/embed',
+      '{scheme}://{host}/routes/{id}',
+    ],
     page: 'https://ridewithgps.com/routes/{id}',
   },
   {
     key: 'trip',
     main: 'https://ridewithgps.com/embeds?type=trip&id={id}&privacyCode={privacyCode}{&title}',
     aliases: [
-      'https://ridewithgps.com/trips/{id}/embed?privacyCode={privacyCode}',
-      'https://ridewithgps.com/trips/{id}?privacyCode={privacyCode}',
+      '{scheme}://{host}/embeds?type=trip&id={id}&privacyCode={privacyCode}{&title}',
+      '{scheme}://{host}/trips/{id}/embed?privacyCode={privacyCode}',
+      '{scheme}://{host}/trips/{id}?privacyCode={privacyCode}',
     ],
   },
   {
     key: 'trip',
     main: 'https://ridewithgps.com/embeds?type=trip&id={id}{&title}',
-    aliases: ['https://ridewithgps.com/trips/{id}/embed', 'https://ridewithgps.com/trips/{id}'],
+    aliases: [
+      '{scheme}://{host}/embeds?type=trip&id={id}{&title}',
+      '{scheme}://{host}/trips/{id}/embed',
+      '{scheme}://{host}/trips/{id}',
+    ],
     page: 'https://ridewithgps.com/trips/{id}',
   },
   {
     key: 'event',
     main: 'https://ridewithgps.com/embeds?type=event&eventId={eventId}{&title}',
     aliases: [
-      'https://ridewithgps.com/events/{eventId}-{slug}',
-      'https://ridewithgps.com/events/{eventId}',
+      '{scheme}://{host}/embeds?type=event&eventId={eventId}{&title}',
+      '{scheme}://{host}/events/{eventId}-{slug}',
+      '{scheme}://{host}/events/{eventId}',
     ],
     page: 'https://ridewithgps.com/events/{eventId}',
   },
 ])
 
 const embedOptions = {
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { ampersandEntity: true, hostWww: true, trailingSlash: true },
