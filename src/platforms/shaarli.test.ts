@@ -19,7 +19,20 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/links/shaare/abc123',
     'site',
-    { scheme: 'https', host: 'example.org', base: ['links', 'shaare', 'abc123'] },
+    { hash: 'abc123', scheme: 'https', host: 'example.org', base: ['links'] },
+  ],
+  [
+    'https://example.org/shaare/N2mbHQ',
+    'site',
+    { hash: 'N2mbHQ', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/tags/cloud', 'site', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/tags/list', 'site', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/picture-wall', 'site', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/links/daily',
+    'site',
+    { scheme: 'https', host: 'example.org', base: ['links'] },
   ],
   [
     'https://example.org/links/?searchtags=web',
