@@ -34,8 +34,17 @@ const pages = urlRows([
   },
   { key: 'blog', main: '{scheme}://{host}{/base*}/archive' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/{blog}/tag:{tag}{/tail*}' },
-  // The root of a blog, which its title links, read apart from a post under it.
-  { key: 'blog', main: '{scheme}://{host}{/base*}/{blog}/', variant: 'root' },
+  // The root of a blog, which its title links, read apart from a post under it. A multi-user blog
+  // root ends in a slash, and its spelling without one redirects to it.
+  {
+    key: 'blog',
+    main: '{scheme}://{host}{/base*}/{blog}/',
+    variant: 'root',
+    lenient: { trailingSlash: false },
+  },
+  // A single-user post, or a multi-user blog root without its slash, which the URL cannot tell
+  // apart, so the row names no blog.
+  { key: 'post', main: '{scheme}://{host}{/base*}/{slug}' },
   { key: 'blog', main: '{scheme}://{host}{/base*}/{blog}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
