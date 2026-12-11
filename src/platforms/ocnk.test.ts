@@ -22,6 +22,7 @@ const pageCases: Array<PageCase> = [
   ['http://alice.ocnk.net/', 'shop', { shop: 'alice', domain: 'ocnk.net', scheme: 'http' }],
   ['https://ocnk.net/', 'platform', { host: 'ocnk.net', scheme: 'https' }],
   ['https://www.ocnk.net/', 'platform', { host: 'www.ocnk.net', scheme: 'https' }],
+  ['https://a.example.ocnk.net/', 'platform', { host: 'a.example.ocnk.net', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/', 'not-a-url']

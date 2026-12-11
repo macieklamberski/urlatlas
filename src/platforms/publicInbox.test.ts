@@ -38,6 +38,7 @@ const feedLeftAloneUrls = ['https://lore.kernel.org/example/new.atom/']
 
 const pageCases: Array<PageCase> = [
   ['https://lore.kernel.org/linux-pci/', 'inbox', { inbox: 'linux-pci' }],
+  ['https://lore.kernel.org/example/lists/', 'inbox', { inbox: 'example' }],
   ['https://lore.kernel.org/linux-pci/?q=x', 'inbox', { inbox: 'linux-pci' }],
   [
     'https://lore.kernel.org/all/20200511194017.313c2881@xps13/T/',

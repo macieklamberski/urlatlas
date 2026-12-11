@@ -45,6 +45,12 @@ const pageCases: Array<PageCase> = [
   ],
   ['http://example.stablo.jp/', 'blog', { blog: 'example', domain: 'stablo.jp', scheme: 'http' }],
   ['https://example.xblog.jp/', 'blog', { blog: 'example', domain: 'xblog.jp', scheme: 'https' }],
+  ['https://example.iiblog.jp/', 'blog', { blog: 'example', domain: 'iiblog.jp', scheme: 'https' }],
+  [
+    'https://example.sokuho.org/',
+    'blog',
+    { blog: 'example', domain: 'sokuho.org', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

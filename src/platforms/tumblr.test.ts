@@ -25,6 +25,7 @@ const pageCases: Array<PageCase> = [
   ['https://tumblr.com/example', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://tumblr.com/blog/example', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://tumblr.com/blog/view', 'app', { scheme: 'https' }],
+  ['https://example.tumblr.com/rss', 'blog', { scheme: 'https', blog: 'example' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

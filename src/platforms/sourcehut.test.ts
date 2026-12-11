@@ -63,6 +63,7 @@ const pageCases: Array<PageCase> = [
   ['https://git.sr.ht/~example', 'user', { owner: 'example' }],
   ['https://sr.ht/~example/project/', 'project', { owner: 'example', project: 'project' }],
   ['http://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
+  ['https://git.sr.ht/~example/project/log/rss.xml', 'repo', { owner: 'example', repo: 'project' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
