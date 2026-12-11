@@ -71,6 +71,11 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/auteur4.html', 'author', { id: '4', scheme: 'https', host: 'example.org' }],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
   [
+    'https://example.org/Article2024',
+    'home',
+    { slug: 'Article2024', scheme: 'https', host: 'example.org' },
+  ],
+  [
     'https://example.org/journal/',
     'home',
     { scheme: 'https', host: 'example.org', base: ['journal'] },

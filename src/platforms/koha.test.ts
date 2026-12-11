@@ -122,6 +122,27 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.edu/cgi-bin/koha/opac-search.pl?q=water&COUNT=20&Offset=20&SORT_BY=title_az&Format=rss',
+    'search',
+    {
+      scheme: 'https',
+      host: 'example.edu',
+      count: '20',
+      offset: '20',
+      sort_by: 'title_az',
+      format: 'rss',
+      query: { q: 'water' },
+    },
+  ],
+  [
+    'https://example.edu//cgi-bin/koha/opac-search.pl?q=water',
+    'search',
+    { scheme: 'https', host: 'example.edu', query: { q: 'water' } },
+  ],
+]
+
 const refusedAnyHostPageValues: Array<string> = [
   'https://example.edu/cgi-bin/koha/mainpage.pl',
   'https://example.edu/opac-main.pl',
@@ -426,6 +447,15 @@ describe('koha', () => {
       const options = { isAnyHost: true }
 
       expect(koha.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s on any host as the %s page',
+        (value, key, params) => {
+          expectRead(koha.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

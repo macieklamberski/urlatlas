@@ -118,6 +118,8 @@ const rootPageCases: Array<PageCase> = [
   ['https://example.ucoz.kz/forum/0-0-0-37', 'forum', { scheme: 'https', host: 'example.ucoz.kz' }],
   ['http://www.example.ucoz.ru/news/rss', 'news', { scheme: 'http', host: 'www.example.ucoz.ru' }],
   ['https://example.at.ua/', 'home', { scheme: 'https', host: 'example.at.ua' }],
+  ['https://example.at.ua/index/0-3', 'home', { scheme: 'https', host: 'example.at.ua' }],
+  ['https://example.at.ua/gb/', 'home', { scheme: 'https', host: 'example.at.ua' }],
   [
     'https://example.at.ua/news/pro_shiny_shumnye_i_tikhie',
     'news',
