@@ -1,7 +1,7 @@
 import type { UrlMainOptions } from 'urlmason'
 import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-import { ampersandlessRegex, wordOrHyphenRegex } from '../utils/urls.js'
+import { ampersandlessRegex, getRegionHostCheck, wordOrHyphenRegex } from '../utils/urls.js'
 
 // A channel ID is UC and then word characters and hyphens.
 export const youtubeChannelIdRegex = /^UC[\w-]+$/
@@ -11,7 +11,7 @@ const frontendHostRegex = /^(?:invidious|piped)\..+$/
 
 // The 2008 site ran a host per country, as `br.youtube.com` and `uk.youtube.com`, which old Flash
 // embeds still name. Each answers 301 to the same path on `www.youtube.com`.
-const countryHostRegex = /^[a-z]{2}\.youtube\.com$/
+const countryHostCheck = getRegionHostCheck('youtube.com')
 
 // The hosts that serve the embed routes: YouTube's own, its country hosts and its
 // privacy-enhanced host, and the Invidious and Piped instances, which serve YouTube's routes for
@@ -26,7 +26,7 @@ const embedHosts = {
     'music.youtube.com',
     'youtube.co',
     'www.youtube.co',
-    countryHostRegex,
+    countryHostCheck,
     'web1.nyc.youtube.com',
     'youtube-nocookie.com',
     'www.youtube-nocookie.com',

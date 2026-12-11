@@ -32,6 +32,7 @@ const refusedEmbedValues: Array<string> = [
   'https://books.google.com/books/about?id=Fp1ct-bKYdcC',
   'https://books.google.com/books',
   'https://books.google.evil.test/books?id=Fp1ct-bKYdcC&output=embed',
+  'https://play.google.com/books?id=Fp1ct-bKYdcC&output=embed',
   'https://evil.test/books?id=Fp1ct-bKYdcC&output=embed',
 ]
 

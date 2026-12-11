@@ -6,12 +6,12 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 import { altFeedQuery, blogger, feedQuery } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
-const hosts = { tenant: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
+const hosts = { tenant: [getBrandDomainCheck('blogspot')] }
 
 const blogIdPathRegex = /^\/feeds\/[^/]+\//i
 

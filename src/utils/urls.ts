@@ -1,9 +1,10 @@
 import {
-  getRegistrableDomain,
+  coerceArray,
   isBrandDomainOf,
   isHostname,
   isRegionHostOf,
   isString,
+  startsWithAnyOf,
 } from 'trousse'
 import type { UrlHostCheck, UrlValues } from 'urlmason'
 
@@ -66,15 +67,21 @@ export const dropMalformedHost = (name: string): ((values: UrlValues) => UrlValu
   }
 }
 
-// A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and
-// `example.com.br`, and for no host under one.
+// A host entry for a brand's own domain under any ending, as `example.de`, `example.co.uk` and
+// `example.com.br`, and for no host under one, as `www.example.de` or `example.example.de`.
 export const getBrandDomainCheck = /* #__NO_SIDE_EFFECTS__ */ (
-  brands: string | ReadonlyArray<string>,
+  brands: string | Array<string>,
 ): UrlHostCheck => {
-  return (host) => {
-    const url = `https://${host}`
+  const prefixes = coerceArray(brands).map((brand) => `${brand}.`)
 
-    return getRegistrableDomain(url) === host.toLowerCase() && isBrandDomainOf(url, brands)
+  return (host) => {
+    const parent = host.slice(host.indexOf('.') + 1)
+
+    return (
+      startsWithAnyOf(host, prefixes) &&
+      isBrandDomainOf(`https://${host}`, brands) &&
+      !isBrandDomainOf(`https://${parent}`, brands)
+    )
   }
 }
 

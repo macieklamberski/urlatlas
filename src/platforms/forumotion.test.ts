@@ -127,6 +127,11 @@ const pageCases: Array<PageCase> = [
     'board',
     { host: 'example.forumactif.fr', scheme: 'https' },
   ],
+  [
+    'https://forumfa.forumfa.net/t157-%D9%8A%D9%86%D9%88%D8%AA%D9%87-%D9%83%D9%8A%D9%88%D8%AA%D9%87',
+    'topic',
+    { host: 'forumfa.forumfa.net', topicId: '157', slug: 'ينوته-كيوته', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
