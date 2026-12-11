@@ -14,10 +14,14 @@ const feeds = feedRows([
   },
 ])
 
-// A channel's own page, and under it a post or a tab of the channel. A channel also sits on its own
-// subdomain.
+// A channel's own page and its feed, and under it a post or a tab of the channel. A channel also
+// sits on its own subdomain.
 const pages = urlRows([
-  { key: 'channel', main: 'https://www.postype.com/@{channel}' },
+  {
+    key: 'channel',
+    main: 'https://www.postype.com/@{channel}',
+    aliases: ['https://www.postype.com/@{channel}/rss'],
+  },
   { key: 'post', main: 'https://www.postype.com/@{channel}{/tail*}' },
   { key: 'subdomain', main: '{scheme}://{channel}.{domain}{/tail*}' },
 ])

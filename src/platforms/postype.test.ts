@@ -233,6 +233,16 @@ describe('postype', () => {
       expect(postype.pages.readUrl(value)).toBeUndefined()
     })
 
+    it('should read the feed of a channel as the channel page', () => {
+      const value = 'https://www.postype.com/@example/rss'
+      const expected = {
+        key: 'channel',
+        values: { channel: 'example' },
+      }
+
+      expect(postype.pages.readUrl(value)).toEqual(expect.objectContaining(expected))
+    })
+
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(postype.pages, [value, key, params], true)
