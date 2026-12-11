@@ -261,6 +261,51 @@ describe('spip', () => {
       expect(spip.pages.readUrl(value, options)).toBeUndefined()
     })
 
+    it('should read a template URL without an id as no page on any host', () => {
+      const value = 'https://example.org/spip.php?page=article'
+      const options = { isAnyHost: true }
+
+      expect(spip.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read the script alone as the home page at the install root', () => {
+      const value = 'https://example.org/spip.php'
+      const options = { isAnyHost: true }
+      const expected = {
+        key: 'home',
+        values: { scheme: 'https', host: 'example.org' },
+      }
+
+      expect(spip.pages.readUrl(value, options)).toEqual(expect.objectContaining(expected))
+    })
+
+    it('should read a rewritten URL as the home page at the install root', () => {
+      const value = 'https://example.org/Autoupdate-5739'
+      const options = { isAnyHost: true }
+      const expected = {
+        key: 'home',
+        values: { slug: 'Autoupdate-5739', scheme: 'https', host: 'example.org' },
+      }
+
+      expect(spip.pages.readUrl(value, options)).toEqual(expect.objectContaining(expected))
+    })
+
+    it('should read a rewritten URL under a folder as the home page of that folder', () => {
+      const value = 'https://example.org/journal/Autoupdate-5739'
+      const options = { isAnyHost: true }
+      const expected = {
+        key: 'home',
+        values: {
+          slug: 'Autoupdate-5739',
+          scheme: 'https',
+          host: 'example.org',
+          base: ['journal'],
+        },
+      }
+
+      expect(spip.pages.readUrl(value, options)).toEqual(expect.objectContaining(expected))
+    })
+
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
