@@ -386,6 +386,8 @@ const pages = urlRows([
   { key: 'userTag', main: 'https://flickr.com/photos/{userId}/tags/{tags}{/tail*}' },
   { key: 'galleries', main: 'https://flickr.com/photos/{userId}/galleries' },
   { key: 'subpage', main: 'https://flickr.com/photos/{userId}{/tail*}' },
+  // The member's profile. Its subpages, as contacts, list other members, so the row takes no tail.
+  { key: 'profile', main: 'https://flickr.com/people/{userId}' },
   { key: 'group-pool', main: 'https://flickr.com/groups/{id}/pool{/tail*}' },
   { key: 'group-discuss', main: 'https://flickr.com/groups/{id}/discuss{/tail*}' },
   { key: 'group', main: 'https://flickr.com/groups/{id}{/tail*}' },
