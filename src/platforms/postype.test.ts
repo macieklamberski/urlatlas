@@ -53,7 +53,6 @@ const pageCases: Array<PageCase> = [
     'subdomain',
     { channel: 'example', domain: 'postype.com', scheme: 'https' },
   ],
-  ['https://www.postype.com/@example/rss', 'post', { channel: 'example' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

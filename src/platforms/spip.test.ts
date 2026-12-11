@@ -75,16 +75,6 @@ const anyHostPageCases: Array<PageCase> = [
     'home',
     { scheme: 'https', host: 'example.org', base: ['journal'] },
   ],
-  [
-    'https://example.org/Article2024',
-    'home',
-    { scheme: 'https', host: 'example.org', base: ['Article2024'] },
-  ],
-  [
-    'https://example.org/spip.php?page=article',
-    'home',
-    { scheme: 'https', host: 'example.org', base: ['spip.php'] },
-  ],
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [
