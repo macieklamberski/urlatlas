@@ -198,6 +198,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://alice.livejournal.com/', 'journal', { scheme: 'https', host: 'alice.livejournal.com' }],
   [
+    'https://static.livejournal.com/',
+    'journal',
+    { scheme: 'https', host: 'static.livejournal.com' },
+  ],
+  [
     'http://foo-bar.livejournal.com/',
     'journal',
     { scheme: 'http', host: 'foo-bar.livejournal.com' },

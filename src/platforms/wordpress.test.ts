@@ -104,6 +104,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/tag/news/?feed=atom', { key: 'wordpress:tag', format: 'atom' }],
   ['https://example.wordpress.com/tag/news/feed/rdf/', { key: 'wordpress:tag', format: 'rdf' }],
   ['https://example.wordpress.com/tag/news/?feed=rdf', { key: 'wordpress:tag', format: 'rdf' }],
+  ['https://example.edublogs.org/tag/embed/feed/', { key: 'wordpress:tag', format: 'rss' }],
   ['https://example.wordpress.com/author/alice/feed/', { key: 'wordpress:author', format: 'rss' }],
   [
     'https://example.wordpress.com/author/alice/?feed=rss',
@@ -224,6 +225,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://example.wordpress.com/Tag/news/feed/', { key: 'wordpress:tag', format: 'rss' }],
   ['https://example.wordpress.com/Author/bob/feed/', { key: 'wordpress:author', format: 'rss' }],
+  ['https://example.hypotheses.org/tag/amp/feed', { key: 'wordpress:tag', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -638,6 +640,16 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   [
+    'https://example.wordpress.com/Tag/javascript/',
+    'tag',
+    { tag: 'javascript', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/Author/johndoe/',
+    'author',
+    { author: 'johndoe', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
     'http://example.wordpress.com/2024/05/post/',
     'post',
     { post: ['2024', '05', 'post'], scheme: 'http', host: 'example.wordpress.com' },
@@ -955,6 +967,12 @@ describe('wordpress', () => {
 
     it('should return undefined for a feed on www', () => {
       const value = 'https://www.wordpress.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host of a blog', () => {
+      const value = 'https://www.example.wordpress.com/feed/'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })

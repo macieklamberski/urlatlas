@@ -58,6 +58,7 @@ const pageCases: Array<PageCase> = [
     'board',
     { boardId: '22', scheme: 'https', host: 'example.com', base: ['bbs'] },
   ],
+  ['http://example.com/archiver/', 'site', { scheme: 'http', host: 'example.com' }],
   [
     'https://example.com/bbs/archiver/?tid-5.html',
     'site',

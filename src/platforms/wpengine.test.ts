@@ -48,6 +48,7 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://wpengine.com/',
   'https://a.b.wpengine.com/',
+  'https://www.wpengine.com',
   'https://example.wordpress.com/',
   'not-a-url',
 ]
@@ -72,6 +73,12 @@ describe('wpengine', () => {
 
     it('should return undefined for a feed on the apex', () => {
       const value = 'https://wpengine.com/feed/'
+
+      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host of a site', () => {
+      const value = 'https://www.example.wpengine.com/feed/'
 
       expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
     })
