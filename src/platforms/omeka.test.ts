@@ -184,6 +184,22 @@ const rootPageCases: Array<PageCase> = [
     'page',
     { scheme: 'https', host: 'example.edu', base: ['archive'] },
   ],
+  [
+    'https://example.edu/archive/items/browse?advanced%5B0%5D%5Belement_id%5D=50&advanced%5B0%5D%5Btype%5D=contains&advanced%5B0%5D%5Bterms%5D=letter&submit_search=Search&page=2',
+    'browse',
+    {
+      scheme: 'https',
+      host: 'example.edu',
+      base: ['archive'],
+      page: '2',
+      submit_search: 'Search',
+      query: {
+        'advanced[0][element_id]': '50',
+        'advanced[0][type]': 'contains',
+        'advanced[0][terms]': 'letter',
+      },
+    },
+  ],
 ]
 
 const edgeRootPageCases: Array<PageCase> = [

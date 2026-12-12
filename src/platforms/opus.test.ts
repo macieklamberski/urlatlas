@@ -124,6 +124,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/solrsearch/index/search',
   'https://example.com/layouts/opus4/js/search.js',
   'https://example.com/solrsearch/index/search/searchtype/Collection/id/112',
+  'https://example.com/solrsearch/index/search/SearchType/collection/ID/112',
   'https://example.com/solrsearch/index/search/searchtype/collection/id/abc',
   'https://example.com/solrsearch/index/search/searchtype/series/id/3',
   'https://example.com/solrsearch/index/search/searchtype/simple',
@@ -203,6 +204,16 @@ describe('opus', () => {
         'https://example.com/opus4/solrsearch/index/search/searchtype/simple/query/%2A%3A%2A/yearfq/2011/start/0/rows/10/sortfield/score/sortorder/desc/doctypefq/article'
       const expected =
         'https://example.com/opus4/rss/index/index/searchtype/simple/query/*:*/doctypefq/article/yearfq/2011'
+      const page = opus.pages.readUrl(value, { isAnyHost: true })
+
+      expect(opus.feeds.getFeedUrl('search', { values: page?.values })).toBe(expected)
+    })
+
+    it('should keep paging and sorting pairs in uppercase, which OPUS reads as none', () => {
+      const value =
+        'https://example.com/solrsearch/index/search/searchtype/simple/query/%2A%3A%2A/Start/0/ROWS/10/SortField/year'
+      const expected =
+        'https://example.com/rss/index/index/searchtype/simple/query/*:*/ROWS/10/SortField/year/Start/0'
       const page = opus.pages.readUrl(value, { isAnyHost: true })
 
       expect(opus.feeds.getFeedUrl('search', { values: page?.values })).toBe(expected)

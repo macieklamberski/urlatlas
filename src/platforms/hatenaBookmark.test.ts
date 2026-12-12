@@ -236,6 +236,16 @@ const edgePageCases: Array<PageCase> = [
     { category: 'it', scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
   [
+    'https://b.hatena.ne.jp/Hotentry/IT',
+    'hotentry',
+    { category: 'IT', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
+    'https://b.hatena.ne.jp/Hotentry/nope',
+    'hotentry',
+    { category: 'nope', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  [
     'https://b.hatena.ne.jp/alice.RSS',
     'user',
     { username: 'alice', scheme: 'https', host: 'b.hatena.ne.jp' },

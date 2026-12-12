@@ -20,6 +20,11 @@ const anyHostPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', community: 'technology', sort: 'TopDay', limit: '20' },
   ],
   [
+    'https://example.com/c/programming?sort=Controversial',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'programming', sort: 'Controversial' },
+  ],
+  [
     'https://example.com/c/technology@example.org',
     'community',
     { scheme: 'https', host: 'example.com', community: 'technology@example.org' },
@@ -123,6 +128,18 @@ describe('lemmy', () => {
         sort: 'Hot',
       }
       const expected = 'https://example.com/feeds/c/technology.xml?sort=Hot'
+
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a community with a sort past the top periods', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        community: 'programming',
+        sort: 'Controversial',
+      }
+      const expected = 'https://example.com/feeds/c/programming.xml?sort=Controversial'
 
       expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })

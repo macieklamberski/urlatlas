@@ -269,6 +269,21 @@ describe('publicInbox', () => {
       expect(page?.values).toEqual(expected)
     })
 
+    it('should decode the escaped slashes of a message id under the folder given', () => {
+      const value =
+        'https://inbox.example.com/example-mode/alice%2Fsnakemake-mode%2Fissues%2F11%2F211507107@github.com/'
+      const expected = {
+        scheme: 'https',
+        host: 'inbox.example.com',
+        base: ['example-mode'],
+        messageId: 'alice/snakemake-mode/issues/11/211507107@github.com',
+      }
+      const page = publicInbox.pages.readUrl(value, { base: ['example-mode'] })
+
+      expect(page?.key).toBe('message')
+      expect(page?.values).toEqual(expected)
+    })
+
     it('should read a segment without an @ after the folder as the inbox', () => {
       const value = 'https://lore.barebox.org/barebox/_/text/color/'
       const page = publicInbox.pages.readUrl(value, { base: ['barebox'] })

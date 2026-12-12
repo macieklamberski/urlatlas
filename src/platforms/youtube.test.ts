@@ -247,6 +247,62 @@ const pageCases: Array<PageCase> = [
     'channel',
     { scheme: 'https', host: 'music.youtube.com', channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' },
   ],
+  [
+    'https://youtube.com/channel/UC1234567890',
+    'channel',
+    { scheme: 'https', host: 'youtube.com', channelId: 'UC1234567890' },
+  ],
+  [
+    'https://youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ&feature=x',
+    'other',
+    { scheme: 'https', host: 'youtube.com' },
+  ],
+  ['https://youtube.com/user/bob', 'handle', { scheme: 'https', host: 'youtube.com', user: 'bob' }],
+  [
+    'https://youtube.com/c/alice',
+    'handle',
+    { scheme: 'https', host: 'youtube.com', name: 'alice' },
+  ],
+  [
+    'https://www.youtube.com/@ęęę.dasdsa',
+    'handle',
+    { scheme: 'https', host: 'www.youtube.com', handle: 'ęęę.dasdsa' },
+  ],
+  [
+    'https://www.youtube.com/@%C4%99%C4%99%C4%99.dasdsa',
+    'handle',
+    { scheme: 'https', host: 'www.youtube.com', handle: 'ęęę.dasdsa' },
+  ],
+  [
+    'https://www.youtube.com/@müller.x',
+    'handle',
+    { scheme: 'https', host: 'www.youtube.com', handle: 'müller.x' },
+  ],
+  [
+    'https://youtube.com/watch?v=abc123&list=PL1234567890',
+    'watch',
+    { scheme: 'https', host: 'youtube.com', videoId: 'abc123', list: 'PL1234567890' },
+  ],
+  [
+    'https://www.youtube.com/watch?v=abc&list=LL',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'abc' },
+  ],
+  [
+    'https://www.youtube.com/embed?listType=user_uploads&list=example',
+    'user-uploads',
+    { scheme: 'https', host: 'www.youtube.com', user: 'example', uploads: 'user_uploads' },
+  ],
+  [
+    'https://www.youtube.com/embed?listType=playlist&list=PL1234567890',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1234567890', listType: 'playlist' },
+  ],
+  [
+    'https://www.youtube.com/embed?listType=search&list=cats',
+    'other',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
