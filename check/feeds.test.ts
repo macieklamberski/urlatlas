@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { isString, parseUrl } from 'trousse'
-import { defaultPlatforms } from '../src/index.js'
+import { defaultPlatforms } from '../src/exports/index.js'
 import feeds from './feeds.jsonc'
 
 const checkList: Record<string, Record<string, unknown>> = feeds

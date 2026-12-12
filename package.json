@@ -44,7 +44,7 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "build": "tsdown src/index.ts src/embeds.ts src/favicons.ts --format esm --dts --clean --unbundle"
+    "build": "tsdown src/exports/index.ts src/exports/embeds.ts src/exports/favicons.ts --format esm --dts --clean --unbundle"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
