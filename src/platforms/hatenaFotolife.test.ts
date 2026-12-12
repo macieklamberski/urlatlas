@@ -118,6 +118,7 @@ const refusedPageValues: Array<string> = [
   'https://f.hatena.ne.jp/123abc/',
   'https://f.hatena.ne.jp/',
   'https://d.hatena.ne.jp/alice_photos/',
+  'https://example.com/alice/',
   'not-a-url',
   'https://f.hatena.ne.jp/favicon.ico',
 ]

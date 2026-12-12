@@ -495,6 +495,11 @@ const edgePageCases: Array<PageCase> = [
     { host: 'reddit.com', domain: 'example.com', scheme: 'https' },
   ],
   [
+    'https://www.reddit.com/Search?q=typescript',
+    'site-search',
+    { host: 'www.reddit.com', query: 'typescript', scheme: 'https' },
+  ],
+  [
     'https://reddit.com/r/programming/Search?q=rust',
     'search',
     { host: 'reddit.com', subreddit: 'programming', query: 'rust', scheme: 'https' },
