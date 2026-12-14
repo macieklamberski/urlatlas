@@ -24,10 +24,11 @@ export const readPlusAsSpace = <Match extends { values: UrlValues; rawValues?: U
     }
 
     // A `{+name}` value a table returns as written keeps its escapes, any other reads decoded.
-    const spacedValue =
-      value === raw ? raw.replaceAll('+', ' ') : decodePercent(raw.replaceAll('+', '%20'))
-
-    setKey(values, name, spacedValue)
+    setKey(
+      values,
+      name,
+      value === raw ? raw.replaceAll('+', ' ') : decodePercent(raw.replaceAll('+', '%20')),
+    )
     isRespelled = true
   }
 
