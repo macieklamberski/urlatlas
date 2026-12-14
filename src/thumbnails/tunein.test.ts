@@ -5,6 +5,7 @@ import { tunein } from './tunein.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
   ['https://cdn-radiotime-logos.tunein.com/s285269d.png', 'player', { guideId: 's285269' }],
+  ['https://cdn-radiotime-logos.tunein.com/p894940d.png', 'player', { guideId: 'p894940' }],
 ]
 
 const refusedThumbnailValues: Array<string> = [

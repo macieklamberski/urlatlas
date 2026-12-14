@@ -12,7 +12,8 @@ const thumbnailCases: Array<ThumbnailCase> = [
 ]
 
 const refusedThumbnailValues: Array<string> = [
-  'https://live.staticflickr.com/65535/54518210014_0483ce805f_o.jpg',
+  'https://live.staticflickr.com/65535/54518210014_0483ce805f_b.jpg',
+  'https://live.staticflickr.com/0/54518210014_0483ce805f_o.jpg',
 ]
 
 describe('flickr', () => {

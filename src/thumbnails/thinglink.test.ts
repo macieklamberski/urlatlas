@@ -13,6 +13,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
 
 const refusedThumbnailValues: Array<string> = [
   'https://cdn.thinglink.me/api/image/1349876451188408322/1024/10/scaletowidth',
+  'https://cdn.thinglink.me/api/image/85360925930736844x/1024/10/scaletowidth', // Constructed.
 ]
 
 describe('thinglink', () => {
