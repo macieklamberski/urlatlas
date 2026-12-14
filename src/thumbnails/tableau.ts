@@ -2,7 +2,8 @@ import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 
 // Tableau writes a view's snapshot under the first two letters of its workbook, though any two
-// serve the same picture. A view with no snapshot answers 200 with a blank 70-byte png.
+// serve the same picture. Many real views have no snapshot and answer 200 with a blank 70-byte
+// png, so a 70-byte answer means there is no picture.
 const thumbnails = urlRows([
   {
     key: 'view',
