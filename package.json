@@ -51,7 +51,7 @@
     "feedsmith": "^3.0.1",
     "kvalita": "^1.49.0",
     "trousse": "4.0.1",
-    "tsdown": "0.23.8"
+    "tsdown": "0.23.10"
   },
   "workspaces": [
     "check"
