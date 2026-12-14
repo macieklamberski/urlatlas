@@ -20,7 +20,7 @@ describe('learningapps', () => {
     expect(learningapps.readUrl(value)).toBeUndefined()
   })
 
-  it('should build the thumbnail of a exercise', () => {
+  it('should build the thumbnail of an exercise', () => {
     const values = { id: '12554379' }
     const expected = 'https://learningapps.org/appicons/1/12554379.png'
 

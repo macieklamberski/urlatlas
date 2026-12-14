@@ -18,7 +18,7 @@ describe('imgur', () => {
     expect(imgur.readUrl(value)).toBeUndefined()
   })
 
-  it('should build the thumbnail of a image', () => {
+  it('should build the thumbnail of an image', () => {
     const values = { id: 'H9vRQIr' }
     const expected = 'https://i.imgur.com/H9vRQIrm.jpg'
 
