@@ -51,4 +51,29 @@ describe('zohoworkdrive', () => {
 
     expect(zohoworkdrive.buildUrl('file', values, { select })).toBe(expected)
   })
+
+  it('should build the thumbnail of a file on the in data centre', () => {
+    const values = { fileId: '4dz5i6485a1dc2f854e80b9d45431c268cab1' }
+    const select = (row: UrlRow) => row.variant === 'in'
+    const expected =
+      'https://previewengine.zohoexternal.in/thumbnail/WD/4dz5i6485a1dc2f854e80b9d45431c268cab1?size=l'
+
+    expect(zohoworkdrive.buildUrl('file', values, { select })).toBe(expected)
+  })
+
+  it('should read the data centre of a file on the eu domain', () => {
+    const value =
+      'https://previewengine.zohopublic.eu/thumbnail/WD/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9?size=l'
+    const variant = zohoworkdrive.readUrl(value)?.row.variant
+
+    expect(variant).toBe('eu')
+  })
+
+  it('should read the data centre of a file on the in domain', () => {
+    const value =
+      'https://previewengine.zohoexternal.in/thumbnail/WD/4dz5i6485a1dc2f854e80b9d45431c268cab1?size=l'
+    const variant = zohoworkdrive.readUrl(value)?.row.variant
+
+    expect(variant).toBe('in')
+  })
 })

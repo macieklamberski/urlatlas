@@ -51,4 +51,11 @@ describe('kaltura', () => {
 
     expect(kaltura.buildUrl('entry', values, { select })).toBe(expected)
   })
+
+  it('should read the host of an entry on the Canadian host', () => {
+    const value = 'https://api.ca.kaltura.com/p/148/thumbnail/entry_id/0_b5f0p6m7/width/640'
+    const variant = kaltura.readUrl(value)?.row.variant
+
+    expect(variant).toBe('ca')
+  })
 })
