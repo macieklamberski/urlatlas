@@ -562,6 +562,17 @@ describe('omeka', () => {
       expect(feedUrl).toBeUndefined()
     })
 
+    it('should build no filtered items feed on a browse page that only sorts', () => {
+      const pageFeeds = omeka.feeds.forSite('https://example.org/archive/items/browse')
+      const value = {
+        base: ['archive'],
+        query: { sort_field: 'added' },
+      }
+      const feedUrl = pageFeeds?.getFeedUrl('filtered-items', { values: value, format: 'rss' })
+
+      expect(feedUrl).toBeUndefined()
+    })
+
     it('should keep the spelling of a tag read from its page', () => {
       const page = omeka.pages.readUrl('https://alice.omeka.net/items/browse/tag/Hyde+Park')
       const feedUrl = omeka.feeds.getFeedUrl('filtered-items', {

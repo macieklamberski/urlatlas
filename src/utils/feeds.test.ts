@@ -2335,6 +2335,27 @@ describe('withFeedBuildHooks', () => {
     expect(hooked.getFeedUrl('tag', { values: value })).toBeUndefined()
   })
 
+  it('should build nothing on the table of a site when the hook gives no values', () => {
+    const refusing = withFeedBuildHooks(table, { values: () => undefined })
+    const siteFeeds = refusing.forSite('https://alice.example.net/about')
+
+    expect(siteFeeds?.getFeedUrl('posts')).toBeUndefined()
+  })
+
+  it('should return no entry on the table of a site when the hook gives no values', () => {
+    const refusing = withFeedBuildHooks(table, { values: () => undefined })
+    const siteFeeds = refusing.forSite('https://alice.example.net/about')
+
+    expect(siteFeeds?.getFeedEntry('posts')).toBeUndefined()
+  })
+
+  it('should return no spellings on the table of a site when the hook gives no values', () => {
+    const refusing = withFeedBuildHooks(table, { values: () => undefined })
+    const siteFeeds = refusing.forSite('https://alice.example.net/about')
+
+    expect(siteFeeds?.getFeedSpellings('posts')).toBeUndefined()
+  })
+
   it('should build from the raw values the hook gives', () => {
     const tagsTable = defineFeedUrls(
       'example',
