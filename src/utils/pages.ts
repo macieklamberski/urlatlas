@@ -1,4 +1,4 @@
-import { decodePercent, isString } from 'trousse'
+import { decodePercent, isString, setKey } from 'trousse'
 import {
   defineTable,
   type UrlReadOptions,
@@ -30,7 +30,7 @@ const decodeReservedValues = <Match extends { row: UrlRow; values: UrlValues }>(
     const value = values[name]
 
     if (isString(value)) {
-      values[name] = decodePercent(value)
+      setKey(values, name, decodePercent(value))
     }
   }
 

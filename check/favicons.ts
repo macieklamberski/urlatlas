@@ -5,6 +5,7 @@ import {
   isString,
   parseJson,
   parseUrl,
+  setKey,
 } from 'trousse'
 import * as faviconTables from '../src/favicons.js'
 import type { FaviconUrlRow } from '../src/types.js'
@@ -103,10 +104,10 @@ for (const table of Object.values(faviconTables)) {
     const index = counts[id] ?? 0
     const url = coerceArray(listed?.[id]).filter(isString)[index]
 
-    counts[id] = index + 1
+    setKey(counts, id, index + 1)
 
     if (url) {
-      samples[url] = { url, row }
+      setKey(samples, url, { url, row })
     }
   }
 }

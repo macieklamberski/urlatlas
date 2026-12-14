@@ -1,4 +1,4 @@
-import { decodePercent, isString } from 'trousse'
+import { decodePercent, isString, setKey } from 'trousse'
 import type { UrlRawValues, UrlValues } from 'urlmason'
 
 // A read whose named values take a raw `+` as a space, as a form reads a query value, for a
@@ -24,8 +24,10 @@ export const readPlusAsSpace = <Match extends { values: UrlValues; rawValues?: U
     }
 
     // A `{+name}` value a table returns as written keeps its escapes, any other reads decoded.
-    values[name] =
+    const spacedValue =
       value === raw ? raw.replaceAll('+', ' ') : decodePercent(raw.replaceAll('+', '%20'))
+
+    setKey(values, name, spacedValue)
     isRespelled = true
   }
 
