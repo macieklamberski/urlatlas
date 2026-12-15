@@ -5,11 +5,13 @@ import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const checks = { ...platformChecks, episodeId: digitsRegex, slug: dotlessRegex }
 
-// An episode's mp3 sits beside its page, with or without `episodes/` and the page's slug.
+// An episode's mp3 sits beside its page, with or without `episodes/` and the page's slug. The
+// spelling with `episodes/`, which Buzzsprout's own feeds write, reaches the file in one redirect
+// and the one without in two.
 const audios = urlRows([
   {
     key: 'episode',
-    main: 'https://www.buzzsprout.com/{podcastId}/{episodeId}.mp3',
+    main: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}.mp3',
     aliases: [
       '{scheme}://{host}/{podcastId}/{episodeId}.mp3',
       '{scheme}://{host}/{podcastId}/{episodeId}-{slug}.mp3',

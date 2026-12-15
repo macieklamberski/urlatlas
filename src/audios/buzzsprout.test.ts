@@ -5,9 +5,14 @@ import { buzzsprout } from './buzzsprout.js'
 
 const audioCases: Array<AudioCase> = [
   [
-    'https://www.buzzsprout.com/1411126/15036559.mp3',
+    'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
     'episode',
     { podcastId: '1411126', episodeId: '15036559' },
+  ],
+  [
+    'https://www.buzzsprout.com/1411126/15036559.mp3',
+    'episode',
+    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1411126', episodeId: '15036559' },
   ],
   [
     'https://www.buzzsprout.com/1873767/episodes/9397774-1-simple-way-to-effectively-manage-your-church-w-matt-morrison.mp3',
@@ -31,7 +36,11 @@ const refusedAudioValues: Array<string> = [
 const audioMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.buzzsprout.com/2001877/episodes/16301066-castine-s-acquisition-of-researchpool-a-conversation-with-the-decision-makers.mp3?utm_source=example.com',
-    'https://www.buzzsprout.com/2001877/16301066.mp3',
+    'https://www.buzzsprout.com/2001877/episodes/16301066.mp3',
+  ],
+  [
+    'https://www.buzzsprout.com/1411126/15036559.mp3',
+    'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
   ],
 ]
 
@@ -54,7 +63,7 @@ describe('buzzsprout', () => {
       episodeId: '15036559',
       slug: 'episode-title',
     }
-    const expected = 'https://www.buzzsprout.com/1411126/15036559.mp3'
+    const expected = 'https://www.buzzsprout.com/1411126/episodes/15036559.mp3'
 
     expect(buzzsprout.buildUrl('episode', values)).toBe(expected)
   })
