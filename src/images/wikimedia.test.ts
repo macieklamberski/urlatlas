@@ -32,6 +32,14 @@ const imageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://commons.wikimedia.org/wiki/File:Example.jpg#Licensing',
     'https://commons.wikimedia.org/wiki/Special:FilePath/Example.jpg',
   ],
+  [
+    'https://commons.wikimedia.org/wiki/File:Richard_M._Nixon_at_a_campaign_event_-_NARA_-_194690.tif',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Richard_M._Nixon_at_a_campaign_event_-_NARA_-_194690.tif?width=960',
+  ],
+  [
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Richard_M._Nixon_at_a_campaign_event_-_NARA_-_194690.tif',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Richard_M._Nixon_at_a_campaign_event_-_NARA_-_194690.tif?width=960',
+  ],
 ]
 
 // A wiki's file route is read on any host.
@@ -56,6 +64,17 @@ describe('wikimedia', () => {
       name: 'Example.jpg',
     }
     const expected = 'https://commons.wikimedia.org/wiki/Special:FilePath/Example.jpg'
+
+    expect(wikimedia.buildUrl('file', values)).toBe(expected)
+  })
+
+  it('should build a TIFF as its 960-pixel render', () => {
+    const values = {
+      host: 'commons.wikimedia.org',
+      name: 'Richard_M._Nixon_at_a_campaign_event_-_NARA_-_194690.tif',
+    }
+    const expected =
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Richard_M._Nixon_at_a_campaign_event_-_NARA_-_194690.tif?width=960'
 
     expect(wikimedia.buildUrl('file', values)).toBe(expected)
   })
