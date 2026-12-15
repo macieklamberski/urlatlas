@@ -21,6 +21,27 @@ const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
   return !match.row.unwrap
 }
 
+const fixedOriginRegex = /^https:\/\/[^/?#{]+/
+const templateTailRegex = /^(?:$|[{?&#])/
+
+// The alias a page or profile template reads on every host of its row: the template's path on
+// `{host}`, when one of the row's aliases already reads that path there. A build still writes the
+// template's one host.
+const getHostAliases = (row: EmbedUrlRow, template: string): Array<string> => {
+  const path = template.replace(fixedOriginRegex, '')
+
+  if (path === template) {
+    return []
+  }
+
+  const alias = `{scheme}://{host}${path}`
+  const isRead = row.aliases?.some((rowAlias) => {
+    return rowAlias.startsWith(alias) && templateTailRegex.test(rowAlias.slice(alias.length))
+  })
+
+  return isRead ? [alias] : []
+}
+
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
 // its row only when no player template reads the URL, so a page never outranks a row's own
@@ -33,11 +54,15 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   options: UrlTableOptions,
 ): EmbedUrlTable<Row['key'], Row> => {
   const pageRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
-    return row.page ? [{ key: row.key, main: row.page }] : []
+    return row.page
+      ? [{ key: row.key, main: row.page, aliases: getHostAliases(row, row.page) }]
+      : []
   })
 
   const profileRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
-    return row.profile ? [{ key: row.key, main: row.profile }] : []
+    return row.profile
+      ? [{ key: row.key, main: row.profile, aliases: getHostAliases(row, row.profile) }]
+      : []
   })
 
   const table = defineTable<Row>(rows, options)
