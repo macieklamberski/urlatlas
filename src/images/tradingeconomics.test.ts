@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { ImageCase } from '../platforms/cases.js'
-import { expectRead } from '../platforms/cases.js'
+import type { EmbedMainUrlCase, ImageCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { tradingeconomics } from './tradingeconomics.js'
 
 const imageCases: Array<ImageCase> = [
@@ -8,6 +8,41 @@ const imageCases: Array<ImageCase> = [
     'https://tradingeconomics.com/charts/embed.png?s=usareninf&d1=2019-06-01&d2=2024-06-01&type=spline&h=300&w=600',
     'chart',
     { symbol: 'usareninf', d1: '2019-06-01', d2: '2024-06-01', type: 'spline', h: '300', w: '600' },
+  ],
+  [
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&title=false&url2=/united-states/terms-of-trade',
+    'chart',
+    {
+      scheme: 'https',
+      host: 'd3fy651gv2fhd3.cloudfront.net',
+      symbol: 'dxy',
+      type: 'area',
+      title: 'false',
+      url2: '/united-states/terms-of-trade',
+    },
+  ],
+  [
+    'https://it.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'chart',
+    {
+      scheme: 'https',
+      host: 'it.tradingeconomics.com',
+      slug: 'armenia-external-debt',
+      symbol: 'armeniaextdeb',
+      d1: '19960101',
+      d2: '20151231',
+    },
+  ],
+]
+
+const imageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://it.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+  ],
+  [
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&title=false&url2=/united-states/terms-of-trade',
+    'https://tradingeconomics.com/charts/embed.png?s=dxy&type=area&url2=/united-states/terms-of-trade&title=false',
   ],
 ]
 
@@ -23,6 +58,10 @@ describe('tradingeconomics', () => {
 
   it.each(refusedImageValues)('should return undefined for %s', (value) => {
     expect(tradingeconomics.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(imageMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(tradingeconomics, [value, expected], false)
   })
 
   it('should build the chart of a frame with a second series', () => {

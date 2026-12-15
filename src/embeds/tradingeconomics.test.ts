@@ -66,6 +66,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://d3fy651gv2fhd3.cloudfront.net/embed/?s=dxy&v=201604122040n&forecast=2',
     'https://tradingeconomics.com/embed/?s=dxy&forecast=2',
   ],
+  [
+    'https://cdn.tradingeconomics.com/embed/?s=dxy&v=201601191325m&d1=19160101&d2=20161231&type=area&title=false&url2=/united-states/terms-of-trade',
+    'https://tradingeconomics.com/embed/?s=dxy&d1=19160101&d2=20161231&type=area&url2=/united-states/terms-of-trade&title=false',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
