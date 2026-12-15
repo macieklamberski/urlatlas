@@ -5,6 +5,7 @@ import * as audios from './audios.js'
 import { defaultPlatforms } from './defaults.js'
 import * as embeds from './embeds.js'
 import * as favicons from './favicons.js'
+import * as files from './files.js'
 import * as images from './images.js'
 import * as platforms from './platforms.js'
 import * as thumbnails from './thumbnails.js'
@@ -168,6 +169,10 @@ const audioTableCases = Object.entries(audios).map(([name, table]) => {
   return { name: `${name} audios`, rows: table.rows }
 })
 
+const fileTableCases = Object.entries(files).map(([name, table]) => {
+  return { name: `${name} files`, rows: table.rows }
+})
+
 const tableCases: Array<TableCase> = [
   ...platformTableCases,
   ...embedTableCases,
@@ -176,6 +181,7 @@ const tableCases: Array<TableCase> = [
   ...thumbnailTableCases,
   ...videoTableCases,
   ...audioTableCases,
+  ...fileTableCases,
 ]
 
 describe('every table', () => {

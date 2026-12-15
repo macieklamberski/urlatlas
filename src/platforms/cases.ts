@@ -30,6 +30,9 @@ export type VideoCase = [url: string, key: string, params: Record<string, UrlVal
 // An audio URL, the key of the row that reads it and the values the row reads.
 export type AudioCase = [url: string, key: string, params: Record<string, UrlValue>]
 
+// A file URL, the key of the row that reads it and the values the row reads.
+export type FileCase = [url: string, key: string, params: Record<string, UrlValue>]
+
 type ReadTable = Pick<Platform['pages'], 'readUrl'>
 
 type MainUrlTable = Pick<Platform['pages'], 'readUrl' | 'getMainUrl'>
