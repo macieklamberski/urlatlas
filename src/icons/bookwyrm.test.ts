@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'bun:test'
+import { bookwyrm } from './bookwyrm.js'
+
+describe('bookwyrm', () => {
+  it('should build the actor URL of a user on its instance', () => {
+    const value = { username: 'mouse' }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse')
+
+    expect(site?.buildUrl('profile', value)).toBe(expected)
+  })
+
+  it('should read the default avatar on any instance as a placeholder', () => {
+    const value = 'https://bookwyrm.social/static/images/default_avi.jpg'
+    const isPlaceholder = bookwyrm.readUrl(value, { isAnyHost: true })?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should read the hashed default avatar on any instance as a placeholder', () => {
+    const value = 'https://bookwyrm.de/static/images/default_avi.04133735eaa7.jpg'
+    const isPlaceholder = bookwyrm.readUrl(value, { isAnyHost: true })?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+})

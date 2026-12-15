@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'bun:test'
+import { gitlab } from './gitlab.js'
+
+describe('gitlab', () => {
+  it('should build the users API URL of a namespace first', () => {
+    const value = { namespace: 'sytses' }
+    const expected = 'https://gitlab.com/api/v4/users?username=sytses'
+    const site = gitlab.forSite('https://gitlab.com/sytses')
+
+    expect(site?.buildUrl('namespace', value)).toBe(expected)
+  })
+
+  it('should build the groups API URL of a namespace through its variant', () => {
+    const value = { namespace: 'gitlab-org' }
+    const expected = 'https://gitlab.com/api/v4/groups/gitlab-org'
+    const site = gitlab.forSite('https://gitlab.com/gitlab-org')
+    const select = (row: (typeof gitlab.rows)[number]) => row.variant === 'group'
+
+    expect(site?.buildUrl('namespace', value, { select })).toBe(expected)
+  })
+
+  it('should build the groups API URL on a self-hosted instance', () => {
+    const value = { namespace: 'GNOME' }
+    const expected = 'https://gitlab.gnome.org/api/v4/groups/GNOME'
+    const site = gitlab.forSite('https://gitlab.gnome.org/GNOME')
+    const select = (row: (typeof gitlab.rows)[number]) => row.variant === 'group'
+
+    expect(site?.buildUrl('namespace', value, { select })).toBe(expected)
+  })
+})
