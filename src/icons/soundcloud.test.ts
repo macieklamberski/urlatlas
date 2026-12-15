@@ -2,10 +2,19 @@ import { describe, expect, it } from 'bun:test'
 import { soundcloud } from './soundcloud.js'
 
 describe('soundcloud', () => {
-  it('should not read a track artwork', () => {
+  it('should read an artwork as an image of a track or a playlist', () => {
     const value = 'https://i1.sndcdn.com/artworks-000067273316-smsiqx-t500x500.jpg'
+    const expected = 'image'
+    const key = soundcloud.readUrl(value)?.key
 
-    expect(soundcloud.readUrl(value)).toBeUndefined()
+    expect(key).toBe(expected)
+  })
+
+  it('should write a large artwork at 500 pixels', () => {
+    const value = 'https://i1.sndcdn.com/artworks-000067273316-smsiqx-large.jpg'
+    const expected = 'https://i1.sndcdn.com/artworks-000067273316-smsiqx-t500x500.jpg'
+
+    expect(soundcloud.getMainUrl(value)).toBe(expected)
   })
 
   it('should read an avatar as the icon of a user', () => {
