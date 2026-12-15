@@ -18,7 +18,7 @@ Each kind of URL is a table of its own on the platform:
 | `images` | Which file is the image an embed or a page shows, as a GIF or a chart |
 | `videos` | Which video file an embed or a page plays |
 | `audios` | Which audio file an embed or a page plays, as a podcast episode's mp3 |
-| `files` | Which URL serves a shared file of any type, as a Dropbox or GitHub file |
+| `files` | Which URL downloads a shared file of any type, as a Dropbox, GitHub or Google Drive file |
 
 ## Usage
 
@@ -249,7 +249,7 @@ spreakerAudios.buildUrl('episode', embed?.values ?? {})
 
 ### Find a shared file
 
-The file tables come from `urlatlas/files`, for hosts that serve a file of any type. The URL names no type, so a reader picks `<img>`, `<video>` or `<audio>` from the response's content type or the file name:
+The file tables come from `urlatlas/files`, for hosts that serve a file of any type, and each writes the URL that downloads it:
 
 ```ts
 import { github } from 'urlatlas/files'
