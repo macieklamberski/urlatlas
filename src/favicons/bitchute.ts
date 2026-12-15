@@ -1,7 +1,6 @@
+import { channelImageHosts } from '../icons/bitchute.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
-
-const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/] }
 
 // The `_large` rendition is 570 by 556, the `_medium` one a 400 by 400 square.
 // A channel without an image shows the site's share image.
