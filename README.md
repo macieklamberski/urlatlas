@@ -12,7 +12,6 @@ Each kind of URL is a table of its own on the platform:
 |---|---|
 | `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it |
 | `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
-| `favicons` | Deprecated, replaced by `icons`: where a platform keeps the icon of a site or a profile |
 | `icons` | Which image pictures a user, a channel or another entity a feed or page belongs to |
 | `embeds` | Which player URL plays a video, a track or a post |
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
