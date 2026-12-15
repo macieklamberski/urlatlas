@@ -21,6 +21,9 @@ export type EmbedMainUrlCase = [url: string, mainUrl: string]
 // A thumbnail URL, the key of the row that reads it and the values the row reads.
 export type ThumbnailCase = [url: string, key: string, params: Record<string, UrlValue>]
 
+// An image URL, the key of the row that reads it and the values the row reads.
+export type ImageCase = [url: string, key: string, params: Record<string, UrlValue>]
+
 type ReadTable = Pick<Platform['pages'], 'readUrl'>
 
 type MainUrlTable = Pick<Platform['pages'], 'readUrl' | 'getMainUrl'>

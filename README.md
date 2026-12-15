@@ -15,6 +15,7 @@ Each kind of URL is a table of its own on the platform:
 | `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
 | `embeds` | Which player URL plays a video, a track or a post |
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
+| `images` | Which file is the image an embed or a page shows, as a GIF or a chart |
 
 ## Usage
 
@@ -200,6 +201,20 @@ cloudflarestreamThumbnails.buildUrl('video', embed?.values ?? {})
 ```
 
 A build writes any `{host}` it is given, so a caller that takes the host from markup checks it with `readUrl` first.
+
+### Find an image
+
+An image is a file that is the item itself, as a GIF or a chart's PNG. The image tables come from `urlatlas/images`, and a row takes the key and the values of the provider's embeds table:
+
+```ts
+import { giphy } from 'urlatlas/embeds'
+import { giphy as giphyImages } from 'urlatlas/images'
+
+const embed = giphy.readUrl('https://giphy.com/embed/3o7TKMt1VVNkHV2PaE')
+
+giphyImages.buildUrl('gif', embed?.values ?? {})
+// 'https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif'
+```
 
 ### Check whether a URL is on a platform
 

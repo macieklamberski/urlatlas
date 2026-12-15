@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlRow } from 'urlmason'
 import * as embeds from './embeds.js'
+import * as images from './images.js'
 import * as thumbnails from './thumbnails.js'
 
 type RowTable = {
@@ -38,18 +39,39 @@ const getKeyNames = (table: RowTable, key: string): Array<string> => {
   return names
 }
 
-const embedTables: Record<string, RowTable> = embeds
-const thumbnailTables: Array<[string, RowTable]> = Object.entries(thumbnails)
+type CategoryCase = [label: string, name: string, table: RowTable]
 
-// A thumbnail row reads the values its item's embed reads, so a caller builds one from the other.
-describe('thumbnails', () => {
-  it.each(thumbnailTables)('should key %s like its embeds table', (name, table) => {
+const embedTables: Record<string, RowTable> = embeds
+
+const getCategoryCases = (category: string, tables: Record<string, RowTable>) => {
+  return Object.entries(tables).map(([name, table]): CategoryCase => {
+    return [`${name} ${category}`, name, table]
+  })
+}
+
+const categoryCases: Array<CategoryCase> = [
+  ...getCategoryCases('thumbnails', thumbnails),
+  ...getCategoryCases('images', images),
+]
+
+// Keys of an item with a page and no embed, as an Imgflip meme image.
+const unembeddedKeys: Record<string, Array<string>> = {
+  'imgflip images': ['image'],
+}
+
+// A row reads the values its item's embed reads, so a caller builds one from the other.
+describe('categories', () => {
+  it.each(categoryCases)('should key the %s like its embeds table', (label, name, table) => {
     const embedTable = embedTables[name]
 
     expect(embedTable).toBeDefined()
     expect(table.rows.length).toBeGreaterThan(0)
 
     for (const row of table.rows) {
+      if (unembeddedKeys[label]?.includes(row.key)) {
+        continue
+      }
+
       const embedNames = getKeyNames(embedTable, row.key)
 
       expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(row.key)
