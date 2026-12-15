@@ -165,6 +165,17 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://gitlab.com/flagtism/Extra-Flags-for-4chan/-/blob/master/misc/about-4chan-flags.png',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['flagtism', 'Extra-Flags-for-4chan'],
+      branch: 'master',
+      file: ['misc', 'about-4chan-flags.png'],
+      scheme: 'https',
+    },
+  ],
+  [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
     'branch',
     {
