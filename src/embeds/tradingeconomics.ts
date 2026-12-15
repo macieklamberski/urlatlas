@@ -8,8 +8,9 @@ const embedHosts = {
 }
 
 // The chart frame holds one PNG of the series `s`, drawn from `d1` to `d2` as `type` with
-// `forecast` points, at `w` by `h`, beside the series of the page `url2` names. `ref` is the path of the indicator's page, which the frame
-// links. The frame answers 301 from www and from a missing slash.
+// `forecast` points, at `w` by `h`, beside the series of the page `url2` names. `ref` is the path
+// of the indicator's page, which the frame links. The frame answers 301 from www and from a
+// missing slash.
 const embeds = embedRows([
   {
     key: 'chart',
