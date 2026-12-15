@@ -121,6 +121,8 @@ const refusedEmbedValues: Array<string> = [
   'https://vk.com/video-214240511_456239169/extra',
   'https://vk.com/x/video-214240511_456239169',
   'https://vk.com/wall534385176_47599',
+  'https://vk.ru/wall-211296925_60',
+  'https://vk.ru/widget_post.php?owner_id=-211296925&post_id=60',
   'https://vk.com/al_video.php?oid=1&id=2',
   'https://vkvideo.ru/video..%2F1_2',
   'https://evil.test/video_ext.php?oid=-42258342&id=456239658',
