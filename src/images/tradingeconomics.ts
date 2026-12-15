@@ -6,7 +6,7 @@ import { defineTable } from '../utils/tables.js'
 const images = urlRows([
   {
     key: 'chart',
-    main: 'https://tradingeconomics.com/charts/embed.png?s={symbol}{&d1,d2,type,forecast,h,w}',
+    main: 'https://tradingeconomics.com/charts/embed.png?s={symbol}{&d1,d2,type,forecast,url2,h,w}',
   },
 ])
 

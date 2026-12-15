@@ -25,6 +25,18 @@ describe('tradingeconomics', () => {
     expect(tradingeconomics.readUrl(value)).toBeUndefined()
   })
 
+  it('should build the chart of a frame with a second series', () => {
+    const values = {
+      symbol: 'dxy',
+      type: 'area',
+      url2: '/united-states/terms-of-trade',
+    }
+    const expected =
+      'https://tradingeconomics.com/charts/embed.png?s=dxy&type=area&url2=/united-states/terms-of-trade'
+
+    expect(tradingeconomics.buildUrl('chart', values)).toBe(expected)
+  })
+
   it('should build the chart of a frame without its page', () => {
     const values = {
       symbol: 'dxy',
