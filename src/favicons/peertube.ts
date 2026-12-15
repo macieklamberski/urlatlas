@@ -20,4 +20,5 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://{host}/lazy-static/avatars/{file}' },
 ])
 
+/** @deprecated Use the `peertube` table of `urlatlas/icons`. */
 export const peertube = defineFaviconUrls('peertube', favicons)

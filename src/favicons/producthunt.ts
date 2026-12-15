@@ -17,4 +17,5 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `producthunt` table of `urlatlas/icons`. */
 export const producthunt = defineFaviconUrls('producthunt', favicons)

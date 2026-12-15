@@ -18,6 +18,7 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `bookwyrm` table of `urlatlas/icons`. */
 export const bookwyrm = defineFaviconUrls('bookwyrm', favicons, {
   checks: { hash: hexRegex },
 })

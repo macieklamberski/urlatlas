@@ -14,6 +14,7 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `bitchute` table of `urlatlas/icons`. */
 export const bitchute = defineFaviconUrls('bitchute', favicons, {
   hosts: channelImageHosts,
 })

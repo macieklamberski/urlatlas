@@ -10,4 +10,5 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `mastodon` table of `urlatlas/icons`. */
 export const mastodon = defineFaviconUrls('mastodon', favicons)

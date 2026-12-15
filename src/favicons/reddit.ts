@@ -18,4 +18,5 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://styles.redditmedia.com{/path*}' },
 ])
 
+/** @deprecated Use the `reddit` table of `urlatlas/icons`. */
 export const reddit = defineFaviconUrls('reddit', favicons)

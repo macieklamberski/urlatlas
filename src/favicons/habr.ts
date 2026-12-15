@@ -6,4 +6,5 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://assets.habr.com{/release*}/img/avatars/{number}.png' },
 ])
 
+/** @deprecated Use the `habr` table of `urlatlas/icons`. */
 export const habr = defineFaviconUrls('habr', favicons)

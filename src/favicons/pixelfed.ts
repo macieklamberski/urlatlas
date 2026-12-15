@@ -12,4 +12,5 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `pixelfed` table of `urlatlas/icons`. */
 export const pixelfed = defineFaviconUrls('pixelfed', favicons)

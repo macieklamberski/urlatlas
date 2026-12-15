@@ -5,4 +5,5 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://lobste.rs/avatars/{username}-100.png' },
 ])
 
+/** @deprecated Use the `lobsters` table of `urlatlas/icons`. */
 export const lobsters = defineFaviconUrls('lobsters', favicons)

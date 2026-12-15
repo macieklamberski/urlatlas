@@ -12,7 +12,7 @@ Each kind of URL is a table of its own on the platform:
 |---|---|
 | `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it |
 | `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
-| `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
+| `favicons` | Deprecated, replaced by `icons`: where a platform keeps the icon of a site or a profile |
 | `icons` | Which image pictures a user, a channel or another entity a feed or page belongs to |
 | `embeds` | Which player URL plays a video, a track or a post |
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
@@ -139,6 +139,8 @@ getMainFeedUrl(substack, defaultPlatforms)
 
 ### Find a favicon
 
+The favicon tables are deprecated, and the next major removes them. Each one has an icons table of the same name, shown under [Find an icon](#find-an-icon).
+
 A favicon row has one of four roles. `icon` is an image URL. `api` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. `placeholder` is the generic image a platform shows for an account with no picture. `artwork` is the cover of one item, as a track's, which is no icon of its account.
 
 The favicon tables come from `urlatlas/favicons`, one named export per platform:
@@ -192,7 +194,7 @@ favicons.pixelfed.readUrl(image, { isAnyHost: true })
 
 ### Find an icon
 
-An icons table keys each row by the entity it pictures, with the key and values the platform's pages table reads, so a page read builds its icon. A row with `pointers` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. A row marked `isPlaceholder` reads the generic image of an entity with none set, so a reader refuses it, and a build skips it:
+An icons table keys each row by the entity it pictures, with the key and values the platform's pages table reads, so a page read builds its icon. A row with `pointers` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. A row marked `isPlaceholder` reads the generic image of an entity with none set, so a reader refuses it, and a build skips it. A row keyed `image` reads an image whose URL does not say which entity it pictures, as a Reddit image of a subreddit or a user:
 
 ```ts
 import { github, lemmy } from 'urlatlas/icons'
