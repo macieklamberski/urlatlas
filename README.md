@@ -13,6 +13,7 @@ Each kind of URL is a table of its own on the platform:
 | `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it |
 | `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
 | `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
+| `icons` | Which image pictures a user, a channel or another entity a feed or page belongs to |
 | `embeds` | Which player URL plays a video, a track or a post |
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
 | `images` | Which file is the image an embed or a page shows, as a GIF or a chart |
@@ -187,6 +188,25 @@ favicons.pixelfed.readUrl(image, { isAnyHost: true })
 //   isExactMatch: false,
 //   isLenientMatch: false,
 // }
+```
+
+### Find an icon
+
+An icons table keys each row by the entity it pictures, with the key and values the platform's pages table reads, so a page read builds its icon. A row with `pointers` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. A row marked `isPlaceholder` reads the generic image of an entity with none set, so a reader refuses it, and a build skips it:
+
+```ts
+import { github, lemmy } from 'urlatlas/icons'
+
+github.buildUrl('user', { owner: 'octocat' })
+// 'https://github.com/octocat.png'
+
+const site = lemmy.forSite('https://lemmy.ml/c/asklemmy')
+
+site?.buildUrl('community', { community: 'asklemmy' })
+// 'https://lemmy.ml/api/v3/community?name=asklemmy'
+
+lemmy.rows.find((row) => row.key === 'community')?.pointers
+// ['/community_view/community/icon']
 ```
 
 ### Find a thumbnail

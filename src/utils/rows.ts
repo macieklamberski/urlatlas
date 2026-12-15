@@ -1,5 +1,5 @@
 import type { UrlRow } from 'urlmason'
-import type { EmbedUrlRow, FaviconUrlRow, FeedUrlRow } from '../types.js'
+import type { EmbedUrlRow, FaviconUrlRow, FeedUrlRow, IconUrlRow } from '../types.js'
 
 // A row with no field its type does not name.
 export type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, never>
@@ -24,6 +24,14 @@ export const urlRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlRow>(
 // a literal type its reads are typed from.
 export const faviconRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FaviconUrlRow>(
   rows: Array<ExactRow<Row, FaviconUrlRow>>,
+): Array<Row> => {
+  return rows
+}
+
+// The rows of an icons table as given, each key an entity the table's methods take and each
+// template a literal type its reads are typed from.
+export const iconRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends IconUrlRow>(
+  rows: Array<ExactRow<Row, IconUrlRow>>,
 ): Array<Row> => {
   return rows
 }

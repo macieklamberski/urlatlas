@@ -3,6 +3,7 @@ import { defineTable, type UrlRow, type UrlValues } from 'urlmason'
 import * as audios from './audios.js'
 import * as embeds from './embeds.js'
 import * as files from './files.js'
+import * as icons from './icons.js'
 import * as images from './images.js'
 import * as platforms from './platforms.js'
 import * as thumbnails from './thumbnails.js'
@@ -114,4 +115,48 @@ describe('categories', () => {
       }
     },
   )
+})
+
+const feedTables: Record<string, RowTable | undefined> = Object.fromEntries(
+  Object.entries(platforms).map(([name, platform]) => [name, platform.feeds]),
+)
+
+const getReferenceRows = (name: string): Array<UrlRow> => {
+  return [embedTables[name], pageTables[name], feedTables[name]].flatMap((table) => {
+    return table?.rows ?? []
+  })
+}
+
+const iconCases: Array<[name: string, table: RowTable]> = Object.entries(icons)
+
+const isRowFilled = (row: UrlRow, keyRows: Array<UrlRow>): boolean => {
+  const names = getPlaceholderNames(row.main).filter((placeholder) => {
+    return !['scheme', 'host', 'base'].includes(placeholder)
+  })
+
+  return keyRows.some((keyRow) => {
+    const keyNames = getRowNames(keyRow)
+
+    return names.every((placeholder) => keyNames.includes(placeholder))
+  })
+}
+
+// An icon's key is the entity a platform's pages, feeds or embeds already name, and a row that only
+// builds, as a JSON URL, takes its values from one row of that key. A row that reads an image on
+// the platform's CDN holds the image's own values.
+describe('icons', () => {
+  it.each(iconCases)('should key the %s icons like its pages table', (name, table) => {
+    const referenceRows = getReferenceRows(name)
+    const getKeyRows = (row: UrlRow) => {
+      return referenceRows.filter((referenceRow) => referenceRow.key === row.key)
+    }
+    const unknownKeyRows = table.rows.filter((row) => getKeyRows(row).length === 0)
+    const strayRows = table.rows.filter((row) => {
+      return row.isBuildOnly && !isRowFilled(row, getKeyRows(row))
+    })
+
+    expect(table.rows.length).toBeGreaterThan(0)
+    expect(unknownKeyRows).toHaveLength(0)
+    expect(strayRows).toHaveLength(0)
+  })
 })

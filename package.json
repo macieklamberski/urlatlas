@@ -42,6 +42,10 @@
       "types": "./dist/files.d.mts",
       "default": "./dist/files.mjs"
     },
+    "./icons": {
+      "types": "./dist/icons.d.mts",
+      "default": "./dist/icons.mjs"
+    },
     "./images": {
       "types": "./dist/images.d.mts",
       "default": "./dist/images.mjs"
@@ -64,7 +68,7 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "build": "tsdown --entry.index src/exports/index.ts --entry.audios src/exports/audios.ts --entry.embeds src/exports/embeds.ts --entry.favicons src/exports/favicons.ts --entry.files src/exports/files.ts --entry.images src/exports/images.ts --entry.thumbnails src/exports/thumbnails.ts --entry.videos src/exports/videos.ts --format esm --dts --clean --unbundle --root src"
+    "build": "tsdown --entry.index src/exports/index.ts --entry.audios src/exports/audios.ts --entry.embeds src/exports/embeds.ts --entry.favicons src/exports/favicons.ts --entry.files src/exports/files.ts --entry.icons src/exports/icons.ts --entry.images src/exports/images.ts --entry.thumbnails src/exports/thumbnails.ts --entry.videos src/exports/videos.ts --format esm --dts --clean --unbundle --root src"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

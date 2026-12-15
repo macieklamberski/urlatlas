@@ -6,6 +6,7 @@ import { defaultPlatforms } from './defaults.js'
 import * as embeds from './embeds.js'
 import * as favicons from './favicons.js'
 import * as files from './files.js'
+import * as icons from './icons.js'
 import * as images from './images.js'
 import * as platforms from './platforms.js'
 import * as thumbnails from './thumbnails.js'
@@ -173,6 +174,10 @@ const fileTableCases = Object.entries(files).map(([name, table]) => {
   return { name: `${name} files`, rows: table.rows }
 })
 
+const iconTableCases = Object.entries(icons).map(([name, table]) => {
+  return { name: `${name} icons`, rows: table.rows }
+})
+
 const tableCases: Array<TableCase> = [
   ...platformTableCases,
   ...embedTableCases,
@@ -182,6 +187,7 @@ const tableCases: Array<TableCase> = [
   ...videoTableCases,
   ...audioTableCases,
   ...fileTableCases,
+  ...iconTableCases,
 ]
 
 describe('every table', () => {

@@ -94,6 +94,17 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   ) => Pick<FeedUrlTable<Key, Row>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
 }
 
+// A row of an icons table, keyed by the entity it pictures, as `user`, `channel` or `subreddit`.
+export type IconUrlRow<Key extends string = string> = UrlRow<Key> & {
+  // RFC 6901 JSON Pointers to the image field of a JSON URL's response, tried in order.
+  pointers?: Array<string>
+  // The value of an image row that the pointed field fills, where the field holds no URL.
+  value?: string
+  // The generic image of an entity with none set: a read returns it, so a caller refuses it, and a
+  // build skips it.
+  isPlaceholder?: boolean
+}
+
 // The role of a favicon row: an image URL, a JSON URL that holds the image, a generic image to
 // refuse, or the cover art of one item, as a track's, which is no icon of its account.
 export type FaviconKey = 'icon' | 'api' | 'placeholder' | 'artwork'
