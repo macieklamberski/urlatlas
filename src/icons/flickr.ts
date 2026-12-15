@@ -3,7 +3,7 @@ import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
 // The farm hosts serve the same buddyicons as live.staticflickr.com.
-const hosts = { exact: ['live.staticflickr.com', /^farm\d+\.staticflickr\.com$/] }
+export const hosts = { exact: ['live.staticflickr.com', /^farm\d+\.staticflickr\.com$/] }
 
 const checks = { nsid: isFlickrNsid }
 
