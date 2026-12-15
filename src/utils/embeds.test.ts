@@ -177,21 +177,25 @@ describe('defineEmbedUrls', () => {
     expect(pageless.readPageUrl('https://example.com/watch/abc')).toBeUndefined()
   })
 
-  describe('on a host its row reads', () => {
+  describe('on another host its table lists', () => {
     const hostRows = embedRows([
       {
         key: 'video',
         main: 'https://player.example.com/video/{id}',
-        aliases: ['{scheme}://{host}/watch/{id}{?start}', '{scheme}://{host}/@{user}/about'],
         page: 'https://www.example.com/watch/{id}',
         profile: 'https://www.example.com/@{user}',
+      },
+      {
+        key: 'clip',
+        main: 'https://player.example.com/clip/{id}',
+        page: 'https://clips.example.org/{id}',
       },
     ])
     const hostTable = defineEmbedUrls(hostRows, {
       hosts: { exact: ['www.example.com', 'm.example.com'] },
     })
 
-    it('should read a page on another host', () => {
+    it('should read a page', () => {
       const value = 'https://m.example.com/watch/abc'
       const expected = {
         key: 'video',
@@ -201,8 +205,18 @@ describe('defineEmbedUrls', () => {
       expect(hostTable.readPageUrl(value)).toMatchObject(expected)
     })
 
-    it('should read no profile on another host when no row alias reads its path', () => {
-      expect(hostTable.readProfileUrl('https://m.example.com/@alice')).toBeUndefined()
+    it('should read a profile', () => {
+      const value = 'https://m.example.com/@alice'
+      const expected = {
+        key: 'video',
+        values: { scheme: 'https', host: 'm.example.com', user: 'alice' },
+      }
+
+      expect(hostTable.readProfileUrl(value)).toMatchObject(expected)
+    })
+
+    it('should read no page whose own host the table does not list', () => {
+      expect(hostTable.readPageUrl('https://m.example.com/abc')).toBeUndefined()
     })
   })
 })

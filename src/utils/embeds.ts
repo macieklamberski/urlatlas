@@ -21,25 +21,22 @@ const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
   return !match.row.unwrap
 }
 
-const fixedOriginRegex = /^https:\/\/[^/?#{]+/
-const templateTailRegex = /^(?:$|[{?&#])/
+const fixedOriginRegex = /^https:\/\/([^/?#{]+)/
 
-// The alias a page or profile template reads on every host of its row: the template's path on
-// `{host}`, when one of the row's aliases already reads that path there. A build still writes the
+// The alias a page or profile template reads on every host of its table: the template's path on
+// `{host}`, when the template's own host is one the table lists. A build still writes the
 // template's one host.
-const getHostAliases = (row: EmbedUrlRow, template: string): Array<string> => {
-  const path = template.replace(fixedOriginRegex, '')
+const getHostAliases = (
+  template: string,
+  isTableHost: (host: string) => boolean,
+): Array<string> => {
+  const origin = fixedOriginRegex.exec(template)
 
-  if (path === template) {
+  if (!origin?.[1] || !isTableHost(origin[1])) {
     return []
   }
 
-  const alias = `{scheme}://{host}${path}`
-  const isRead = row.aliases?.some((rowAlias) => {
-    return rowAlias.startsWith(alias) && templateTailRegex.test(rowAlias.slice(alias.length))
-  })
-
-  return isRead ? [alias] : []
+  return [`{scheme}://{host}${template.slice(origin[0].length)}`]
 }
 
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
@@ -53,15 +50,20 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   rows: Array<Row>,
   options: UrlTableOptions,
 ): EmbedUrlTable<Row['key'], Row> => {
+  const hostRoots = defineTable([{ key: 'root', main: '{scheme}://{host}/' }], options)
+  const isTableHost = (host: string): boolean => {
+    return !!hostRoots.readUrl(`https://${host}/`)
+  }
+
   const pageRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
     return row.page
-      ? [{ key: row.key, main: row.page, aliases: getHostAliases(row, row.page) }]
+      ? [{ key: row.key, main: row.page, aliases: getHostAliases(row.page, isTableHost) }]
       : []
   })
 
   const profileRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
     return row.profile
-      ? [{ key: row.key, main: row.profile, aliases: getHostAliases(row, row.profile) }]
+      ? [{ key: row.key, main: row.profile, aliases: getHostAliases(row.profile, isTableHost) }]
       : []
   })
 
