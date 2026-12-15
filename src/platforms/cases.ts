@@ -24,6 +24,9 @@ export type ThumbnailCase = [url: string, key: string, params: Record<string, Ur
 // An image URL, the key of the row that reads it and the values the row reads.
 export type ImageCase = [url: string, key: string, params: Record<string, UrlValue>]
 
+// A video URL, the key of the row that reads it and the values the row reads.
+export type VideoCase = [url: string, key: string, params: Record<string, UrlValue>]
+
 type ReadTable = Pick<Platform['pages'], 'readUrl'>
 
 type MainUrlTable = Pick<Platform['pages'], 'readUrl' | 'getMainUrl'>

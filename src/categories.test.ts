@@ -3,6 +3,7 @@ import type { UrlRow } from 'urlmason'
 import * as embeds from './embeds.js'
 import * as images from './images.js'
 import * as thumbnails from './thumbnails.js'
+import * as videos from './videos.js'
 
 type RowTable = {
   rows: Array<UrlRow>
@@ -52,6 +53,7 @@ const getCategoryCases = (category: string, tables: Record<string, RowTable>) =>
 const categoryCases: Array<CategoryCase> = [
   ...getCategoryCases('thumbnails', thumbnails),
   ...getCategoryCases('images', images),
+  ...getCategoryCases('videos', videos),
 ]
 
 // Keys of an item with a page and no embed, as an Imgflip meme image.
@@ -59,7 +61,8 @@ const unembeddedKeys: Record<string, Array<string>> = {
   'imgflip images': ['image'],
 }
 
-// A row reads the values its item's embed reads, so a caller builds one from the other.
+// Each key has a row the values of its item's embed fill, so a caller builds one from the other. A
+// row with a value of its own, as a quality, only reads.
 describe('categories', () => {
   it.each(categoryCases)('should key the %s like its embeds table', (label, name, table) => {
     const embedTable = embedTables[name]
@@ -67,16 +70,21 @@ describe('categories', () => {
     expect(embedTable).toBeDefined()
     expect(table.rows.length).toBeGreaterThan(0)
 
-    for (const row of table.rows) {
-      if (unembeddedKeys[label]?.includes(row.key)) {
+    for (const key of new Set(table.rows.map((row) => row.key))) {
+      if (unembeddedKeys[label]?.includes(key)) {
         continue
       }
 
-      const embedNames = getKeyNames(embedTable, row.key)
+      const embedNames = getKeyNames(embedTable, key)
+      const builtRows = table.rows.filter((row) => {
+        return (
+          row.key === key &&
+          getPlaceholderNames(row.main).every((placeholder) => embedNames.includes(placeholder))
+        )
+      })
 
-      expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(row.key)
-
-      expect(embedNames).toEqual(expect.arrayContaining(getPlaceholderNames(row.main)))
+      expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(key)
+      expect(builtRows.length).toBeGreaterThan(0)
     }
   })
 })
