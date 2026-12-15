@@ -1,0 +1,28 @@
+import { hosts, checks as platformChecks } from '../platforms/buzzsprout.js'
+import { urlRows } from '../utils/rows.js'
+import { defineTable } from '../utils/tables.js'
+import { digitsRegex, dotlessRegex } from '../utils/urls.js'
+
+const checks = { ...platformChecks, episodeId: digitsRegex, slug: dotlessRegex }
+
+// An episode's mp3 sits beside its page, with or without `episodes/` and the page's slug.
+const audios = urlRows([
+  {
+    key: 'episode',
+    main: 'https://www.buzzsprout.com/{podcastId}/{episodeId}.mp3',
+    aliases: [
+      '{scheme}://{host}/{podcastId}/{episodeId}.mp3',
+      '{scheme}://{host}/{podcastId}/{episodeId}-{slug}.mp3',
+      '{scheme}://{host}/{podcastId}/episodes/{episodeId}.mp3',
+      '{scheme}://{host}/{podcastId}/episodes/{episodeId}-{slug}.mp3',
+    ],
+  },
+])
+
+const options = {
+  hosts,
+  checks,
+  isQueryKept: false,
+}
+
+export const buzzsprout = defineTable(audios, options)
