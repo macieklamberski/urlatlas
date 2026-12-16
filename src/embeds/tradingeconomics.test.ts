@@ -22,6 +22,17 @@ const embedCases: Array<EmbedCase> = [
       w: '900',
     },
   ],
+  [
+    'https://tradingeconomics.com/embed/?s=dxy&d1=19160101&d2=20161231&type=area&url2=/united-states/terms-of-trade',
+    'chart',
+    {
+      symbol: 'dxy',
+      d1: '19160101',
+      d2: '20161231',
+      type: 'area',
+      url2: '/united-states/terms-of-trade',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -44,12 +55,20 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://cdn.tradingeconomics.com/embed/?s=dxy&h=300&w=600',
+    'https://tradingeconomics.com/embed/?s=dxy&h=300&w=600',
+  ],
+  [
     'https://tradingeconomics.com/embed/?s=usareninf&v=202406121234V20230410&h=300&w=600&ref=/united-states/rent-inflation&type=spline&d1=2019-06-01&d2=2024-06-01',
     'https://tradingeconomics.com/embed/?s=usareninf&d1=2019-06-01&d2=2024-06-01&type=spline&h=300&w=600&ref=/united-states/rent-inflation',
   ],
   [
     'https://d3fy651gv2fhd3.cloudfront.net/embed/?s=dxy&v=201604122040n&forecast=2',
     'https://tradingeconomics.com/embed/?s=dxy&forecast=2',
+  ],
+  [
+    'https://cdn.tradingeconomics.com/embed/?s=dxy&v=201601191325m&d1=19160101&d2=20161231&type=area&title=false&url2=/united-states/terms-of-trade',
+    'https://tradingeconomics.com/embed/?s=dxy&d1=19160101&d2=20161231&type=area&url2=/united-states/terms-of-trade&title=false',
   ],
 ]
 

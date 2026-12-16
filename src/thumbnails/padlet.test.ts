@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://padlet.net/social-previews/board/5r949isxqdhfcca7/opengraph.jpg',
     'board',
-    { boardId: '5r949isxqdhfcca7' },
+    { scheme: 'https', boardId: '5r949isxqdhfcca7' },
   ],
 ]
 

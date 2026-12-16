@@ -6,7 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 const thumbnails = urlRows([
   {
     key: 'exercise',
-    main: 'https://learningapps.org/appicons/1/{id}.png',
+    main: '{scheme}://learningapps.org/appicons/1/{id}.png',
     checks: { id: digitsRegex },
   },
 ])

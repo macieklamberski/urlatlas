@@ -4,8 +4,8 @@ import { expectRead } from '../platforms/cases.js'
 import { rtve } from './rtve.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://img.rtve.es/v/2474214/', 'video', { id: '2474214' }],
-  ['https://img.rtve.es/a/17352728/', 'audio', { id: '17352728' }],
+  ['https://img.rtve.es/v/2474214/', 'video', { scheme: 'https', id: '2474214' }],
+  ['https://img.rtve.es/a/17352728/', 'audio', { scheme: 'https', id: '17352728' }],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://img.rtve.es/p/58171']

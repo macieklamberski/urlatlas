@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://cdn2.scratch.mit.edu/get_image/project/10107550_480x360.png',
     'project',
-    { id: '10107550' },
+    { scheme: 'https', id: '10107550' },
   ],
 ]
 

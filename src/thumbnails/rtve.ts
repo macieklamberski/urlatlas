@@ -3,8 +3,8 @@ import { defineTable } from '../utils/tables.js'
 
 // Audio and video are two id spaces with one grammar, so each kind has its own letter.
 const thumbnails = urlRows([
-  { key: 'video', main: 'https://img.rtve.es/v/{id}/' },
-  { key: 'audio', main: 'https://img.rtve.es/a/{id}/' },
+  { key: 'video', main: '{scheme}://img.rtve.es/v/{id}/' },
+  { key: 'audio', main: '{scheme}://img.rtve.es/a/{id}/' },
 ])
 
 export const rtve = defineTable(thumbnails)
