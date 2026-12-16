@@ -174,7 +174,7 @@ const isFilledByPage = (row: FeedUrlRow, pageNames: Array<string>): boolean => {
 
 // The feeds an http page's values would build on a `{scheme}` row. A page row that writes its
 // scheme reads no `scheme`, so such a build takes the https default, which an http-only host does
-// not serve. A build takes the first row of a key the values fill, so only that row's scheme counts.
+// not serve. A build takes the first row of a key the values fill, so only that row counts.
 const getHttpPageBuilds = (platform: Platform): Array<string> => {
   const keys = [...new Set(platform.feeds.rows.map((row) => row.key))]
 
