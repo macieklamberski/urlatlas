@@ -7,12 +7,12 @@ import { defineTable } from '../utils/tables.js'
 const videos = urlRows([
   {
     key: 'photo',
-    main: 'https://www.flickr.com/photos/{userId}/{photoId}/play/360p/{secret}/',
+    main: '{scheme}://www.flickr.com/photos/{userId}/{photoId}/play/360p/{secret}/',
     aliases: ['{scheme}://{host}/photos/{userId}/{photoId}/play/iphone_wifi/{secret}/'],
   },
   {
     key: 'photo',
-    main: 'https://www.flickr.com/photos/{userId}/{photoId}/play/{quality}/{secret}/',
+    main: '{scheme}://www.flickr.com/photos/{userId}/{photoId}/play/{quality}/{secret}/',
     aliases: ['{scheme}://{host}/photos/{userId}/{photoId}/play/{quality}/{secret}/'],
   },
 ])
