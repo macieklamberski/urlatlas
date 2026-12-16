@@ -7,7 +7,7 @@ const videoCases: Array<VideoCase> = [
   [
     'https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.mp4',
     'gif',
-    { id: '3o7TKMt1VVNkHV2PaE' },
+    { scheme: 'https', id: '3o7TKMt1VVNkHV2PaE' },
   ],
   [
     'https://media2.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.mp4',

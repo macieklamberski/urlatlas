@@ -8,7 +8,7 @@ const checks = { id: alphanumericRegex }
 const images = urlRows([
   {
     key: 'gif',
-    main: 'https://media.giphy.com/media/{id}/giphy.gif',
+    main: '{scheme}://media.giphy.com/media/{id}/giphy.gif',
     aliases: [
       '{scheme}://{media}.giphy.com/media/{id}/giphy.gif',
       '{scheme}://{media}.giphy.com/media/v1.{cid}/{id}/giphy.gif',

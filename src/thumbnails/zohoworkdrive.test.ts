@@ -8,17 +8,17 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://previewengine.zohoexternal.com/thumbnail/WD/ltzse3c88230e6abf4698ade713b8f0c69178?size=l',
     'file',
-    { fileId: 'ltzse3c88230e6abf4698ade713b8f0c69178' },
+    { scheme: 'https', fileId: 'ltzse3c88230e6abf4698ade713b8f0c69178' },
   ],
   [
     'https://previewengine.zohopublic.eu/thumbnail/WD/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9?size=l',
     'file',
-    { fileId: 'cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9' },
+    { scheme: 'https', fileId: 'cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9' },
   ],
   [
     'https://previewengine.zohoexternal.in/thumbnail/WD/4dz5i6485a1dc2f854e80b9d45431c268cab1?size=l',
     'file',
-    { fileId: '4dz5i6485a1dc2f854e80b9d45431c268cab1' },
+    { scheme: 'https', fileId: '4dz5i6485a1dc2f854e80b9d45431c268cab1' },
   ],
 ]
 

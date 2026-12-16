@@ -4,8 +4,8 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { imgflip } from './imgflip.js'
 
 const imageCases: Array<ImageCase> = [
-  ['https://i.imgflip.com/5ns8ip.gif', 'gif', { id: '5ns8ip' }],
-  ['https://i.imgflip.com/1qgb5c.jpg', 'image', { id: '1qgb5c' }],
+  ['https://i.imgflip.com/5ns8ip.gif', 'gif', { scheme: 'https', id: '5ns8ip' }],
+  ['https://i.imgflip.com/1qgb5c.jpg', 'image', { scheme: 'https', id: '1qgb5c' }],
   ['https://imgflip.com/i/1qgb5c', 'image', { scheme: 'https', id: '1qgb5c' }],
 ]
 

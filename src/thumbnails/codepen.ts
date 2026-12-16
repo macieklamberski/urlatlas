@@ -7,7 +7,7 @@ import { alphanumericRegex } from '../utils/urls.js'
 const thumbnails = urlRows([
   {
     key: 'pen',
-    main: 'https://shots.codepen.io/{owner}/pen/{id}-512.jpg',
+    main: '{scheme}://shots.codepen.io/{owner}/pen/{id}-512.jpg',
     checks: { id: alphanumericRegex },
   },
 ])

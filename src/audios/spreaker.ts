@@ -9,7 +9,7 @@ const checks = { episodeId: digitsRegex }
 const audios = urlRows([
   {
     key: 'episode',
-    main: 'https://api.spreaker.com/v2/episodes/{episodeId}/play.mp3',
+    main: '{scheme}://api.spreaker.com/v2/episodes/{episodeId}/play.mp3',
     aliases: ['{scheme}://api.spreaker.com/download/episode/{episodeId}/{fileName}'],
   },
 ])

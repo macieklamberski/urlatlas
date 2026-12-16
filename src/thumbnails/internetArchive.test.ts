@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { internetArchive } from './internetArchive.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://archive.org/services/img/markofzorro-1920', 'item', { id: 'markofzorro-1920' }],
+  [
+    'https://archive.org/services/img/markofzorro-1920',
+    'item',
+    { scheme: 'https', id: 'markofzorro-1920' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://archive.org/embed/markofzorro-1920']

@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { megaphone } from './megaphone.js'
 
 const audioCases: Array<AudioCase> = [
-  ['https://traffic.megaphone.fm/APO8518326721.mp3', 'episode', { episodeId: 'APO8518326721' }],
+  [
+    'https://traffic.megaphone.fm/APO8518326721.mp3',
+    'episode',
+    { scheme: 'https', episodeId: 'APO8518326721' },
+  ],
 ]
 
 const refusedAudioValues: Array<string> = [

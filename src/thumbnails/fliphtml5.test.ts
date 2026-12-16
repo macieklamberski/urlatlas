@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://online.fliphtml5.com/mzsro/jvuq/files/shot.jpg',
     'book',
-    { account: 'mzsro', book: 'jvuq' },
+    { scheme: 'https', account: 'mzsro', book: 'jvuq' },
   ],
 ]
 

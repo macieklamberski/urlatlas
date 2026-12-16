@@ -8,12 +8,12 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://cdnapisec.kaltura.com/p/1660902/thumbnail/entry_id/1_1pavfxkg/width/640',
     'entry',
-    { partner: '1660902', entryId: '1_1pavfxkg' },
+    { scheme: 'https', partner: '1660902', entryId: '1_1pavfxkg' },
   ],
   [
     'https://api.ca.kaltura.com/p/148/thumbnail/entry_id/0_b5f0p6m7/width/640',
     'entry',
-    { partner: '148', entryId: '0_b5f0p6m7' },
+    { scheme: 'https', partner: '148', entryId: '0_b5f0p6m7' },
   ],
 ]
 

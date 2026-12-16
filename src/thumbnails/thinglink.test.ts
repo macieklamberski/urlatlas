@@ -7,12 +7,13 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://cdn.thinglink.me/api/image/853609259307368449/1024/10/scaletowidth',
     'scene',
-    { sceneId: '853609259307368449' },
+    { scheme: 'https', sceneId: '853609259307368449' },
   ],
 ]
 
 const refusedThumbnailValues: Array<string> = [
   'https://cdn.thinglink.me/api/image/1349876451188408322/1024/10/scaletowidth',
+  'https://cdn.thinglink.me/api/image/85360925930736844x/1024/10/scaletowidth', // Constructed.
 ]
 
 describe('thinglink', () => {

@@ -11,7 +11,7 @@ const checks = { ...platformChecks, episodeId: digitsRegex, slug: dotlessRegex }
 const audios = urlRows([
   {
     key: 'episode',
-    main: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}.mp3',
+    main: '{scheme}://www.buzzsprout.com/{podcastId}/episodes/{episodeId}.mp3',
     aliases: [
       '{scheme}://{host}/{podcastId}/{episodeId}.mp3',
       '{scheme}://{host}/{podcastId}/{episodeId}-{slug}.mp3',

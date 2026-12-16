@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://public.tableau.com/static/images/Wo/WorldEnergy_3/Energy/1.png',
     'view',
-    { prefix: 'Wo', workbook: 'WorldEnergy_3', sheet: 'Energy' },
+    { scheme: 'https', prefix: 'Wo', workbook: 'WorldEnergy_3', sheet: 'Energy' },
   ],
 ]
 
