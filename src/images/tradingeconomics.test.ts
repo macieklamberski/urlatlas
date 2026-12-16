@@ -7,7 +7,15 @@ const imageCases: Array<ImageCase> = [
   [
     'https://tradingeconomics.com/charts/embed.png?s=usareninf&d1=2019-06-01&d2=2024-06-01&type=spline&h=300&w=600',
     'chart',
-    { symbol: 'usareninf', d1: '2019-06-01', d2: '2024-06-01', type: 'spline', h: '300', w: '600' },
+    {
+      scheme: 'https',
+      symbol: 'usareninf',
+      d1: '2019-06-01',
+      d2: '2024-06-01',
+      type: 'spline',
+      h: '300',
+      w: '600',
+    },
   ],
   [
     'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&title=false&url2=/united-states/terms-of-trade',

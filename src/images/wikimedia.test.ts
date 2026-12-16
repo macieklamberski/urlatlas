@@ -7,7 +7,7 @@ const imageCases: Array<ImageCase> = [
   [
     'https://commons.wikimedia.org/wiki/Special:FilePath/Example.jpg',
     'file',
-    { host: 'commons.wikimedia.org', name: 'Example.jpg' },
+    { scheme: 'https', host: 'commons.wikimedia.org', name: 'Example.jpg' },
   ],
   [
     'https://commons.wikimedia.org/wiki/File:Example.jpg',

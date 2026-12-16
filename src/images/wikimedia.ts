@@ -23,7 +23,7 @@ const isOtherImageFileName = (value: string): boolean => {
 const images = urlRows([
   {
     key: 'file',
-    main: 'https://{host}/wiki/Special:FilePath/{name}',
+    main: '{scheme}://{host}/wiki/Special:FilePath/{name}',
     aliases: [
       '{scheme}://{host}/wiki/{namespace}:{name}',
       '{scheme}://{host}/w/index.php?title={namespace}:{name}',
@@ -32,7 +32,7 @@ const images = urlRows([
   },
   {
     key: 'file',
-    main: 'https://{host}/wiki/Special:FilePath/{name}?width=960',
+    main: '{scheme}://{host}/wiki/Special:FilePath/{name}?width=960',
     aliases: [
       '{scheme}://{host}/wiki/Special:FilePath/{name}',
       '{scheme}://{host}/wiki/{namespace}:{name}',
