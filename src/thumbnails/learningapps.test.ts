@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { learningapps } from './learningapps.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://learningapps.org/appicons/1/12554379.png', 'exercise', { id: '12554379' }],
+  [
+    'https://learningapps.org/appicons/1/12554379.png',
+    'exercise',
+    { scheme: 'https', id: '12554379' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = [

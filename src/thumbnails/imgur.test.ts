@@ -4,7 +4,7 @@ import { expectRead } from '../platforms/cases.js'
 import { imgur } from './imgur.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://i.imgur.com/H9vRQIrm.jpg', 'image', { id: 'H9vRQIr' }],
+  ['https://i.imgur.com/H9vRQIrm.jpg', 'image', { scheme: 'https', id: 'H9vRQIr' }],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://i.imgur.com/H9vRQIr.jpg']

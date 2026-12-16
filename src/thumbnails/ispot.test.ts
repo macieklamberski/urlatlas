@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { ispot } from './ispot.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://images-cdn.ispot.tv/ad/IoLU/default-large.jpg', 'spot', { id: 'IoLU' }],
+  [
+    'https://images-cdn.ispot.tv/ad/IoLU/default-large.jpg',
+    'spot',
+    { scheme: 'https', id: 'IoLU' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://www.ispot.tv/share/IoLU']
