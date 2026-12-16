@@ -80,6 +80,19 @@ describe('defineFaviconUrls', () => {
       expect(page?.getFaviconUrl('api', value)).toBe(expected)
     })
 
+    it('should write https on a {scheme} row built from values with no scheme', () => {
+      const value = {
+        values: {
+          host: 'social.example.org',
+          username: 'alice',
+        },
+        variant: 'user',
+      }
+      const expected = 'https://social.example.org/api/users/alice'
+
+      expect(favicons.getFaviconUrl('api', value)).toBe(expected)
+    })
+
     it('should return undefined when no row takes the values', () => {
       const value = { channel: 'news' }
 

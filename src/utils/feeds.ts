@@ -26,8 +26,10 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
+  // A build from the values of a page that writes its own scheme gets none, so it takes https.
   const urls = defineTable<Row>(rows, {
     ...options,
+    defaults: { scheme: 'https' },
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
   })
 

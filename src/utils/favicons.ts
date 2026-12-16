@@ -28,8 +28,10 @@ export const defineFaviconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends F
 ): FaviconUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
+  // A build from values that name a host and no scheme gets none, so it takes https.
   const urls = defineTable<Row>(rows, {
     ...options,
+    defaults: { scheme: 'https' },
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
     isFallThrough: true,
   })
