@@ -217,10 +217,11 @@ describe('microblog', () => {
       expect(microblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
 
-    it('should return undefined for the posts feed without a scheme', () => {
+    it('should build the posts feed over https without a scheme', () => {
       const value = { host: 'alice.micro.blog' }
+      const expected = 'https://alice.micro.blog/feed.xml'
 
-      expect(microblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
+      expect(microblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
   })
 

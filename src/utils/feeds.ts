@@ -1,5 +1,6 @@
-import { defineTable, type UrlRawValues, type UrlValues } from 'urlmason'
+import type { UrlRawValues, UrlValues } from 'urlmason'
 import type {
+  FeedBuildOptions,
   FeedEntry,
   FeedFormat,
   FeedHint,
@@ -10,6 +11,7 @@ import type {
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 type FeedPage<Key extends string> = Pick<
   FeedUrlTable<Key>,
@@ -108,8 +110,9 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 }
 
 export type FeedBuildHooks = {
-  // Respells the values of a build before its rows see them.
-  values?: (values: UrlValues, key: string) => UrlValues
+  // Respells the values of a build before its rows see them. Without values the build writes
+  // nothing, also on the table of a site, which fills the scheme and host itself.
+  values?: (values: UrlValues, key: string) => UrlValues | undefined
   // Respells the raw values of a build as its values hook does, since a raw value pairs with its
   // value by name and by list position.
   rawValues?: (rawValues: UrlRawValues, key: string) => UrlRawValues
@@ -123,19 +126,22 @@ export const withFeedBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string
   table: FeedUrlTable<Key, Row>,
   hooks: FeedBuildHooks,
 ): FeedUrlTable<Key, Row> => {
-  const prepareValues = (key: string, values: UrlValues | undefined): UrlValues | undefined => {
-    return hooks.values ? hooks.values(values ?? {}, key) : values
-  }
-
-  const prepareRawValues = (
+  // The options of a build, with the values and raw values through their hooks, or nothing where
+  // the values hook gives no values.
+  const prepareOptions = (
     key: string,
-    rawValues: UrlRawValues | undefined,
-  ): UrlRawValues | undefined => {
-    if (!hooks.rawValues || !rawValues) {
-      return rawValues
+    { values, rawValues, format, variant }: FeedBuildOptions = {},
+  ): FeedBuildOptions | undefined => {
+    const preparedValues = hooks.values ? hooks.values(values ?? {}, key) : values
+
+    if (hooks.values && !preparedValues) {
+      return
     }
 
-    return hooks.rawValues(rawValues, key)
+    const preparedRawValues =
+      hooks.rawValues && rawValues ? hooks.rawValues(rawValues, key) : rawValues
+
+    return { values: preparedValues, rawValues: preparedRawValues, format, variant }
   }
 
   const respellUrl = (key: string, url: string): string => {
@@ -168,36 +174,34 @@ export const withFeedBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string
 
   const onPage = (page: FeedPage<Key>): FeedPage<Key> => {
     return {
-      getFeedUrl: (key, { values, rawValues, format, variant } = {}) => {
-        const url = page.getFeedUrl(key, {
-          values: prepareValues(key, values),
-          rawValues: prepareRawValues(key, rawValues),
-          format,
-          variant,
-        })
+      getFeedUrl: (key, options) => {
+        const buildOptions = prepareOptions(key, options)
+
+        if (!buildOptions) {
+          return
+        }
+
+        const url = page.getFeedUrl(key, buildOptions)
 
         return url === undefined ? undefined : respellUrl(key, url)
       },
-      getFeedEntry: (key, { values, rawValues, format, variant } = {}) => {
-        return respellEntry(
-          key,
-          page.getFeedEntry(key, {
-            values: prepareValues(key, values),
-            rawValues: prepareRawValues(key, rawValues),
-            format,
-            variant,
-          }),
-        )
-      },
-      getFeedSpellings: (key, { values, rawValues, format, variant } = {}) => {
-        const entry = page.getFeedSpellings(key, {
-          values: prepareValues(key, values),
-          rawValues: prepareRawValues(key, rawValues),
-          format,
-          variant,
-        })
+      getFeedEntry: (key, options) => {
+        const buildOptions = prepareOptions(key, options)
 
-        return respellSpellings(key, entry)
+        if (!buildOptions) {
+          return
+        }
+
+        return respellEntry(key, page.getFeedEntry(key, buildOptions))
+      },
+      getFeedSpellings: (key, options) => {
+        const buildOptions = prepareOptions(key, options)
+
+        if (!buildOptions) {
+          return
+        }
+
+        return respellSpellings(key, page.getFeedSpellings(key, buildOptions))
       },
     }
   }

@@ -4,7 +4,7 @@ import { defineTable } from '../utils/tables.js'
 const thumbnails = urlRows([
   {
     key: 'book',
-    main: 'https://assets.api.bookcreator.com/{userId}/books/{bookId}/cover/share',
+    main: '{scheme}://assets.api.bookcreator.com/{userId}/books/{bookId}/cover/share',
   },
 ])
 

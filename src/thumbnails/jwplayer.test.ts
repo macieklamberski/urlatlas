@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { jwplayer } from './jwplayer.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://cdn.jwplayer.com/v2/media/pMReMeXT/poster.jpg', 'media', { mediaId: 'pMReMeXT' }],
+  [
+    'https://cdn.jwplayer.com/v2/media/pMReMeXT/poster.jpg',
+    'media',
+    { scheme: 'https', mediaId: 'pMReMeXT' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://cdn.jwplayer.com/v2/media/pMReMeXT']

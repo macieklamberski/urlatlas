@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { tencent } from './tencent.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://puui.qpic.cn/qqvideo_ori/0/x32618azryz_496_280/0', 'video', { vid: 'x32618azryz' }],
+  [
+    'https://puui.qpic.cn/qqvideo_ori/0/x32618azryz_496_280/0',
+    'video',
+    { scheme: 'https', vid: 'x32618azryz' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = [

@@ -8,6 +8,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
     'https://customer-2haawx7cuvbfttcn.cloudflarestream.com/35d8788a685e8cd8db81e6f3e2269e2a/thumbnails/thumbnail.jpg',
     'video',
     {
+      scheme: 'https',
       host: 'customer-2haawx7cuvbfttcn.cloudflarestream.com',
       videoId: '35d8788a685e8cd8db81e6f3e2269e2a',
     },
@@ -15,7 +16,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://videodelivery.net/5653cfd537db1edbed98c5c0119f390c/thumbnails/thumbnail.jpg',
     'video',
-    { videoId: '5653cfd537db1edbed98c5c0119f390c' },
+    { scheme: 'https', videoId: '5653cfd537db1edbed98c5c0119f390c' },
   ],
 ]
 

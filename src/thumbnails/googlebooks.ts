@@ -5,7 +5,7 @@ import { defineTable } from '../utils/tables.js'
 const thumbnails = urlRows([
   {
     key: 'volume',
-    main: 'https://books.google.com/books/content?id={id}&printsec=frontcover&img=1&zoom=1',
+    main: '{scheme}://books.google.com/books/content?id={id}&printsec=frontcover&img=1&zoom=1',
   },
 ])
 

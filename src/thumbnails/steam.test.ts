@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { steam } from './steam.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://cdn.akamai.steamstatic.com/steam/apps/620/header.jpg', 'app', { appId: '620' }],
+  [
+    'https://cdn.akamai.steamstatic.com/steam/apps/620/header.jpg',
+    'app',
+    { scheme: 'https', appId: '620' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = [

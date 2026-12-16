@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://my.matterport.com/api/v2/player/models/BcjnMUreh6A/thumb/',
     'model',
-    { id: 'BcjnMUreh6A' },
+    { scheme: 'https', id: 'BcjnMUreh6A' },
   ],
 ]
 

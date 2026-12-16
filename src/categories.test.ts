@@ -76,7 +76,10 @@ describe('categories', () => {
 
       expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(row.key)
 
-      expect(embedNames).toEqual(expect.arrayContaining(getPlaceholderNames(row.main)))
+      // A row's scheme comes from the table's default, so no embed row has to give it.
+      const names = getPlaceholderNames(row.main).filter((name) => name !== 'scheme')
+
+      expect(embedNames).toEqual(expect.arrayContaining(names))
     }
   })
 })

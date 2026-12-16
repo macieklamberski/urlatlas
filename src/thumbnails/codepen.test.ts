@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://shots.codepen.io/argyleink/pen/XJpKqXm-512.jpg',
     'pen',
-    { owner: 'argyleink', id: 'XJpKqXm' },
+    { scheme: 'https', owner: 'argyleink', id: 'XJpKqXm' },
   ],
 ]
 

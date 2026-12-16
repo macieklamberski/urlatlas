@@ -1,9 +1,6 @@
-import { isFlickrNsid } from '../platforms/flickr.js'
+import { imageHosts, isFlickrNsid } from '../platforms/flickr.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
-
-// The farm hosts serve the same buddyicons as live.staticflickr.com.
-const hosts = { exact: ['live.staticflickr.com', /^farm\d+\.staticflickr\.com$/] }
 
 const checks = { nsid: isFlickrNsid }
 
@@ -23,4 +20,4 @@ const favicons = faviconRows([
   },
 ])
 
-export const flickr = defineFaviconUrls('flickr', favicons, { hosts, checks })
+export const flickr = defineFaviconUrls('flickr', favicons, { hosts: imageHosts, checks })
