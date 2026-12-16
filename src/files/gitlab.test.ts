@@ -8,6 +8,7 @@ const fileCases: Array<FileCase> = [
     'https://gitlab.com/flagtism/Extra-Flags-for-4chan/-/raw/master/misc/about-4chan-flags.png',
     'branch',
     {
+      scheme: 'https',
       host: 'gitlab.com',
       project: ['flagtism', 'Extra-Flags-for-4chan'],
       branch: 'master',
