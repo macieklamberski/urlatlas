@@ -12,7 +12,7 @@ const sharedSecretSizeRegex = /^[sqtmnwzcb]$/
 const thumbnails = urlRows([
   {
     key: 'photo',
-    main: 'https://live.staticflickr.com/0/{photoId}_{secret}_b.jpg',
+    main: '{scheme}://live.staticflickr.com/0/{photoId}_{secret}_b.jpg',
     aliases: [
       '{scheme}://{host}/{server}/{photoId}_{secret}_{size}.jpg',
       '{scheme}://{host}/{server}/{photoId}_{secret}.jpg',

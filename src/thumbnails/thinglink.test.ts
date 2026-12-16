@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://cdn.thinglink.me/api/image/853609259307368449/1024/10/scaletowidth',
     'scene',
-    { sceneId: '853609259307368449' },
+    { scheme: 'https', sceneId: '853609259307368449' },
   ],
 ]
 

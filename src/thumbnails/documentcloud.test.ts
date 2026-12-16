@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://s3.documentcloud.org/documents/22187494/pages/chino_2019-20_attachments-p1-normal.gif',
     'document',
-    { documentId: '22187494', slug: 'chino_2019-20_attachments' },
+    { scheme: 'https', documentId: '22187494', slug: 'chino_2019-20_attachments' },
   ],
 ]
 

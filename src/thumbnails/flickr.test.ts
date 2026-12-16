@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://live.staticflickr.com/0/54518210014_0483ce805f_b.jpg',
     'photo',
-    { photoId: '54518210014', secret: '0483ce805f' },
+    { scheme: 'https', photoId: '54518210014', secret: '0483ce805f' },
   ],
   [
     'https://live.staticflickr.com/65535/54518210014_0483ce805f_z.jpg',
