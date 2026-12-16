@@ -168,10 +168,10 @@ describe('bloggang', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
-    it('should keep the scheme of an http page on www with the blog name', () => {
+    it('should build the https feed from an http page on www with the blog name', () => {
       const value = 'http://www.bloggang.com/viewblog.php?id=alice'
       const params = { username: 'alice' }
-      const expected = 'http://alice.bloggang.com/rss'
+      const expected = 'https://alice.bloggang.com/rss'
       const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
@@ -217,10 +217,11 @@ describe('bloggang', () => {
       expect(getMainFeedUrl(value, [bloggang])).toBe(value)
     })
 
-    it('should keep a posts feed over http', () => {
+    it('should rewrite a posts feed over http to https', () => {
       const value = 'http://alice.bloggang.com/rss'
+      const expected = 'https://alice.bloggang.com/rss'
 
-      expect(getMainFeedUrl(value, [bloggang])).toBe(value)
+      expect(getMainFeedUrl(value, [bloggang])).toBe(expected)
     })
 
     it('should return undefined for the rss path on www', () => {

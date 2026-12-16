@@ -225,10 +225,10 @@ describe('comicfury', () => {
       expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
-    it('should keep the scheme of an http profile page with the comic name', () => {
+    it('should build the https feed from an http profile page with the comic name', () => {
       const value = 'http://comicfury.com/comicprofile.php?url=alice'
       const params = { comic: 'alice' }
-      const expected = 'http://alice.thecomicseries.com/rss'
+      const expected = 'https://alice.thecomicseries.com/rss'
       const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
@@ -314,10 +314,11 @@ describe('comicfury', () => {
       expect(getMainFeedUrl(value, [comicfury])).toBe(value)
     })
 
-    it('should keep a comic feed over http', () => {
+    it('should rewrite a comic feed over http to https', () => {
       const value = 'http://alice.thecomicseries.com/rss'
+      const expected = 'https://alice.thecomicseries.com/rss'
 
-      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
+      expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
 
     it('should keep a comic feed on another comic domain', () => {
@@ -332,9 +333,9 @@ describe('comicfury', () => {
       expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
     })
 
-    it('should drop www in front of a comic under http', () => {
+    it('should drop www in front of a comic under http and write https', () => {
       const value = 'http://www.alice.thecomicseries.com/rss'
-      const expected = 'http://alice.thecomicseries.com/rss'
+      const expected = 'https://alice.thecomicseries.com/rss'
 
       expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
