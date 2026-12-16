@@ -366,10 +366,11 @@ describe('stackExchange', () => {
       expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the newest questions feed without a host', () => {
+    it('should build the network newest questions feed without a host', () => {
       const value = {}
+      const expected = 'https://stackexchange.com/feeds'
 
-      expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBeUndefined()
+      expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the question feed of an id that is not digits', () => {

@@ -8,12 +8,12 @@ const thumbnails = urlRows([
   {
     key: 'entry',
     variant: 'saas',
-    main: 'https://cdnapisec.kaltura.com/p/{partner}/thumbnail/entry_id/{entryId}/width/640',
+    main: '{scheme}://cdnapisec.kaltura.com/p/{partner}/thumbnail/entry_id/{entryId}/width/640',
   },
   {
     key: 'entry',
     variant: 'ca',
-    main: 'https://api.ca.kaltura.com/p/{partner}/thumbnail/entry_id/{entryId}/width/640',
+    main: '{scheme}://api.ca.kaltura.com/p/{partner}/thumbnail/entry_id/{entryId}/width/640',
   },
 ])
 

@@ -178,6 +178,68 @@ const tableCases: Array<TableCase> = [
   ...audioTableCases,
 ]
 
+// The names a build of the template needs: every placeholder outside the query and the fragment,
+// the open tail and the base left out, since both may be empty.
+const getRequiredNames = (template: string): Array<string> => {
+  return [...template.matchAll(placeholderRegex)]
+    .map(([, name]) => name)
+    .filter((name) => name !== 'tail' && name !== 'base')
+}
+
+const schemePlaceholder = '{scheme}'
+const httpScheme = 'http://'
+
+// Whether a page's values fill every name the feed row needs but its scheme.
+const isFilledByPage = (row: FeedUrlRow, pageNames: Array<string>): boolean => {
+  const feedNames = getRequiredNames(row.main).filter((name) => name !== 'scheme')
+
+  return feedNames.length > 0 && feedNames.every((name) => pageNames.includes(name))
+}
+
+// The feeds an http page's values would build on a `{scheme}` row. A page row that writes its
+// scheme reads no `scheme`, so such a build takes the https default, which an http-only host does
+// not serve. A build takes the first row of a key the values fill, so only that row counts.
+const getHttpPageBuilds = (platform: Platform): Array<string> => {
+  const keys = [...new Set(platform.feeds.rows.map((row) => row.key))]
+
+  return platform.pages.rows.flatMap((page) => {
+    if (!page.main.startsWith(httpScheme)) {
+      return []
+    }
+
+    const pageNames = getRequiredNames(page.main)
+
+    return keys.flatMap((key) => {
+      const feed = platform.feeds.rows.find(
+        (row) => row.key === key && isFilledByPage(row, pageNames),
+      )
+
+      return feed?.main.startsWith(schemePlaceholder) ? [`${page.main} builds ${feed.main}`] : []
+    })
+  })
+}
+
+type PlatformCase = {
+  name: string
+  platform: Platform
+}
+
+const platformCases: Array<PlatformCase> = Object.entries<Platform>(platforms).map(
+  ([name, platform]) => ({ name, platform }),
+)
+
+describe('every platform', () => {
+  it.each(platformCases)(
+    'should build no {scheme} feed of $name from the values of a page that writes http',
+    ({ platform }) => {
+      const value = getHttpPageBuilds(platform)
+      const expected: Array<string> = []
+
+      expect(value).toEqual(expected)
+    },
+  )
+})
+
 describe('every table', () => {
   it.each(tableCases)('should hold each row of the $name table once', (tableCase) => {
     const value = tableCase.rows.filter((row, index) => {

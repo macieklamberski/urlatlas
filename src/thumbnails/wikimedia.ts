@@ -14,7 +14,7 @@ const isVideoFileName = (value: string): boolean => {
 const thumbnails = urlRows([
   {
     key: 'file',
-    main: 'https://{host}/wiki/Special:FilePath/{name}?width=960',
+    main: '{scheme}://{host}/wiki/Special:FilePath/{name}?width=960',
     checks: { name: isVideoFileName },
   },
 ])

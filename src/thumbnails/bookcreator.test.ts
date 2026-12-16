@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://assets.api.bookcreator.com/i7TKTVIHuTh4CBMseB6llwnuFI63/books/JbtbBrj2S9O3iGlDIsSzrg/cover/share',
     'book',
-    { userId: 'i7TKTVIHuTh4CBMseB6llwnuFI63', bookId: 'JbtbBrj2S9O3iGlDIsSzrg' },
+    { scheme: 'https', userId: 'i7TKTVIHuTh4CBMseB6llwnuFI63', bookId: 'JbtbBrj2S9O3iGlDIsSzrg' },
   ],
 ]
 

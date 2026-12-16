@@ -9,7 +9,7 @@ const imageHosts = { exact: [/^i\d?\.ytimg\.com$/, 'img.youtube.com'] }
 const thumbnails = urlRows([
   {
     key: 'video',
-    main: 'https://i.ytimg.com/vi/{videoId}/hqdefault.jpg',
+    main: '{scheme}://i.ytimg.com/vi/{videoId}/hqdefault.jpg',
     aliases: [
       '{scheme}://{host}/vi/{videoId}/{file}',
       '{scheme}://{host}/vi_webp/{videoId}/{file}',

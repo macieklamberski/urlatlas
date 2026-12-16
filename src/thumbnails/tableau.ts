@@ -7,7 +7,7 @@ import { defineTable } from '../utils/tables.js'
 const thumbnails = urlRows([
   {
     key: 'view',
-    main: 'https://public.tableau.com/static/images/{prefix}/{workbook}/{sheet}/1.png',
+    main: '{scheme}://public.tableau.com/static/images/{prefix}/{workbook}/{sheet}/1.png',
   },
 ])
 

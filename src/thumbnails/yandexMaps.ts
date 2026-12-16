@@ -6,7 +6,7 @@ import { defineTable } from '../utils/tables.js'
 const thumbnails = urlRows([
   {
     key: 'map',
-    main: 'https://api-maps.yandex.ru/services/constructor/1.0/static/?um=constructor:{id}&width=650&height=400',
+    main: '{scheme}://api-maps.yandex.ru/services/constructor/1.0/static/?um=constructor:{id}&width=650&height=400',
   },
 ])
 
