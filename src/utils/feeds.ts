@@ -11,7 +11,7 @@ import type {
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
-import { defineTable } from './tables.js'
+import { defineCategoryTable } from './tables.js'
 
 type FeedPage<Key extends string> = Pick<
   FeedUrlTable<Key>,
@@ -27,10 +27,7 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  const urls = defineTable<Row>(rows, {
-    ...options,
-    lenient: { slashRun: true, hostWww: true, ...options.lenient },
-  })
+  const urls = defineCategoryTable<Row>('feeds', rows, options)
 
   const composeHint = (key: string, format?: FeedFormat): FeedHint => {
     const hintKey = `${platform}:${key}`

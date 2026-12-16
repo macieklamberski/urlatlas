@@ -9,7 +9,7 @@ import type {
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
-import { defineTable } from './tables.js'
+import { defineCategoryTable } from './tables.js'
 
 type FaviconPage<Key extends FaviconKey> = Pick<
   FaviconUrlTable<Key>,
@@ -29,11 +29,7 @@ export const defineFaviconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends F
 ): FaviconUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  const urls = defineTable<Row>(rows, {
-    ...options,
-    lenient: { slashRun: true, hostWww: true, ...options.lenient },
-    isFallThrough: true,
-  })
+  const urls = defineCategoryTable<Row>('favicons', rows, options)
 
   // The favicon methods on a table or on the table of one site. A build takes the first row of the
   // key and variant its values fill, and the entry carries that row's pointers and value.

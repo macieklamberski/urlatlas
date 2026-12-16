@@ -12,7 +12,7 @@ import type {
 import locales from '../locales.json' with { type: 'json' }
 import type { EmbedItemRow, EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
 import type { ExactRow } from './rows.js'
-import { defineTable } from './tables.js'
+import { defineCategoryTable } from './tables.js'
 
 // A match of an item row. A read inside a wrapper returns the item's row too, never the wrapper's.
 const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
@@ -50,7 +50,11 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   rows: Array<Row>,
   options: UrlTableOptions,
 ): EmbedUrlTable<Row['key'], Row> => {
-  const hostRoots = defineTable([{ key: 'root', main: '{scheme}://{host}/' }], options)
+  const hostRoots = defineCategoryTable(
+    'embeds',
+    [{ key: 'root', main: '{scheme}://{host}/' }],
+    options,
+  )
   const isTableHost = (host: string): boolean => {
     return !!hostRoots.readUrl(`https://${host}/`)
   }
@@ -67,9 +71,9 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
       : []
   })
 
-  const table = defineTable<Row>(rows, options)
-  const pages = defineTable(pageRows, options)
-  const profiles = defineTable(profileRows, options)
+  const table = defineCategoryTable<Row>('embeds', rows, options)
+  const pages = defineCategoryTable('embeds', pageRows, options)
+  const profiles = defineCategoryTable('embeds', profileRows, options)
 
   // The main URL of the row whose page a read is, the first row sharing that page whose values
   // fill its main URL.
@@ -214,10 +218,10 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     return table
   }
 
-  const wrappers = defineTable<Row>(wrapperRows, options)
+  const wrappers = defineCategoryTable<Row>('embeds', wrapperRows, options)
 
   // A table per wrapper row, so a read can try each wrapper whose template matches in turn.
-  const wrapperTables = wrapperRows.map((row) => defineTable<Row>([row], options))
+  const wrapperTables = wrapperRows.map((row) => defineCategoryTable<Row>('embeds', [row], options))
 
   // The wrapper row that builds a key's main URL, when it is the key's first row.
   const getBuildingWrapper = (key: string): Row | undefined => {
