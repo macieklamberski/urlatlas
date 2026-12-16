@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://cdn.strawpoll.com/images/polls/previews/e7ZJaM1BPg3-c.png',
     'poll',
-    { pollId: 'e7ZJaM1BPg3' },
+    { scheme: 'https', pollId: 'e7ZJaM1BPg3' },
   ],
 ]
 

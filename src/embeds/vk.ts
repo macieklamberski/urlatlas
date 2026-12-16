@@ -33,8 +33,8 @@ const embeds = embedRows([
   },
   {
     key: 'post',
-    main: 'https://vk.ru/widget_post.php?owner_id={ownerId}&post_id={postId}{&hash}',
-    aliases: ['{scheme}://{host}/widget_post.php?owner_id={ownerId}&post_id={postId}{&hash}'],
+    main: 'https://vk.ru/widget_post.php?owner_id={ownerId}&post_id={postId}&hash={hash}',
+    aliases: ['{scheme}://{host}/widget_post.php?owner_id={ownerId}&post_id={postId}&hash={hash}'],
     page: 'https://vk.ru/wall{ownerId}_{postId}',
   },
   {

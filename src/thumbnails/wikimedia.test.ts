@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://commons.wikimedia.org/wiki/Special:FilePath/NIH_robotic_exoskeleton.webm?width=960',
     'file',
-    { host: 'commons.wikimedia.org', name: 'NIH_robotic_exoskeleton.webm' },
+    { scheme: 'https', host: 'commons.wikimedia.org', name: 'NIH_robotic_exoskeleton.webm' },
   ],
 ]
 

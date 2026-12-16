@@ -134,6 +134,14 @@ describe('bloggang', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the posts feed from a post page that writes its own scheme', () => {
+      const value = 'https://www.bloggang.com/viewblog.php?id=nescoffee'
+      const expected = 'https://nescoffee.bloggang.com/rss'
+      const page = bloggang.pages.readUrl(value)
+
+      expect(bloggang.feeds.getFeedUrl('posts', { values: page?.values })).toBe(expected)
+    })
+
     it('should build the posts feed of a blog', () => {
       const value = 'https://alice.bloggang.com/'
       const expected = 'https://alice.bloggang.com/rss'

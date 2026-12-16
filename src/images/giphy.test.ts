@@ -7,7 +7,7 @@ const imageCases: Array<ImageCase> = [
   [
     'https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif',
     'gif',
-    { id: '3o7TKMt1VVNkHV2PaE' },
+    { scheme: 'https', id: '3o7TKMt1VVNkHV2PaE' },
   ],
   [
     'https://media4.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif',

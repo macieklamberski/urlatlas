@@ -7,7 +7,7 @@ const audioCases: Array<AudioCase> = [
   [
     'https://commons.wikimedia.org/wiki/Special:FilePath/Song.ogg',
     'file',
-    { host: 'commons.wikimedia.org', name: 'Song.ogg' },
+    { scheme: 'https', host: 'commons.wikimedia.org', name: 'Song.ogg' },
   ],
   [
     'https://commons.wikimedia.org/wiki/File:Deutsch_2628j.mp3',

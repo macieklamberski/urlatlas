@@ -4,7 +4,7 @@ import { expectRead } from '../platforms/cases.js'
 import { datawrapper } from './datawrapper.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://datawrapper.dwcdn.net/8sk4Y/full.png', 'chart', { id: '8sk4Y' }],
+  ['https://datawrapper.dwcdn.net/8sk4Y/full.png', 'chart', { scheme: 'https', id: '8sk4Y' }],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://datawrapper.dwcdn.net/8sk4Y/']

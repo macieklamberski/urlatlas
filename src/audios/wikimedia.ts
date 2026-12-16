@@ -16,7 +16,7 @@ const checks = { name: isAudioFileName }
 const audios = urlRows([
   {
     key: 'file',
-    main: 'https://{host}/wiki/Special:FilePath/{name}',
+    main: '{scheme}://{host}/wiki/Special:FilePath/{name}',
     aliases: [
       '{scheme}://{host}/wiki/{namespace}:{name}',
       '{scheme}://{host}/w/index.php?title={namespace}:{name}',

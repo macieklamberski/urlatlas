@@ -7,7 +7,11 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://omny.fm/shows/cjad-800/mulcair-what-was-going-on-with-bernard-drainville/image.jpg',
     'clip',
-    { show: 'cjad-800', clip: 'mulcair-what-was-going-on-with-bernard-drainville' },
+    {
+      scheme: 'https',
+      show: 'cjad-800',
+      clip: 'mulcair-what-was-going-on-with-bernard-drainville',
+    },
   ],
 ]
 

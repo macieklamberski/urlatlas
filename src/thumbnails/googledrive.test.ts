@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://drive.google.com/thumbnail?id=1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r&sz=w640',
     'file',
-    { id: '1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r' },
+    { scheme: 'https', id: '1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r' },
   ],
 ]
 

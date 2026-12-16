@@ -4,7 +4,11 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { spreaker } from './spreaker.js'
 
 const audioCases: Array<AudioCase> = [
-  ['https://api.spreaker.com/v2/episodes/73938460/play.mp3', 'episode', { episodeId: '73938460' }],
+  [
+    'https://api.spreaker.com/v2/episodes/73938460/play.mp3',
+    'episode',
+    { scheme: 'https', episodeId: '73938460' },
+  ],
   [
     'https://api.spreaker.com/download/episode/62330211/afsnit0_final.mp3',
     'episode',

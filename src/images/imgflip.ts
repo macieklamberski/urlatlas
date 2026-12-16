@@ -6,11 +6,11 @@ import { defineTable } from '../utils/tables.js'
 const images = urlRows([
   {
     key: 'gif',
-    main: 'https://i.imgflip.com/{id}.gif',
+    main: '{scheme}://i.imgflip.com/{id}.gif',
   },
   {
     key: 'image',
-    main: 'https://i.imgflip.com/{id}.jpg',
+    main: '{scheme}://i.imgflip.com/{id}.jpg',
     aliases: ['{scheme}://imgflip.com/i/{id}'],
   },
 ])

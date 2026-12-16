@@ -4,7 +4,7 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { audioboom } from './audioboom.js'
 
 const audioCases: Array<AudioCase> = [
-  ['https://audioboom.com/posts/8992309.mp3', 'post', { postId: '8992309' }],
+  ['https://audioboom.com/posts/8992309.mp3', 'post', { scheme: 'https', postId: '8992309' }],
   [
     'https://audioboom.com/boos/4557080-2016-nfc-east-preview.mp3',
     'post',

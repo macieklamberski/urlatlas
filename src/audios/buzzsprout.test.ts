@@ -7,7 +7,7 @@ const audioCases: Array<AudioCase> = [
   [
     'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
     'episode',
-    { podcastId: '1411126', episodeId: '15036559' },
+    { scheme: 'https', podcastId: '1411126', episodeId: '15036559' },
   ],
   [
     'https://www.buzzsprout.com/1411126/15036559.mp3',

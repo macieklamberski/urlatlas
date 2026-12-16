@@ -12,7 +12,7 @@ const checks = {
 const images = urlRows([
   {
     key: 'image',
-    main: 'https://i.imgur.com/{id}.jpg',
+    main: '{scheme}://i.imgur.com/{id}.jpg',
     aliases: ['{scheme}://i.imgur.com/{id}.{extension}'],
   },
 ])
