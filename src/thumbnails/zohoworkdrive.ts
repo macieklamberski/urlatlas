@@ -7,17 +7,17 @@ const thumbnails = urlRows([
   {
     key: 'file',
     variant: 'com',
-    main: 'https://previewengine.zohoexternal.com/thumbnail/WD/{fileId}?size=l',
+    main: '{scheme}://previewengine.zohoexternal.com/thumbnail/WD/{fileId}?size=l',
   },
   {
     key: 'file',
     variant: 'eu',
-    main: 'https://previewengine.zohopublic.eu/thumbnail/WD/{fileId}?size=l',
+    main: '{scheme}://previewengine.zohopublic.eu/thumbnail/WD/{fileId}?size=l',
   },
   {
     key: 'file',
     variant: 'in',
-    main: 'https://previewengine.zohoexternal.in/thumbnail/WD/{fileId}?size=l',
+    main: '{scheme}://previewengine.zohoexternal.in/thumbnail/WD/{fileId}?size=l',
   },
 ])
 
