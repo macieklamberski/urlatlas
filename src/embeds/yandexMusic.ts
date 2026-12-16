@@ -39,7 +39,7 @@ const embeds = embedRows([
       '{scheme}://{host}/album/{album}/track/{track}',
     ],
     page: 'https://music.yandex.ru/album/{album}/track/{track}',
-    profile: 'https://{host}/artist/{artist}{/tail*}',
+    profile: 'https://music.yandex.ru/artist/{artist}{/tail*}',
   },
   {
     key: 'track',
@@ -51,7 +51,7 @@ const embeds = embedRows([
       '{scheme}://{host}/track/{track}',
     ],
     page: 'https://music.yandex.ru/track/{track}',
-    profile: 'https://{host}/artist/{artist}{/tail*}',
+    profile: 'https://music.yandex.ru/artist/{artist}{/tail*}',
   },
   {
     key: 'album',
@@ -64,7 +64,7 @@ const embeds = embedRows([
       '{scheme}://{host}/album/{album}',
     ],
     page: 'https://music.yandex.ru/album/{album}',
-    profile: 'https://{host}/artist/{artist}{/tail*}',
+    profile: 'https://music.yandex.ru/artist/{artist}{/tail*}',
   },
   {
     key: 'playlist',

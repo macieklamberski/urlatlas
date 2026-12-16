@@ -161,10 +161,11 @@ describe('tumblr', () => {
       expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
-    it('should return undefined for the posts feed without a scheme', () => {
+    it('should build the posts feed over https without a scheme', () => {
       const value = { blog: 'example' }
+      const expected = 'https://example.tumblr.com/rss'
 
-      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a blog', () => {

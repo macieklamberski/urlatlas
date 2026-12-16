@@ -47,11 +47,17 @@ describe('thumbnails', () => {
     const embedTable = embedTables[name]
 
     expect(embedTable).toBeDefined()
+    expect(table.rows.length).toBeGreaterThan(0)
 
     for (const row of table.rows) {
       const embedNames = getKeyNames(embedTable, row.key)
 
-      expect(embedNames).toEqual(expect.arrayContaining(getPlaceholderNames(row.main)))
+      expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(row.key)
+
+      // A row's scheme comes from the table's default, so no embed row has to give it.
+      const names = getPlaceholderNames(row.main).filter((name) => name !== 'scheme')
+
+      expect(embedNames).toEqual(expect.arrayContaining(names))
     }
   })
 })

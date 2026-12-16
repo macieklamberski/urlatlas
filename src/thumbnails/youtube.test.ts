@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { youtube } from './youtube.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', 'video', { videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+    'video',
+    { scheme: 'https', videoId: 'dQw4w9WgXcQ' },
+  ],
 ]
 
 const aliasThumbnailCases: Array<ThumbnailCase> = [
