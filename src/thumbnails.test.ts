@@ -47,9 +47,12 @@ describe('thumbnails', () => {
     const embedTable = embedTables[name]
 
     expect(embedTable).toBeDefined()
+    expect(table.rows.length).toBeGreaterThan(0)
 
     for (const row of table.rows) {
       const embedNames = getKeyNames(embedTable, row.key)
+
+      expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(row.key)
 
       expect(embedNames).toEqual(expect.arrayContaining(getPlaceholderNames(row.main)))
     }
