@@ -1,4 +1,4 @@
-import { defineTable, type UrlRawValues, type UrlValues } from 'urlmason'
+import type { UrlRawValues, UrlValues } from 'urlmason'
 import type {
   FeedBuildOptions,
   FeedEntry,
@@ -11,6 +11,7 @@ import type {
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 type FeedPage<Key extends string> = Pick<
   FeedUrlTable<Key>,
@@ -26,11 +27,8 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  // A build from the values of a page that writes its own scheme gets none, so it takes the
-  // table's default, or https.
   const urls = defineTable<Row>(rows, {
     ...options,
-    defaults: { scheme: 'https', ...options.defaults },
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
   })
 

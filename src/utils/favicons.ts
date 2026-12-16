@@ -1,4 +1,4 @@
-import { defineTable, type UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type {
   AnyFaviconUrlTable,
   FaviconBuildOptions,
@@ -9,6 +9,7 @@ import type {
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 type FaviconPage<Key extends FaviconKey> = Pick<
   FaviconUrlTable<Key>,
@@ -28,10 +29,8 @@ export const defineFaviconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends F
 ): FaviconUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  // A build from values that name a host and no scheme takes the table's default, or https.
   const urls = defineTable<Row>(rows, {
     ...options,
-    defaults: { scheme: 'https', ...options.defaults },
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
     isFallThrough: true,
   })

@@ -1,13 +1,8 @@
 import { decodePercent, isString, setKey } from 'trousse'
-import {
-  defineTable,
-  type UrlReadOptions,
-  type UrlRow,
-  type UrlTable,
-  type UrlValues,
-} from 'urlmason'
+import type { UrlReadOptions, UrlRow, UrlTable, UrlValues } from 'urlmason'
 import type { PlatformTableOptions } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 const reservedNameRegex = /\{\+(\w+)\}/g
 
@@ -47,7 +42,6 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
 ): UrlTable<Row['key'], Row> => {
   const table = defineTable<Row>(rows, {
     ...options,
-    defaults: { scheme: 'https', ...options.defaults },
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
     isFallThrough: true,
   })
