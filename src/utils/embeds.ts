@@ -1,18 +1,18 @@
 import { filterQuery, isString, omit, parseUrl, t } from 'trousse'
-import {
-  defineTable,
-  type UrlBuildOptions,
-  type UrlMainOptions,
-  type UrlMatch,
-  type UrlReadOptions,
-  type UrlRow,
-  type UrlTableOptions,
-  type UrlValues,
-  type UrlWriteOptions,
+import type {
+  UrlBuildOptions,
+  UrlMainOptions,
+  UrlMatch,
+  UrlReadOptions,
+  UrlRow,
+  UrlTableOptions,
+  UrlValues,
+  UrlWriteOptions,
 } from 'urlmason'
 import locales from '../locales.json' with { type: 'json' }
 import type { EmbedItemRow, EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 // A match of an item row. A read inside a wrapper returns the item's row too, never the wrapper's.
 const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
