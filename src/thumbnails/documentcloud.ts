@@ -4,7 +4,7 @@ import { defineTable } from '../utils/tables.js'
 const thumbnails = urlRows([
   {
     key: 'document',
-    main: 'https://s3.documentcloud.org/documents/{documentId}/pages/{slug}-p1-normal.gif',
+    main: '{scheme}://s3.documentcloud.org/documents/{documentId}/pages/{slug}-p1-normal.gif',
   },
 ])
 

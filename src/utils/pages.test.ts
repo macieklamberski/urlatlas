@@ -43,6 +43,24 @@ describe('definePageUrls', () => {
     expect(match?.values).toEqual(expected)
   })
 
+  it('should write https on a {scheme} row built from values with no scheme', () => {
+    const sitePages = definePageUrls([{ key: 'site', main: '{scheme}://{host}/about' }])
+    const value = { host: 'example.org' }
+    const expected = 'https://example.org/about'
+
+    expect(sitePages.buildUrl('site', value)).toBe(expected)
+  })
+
+  it('should write the scheme the table sets as its default', () => {
+    const sitePages = definePageUrls([{ key: 'site', main: '{scheme}://{host}/about' }], {
+      defaults: { scheme: 'http' },
+    })
+    const value = { host: 'example.org' }
+    const expected = 'http://example.org/about'
+
+    expect(sitePages.buildUrl('site', value)).toBe(expected)
+  })
+
   it('should read no URL of a field no row type names', () => {
     const pages = definePageUrls([
       {

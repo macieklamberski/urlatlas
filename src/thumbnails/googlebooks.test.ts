@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://books.google.com/books/content?id=Fp1ct-bKYdcC&printsec=frontcover&img=1&zoom=1',
     'volume',
-    { id: 'Fp1ct-bKYdcC' },
+    { scheme: 'https', id: 'Fp1ct-bKYdcC' },
   ],
 ]
 

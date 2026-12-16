@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://play.vidyard.com/mbaLFAg2MYJXZtKtHPY2sH.jpg',
     'video',
-    { uuid: 'mbaLFAg2MYJXZtKtHPY2sH' },
+    { scheme: 'https', uuid: 'mbaLFAg2MYJXZtKtHPY2sH' },
   ],
 ]
 

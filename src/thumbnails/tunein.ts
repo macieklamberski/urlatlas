@@ -7,7 +7,7 @@ const logoGuideIdRegex = /^[ps]\d+$/
 const thumbnails = urlRows([
   {
     key: 'player',
-    main: 'https://cdn-radiotime-logos.tunein.com/{guideId}d.png',
+    main: '{scheme}://cdn-radiotime-logos.tunein.com/{guideId}d.png',
     checks: { guideId: logoGuideIdRegex },
   },
 ])
