@@ -1,12 +1,7 @@
-import {
-  defineTable,
-  type UrlBuildOptions,
-  type UrlTable,
-  type UrlTableOptions,
-  type UrlValues,
-} from 'urlmason'
+import type { UrlBuildOptions, UrlTable, UrlTableOptions, UrlValues } from 'urlmason'
 import type { IconUrlRow } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 type IconBuilds<Key extends string, Row> = Pick<UrlTable<Key, Row>, 'buildUrl' | 'buildUrls'>
 
