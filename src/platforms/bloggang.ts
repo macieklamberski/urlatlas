@@ -24,7 +24,7 @@ const checks = { host: isBlogHost, username: wordOrHyphenRegex }
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://{username}.bloggang.com/rss',
+    main: '{scheme}://{username}.bloggang.com/rss',
     checks: { username: isBlogLabel },
   },
   { key: 'posts', main: '{scheme}://{host}/rss' },

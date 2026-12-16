@@ -180,10 +180,11 @@ describe('estranky', () => {
       expect(estranky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the posts feed without a scheme', () => {
+    it('should build the posts feed over https without a scheme', () => {
       const value = { host: 'example.estranky.cz' }
+      const expected = 'https://example.estranky.cz/rss/articles/data.xml'
 
-      expect(estranky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
+      expect(estranky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a section', () => {

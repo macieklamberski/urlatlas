@@ -163,6 +163,7 @@ const getRequiredNames = (template: string): Array<string> => {
 }
 
 const schemePlaceholder = '{scheme}'
+const httpScheme = 'http://'
 
 // Whether a page's values fill every name the feed row needs but its scheme.
 const isFilledByPage = (row: FeedUrlRow, pageNames: Array<string>): boolean => {
@@ -171,14 +172,14 @@ const isFilledByPage = (row: FeedUrlRow, pageNames: Array<string>): boolean => {
   return feedNames.length > 0 && feedNames.every((name) => pageNames.includes(name))
 }
 
-// The feeds a fixed-scheme page's values would build on a `{scheme}` row. A page row that writes
-// its scheme reads no `scheme`, so such a build gives nothing. A build takes the first row of a key
-// the values fill, so only that row's scheme counts.
-const getSchemelessBuilds = (platform: Platform): Array<string> => {
+// The feeds an http page's values would build on a `{scheme}` row. A page row that writes its
+// scheme reads no `scheme`, so such a build takes the https default, which an http-only host does
+// not serve. A build takes the first row of a key the values fill, so only that row's scheme counts.
+const getHttpPageBuilds = (platform: Platform): Array<string> => {
   const keys = [...new Set(platform.feeds.rows.map((row) => row.key))]
 
   return platform.pages.rows.flatMap((page) => {
-    if (page.main.startsWith(schemePlaceholder)) {
+    if (!page.main.startsWith(httpScheme)) {
       return []
     }
 
@@ -205,9 +206,9 @@ const platformCases: Array<PlatformCase> = Object.entries<Platform>(platforms).m
 
 describe('every platform', () => {
   it.each(platformCases)(
-    'should build no {scheme} feed of $name from the values of a page with a fixed scheme',
+    'should build no {scheme} feed of $name from the values of a page that writes http',
     ({ platform }) => {
-      const value = getSchemelessBuilds(platform)
+      const value = getHttpPageBuilds(platform)
       const expected: Array<string> = []
 
       expect(value).toEqual(expected)
