@@ -29,29 +29,17 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { show: 'example-show', domain: 'podomatic.com', scheme: 'http' },
   ],
-  [
-    'https://www.podomatic.com/podcasts/example-show',
-    'podcast',
-    { show: 'example-show', scheme: 'https' },
-  ],
+  ['https://www.podomatic.com/podcasts/example-show', 'podcast', { show: 'example-show' }],
   [
     'https://www.podomatic.com/podcasts/alice@example.org',
     'podcast',
-    { show: 'alice@example.org', scheme: 'https' },
+    { show: 'alice@example.org' },
   ],
-  [
-    'https://www.podomatic.com/podcasts/Example-Show',
-    'podcast',
-    { show: 'Example-Show', scheme: 'https' },
-  ],
+  ['https://www.podomatic.com/podcasts/Example-Show', 'podcast', { show: 'Example-Show' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
-  [
-    'https://www.podomatic.com/Podcasts/example-show',
-    'podcast',
-    { show: 'example-show', scheme: 'https' },
-  ],
+  ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
 ]
 
 const refusedPageValues: Array<string> = [

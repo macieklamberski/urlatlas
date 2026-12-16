@@ -32,7 +32,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://alice.instatus.com/', 'status', { host: 'alice.instatus.com', scheme: 'https' }],
-  ['https://instatus.com/', 'platform', { scheme: 'https' }],
+  ['https://instatus.com/', 'platform', {}],
   [
     'https://example.instatus.com/en-us/history.rss',
     'status',

@@ -64,7 +64,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts',
-    main: '{scheme}://community.livejournal.com/{edgeJournal}/data/rss',
+    main: 'https://community.livejournal.com/{edgeJournal}/data/rss',
     format: 'rss',
     checks: { edgeJournal: edgeNameRegex },
   },
@@ -85,7 +85,7 @@ const feeds = feedRows([
   // are stored. A `{host}` row above claims a feed on the subdomain itself.
   {
     key: 'posts-tag',
-    main: '{scheme}://{journal}.livejournal.com/data/rss?tag={tag}',
+    main: 'https://{journal}.livejournal.com/data/rss?tag={tag}',
     format: 'rss',
     aliases: [
       '{scheme}://users.livejournal.com/{journal}/data/rss?tag={tag}',
@@ -97,7 +97,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts-tag',
-    main: '{scheme}://{journal}.livejournal.com/data/atom?tag={tag}',
+    main: 'https://{journal}.livejournal.com/data/atom?tag={tag}',
     format: 'atom',
     aliases: [
       '{scheme}://users.livejournal.com/{journal}/data/atom?tag={tag}',
@@ -109,7 +109,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts',
-    main: '{scheme}://{journal}.livejournal.com/data/rss',
+    main: 'https://{journal}.livejournal.com/data/rss',
     format: 'rss',
     aliases: [
       '{scheme}://users.livejournal.com/{journal}/data/rss',
@@ -121,7 +121,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts',
-    main: '{scheme}://{journal}.livejournal.com/data/atom',
+    main: 'https://{journal}.livejournal.com/data/atom',
     format: 'atom',
     aliases: [
       '{scheme}://users.livejournal.com/{journal}/data/atom',
@@ -133,7 +133,7 @@ const feeds = feedRows([
   },
   {
     key: 'userpics',
-    main: '{scheme}://{journal}.livejournal.com/data/userpics',
+    main: 'https://{journal}.livejournal.com/data/userpics',
     format: 'atom',
     aliases: [
       '{scheme}://users.livejournal.com/{journal}/data/userpics',
@@ -150,18 +150,18 @@ const feeds = feedRows([
 const pages = urlRows([
   {
     key: 'tag',
-    main: '{scheme}://www.livejournal.com/users/{journal}/tag/{tag}{/tail*}',
+    main: 'https://www.livejournal.com/users/{journal}/tag/{tag}{/tail*}',
     aliases: ['{scheme}://www.livejournal.com/~{journal}/tag/{tag}{/tail*}'],
   },
   {
     key: 'journal',
-    main: '{scheme}://www.livejournal.com/users/{journal}{/tail*}',
+    main: 'https://www.livejournal.com/users/{journal}{/tail*}',
     aliases: ['{scheme}://www.livejournal.com/~{journal}{/tail*}'],
   },
-  { key: 'tag', main: '{scheme}://users.livejournal.com/{journal}/tag/{tag}{/tail*}' },
-  { key: 'journal', main: '{scheme}://users.livejournal.com/{journal}{/tail*}' },
-  { key: 'tag', main: '{scheme}://community.livejournal.com/{journal}/tag/{tag}{/tail*}' },
-  { key: 'journal', main: '{scheme}://community.livejournal.com/{journal}{/tail*}' },
+  { key: 'tag', main: 'https://users.livejournal.com/{journal}/tag/{tag}{/tail*}' },
+  { key: 'journal', main: 'https://users.livejournal.com/{journal}{/tail*}' },
+  { key: 'tag', main: 'https://community.livejournal.com/{journal}/tag/{tag}{/tail*}' },
+  { key: 'journal', main: 'https://community.livejournal.com/{journal}{/tail*}' },
   {
     key: 'tag',
     main: '{scheme}://{host}/tag/{tag}{/tail*}',

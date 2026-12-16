@@ -72,7 +72,7 @@ const pages = urlRows([
     aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai{/tail*}'],
   },
   { key: 'site', main: 'https://r.goope.jp/{site}{/tail*}' },
-  { key: 'platform', main: '{scheme}://goope.jp{/tail*}' },
+  { key: 'platform', main: 'https://goope.jp{/tail*}' },
   // A favicon uploaded to a site loads from cdn.goope.jp.
   { key: 'asset', main: '{scheme}://cdn.goope.jp{/tail*}' },
   { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },

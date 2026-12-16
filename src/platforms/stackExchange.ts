@@ -58,8 +58,8 @@ const feeds = feedRows([
   { key: 'newest', main: '{scheme}://{host}/feeds/week' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'newest', main: '{scheme}://{host}/feeds/month' },
-  { key: 'tagset', main: '{scheme}://stackexchange.com/feeds/tagsets/{tagsetId}/{name}' },
-  { key: 'newest', main: '{scheme}://stackexchange.com/feeds' },
+  { key: 'tagset', main: 'https://stackexchange.com/feeds/tagsets/{tagsetId}/{name}' },
+  { key: 'newest', main: 'https://stackexchange.com/feeds' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'newest', main: '{scheme}://stackexchange.com/feeds/week' },
   // Removal candidate: a feed of one setting the reader picks.
@@ -75,7 +75,7 @@ const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}/users/{userId}{/tail*}' },
   { key: 'collective', main: '{scheme}://{host}/collectives/{collective}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}/' },
-  { key: 'home', main: '{scheme}://stackexchange.com/' },
+  { key: 'home', main: 'https://stackexchange.com/' },
 ])
 
 export const stackExchange = definePlatform({

@@ -41,7 +41,7 @@ const pages = urlRows([
   // answers at its root with a redirect to imaging.jugem.jp, on a custom domain too.
   { key: 'asset', main: '{scheme}://{host}/template/js/cookie.js' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
-  { key: 'portal', main: '{scheme}://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
+  { key: 'portal', main: 'https://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 

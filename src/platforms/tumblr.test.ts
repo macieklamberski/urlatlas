@@ -22,23 +22,19 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const pageCases: Array<PageCase> = [
   ['http://example.tumblr.com/post/123', 'blog', { scheme: 'http', blog: 'example' }],
-  ['https://tumblr.com/example', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://tumblr.com/blog/example', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://tumblr.com/blog/view', 'app', { scheme: 'https' }],
+  ['https://tumblr.com/example', 'blog', { blog: 'example' }],
+  ['https://tumblr.com/blog/example', 'blog', { blog: 'example' }],
+  ['https://tumblr.com/blog/view', 'app', {}],
   ['https://example.tumblr.com/rss', 'blog', { scheme: 'https', blog: 'example' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
-  ['https://www.tumblr.com/example/123/example-post', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://www.tumblr.com/example/tagged', 'blog', { scheme: 'https', blog: 'example' }],
-  [
-    'https://www.tumblr.com/example/Tagged/updates',
-    'tag',
-    { scheme: 'https', blog: 'example', tag: 'updates' },
-  ],
-  ['https://www.tumblr.com/Blog/view/example', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://www.tumblr.com/blog/example/drafts', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://www.tumblr.com/blog/view/', 'app', { scheme: 'https' }],
+  ['https://www.tumblr.com/example/123/example-post', 'blog', { blog: 'example' }],
+  ['https://www.tumblr.com/example/tagged', 'blog', { blog: 'example' }],
+  ['https://www.tumblr.com/example/Tagged/updates', 'tag', { blog: 'example', tag: 'updates' }],
+  ['https://www.tumblr.com/Blog/view/example', 'blog', { blog: 'example' }],
+  ['https://www.tumblr.com/blog/example/drafts', 'blog', { blog: 'example' }],
+  ['https://www.tumblr.com/blog/view/', 'app', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -161,10 +157,11 @@ describe('tumblr', () => {
       expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
-    it('should return undefined for the posts feed without a scheme', () => {
+    it('should build the posts feed over https without a scheme', () => {
       const value = { blog: 'example' }
+      const expected = 'https://example.tumblr.com/rss'
 
-      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a blog', () => {
@@ -183,9 +180,9 @@ describe('tumblr', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'example' } })).toBe(expected)
     })
 
-    it('should keep the scheme of an http blog', () => {
+    it('should build the https feed of an http blog', () => {
       const value = 'http://example.tumblr.com/'
-      const expected = 'http://example.tumblr.com/rss'
+      const expected = 'https://example.tumblr.com/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'example' } })).toBe(expected)
@@ -286,10 +283,11 @@ describe('tumblr', () => {
       expect(getMainFeedUrl(value, [tumblr])).toBe(value)
     })
 
-    it('should keep a posts feed over http, whose scheme the table keeps', () => {
+    it('should rewrite a posts feed over http to https', () => {
       const value = 'http://example.tumblr.com/rss'
+      const expected = 'https://example.tumblr.com/rss'
 
-      expect(getMainFeedUrl(value, [tumblr])).toBe(value)
+      expect(getMainFeedUrl(value, [tumblr])).toBe(expected)
     })
 
     it('should keep a podcast feed already on its main URL', () => {

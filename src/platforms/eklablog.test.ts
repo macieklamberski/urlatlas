@@ -50,8 +50,8 @@ const pageCases: Array<PageCase> = [
   ['http://alice.eklablog.com/', 'blog', { blog: 'alice', domain: 'eklablog.com', scheme: 'http' }],
   ['https://eklablog.com/', 'platform', { host: 'eklablog.com', scheme: 'https' }],
   ['https://www.eklablog.com/', 'platform', { host: 'www.eklablog.com', scheme: 'https' }],
-  ['https://connect.eklablog.com/fr/login', 'connect', { scheme: 'https' }],
-  ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', { scheme: 'https' }],
+  ['https://connect.eklablog.com/fr/login', 'connect', {}],
+  ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', {}],
 ]
 
 const refusedPageValues: Array<string> = [

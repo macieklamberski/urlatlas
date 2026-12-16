@@ -23,10 +23,10 @@ const feeds = feedRows([
 const pages = urlRows([
   {
     key: 'team',
-    main: '{scheme}://www.laget.se/{team}{/tail*}',
+    main: 'https://www.laget.se/{team}{/tail*}',
     aliases: ['{scheme}://laget.se/{team}{/tail*}'],
   },
-  { key: 'platform', main: '{scheme}://laget.se{/tail*}' },
+  { key: 'platform', main: 'https://laget.se{/tail*}' },
   // Both club templates load their stylesheets and scripts from a content host, as
   // g-content.laget.se.
   {

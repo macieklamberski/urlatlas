@@ -83,7 +83,6 @@ const feedMainUrls = [
   'https://alice.livejournal.com/data/rss?tag=music',
   'https://alice.livejournal.com/data/userpics',
   'https://users.livejournal.com/-bob-/data/rss',
-  'http://users.livejournal.com/-bob-/data/rss',
   'https://sbisson.livejournal.com/data/rss',
   'https://community.livejournal.com/--doll--/data/rss',
   'https://community.livejournal.com/alice_/data/atom',
@@ -123,7 +122,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://community.livejournal.com/vintage_ads/data/userpics',
     'https://vintage-ads.livejournal.com/data/userpics',
   ],
-  ['http://community.livejournal.com/ru_lj/data/rss', 'http://ru-lj.livejournal.com/data/rss'],
+  ['http://community.livejournal.com/ru_lj/data/rss', 'https://ru-lj.livejournal.com/data/rss'],
+  ['http://users.livejournal.com/-bob-/data/rss', 'https://users.livejournal.com/-bob-/data/rss'],
   [
     'https://community.livejournal.com/ohnotheydidnt/data/rss',
     'https://ohnotheydidnt.livejournal.com/data/rss',
@@ -137,8 +137,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://users.livejournal.com/sbisson/data/userpics',
     'https://sbisson.livejournal.com/data/userpics',
   ],
-  ['http://users.livejournal.com/ru_lj/data/rss', 'http://ru-lj.livejournal.com/data/rss'],
-  ['http://www.livejournal.com/~bagira/data/rss', 'http://bagira.livejournal.com/data/rss'],
+  ['http://users.livejournal.com/ru_lj/data/rss', 'https://ru-lj.livejournal.com/data/rss'],
+  ['http://www.livejournal.com/~bagira/data/rss', 'https://bagira.livejournal.com/data/rss'],
   [
     'https://www.livejournal.com/users/sbisson/data/rss',
     'https://sbisson.livejournal.com/data/rss',
@@ -155,7 +155,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.livejournal.com/users/vintage_ads/data/rss',
     'https://vintage-ads.livejournal.com/data/rss',
   ],
-  ['http://www.livejournal.com/~_bagira/data/rss', 'http://users.livejournal.com/-bagira/data/rss'],
+  [
+    'http://www.livejournal.com/~_bagira/data/rss',
+    'https://users.livejournal.com/-bagira/data/rss',
+  ],
   ['https://vintage_ads.livejournal.com/data/rss', 'https://vintage-ads.livejournal.com/data/rss'],
 ]
 
@@ -164,7 +167,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://www.livejournal.com/users/alice/', 'journal', { scheme: 'https', journal: 'alice' }],
+  ['https://www.livejournal.com/users/alice/', 'journal', { journal: 'alice' }],
   [
     'https://www.livejournal.com/~alice/12345.html',
     'journal',
@@ -173,29 +176,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.livejournal.com/users/alice/tag/film%20noir',
     'tag',
-    { scheme: 'https', journal: 'alice', tag: 'film noir' },
+    { journal: 'alice', tag: 'film noir' },
   ],
   [
     'https://www.livejournal.com/~alice/tag/film',
     'tag',
     { scheme: 'https', journal: 'alice', tag: 'film' },
   ],
-  ['https://users.livejournal.com/-alice-/', 'journal', { scheme: 'https', journal: '-alice-' }],
-  [
-    'https://users.livejournal.com/-alice-/tag/film',
-    'tag',
-    { scheme: 'https', journal: '-alice-', tag: 'film' },
-  ],
-  [
-    'http://community.livejournal.com/ru_lj/123.html',
-    'journal',
-    { scheme: 'http', journal: 'ru_lj' },
-  ],
-  [
-    'https://community.livejournal.com/ru_lj/tag/news',
-    'tag',
-    { scheme: 'https', journal: 'ru_lj', tag: 'news' },
-  ],
+  ['https://users.livejournal.com/-alice-/', 'journal', { journal: '-alice-' }],
+  ['https://users.livejournal.com/-alice-/tag/film', 'tag', { journal: '-alice-', tag: 'film' }],
+  ['http://community.livejournal.com/ru_lj/123.html', 'journal', { journal: 'ru_lj' }],
+  ['https://community.livejournal.com/ru_lj/tag/news', 'tag', { journal: 'ru_lj', tag: 'news' }],
   ['https://alice.livejournal.com/', 'journal', { scheme: 'https', host: 'alice.livejournal.com' }],
   [
     'https://static.livejournal.com/',
@@ -217,11 +208,7 @@ const pageCases: Array<PageCase> = [
     'tag',
     { scheme: 'https', host: 'alice.livejournal.com', tag: 'film' },
   ],
-  [
-    'https://www.livejournal.com/users/john%20smith/',
-    'journal',
-    { journal: 'john smith', scheme: 'https' },
-  ],
+  ['https://www.livejournal.com/users/john%20smith/', 'journal', { journal: 'john smith' }],
 ]
 
 const refusedPageValues: Array<string> = [

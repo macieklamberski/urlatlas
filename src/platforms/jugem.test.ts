@@ -46,9 +46,9 @@ const pageCases: Array<PageCase> = [
   ['https://alice.jugem.cc', 'blog', { blog: 'alice', domain: 'jugem.cc', scheme: 'https' }],
   ['https://alice.jugem.jp/?cid=3', 'blog', { blog: 'alice', domain: 'jugem.jp', scheme: 'https' }],
   ['https://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
-  ['https://jugem.jp/', 'portal', { scheme: 'https' }],
-  ['http://jugem.jp/theme/12/3456/', 'portal', { scheme: 'http' }],
-  ['https://jugem.jp', 'portal', { scheme: 'https' }],
+  ['https://jugem.jp/', 'portal', {}],
+  ['http://jugem.jp/theme/12/3456/', 'portal', {}],
+  ['https://jugem.jp', 'portal', {}],
   [
     'https://alice.jugem.jp/index.rdf',
     'blog',
@@ -64,8 +64,8 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
-  ['https://www.jugem.jp/', 'portal', { scheme: 'https' }],
-  ['https://www.jugem.jp', 'portal', { scheme: 'https' }],
+  ['https://www.jugem.jp/', 'portal', {}],
+  ['https://www.jugem.jp', 'portal', {}],
 ]
 
 const anyHostPageCases: Array<PageCase> = [

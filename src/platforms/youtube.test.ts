@@ -202,11 +202,7 @@ const pageCases: Array<PageCase> = [
     'handle',
     { scheme: 'https', host: 'm.youtube.com', handle: 'channel', list: 'PL1' },
   ],
-  [
-    'https://youtu.be/dQw4w9WgXcQ?list=PL1',
-    'watch',
-    { scheme: 'https', videoId: 'dQw4w9WgXcQ', list: 'PL1' },
-  ],
+  ['https://youtu.be/dQw4w9WgXcQ?list=PL1', 'watch', { videoId: 'dQw4w9WgXcQ', list: 'PL1' }],
   [
     'https://youtube.com/shorts/abc123?list=PL1',
     'short',
@@ -332,7 +328,7 @@ const edgePageCases: Array<PageCase> = [
     'watch',
     { scheme: 'https', host: 'youtube.com', videoId: 'abc123', list: 'PL1' },
   ],
-  ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
+  ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { videoId: 'dQw4w9WgXcQ' }],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']

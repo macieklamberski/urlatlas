@@ -28,7 +28,7 @@ const feeds = feedRows([
 // The apex and `www` are Instatus's own site.
 const pages = urlRows([
   { key: 'status', main: '{scheme}://{host}{/tail*}' },
-  { key: 'platform', main: '{scheme}://instatus.com{/tail*}' },
+  { key: 'platform', main: 'https://instatus.com{/tail*}' },
 ])
 
 export const instatus = definePlatform({

@@ -122,7 +122,7 @@ const pageCases: Array<PageCase> = [
     'home',
     { scheme: 'https', host: 'music.meta.stackexchange.com' },
   ],
-  ['https://stackexchange.com/', 'home', { scheme: 'https' }],
+  ['https://stackexchange.com/', 'home', {}],
   [
     'https://stackoverflow.com/questions/1',
     'question',
@@ -156,7 +156,7 @@ const edgePageCases: Array<PageCase> = [
     'question',
     { scheme: 'https', host: 'stackoverflow.com', questionId: '123' },
   ],
-  ['https://www.stackexchange.com/', 'home', { scheme: 'https' }],
+  ['https://www.stackexchange.com/', 'home', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -366,10 +366,11 @@ describe('stackExchange', () => {
       expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the newest questions feed without a host', () => {
+    it('should build the network newest questions feed without a host', () => {
       const value = {}
+      const expected = 'https://stackexchange.com/feeds'
 
-      expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBeUndefined()
+      expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the question feed of an id that is not digits', () => {

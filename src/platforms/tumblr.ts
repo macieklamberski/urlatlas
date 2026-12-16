@@ -12,12 +12,12 @@ const checks = { blog: alphanumericOrHyphenRegex }
 // `?format=rss` holds the posts as the theme renders them, `/podcast` the audio posts. Both
 // answer a plain request with a browser check. `/podcast/rss` is a spelling of the podcast.
 const feeds = feedRows([
-  { key: 'tag', main: '{scheme}://{blog}.tumblr.com/tagged/{tag}/rss' },
-  { key: 'posts', main: '{scheme}://{blog}.tumblr.com/rss' },
-  { key: 'theme-posts', main: '{scheme}://{blog}.tumblr.com/?format=rss' },
+  { key: 'tag', main: 'https://{blog}.tumblr.com/tagged/{tag}/rss' },
+  { key: 'posts', main: 'https://{blog}.tumblr.com/rss' },
+  { key: 'theme-posts', main: 'https://{blog}.tumblr.com/?format=rss' },
   {
     key: 'podcast',
-    main: '{scheme}://{blog}.tumblr.com/podcast',
+    main: 'https://{blog}.tumblr.com/podcast',
     aliases: ['{scheme}://{blog}.tumblr.com/podcast/rss'],
   },
 ])
@@ -25,11 +25,11 @@ const feeds = feedRows([
 // www.tumblr.com shows a blog at /{blog}, at the legacy /blog/view/{blog} and in the dashboard at
 // /blog/{blog}, and its tagged posts at /{blog}/tagged/{tag}. A bare /blog/view is the login.
 const pages = urlRows([
-  { key: 'blog', main: '{scheme}://tumblr.com/blog/view/{blog}{/tail*}' },
-  { key: 'app', main: '{scheme}://tumblr.com/blog/view', lenient: { trailingSlash: true } },
-  { key: 'blog', main: '{scheme}://tumblr.com/blog/{blog}{/tail*}' },
-  { key: 'tag', main: '{scheme}://tumblr.com/{blog}/tagged/{tag}{/tail*}' },
-  { key: 'blog', main: '{scheme}://tumblr.com/{blog}{/tail*}' },
+  { key: 'blog', main: 'https://tumblr.com/blog/view/{blog}{/tail*}' },
+  { key: 'app', main: 'https://tumblr.com/blog/view', lenient: { trailingSlash: true } },
+  { key: 'blog', main: 'https://tumblr.com/blog/{blog}{/tail*}' },
+  { key: 'tag', main: 'https://tumblr.com/{blog}/tagged/{tag}{/tail*}' },
+  { key: 'blog', main: 'https://tumblr.com/{blog}{/tail*}' },
   { key: 'tag', main: '{scheme}://{blog}.tumblr.com/tagged/{tag}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.tumblr.com{/tail*}' },
 ])

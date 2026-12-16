@@ -12,13 +12,13 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/archive/rss2.xml'],
   },
   // A directory page names its show by the label of the show's host, which the row above reads.
-  { key: 'show', main: '{scheme}://{show}.podomatic.com/rss2.xml', isBuildOnly: true },
+  { key: 'show', main: 'https://{show}.podomatic.com/rss2.xml', isBuildOnly: true },
 ])
 
 // The directory on the apex lists a show at /podcasts/{show}. The show sits on its own subdomain.
 const pages = urlRows([
   { key: 'podcast', main: '{scheme}://{show}.{domain}{/tail*}' },
-  { key: 'podcast', main: '{scheme}://www.podomatic.com/podcasts/{show}{/tail*}' },
+  { key: 'podcast', main: 'https://www.podomatic.com/podcasts/{show}{/tail*}' },
 ])
 
 export const podomatic = definePlatform({

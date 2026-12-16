@@ -53,7 +53,7 @@ const pageCases: Array<PageCase> = [
   ['https://r.goope.jp/', 'platform', { label: 'r', domain: 'goope.jp', scheme: 'https' }],
   ['https://admin.goope.jp/', 'platform', { label: 'admin', domain: 'goope.jp', scheme: 'https' }],
   ['https://r.goope.jp/example', 'site', { site: 'example' }],
-  ['https://goope.jp/', 'platform', { scheme: 'https' }],
+  ['https://goope.jp/', 'platform', {}],
   ['https://r.goope.jp/example/shokokai/', 'association', { site: 'example' }],
   [
     'https://r.goope.jp/example/t_123456/shokokai/',
