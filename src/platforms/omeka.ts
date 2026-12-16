@@ -139,15 +139,19 @@ const isFilteredBrowse = (url: string): boolean => {
 }
 
 // A filtered items build names a tag or a query that filters. Without either it would write the
-// items feed under the filtered key, so it gets no values and builds nothing.
-const getFilteredValues = (values: UrlValues, key: string): UrlValues => {
+// items feed under the filtered key, so it builds nothing.
+const getFilteredValues = (values: UrlValues, key: string): UrlValues | undefined => {
   if (key !== 'filtered-items' || values.tag) {
     return values
   }
 
   const query = isObject(values.query) ? Object.keys(values.query) : []
 
-  return isFilteringQuery(query) ? values : {}
+  if (!isFilteringQuery(query)) {
+    return
+  }
+
+  return values
 }
 
 const formReservedRegex = /[!'()*~]/g

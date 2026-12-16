@@ -6,7 +6,7 @@ import { defineTable } from '../utils/tables.js'
 const files = urlRows([
   {
     key: 'branch',
-    main: 'https://{host}{/project*}/-/raw/{branch}{/file*}',
+    main: '{scheme}://{host}{/project*}/-/raw/{branch}{/file*}',
     aliases: [
       '{scheme}://{host}{/project*}/-/raw/{branch}{/file*}',
       '{scheme}://{host}{/project*}/-/blob/{branch}{/file*}',

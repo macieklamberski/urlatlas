@@ -11,7 +11,7 @@ const checks = { owner: dotlessRegex }
 const files = urlRows([
   {
     key: 'repo',
-    main: 'https://raw.githubusercontent.com/{owner}/{repo}/{branch}{/path*}',
+    main: '{scheme}://raw.githubusercontent.com/{owner}/{repo}/{branch}{/path*}',
     aliases: [
       '{scheme}://raw.githubusercontent.com/{owner}/{repo}/{branch}{/path*}',
       '{scheme}://github.com/{owner}/{repo}/blob/{branch}{/path*}',

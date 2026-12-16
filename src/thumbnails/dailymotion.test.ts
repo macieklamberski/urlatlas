@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { dailymotion } from './dailymotion.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://www.dailymotion.com/thumbnail/video/x7tgad0', 'video', { id: 'x7tgad0' }],
+  [
+    'https://www.dailymotion.com/thumbnail/video/x7tgad0',
+    'video',
+    { scheme: 'https', id: 'x7tgad0' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = [

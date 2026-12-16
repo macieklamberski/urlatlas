@@ -7,12 +7,17 @@ const fileCases: Array<FileCase> = [
   [
     'https://www.dropbox.com/s/3ft7zsw1q68k6vd/Frankie.jpg?raw=1',
     'file',
-    { token: '3ft7zsw1q68k6vd', name: 'Frankie.jpg' },
+    { scheme: 'https', token: '3ft7zsw1q68k6vd', name: 'Frankie.jpg' },
   ],
   [
     'https://www.dropbox.com/scl/fi/1sex8iivn7lskhc2hrx6r/20260109.jpg?rlkey=5l6jljdv58d1wk5cm9zq6qp42&raw=1',
     'file',
-    { token: '1sex8iivn7lskhc2hrx6r', name: '20260109.jpg', rlkey: '5l6jljdv58d1wk5cm9zq6qp42' },
+    {
+      scheme: 'https',
+      token: '1sex8iivn7lskhc2hrx6r',
+      name: '20260109.jpg',
+      rlkey: '5l6jljdv58d1wk5cm9zq6qp42',
+    },
   ],
   [
     'https://dl.dropboxusercontent.com/s/3ft7zsw1q68k6vd/Frankie.jpg',

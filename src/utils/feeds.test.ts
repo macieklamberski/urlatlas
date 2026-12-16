@@ -346,6 +346,25 @@ describe('defineFeedUrls', () => {
       expect(value).toBe(expected)
     })
 
+    it('should write https on a {scheme} row built from values with no scheme', () => {
+      const value = feeds.getFeedUrl('site-feed', { values: { host: 'example.com' } })
+      const expected = 'https://example.com/feed'
+
+      expect(value).toBe(expected)
+    })
+
+    it('should write the scheme the table sets as its default', () => {
+      const httpFeeds = defineFeedUrls(
+        'example',
+        [{ key: 'site-feed', main: '{scheme}://{host}/feed' }],
+        { defaults: { scheme: 'http' } },
+      )
+      const value = httpFeeds.getFeedUrl('site-feed', { values: { host: 'example.com' } })
+      const expected = 'http://example.com/feed'
+
+      expect(value).toBe(expected)
+    })
+
     it('should build the first template of a key whose placeholders the values fill', () => {
       const value = feeds.getFeedUrl('channel', { values: { subdomain: 'alice' } })
       const expected = 'https://alice.example.org/feed'
@@ -2333,6 +2352,27 @@ describe('withFeedBuildHooks', () => {
     const value = { scheme: 'https' }
 
     expect(hooked.getFeedUrl('tag', { values: value })).toBeUndefined()
+  })
+
+  it('should build nothing on the table of a site when the hook gives no values', () => {
+    const refusing = withFeedBuildHooks(table, { values: () => undefined })
+    const siteFeeds = refusing.forSite('https://alice.example.net/about')
+
+    expect(siteFeeds?.getFeedUrl('posts')).toBeUndefined()
+  })
+
+  it('should return no entry on the table of a site when the hook gives no values', () => {
+    const refusing = withFeedBuildHooks(table, { values: () => undefined })
+    const siteFeeds = refusing.forSite('https://alice.example.net/about')
+
+    expect(siteFeeds?.getFeedEntry('posts')).toBeUndefined()
+  })
+
+  it('should return no spellings on the table of a site when the hook gives no values', () => {
+    const refusing = withFeedBuildHooks(table, { values: () => undefined })
+    const siteFeeds = refusing.forSite('https://alice.example.net/about')
+
+    expect(siteFeeds?.getFeedSpellings('posts')).toBeUndefined()
   })
 
   it('should build from the raw values the hook gives', () => {

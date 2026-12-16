@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { anyflip } from './anyflip.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://online.anyflip.com/zruyy/qaan/files/shot.jpg', 'book', { user: 'zruyy', book: 'qaan' }],
+  [
+    'https://online.anyflip.com/zruyy/qaan/files/shot.jpg',
+    'book',
+    { scheme: 'https', user: 'zruyy', book: 'qaan' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://online.anyflip.com/zruyy/qaan/index.html']

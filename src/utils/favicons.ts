@@ -1,4 +1,4 @@
-import { defineTable, type UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type {
   AnyFaviconUrlTable,
   FaviconBuildOptions,
@@ -9,6 +9,7 @@ import type {
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
+import { defineTable } from './tables.js'
 
 type FaviconPage<Key extends FaviconKey> = Pick<
   FaviconUrlTable<Key>,

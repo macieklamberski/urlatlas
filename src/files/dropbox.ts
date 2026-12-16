@@ -14,12 +14,12 @@ const checks = { token: alphanumericRegex, rlkey: alphanumericRegex }
 const files = urlRows([
   {
     key: 'file',
-    main: 'https://www.dropbox.com/scl/fi/{token}/{name}?rlkey={rlkey}&raw=1',
+    main: '{scheme}://www.dropbox.com/scl/fi/{token}/{name}?rlkey={rlkey}&raw=1',
     aliases: ['{scheme}://{host}/scl/fi/{token}/{name}?rlkey={rlkey}'],
   },
   {
     key: 'file',
-    main: 'https://www.dropbox.com/s/{token}/{name}?raw=1',
+    main: '{scheme}://www.dropbox.com/s/{token}/{name}?raw=1',
     aliases: ['{scheme}://{host}/s/{token}/{name}'],
   },
 ])

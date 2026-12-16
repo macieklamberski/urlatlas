@@ -8,7 +8,7 @@ const checks = { id: wordRegex }
 const videos = urlRows([
   {
     key: 'image',
-    main: 'https://i.imgur.com/{id}.mp4',
+    main: '{scheme}://i.imgur.com/{id}.mp4',
     aliases: ['{scheme}://i.imgur.com/{id}.gifv'],
   },
 ])
