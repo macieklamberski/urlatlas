@@ -20,6 +20,19 @@ describe('defineIconUrls', () => {
     expect(table.buildUrl('user', value)).toBe(expected)
   })
 
+  it('should write https on a {scheme} row built from values with no scheme', () => {
+    const value = {
+      host: 'social.example.org',
+      username: 'alice',
+    }
+    const expected = 'https://social.example.org/avatars/alice.png'
+    const table = defineIconUrls(
+      iconRows([{ key: 'user', main: '{scheme}://{host}/avatars/{username}.png' }]),
+    )
+
+    expect(table.buildUrl('user', value)).toBe(expected)
+  })
+
   it('should build no placeholder for an entity without values', () => {
     const table = defineIconUrls(icons)
 
