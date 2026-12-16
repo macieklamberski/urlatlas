@@ -416,6 +416,14 @@ describe('insanejournal', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the posts feed from a journal page that writes its own scheme', () => {
+      const value = 'https://www.insanejournal.com/users/stark/'
+      const expected = 'https://stark.insanejournal.com/data/rss'
+      const page = insanejournal.pages.readUrl(value)
+
+      expect(insanejournal.feeds.getFeedUrl('posts', { values: page?.values })).toBe(expected)
+    })
+
     it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
       expect(insanejournal.feeds.getFeedUrl(key, { values: value, format })).toBe(expected)
     })

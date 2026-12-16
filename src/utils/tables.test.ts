@@ -20,4 +20,33 @@ describe('defineTable', () => {
 
     expect(table.readUrl(value)).toBeUndefined()
   })
+
+  it('should write https on a {scheme} row built from values with no scheme', () => {
+    const table = defineTable([{ key: 'site', main: '{scheme}://{host}/about' }])
+    const value = { host: 'example.org' }
+    const expected = 'https://example.org/about'
+
+    expect(table.buildUrl('site', value)).toBe(expected)
+  })
+
+  it('should write the scheme the table sets as its default', () => {
+    const table = defineTable([{ key: 'site', main: '{scheme}://{host}/about' }], {
+      defaults: { scheme: 'http' },
+    })
+    const value = { host: 'example.org' }
+    const expected = 'http://example.org/about'
+
+    expect(table.buildUrl('site', value)).toBe(expected)
+  })
+
+  it('should write the scheme a value gives over the default', () => {
+    const table = defineTable([{ key: 'site', main: '{scheme}://{host}/about' }])
+    const value = {
+      scheme: 'http',
+      host: 'example.org',
+    }
+    const expected = 'http://example.org/about'
+
+    expect(table.buildUrl('site', value)).toBe(expected)
+  })
 })
