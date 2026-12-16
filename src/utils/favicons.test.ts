@@ -93,6 +93,21 @@ describe('defineFaviconUrls', () => {
       expect(favicons.getFaviconUrl('api', value)).toBe(expected)
     })
 
+    it('should write the scheme the table sets as its default', () => {
+      const httpFavicons = defineFaviconUrls(
+        'example',
+        faviconRows([{ key: 'icon', main: '{scheme}://{host}/avatars/{username}.png' }]),
+        { defaults: { scheme: 'http' } },
+      )
+      const value = {
+        host: 'social.example.org',
+        username: 'alice',
+      }
+      const expected = 'http://social.example.org/avatars/alice.png'
+
+      expect(httpFavicons.getFaviconUrl('icon', { values: value })).toBe(expected)
+    })
+
     it('should return undefined when no row takes the values', () => {
       const value = { channel: 'news' }
 

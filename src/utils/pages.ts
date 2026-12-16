@@ -47,7 +47,7 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
 ): UrlTable<Row['key'], Row> => {
   const table = defineTable<Row>(rows, {
     ...options,
-    defaults: { scheme: 'https' },
+    defaults: { scheme: 'https', ...options.defaults },
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
     isFallThrough: true,
   })

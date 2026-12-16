@@ -346,6 +346,25 @@ describe('defineFeedUrls', () => {
       expect(value).toBe(expected)
     })
 
+    it('should write https on a {scheme} row built from values with no scheme', () => {
+      const value = feeds.getFeedUrl('site-feed', { values: { host: 'example.com' } })
+      const expected = 'https://example.com/feed'
+
+      expect(value).toBe(expected)
+    })
+
+    it('should write the scheme the table sets as its default', () => {
+      const httpFeeds = defineFeedUrls(
+        'example',
+        [{ key: 'site-feed', main: '{scheme}://{host}/feed' }],
+        { defaults: { scheme: 'http' } },
+      )
+      const value = httpFeeds.getFeedUrl('site-feed', { values: { host: 'example.com' } })
+      const expected = 'http://example.com/feed'
+
+      expect(value).toBe(expected)
+    })
+
     it('should build the first template of a key whose placeholders the values fill', () => {
       const value = feeds.getFeedUrl('channel', { values: { subdomain: 'alice' } })
       const expected = 'https://alice.example.org/feed'
