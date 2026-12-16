@@ -12,7 +12,7 @@ const isPosterScene = (sceneId: string): boolean => {
 const thumbnails = urlRows([
   {
     key: 'scene',
-    main: 'https://cdn.thinglink.me/api/image/{sceneId}/1024/10/scaletowidth',
+    main: '{scheme}://cdn.thinglink.me/api/image/{sceneId}/1024/10/scaletowidth',
     checks: { sceneId: isPosterScene },
   },
 ])

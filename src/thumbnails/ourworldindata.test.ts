@@ -4,7 +4,11 @@ import { expectRead } from '../platforms/cases.js'
 import { ourworldindata } from './ourworldindata.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://ourworldindata.org/grapher/co2-by-source.png', 'chart', { slug: 'co2-by-source' }],
+  [
+    'https://ourworldindata.org/grapher/co2-by-source.png',
+    'chart',
+    { scheme: 'https', slug: 'co2-by-source' },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = [

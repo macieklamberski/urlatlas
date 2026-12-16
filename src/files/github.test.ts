@@ -8,6 +8,7 @@ const fileCases: Array<FileCase> = [
     'https://raw.githubusercontent.com/alien70/InterntOfThings/master/images/0915_SiLabs_Table2.gif',
     'repo',
     {
+      scheme: 'https',
       owner: 'alien70',
       repo: 'InterntOfThings',
       branch: 'master',

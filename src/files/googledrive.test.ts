@@ -7,7 +7,7 @@ const fileCases: Array<FileCase> = [
   [
     'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
     'file',
-    { id: '0B7EVK8r0v71pZjFTYXZWM3FlRnM' },
+    { scheme: 'https', id: '0B7EVK8r0v71pZjFTYXZWM3FlRnM' },
   ],
   [
     'https://drive.google.com/uc?export=download&id=1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f',
@@ -28,7 +28,7 @@ const fileMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'http://drive.google.com/file/d/1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f/view?usp=drive_link',
-    'https://drive.usercontent.google.com/download?id=1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f&export=download&confirm=t',
+    'http://drive.usercontent.google.com/download?id=1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f&export=download&confirm=t',
   ],
   [
     'https://docs.google.com/file/d/0ByrtauTmPYKtR3dPN0lxY2hwdFE/preview',

@@ -7,12 +7,13 @@ const videoCases: Array<VideoCase> = [
   [
     'https://www.flickr.com/photos/54847721@N00/4364741366/play/360p/c510f33749/',
     'photo',
-    { userId: '54847721@N00', photoId: '4364741366', secret: 'c510f33749' },
+    { scheme: 'https', userId: '54847721@N00', photoId: '4364741366', secret: 'c510f33749' },
   ],
   [
     'https://www.flickr.com/photos/stevenwatsonbuehler/55697417712/play/720p/bea450da69/',
     'photo',
     {
+      scheme: 'https',
       userId: 'stevenwatsonbuehler',
       photoId: '55697417712',
       quality: '720p',

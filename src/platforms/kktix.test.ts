@@ -124,10 +124,11 @@ describe('kktix', () => {
       expect(kktix.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the events feed without a scheme', () => {
+    it('should build the events feed over https without a scheme', () => {
       const value = { host: 'example.kktix.cc' }
+      const expected = 'https://example.kktix.cc/events.atom'
 
-      expect(kktix.feeds.getFeedUrl('events', { values: value })).toBeUndefined()
+      expect(kktix.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
   })
 

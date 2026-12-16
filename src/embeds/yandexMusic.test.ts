@@ -216,12 +216,18 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const profileCases: Array<[string, Record<string, string>]> = [
-  ['https://music.yandex.ru/artist/292912', { host: 'music.yandex.ru', artist: '292912' }],
-  ['https://music.yandex.ru/artist/292912/', { host: 'music.yandex.ru', artist: '292912' }],
-  ['https://music.yandex.kg/artist/292912', { host: 'music.yandex.kg', artist: '292912' }],
-  ['https://music.yandex.ru/artist/292912/tracks', { host: 'music.yandex.ru', artist: '292912' }],
+  ['https://music.yandex.ru/artist/292912', { artist: '292912' }],
+  ['https://music.yandex.ru/artist/292912/', { artist: '292912' }],
+  [
+    'https://music.yandex.kg/artist/292912',
+    { scheme: 'https', host: 'music.yandex.kg', artist: '292912' },
+  ],
+  ['https://music.yandex.ru/artist/292912/tracks', { artist: '292912' }],
   // Constructed: no real host has a two-label ending, so this pins the any-ending read.
-  ['https://music.yandex.com.tr/artist/292912', { host: 'music.yandex.com.tr', artist: '292912' }],
+  [
+    'https://music.yandex.com.tr/artist/292912',
+    { scheme: 'https', host: 'music.yandex.com.tr', artist: '292912' },
+  ],
 ]
 
 const refusedProfileValues: Array<string> = [

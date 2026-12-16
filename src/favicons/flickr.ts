@@ -1,5 +1,4 @@
-import { hosts } from '../icons/flickr.js'
-import { isFlickrNsid } from '../platforms/flickr.js'
+import { imageHosts, isFlickrNsid } from '../platforms/flickr.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
 
@@ -22,4 +21,4 @@ const favicons = faviconRows([
 ])
 
 /** @deprecated Use the `flickr` table of `urlatlas/icons`. */
-export const flickr = defineFaviconUrls('flickr', favicons, { hosts, checks })
+export const flickr = defineFaviconUrls('flickr', favicons, { hosts: imageHosts, checks })

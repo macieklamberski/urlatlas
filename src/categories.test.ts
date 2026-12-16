@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { defineTable, type UrlRow, type UrlValues } from 'urlmason'
+import type { UrlRow, UrlValues } from 'urlmason'
 import * as audios from './audios.js'
 import * as embeds from './embeds.js'
 import * as files from './files.js'
@@ -7,6 +7,7 @@ import * as icons from './icons.js'
 import * as images from './images.js'
 import * as platforms from './platforms.js'
 import * as thumbnails from './thumbnails.js'
+import { defineTable } from './utils/tables.js'
 import * as videos from './videos.js'
 
 type RowTable = {
@@ -92,7 +93,10 @@ describe('categories', () => {
         const embedRows = (embedTable?.rows ?? []).filter((embedRow) => embedRow.key === key)
         const readOnly = readOnlyNames[label] ?? []
         const strayRows = table.rows.filter((row) => {
-          const names = getPlaceholderNames(row.main).filter((name) => !readOnly.includes(name))
+          // A row's scheme comes from the table's default, so no embed row has to give it.
+          const names = getPlaceholderNames(row.main).filter((name) => {
+            return name !== 'scheme' && !readOnly.includes(name)
+          })
 
           return (
             row.key === key &&

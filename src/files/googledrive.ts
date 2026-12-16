@@ -13,7 +13,7 @@ const hosts = {
 const files = urlRows([
   {
     key: 'file',
-    main: 'https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t{&resourcekey}',
+    main: '{scheme}://drive.usercontent.google.com/download?id={id}&export=download&confirm=t{&resourcekey}',
     aliases: [
       '{scheme}://{host}/download?id={id}{&resourcekey}',
       '{scheme}://{host}/uc?id={id}{&resourcekey}',

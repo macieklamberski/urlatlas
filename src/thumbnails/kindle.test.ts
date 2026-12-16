@@ -7,7 +7,7 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://m.media-amazon.com/images/P/B08DGQCKF3.01._SCLZZZZZZZ_.jpg',
     'book',
-    { asin: 'B08DGQCKF3' },
+    { scheme: 'https', asin: 'B08DGQCKF3' },
   ],
 ]
 

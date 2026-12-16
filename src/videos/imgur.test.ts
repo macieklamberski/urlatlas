@@ -4,7 +4,7 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { imgur } from './imgur.js'
 
 const videoCases: Array<VideoCase> = [
-  ['https://i.imgur.com/iUq9luK.mp4', 'image', { id: 'iUq9luK' }],
+  ['https://i.imgur.com/iUq9luK.mp4', 'image', { scheme: 'https', id: 'iUq9luK' }],
   ['https://i.imgur.com/iUq9luK.gifv', 'image', { scheme: 'https', id: 'iUq9luK' }],
 ]
 

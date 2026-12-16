@@ -11,7 +11,7 @@ const checks = { postId: digitsRegex, slug: dotlessRegex }
 const audios = urlRows([
   {
     key: 'post',
-    main: 'https://audioboom.com/posts/{postId}.mp3',
+    main: '{scheme}://audioboom.com/posts/{postId}.mp3',
     aliases: [
       '{scheme}://{host}/posts/{postId}.mp3',
       '{scheme}://{host}/posts/{postId}-{slug}.mp3',

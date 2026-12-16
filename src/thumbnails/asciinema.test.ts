@@ -4,7 +4,7 @@ import { expectRead } from '../platforms/cases.js'
 import { asciinema } from './asciinema.js'
 
 const thumbnailCases: Array<ThumbnailCase> = [
-  ['https://asciinema.org/a/14.svg', 'recording', { id: '14' }],
+  ['https://asciinema.org/a/14.svg', 'recording', { scheme: 'https', id: '14' }],
 ]
 
 const refusedThumbnailValues: Array<string> = ['https://asciinema.org/a/14/iframe']

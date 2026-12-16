@@ -6,7 +6,7 @@ import { defineTable } from '../utils/tables.js'
 const audios = urlRows([
   {
     key: 'episode',
-    main: 'https://traffic.megaphone.fm/{episodeId}.mp3',
+    main: '{scheme}://traffic.megaphone.fm/{episodeId}.mp3',
   },
 ])
 

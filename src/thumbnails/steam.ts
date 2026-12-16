@@ -5,7 +5,7 @@ import { digitsRegex } from '../utils/urls.js'
 const thumbnails = urlRows([
   {
     key: 'app',
-    main: 'https://cdn.akamai.steamstatic.com/steam/apps/{appId}/header.jpg',
+    main: '{scheme}://cdn.akamai.steamstatic.com/steam/apps/{appId}/header.jpg',
     checks: { appId: digitsRegex },
   },
 ])
