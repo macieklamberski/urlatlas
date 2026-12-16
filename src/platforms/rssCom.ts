@@ -1,25 +1,9 @@
-import { isLocale } from 'trousse'
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { rssCom as feeds } from '../feeds/rssCom.js'
+import { hosts, rssCom as pages } from '../pages/rssCom.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['rss.com', 'www.rss.com'] }
-
-const feeds = feedRows([{ key: 'podcast', main: 'https://media.rss.com/{show}/feed.xml' }])
-
-// A page also sits under a locale, as /es/podcasts/ and /it/podcasts/.
-const pages = urlRows([
-  { key: 'podcast', main: 'https://rss.com/podcasts/{show}{/tail*}' },
-  {
-    key: 'podcast',
-    main: 'https://rss.com/{locale}/podcasts/{show}{/tail*}',
-    checks: { locale: isLocale },
-  },
-])
 
 export const rssCom = definePlatform({
   hosts,
-  feeds: defineFeedUrls('rss-com', feeds),
-  pages: definePageUrls(pages, { lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

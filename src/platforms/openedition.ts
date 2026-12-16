@@ -1,65 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { openedition as feeds } from '../feeds/openedition.js'
+import { hosts, openedition as pages } from '../pages/openedition.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['journals.openedition.org'] }
-
-// A journal name carries no dot, so a dotted segment such as feed.php is a file of the site.
-const checks = { journal: dotlessRegex }
-
-// Each feed also answers at `backend.html` and at the journal home with `page=backend`. The
-// documents feed narrows to one entity, such as an issue, by `identity`, and to one index entry
-// by `idcontainer`. The page URL does not say which kind of entity it shows, and an article id
-// gives an empty feed, so those two are claimed and never built.
-const feeds = feedRows([
-  {
-    key: 'entity',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&identity={entity}',
-    aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&identity={entity}',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&identity={entity}',
-    ],
-  },
-  {
-    key: 'index-entry',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&idcontainer={entry}',
-    aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&idcontainer={entry}',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&idcontainer={entry}',
-    ],
-  },
-  {
-    key: 'documents',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments',
-    aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments',
-    ],
-  },
-  {
-    key: 'issues',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssnumeros',
-    aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssnumeros',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssnumeros',
-    ],
-  },
-  {
-    key: 'reviews',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&type=review',
-    aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&type=review',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&type=review',
-    ],
-  },
-])
-
-const pages = urlRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/tail*}' }])
 
 export const openedition = definePlatform({
   hosts,
-  feeds: defineFeedUrls('openedition', feeds, { checks, lenient: { hostWww: false } }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { hostWww: false } }),
+  feeds,
+  pages,
 })

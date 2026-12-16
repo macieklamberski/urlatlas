@@ -1,46 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { seesaa as feeds } from '../feeds/seesaa.js'
+import { hosts, seesaa as pages } from '../pages/seesaa.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { getBrandDomainCheck } from '../utils/urls.js'
-
-const hosts = {
-  tenant: [getBrandDomainCheck('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
-}
-
-// The certificate the blogs share leaves out stablo.jp, so its blogs serve feeds over http.
-const stabloHostRegex = /^[^.]+\.stablo\.jp$/i
-
-const feeds = feedRows([
-  {
-    key: 'posts',
-    main: 'http://{host}/index20.rdf',
-    format: 'rss',
-    checks: { host: stabloHostRegex },
-  },
-  { key: 'posts', main: 'https://{host}/index20.rdf', format: 'rss' },
-  {
-    key: 'posts',
-    main: 'http://{host}/index.rdf',
-    format: 'rdf',
-    checks: { host: stabloHostRegex },
-  },
-  { key: 'posts', main: 'https://{host}/index.rdf', format: 'rdf' },
-  // The podcast feed, RSS 2.0 despite its `.rdf` name. A blog that never set one up mostly
-  // answers 404, which discovery drops.
-  {
-    key: 'podcast',
-    main: 'http://{host}/index_custom.rdf',
-    format: 'rss',
-    checks: { host: stabloHostRegex },
-  },
-  { key: 'podcast', main: 'https://{host}/index_custom.rdf', format: 'rss' },
-])
-
-const pages = urlRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
 export const seesaa = definePlatform({
   hosts,
-  feeds: defineFeedUrls('seesaa', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds,
+  pages,
 })

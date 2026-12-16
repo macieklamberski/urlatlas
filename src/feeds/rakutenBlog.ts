@@ -1,0 +1,15 @@
+import { checks } from '../pages/rakutenBlog.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows } from '../utils/rows.js'
+
+// A blog page links its feed under `/rss/`, and the feed host serves the same feed at the blog's
+// root too, so the table reads both paths.
+const feeds = feedRows([
+  {
+    key: 'posts',
+    main: 'https://api.plaza.rakuten.ne.jp/{username}/rss/',
+    aliases: ['https://api.plaza.rakuten.ne.jp/{username}/'],
+  },
+])
+
+export const rakutenBlog = defineFeedUrls('rakuten-blog', feeds, { checks })

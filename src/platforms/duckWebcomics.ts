@@ -1,26 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { duckWebcomics as feeds } from '../feeds/duckWebcomics.js'
+import { hosts, duckWebcomics as pages } from '../pages/duckWebcomics.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { wordRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['theduckwebcomics.com', 'www.theduckwebcomics.com'] }
-
-// A comic name is letters, digits and underscores, so favicon.ico is no comic.
-const checks = { comic: wordRegex }
-
-// The site answers a comic in any case, as `/Mangaijin/rss/` and `/mangaijin/rss/`, with the same
-// entries.
-const feeds = feedRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }])
-
-const pages = urlRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}' }])
 
 export const duckWebcomics = definePlatform({
   hosts,
-  feeds: defineFeedUrls('duck-webcomics', feeds, {
-    hosts,
-    lenient: { valueCase: ['comic'], trailingSlash: true },
-    checks,
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds,
+  pages,
 })

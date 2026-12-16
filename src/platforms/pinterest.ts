@@ -1,61 +1,9 @@
-import { isHostOf } from 'trousse'
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { pinterest as feeds } from '../feeds/pinterest.js'
+import { hosts, pinterest as pages } from '../pages/pinterest.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { dotlessRegex, getRegionHostCheck } from '../utils/urls.js'
-
-const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenant: ['pinterest.com'] }
-
-// A country site such as pinterest.co.uk redirects to its label on pinterest.com, uk.pinterest.com,
-// which serves the same profiles and boards.
-const countryHostCheck = getRegionHostCheck('pinterest.com')
-
-const isPinterestHost = (host: string): boolean => {
-  return isHostOf(`https://${host}`, hosts.exact) || countryHostCheck(host)
-}
-
-const checks = { host: isPinterestHost }
-
-const feeds = feedRows([
-  // Before the board rows, so a pins feed never reads as a board named feed.
-  {
-    key: 'pins',
-    main: 'https://www.pinterest.com/{username}/feed.rss',
-    aliases: ['{scheme}://{host}/{username}/feed.rss'],
-  },
-  {
-    key: 'board',
-    main: 'https://www.pinterest.com/{username}/{board}.rss',
-    aliases: ['{scheme}://{host}/{username}/{board}.rss'],
-  },
-])
-
-// A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const pages = urlRows([
-  // A profile's tabs are fixed routes, not boards, and build to the profile itself.
-  {
-    key: 'user',
-    main: '{scheme}://{host}/{username}',
-    aliases: [
-      '{scheme}://{host}/{username}/_saved{/tail*}',
-      '{scheme}://{host}/{username}/_created{/tail*}',
-      '{scheme}://{host}/{username}/pins{/tail*}',
-      '{scheme}://{host}/{username}/boards{/tail*}',
-      '{scheme}://{host}/{username}/followers{/tail*}',
-      '{scheme}://{host}/{username}/following{/tail*}',
-    ],
-    checks: { username: dotlessRegex },
-  },
-  {
-    key: 'board',
-    main: '{scheme}://{host}/{username}/{board}{/tail*}',
-    checks: { username: dotlessRegex },
-  },
-])
 
 export const pinterest = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pinterest', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
+  feeds,
+  pages,
 })

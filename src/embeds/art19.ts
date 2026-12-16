@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/art19.js'
+import { hosts } from '../pages/art19.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

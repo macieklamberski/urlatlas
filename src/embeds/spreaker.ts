@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/spreaker.js'
+import { hosts } from '../pages/spreaker.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'

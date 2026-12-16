@@ -1,0 +1,15 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+
+export const hosts = { tenant: ['fireside.fm'] }
+
+// A tag page has a feed of the episodes with that tag.
+const pages = urlRows([
+  { key: 'podcast', main: '{scheme}://{slug}.{domain}/tags/{tag}' },
+  { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}' },
+])
+
+export const fireside = definePageUrls(pages, {
+  hosts,
+  lenient: { trailingSlash: true, textCase: true },
+})

@@ -1,53 +1,8 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { ojs as feeds } from '../feeds/ojs.js'
+import { ojs as pages } from '../pages/ojs.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-// OJS is self-hosted and known only by its page marker, so nothing in a feed URL names it and the
-// table only builds, under the journal folder the page names.
-const feeds = feedRows([
-  {
-    key: 'articles',
-    main: '{scheme}://{host}{/base*}/gateway/plugin/WebFeedGatewayPlugin/atom',
-    format: 'atom',
-  },
-  {
-    key: 'articles',
-    main: '{scheme}://{host}{/base*}/gateway/plugin/WebFeedGatewayPlugin/rss',
-    format: 'rdf',
-  },
-  {
-    key: 'articles',
-    main: '{scheme}://{host}{/base*}/gateway/plugin/WebFeedGatewayPlugin/rss2',
-    format: 'rss',
-  },
-  {
-    key: 'announcements',
-    main: '{scheme}://{host}{/base*}/gateway/plugin/AnnouncementFeedGatewayPlugin/atom',
-    format: 'atom',
-  },
-  {
-    key: 'announcements',
-    main: '{scheme}://{host}{/base*}/gateway/plugin/AnnouncementFeedGatewayPlugin/rss',
-    format: 'rdf',
-  },
-  {
-    key: 'announcements',
-    main: '{scheme}://{host}{/base*}/gateway/plugin/AnnouncementFeedGatewayPlugin/rss2',
-    format: 'rss',
-  },
-])
-
-// OJS loads its theme stylesheets through the component router under the journal's folder.
-const pages = urlRows([
-  {
-    key: 'component',
-    // biome-ignore lint/suspicious/noTemplateCurlyInString: The `$` is OJS's path text before the tail.
-    main: '{scheme}://{host}{/base*}/$$$call$$${/tail*}',
-  },
-])
 
 export const ojs = definePlatform({
-  feeds: defineFeedUrls('ojs', feeds),
-  pages: definePageUrls(pages, { lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

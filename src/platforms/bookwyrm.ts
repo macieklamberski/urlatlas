@@ -1,41 +1,8 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { bookwyrm as feeds } from '../feeds/bookwyrm.js'
+import { bookwyrm as pages } from '../pages/bookwyrm.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-// An instance runs on its own domain and is known only by its marker, so its feeds are built here
-// but not claimed.
-const feeds = feedRows([
-  // A shelf is also served under `shelf`, with the same items, and the feed links its page under
-  // `books`.
-  {
-    key: 'shelf',
-    main: '{scheme}://{host}{/base*}/user/{username}/books/{shelf}/rss',
-    aliases: ['{scheme}://{host}{/base*}/user/{username}/shelf/{shelf}/rss'],
-  },
-  { key: 'activity', main: '{scheme}://{host}{/base*}/user/{username}/rss' },
-  { key: 'reviews', main: '{scheme}://{host}{/base*}/user/{username}/rss-reviews' },
-  { key: 'quotes', main: '{scheme}://{host}{/base*}/user/{username}/rss-quotes' },
-  { key: 'comments', main: '{scheme}://{host}{/base*}/user/{username}/rss-comments' },
-])
-
-// The profile root always carries the user's avatar, while a shelf page does not. Every other
-// page under a user reads as that user.
-const pages = urlRows([
-  {
-    key: 'profile',
-    main: '{scheme}://{host}{/base*}/user/{username}',
-    lenient: { trailingSlash: true },
-  },
-  {
-    key: 'shelf',
-    main: '{scheme}://{host}{/base*}/user/{username}/books/{shelf}{/tail*}',
-    aliases: ['{scheme}://{host}{/base*}/user/{username}/shelf/{shelf}{/tail*}'],
-  },
-  { key: 'user', main: '{scheme}://{host}{/base*}/user/{username}{/tail*}' },
-])
 
 export const bookwyrm = definePlatform({
-  feeds: defineFeedUrls('bookwyrm', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

@@ -1,4 +1,4 @@
-import { slugRegex } from '../platforms/acast.js'
+import { slugRegex } from '../pages/acast.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

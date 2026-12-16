@@ -1,29 +1,8 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { opencartJournal as feeds } from '../feeds/opencartJournal.js'
+import { opencartJournal as pages } from '../pages/opencartJournal.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-// A store is known only by its markup, so its feeds are built under the store root and claimed on
-// no host. The blog route is named for the Journal version. OpenCart 4 separates a route's method
-// with a dot and answers the slash form with a 404, and only Journal 3 runs on it, so its dot form
-// is a second spelling of the Journal 3 feed.
-const feeds = feedRows([
-  {
-    key: 'blog',
-    main: '{scheme}://{host}{/base*}/index.php?route={version}/blog/feed',
-    format: 'rss',
-    aliases: ['{scheme}://{host}{/base*}/index.php?route=journal3/blog.feed'],
-  },
-])
-
-// OpenCart prints the store root as `<base href>`, and the store is the folder that link sits in,
-// with a last segment that ends in no slash read as a file.
-const pages = urlRows([
-  { key: 'store', main: '{scheme}://{host}{/base*}/' },
-  { key: 'store', main: '{scheme}://{host}{/base*}/{file}' },
-])
 
 export const opencartJournal = definePlatform({
-  feeds: defineFeedUrls('opencart-journal', feeds),
-  pages: definePageUrls(pages),
+  feeds,
+  pages,
 })

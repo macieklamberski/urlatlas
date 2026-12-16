@@ -1,0 +1,36 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+// A board script or a rewritten page is a file, named with a dot.
+const fileRegex = /^.+\..+$/
+
+export const checks = { threadId: digitsRegex, page: digitsRegex }
+
+// Every MyBB script sits in the board's folder, so a page's directory is the folder. A forum page
+// names its forum in `fid` or in its search engine friendly name. A thread page names no forum,
+// and its breadcrumb links it.
+const pages = urlRows([
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/forumdisplay.php?fid={forumId}',
+    checks: { forumId: digitsRegex },
+  },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/forum-{forumId}.html',
+    checks: { forumId: digitsRegex },
+  },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/forum-{forumId}-page-{page}.html',
+    checks: { forumId: digitsRegex },
+  },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/showthread.php' },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}.html' },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}-{route}-{page}.html' },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}', checks: { script: fileRegex } },
+  { key: 'board', main: '{scheme}://{host}{/base*}' },
+])
+
+export const mybb = definePageUrls(pages, { checks, lenient: { textCase: true } })

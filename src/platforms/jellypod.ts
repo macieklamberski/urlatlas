@@ -1,16 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { jellypod as feeds } from '../feeds/jellypod.js'
+import { hosts, jellypod as pages } from '../pages/jellypod.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['jellypod.com'] }
-
-const feeds = feedRows([{ key: 'podcast', main: '{scheme}://{host}/rss' }])
-
-const pages = urlRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const jellypod = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jellypod', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds,
+  pages,
 })

@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/gitea.js'
+import { hosts } from '../pages/gitea.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
 

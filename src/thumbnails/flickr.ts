@@ -1,4 +1,4 @@
-import { imageHosts } from '../platforms/flickr.js'
+import { imageHosts } from '../pages/flickr.js'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 import { digitsRegex, hexRegex } from '../utils/urls.js'

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
+import { isYoutubeFeedPlaylistId } from '../pages/youtube.js'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
-import { isYoutubeFeedPlaylistId, youtube } from './youtube.js'
+import { youtube } from './youtube.js'
 
 type YoutubeKey = Parameters<typeof youtube.feeds.getFeedUrl>[0]
 

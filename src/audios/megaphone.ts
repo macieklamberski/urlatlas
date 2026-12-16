@@ -1,4 +1,4 @@
-import { checks } from '../platforms/megaphone.js'
+import { checks } from '../pages/megaphone.js'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 

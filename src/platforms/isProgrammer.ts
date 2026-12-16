@@ -1,51 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { isProgrammer as feeds } from '../feeds/isProgrammer.js'
+import { hosts, isProgrammer as pages } from '../pages/isProgrammer.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
-
-const hosts = { tenant: ['is-programmer.com'] }
-
-const checks = { postId: digitsRegex }
-
-// The blog hosts refuse connections on port 443, and every page links its feeds over http.
-const feeds = feedRows([
-  { key: 'post-comments', main: 'http://{host}/posts/{postId}.rss' },
-  {
-    key: 'posts',
-    main: 'http://{host}/feed',
-    aliases: [
-      'http://{host}/posts.rss',
-      'http://{host}/feed.rss',
-      'http://{host}/rss',
-      'http://{host}/?format=rss',
-    ],
-  },
-  { key: 'comments', main: 'http://{host}/comments.rss' },
-  { key: 'messages', main: 'http://{host}/messages.rss' },
-  { key: 'site', main: 'http://{host}/site.rss' },
-])
-
-// A post page is /posts/{postId}, with or without `.html`.
-const pages = urlRows([
-  {
-    key: 'post',
-    main: '{scheme}://{blog}.{domain}/posts/{postId}{/tail*}',
-    aliases: ['{scheme}://{blog}.{domain}/posts/{postId}.html{/tail*}'],
-  },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
-])
 
 export const isProgrammer = definePlatform({
   hosts,
-  feeds: defineFeedUrls('is-programmer', feeds, {
-    hosts,
-    checks,
-    lenient: { trailingSlash: true, tenantWww: false },
-  }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks,
-    lenient: { textCase: true, tenantWww: false },
-  }),
+  feeds,
+  pages,
 })

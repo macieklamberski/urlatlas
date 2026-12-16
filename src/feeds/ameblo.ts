@@ -1,0 +1,28 @@
+import { hosts } from '../pages/ameblo.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows } from '../utils/rows.js'
+
+// A blog page links its feed on rssblog.ameba.jp, and ameblo.jp serves the same feeds under the
+// same paths.
+const feeds = feedRows([
+  {
+    key: 'posts',
+    main: 'https://rssblog.ameba.jp/{username}/rss20.xml',
+    format: 'rss',
+    aliases: ['{scheme}://{host}/{username}/rss20.xml'],
+  },
+  {
+    key: 'posts',
+    main: 'https://rssblog.ameba.jp/{username}/atom.xml',
+    format: 'atom',
+    aliases: ['{scheme}://{host}/{username}/atom.xml'],
+  },
+  {
+    key: 'posts',
+    main: 'https://rssblog.ameba.jp/{username}/rss.html',
+    format: 'rdf',
+    aliases: ['{scheme}://{host}/{username}/rss.html'],
+  },
+])
+
+export const ameblo = defineFeedUrls('ameblo', feeds, { hosts })

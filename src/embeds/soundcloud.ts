@@ -1,5 +1,5 @@
 import { isAnyOf } from 'trousse'
-import { hosts } from '../platforms/soundcloud.js'
+import { hosts } from '../pages/soundcloud.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'

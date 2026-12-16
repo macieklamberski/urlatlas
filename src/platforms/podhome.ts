@@ -1,21 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { podhome as feeds } from '../feeds/podhome.js'
+import { hosts, podhome as pages } from '../pages/podhome.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { hexOrHyphenRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['serve.podhome.fm'] }
-
-// A feed id is a GUID's characters, so `xslsheet`, the stylesheet every feed links under /rss/, is
-// no feed.
-const checks = { feedId: hexOrHyphenRegex }
-
-const feeds = feedRows([{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{feedId}' }])
-
-const pages = urlRows([])
 
 export const podhome = definePlatform({
   hosts,
-  feeds: defineFeedUrls('podhome', feeds, { checks, lenient: { textCase: true } }),
-  pages: definePageUrls(pages, { checks }),
+  feeds,
+  pages,
 })

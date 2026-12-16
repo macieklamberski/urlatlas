@@ -1,4 +1,4 @@
-import { checks as platformChecks } from '../platforms/githubGist.js'
+import { checks as platformChecks } from '../pages/githubGist.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'

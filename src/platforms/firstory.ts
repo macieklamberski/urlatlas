@@ -1,26 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { firstory as feeds } from '../feeds/firstory.js'
+import { hosts, firstory as pages } from '../pages/firstory.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['open.firstory.me', 'open.firstory.fm'], tenant: ['firstory.cc'] }
-
-const feeds = feedRows([
-  {
-    key: 'podcast',
-    main: 'https://feed.firstory.me/rss/user/{cuid}',
-    aliases: [
-      // Served spellings, which redirect to the one above. Claimed, never built.
-      'https://open.firstory.me/rss/user/{cuid}',
-      'https://open.firstory.fm/rss/user/{cuid}',
-    ],
-  },
-])
-
-const pages = urlRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const firstory = definePlatform({
   hosts,
-  feeds: defineFeedUrls('firstory', feeds, { lenient: { hostWww: false } }),
-  pages: definePageUrls(pages, { hosts, lenient: { hostWww: false, tenantWww: true } }),
+  feeds,
+  pages,
 })

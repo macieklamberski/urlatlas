@@ -1,82 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { jinbo as feeds } from '../feeds/jinbo.js'
+import { hosts, jinbo as pages } from '../pages/jinbo.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex, dotlessRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['blog.jinbo.net'] }
-
-const feeds = feedRows([
-  {
-    key: 'category',
-    main: 'https://blog.jinbo.net/{username}/rss/category/{categoryId}',
-    format: 'rss',
-  },
-  {
-    key: 'category',
-    main: 'https://blog.jinbo.net/{username}/atom/category/{categoryId}',
-    format: 'atom',
-  },
-  // The tag feed exists only as Atom: the RSS spelling answers 404.
-  { key: 'tag', main: 'https://blog.jinbo.net/{username}/atom/tag/{tag}', format: 'atom' },
-  { key: 'posts', main: 'https://blog.jinbo.net/{username}/rss', format: 'rss' },
-  { key: 'posts', main: 'https://blog.jinbo.net/{username}/atom', format: 'atom' },
-  { key: 'responses', main: 'https://blog.jinbo.net/{username}/rss/response', format: 'rss' },
-  {
-    key: 'responses',
-    main: 'https://blog.jinbo.net/{username}/atom/response',
-    format: 'atom',
-  },
-  {
-    key: 'post-responses',
-    main: 'https://blog.jinbo.net/{username}/rss/response/{postId}',
-    format: 'rss',
-  },
-  {
-    key: 'post-responses',
-    main: 'https://blog.jinbo.net/{username}/atom/response/{postId}',
-    format: 'atom',
-  },
-  { key: 'comments', main: 'https://blog.jinbo.net/{username}/rss/comment', format: 'rss' },
-  { key: 'comments', main: 'https://blog.jinbo.net/{username}/atom/comment', format: 'atom' },
-  {
-    key: 'trackbacks',
-    main: 'https://blog.jinbo.net/{username}/rss/trackback',
-    format: 'rss',
-  },
-  {
-    key: 'trackbacks',
-    main: 'https://blog.jinbo.net/{username}/atom/trackback',
-    format: 'atom',
-  },
-  { key: 'lines', main: 'https://blog.jinbo.net/{username}/rss/line', format: 'rss' },
-  { key: 'lines', main: 'https://blog.jinbo.net/{username}/atom/line', format: 'atom' },
-])
-
-// A dotted first segment, as favicon.ico, is a file at the root. A post page is
-// /{username}/{postId}. A category named by text answers an empty feed under another category's
-// title, so only a numbered one is a category page.
-const pages = urlRows([
-  {
-    key: 'category',
-    main: '{scheme}://{host}/{username}/category/{categoryId}{/tail*}',
-    checks: { username: dotlessRegex, categoryId: digitsRegex },
-  },
-  {
-    key: 'tag',
-    main: '{scheme}://{host}/{username}/tag/{tag}{/tail*}',
-    checks: { username: dotlessRegex },
-  },
-  {
-    key: 'post',
-    main: '{scheme}://{host}/{username}/{postId}{/tail*}',
-    checks: { username: dotlessRegex, postId: digitsRegex },
-  },
-  { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}', checks: { username: dotlessRegex } },
-])
 
 export const jinbo = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jinbo', feeds, { lenient: { hostWww: false } }),
-  pages: definePageUrls(pages, { hosts, lenient: { hostWww: false, textCase: true } }),
+  feeds,
+  pages,
 })

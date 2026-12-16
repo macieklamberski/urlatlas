@@ -1,28 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { rakutenBlog as feeds } from '../feeds/rakutenBlog.js'
+import { hosts, rakutenBlog as pages } from '../pages/rakutenBlog.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['plaza.rakuten.co.jp'] }
-
-// A blog name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const checks = { username: dotlessRegex }
-
-// A blog page links its feed under `/rss/`, and the feed host serves the same feed at the blog's
-// root too, so the table reads both paths.
-const feeds = feedRows([
-  {
-    key: 'posts',
-    main: 'https://api.plaza.rakuten.ne.jp/{username}/rss/',
-    aliases: ['https://api.plaza.rakuten.ne.jp/{username}/'],
-  },
-])
-
-const pages = urlRows([{ key: 'blog', main: 'https://plaza.rakuten.co.jp/{username}{/tail*}' }])
 
 export const rakutenBlog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('rakuten-blog', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds,
+  pages,
 })

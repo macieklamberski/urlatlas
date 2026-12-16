@@ -1,0 +1,46 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+import { dotlessRegex } from '../utils/urls.js'
+
+export const hosts = { exact: ['github.com', 'www.github.com'] }
+
+// A user or organization name carries no dot, so a dotted segment such as robots.txt is a file.
+export const checks = { owner: dotlessRegex }
+
+// An organization page under /orgs is the page of that owner. A tree or blob path the rows above
+// do not read, as `/tree/main/src`, falls to the open repository row.
+const pages = urlRows([
+  {
+    key: 'discussions',
+    main: 'https://github.com/orgs/{org}/discussions/categories/{category}{/tail*}',
+  },
+  { key: 'discussions', main: 'https://github.com/orgs/{org}/discussions{/tail*}' },
+  { key: 'user', main: 'https://github.com/orgs/{owner}{/tail*}' },
+  { key: 'user', main: 'https://github.com/{owner}' },
+  { key: 'user', main: 'https://github.com/{owner}.atom' },
+  { key: 'user', main: 'https://github.com/{owner}.gpg' },
+  { key: 'user', main: 'https://github.com/{owner}.keys' },
+  { key: 'user', main: 'https://github.com/{owner}.png' },
+  { key: 'repo-wiki', main: 'https://github.com/{owner}/{repo}/wiki{/tail*}' },
+  {
+    key: 'repo-discussions',
+    main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}{/tail*}',
+  },
+  { key: 'repo-discussions', main: 'https://github.com/{owner}/{repo}/discussions{/tail*}' },
+  {
+    key: 'repo',
+    main: 'https://github.com/{owner}/{repo}/tree/{branch}',
+    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}'],
+  },
+  {
+    key: 'repo',
+    main: 'https://github.com/{owner}/{repo}/blob/{branch}{/path*}',
+    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}{/path*}'],
+  },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}{/tail*}' },
+])
+
+export const github = definePageUrls(pages, {
+  checks,
+  lenient: { trailingSlash: true, textCase: true },
+})

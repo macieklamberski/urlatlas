@@ -1,29 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { nethouse as feeds } from '../feeds/nethouse.js'
+import { hosts, nethouse as pages } from '../pages/nethouse.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['nethouse.ru', 'nethouse.me'] }
-
-// `www` and a nested host of a platform domain are the platform's own. `www` in front of a site's
-// label is that site.
-const pageHosts = {
-  exact: [/^(?:[a-z0-9-]+\.)+nethouse\.ru$/, /^(?:[a-z0-9-]+\.)+nethouse\.me$/],
-  tenant: hosts.tenant,
-}
-
-const feeds = feedRows([
-  { key: 'news', main: '{scheme}://{host}/posts/rss' },
-  { key: 'articles', main: '{scheme}://{host}/articles/rss' },
-])
-
-const pages = urlRows([
-  { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
-  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
-])
 
 export const nethouse = definePlatform({
   hosts,
-  feeds: defineFeedUrls('nethouse', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  feeds,
+  pages,
 })

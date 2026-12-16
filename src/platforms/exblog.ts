@@ -1,27 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { exblog as feeds } from '../feeds/exblog.js'
+import { hosts, exblog as pages } from '../pages/exblog.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
-
-const hosts = { tenant: ['exblog.jp'] }
-
-const checks = { category: digitsRegex }
-
-const feeds = feedRows([
-  { key: 'category', main: '{scheme}://{host}/i{category}/index.xml', format: 'rss' },
-  { key: 'category', main: '{scheme}://{host}/i{category}/atom.xml', format: 'atom' },
-  { key: 'posts', main: '{scheme}://{host}/index.xml', format: 'rss' },
-  { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
-])
-
-const pages = urlRows([
-  { key: 'category', main: '{scheme}://{blog}.{domain}/i{category}{/tail*}' },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
-])
 
 export const exblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('exblog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

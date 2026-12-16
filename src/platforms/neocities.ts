@@ -1,20 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { neocities as feeds } from '../feeds/neocities.js'
+import { hosts, neocities as pages } from '../pages/neocities.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['neocities.org', 'www.neocities.org'], tenant: ['neocities.org'] }
-
-const feeds = feedRows([{ key: 'updates', main: 'https://neocities.org/site/{username}.rss' }])
-
-// A site's profile sits on the apex, and the site itself on its own subdomain.
-const pages = urlRows([
-  { key: 'site', main: 'https://neocities.org/site/{username}{/tail*}' },
-  { key: 'site', main: 'https://{username}.neocities.org{/tail*}' },
-])
 
 export const neocities = definePlatform({
   hosts,
-  feeds: defineFeedUrls('neocities', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

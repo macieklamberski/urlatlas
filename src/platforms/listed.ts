@@ -1,25 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { listed as feeds } from '../feeds/listed.js'
+import { hosts, listed as pages } from '../pages/listed.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['listed.to', 'www.listed.to'] }
-
-// Listed serves the same feed at `/feed` and, by numeric author id, at `/authors/{id}/feed`. The
-// author id names no username, so that spelling is a row of its own.
-const feeds = feedRows([
-  {
-    key: 'blog',
-    main: 'https://listed.to/@{username}/feed.rss',
-    aliases: ['https://listed.to/@{username}/feed'],
-  },
-  { key: 'blog', main: 'https://listed.to/authors/{id}/feed' },
-])
-
-const pages = urlRows([{ key: 'blog', main: 'https://listed.to/@{username}{/tail*}' }])
 
 export const listed = definePlatform({
   hosts,
-  feeds: defineFeedUrls('listed', feeds),
-  pages: definePageUrls(pages),
+  feeds,
+  pages,
 })

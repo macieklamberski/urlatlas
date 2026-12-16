@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/bluesky.js'
+import { hosts } from '../pages/bluesky.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

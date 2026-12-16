@@ -1,33 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { aladin as feeds } from '../feeds/aladin.js'
+import { hosts, aladin as pages } from '../pages/aladin.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex, dotlessRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['blog.aladin.co.kr'] }
-
-// A username carries no dot: a dotted segment such as ScriptResource.axd is a file of the site.
-const checks = { username: dotlessRegex, categoryId: digitsRegex }
-
-// Aladin answers a username in any case, as `/HBooks/rss` and `/hbooks/rss`, with the same entries.
-const feeds = feedRows([
-  {
-    key: 'category',
-    main: 'https://blog.aladin.co.kr/{username}/category/{categoryId}/rss',
-  },
-  { key: 'posts', main: 'https://blog.aladin.co.kr/{username}/rss' },
-])
-
-const pages = urlRows([
-  { key: 'category', main: '{scheme}://{host}/{username}/category/{categoryId}{/tail*}' },
-  { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
-])
 
 export const aladin = definePlatform({
   hosts,
-  feeds: defineFeedUrls('aladin', feeds, {
-    lenient: { hostWww: false, valueCase: ['username'] },
-    checks,
-  }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { hostWww: false, textCase: true } }),
+  feeds,
+  pages,
 })

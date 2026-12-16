@@ -1,34 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { captivate as feeds } from '../feeds/captivate.js'
+import { hosts, captivate as pages } from '../pages/captivate.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['captivate.fm'] }
-
-// The feed URL without the trailing slash answers 301.
-const feeds = feedRows([
-  {
-    key: 'podcast',
-    main: 'https://feeds.captivate.fm/{slug}/',
-    aliases: [
-      // `/feed` on a show's own host answers 302 to its feed on feeds.captivate.fm under the same
-      // slug, 6 of 6 shows probed.
-      '{scheme}://{slug}.captivate.fm/feed',
-    ],
-  },
-  // Every show serves its newest episode alone at `latest`. A network's feed sits under `n`, and
-  // a collection of a show's episodes under its own name, so the collection row comes last.
-  { key: 'latest', main: 'https://feeds.captivate.fm/{slug}/latest/' },
-  { key: 'network', main: 'https://feeds.captivate.fm/n/{network}/' },
-  { key: 'collection', main: 'https://feeds.captivate.fm/{slug}/{collection}/' },
-  // A private feed for one listener, under tokens no page gives, is claimed and never built.
-  { key: 'private', main: 'https://private.captivate.fm/{show}/{listener}' },
-])
-
-const pages = urlRows([{ key: 'show', main: 'https://{slug}.captivate.fm{/tail*}' }])
 
 export const captivate = definePlatform({
   hosts,
-  feeds: defineFeedUrls('captivate', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds,
+  pages,
 })

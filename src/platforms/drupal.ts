@@ -1,15 +1,8 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { drupal as feeds } from '../feeds/drupal.js'
+import { drupal as pages } from '../pages/drupal.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-// A site runs on its own domain, under its base path, and is known only by its marker, so its
-// feed is built here but not claimed.
-const feeds = feedRows([{ key: 'site', main: '{scheme}://{host}{/base*}/rss.xml' }])
-
-const pages = urlRows([{ key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' }])
 
 export const drupal = definePlatform({
-  feeds: defineFeedUrls('drupal', feeds),
-  pages: definePageUrls(pages),
+  feeds,
+  pages,
 })

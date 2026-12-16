@@ -1,4 +1,4 @@
-import { hosts, isFlickrNsid } from '../platforms/flickr.js'
+import { hosts, isFlickrNsid } from '../pages/flickr.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'

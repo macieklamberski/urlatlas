@@ -1,20 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { blogalia as feeds } from '../feeds/blogalia.js'
+import { hosts, blogalia as pages } from '../pages/blogalia.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['blogalia.com'] }
-
-// `www` is a tenant, as `www.blogalia.com` is Blogalia's own news blog.
-const feeds = feedRows([
-  { key: 'posts', main: '{scheme}://{host}/rdf.xml', format: 'rdf' },
-  { key: 'posts', main: '{scheme}://{host}/rss20.xml', format: 'rss' },
-])
-
-const pages = urlRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const blogalia = definePlatform({
   hosts,
-  feeds: defineFeedUrls('blogalia', feeds, { hosts, isWwwTenant: true }),
-  pages: definePageUrls(pages, { hosts, isWwwTenant: true }),
+  feeds,
+  pages,
 })

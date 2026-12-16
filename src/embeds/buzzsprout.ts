@@ -1,4 +1,4 @@
-import { hosts, checks as platformChecks } from '../platforms/buzzsprout.js'
+import { hosts, checks as platformChecks } from '../pages/buzzsprout.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'

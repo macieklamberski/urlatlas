@@ -1,4 +1,4 @@
-import { isFlickrNsid } from '../platforms/flickr.js'
+import { isFlickrNsid } from '../pages/flickr.js'
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
