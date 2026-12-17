@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player serves on app.hearthis.at and on the site's hosts.
 const embedHosts = { exact: ['hearthis.at', 'www.hearthis.at', 'app.hearthis.at'] }
@@ -7,7 +7,7 @@ const embedHosts = { exact: ['hearthis.at', 'www.hearthis.at', 'app.hearthis.at'
 // A segment behind a track's id only colours the player. A set's id is `{set}-{user}` on a carrier
 // and the bare set id in the embed dialog, and both play the same set. The player answers the
 // route words in any case.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'track',
     main: 'https://app.hearthis.at/embed/{trackId}/',
@@ -26,4 +26,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const hearthis = defineTable(embeds, embedOptions)
+export const hearthis = defineEmbedUrls(embeds, embedOptions)

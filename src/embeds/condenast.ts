@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The frame and the scripts serve on both hosts.
 const hosts = { exact: ['player.cnevids.com', 'player-backend.cnevids.com'] }
@@ -8,7 +8,7 @@ const hosts = { exact: ['player.cnevids.com', 'player-backend.cnevids.com'] }
 // script names a player before the video, and the oldest frame the video before the player. The
 // frame answers 200 for any id, and `embed-api.json?videoId={id}` 404 for one that names no
 // video. The route words answer only in lowercase.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://player.cnevids.com/iframe/video/{id}',
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const condenast = defineTable(embeds, embedOptions)
+export const condenast = defineEmbedUrls(embeds, embedOptions)

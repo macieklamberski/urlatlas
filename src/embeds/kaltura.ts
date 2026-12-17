@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The SaaS hosts serve every partner's player, and `cdnsecakmi` answers 302 to the same frame as
 // `cdnapisec`. The Canadian API host `api.ca.kaltura.com` serves its own partners only, so its
@@ -31,7 +31,7 @@ const clipStartQuery = `${entryQuery}${playFromQuery}${keptQuery}`
 const clipEndQuery = `${entryQuery}${playToQuery}${keptQuery}`
 const scriptQuery = `?entry_id={entryId}${keptQuery}`
 
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'entry',
     variant: 'saas',
@@ -143,4 +143,4 @@ const embedOptions = {
   },
 }
 
-export const kaltura = defineTable(embeds, embedOptions)
+export const kaltura = defineEmbedUrls(embeds, embedOptions)

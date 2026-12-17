@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An institution's portal, as `wl.figshare.com`, serves the widget route too.
@@ -14,7 +14,7 @@ const checks = { id: digitsRegex, version: digitsRegex }
 // slash and from its route in capitals, and its `http` redirect points at a broken port. The
 // article's page names the same id behind its slug, under an item type since 2020, and a version
 // after it.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'article',
     main: 'https://widgets.figshare.com/articles/{id}/embed',
@@ -36,4 +36,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const figshare = defineTable(embeds, embedOptions)
+export const figshare = defineEmbedUrls(embeds, embedOptions)

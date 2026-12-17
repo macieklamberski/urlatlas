@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // `services.` is the older embed host and serves the same forms, and the apex answers 301 onto
 // `www.`.
@@ -9,7 +9,7 @@ const formHosts = {
 
 // The form page is the frame, and the older `/f/{orgKey}?id={formNumber}` serves the same form on
 // both hosts. `entry` prefills the form.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'form',
     main: 'https://www.cognitoforms.com/f/{orgKey}/{formNumber}{?entry}',
@@ -27,4 +27,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const cognitoforms = defineTable(embeds, embedOptions)
+export const cognitoforms = defineEmbedUrls(embeds, embedOptions)

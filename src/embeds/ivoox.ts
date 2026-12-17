@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 // The players serve on `www.ivoox.com` and on each regional host, as `ar.ivoox.com`, where they
@@ -21,7 +21,7 @@ const checks = {
 // opens on. The three legacy generations, `playerivoox_ee_`, `_ep_` and `_em_`, answer iVoox's
 // not-found page today, and old posts still carry them, once as `playeriVoox`: the current
 // player plays each legacy id.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://www.ivoox.com/player_ej_{episodeId}_6_{page}.html',
@@ -58,4 +58,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const ivoox = defineTable(embeds, embedOptions)
+export const ivoox = defineEmbedUrls(embeds, embedOptions)

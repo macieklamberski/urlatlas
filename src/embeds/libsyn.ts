@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `html5-player.libsyn.com` served the player before `play.libsyn.com`, and answers 500 for older
@@ -11,7 +11,7 @@ const checks = { id: digitsRegex }
 // The player spells its options as path segments in any order, as `/height/90/theme/custom/`, and
 // keeps only where it starts, `time-start/{hh:mm:ss}`. A destination is a show's feed, under an id
 // of its own, and its player lists the show's episodes.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://play.libsyn.com/embed/episode/id/{id}/time-start/{timeStart}/',
@@ -46,4 +46,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const libsyn = defineTable(embeds, embedOptions)
+export const libsyn = defineEmbedUrls(embeds, embedOptions)
