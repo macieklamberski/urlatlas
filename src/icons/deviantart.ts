@@ -6,10 +6,10 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'profile',
-    main: 'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.jpg',
+    main: '{scheme}://a.deviantart.net/avatars-big/{first}/{second}/{username}.jpg',
     aliases: [
-      'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.gif',
-      'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.png',
+      '{scheme}://a.deviantart.net/avatars-big/{first}/{second}/{username}.gif',
+      '{scheme}://a.deviantart.net/avatars-big/{first}/{second}/{username}.png',
     ],
   },
 ])

@@ -5,17 +5,17 @@ import { faviconRows } from '../utils/rows.js'
 // avatar URL ends in a bare cache key, as `?1496713662`, which `{+file}` keeps as written.
 // A profile without an avatar shows the site's share image.
 const favicons = faviconRows([
-  { key: 'placeholder', main: 'https://www.are.na/og-image.png' },
+  { key: 'placeholder', main: '{scheme}://www.are.na/og-image.png' },
   {
     key: 'api',
-    main: 'https://api.are.na/v2/channels/{channel}?per=1',
+    main: '{scheme}://api.are.na/v2/channels/{channel}?per=1',
     isBuildOnly: true,
     pointers: ['/user/avatar_image/display'],
   },
   {
     key: 'icon',
-    main: 'https://static.avatars.are.na/{id}/large_{+file}',
-    aliases: ['https://static.avatars.are.na/{id}/medium_{+file}'],
+    main: '{scheme}://static.avatars.are.na/{id}/large_{+file}',
+    aliases: ['{scheme}://static.avatars.are.na/{id}/medium_{+file}'],
   },
 ])
 

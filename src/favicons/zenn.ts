@@ -7,10 +7,10 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'placeholder',
-    main: 'https://static.zenn.studio/images{/path*}',
-    aliases: ['https://static.zenn.studio/Images{/path*}'],
+    main: '{scheme}://static.zenn.studio/images{/path*}',
+    aliases: ['{scheme}://static.zenn.studio/Images{/path*}'],
   },
-  { key: 'placeholder', main: 'https://zenn.dev/images{/path*}' },
+  { key: 'placeholder', main: '{scheme}://zenn.dev/images{/path*}' },
 ])
 
 /** @deprecated Use the `zenn` table of `urlatlas/icons`. */

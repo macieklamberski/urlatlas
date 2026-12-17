@@ -4,7 +4,7 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'api',
-    main: 'https://content.api.nebula.app/content/{slug}/',
+    main: '{scheme}://content.api.nebula.app/content/{slug}/',
     isBuildOnly: true,
     pointers: ['/images/avatar/src'],
   },

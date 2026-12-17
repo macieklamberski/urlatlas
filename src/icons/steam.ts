@@ -6,11 +6,11 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'app',
-    main: 'https://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
+    main: '{scheme}://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
   },
   {
     key: 'app',
-    main: 'https://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]={appId}',
+    main: '{scheme}://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]={appId}',
     isBuildOnly: true,
     pointers: ['/response/apps/0/icon'],
     value: 'icon',

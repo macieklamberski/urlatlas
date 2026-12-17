@@ -7,13 +7,13 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'member',
-    main: 'https://s.ltrbxd.com/static/img/avatar{size}-{hash}.png',
+    main: '{scheme}://s.ltrbxd.com/static/img/avatar{size}-{hash}.png',
     isPlaceholder: true,
   },
   {
     key: 'member',
-    main: 'https://a.ltrbxd.com/resized/{+path}-0-1000-0-1000-crop.{extension}{?v}',
-    aliases: ['https://a.ltrbxd.com/resized/{+path}-0-{width}-0-{height}-crop.{extension}{?v}'],
+    main: '{scheme}://a.ltrbxd.com/resized/{+path}-0-1000-0-1000-crop.{extension}{?v}',
+    aliases: ['{scheme}://a.ltrbxd.com/resized/{+path}-0-{width}-0-{height}-crop.{extension}{?v}'],
   },
 ])
 

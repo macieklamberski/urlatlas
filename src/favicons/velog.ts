@@ -8,31 +8,34 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'placeholder',
-    main: 'https://velog.velcdn.com/images/user-thumbnail.png',
+    main: '{scheme}://velog.velcdn.com/images/user-thumbnail.png',
     aliases: [
-      'https://images.velog.io/images/user-thumbnail.png',
-      'https://velcdn.com/images/user-thumbnail.png',
+      '{scheme}://images.velog.io/images/user-thumbnail.png',
+      '{scheme}://velcdn.com/images/user-thumbnail.png',
     ],
   },
   // The GraphQL query writes its braces as fixed text, and a build writes them raw.
   {
     key: 'api',
-    main: 'https://v2.velog.io/graphql?query=%7Buser(username:%22{username}%22)%7Bprofile%7Bthumbnail%7D%7D%7D',
+    main: '{scheme}://v2.velog.io/graphql?query=%7Buser(username:%22{username}%22)%7Bprofile%7Bthumbnail%7D%7D%7D',
     isBuildOnly: true,
     pointers: ['/data/user/profile/thumbnail'],
   },
   {
     key: 'icon',
-    main: 'https://velog.velcdn.com/cdn-cgi/image/width=256,height=256,fit=cover/images{/path*}',
-    aliases: ['https://velog.velcdn.com/images{/path*}', 'https://images.velog.io/images{/path*}'],
+    main: '{scheme}://velog.velcdn.com/cdn-cgi/image/width=256,height=256,fit=cover/images{/path*}',
+    aliases: [
+      '{scheme}://velog.velcdn.com/images{/path*}',
+      '{scheme}://images.velog.io/images{/path*}',
+    ],
   },
   // A profile thumbnail can also live under /profiles/, which the same crop serves.
   {
     key: 'icon',
-    main: 'https://velog.velcdn.com/cdn-cgi/image/width=256,height=256,fit=cover/profiles{/path*}',
+    main: '{scheme}://velog.velcdn.com/cdn-cgi/image/width=256,height=256,fit=cover/profiles{/path*}',
     aliases: [
-      'https://velog.velcdn.com/profiles{/path*}',
-      'https://images.velog.io/profiles{/path*}',
+      '{scheme}://velog.velcdn.com/profiles{/path*}',
+      '{scheme}://images.velog.io/profiles{/path*}',
     ],
   },
 ])

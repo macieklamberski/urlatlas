@@ -8,7 +8,7 @@ export const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/] }
 const icons = iconRows([
   {
     key: 'channel',
-    main: 'https://bcfiles.bitchute.com/img/share/bc-sharing.webp',
+    main: '{scheme}://bcfiles.bitchute.com/img/share/bc-sharing.webp',
     isPlaceholder: true,
   },
   {

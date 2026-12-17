@@ -5,8 +5,8 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'profile',
-    main: 'https://pbs.twimg.com/profile_images/{id}/{name}_400x400.{extension}',
-    aliases: ['https://pbs.twimg.com/profile_images/{id}/{name}_normal.{extension}'],
+    main: '{scheme}://pbs.twimg.com/profile_images/{id}/{name}_400x400.{extension}',
+    aliases: ['{scheme}://pbs.twimg.com/profile_images/{id}/{name}_normal.{extension}'],
   },
 ])
 

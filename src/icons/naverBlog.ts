@@ -6,10 +6,10 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'blog',
-    main: 'https://ssl.pstatic.net/static/blog/icon/og_270x270.png',
+    main: '{scheme}://ssl.pstatic.net/static/blog/icon/og_270x270.png',
     isPlaceholder: true,
   },
-  { key: 'blog', main: 'https://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
+  { key: 'blog', main: '{scheme}://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
 ])
 
 export const naverBlog = defineIconUrls(icons)

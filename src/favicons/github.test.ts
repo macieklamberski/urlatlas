@@ -15,4 +15,10 @@ describe('github', () => {
 
     expect(github.getFaviconUrl('icon', { values: value })).toBe(expected)
   })
+
+  it('should keep the scheme of an http avatar in its main URL', () => {
+    const value = 'http://github.com/octocat.png'
+
+    expect(github.getMainFaviconUrl(value)).toBe(value)
+  })
 })
