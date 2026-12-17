@@ -1,15 +1,14 @@
 import { audioExtensions, isAnyOf, videoExtensions } from 'trousse'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
-
-// A file name ends in its extension, which tells a file page from any other page of a wiki.
-const fileNameRegex = /^[^/:]+\.(?<extension>\w+)$/
+import { extensionFileNameRegex } from '../utils/urls.js'
 
 // The embed player plays an audio or a video file, and frames an image file as the image.
 const mediaExtensions = [...audioExtensions, ...videoExtensions]
 
+// A file name ends in its extension, which tells a file page from any other page of a wiki.
 const isMediaFileName = (value: string): boolean => {
-  const extension = fileNameRegex.exec(value)?.groups?.extension
+  const extension = extensionFileNameRegex.exec(value)?.groups?.extension
 
   return isAnyOf(extension, mediaExtensions)
 }

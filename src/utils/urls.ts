@@ -37,6 +37,8 @@ export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
 export const noLeadingAtRegex = /^[^@].*$/
 // A file name ending in `.php`.
 export const phpFileRegex = /^.*\.php$/i
+// A file name with no slash or colon, ending in an extension it names `extension`.
+export const extensionFileNameRegex = /^[^/:]+\.(?<extension>\w+)$/
 // A file name ending in `.htm` or `.html`.
 export const htmlFileRegex = /^.*\.html?$/i
 // Hex digits, as an id written in base 16.
