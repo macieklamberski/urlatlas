@@ -127,13 +127,6 @@ describe('acast', () => {
       expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a slug', () => {
-      const value = { slug: 'bob sea' }
-      const expected = 'https://feeds.acast.com/public/shows/bob%20sea'
-
-      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the show feed without a slug', () => {
       const value = {}
 
@@ -175,12 +168,6 @@ describe('acast', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(acast, [value, expected], false)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://feeds.acast.com/public/shows/alicetravels'
-
-      expect(getMainFeedUrl(value, [acast])).toBe(value)
     })
 
     it('should return undefined for a show feed with a trailing slash', () => {

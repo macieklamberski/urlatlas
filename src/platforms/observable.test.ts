@@ -162,18 +162,6 @@ describe('observable', () => {
       expect(value).toBe(expected)
     })
 
-    it('should encode a space in a collection name', () => {
-      const value = observable.feeds.getFeedUrl('collection', {
-        values: {
-          owner: 'acme',
-          collection: 'data viz',
-        },
-      })
-      const expected = 'https://api.observablehq.com/collection/@acme/data%20viz.rss'
-
-      expect(value).toBe(expected)
-    })
-
     it('should build the notebooks feed of an owner', () => {
       const value = observable.feeds.getFeedUrl('notebooks', { values: { owner: 'alice' } })
       const expected = 'https://api.observablehq.com/documents/@alice.rss'

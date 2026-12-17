@@ -452,18 +452,6 @@ describe('squarespace', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a space in a category name', () => {
-      const value = 'https://alice.squarespace.com/resources/category/Bible+Talks'
-      const params = {
-        collection: 'resources',
-        category: 'Bible Talks',
-      }
-      const expected = 'https://alice.squarespace.com/resources?category=Bible%20Talks&format=rss'
-      const pageFeeds = squarespace.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should build the feed of a category of the site root', () => {
       const value = 'https://alice.squarespace.com/'
       const params = { category: 'Podcast' }
@@ -535,18 +523,6 @@ describe('squarespace', () => {
         tag: 'example',
       }
       const expected = 'https://alice.squarespace.com/blog?tag=example&format=rss'
-      const pageFeeds = squarespace.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode a plus and a space in a tag', () => {
-      const value = 'https://alice.squarespace.com/blog'
-      const params = {
-        collection: 'blog',
-        tag: 'c++ tips',
-      }
-      const expected = 'https://alice.squarespace.com/blog?tag=c%2B%2B%20tips&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)

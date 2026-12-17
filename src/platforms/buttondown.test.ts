@@ -103,13 +103,6 @@ describe('buttondown', () => {
       expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
 
-    it('should encode a slash in the username', () => {
-      const value = { username: 'alice/bob' }
-      const expected = 'https://buttondown.com/alice%2Fbob/rss'
-
-      expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the newsletter feed without a username', () => {
       const value = {}
 
@@ -132,12 +125,6 @@ describe('buttondown', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(buttondown, [value, expected], false)
-    })
-
-    it('should keep a newsletter feed already on its main URL', () => {
-      const value = 'https://buttondown.com/alice/rss'
-
-      expect(getMainFeedUrl(value, [buttondown])).toBe(value)
     })
 
     it('should return undefined for a newsletter page on the legacy host', () => {

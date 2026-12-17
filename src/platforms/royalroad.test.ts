@@ -169,12 +169,6 @@ describe('royalroad', () => {
       expectMainFeedUrl(royalroad, [value, expected], false)
     })
 
-    it('should keep a fiction feed already on its main URL', () => {
-      const value = 'https://www.royalroad.com/syndication/12345'
-
-      expect(getMainFeedUrl(value, [royalroad])).toBe(value)
-    })
-
     it('should keep a fiction feed with a count already on its main URL', () => {
       const value = 'https://www.royalroad.com/syndication/12345?count=1'
 

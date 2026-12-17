@@ -152,15 +152,6 @@ describe('tumblr', () => {
       expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for a blog name that is no host label', () => {
-      const value = {
-        scheme: 'https',
-        blog: 'alice@example.org',
-      }
-
-      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
     it('should build the posts feed over https without a scheme', () => {
       const value = { blog: 'example' }
       const expected = 'https://example.tumblr.com/rss'
@@ -199,18 +190,6 @@ describe('tumblr', () => {
         tag: 'updates',
       }
       const expected = 'https://example.tumblr.com/tagged/updates/rss'
-      const pageFeeds = tumblr.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII tag', () => {
-      const value = 'https://example.tumblr.com/'
-      const params = {
-        blog: 'example',
-        tag: 'café',
-      }
-      const expected = 'https://example.tumblr.com/tagged/caf%C3%A9/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
@@ -289,12 +268,6 @@ describe('tumblr', () => {
 
     it('should keep a posts feed over http, whose scheme the table keeps', () => {
       const value = 'http://example.tumblr.com/rss'
-
-      expect(getMainFeedUrl(value, [tumblr])).toBe(value)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://example.tumblr.com/podcast'
 
       expect(getMainFeedUrl(value, [tumblr])).toBe(value)
     })

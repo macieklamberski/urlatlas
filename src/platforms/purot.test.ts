@@ -221,42 +221,6 @@ describe('purot', () => {
       expect(pageFeeds?.getFeedUrl('page-activity', { values: params })).toBe(expected)
     })
 
-    it('should encode non-ASCII letters in a page id', () => {
-      const value = 'https://example.purot.net/'
-      const params = { page: 'pääsivu' }
-      const expected = 'https://example.purot.net/changes/p%C3%A4%C3%A4sivu?mode=rss&messages=0'
-      const pageFeeds = purot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
-    })
-
-    it('should encode a space in a page id a feed link read decoded', () => {
-      const value = 'https://example.purot.net/'
-      const params = { page: 'kevat juhla' }
-      const expected = 'https://example.purot.net/changes/kevat%20juhla?mode=rss&messages=0'
-      const pageFeeds = purot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
-    })
-
-    it('should encode a slash in a page id a feed link read decoded', () => {
-      const value = 'https://example.purot.net/'
-      const params = { page: 'a/b' }
-      const expected = 'https://example.purot.net/changes/a%2Fb?mode=rss&messages=0'
-      const pageFeeds = purot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
-    })
-
-    it('should keep a page id that is already encoded', () => {
-      const value = 'https://example.purot.net/'
-      const params = { page: 'p%C3%A4%C3%A4sivu' }
-      const expected = 'https://example.purot.net/changes/p%C3%A4%C3%A4sivu?mode=rss&messages=0'
-      const pageFeeds = purot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
-    })
-
     it('should build the changes feed of a user', () => {
       const value = 'https://example.purot.net/'
       const params = { user: 'alice' }

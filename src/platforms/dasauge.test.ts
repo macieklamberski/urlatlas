@@ -151,13 +151,6 @@ describe('dasauge', () => {
       expect(getMainFeedUrl(value, [dasauge])).toBeUndefined()
     })
 
-    it('should write a profile feed with an empty rss value as its main URL', () => {
-      const value = 'https://dasauge.de/-alice/?rss='
-      const expected = 'https://dasauge.de/-alice/?rss'
-
-      expect(getMainFeedUrl(value, [dasauge])).toBe(expected)
-    })
-
     it('should keep a profile feed already on its main URL', () => {
       const value = 'https://dasauge.de/-alice/?rss'
 

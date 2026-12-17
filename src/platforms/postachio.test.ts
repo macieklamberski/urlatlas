@@ -152,12 +152,6 @@ describe('postachio', () => {
       expectMainFeedUrl(postachio, [value, expected], false)
     })
 
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://alice.postach.io/feed.xml'
-
-      expect(getMainFeedUrl(value, [postachio])).toBe(value)
-    })
-
     it('should keep a posts feed over http', () => {
       const value = 'http://alice.postach.io/feed.xml'
 

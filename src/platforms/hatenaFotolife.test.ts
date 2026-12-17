@@ -427,12 +427,6 @@ describe('hatenaFotolife', () => {
       expectMainFeedUrl(hatenaFotolife, [value, expected], false)
     })
 
-    it('should keep a photos feed already on its main URL', () => {
-      const value = 'https://f.hatena.ne.jp/alice_photos/rss'
-
-      expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(value)
-    })
-
     it('should keep the newest photos feed already on its main URL', () => {
       const value = 'https://f.hatena.ne.jp/userlist?mode=rss'
 

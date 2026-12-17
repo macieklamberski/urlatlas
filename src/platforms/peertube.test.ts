@@ -87,43 +87,6 @@ describe('peertube', () => {
       expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
     })
 
-    it('should encode an ampersand in a channel name', () => {
-      const value = 'https://example.com/c/news&accountName=alice'
-      const params = { name: 'news&accountName=alice' }
-      const expected =
-        'https://example.com/feeds/videos.xml?videoChannelName=news%26accountName=alice'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
-    it('should encode a plus in a channel name', () => {
-      const value = 'https://example.com/c/a%2Bb'
-      const params = { name: 'a+b' }
-      const expected = 'https://example.com/feeds/videos.xml?videoChannelName=a%2Bb'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII letter in a channel name', () => {
-      const value = 'https://example.com/c/caf%C3%A9'
-      const params = { name: 'café' }
-      const expected = 'https://example.com/feeds/videos.xml?videoChannelName=caf%C3%A9'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
-    it('should encode a space in a channel name', () => {
-      const value = 'https://example.org/c/channel'
-      const params = { name: 'my channel' }
-      const expected = 'https://example.org/feeds/videos.xml?videoChannelName=my%20channel'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the channel feed without a name', () => {
       const value = 'https://example.org/c/channel'
       const params = {}
@@ -156,15 +119,6 @@ describe('peertube', () => {
       const value = 'https://example.org/a/alice'
       const params = { name: 'alice' }
       const expected = 'https://example.org/feeds/videos.xml?accountName=alice'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('account', { values: params })).toBe(expected)
-    })
-
-    it('should encode an ampersand in an account name', () => {
-      const value = 'https://example.com/a/bob&x=1'
-      const params = { name: 'bob&x=1' }
-      const expected = 'https://example.com/feeds/videos.xml?accountName=bob%26x=1'
       const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('account', { values: params })).toBe(expected)

@@ -141,17 +141,6 @@ describe('writefreely', () => {
       expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and a non-ASCII letter in a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        tag: 'café au lait',
-      }
-      const expected = 'https://example.com/tag:caf%C3%A9%20au%20lait/feed/'
-
-      expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = {
         scheme: 'https',

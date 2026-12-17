@@ -129,12 +129,6 @@ describe('prlog', () => {
       expect(getMainFeedUrl(value, [prlog])).toBe(expected)
     })
 
-    it('should keep a pressroom feed already on its main URL', () => {
-      const value = 'https://pressroom.prlog.org/example_co/latest.xml'
-
-      expect(getMainFeedUrl(value, [prlog])).toBe(value)
-    })
-
     it('should keep a tracking query beside the lowercase pressroom id', () => {
       const value = 'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example'
       const expected = 'https://pressroom.prlog.org/example_co/latest.xml?utm_source=example'

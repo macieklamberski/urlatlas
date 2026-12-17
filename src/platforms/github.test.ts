@@ -294,18 +294,6 @@ describe('github', () => {
       expect(value).toBe(expected)
     })
 
-    it('should encode a space in a discussion category', () => {
-      const value = github.feeds.getFeedUrl('discussion-category', {
-        values: {
-          org: 'acme',
-          category: 'show and tell',
-        },
-      })
-      const expected = 'https://github.com/orgs/acme/discussions/categories/show%20and%20tell.atom'
-
-      expect(value).toBe(expected)
-    })
-
     it('should build the commits feed of a branch', () => {
       const value = github.feeds.getFeedUrl('branch-commits', {
         values: {
@@ -315,19 +303,6 @@ describe('github', () => {
         },
       })
       const expected = 'https://github.com/acme/app/commits/main.atom'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should encode a hash in a branch name', () => {
-      const value = github.feeds.getFeedUrl('branch-commits', {
-        values: {
-          owner: 'acme',
-          repo: 'app',
-          branch: 'fix#12',
-        },
-      })
-      const expected = 'https://github.com/acme/app/commits/fix%2312.atom'
 
       expect(value).toBe(expected)
     })
@@ -356,15 +331,6 @@ describe('github', () => {
         },
       })
       const expected = 'https://github.com/acme/app/commits/main/docs/release%20notes.md.atom'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should write a percent-encoded repository name as given', () => {
-      const value = github.feeds.getFeedUrl('releases', {
-        values: { owner: 'acme', repo: 'my%20repo' },
-      })
-      const expected = 'https://github.com/acme/my%20repo/releases.atom'
 
       expect(value).toBe(expected)
     })

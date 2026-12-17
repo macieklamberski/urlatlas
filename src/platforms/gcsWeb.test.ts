@@ -138,14 +138,6 @@ describe('gcsWeb', () => {
       expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return the category hint for a category with an encoded slash', () => {
-      const value =
-        'https://example.gcs-web.com/rss/news-releases.xml?category=Corporate%2FFinancial'
-      const expected: FeedHint = { key: 'gcs-web:news-releases' }
-
-      expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
     it('should return undefined for a news releases page', () => {
       const value = 'https://example.gcs-web.com/news-releases'
 

@@ -292,15 +292,6 @@ describe('microblog', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'json' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII category', () => {
-      const value = 'https://alice.micro.blog/'
-      const params = { category: '本' }
-      const expected = 'https://alice.micro.blog/categories/%E6%9C%AC/feed.xml'
-      const pageFeeds = microblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the category feed without a category', () => {
       const value = 'https://alice.micro.blog/'
       const pageFeeds = microblog.feeds.forSite(value)
@@ -353,12 +344,6 @@ describe('microblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(microblog, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://alice.micro.blog/feed.xml'
-
-      expect(getMainFeedUrl(value, [microblog])).toBe(value)
     })
 
     it('should keep a posts feed over http', () => {

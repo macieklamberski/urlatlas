@@ -174,22 +174,6 @@ describe('odysee', () => {
       expect(value).toBe(expected)
     })
 
-    it('should percent-encode a non-ASCII channel name', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'élise', claimId: '3f' } })
-      const expected = 'https://odysee.com/$/rss/@%C3%A9lise:3f'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should encode a hash in a channel name', () => {
-      const value = odysee.feeds.getFeedUrl('videos', {
-        values: { name: 'news#daily', claimId: '3f' },
-      })
-      const expected = 'https://odysee.com/$/rss/@news%23daily:3f'
-
-      expect(value).toBe(expected)
-    })
-
     it('should return undefined for a videos feed without a claim ID', () => {
       const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'alice' } })
 

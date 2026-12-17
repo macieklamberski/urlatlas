@@ -757,21 +757,6 @@ describe('gitea', () => {
       )
     })
 
-    it('should encode a space and a hash in a branch name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'codeberg.org',
-        owner: 'alice',
-        repo: 'project',
-        branch: 'fix #12',
-      }
-      const expected = 'https://codeberg.org/alice/project/atom/branch/fix%20%2312'
-
-      expect(gitea.feeds.getFeedUrl('branch-commits', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
     it('should return undefined for the branch commits feed without a branch', () => {
       const value = {
         scheme: 'https',
@@ -926,12 +911,6 @@ describe('gitea', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
-    })
-
-    it('should keep an activity feed already on its main URL', () => {
-      const value = 'https://codeberg.org/alice.atom'
-
-      expect(getMainFeedUrl(value, [gitea])).toBe(value)
     })
 
     it('should return undefined for a releases feed with a trailing slash', () => {

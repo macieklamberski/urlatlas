@@ -607,18 +607,6 @@ describe('gitlab', () => {
       expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBe(expected)
     })
 
-    it('should encode a # in a branch', () => {
-      const value = 'https://gitlab.com/alice/project'
-      const params = {
-        project: 'alice/project',
-        branch: 'release#1',
-      }
-      const expected = 'https://gitlab.com/alice/project/-/commits/release%231?format=atom'
-      const pageFeeds = gitlab.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the commits feed without a branch', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }

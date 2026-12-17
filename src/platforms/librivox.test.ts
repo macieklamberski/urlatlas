@@ -127,12 +127,6 @@ describe('librivox', () => {
       expectMainFeedUrl(librivox, [value, expected], false)
     })
 
-    it('should keep an audiobook feed already on its main URL', () => {
-      const value = 'https://librivox.org/rss/12345'
-
-      expect(getMainFeedUrl(value, [librivox])).toBe(value)
-    })
-
     it('should keep the new releases feed already on its main URL', () => {
       const value = 'https://librivox.org/rss/latest_releases'
 

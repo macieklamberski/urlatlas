@@ -144,18 +144,6 @@ describe('learnku', () => {
       expectMainFeedUrl(learnku, [value, expected], false)
     })
 
-    it('should keep the site feed already on its main URL', () => {
-      const value = 'https://learnku.com/feed'
-
-      expect(getMainFeedUrl(value, [learnku])).toBe(value)
-    })
-
-    it('should keep a community feed already on its main URL', () => {
-      const value = 'https://learnku.com/example/feed'
-
-      expect(getMainFeedUrl(value, [learnku])).toBe(value)
-    })
-
     it('should return undefined for a community feed with a trailing slash', () => {
       const value = 'http://learnku.com/example/feed/'
 

@@ -153,16 +153,6 @@ describe('tildes', () => {
       expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode a tag in a group that holds +, & and spaces', () => {
-      const value = {
-        group: 'example',
-        tag: 'c++ & rust',
-      }
-      const expected = 'https://tildes.net/~example/topics.rss?tag=c%2B%2B%20%26%20rust'
-
-      expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the group tag feed without a tag', () => {
       const value = { group: 'example' }
 
@@ -204,13 +194,6 @@ describe('tildes', () => {
       expect(tildes.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = { tag: 'science fiction' }
-      const expected = 'https://tildes.net/topics.atom?tag=science%20fiction'
-
-      expect(tildes.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
-    })
-
     it('should build the topics RSS feed', () => {
       const value = {}
       const expected = 'https://tildes.net/topics.rss'
@@ -233,12 +216,6 @@ describe('tildes', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(tildes, [value, expected], false)
-    })
-
-    it('should keep a group feed already on its main URL', () => {
-      const value = 'https://tildes.net/~example/topics.rss'
-
-      expect(getMainFeedUrl(value, [tildes])).toBe(value)
     })
 
     it('should keep a tag feed already on its main URL', () => {

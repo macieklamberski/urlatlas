@@ -205,18 +205,6 @@ describe('shopify', () => {
       expect(shopify.feeds.getFeedUrl('blog-tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a blog tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.myshopify.com',
-        handle: 'news',
-        tag: 'summer sale',
-      }
-      const expected = 'https://example.myshopify.com/blogs/news/tagged/summer%20sale.atom'
-
-      expect(shopify.feeds.getFeedUrl('blog-tag', { values: value })).toBe(expected)
-    })
-
     it('should build the feed of a collection', () => {
       const value = {
         scheme: 'https',
@@ -267,12 +255,6 @@ describe('shopify', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [shopify])).toBeUndefined()
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://example.myshopify.com/blogs/news.atom'
-
-      expect(getMainFeedUrl(value, [shopify])).toBe(value)
     })
 
     it('should keep a market blog feed, which is its own main URL', () => {

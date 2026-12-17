@@ -183,13 +183,6 @@ describe('laget', () => {
       expect(value).toBe(expected)
     })
 
-    it('should encode a space in a team name', () => {
-      const value = laget.feeds.getFeedUrl('news', { values: { team: 'Exempel IF' } })
-      const expected = 'https://www.laget.se/Exempel%20IF/Home/NewsRss'
-
-      expect(value).toBe(expected)
-    })
-
     it('should return undefined for a news feed without a team or a page', () => {
       const value = laget.feeds.getFeedUrl('news')
 

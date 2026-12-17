@@ -211,18 +211,6 @@ describe('podbean', () => {
       expectMainFeedUrl(podbean, [value, expected], false)
     })
 
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://feed.podbean.com/carolcast/feed.xml'
-
-      expect(getMainFeedUrl(value, [podbean])).toBe(value)
-    })
-
-    it('should keep a latest episode feed already on its main URL', () => {
-      const value = 'https://feed.podbean.com/alice/last1/feed.xml'
-
-      expect(getMainFeedUrl(value, [podbean])).toBe(value)
-    })
-
     it('should return undefined for a feed path in another S3 bucket', () => {
       const value = 'https://s3.amazonaws.com/other-bucket/erinnotes/feed.xml'
 

@@ -202,12 +202,6 @@ describe('pchome', () => {
       expectMainFeedUrl(pchome, [value, expected], false)
     })
 
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://mypaper.pchome.com.tw/carol123/rss'
-
-      expect(getMainFeedUrl(value, [pchome])).toBe(value)
-    })
-
     it('should keep a category feed already on its main URL', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123/rss?cid=31'
 

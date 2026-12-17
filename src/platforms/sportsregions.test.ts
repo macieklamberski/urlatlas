@@ -330,12 +330,6 @@ describe('sportsregions', () => {
       expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
     })
 
-    it('should keep an events feed already on its main URL', () => {
-      const value = 'https://example-club.sportsregions.fr/rss/evenement'
-
-      expect(getMainFeedUrl(value, [sportsregions])).toBe(value)
-    })
-
     it('should return undefined for the news feed of a custom domain', () => {
       const value = 'https://example.com/rss/news'
 

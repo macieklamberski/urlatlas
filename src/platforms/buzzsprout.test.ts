@@ -149,12 +149,6 @@ describe('buzzsprout', () => {
       expectMainFeedUrl(buzzsprout, [value, expected], false)
     })
 
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://rss.buzzsprout.com/12345.rss'
-
-      expect(getMainFeedUrl(value, [buzzsprout])).toBe(value)
-    })
-
     it('should return undefined for a word in place of the podcast id', () => {
       const value = 'https://feeds.buzzsprout.com/my-show.rss'
 

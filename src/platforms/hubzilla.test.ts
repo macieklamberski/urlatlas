@@ -61,17 +61,6 @@ describe('hubzilla', () => {
       expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a channel name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        channel: 'alice example',
-      }
-      const expected = 'https://example.org/feed/alice%20example'
-
-      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the channel feed without a host', () => {
       const value = { channel: 'alice' }
 

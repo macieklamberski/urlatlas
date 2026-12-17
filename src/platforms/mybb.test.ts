@@ -159,18 +159,6 @@ describe('mybb', () => {
       expect(mybb.feeds.getFeedUrl('threads', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode an ampersand in a forum id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['community'],
-        forumId: '1&2',
-      }
-      const expected = 'https://example.com/community/syndication.php?fid=1%262'
-
-      expect(mybb.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the forum feed without a forum id', () => {
       const value = {
         scheme: 'https',

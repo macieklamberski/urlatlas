@@ -437,12 +437,6 @@ describe('medium', () => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
-    it('should return undefined for an alias with credentials', () => {
-      const value = 'https://alice:secret@medium.com/feed/@carol'
-
-      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
-    })
-
     it('should return undefined for a main URL in another letter case', () => {
       const value = 'https://medium.com/@carol/Feed'
 

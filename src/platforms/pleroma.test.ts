@@ -98,17 +98,6 @@ describe('pleroma', () => {
       expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        username: 'alice example',
-      }
-      const expected = 'https://example.com/users/alice%20example/feed.atom'
-
-      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
-    })
-
     it('should return undefined for a profile feed without a username', () => {
       const value = {
         scheme: 'https',

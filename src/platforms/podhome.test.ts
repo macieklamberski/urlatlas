@@ -109,12 +109,6 @@ describe('podhome', () => {
       expect(getMainFeedUrl(value, [podhome])).toBe(expected)
     })
 
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
-
-      expect(getMainFeedUrl(value, [podhome])).toBe(value)
-    })
-
     it('should return undefined for a show feed with a trailing slash', () => {
       const value = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000/'
 

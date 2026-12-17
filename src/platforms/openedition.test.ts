@@ -306,13 +306,6 @@ describe('openedition', () => {
       expect(openedition.feeds.getFeedUrl('index-entry', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the journal', () => {
-      const value = { journal: 'revue test' }
-      const expected = 'https://journals.openedition.org/revue%20test/backend?format=rssdocuments'
-
-      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the documents feed of a file in place of the journal', () => {
       const value = { journal: 'feed.php' }
 

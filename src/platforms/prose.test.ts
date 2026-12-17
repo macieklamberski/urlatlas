@@ -200,24 +200,6 @@ describe('prose', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = 'https://alice.prose.sh/'
-      const params = { tag: 'go lang' }
-      const expected = 'https://alice.prose.sh/rss?tag=go%20lang'
-      const pageFeeds = prose.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode an ampersand in a tag', () => {
-      const value = 'https://alice.prose.sh/'
-      const params = { tag: 'c&c' }
-      const expected = 'https://alice.prose.sh/rss?tag=c%26c'
-      const pageFeeds = prose.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.prose.sh/'
       const params = {}

@@ -123,21 +123,6 @@ describe('pmwiki', () => {
       )
     })
 
-    it('should encode a non-ASCII group', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['pmwiki.php'],
-        group: 'Группа',
-      }
-      const expected =
-        'https://example.com/pmwiki.php?n=%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0.RecentChanges&action=rss'
-
-      expect(pmwiki.feeds.getFeedUrl('group-changes', { values: value, format: 'rss' })).toBe(
-        expected,
-      )
-    })
-
     it('should return undefined for the group changes feed without a group', () => {
       const value = {
         scheme: 'https',

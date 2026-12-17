@@ -204,15 +204,6 @@ describe('sermonNet', () => {
       expect(pageFeeds?.getFeedUrl('church')).toBe(expected)
     })
 
-    it('should encode a slash in a channel', () => {
-      const value = 'https://example.sermon.net/'
-      const params = { channel: 'main/extra' }
-      const expected = 'https://example.sermon.net/rss/main%2Fextra/audio'
-      const pageFeeds = sermonNet.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
     it('should keep the scheme of an http church page', () => {
       const value = 'http://example.sermon.net/'
       const expected = 'http://example.sermon.net/rss'

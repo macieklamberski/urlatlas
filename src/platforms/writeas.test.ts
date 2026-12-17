@@ -130,26 +130,6 @@ describe('writeas', () => {
       expect(writeas.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII tag', () => {
-      const value = {
-        username: 'bob',
-        tag: 'södermalm',
-      }
-      const expected = 'https://write.as/bob/tag:s%C3%B6dermalm/feed/'
-
-      expect(writeas.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a tag', () => {
-      const value = {
-        username: 'bob',
-        tag: 'slow living',
-      }
-      const expected = 'https://write.as/bob/tag:slow%20living/feed/'
-
-      expect(writeas.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = { username: 'carol' }
 

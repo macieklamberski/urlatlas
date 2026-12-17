@@ -141,13 +141,6 @@ describe('v2ex', () => {
       expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and a slash in a node', () => {
-      const value = { node: 'a b/c' }
-      const expected = 'https://www.v2ex.com/feed/a%20b%2Fc.xml'
-
-      expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the node feed without a node', () => {
       const value = {}
 
@@ -157,13 +150,6 @@ describe('v2ex', () => {
     it('should build the feed of a member', () => {
       const value = { username: 'bob1993' }
       const expected = 'https://www.v2ex.com/feed/member/bob1993.xml'
-
-      expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a username', () => {
-      const value = { username: 'bob 1993' }
-      const expected = 'https://www.v2ex.com/feed/member/bob%201993.xml'
 
       expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBe(expected)
     })

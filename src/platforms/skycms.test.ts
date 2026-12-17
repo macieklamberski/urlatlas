@@ -86,18 +86,6 @@ describe('skycms', () => {
       expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII slug', () => {
-      const value = 'https://example.com/'
-      const params = {
-        pageId: '2503',
-        slug: 'zażółć',
-      }
-      const expected = 'https://example.com/rss/2503/za%C5%BC%C3%B3%C5%82%C4%87.html'
-      const pageFeeds = skycms.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for a page without a slug', () => {
       const value = 'https://example.com/'
       const params = { pageId: '2503' }

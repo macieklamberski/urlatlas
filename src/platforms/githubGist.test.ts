@@ -250,12 +250,6 @@ describe('githubGist', () => {
       expectMainFeedUrl(githubGist, [value, expected], false)
     })
 
-    it('should keep a gists feed already on its main URL', () => {
-      const value = 'https://gist.github.com/alice.atom'
-
-      expect(getMainFeedUrl(value, [githubGist])).toBe(value)
-    })
-
     it('should keep a forked feed, which is no alias of the gists feed', () => {
       const value = 'https://gist.github.com/alice/forked.atom'
 

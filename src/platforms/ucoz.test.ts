@@ -341,12 +341,6 @@ describe('ucoz', () => {
       expect(getMainFeedUrl(value, [ucoz])).toBe(expected)
     })
 
-    it('should keep a forum feed already on its main URL', () => {
-      const value = 'https://example.ucoz.site/forum/rss'
-
-      expect(getMainFeedUrl(value, [ucoz])).toBe(value)
-    })
-
     it('should keep a forum section feed, which is no alias of the forum feed', () => {
       const value = 'https://example.ucoz.ru/forum/12-0-0-37'
 

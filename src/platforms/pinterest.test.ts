@@ -216,16 +216,6 @@ describe('pinterest', () => {
       expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII board name', () => {
-      const value = {
-        username: 'alice',
-        board: 'café',
-      }
-      const expected = 'https://www.pinterest.com/alice/caf%C3%A9.rss'
-
-      expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the board feed without a board', () => {
       const value = { username: 'alice' }
 

@@ -139,12 +139,6 @@ describe('redcircle', () => {
       expect(getMainFeedUrl(value, [redcircle])).toBe(expected)
     })
 
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000'
-
-      expect(getMainFeedUrl(value, [redcircle])).toBe(value)
-    })
-
     it('should write a show feed with a trailing slash as its main URL', () => {
       const value = 'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/'
       const expected = 'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000'

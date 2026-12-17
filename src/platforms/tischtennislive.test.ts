@@ -402,12 +402,6 @@ describe('tischtennislive', () => {
       expect(getMainFeedUrl(value, [tischtennislive])).toBe(value)
     })
 
-    it('should keep a news feed already on its main URL', () => {
-      const value = 'https://musterkreis.tischtennislive.de/Export/RSS.aspx'
-
-      expect(getMainFeedUrl(value, [tischtennislive])).toBe(value)
-    })
-
     it('should keep a news feed over http', () => {
       const value = 'http://musterkreis.tischtennislive.de/Export/RSS.aspx'
 

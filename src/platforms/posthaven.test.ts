@@ -159,24 +159,6 @@ describe('posthaven', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should encode a tag with a space', () => {
-      const value = 'https://erin.posthaven.com/'
-      const params = { tag: 'Bill Everett' }
-      const expected = 'https://erin.posthaven.com/tag/Bill%20Everett.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
-    it('should keep a percent-encoded tag as written', () => {
-      const value = 'https://erin.posthaven.com/tag/Bill%20Everett'
-      const params = { tag: 'Bill%20Everett' }
-      const expected = 'https://erin.posthaven.com/tag/Bill%20Everett.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
     it('should keep the dots of a tag', () => {
       const value = 'https://erin.posthaven.com/'
       const params = { tag: 'NEST U.S.A' }

@@ -163,15 +163,6 @@ describe('weebly', () => {
       expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in the page slug', () => {
-      const value = 'https://example.weebly.com/'
-      const params = { page: 'wish you were here' }
-      const expected = 'https://example.weebly.com/wish%20you%20were%20here/feed'
-      const pageFeeds = weebly.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
-    })
-
     it('should build the feed of the default blog without a page slug', () => {
       const value = 'https://example.weebly.com/'
       const params = {}

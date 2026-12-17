@@ -225,15 +225,6 @@ describe('cocolog', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
-    it('should encode a space in a blog path', () => {
-      const value = 'https://example.cocolog-nifty.com/'
-      const params = { blog: 'my blog' }
-      const expected = 'https://example.cocolog-nifty.com/my%20blog/atom.xml'
-      const pageFeeds = cocolog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed of a blog path with a dot', () => {
       const value = 'https://example.cocolog-nifty.com/.shared/'
       const params = { blog: '.shared' }

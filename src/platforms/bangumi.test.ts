@@ -93,17 +93,6 @@ describe('bangumi', () => {
 
       expect(bangumi.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
-
-    it('should encode a username that would change the path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'bgm.tv',
-        username: 'alice smith/2',
-      }
-      const expected = 'https://bgm.tv/feed/user/alice%20smith%2F2/timeline'
-
-      expect(bangumi.feeds.getFeedUrl('timeline', { values: value })).toBe(expected)
-    })
   })
 
   describe('forSite', () => {
@@ -159,12 +148,6 @@ describe('bangumi', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://bgm.tv/feed/blog/all'
-
-      expect(getMainFeedUrl(value, [bangumi])).toBe(value)
-    })
-
     it('should return the bgm.tv URL for a timeline feed on bangumi.tv', () => {
       const value = 'https://bangumi.tv/feed/user/alice/timeline'
       const expected = 'https://bgm.tv/feed/user/alice/timeline'

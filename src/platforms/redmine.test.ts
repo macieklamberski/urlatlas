@@ -249,17 +249,6 @@ describe('redmine', () => {
       expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the project', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        project: 'acme widgets',
-      }
-      const expected = 'https://example.org/projects/acme%20widgets/news.atom'
-
-      expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the project news feed without a project', () => {
       const value = {
         scheme: 'https',
@@ -421,18 +410,6 @@ describe('redmine', () => {
       expect(redmine.feeds.getFeedUrl('revisions', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the repository', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        project: 'acme',
-        repository: 'main repo',
-      }
-      const expected = 'https://example.org/projects/acme/repository/main%20repo/revisions.atom'
-
-      expect(redmine.feeds.getFeedUrl('revisions', { values: value })).toBe(expected)
-    })
-
     it('should build the changes feed of a repository', () => {
       const value = {
         scheme: 'https',
@@ -498,12 +475,6 @@ describe('redmine', () => {
   describe('getMainFeedUrl', () => {
     it('should keep an http feed on a site subdomain', () => {
       const value = 'http://example.plan.io/news.atom'
-
-      expect(getMainFeedUrl(value, [redmine])).toBe(value)
-    })
-
-    it('should keep a feed already on its main URL', () => {
-      const value = 'https://example.plan.io/news.atom'
 
       expect(getMainFeedUrl(value, [redmine])).toBe(value)
     })

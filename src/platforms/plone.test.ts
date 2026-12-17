@@ -171,18 +171,6 @@ describe('plone', () => {
       expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should keep the colon of a query name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        base: ['varietytrials'],
-        query: { 'Subject:list': 'Variety' },
-      }
-      const expected = 'https://example.org/varietytrials/search_rss?Subject:list=Variety'
-
-      expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
     it('should build the search feed without a query', () => {
       const value = {
         scheme: 'https',

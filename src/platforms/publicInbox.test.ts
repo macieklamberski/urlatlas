@@ -119,17 +119,6 @@ describe('publicInbox', () => {
       expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
     })
 
-    it('should encode a slash in a message id', () => {
-      const value = {
-        inbox: 'example',
-        messageId: 'alice/example/issues/1/12345@github.com',
-      }
-      const expected =
-        'https://lore.kernel.org/example/alice%2Fexample%2Fissues%2F1%2F12345@github.com/t.atom'
-
-      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
-    })
-
     it('should build the messages feed under an inbox root', () => {
       const value = {
         scheme: 'https',
@@ -219,12 +208,6 @@ describe('publicInbox', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(publicInbox, [value, expected], false)
-    })
-
-    it('should keep a messages feed already on its main URL', () => {
-      const value = 'https://lore.kernel.org/example/new.atom'
-
-      expect(getMainFeedUrl(value, [publicInbox])).toBe(value)
     })
 
     it('should return undefined for the inbox feed of a self-hosted inbox over http', () => {

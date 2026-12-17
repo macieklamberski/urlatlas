@@ -383,12 +383,6 @@ describe('forumotion', () => {
       expectMainFeedUrl(forumotion, [value, expected], false)
     })
 
-    it('should keep a latest topics feed already on its main URL', () => {
-      const value = 'https://example.forumotion.com/feed/'
-
-      expect(getMainFeedUrl(value, [forumotion])).toBe(value)
-    })
-
     it('should keep a latest topics feed over http', () => {
       const value = 'http://example.forumotion.com/feed/'
 

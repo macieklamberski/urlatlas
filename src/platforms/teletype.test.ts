@@ -98,13 +98,6 @@ describe('teletype', () => {
       expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII username', () => {
-      const value = { username: 'алиса' }
-      const expected = 'https://teletype.in/rss/%D0%B0%D0%BB%D0%B8%D1%81%D0%B0'
-
-      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 

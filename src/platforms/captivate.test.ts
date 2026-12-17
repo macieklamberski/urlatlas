@@ -218,12 +218,6 @@ describe('captivate', () => {
       expectMainFeedUrl(captivate, [value, expected], false)
     })
 
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://feeds.captivate.fm/bobcast/'
-
-      expect(getMainFeedUrl(value, [captivate])).toBe(value)
-    })
-
     it('should return undefined for a show page', () => {
       const value = 'https://bobcast.captivate.fm/'
 

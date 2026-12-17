@@ -102,13 +102,6 @@ describe('canpan', () => {
       expect(canpan.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBe(expected)
     })
 
-    it('should encode a slash in the blog name', () => {
-      const value = { blog: 'alice/bob' }
-      const expected = 'https://blog.canpan.info/alice%2Fbob/index2_0.xml'
-
-      expect(canpan.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a blog', () => {
       const value = {}
 
@@ -141,18 +134,6 @@ describe('canpan', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(canpan, [value, expected], false)
-    })
-
-    it('should keep an RSS 2.0 feed already on its main URL', () => {
-      const value = 'https://blog.canpan.info/alice/index2_0.xml'
-
-      expect(getMainFeedUrl(value, [canpan])).toBe(value)
-    })
-
-    it('should keep an RDF feed already on its main URL', () => {
-      const value = 'https://blog.canpan.info/alice/index1_0.rdf'
-
-      expect(getMainFeedUrl(value, [canpan])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

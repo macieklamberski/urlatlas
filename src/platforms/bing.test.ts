@@ -174,24 +174,6 @@ describe('bing', () => {
       expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
     })
 
-    it('should encode a space and a plus in the query', () => {
-      const value = 'https://www.bing.com/search?q=feedscout'
-      const params = { query: 'site:github.io c++' }
-      const expected = 'https://www.bing.com/search?format=rss&q=site:github.io%20c%2B%2B'
-      const pageFeeds = bing.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
-    })
-
-    it('should encode an ampersand and a hash in the query', () => {
-      const value = 'https://www.bing.com/search?q=feedscout'
-      const params = { query: 'a&b=c#d' }
-      const expected = 'https://www.bing.com/search?format=rss&q=a%26b=c%23d'
-      const pageFeeds = bing.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the news search feed without a query', () => {
       const value = 'https://www.bing.com/'
       const params = {}

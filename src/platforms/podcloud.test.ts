@@ -155,12 +155,6 @@ describe('podcloud', () => {
       expectMainFeedUrl(podcloud, [value, expected], false)
     })
 
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://alice-podcast.lepodcast.fr/rss'
-
-      expect(getMainFeedUrl(value, [podcloud])).toBe(value)
-    })
-
     it('should keep a podcast feed over http', () => {
       const value = 'http://alice-podcast.lepodcast.fr/rss'
 

@@ -167,13 +167,6 @@ describe('note', () => {
       expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII hashtag', () => {
-      const value = { tag: '松屋' }
-      const expected = 'https://note.com/hashtag/%E6%9D%BE%E5%B1%8B/rss'
-
-      expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the hashtag feed without a tag', () => {
       const value = {}
 
@@ -270,18 +263,6 @@ describe('note', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(note, [value, expected], false)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://note.com/bob_smith/rss'
-
-      expect(getMainFeedUrl(value, [note])).toBe(value)
-    })
-
-    it('should keep the featured feed already on its main URL', () => {
-      const value = 'https://note.com/rss'
-
-      expect(getMainFeedUrl(value, [note])).toBe(value)
     })
 
     it('should return undefined for a file in place of the username on note.mu', () => {

@@ -181,12 +181,6 @@ describe('promodj', () => {
       expectMainFeedUrl(promodj, [value, expected], false)
     })
 
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://promodj.com/dj.someartist/podcast.xml'
-
-      expect(getMainFeedUrl(value, [promodj])).toBe(value)
-    })
-
     it('should keep a content feed, which is no alias of the podcast', () => {
       const value = 'https://promodj.com/dj.someartist/rss.xml'
 

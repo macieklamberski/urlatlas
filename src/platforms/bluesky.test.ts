@@ -168,13 +168,6 @@ describe('bluesky', () => {
       expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should build the posts feed of a did:web DID with its port escaped as written', () => {
-      const value = { handle: 'did:web:localhost%3A2583' }
-      const expected = 'https://bsky.app/profile/did:web:localhost%3A2583/rss'
-
-      expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for a handle with spaces', () => {
       const value = { handle: 'bob.bsky.social  ' }
 

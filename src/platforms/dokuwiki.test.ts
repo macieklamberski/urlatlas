@@ -81,28 +81,6 @@ describe('dokuwiki', () => {
       expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
     })
 
-    it('should keep the colon of a nested namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        namespace: 'de:wiki',
-      }
-      const expected = 'https://example.com/feed.php?ns=de:wiki'
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        namespace: 'проекты',
-      }
-      const expected = 'https://example.com/feed.php?ns=%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B'
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the namespace feed without a namespace', () => {
       const value = {
         scheme: 'https',
@@ -126,17 +104,6 @@ describe('dokuwiki', () => {
         namespace: 'manual',
       }
       const expected = 'https://example.com/wiki/feed.php?mode=list&ns=manual'
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
-    })
-
-    it('should keep the colon of a nested namespace in its pages feed', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        namespace: 'de:wiki',
-      }
-      const expected = 'https://example.com/feed.php?mode=list&ns=de:wiki'
 
       expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
     })

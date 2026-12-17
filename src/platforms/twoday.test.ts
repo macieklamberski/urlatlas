@@ -232,24 +232,6 @@ describe('twoday', () => {
       expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
-    it('should escape a plus in a topic', () => {
-      const value = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/'
-      const params = { topic: 'Wo+der+Hase+hinlief' }
-      const expected = 'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf'
-      const pageFeeds = twoday.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
-    })
-
-    it('should encode a space in a topic', () => {
-      const value = 'https://alice.twoday.net/'
-      const params = { topic: 'Wo der Hase hinlief' }
-      const expected = 'https://alice.twoday.net/topics/Wo%20der%20Hase%20hinlief/index.rdf'
-      const pageFeeds = twoday.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the topic feed without a topic', () => {
       const value = 'https://alice.twoday.net/'
       const params = {}

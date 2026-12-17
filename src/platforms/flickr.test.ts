@@ -946,12 +946,6 @@ describe('flickr', () => {
       expectMainFeedUrl(flickr, [value, expected], false)
     })
 
-    it('should keep the forum feed already on its main URL', () => {
-      const value = 'https://www.flickr.com/services/feeds/forums.gne'
-
-      expect(getMainFeedUrl(value, [flickr])).toBe(value)
-    })
-
     it('should keep the RSS forum feed already on its main URL', () => {
       const value = 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200'
 

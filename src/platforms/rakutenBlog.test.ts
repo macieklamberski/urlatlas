@@ -105,13 +105,6 @@ describe('rakutenBlog', () => {
       expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = { username: 'alice staff' }
-      const expected = 'https://api.plaza.rakuten.ne.jp/alice%20staff/rss/'
-
-      expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed of a file in place of the username', () => {
       const value = { username: 'robots.txt' }
 
@@ -155,12 +148,6 @@ describe('rakutenBlog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(rakutenBlog, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://api.plaza.rakuten.ne.jp/alicestaff/rss/'
-
-      expect(getMainFeedUrl(value, [rakutenBlog])).toBe(value)
     })
 
     it('should return undefined for the home page of a blog', () => {

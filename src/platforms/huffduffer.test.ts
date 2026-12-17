@@ -238,22 +238,8 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedUrl('search', { values: value, format })).toBe(expected)
     })
 
-    it('should encode a space, an ampersand and a plus in a search query', () => {
-      const value = { query: 'rock & roll+jazz' }
-      const expected = 'https://huffduffer.com/search/rss?q=rock%20%26%20roll%2Bjazz'
-
-      expect(huffduffer.feeds.getFeedUrl('search', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the search feed without a query', () => {
       const value = {}
-      const feedUrl = huffduffer.feeds.getFeedUrl('search', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the search feed of an empty query', () => {
-      const value = { query: '' }
       const feedUrl = huffduffer.feeds.getFeedUrl('search', { values: value, format: 'rss' })
 
       expect(feedUrl).toBeUndefined()

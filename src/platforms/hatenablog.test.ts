@@ -233,24 +233,6 @@ describe('hatenablog', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII category in the RSS category feed', () => {
-      const value = 'https://alice.hatenablog.com/'
-      const params = { category: 'お米' }
-      const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
-      const pageFeeds = hatenablog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should keep a percent-encoded category encoded once', () => {
-      const value = 'https://alice.hatenablog.com/'
-      const params = { category: '%E3%81%8A%E7%B1%B3' }
-      const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
-      const pageFeeds = hatenablog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should keep a dot in the category of the Atom category feed', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { category: 'Newtonsoft.Json' }

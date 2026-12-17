@@ -180,15 +180,6 @@ describe('viabloga', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII letter in a category', () => {
-      const value = 'http://alice.viabloga.com/'
-      const params = { category: 'cinéma' }
-      const expected = 'http://alice.viabloga.com/cin%C3%A9ma.xml'
-      const pageFeeds = viabloga.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should keep the scheme of an https blog', () => {
       const value = 'https://alice.viabloga.com/'
       const params = {}

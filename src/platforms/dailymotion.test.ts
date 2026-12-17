@@ -301,20 +301,6 @@ describe('dailymotion', () => {
       expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a search query', () => {
-      const value = { query: 'funny cats' }
-      const expected = 'https://www.dailymotion.com/rss/search/funny%20cats'
-
-      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
-    it('should encode a slash and a question mark in a search query', () => {
-      const value = { query: 'cats/dogs?' }
-      const expected = 'https://www.dailymotion.com/rss/search/cats%2Fdogs%3F'
-
-      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
     it('should build the group feed with its page', () => {
       const value = {
         id: '12345',

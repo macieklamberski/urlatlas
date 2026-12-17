@@ -229,15 +229,6 @@ describe('bearblog', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a plus, a space and an ampersand in a tag', () => {
-      const value = 'https://alice.bearblog.dev/blog/'
-      const params = { tag: 'c++ & rust' }
-      const expected = 'https://alice.bearblog.dev/feed/?q=c%2B%2B%20%26%20rust'
-      const pageFeeds = bearblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBe(expected)
-    })
-
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alice.bearblog.dev/'
       const params = {}

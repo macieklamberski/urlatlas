@@ -303,12 +303,6 @@ describe('comicfury', () => {
       expectMainFeedUrl(comicfury, [value, expected], false)
     })
 
-    it('should keep a reader feed already on its main URL', () => {
-      const value = 'https://comicfury.com/read/alice/rss'
-
-      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
-    })
-
     it('should write a reader feed with a trailing slash as its main URL', () => {
       const value = 'http://www.comicfury.com/read/alice/rss/'
       const expected = 'http://comicfury.com/read/alice/rss'

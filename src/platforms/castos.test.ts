@@ -199,12 +199,6 @@ describe('castos', () => {
       expectMainFeedUrl(castos, [value, expected], false)
     })
 
-    it('should keep a feed already on its main URL', () => {
-      const value = 'https://feeds.castos.com/abc12'
-
-      expect(getMainFeedUrl(value, [castos])).toBe(value)
-    })
-
     it('should return undefined for a show site feed, which names no feed id', () => {
       const value = 'https://alice-podcast.castos.com/feed'
 

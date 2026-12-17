@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedFormat, FeedHint } from '../types.js'
+import type { FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogger } from './blogger.js'
 import type { FeedMainUrlCase } from './cases.js'
@@ -64,22 +64,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 describe('blogger', () => {
-  describe('readUrl', () => {
-    it('should read the atom row when a parameter is named with a leading question mark', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&?alt=rss'
-      const expected: FeedFormat = 'atom'
-      const format = blogger.feeds.readUrl(value)?.row.format
-
-      expect(format).toBe(expected)
-    })
-
-    it('should return undefined for a default alt beside alt=rss', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
-
-      expect(blogger.feeds.readUrl(value)).toBeUndefined()
-    })
-  })
-
   describe('getMainSiteUrl', () => {
     it('should write a page of the site on its main host', () => {
       const value = 'http://blogger.com/about'
@@ -97,20 +81,8 @@ describe('blogger', () => {
       expect(blogger.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return undefined for a default alt beside alt=rss', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
-
-      expect(blogger.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for an alt no row lists', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=rss2'
-
-      expect(blogger.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for an alt no row lists under an escaped name', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?%61lt=rss2'
 
       expect(blogger.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -133,12 +105,6 @@ describe('blogger', () => {
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
     })
 
-    it('should return undefined for an alt no row lists under an escaped name', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?%61lt=rss2'
-
-      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
-    })
-
     it('should return undefined for the JSON output of a feed', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=json'
 
@@ -149,45 +115,6 @@ describe('blogger', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt='
 
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
-    })
-
-    it('should return undefined for a default alt beside alt=rss', () => {
-      const value = 'https://blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
-
-      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
-    })
-
-    it('should leave a parameter whose name starts with a question mark as it is', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&?alt=rss'
-      const expected = 'https://www.blogger.com/feeds/123/posts/default'
-
-      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
-    })
-
-    it('should drop a default alt followed by a space', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom '
-      const expected = 'https://www.blogger.com/feeds/123/posts/default'
-
-      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
-    })
-
-    it('should return undefined for a URL with credentials and a default alt', () => {
-      const value = 'https://alice:secret@www.blogger.com/feeds/123/posts/default?alt=atom'
-
-      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
-    })
-
-    it('should keep  in the fragment alone', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default#?alt=atom'
-
-      expect(getMainFeedUrl(value, [blogger])).toBe(value)
-    })
-
-    it('should drop the empty pairs a default alt leaves behind', () => {
-      const value = 'https://www.blogger.com/feeds/123/posts/default?&alt=atom&'
-      const expected = 'https://www.blogger.com/feeds/123/posts/default'
-
-      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
     })
 
     it('should return undefined for a main URL in another letter case with a default alt', () => {

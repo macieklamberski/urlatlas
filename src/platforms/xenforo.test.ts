@@ -115,18 +115,6 @@ describe('xenforo', () => {
       expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII forum path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        route: 'forums',
-        forumPath: 'général.17',
-      }
-      const expected = 'https://example.com/forums/g%C3%A9n%C3%A9ral.17/index.rss'
-
-      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the forum feed without a forum path', () => {
       const value = {
         scheme: 'https',

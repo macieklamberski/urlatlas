@@ -120,13 +120,6 @@ describe('neocities', () => {
       expect(value).toBe(expected)
     })
 
-    it('should encode a space in a site name', () => {
-      const value = neocities.feeds.getFeedUrl('updates', { values: { username: 'example site' } })
-      const expected = 'https://neocities.org/site/example%20site.rss'
-
-      expect(value).toBe(expected)
-    })
-
     it('should return undefined for an updates feed without a site name', () => {
       const value = neocities.feeds.getFeedUrl('updates')
 

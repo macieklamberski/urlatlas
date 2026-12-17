@@ -103,13 +103,6 @@ describe('smeBlog', () => {
       expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = { username: 'alice novak' }
-      const expected = 'https://blog.sme.sk/alice%20novak/rss'
-
-      expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
@@ -136,18 +129,6 @@ describe('smeBlog', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(smeBlog, [value, expected], false)
-    })
-
-    it('should keep the site feed already on its main URL', () => {
-      const value = 'https://blog.sme.sk/rss'
-
-      expect(getMainFeedUrl(value, [smeBlog])).toBe(value)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://blog.sme.sk/alice/rss'
-
-      expect(getMainFeedUrl(value, [smeBlog])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

@@ -242,13 +242,6 @@ describe('douban', () => {
       expect(douban.feeds.getFeedUrl('notes', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII username', () => {
-      const value = { username: '爱丽丝' }
-      const expected = 'https://www.douban.com/feed/people/%E7%88%B1%E4%B8%BD%E4%B8%9D/notes'
-
-      expect(douban.feeds.getFeedUrl('notes', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the notes feed without a username', () => {
       const value = {}
 

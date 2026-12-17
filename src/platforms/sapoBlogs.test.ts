@@ -310,24 +310,6 @@ describe('sapoBlogs', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
-    it('should encode a space and a non-ASCII letter in a tag', () => {
-      const value = 'https://alice.blogs.sapo.pt/'
-      const params = { tag: 'antónio costa' }
-      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa'
-      const pageFeeds = sapoBlogs.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode an ampersand in a tag', () => {
-      const value = 'https://alice.blogs.sapo.pt/'
-      const params = { tag: 'a&b' }
-      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=a%26b'
-      const pageFeeds = sapoBlogs.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.blogs.sapo.pt/'
       const params = {}

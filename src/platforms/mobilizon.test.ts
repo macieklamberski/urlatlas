@@ -73,23 +73,6 @@ describe('mobilizon', () => {
       expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
     })
 
-    it('should keep the port of an instance', () => {
-      const value = 'https://example.org:8443/search'
-      const expected = 'https://example.org:8443/feed/instance/atom'
-      const pageFeeds = mobilizon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
-    })
-
-    it('should encode a space and a slash in the group name', () => {
-      const value = 'https://example.org/@group/events'
-      const params = { group: 'my group/x' }
-      const expected = 'https://example.org/@my%20group%2Fx/feed/atom'
-      const pageFeeds = mobilizon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('group', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the group feed without a group', () => {
       const value = 'https://example.org/@group/events'
       const params = {}

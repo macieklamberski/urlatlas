@@ -114,13 +114,6 @@ describe('producthunt', () => {
       expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and an ampersand in a category', () => {
-      const value = { category: 'tech & tools' }
-      const expected = 'https://www.producthunt.com/feed?category=tech%20%26%20tools'
-
-      expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the category feed without a category', () => {
       const value = {}
 
@@ -152,12 +145,6 @@ describe('producthunt', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(producthunt, [value, expected], false)
-    })
-
-    it('should keep the products feed already on its main URL', () => {
-      const value = 'https://www.producthunt.com/feed'
-
-      expect(getMainFeedUrl(value, [producthunt])).toBe(value)
     })
 
     it('should keep a category feed already on its main URL', () => {

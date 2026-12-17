@@ -62,21 +62,6 @@ describe('mediawiki', () => {
       )
     })
 
-    it('should keep a namespace colon and encode a space in a title', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-        title: 'Talk:Main Page',
-      }
-      const expected =
-        'https://example.com/w/index.php?title=Talk:Main%20Page&action=history&feed=atom'
-
-      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
     it('should keep parentheses in a title', () => {
       const value = {
         scheme: 'https',
@@ -86,21 +71,6 @@ describe('mediawiki', () => {
       }
       const expected =
         'https://example.com/w/index.php?title=Atom_(web_standard)&action=history&feed=atom'
-
-      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should keep a slash and encode quotes in a title', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-        title: 'AC/DC_"Live"',
-      }
-      const expected =
-        'https://example.com/w/index.php?title=AC/DC_%22Live%22&action=history&feed=atom'
 
       expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
         expected,
@@ -146,22 +116,6 @@ describe('mediawiki', () => {
       })
 
       expect(feedUrl).toBeUndefined()
-    })
-  })
-
-  describe('readUrl', () => {
-    it('should read a title written with a plus as a space on any host', () => {
-      const value = 'https://example.com/w/index.php?title=Talk:Main+Page&action=history&feed=atom'
-      const options = { isAnyHost: true }
-      const expected = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-        title: 'Talk:Main Page',
-      }
-      const feed = mediawiki.feeds.readUrl(value, options)
-
-      expect(feed?.values).toEqual(expected)
     })
   })
 

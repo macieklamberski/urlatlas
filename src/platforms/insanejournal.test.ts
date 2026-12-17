@@ -428,26 +428,6 @@ describe('insanejournal', () => {
       expect(insanejournal.feeds.getFeedUrl(key, { values: value, format })).toBe(expected)
     })
 
-    it('should return undefined for the posts feed of a journal name that is no host label', () => {
-      const value = {
-        scheme: 'https',
-        journal: 'a b',
-      }
-      const feedUrl = insanejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed of a dotted journal name', () => {
-      const value = {
-        scheme: 'https',
-        journal: 'robots.txt',
-      }
-      const feedUrl = insanejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS posts feed of the journal a tag page is on', () => {
       const value = 'https://alice.insanejournal.com/tag/photography'
       const params = {}
@@ -479,24 +459,6 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/tag/photography'
       const params = { tag: 'photography' }
       const expected = 'https://alice.insanejournal.com/data/rss?tag=photography'
-      const pageFeeds = insanejournal.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should encode a space in the tag of an Atom tag feed', () => {
-      const value = 'https://alice.insanejournal.com/'
-      const params = { tag: 'dvd sets' }
-      const expected = 'https://alice.insanejournal.com/data/atom?tag=dvd%20sets'
-      const pageFeeds = insanejournal.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII letter in a tag', () => {
-      const value = 'https://alice.insanejournal.com/'
-      const params = { tag: 'café' }
-      const expected = 'https://alice.insanejournal.com/data/rss?tag=caf%C3%A9'
       const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)

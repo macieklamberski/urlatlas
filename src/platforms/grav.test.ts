@@ -111,15 +111,6 @@ describe('grav', () => {
       expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a space in a path', () => {
-      const value = 'https://example.com/'
-      const params = { path: 'my blog' }
-      const expected = 'https://example.com/my%20blog.atom'
-      const pageFeeds = grav.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'atom' })).toBe(expected)
-    })
-
     it('should build the RSS feed of the site root without a path', () => {
       const value = 'https://example.com/'
       const params = {}

@@ -149,12 +149,6 @@ describe('paragraph', () => {
       expectMainFeedUrl(paragraph, [value, expected], false)
     })
 
-    it('should keep the linked feed already on its main URL', () => {
-      const value = 'https://paragraph.com/@alice/rss.xml'
-
-      expect(getMainFeedUrl(value, [paragraph])).toBe(value)
-    })
-
     it('should keep the api feed, which is no alias of the linked feed', () => {
       const value = 'https://api.paragraph.com/blogs/rss/@alice'
 

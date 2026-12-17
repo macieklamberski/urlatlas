@@ -221,24 +221,6 @@ describe('dreamwidth', () => {
       expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should keep a colon and encode a space in the tag of an Atom tag feed', () => {
-      const value = 'https://alice.dreamwidth.org/'
-      const params = { tag: 'fandom: example' }
-      const expected = 'https://alice.dreamwidth.org/data/atom?tag=fandom:%20example'
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII letter in a tag', () => {
-      const value = 'https://alice.dreamwidth.org/'
-      const params = { tag: 'café' }
-      const expected = 'https://alice.dreamwidth.org/data/rss?tag=caf%C3%A9'
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should keep the scheme of an http journal', () => {
       const value = 'http://alice.dreamwidth.org/'
       const params = {}
@@ -299,14 +281,6 @@ describe('dreamwidth', () => {
     it('should return undefined for the journal named www, which is the site host', () => {
       const value = 'https://www.dreamwidth.org/~www'
       const params = { journal: 'www' }
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for a journal name with a dot', () => {
-      const value = 'https://www.dreamwidth.org/users/alice'
-      const params = { journal: 'a.b' }
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()

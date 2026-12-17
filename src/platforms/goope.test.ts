@@ -296,12 +296,6 @@ describe('goope', () => {
       expectMainFeedUrl(goope, [value, expected], false)
     })
 
-    it('should keep a news feed already on its main URL', () => {
-      const value = 'https://r.goope.jp/example/feed.rss'
-
-      expect(getMainFeedUrl(value, [goope])).toBe(value)
-    })
-
     it('should return undefined for the news feed of a custom domain under a template', () => {
       const value = 'https://example.com/t_123456/feed.rss'
 

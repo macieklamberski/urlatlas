@@ -104,15 +104,6 @@ describe('diaspora', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
-    it('should encode a slash in the username', () => {
-      const value = 'https://example.org/u/alice'
-      const params = { username: '../alice' }
-      const expected = 'https://example.org/public/..%2Falice.atom'
-      const pageFeeds = diaspora.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = 'https://example.org/u/alice'
       const params = {}

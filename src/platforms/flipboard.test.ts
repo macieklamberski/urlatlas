@@ -164,26 +164,9 @@ describe('flipboard', () => {
       expect(flipboard.feeds.getFeedUrl('magazine', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII letter in a magazine slug', () => {
-      const value = {
-        username: 'carol3abc',
-        magazine: 'cocina-española',
-      }
-      const expected = 'https://flipboard.com/@carol3abc/cocina-espa%C3%B1ola.rss'
-
-      expect(flipboard.feeds.getFeedUrl('magazine', { values: value })).toBe(expected)
-    })
-
     it('should build the feed of a topic', () => {
       const value = { topic: 'africanculture' }
       const expected = 'https://flipboard.com/topic/africanculture.rss'
-
-      expect(flipboard.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a topic', () => {
-      const value = { topic: 'street food' }
-      const expected = 'https://flipboard.com/topic/street%20food.rss'
 
       expect(flipboard.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })

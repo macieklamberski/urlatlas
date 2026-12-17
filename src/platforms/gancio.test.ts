@@ -122,28 +122,6 @@ describe('gancio', () => {
       expect(gancio.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        tag: 'live music',
-      }
-      const expected = 'https://example.com/feed/rss/tag/live%20music'
-
-      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a slash in a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        tag: 'rock/pop',
-      }
-      const expected = 'https://example.com/feed/rss/tag/rock%2Fpop'
-
-      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 

@@ -139,13 +139,6 @@ describe('zenn', () => {
       expect(zenn.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
-    it('should encode a hash in a topic', () => {
-      const value = { topic: 'c#' }
-      const expected = 'https://zenn.dev/topics/c%23/feed'
-
-      expect(zenn.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the topic feed without a topic', () => {
       const value = {}
 

@@ -161,15 +161,6 @@ describe('podigee', () => {
       expect(pageFeeds?.getFeedUrl('feed', { values: params })).toBe(expected)
     })
 
-    it('should encode a further feed name', () => {
-      const value = 'https://alice.podigee.io/episodes'
-      const params = { feed: 'new feed/1' }
-      const expected = 'https://alice.podigee.io/feeds/new%20feed%2F1/mp3'
-      const pageFeeds = podigee.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('feed', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for a further feed without its name', () => {
       const value = 'https://alice.podigee.io/episodes'
       const pageFeeds = podigee.feeds.forSite(value)

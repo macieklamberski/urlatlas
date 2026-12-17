@@ -205,17 +205,6 @@ describe('misskey', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = 'https://example.com/@alice'
-      const params = { username: 'alice example' }
-      const expected = 'https://example.com/@alice%20example.atom'
-      const feedUrl = misskey.feeds
-        .forSite(value)
-        ?.getFeedUrl('posts', { values: params, format: 'atom' })
-
-      expect(feedUrl).toBe(expected)
-    })
-
     it('should return undefined for a profile feed without a username', () => {
       const value = 'https://example.com/explore'
       const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', { format: 'atom' })

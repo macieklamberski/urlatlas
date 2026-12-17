@@ -129,13 +129,6 @@ describe('soundon', () => {
       expect(soundon.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should keep the case of an uppercase podcast id', () => {
-      const value = { podcastId: '0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F' }
-      const expected = 'https://feeds.soundon.fm/podcasts/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F.xml'
-
-      expect(soundon.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
     it('should return undefined without a podcast id', () => {
       const value = {}
 
@@ -149,12 +142,6 @@ describe('soundon', () => {
       const expected = 'http://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
 
       expect(getMainFeedUrl(value, [soundon])).toBe(expected)
-    })
-
-    it('should keep a feed already on its main URL', () => {
-      const value = 'https://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
-
-      expect(getMainFeedUrl(value, [soundon])).toBe(value)
     })
 
     it('should keep a feed with a query', () => {

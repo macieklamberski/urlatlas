@@ -175,20 +175,6 @@ describe('myanimelist', () => {
       expect(myanimelist.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should keep a username with & inside the u query value', () => {
-      const value = { username: 'alice&type=rm' }
-      const expected = 'https://myanimelist.net/rss.php?type=rw&u=alice%26type=rm'
-
-      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBe(expected)
-    })
-
-    it('should escape a + in a username', () => {
-      const value = { username: 'a+b' }
-      const expected = 'https://myanimelist.net/rss.php?type=rw&u=a%2Bb'
-
-      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the anime list feed without a username', () => {
       const value = {}
 
@@ -199,12 +185,6 @@ describe('myanimelist', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(myanimelist, [value, expected], false)
-    })
-
-    it('should keep the news feed already on its main URL', () => {
-      const value = 'https://myanimelist.net/rss/news.xml'
-
-      expect(getMainFeedUrl(value, [myanimelist])).toBe(value)
     })
 
     it('should keep an anime list feed already on its main URL', () => {

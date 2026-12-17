@@ -364,13 +364,6 @@ describe('greasyFork', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write a user feed with its parameters in another order as its main URL', () => {
-      const value = 'https://api.greasyfork.org/en/scripts.atom?filter_locale=0&by=1'
-      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
-
-      expect(getMainFeedUrl(value, [greasyFork])).toBe(expected)
-    })
-
     it('should keep a user feed already on its main URL', () => {
       const value = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
 

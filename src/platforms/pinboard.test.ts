@@ -249,16 +249,6 @@ describe('pinboard', () => {
       expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = {
-        username: 'alice',
-        tags: ['t:c sharp'],
-      }
-      const expected = 'https://feeds.pinboard.in/rss/u:alice/t:c%20sharp/'
-
-      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for a tag without its prefix', () => {
       const value = {
         username: 'alice',

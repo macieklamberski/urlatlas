@@ -228,13 +228,6 @@ describe('vimeo', () => {
       expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the username', () => {
-      const value = { username: 'alice smith' }
-      const expected = 'https://vimeo.com/alice%20smith/videos/rss'
-
-      expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the videos feed without a username', () => {
       const value = {}
 

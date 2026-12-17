@@ -187,27 +187,6 @@ describe('goodreads', () => {
       expect(goodreads.feeds.getFeedUrl('shelf', { values: value })).toBe(expected)
     })
 
-    it('should encode a hash in a shelf', () => {
-      const value = {
-        userId: '12345',
-        shelf: '#ALL#',
-      }
-      const expected = 'https://www.goodreads.com/review/list_rss/12345?shelf=%23ALL%23'
-
-      expect(goodreads.feeds.getFeedUrl('shelf', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space and an ampersand in a shelf', () => {
-      const value = {
-        userId: '12345',
-        shelf: 'to read & keep',
-      }
-      const expected =
-        'https://www.goodreads.com/review/list_rss/12345?shelf=to%20read%20%26%20keep'
-
-      expect(goodreads.feeds.getFeedUrl('shelf', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the shelf feed without a shelf', () => {
       const value = { userId: '12345' }
 

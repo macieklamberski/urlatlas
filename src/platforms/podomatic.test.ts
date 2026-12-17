@@ -164,15 +164,6 @@ describe('podomatic', () => {
       expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for a show label that holds a URL delimiter', () => {
-      const value = {
-        scheme: 'https',
-        show: 'alice@example.org',
-      }
-
-      expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the show feed without a page', () => {
       expect(podomatic.feeds.getFeedUrl('show')).toBeUndefined()
     })

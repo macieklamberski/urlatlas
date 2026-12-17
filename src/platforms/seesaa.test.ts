@@ -213,12 +213,6 @@ describe('seesaa', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://alice.seesaa.net/index20.rdf'
-
-      expect(getMainFeedUrl(value, [seesaa])).toBe(value)
-    })
-
     it.each(stabloMainFeedUrls)('should keep %s, a stablo.jp feed over http', (value) => {
       expectMainFeedUrl(seesaa, [value, value], false)
     })

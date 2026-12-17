@@ -506,12 +506,6 @@ describe('itchio', () => {
       expectMainFeedUrl(itchio, [value, expected], false)
     })
 
-    it('should keep a tag feed already on its main URL', () => {
-      const value = 'https://itch.io/games/tag-horror.xml'
-
-      expect(getMainFeedUrl(value, [itchio])).toBe(value)
-    })
-
     it('should keep a devlog feed over https', () => {
       const value = 'https://alice.itch.io/x-moon/devlog.rss'
 

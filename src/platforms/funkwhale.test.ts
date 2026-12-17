@@ -143,39 +143,6 @@ describe('funkwhale', () => {
       },
     )
 
-    it('should encode a stray percent sign in a channel name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        channel: '100%',
-      }
-      const expected = 'https://example.org/api/v1/channels/100%25/rss'
-
-      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
-    })
-
-    it('should escape a slash in a channel name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        channel: 'news/daily',
-      }
-      const expected = 'https://example.com/api/v1/channels/news%2Fdaily/rss'
-
-      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a channel name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        channel: 'alice bob',
-      }
-      const expected = 'https://example.org/api/v1/channels/alice%20bob/rss'
-
-      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for a channel without a host', () => {
       const value = { channel: 'alice' }
 

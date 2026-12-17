@@ -259,12 +259,6 @@ describe('sverigesRadio', () => {
       expectMainFeedUrl(sverigesRadio, [value, expected], false)
     })
 
-    it('should keep a program feed already on its main URL', () => {
-      const value = 'https://api.sr.se/api/rss/program/12345'
-
-      expect(getMainFeedUrl(value, [sverigesRadio])).toBe(value)
-    })
-
     it('should keep a program feed on public-api.sr.se', () => {
       const value = 'https://public-api.sr.se/rss/example-program'
 

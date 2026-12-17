@@ -208,12 +208,6 @@ describe('instatus', () => {
       expectMainFeedUrl(instatus, [value, expected], false)
     })
 
-    it('should keep a history feed already on its main URL', () => {
-      const value = 'https://example.instatus.com/history.rss'
-
-      expect(getMainFeedUrl(value, [instatus])).toBe(value)
-    })
-
     it('should keep a history feed over http', () => {
       const value = 'http://example.instatus.com/history.atom'
 

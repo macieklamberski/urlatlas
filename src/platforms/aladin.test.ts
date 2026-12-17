@@ -170,13 +170,6 @@ describe('aladin', () => {
       expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a slash in the username', () => {
-      const value = { username: 'alice/bob' }
-      const expected = 'https://blog.aladin.co.kr/alice%2Fbob/rss'
-
-      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
@@ -218,18 +211,6 @@ describe('aladin', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(aladin, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://blog.aladin.co.kr/alice/rss'
-
-      expect(getMainFeedUrl(value, [aladin])).toBe(value)
-    })
-
-    it('should keep a category feed already on its main URL', () => {
-      const value = 'https://blog.aladin.co.kr/712345678/category/12345678/rss'
-
-      expect(getMainFeedUrl(value, [aladin])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

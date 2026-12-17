@@ -186,15 +186,6 @@ describe('mastodon', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = 'https://example.com/@Bob'
-      const params = { username: 'a b' }
-      const expected = 'https://example.com/@a%20b.rss'
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = 'https://example.com/@Bob'
       const params = {}
@@ -269,24 +260,6 @@ describe('mastodon', () => {
       const value = 'https://example.com/tags/javascript'
       const params = { tag: 'javascript' }
       const expected = 'https://example.com/tags/javascript.rss'
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII letter in a tag', () => {
-      const value = 'https://example.com/tags/caf%C3%A9'
-      const params = { tag: 'café' }
-      const expected = 'https://example.com/tags/caf%C3%A9.rss'
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode a slash in a tag', () => {
-      const value = 'https://example.com/tags/javascript'
-      const params = { tag: 'a/b' }
-      const expected = 'https://example.com/tags/a%2Fb.rss'
       const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)

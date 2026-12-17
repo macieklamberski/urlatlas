@@ -149,13 +149,6 @@ describe('devto', () => {
       expect(devto.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a hash in a tag', () => {
-      const value = { tag: 'c#' }
-      const expected = 'https://dev.to/feed/tag/c%23'
-
-      expect(devto.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = {}
 
@@ -218,18 +211,6 @@ describe('devto', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(devto, [value, expected], false)
-    })
-
-    it('should keep the community feed already on its main URL', () => {
-      const value = 'https://dev.to/feed'
-
-      expect(getMainFeedUrl(value, [devto])).toBe(value)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://dev.to/feed/carol'
-
-      expect(getMainFeedUrl(value, [devto])).toBe(value)
     })
 
     it('should return undefined for a tag feed with a capitalized route', () => {

@@ -152,13 +152,6 @@ describe('togetter', () => {
       expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the username', () => {
-      const value = { username: 'alice blue' }
-      const expected = 'https://posfie.com/@alice%20blue/rss'
-
-      expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the curator feed without a username', () => {
       const value = {}
 

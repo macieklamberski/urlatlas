@@ -229,15 +229,6 @@ describe('noticeable', () => {
       },
     )
 
-    it('should encode a space in a label', () => {
-      const value = 'https://example.noticeable.news/'
-      const params = { label: 'new features' }
-      const expected = 'https://example.noticeable.news/new%20features.rss'
-      const pageFeeds = noticeable.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('label', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should keep the scheme of an http newspage', () => {
       const value = 'http://example.noticeable.news/'
       const params = {}

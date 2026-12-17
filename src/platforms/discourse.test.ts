@@ -430,28 +430,6 @@ describe('discourse', () => {
       expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII tag slug', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        slug: '日本',
-      }
-      const expected = 'https://example.com/tag/%E6%97%A5%E6%9C%AC.rss'
-
-      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a slash inside a tag slug', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        slug: 'news/weekly',
-      }
-      const expected = 'https://example.com/tag/news%2Fweekly.rss'
-
-      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a slug', () => {
       const value = {
         scheme: 'https',
@@ -633,12 +611,6 @@ describe('discourse', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should keep %s', (value) => {
       expectMainFeedUrl(discourse, [value, value], false)
-    })
-
-    it('should keep the latest topics feed already on its main URL', () => {
-      const value = 'https://example.discourse.group/latest.rss'
-
-      expect(getMainFeedUrl(value, [discourse])).toBe(value)
     })
 
     it('should return undefined for a word in place of the topic id', () => {

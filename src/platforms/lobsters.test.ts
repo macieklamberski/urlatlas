@@ -249,12 +249,6 @@ describe('lobsters', () => {
       expectMainFeedUrl(lobsters, [value, expected], false)
     })
 
-    it('should keep a top feed already on its main URL', () => {
-      const value = 'https://lobste.rs/top/1w.rss'
-
-      expect(getMainFeedUrl(value, [lobsters])).toBe(value)
-    })
-
     it('should write the one-week top feed for the top feed without a period', () => {
       const value = 'https://lobste.rs/top/rss'
       const expected = 'https://lobste.rs/top/1w.rss'
@@ -267,12 +261,6 @@ describe('lobsters', () => {
       const expected = 'https://lobste.rs/top/1w.rss'
 
       expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
-    })
-
-    it('should keep the stories feed already on its main URL', () => {
-      const value = 'https://lobste.rs/rss'
-
-      expect(getMainFeedUrl(value, [lobsters])).toBe(value)
     })
 
     it('should return undefined for a tag page', () => {

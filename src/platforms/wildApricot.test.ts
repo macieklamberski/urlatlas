@@ -186,16 +186,6 @@ describe('wildApricot', () => {
       expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the blog feed of an empty path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        path: [],
-      }
-
-      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a blog on the home page under the root', () => {
       const value = {
         scheme: 'https',

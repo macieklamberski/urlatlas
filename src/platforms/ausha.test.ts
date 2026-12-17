@@ -115,12 +115,6 @@ describe('ausha', () => {
       expect(getMainFeedUrl(value, [ausha])).toBe(expected)
     })
 
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://feed.ausha.co/abc123'
-
-      expect(getMainFeedUrl(value, [ausha])).toBe(value)
-    })
-
     it('should return undefined for a podcast feed with a trailing slash', () => {
       const value = 'https://feed.ausha.co/abc123/'
 

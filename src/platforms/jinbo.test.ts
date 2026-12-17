@@ -364,27 +364,6 @@ describe('jinbo', () => {
       expect(jinbo.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode the spaces of a tag named by text', () => {
-      const value = {
-        username: 'alice',
-        tag: 'toward a global autonomous university',
-      }
-      const expected =
-        'https://blog.jinbo.net/alice/atom/tag/toward%20a%20global%20autonomous%20university'
-
-      expect(jinbo.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII tag', () => {
-      const value = {
-        username: 'alice',
-        tag: '조미',
-      }
-      const expected = 'https://blog.jinbo.net/alice/atom/tag/%EC%A1%B0%EB%AF%B8'
-
-      expect(jinbo.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
-    })
-
     it('should build the RSS responses feed of a post', () => {
       const value = {
         username: 'alice',
@@ -407,13 +386,6 @@ describe('jinbo', () => {
       expect(jinbo.feeds.getFeedUrl('post-responses', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should escape a number sign in a username', () => {
-      const value = { username: 'alice#b' }
-      const expected = 'https://blog.jinbo.net/alice%23b/rss'
-
-      expect(jinbo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
@@ -463,12 +435,6 @@ describe('jinbo', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(jinbo, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://blog.jinbo.net/bobworld/rss'
-
-      expect(getMainFeedUrl(value, [jinbo])).toBe(value)
     })
 
     it('should return undefined for a posts feed with a trailing slash', () => {

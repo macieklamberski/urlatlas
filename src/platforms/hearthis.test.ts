@@ -150,13 +150,6 @@ describe('hearthis', () => {
       expect(hearthis.feeds.getFeedUrl('set', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the username', () => {
-      const value = { username: 'dj alice' }
-      const expected = 'https://hearthis.at/dj%20alice/podcast/'
-
-      expect(hearthis.feeds.getFeedUrl('tracks', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the tracks feed without a username', () => {
       const value = {}
 

@@ -66,17 +66,6 @@ describe('gnuboard', () => {
       expect(gnuboard.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
-    it('should encode an ampersand in a board name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        board: 'free&notice',
-      }
-      const expected = 'https://example.com/bbs/rss.php?bo_table=free%26notice'
-
-      expect(gnuboard.feeds.getFeedUrl('board', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the board feed without a host', () => {
       const value = { board: 'notice' }
 

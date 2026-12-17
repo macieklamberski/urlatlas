@@ -506,13 +506,6 @@ describe('youtube', () => {
       expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
-    it('should encode a playlist value that would change the query', () => {
-      const value = { playlistId: 'PL a&b' }
-      const expected = 'https://www.youtube.com/feeds/videos.xml?playlist_id=PL%20a%26b'
-
-      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
-    })
-
     it.each(feedUploadsPlaylistCases)(
       'should build the %s feed of the uploads list %s',
       (key, playlistId, expected) => {

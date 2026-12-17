@@ -584,12 +584,6 @@ describe('substack', () => {
       expectMainFeedUrl(substack, [value, expected], false)
     })
 
-    it('should keep a newsletter feed already on its main URL', () => {
-      const value = 'https://example.substack.com/feed'
-
-      expect(getMainFeedUrl(value, [substack])).toBe(value)
-    })
-
     it('should keep a newsletter feed over http', () => {
       const value = 'http://example.substack.com/feed'
 

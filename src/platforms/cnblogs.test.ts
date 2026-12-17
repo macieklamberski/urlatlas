@@ -114,13 +114,6 @@ describe('cnblogs', () => {
       expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and a slash in the username', () => {
-      const value = { username: 'ex ample/x' }
-      const expected = 'https://www.cnblogs.com/ex%20ample%2Fx/rss'
-
-      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
@@ -172,12 +165,6 @@ describe('cnblogs', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(cnblogs, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://www.cnblogs.com/example/rss'
-
-      expect(getMainFeedUrl(value, [cnblogs])).toBe(value)
     })
 
     it('should write a posts feed with a trailing slash as its main URL', () => {

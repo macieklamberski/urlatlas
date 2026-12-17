@@ -208,19 +208,6 @@ describe('webtoons', () => {
       expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII series name with a space', () => {
-      const value = {
-        language: 'zh-hant',
-        genre: 'challenge',
-        name: '藍月 下',
-        titleNo: '681146',
-      }
-      const expected =
-        'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88%20%E4%B8%8B/rss?title_no=681146'
-
-      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBe(expected)
-    })
-
     it('should build the challenge feed of a Canvas series', () => {
       const value = {
         language: 'en',

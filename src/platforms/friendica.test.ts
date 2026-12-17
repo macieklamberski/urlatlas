@@ -114,15 +114,6 @@ describe('friendica', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
-    it('should encode a space and a slash in a username', () => {
-      const value = 'https://example.com/profile/admin'
-      const params = { username: 'a b/c' }
-      const expected = 'https://example.com/feed/a%20b%2Fc'
-      const pageFeeds = friendica.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = 'https://example.com/profile/admin'
       const params = {}

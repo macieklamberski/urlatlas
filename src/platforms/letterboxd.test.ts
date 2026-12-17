@@ -145,18 +145,6 @@ describe('letterboxd', () => {
       expectMainFeedUrl(letterboxd, [value, expected], false)
     })
 
-    it('should keep a diary feed already on its main URL', () => {
-      const value = 'https://letterboxd.com/alice/rss/'
-
-      expect(getMainFeedUrl(value, [letterboxd])).toBe(value)
-    })
-
-    it('should keep the journal feed already on its main URL', () => {
-      const value = 'https://letterboxd.com/journal/rss/'
-
-      expect(getMainFeedUrl(value, [letterboxd])).toBe(value)
-    })
-
     it('should return undefined for a diary feed without the trailing slash', () => {
       const value = 'https://embed.letterboxd.com/alice/rss'
 

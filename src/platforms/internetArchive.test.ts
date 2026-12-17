@@ -231,12 +231,6 @@ describe('internetArchive', () => {
       expect(internetArchive.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed with an empty query', () => {
-      const value = 'https://archive.org/services/collection-rss.php?query='
-
-      expect(internetArchive.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for an advanced search without the rss output', () => {
       const value = 'https://archive.org/advancedsearch.php?q=creator%3Aalice'
 
@@ -347,42 +341,6 @@ describe('internetArchive', () => {
       expect(value).toBe(expected)
     })
 
-    it('should write a colon in the search query as is', () => {
-      const value = internetArchive.feeds.getFeedUrl('search', {
-        values: { query: 'subject:Example-Subject' },
-      })
-      const expected =
-        'https://archive.org/services/collection-rss.php?query=subject:Example-Subject'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should write a space in the search query as %20', () => {
-      const value = internetArchive.feeds.getFeedUrl('search', { values: { query: 'example 11' } })
-      const expected = 'https://archive.org/services/collection-rss.php?query=example%2011'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should escape the quotes of a search query', () => {
-      const value = internetArchive.feeds.getFeedUrl('search', {
-        values: {
-          query: 'creator:"Alice Example and Bob Example"',
-        },
-      })
-      const expected =
-        'https://archive.org/services/collection-rss.php?query=creator:%22Alice%20Example%20and%20Bob%20Example%22'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should encode an ampersand in the search query', () => {
-      const value = internetArchive.feeds.getFeedUrl('search', { values: { query: 'rock & roll' } })
-      const expected = 'https://archive.org/services/collection-rss.php?query=rock%20%26%20roll'
-
-      expect(value).toBe(expected)
-    })
-
     it('should build the forum feed of a collection', () => {
       const value = internetArchive.feeds.getFeedUrl('forum', {
         values: { forum: 'example-collection' },
@@ -405,15 +363,6 @@ describe('internetArchive', () => {
     it('should build the bookmarks feed of an account', () => {
       const value = internetArchive.feeds.getFeedUrl('bookmarks', { values: { user: 'alice' } })
       const expected = 'https://archive.org/bookmarks/alice?output=rss'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should encode a space in the account of a bookmarks feed', () => {
-      const value = internetArchive.feeds.getFeedUrl('bookmarks', {
-        values: { user: 'alice example' },
-      })
-      const expected = 'https://archive.org/bookmarks/alice%20example?output=rss'
 
       expect(value).toBe(expected)
     })

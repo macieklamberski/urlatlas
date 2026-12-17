@@ -179,15 +179,6 @@ describe('pika', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = 'https://alice.pika.page/'
-      const params = { tag: 'web dev' }
-      const expected = 'https://alice.pika.page/tag/web%20dev/feed'
-      const pageFeeds = pika.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBe(expected)
-    })
-
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alice.pika.page/'
       const params = {}

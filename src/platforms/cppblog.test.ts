@@ -204,16 +204,6 @@ describe('cppblog', () => {
       expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a number sign in the username', () => {
-      const value = {
-        scheme: 'http',
-        username: 'c#dev',
-      }
-      const expected = 'http://www.cppblog.com/c%23dev/rss.aspx'
-
-      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 

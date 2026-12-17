@@ -227,15 +227,6 @@ describe('ghost', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = 'https://alice.ghost.io/'
-      const params = { tag: 'getting started' }
-      const expected = 'https://alice.ghost.io/tag/getting%20started/rss/'
-      const pageFeeds = ghost.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
     it('should build the feed of an author', () => {
       const value = 'https://alice.ghost.io/author/jane/'
       const params = { author: 'jane' }

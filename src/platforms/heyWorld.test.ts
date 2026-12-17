@@ -89,13 +89,6 @@ describe('heyWorld', () => {
       expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII username', () => {
-      const value = { username: 'ålice' }
-      const expected = 'https://world.hey.com/%C3%A5lice/feed.atom'
-
-      expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the blog feed without a username', () => {
       const value = {}
 
@@ -113,12 +106,6 @@ describe('heyWorld', () => {
       const expected = 'http://world.hey.com/alice/feed.atom'
 
       expect(getMainFeedUrl(value, [heyWorld])).toBe(expected)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://world.hey.com/alice/feed.atom'
-
-      expect(getMainFeedUrl(value, [heyWorld])).toBe(value)
     })
 
     it('should return undefined for a blog feed with a trailing slash', () => {

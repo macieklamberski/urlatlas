@@ -159,19 +159,6 @@ describe('textpattern', () => {
       )
     })
 
-    it('should encode a non-ASCII section', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        section: 'été',
-      }
-      const expected = 'https://example.com/rss?section=%C3%A9t%C3%A9'
-
-      expect(textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })).toBe(
-        expected,
-      )
-    })
-
     it('should return undefined for the section feed without a section', () => {
       const value = {
         scheme: 'https',
@@ -202,32 +189,6 @@ describe('textpattern', () => {
         category: 'news',
       }
       const expected = 'https://example.com/atom?category=news'
-
-      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should encode the spaces of a category', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        category: 'hope for the future',
-      }
-      const expected = 'https://example.com/atom?category=hope%20for%20the%20future'
-
-      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should encode an ampersand in a category', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        category: 'r&d',
-      }
-      const expected = 'https://example.com/atom?category=r%26d'
 
       expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
         expected,

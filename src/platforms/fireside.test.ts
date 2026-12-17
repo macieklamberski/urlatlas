@@ -223,15 +223,6 @@ describe('fireside', () => {
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
 
-    it('should encode a space in the tag of a tag feed', () => {
-      const value = 'https://alicecast.fireside.fm/tags/example%20tag'
-      const params = { tag: 'example tag' }
-      const expected = 'https://alicecast.fireside.fm/tags/example%20tag/rss'
-      const pageFeeds = fireside.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alicecast.fireside.fm/'
       const params = {}

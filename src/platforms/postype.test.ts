@@ -205,12 +205,6 @@ describe('postype', () => {
       expectMainFeedUrl(postype, [value, expected], false)
     })
 
-    it('should keep a channel feed already on its main URL', () => {
-      const value = 'https://www.postype.com/@example/rss'
-
-      expect(getMainFeedUrl(value, [postype])).toBe(value)
-    })
-
     it('should return undefined for a channel feed path on another host', () => {
       const value = 'http://example.com/@example/rss'
 

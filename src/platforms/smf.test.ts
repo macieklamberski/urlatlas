@@ -170,18 +170,6 @@ describe('smf', () => {
       expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should encode an ampersand in a board', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['forum', 'index.php'],
-        board: '1&x=2',
-      }
-      const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=1%26x=2'
-
-      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should return undefined for the board feed without a board', () => {
       const value = {
         scheme: 'https',

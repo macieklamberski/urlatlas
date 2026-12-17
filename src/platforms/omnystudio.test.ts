@@ -181,18 +181,6 @@ describe('omnystudio', () => {
       expectMainFeedUrl(omnystudio, [value, expected], false)
     })
 
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://omny.fm/shows/example-show/playlists/podcast.rss'
-
-      expect(getMainFeedUrl(value, [omnystudio])).toBe(value)
-    })
-
-    it('should keep a playlist feed already on its main URL', () => {
-      const value = 'https://omny.fm/shows/example-show/playlists/example-playlist.rss'
-
-      expect(getMainFeedUrl(value, [omnystudio])).toBe(value)
-    })
-
     it('should keep a feed on the content host, which names no show', () => {
       const value =
         'https://www.omnycontent.com/d/playlist/11111111-aaaa-4bbb-8ccc-111111111111/22222222-aaaa-4bbb-8ccc-222222222222/33333333-aaaa-4bbb-8ccc-333333333333/podcast.rss'

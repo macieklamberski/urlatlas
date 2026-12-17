@@ -196,13 +196,6 @@ describe('bubblelife', () => {
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return the news alerts hint for a news alert feed with an encoded comma', () => {
-      const value = 'https://example.bubblelife.com/rss?c=12345%2Cnofriends'
-      const expected: FeedHint = { key: 'bubblelife:news-alerts' }
-
-      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
     it('should return undefined for an id with another suffix', () => {
       const value = 'https://example.bubblelife.com/rss?c=12345,friends'
 

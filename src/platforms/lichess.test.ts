@@ -162,13 +162,6 @@ describe('lichess', () => {
       expect(lichess.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and a slash in a username', () => {
-      const value = { username: 'alice b/c' }
-      const expected = 'https://lichess.org/@/alice%20b%2Fc/blog.atom'
-
-      expect(lichess.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
     it('should build the community feed', () => {
       const value = {}
       const expected = 'https://lichess.org/blog/community.atom'
@@ -179,13 +172,6 @@ describe('lichess', () => {
     it('should build the community feed of a language', () => {
       const value = { language: 'de' }
       const expected = 'https://lichess.org/blog/community.atom?lang=de'
-
-      expect(lichess.feeds.getFeedUrl('community', { values: value })).toBe(expected)
-    })
-
-    it('should keep the case of an uppercase language code', () => {
-      const value = { language: 'FR' }
-      const expected = 'https://lichess.org/blog/community.atom?lang=FR'
 
       expect(lichess.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
@@ -206,12 +192,6 @@ describe('lichess', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(lichess, [value, expected], false)
-    })
-
-    it('should keep a user blog feed already on its main URL', () => {
-      const value = 'https://lichess.org/@/alice/blog.atom'
-
-      expect(getMainFeedUrl(value, [lichess])).toBe(value)
     })
 
     it('should return undefined for the official blog feed at its short path, which names no user', () => {

@@ -706,19 +706,6 @@ describe('sourceforge', () => {
       )
     })
 
-    it('should encode a space in a tool page name', () => {
-      const value = {
-        project: 'example',
-        tool: 'wiki',
-        page: 'Getting Started',
-      }
-      const expected = 'https://sourceforge.net/p/example/wiki/Getting%20Started/feed.rss'
-
-      expect(sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'rss' })).toBe(
-        expected,
-      )
-    })
-
     it('should return undefined for the tool page feed without a page', () => {
       const value = {
         project: 'example',

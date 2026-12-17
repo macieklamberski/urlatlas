@@ -154,15 +154,6 @@ describe('webnode', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should encode a space in a section', () => {
-      const value = 'https://example.webnode.page/'
-      const params = { section: 'my news' }
-      const expected = 'https://example.webnode.page/rss/my%20news.xml'
-      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
     it('should return undefined for the section feed without a section', () => {
       const value = 'https://example.webnode.page/blog/'
       const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section')

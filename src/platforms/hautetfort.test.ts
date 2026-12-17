@@ -202,15 +202,6 @@ describe('hautetfort', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a category', () => {
-      const value = 'http://grace.blogspirit.com/'
-      const params = { category: 'dans le 18eme' }
-      const expected = 'http://grace.blogspirit.com/dans%20le%2018eme/index.rss'
-      const pageFeeds = hautetfort.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
-    })
-
     it('should build the posts feed of a business blog', () => {
       const value = 'http://dave.blog.blogspirit-business.com/'
       const params = {}

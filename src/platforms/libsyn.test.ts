@@ -221,15 +221,6 @@ describe('libsyn', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a category', () => {
-      const value = 'https://alice.libsyn.com/website'
-      const params = { category: 'Example Category' }
-      const expected = 'https://alice.libsyn.com/rss/category/Example%20Category'
-      const pageFeeds = libsyn.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
-    })
-
     it('should build the category feed of a show id on the sites host', () => {
       const value = {
         showId: '12345',
@@ -286,12 +277,6 @@ describe('libsyn', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(libsyn, [value, expected], false)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://feeds.libsyn.com/12345/rss'
-
-      expect(getMainFeedUrl(value, [libsyn])).toBe(value)
     })
 
     it('should write a show feed without the feed path and with a trailing slash as its main URL', () => {

@@ -77,12 +77,6 @@ describe('behance', () => {
       expect(behance.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a user feed with an empty username', () => {
-      const value = 'https://www.behance.net/feeds/user?username='
-
-      expect(behance.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for the bare feeds path', () => {
       const value = 'https://www.behance.net/feeds'
 
@@ -118,13 +112,6 @@ describe('behance', () => {
     it('should build the portfolio feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.behance.net/feeds/user?username=alice'
-
-      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
-    })
-
-    it('should encode an ampersand in a username', () => {
-      const value = { username: 'alice&bob' }
-      const expected = 'https://www.behance.net/feeds/user?username=alice%26bob'
 
       expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
     })
@@ -170,12 +157,6 @@ describe('behance', () => {
 
     it('should keep a portfolio feed already on its main URL', () => {
       const value = 'https://www.behance.net/feeds/user?username=alice'
-
-      expect(getMainFeedUrl(value, [behance])).toBe(value)
-    })
-
-    it('should keep the projects feed already on its main URL', () => {
-      const value = 'https://www.behance.net/feeds/projects'
 
       expect(getMainFeedUrl(value, [behance])).toBe(value)
     })

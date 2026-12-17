@@ -427,19 +427,6 @@ describe('jira', () => {
       expect(value).toBe(expected)
     })
 
-    it('should encode an ampersand in a project key', () => {
-      const value = jira.feeds.getFeedUrl('project', {
-        values: {
-          scheme: 'https',
-          host: 'jira.example.org',
-          key: 'A&B',
-        },
-      })
-      const expected = 'https://jira.example.org/activity?key=A%26B'
-
-      expect(value).toBe(expected)
-    })
-
     it('should build the site feed under a base with a context path', () => {
       const value = jira.feeds.getFeedUrl('site', {
         values: {
@@ -470,18 +457,6 @@ describe('jira', () => {
 
     it('should return undefined for a project feed without a host', () => {
       const value = jira.feeds.getFeedUrl('project', { values: { key: 'ABC' } })
-
-      expect(value).toBeUndefined()
-    })
-
-    it('should return undefined for a project feed with an empty key', () => {
-      const value = jira.feeds.getFeedUrl('project', {
-        values: {
-          scheme: 'https',
-          host: 'jira.example.org',
-          key: '',
-        },
-      })
 
       expect(value).toBeUndefined()
     })

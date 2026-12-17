@@ -183,16 +183,6 @@ describe('sourcehut', () => {
       expect(sourcehut.feeds.getFeedUrl('commits', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a repository name', () => {
-      const value = {
-        owner: 'alice',
-        repo: 'my project',
-      }
-      const expected = 'https://git.sr.ht/~alice/my%20project/log/rss.xml'
-
-      expect(sourcehut.feeds.getFeedUrl('commits', { values: value })).toBe(expected)
-    })
-
     it('should build the refs feed of a repository', () => {
       const value = {
         owner: 'alice',

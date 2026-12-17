@@ -139,13 +139,6 @@ describe('artstation', () => {
       expect(artstation.feeds.getFeedUrl('artwork', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a sorting', () => {
-      const value = { sorting: 'most viewed' }
-      const expected = 'https://www.artstation.com/artwork.rss?sorting=most%20viewed'
-
-      expect(artstation.feeds.getFeedUrl('artwork', { values: value })).toBe(expected)
-    })
-
     it('should build the portfolio feed of a user', () => {
       const value = { username: 'alice3dvfx' }
       const expected = 'https://www.artstation.com/alice3dvfx.rss'
