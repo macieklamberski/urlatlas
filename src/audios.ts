@@ -1,5 +1,0 @@
-export { audioboom } from './audios/audioboom.js'
-export { buzzsprout } from './audios/buzzsprout.js'
-export { megaphone } from './audios/megaphone.js'
-export { spreaker } from './audios/spreaker.js'
-export { wikimedia } from './audios/wikimedia.js'

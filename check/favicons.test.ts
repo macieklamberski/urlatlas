@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { isString, parseUrl } from 'trousse'
-import * as faviconTables from '../src/favicons.js'
+import * as faviconTables from '../src/exports/favicons.js'
 import type { AnyFaviconUrlTable } from '../src/types.js'
 import favicons from './favicons.jsonc'
 
