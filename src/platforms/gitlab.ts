@@ -71,6 +71,7 @@ const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}/users/{user}{/tail*}' },
   { key: 'branch', main: '{scheme}://{host}{/project*}/-/commits/{branch}{/file*}' },
   { key: 'branch', main: '{scheme}://{host}{/project*}/-/tree/{branch}{/file*}' },
+  { key: 'branch', main: '{scheme}://{host}{/project*}/-/blob/{branch}{/file*}' },
   { key: 'branch', main: '{scheme}://{host}{/project*}/-/commits/{branch}' },
   { key: 'branch', main: '{scheme}://{host}{/project*}/-/tree/{branch}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/-{/feature*}' },

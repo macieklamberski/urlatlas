@@ -18,6 +18,7 @@ Each kind of URL is a table of its own on the platform:
 | `images` | Which file is the image an embed or a page shows, as a GIF or a chart |
 | `videos` | Which video file an embed or a page plays |
 | `audios` | Which audio file an embed or a page plays, as a podcast episode's mp3 |
+| `files` | Which URL downloads a shared file of any type, as a Dropbox, GitHub or Google Drive file |
 
 ## Usage
 
@@ -244,6 +245,17 @@ const embed = spreaker.readUrl('https://widget.spreaker.com/player?episode_id=73
 
 spreakerAudios.buildUrl('episode', embed?.values ?? {})
 // 'https://api.spreaker.com/v2/episodes/73938460/play.mp3'
+```
+
+### Find a shared file
+
+The file tables come from `urlatlas/files`, for hosts that serve a file of any type, and each writes the URL that downloads it:
+
+```ts
+import { github } from 'urlatlas/files'
+
+github.getMainUrl('https://github.com/alien70/InterntOfThings/blob/master/images/0915_SiLabs_Table2.gif')
+// 'https://raw.githubusercontent.com/alien70/InterntOfThings/master/images/0915_SiLabs_Table2.gif'
 ```
 
 ### Check whether a URL is on a platform
