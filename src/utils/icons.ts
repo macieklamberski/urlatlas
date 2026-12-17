@@ -1,9 +1,53 @@
-import type { UrlBuildOptions, UrlTable, UrlTableOptions, UrlValues } from 'urlmason'
-import type { IconUrlRow } from '../types.js'
+import type { UrlBuildOptions, UrlRow, UrlTable, UrlTableOptions, UrlValues } from 'urlmason'
+import type { IconEntry, IconUrlRow, IconUrlTable } from '../types.js'
 import type { ExactRow } from './rows.js'
 import { defineTable } from './tables.js'
 
-type IconBuilds<Key extends string, Row> = Pick<UrlTable<Key, Row>, 'buildUrl' | 'buildUrls'>
+type UrlBuilds<Key extends string, Row> = Pick<UrlTable<Key, Row>, 'buildUrl' | 'buildUrls'>
+
+type IconBuilds<Key extends string, Row> = Pick<
+  IconUrlTable<Key, Row>,
+  'buildUrl' | 'buildUrls' | 'getIconEntry'
+>
+
+type RowEntry<Uri> = Pick<IconEntry, 'pointers' | 'value'> & {
+  uri: Uri
+}
+
+// Builds the rows of a key one at a time, in the order written, and returns what the first row
+// that builds gives, with that row's pointers and value.
+export const buildRowEntry = <Row extends UrlRow & Pick<IconUrlRow, 'pointers' | 'value'>, Uri>(
+  rows: Array<Row>,
+  key: string,
+  build: (isRow: (candidate: Row) => boolean, row: Row) => Uri | undefined,
+): RowEntry<Uri> | undefined => {
+  for (const row of rows) {
+    if (row.key !== key) {
+      continue
+    }
+
+    const uri = build(
+      (candidate) => candidate.main === row.main && candidate.variant === row.variant,
+      row,
+    )
+
+    if (uri === undefined) {
+      continue
+    }
+
+    const entry: RowEntry<Uri> = { uri }
+
+    if (row.pointers) {
+      entry.pointers = row.pointers
+    }
+
+    if (row.value) {
+      entry.value = row.value
+    }
+
+    return entry
+  }
+}
 
 // A build skips a placeholder row, besides the rows the caller's own `select` leaves out.
 const skipPlaceholders = <Row extends IconUrlRow>(
@@ -16,11 +60,27 @@ const skipPlaceholders = <Row extends IconUrlRow>(
 }
 
 const onBuilds = <Key extends string, Row extends IconUrlRow>(
-  page: IconBuilds<Key, Row>,
+  page: UrlBuilds<Key, Row>,
+  rows: Array<Row>,
 ): IconBuilds<Key, Row> => {
   return {
     buildUrl: (key, values, options) => page.buildUrl(key, values, skipPlaceholders(options)),
     buildUrls: (key, values, options) => page.buildUrls(key, values, skipPlaceholders(options)),
+    getIconEntry: (key, values, options) => {
+      const { select, ...rest } = skipPlaceholders(options)
+      const entry = buildRowEntry(rows, key, (isRow) => {
+        return page.buildUrl(key, values, {
+          ...rest,
+          select: (row) => isRow(row) && (select?.(row) ?? true),
+        })
+      })
+
+      if (!entry) {
+        return
+      }
+
+      return { ...entry, key }
+    },
   }
 }
 
@@ -29,7 +89,7 @@ const onBuilds = <Key extends string, Row extends IconUrlRow>(
 export const defineIconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends IconUrlRow>(
   rows: Array<ExactRow<Row, IconUrlRow>>,
   options: UrlTableOptions = {},
-): UrlTable<Row['key'], Row> => {
+): IconUrlTable<Row['key'], Row> => {
   const urls = defineTable<Row>(rows, {
     ...options,
     lenient: { slashRun: true, hostWww: true, ...options.lenient },
@@ -38,7 +98,7 @@ export const defineIconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Icon
 
   return {
     ...urls,
-    ...onBuilds(urls),
+    ...onBuilds(urls, urls.rows),
     // Read then build on the row that read: the main URL writes the values it names and drops the
     // rest, so another size or crop of the same image becomes the one the main URL writes.
     getMainUrl: (url, options = {}) => {
@@ -57,7 +117,7 @@ export const defineIconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Icon
     forSite: (url) => {
       const page = urls.forSite(url)
 
-      return page && onBuilds(page)
+      return page && onBuilds(page, urls.rows)
     },
   }
 }
@@ -70,9 +130,9 @@ export type IconBuildHooks = {
 // A table whose builds run through hooks, on the table and on the table of each site, for a value
 // no row can say, as a letter taken from a name.
 export const withIconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string, Row>(
-  table: UrlTable<Key, Row>,
+  table: IconUrlTable<Key, Row>,
   hooks: IconBuildHooks,
-): UrlTable<Key, Row> => {
+): IconUrlTable<Key, Row> => {
   const onPage = (page: IconBuilds<Key, Row>): IconBuilds<Key, Row> => {
     return {
       buildUrl: (key, values, options) => {
@@ -80,6 +140,9 @@ export const withIconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string
       },
       buildUrls: (key, values, options) => {
         return page.buildUrls(key, hooks.values(values ?? {}, key), options)
+      },
+      getIconEntry: (key, values, options) => {
+        return page.getIconEntry(key, hooks.values(values ?? {}, key), options)
       },
     }
   }
