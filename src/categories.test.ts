@@ -60,6 +60,7 @@ const categoryCases: Array<CategoryCase> = [
 const unembeddedKeys: Record<string, Array<string>> = {
   'imgflip images': ['image'],
   'smartframe images': ['image'],
+  'substack videos': ['video'],
   'dropbox files': ['file'],
 }
 
