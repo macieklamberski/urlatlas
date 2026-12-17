@@ -119,19 +119,19 @@ describe('sakuraBlog', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the RSS 2.0 feed over http for a page opened over https', () => {
+    it('should build the RSS 2.0 feed under the scheme of a page opened over https', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
-      const expected = 'http://alice.sblo.jp/index20.rdf'
+      const expected = 'https://alice.sblo.jp/index20.rdf'
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should build the RDF feed over http for a page opened over https', () => {
+    it('should build the RDF feed under the scheme of a page opened over https', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
-      const expected = 'http://alice.sblo.jp/index.rdf'
+      const expected = 'https://alice.sblo.jp/index.rdf'
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
@@ -143,11 +143,11 @@ describe('sakuraBlog', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the RSS 2.0 feed over http', () => {
+    it('should return the RSS 2.0 feed under the scheme of its page', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
       const expected: FeedEntry = {
-        uri: 'http://alice.sblo.jp/index20.rdf',
+        uri: 'https://alice.sblo.jp/index20.rdf',
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)

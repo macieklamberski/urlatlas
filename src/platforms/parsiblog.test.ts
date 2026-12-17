@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { parsiblog } from './parsiblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -128,7 +128,7 @@ describe('parsiblog', () => {
 
     it('should build the feed on parsiblog.com from an https page on parsiblog.ir', () => {
       const value = 'https://alice.parsiblog.ir/Posts/12/'
-      const expected = 'http://alice.parsiblog.com/rss/'
+      const expected = 'https://alice.parsiblog.com/rss/'
       const pageFeeds = parsiblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' }, format: 'rss' })).toBe(
@@ -226,7 +226,7 @@ describe('parsiblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(parsiblog.pages, [value, key, params], false)
+      expectSchemeRead(parsiblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -235,7 +235,7 @@ describe('parsiblog', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(parsiblog.pages, [value, key, params], true)
+        expectSchemeRead(parsiblog.pages, [value, key, params], true)
       })
     })
   })

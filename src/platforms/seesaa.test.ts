@@ -194,9 +194,9 @@ describe('seesaa', () => {
       expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
 
-    it('should build the posts feed over http for an https stablo.jp page', () => {
+    it('should build the posts feed under the scheme of an https stablo.jp page', () => {
       const value = 'https://alice.stablo.jp/'
-      const expected = 'http://alice.stablo.jp/index20.rdf'
+      const expected = 'https://alice.stablo.jp/index20.rdf'
       const pageFeeds = seesaa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
@@ -209,15 +209,6 @@ describe('seesaa', () => {
       const pageFeeds = seesaa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should build the posts feed over http for a stablo.jp page whatever scheme is passed', () => {
-      const value = 'https://alice.stablo.jp/'
-      const params = { scheme: 'https' }
-      const expected = 'http://alice.stablo.jp/index20.rdf'
-      const pageFeeds = seesaa.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
   })
 

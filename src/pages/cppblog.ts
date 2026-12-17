@@ -11,9 +11,15 @@ export const checks = { username: dotlessRegex, categoryId: digitsRegex, favorit
 // A category or favorites list page names its list before `.html`. Any other page under a blog
 // is the blog's.
 const pages = urlRows([
-  { key: 'category', main: 'http://www.cppblog.com/{username}/category/{categoryId}.html{/tail*}' },
-  { key: 'favorite', main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html{/tail*}' },
-  { key: 'blog', main: 'http://www.cppblog.com/{username}{/tail*}' },
+  {
+    key: 'category',
+    main: '{scheme}://www.cppblog.com/{username}/category/{categoryId}.html{/tail*}',
+  },
+  {
+    key: 'favorite',
+    main: '{scheme}://www.cppblog.com/{username}/favorite/{favoriteId}.html{/tail*}',
+  },
+  { key: 'blog', main: '{scheme}://www.cppblog.com/{username}{/tail*}' },
 ])
 
 export const cppblog = definePageUrls(pages, { checks, lenient: { textCase: true } })
