@@ -6,10 +6,10 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'icon',
-    main: 'https://secure.gravatar.com/avatar/{hash}?size=500&default=404{&rating}',
+    main: '{scheme}://secure.gravatar.com/avatar/{hash}?size=500&default=404{&rating}',
     aliases: [
-      'https://secure.gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
-      'https://gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
+      '{scheme}://secure.gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
+      '{scheme}://gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
     ],
   },
 ])

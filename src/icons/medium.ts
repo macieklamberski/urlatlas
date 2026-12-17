@@ -8,28 +8,28 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'publication',
-    main: 'https://miro.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
+    main: '{scheme}://miro.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
     isPlaceholder: true,
   },
   {
     key: 'publication',
-    main: 'https://cdn-images-1.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
+    main: '{scheme}://cdn-images-1.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
     isPlaceholder: true,
   },
   // The default avatar of a user who uploaded none.
   {
     key: 'user',
-    main: 'https://miro.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
+    main: '{scheme}://miro.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
     isPlaceholder: true,
   },
   {
     key: 'user',
-    main: 'https://cdn-images-1.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
+    main: '{scheme}://cdn-images-1.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
     isPlaceholder: true,
   },
   // An avatar and a publication logo share the crop, so the URL does not say whose image it is.
-  { key: 'image', main: 'https://miro.medium.com/v2/resize:fill:{size}:{size}/{image}' },
-  { key: 'image', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
+  { key: 'image', main: '{scheme}://miro.medium.com/v2/resize:fill:{size}:{size}/{image}' },
+  { key: 'image', main: '{scheme}://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
 ])
 
 export const medium = defineIconUrls(icons)

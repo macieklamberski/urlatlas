@@ -4,7 +4,7 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'api',
-    main: 'https://api.observablehq.com/user/@{owner}',
+    main: '{scheme}://api.observablehq.com/user/@{owner}',
     isBuildOnly: true,
     pointers: ['/avatar_url'],
   },

@@ -7,16 +7,16 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'channel',
-    main: 'https://d33pksfia2a94m.cloudfront.net/assets/img/empty/empty_thumbnail_seo.png',
+    main: '{scheme}://d33pksfia2a94m.cloudfront.net/assets/img/empty/empty_thumbnail_seo.png',
     aliases: [
-      'https://d33pksfia2a94m.cloudfront.net/assets/img/empty/empty_thumbnail_seo.png{?w,h,q}',
+      '{scheme}://d33pksfia2a94m.cloudfront.net/assets/img/empty/empty_thumbnail_seo.png{?w,h,q}',
     ],
     isPlaceholder: true,
   },
   {
     key: 'channel',
-    main: 'https://d3mcojo3jv0dbr.cloudfront.net{/path*}?w=200&h=200',
-    aliases: ['https://d3mcojo3jv0dbr.cloudfront.net{/path*}{?w,h}'],
+    main: '{scheme}://d3mcojo3jv0dbr.cloudfront.net{/path*}?w=200&h=200',
+    aliases: ['{scheme}://d3mcojo3jv0dbr.cloudfront.net{/path*}{?w,h}'],
   },
 ])
 

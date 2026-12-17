@@ -8,14 +8,14 @@ const icons = iconRows([
   { key: 'user', main: '{scheme}://{host}/d/{image}/{size}', isPlaceholder: true },
   {
     key: 'user',
-    main: 'https://api.dailymotion.com/user/{username}?fields=avatar_720_url',
+    main: '{scheme}://api.dailymotion.com/user/{username}?fields=avatar_720_url',
     isBuildOnly: true,
     pointers: ['/avatar_720_url'],
   },
   // The API answers with the literal key `owner.avatar_720_url`, not a nested owner.
   {
     key: 'playlist',
-    main: 'https://api.dailymotion.com/playlist/{id}?fields=owner.avatar_720_url',
+    main: '{scheme}://api.dailymotion.com/playlist/{id}?fields=owner.avatar_720_url',
     isBuildOnly: true,
     pointers: ['/owner.avatar_720_url'],
   },

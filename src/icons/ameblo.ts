@@ -7,14 +7,14 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'blog',
-    main: 'https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif',
-    aliases: ['https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif{?cpd}'],
+    main: '{scheme}://stat.profile.ameba.jp/profile_images/common/noimage_default.gif',
+    aliases: ['{scheme}://stat.profile.ameba.jp/profile_images/common/noimage_default.gif{?cpd}'],
     isPlaceholder: true,
   },
   {
     key: 'blog',
-    main: 'https://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
-    aliases: ['https://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
+    main: '{scheme}://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
+    aliases: ['{scheme}://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
   },
 ])
 

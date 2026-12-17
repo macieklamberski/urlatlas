@@ -6,10 +6,10 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'icon',
-    main: 'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.jpg',
+    main: '{scheme}://a.deviantart.net/avatars-big/{first}/{second}/{username}.jpg',
     aliases: [
-      'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.gif',
-      'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.png',
+      '{scheme}://a.deviantart.net/avatars-big/{first}/{second}/{username}.gif',
+      '{scheme}://a.deviantart.net/avatars-big/{first}/{second}/{username}.png',
     ],
   },
 ])

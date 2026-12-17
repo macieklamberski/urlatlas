@@ -7,13 +7,13 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'placeholder',
-    main: 'https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif',
-    aliases: ['https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif{?cpd}'],
+    main: '{scheme}://stat.profile.ameba.jp/profile_images/common/noimage_default.gif',
+    aliases: ['{scheme}://stat.profile.ameba.jp/profile_images/common/noimage_default.gif{?cpd}'],
   },
   {
     key: 'icon',
-    main: 'https://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
-    aliases: ['https://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
+    main: '{scheme}://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
+    aliases: ['{scheme}://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
   },
 ])
 

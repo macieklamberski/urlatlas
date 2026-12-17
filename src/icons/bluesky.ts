@@ -4,7 +4,7 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'profile',
-    main: 'https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={handle}',
+    main: '{scheme}://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={handle}',
     isBuildOnly: true,
     pointers: ['/avatar'],
   },

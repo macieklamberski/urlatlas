@@ -5,11 +5,11 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'placeholder',
-    main: 'https://cdn.profile-image.st-hatena.com/default_profile_images/{file}',
+    main: '{scheme}://cdn.profile-image.st-hatena.com/default_profile_images/{file}',
   },
   {
     key: 'icon',
-    main: 'https://cdn.profile-image.st-hatena.com/users/{username}/profile_256x256.png',
+    main: '{scheme}://cdn.profile-image.st-hatena.com/users/{username}/profile_256x256.png',
   },
 ])
 

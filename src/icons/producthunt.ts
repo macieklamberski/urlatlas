@@ -7,15 +7,15 @@ const icons = iconRows([
   // The topics index and a missing topic carry Product Hunt's own logo as their image.
   {
     key: 'topic',
-    main: 'https://ph-static.imgix.net/product-hunt-logo-horizontal-orange-background.png{?auto}',
+    main: '{scheme}://ph-static.imgix.net/product-hunt-logo-horizontal-orange-background.png{?auto}',
     isPlaceholder: true,
   },
-  { key: 'product', main: 'https://ph-files.imgix.net/{logoUuid}', isBuildOnly: true },
+  { key: 'product', main: '{scheme}://ph-files.imgix.net/{logoUuid}', isBuildOnly: true },
   // A product logo and a topic image share the host.
   {
     key: 'image',
-    main: 'https://ph-files.imgix.net/{image}?fit=crop&w=256&h=256',
-    aliases: ['https://ph-files.imgix.net/{image}{?fit,w,h}'],
+    main: '{scheme}://ph-files.imgix.net/{image}?fit=crop&w=256&h=256',
+    aliases: ['{scheme}://ph-files.imgix.net/{image}{?fit,w,h}'],
   },
 ])
 

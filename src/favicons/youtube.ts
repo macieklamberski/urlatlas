@@ -6,14 +6,14 @@ import { digitsRegex } from '../utils/urls.js'
 const favicons = faviconRows([
   {
     key: 'icon',
-    main: 'https://yt3.googleusercontent.com/{+image}=s900-{options}',
-    aliases: ['https://yt3.googleusercontent.com/{+image}=s{size}-{options}'],
+    main: '{scheme}://yt3.googleusercontent.com/{+image}=s900-{options}',
+    aliases: ['{scheme}://yt3.googleusercontent.com/{+image}=s{size}-{options}'],
     checks: { size: digitsRegex },
   },
   {
     key: 'icon',
-    main: 'https://yt3.ggpht.com/{+image}=s900-{options}',
-    aliases: ['https://yt3.ggpht.com/{+image}=s{size}-{options}'],
+    main: '{scheme}://yt3.ggpht.com/{+image}=s900-{options}',
+    aliases: ['{scheme}://yt3.ggpht.com/{+image}=s{size}-{options}'],
     checks: { size: digitsRegex },
   },
 ])

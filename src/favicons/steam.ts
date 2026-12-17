@@ -5,14 +5,14 @@ import { faviconRows } from '../utils/rows.js'
 const favicons = faviconRows([
   {
     key: 'api',
-    main: 'https://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]={appId}',
+    main: '{scheme}://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]={appId}',
     isBuildOnly: true,
     pointers: ['/response/apps/0/icon'],
     value: 'icon',
   },
   {
     key: 'icon',
-    main: 'https://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
+    main: '{scheme}://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
   },
 ])
 

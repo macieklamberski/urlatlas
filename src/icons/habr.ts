@@ -5,7 +5,7 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'user',
-    main: 'https://assets.habr.com{/release*}/img/avatars/{number}.png',
+    main: '{scheme}://assets.habr.com{/release*}/img/avatars/{number}.png',
     isPlaceholder: true,
   },
 ])

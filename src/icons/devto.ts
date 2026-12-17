@@ -6,14 +6,14 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'profile',
-    main: 'https://dev.to/api/users/by_username?url={owner}',
+    main: '{scheme}://dev.to/api/users/by_username?url={owner}',
     isBuildOnly: true,
     variant: 'user',
     pointers: ['/profile_image'],
   },
   {
     key: 'profile',
-    main: 'https://dev.to/api/organizations/{owner}',
+    main: '{scheme}://dev.to/api/organizations/{owner}',
     isBuildOnly: true,
     variant: 'organization',
     pointers: ['/profile_image'],

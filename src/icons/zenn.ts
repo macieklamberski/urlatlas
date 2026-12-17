@@ -7,11 +7,11 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'image',
-    main: 'https://static.zenn.studio/images{/path*}',
-    aliases: ['https://static.zenn.studio/Images{/path*}'],
+    main: '{scheme}://static.zenn.studio/images{/path*}',
+    aliases: ['{scheme}://static.zenn.studio/Images{/path*}'],
     isPlaceholder: true,
   },
-  { key: 'image', main: 'https://zenn.dev/images{/path*}', isPlaceholder: true },
+  { key: 'image', main: '{scheme}://zenn.dev/images{/path*}', isPlaceholder: true },
 ])
 
 export const zenn = defineIconUrls(icons)

@@ -5,18 +5,18 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'subreddit',
-    main: 'https://www.reddit.com/r/{subreddit}/about.json',
+    main: '{scheme}://www.reddit.com/r/{subreddit}/about.json',
     isBuildOnly: true,
     pointers: ['/data/community_icon', '/data/icon_img'],
   },
   {
     key: 'user',
-    main: 'https://www.reddit.com/user/{username}/about.json',
+    main: '{scheme}://www.reddit.com/user/{username}/about.json',
     isBuildOnly: true,
     pointers: ['/data/icon_img', '/data/snoovatar_img'],
   },
   // A subreddit's icon and a user's share the host and the path shape.
-  { key: 'image', main: 'https://styles.redditmedia.com{/path*}' },
+  { key: 'image', main: '{scheme}://styles.redditmedia.com{/path*}' },
 ])
 
 export const reddit = defineIconUrls(icons)
