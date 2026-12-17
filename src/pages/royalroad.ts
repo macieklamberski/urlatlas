@@ -1,0 +1,14 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+export const hosts = { exact: ['royalroad.com', 'www.royalroad.com'] }
+
+export const checks = { fictionId: digitsRegex }
+
+// A chapter URL sits under its fiction, so it carries the fiction id too.
+const pages = urlRows([
+  { key: 'fiction', main: 'https://www.royalroad.com/fiction/{fictionId}{/tail*}' },
+])
+
+export const royalroad = definePageUrls(pages, { checks, lenient: { textCase: true } })

@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/podigee.js'
+import { hosts } from '../pages/podigee.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

@@ -1,0 +1,35 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+
+export const hosts = {
+  exact: ['shows.acast.com', 'play.acast.com', 'embed.acast.com', 'player.acast.com'],
+}
+
+// The embed code writes `$` in front of the slug, so `$` is no slug.
+export const slugRegex = /^[^$].*$/
+
+// play.acast.com answers 302 to shows.acast.com and keeps the slug behind /s/. player.acast.com
+// answers 302 to embed.acast.com, whose embed code writes `/$/{slug}/{episode}`, so `$` is no slug.
+const pages = urlRows([
+  {
+    key: 'show',
+    main: 'https://play.acast.com/s/{slug}{/tail*}',
+    aliases: ['https://play.acast.com/$/s/{slug}{/tail*}'],
+  },
+  {
+    key: 'show',
+    main: 'https://shows.acast.com/$/{slug}{/tail*}',
+    aliases: [
+      'https://embed.acast.com/$/{slug}{/tail*}',
+      'https://player.acast.com/$/{slug}{/tail*}',
+    ],
+  },
+  {
+    key: 'show',
+    main: 'https://shows.acast.com/{slug}{/tail*}',
+    aliases: ['https://embed.acast.com/{slug}{/tail*}', 'https://player.acast.com/{slug}{/tail*}'],
+    checks: { slug: slugRegex },
+  },
+])
+
+export const acast = definePageUrls(pages)

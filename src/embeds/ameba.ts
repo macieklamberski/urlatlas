@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/ameblo.js'
+import { hosts } from '../pages/ameblo.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'

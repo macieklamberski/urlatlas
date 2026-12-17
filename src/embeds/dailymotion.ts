@@ -1,5 +1,5 @@
 import { isLocaleOrRegion } from 'trousse'
-import { videoIdRegex } from '../platforms/dailymotion.js'
+import { videoIdRegex } from '../pages/dailymotion.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

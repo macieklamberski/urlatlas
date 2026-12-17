@@ -1,27 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { csdn as feeds } from '../feeds/csdn.js'
+import { hosts, csdn as pages } from '../pages/csdn.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['blog.csdn.net'] }
-
-// blog.csdn.net serves the feed of rss.csdn.net under the same path, and redirects `rss/list`
-// to it.
-const feeds = feedRows([
-  {
-    key: 'blog',
-    main: 'https://rss.csdn.net/{username}/rss/map',
-    aliases: [
-      'https://blog.csdn.net/{username}/rss/map',
-      'https://blog.csdn.net/{username}/rss/list',
-    ],
-  },
-])
-
-const pages = urlRows([{ key: 'blog', main: 'https://blog.csdn.net/{username}{/tail*}' }])
 
 export const csdn = definePlatform({
   hosts,
-  feeds: defineFeedUrls('csdn', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds,
+  pages,
 })

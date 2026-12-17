@@ -1,0 +1,23 @@
+import { hosts } from '../pages/bangumi.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows } from '../utils/rows.js'
+
+const feeds = feedRows([
+  {
+    key: 'collections',
+    main: 'https://bgm.tv/feed/user/{username}/interests',
+    aliases: ['{scheme}://{host}/feed/user/{username}/interests'],
+  },
+  {
+    key: 'timeline',
+    main: 'https://bgm.tv/feed/user/{username}/timeline',
+    aliases: ['{scheme}://{host}/feed/user/{username}/timeline'],
+  },
+  {
+    key: 'blog',
+    main: 'https://bgm.tv/feed/blog/all',
+    aliases: ['{scheme}://{host}/feed/blog/all'],
+  },
+])
+
+export const bangumi = defineFeedUrls('bangumi', feeds, { hosts })

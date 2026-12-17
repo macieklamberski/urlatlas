@@ -1,26 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { pchome as feeds } from '../feeds/pchome.js'
+import { hosts, pchome as pages } from '../pages/pchome.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex, wordRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['mypaper.pchome.com.tw', 'mypaper.m.pchome.com.tw'] }
-
-// A username is letters, digits and underscores, so a root file as oops.htm is no paper.
-const checks = { username: wordRegex, category: digitsRegex }
-
-const feeds = feedRows([
-  { key: 'category', main: 'https://mypaper.pchome.com.tw/{username}/rss?cid={category}' },
-  { key: 'posts', main: 'https://mypaper.pchome.com.tw/{username}/rss' },
-])
-
-const pages = urlRows([
-  { key: 'category', main: '{scheme}://{host}/{username}/category/{category}{/tail*}' },
-  { key: 'paper', main: '{scheme}://{host}/{username}{/tail*}' },
-])
 
 export const pchome = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pchome', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

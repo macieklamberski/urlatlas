@@ -1,0 +1,20 @@
+import { checks } from '../pages/royalroad.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows } from '../utils/rows.js'
+
+// The fiction page advertises /syndication/{id}. The chapter page links /fiction/syndication/{id},
+// which serves the same feed. A `count` only caps how many chapters the feed lists.
+const feeds = feedRows([
+  // Removal candidate: a feed of one setting the reader picks.
+  {
+    key: 'fiction',
+    main: 'https://www.royalroad.com/syndication/{fictionId}?count={count}',
+  },
+  {
+    key: 'fiction',
+    main: 'https://www.royalroad.com/syndication/{fictionId}',
+    aliases: ['https://www.royalroad.com/fiction/syndication/{fictionId}'],
+  },
+])
+
+export const royalroad = defineFeedUrls('royalroad', feeds, { checks })

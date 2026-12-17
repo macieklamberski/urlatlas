@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/bitchute.js'
+import { hosts } from '../pages/bitchute.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

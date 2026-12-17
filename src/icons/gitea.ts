@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/gitea.js'
+import { hosts } from '../pages/gitea.js'
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 

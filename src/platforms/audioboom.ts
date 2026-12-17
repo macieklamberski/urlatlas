@@ -1,36 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { audioboom as feeds } from '../feeds/audioboom.js'
+import { hosts, audioboom as pages } from '../pages/audioboom.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['audioboom.com', 'www.audioboom.com'] }
-
-// A channel id and a playlist id are digits.
-const checks = { channelId: digitsRegex, playlistId: digitsRegex }
-
-const feeds = feedRows([
-  { key: 'podcast', main: 'https://audioboom.com/channels/{channelId}.rss' },
-  { key: 'playlist', main: 'https://audioboom.com/playlists/{playlistId}.rss' },
-])
-
-// A page answers at /channels/{id} and at its canonical /channels/{id}-{slug}, and a playlist the
-// same way.
-const pages = urlRows([
-  {
-    key: 'playlist',
-    main: '{scheme}://{host}/playlists/{playlistId}{/tail*}',
-    aliases: ['{scheme}://{host}/playlists/{playlistId}-{slug}{/tail*}'],
-  },
-  {
-    key: 'channel',
-    main: '{scheme}://{host}/channels/{channelId}{/tail*}',
-    aliases: ['{scheme}://{host}/channels/{channelId}-{slug}{/tail*}'],
-  },
-])
 
 export const audioboom = definePlatform({
   hosts,
-  feeds: defineFeedUrls('audioboom', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

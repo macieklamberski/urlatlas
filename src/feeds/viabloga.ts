@@ -1,0 +1,29 @@
+import { checks, hosts } from '../pages/viabloga.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows } from '../utils/rows.js'
+
+const feeds = feedRows([
+  { key: 'posts', main: '{scheme}://{host}/index.xml', format: 'rss' },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/atom.xml',
+    format: 'atom',
+    aliases: ['{scheme}://{host}/atom'],
+  },
+  { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
+  { key: 'comments', main: '{scheme}://{host}/comments.xml', format: 'rss' },
+  { key: 'wiki', main: '{scheme}://{host}/wiki.rdf', format: 'rdf' },
+  // A category serves the same items with full text at `{category}_full.xml`. These rows go
+  // after the named files above. The full text file reads first, or `cinema_full` reads as a
+  // category, and a build writes the plain file, from the build-only copy of its row on top.
+  {
+    key: 'category',
+    main: '{scheme}://{host}/{category}.xml',
+    format: 'rss',
+    isBuildOnly: true,
+  },
+  { key: 'category', main: '{scheme}://{host}/{category}_full.xml', format: 'rss' },
+  { key: 'category', main: '{scheme}://{host}/{category}.xml', format: 'rss' },
+])
+
+export const viabloga = defineFeedUrls('viabloga', feeds, { hosts, checks })

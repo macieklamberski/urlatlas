@@ -1,0 +1,84 @@
+import { youtubeChannelIdRegex } from '../embeds/youtube.js'
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+
+export const hosts = {
+  exact: [
+    'youtube.com',
+    'www.youtube.com',
+    'm.youtube.com',
+    'music.youtube.com',
+    'youtu.be',
+    'www.youtu.be',
+  ],
+}
+
+// Watch Later, Liked videos and the Music likes are private, and a mix is generated per viewer, so
+// none of them has a feed. RDCLAK lists are curated YouTube Music playlists, not mixes.
+const feedlessListRegex = /^(?:WL|LL|LM|RD(?!CLAK).*)$/
+
+// Exported so a reader of a page's `list` value can tell a playlist with a feed from one without.
+export const isYoutubeFeedPlaylistId = (value: string): boolean => {
+  return !feedlessListRegex.test(value)
+}
+
+// The list type that names a playlist in `list`. An embed's `user_uploads` names a username there,
+// and `search` a search query.
+const playlistListTypeRegex = /^playlist$/i
+const userUploadsListTypeRegex = /^user_uploads$/i
+
+// A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
+// hyphens. A page of any kind may carry a playlist in `list`.
+const pageChecks = {
+  channelId: youtubeChannelIdRegex,
+  format: wordRegex,
+  videoId: wordOrHyphenRegex,
+  list: isYoutubeFeedPlaylistId,
+  listType: playlistListTypeRegex,
+}
+
+// A live stream embed without a channel ID shows no channel. A page of any kind may name a playlist
+// in `list`, and a row reads it beside the page's own values. A list that has no feed or that the
+// list type names as something else passes the page to the same row without it. An embed's
+// `user_uploads` list names a legacy username.
+const pages = urlRows([
+  {
+    key: 'channel',
+    main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}{?list,listType}',
+  },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}' },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}{/tail*}{?list,listType}' },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}{/tail*}' },
+  { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream?channel={channelId}' },
+  { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream' },
+  { key: 'handle', main: '{scheme}://{host}/@{handle}{/tail*}{?list,listType}' },
+  { key: 'handle', main: '{scheme}://{host}/@{handle}{/tail*}' },
+  { key: 'handle', main: '{scheme}://{host}/user/{user}{/tail*}{?list,listType}' },
+  { key: 'handle', main: '{scheme}://{host}/user/{user}{/tail*}' },
+  { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}{?list,listType}' },
+  { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}' },
+  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}{&list,listType}' },
+  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}' },
+  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}{?list,listType}' },
+  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}' },
+  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}{?list,listType}' },
+  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}' },
+  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}{?list,listType}' },
+  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}' },
+  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}{&list,listType}' },
+  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}' },
+  { key: 'playlist', main: '{scheme}://{host}{/tail*}?list={list}{&listType}' },
+  {
+    key: 'user-uploads',
+    main: '{scheme}://{host}{/tail*}?listType={uploads}&list={user}',
+    checks: { uploads: userUploadsListTypeRegex },
+  },
+  { key: 'other', main: '{scheme}://{host}{/tail*}' },
+])
+
+export const youtube = definePageUrls(pages, {
+  hosts,
+  checks: pageChecks,
+  lenient: { textCase: true, trailingSlash: true },
+})

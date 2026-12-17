@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/omnystudio.js'
+import { hosts } from '../pages/omnystudio.js'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'

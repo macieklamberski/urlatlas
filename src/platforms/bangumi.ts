@@ -1,36 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { bangumi as feeds } from '../feeds/bangumi.js'
+import { hosts, bangumi as pages } from '../pages/bangumi.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-// `www.bgm.tv` answers a redirect to the same page on the apex.
-const hosts = { exact: ['bgm.tv', 'www.bgm.tv', 'bangumi.tv', 'chii.in'] }
-
-const feeds = feedRows([
-  {
-    key: 'collections',
-    main: 'https://bgm.tv/feed/user/{username}/interests',
-    aliases: ['{scheme}://{host}/feed/user/{username}/interests'],
-  },
-  {
-    key: 'timeline',
-    main: 'https://bgm.tv/feed/user/{username}/timeline',
-    aliases: ['{scheme}://{host}/feed/user/{username}/timeline'],
-  },
-  {
-    key: 'blog',
-    main: 'https://bgm.tv/feed/blog/all',
-    aliases: ['{scheme}://{host}/feed/blog/all'],
-  },
-])
-
-const pages = urlRows([
-  { key: 'user', main: '{scheme}://{host}/user/{username}{/tail*}' },
-  { key: 'home', main: '{scheme}://{host}{/tail*}' },
-])
 
 export const bangumi = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bangumi', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

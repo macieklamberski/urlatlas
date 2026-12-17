@@ -1,26 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { writeas as feeds } from '../feeds/writeas.js'
+import { hosts, writeas as pages } from '../pages/writeas.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['write.as', 'www.write.as'] }
-
-// A blog name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const checks = { username: dotlessRegex }
-
-const feeds = feedRows([
-  { key: 'tag', main: 'https://write.as/{username}/tag:{tag}/feed/' },
-  { key: 'blog', main: 'https://write.as/{username}/feed/' },
-])
-
-const pages = urlRows([
-  { key: 'tag', main: 'https://write.as/{username}/tag:{tag}{/tail*}' },
-  { key: 'blog', main: 'https://write.as/{username}{/tail*}' },
-])
 
 export const writeas = definePlatform({
   hosts,
-  feeds: defineFeedUrls('writeas', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

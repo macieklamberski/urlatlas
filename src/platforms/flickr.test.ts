@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlValues } from 'urlmason'
+import { isFlickrNsid } from '../pages/flickr.js'
 import type { FeedEntry, FeedFormat, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
-import { flickr, isFlickrNsid } from './flickr.js'
+import { flickr } from './flickr.js'
 
 type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
 

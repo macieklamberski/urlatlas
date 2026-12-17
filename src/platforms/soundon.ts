@@ -1,27 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { soundon as feeds } from '../feeds/soundon.js'
+import { hosts, soundon as pages } from '../pages/soundon.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { hexOrHyphenRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['player.soundon.fm'] }
-
-const feeds = feedRows([
-  { key: 'podcast', main: 'https://feeds.soundon.fm/podcasts/{podcastId}.xml' },
-])
-
-// The embed player names the podcast in its query. A podcast id is hex digits and hyphens.
-const pages = urlRows([
-  {
-    key: 'podcast',
-    main: 'https://player.soundon.fm/p/{podcastId}{/tail*}',
-    aliases: ['https://player.soundon.fm/embed?podcast={podcastId}'],
-    checks: { podcastId: hexOrHyphenRegex },
-  },
-])
 
 export const soundon = definePlatform({
   hosts,
-  feeds: defineFeedUrls('soundon', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
+  feeds,
+  pages,
 })

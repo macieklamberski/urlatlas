@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/gitlab.js'
+import { hosts } from '../pages/gitlab.js'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 

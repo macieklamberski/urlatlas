@@ -1,22 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { learnku as feeds } from '../feeds/learnku.js'
+import { hosts, learnku as pages } from '../pages/learnku.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['learnku.com', 'www.learnku.com'] }
-
-const feeds = feedRows([
-  { key: 'site', main: 'https://learnku.com/feed' },
-  { key: 'community', main: 'https://learnku.com/{community}/feed' },
-])
-
-const pages = urlRows([
-  { key: 'home', main: 'https://learnku.com' },
-  { key: 'community', main: 'https://learnku.com/{community}{/tail*}' },
-])
 
 export const learnku = definePlatform({
   hosts,
-  feeds: defineFeedUrls('learnku', feeds),
-  pages: definePageUrls(pages),
+  feeds,
+  pages,
 })

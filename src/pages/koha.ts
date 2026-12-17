@@ -1,0 +1,39 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+export const hosts = { tenant: ['kohacatalog.com'] }
+
+// A search names its terms in a non-empty `q` or `limit`, in any case as the table reads its other
+// query names, and a search page with neither is a catalog page. A check sees the query as its
+// names and values joined by commas.
+const searchTermsRegex = /(?:^|,)(?:q|limit),(?!,|$)/i
+
+const hasSearchTerms = (_host: string, values: Record<string, string | undefined>): boolean => {
+  return searchTermsRegex.test(values.query ?? '')
+}
+
+// A list is named by its shelf number, which is digits.
+export const checks = { shelfNumber: digitsRegex }
+
+// Every OPAC page is a script under `/cgi-bin/koha/`, as `opac-main.pl` or `opac-detail.pl`. A
+// search page's paging, sort and format stay out of its query, as Koha's feed link drops them.
+const pages = urlRows([
+  {
+    key: 'search',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?count,format,offset,sort_by,query*}',
+    checks: { host: hasSearchTerms },
+  },
+  {
+    key: 'list',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-shelves.pl?shelfnumber={shelfNumber}',
+  },
+  { key: 'comments', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-showreviews.pl' },
+  { key: 'opac', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl' },
+])
+
+export const koha = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { textCase: true, tenantWww: true },
+})

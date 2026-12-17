@@ -1,53 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { goodreads as feeds } from '../feeds/goodreads.js'
+import { hosts, goodreads as pages } from '../pages/goodreads.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
-
-const hosts = { exact: ['goodreads.com', 'www.goodreads.com'] }
-
-const checks = { userId: digitsRegex }
-
-const feeds = feedRows([
-  // A `key` parameter carries the account owner's private token, which no page gives, so these
-  // rows only claim the feed.
-  {
-    key: 'private-shelf',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?key={key}&shelf={shelf}',
-  },
-  {
-    key: 'shelf',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?shelf={shelf}',
-  },
-  {
-    key: 'private-reviews',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?key={key}',
-  },
-  { key: 'reviews', main: 'https://www.goodreads.com/review/list_rss/{userId}' },
-  {
-    key: 'private-updates',
-    main: 'https://www.goodreads.com/user/updates_rss/{userId}?key={key}',
-  },
-  { key: 'updates', main: 'https://www.goodreads.com/user/updates_rss/{userId}' },
-])
-
-// A user page answers at /user/show/{id} and at its canonical /user/show/{id}-{slug}, and a review
-// list the same way, with the shelf it shows in the query.
-const pages = urlRows([
-  {
-    key: 'user',
-    main: '{scheme}://{host}/user/show/{userId}{/tail*}',
-    aliases: ['{scheme}://{host}/user/show/{userId}-{slug}{/tail*}'],
-  },
-  {
-    key: 'reviews',
-    main: '{scheme}://{host}/review/list/{userId}{/tail*}{?shelf}',
-    aliases: ['{scheme}://{host}/review/list/{userId}-{slug}{/tail*}{?shelf}'],
-  },
-])
 
 export const goodreads = definePlatform({
   hosts,
-  feeds: defineFeedUrls('goodreads', feeds),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

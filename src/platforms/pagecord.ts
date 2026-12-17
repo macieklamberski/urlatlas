@@ -1,31 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { pagecord as feeds } from '../feeds/pagecord.js'
+import { hosts, pagecord as pages } from '../pages/pagecord.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['pagecord.com'] }
-
-const feeds = feedRows([
-  {
-    key: 'tag',
-    main: '{scheme}://{host}/feed.xml?tag={tag}',
-    aliases: ['{scheme}://{host}/feed?tag={tag}', '{scheme}://{host}/feed.rss?tag={tag}'],
-  },
-  {
-    key: 'blog',
-    main: '{scheme}://{host}/feed.xml',
-    aliases: ['{scheme}://{host}/feed', '{scheme}://{host}/feed.rss'],
-  },
-])
-
-// A page filtered by `?tag=` links the feed under the same filter.
-const pages = urlRows([
-  { key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' },
-  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
-])
 
 export const pagecord = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pagecord', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

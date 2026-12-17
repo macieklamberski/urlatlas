@@ -1,16 +1,8 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { shopserve as feeds } from '../feeds/shopserve.js'
+import { shopserve as pages } from '../pages/shopserve.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-// A shop is known only by its marker, so its feed is built here but not claimed.
-const feeds = feedRows([{ key: 'news', main: '{scheme}://{host}{/base*}/hpgen/HPB/rss.xml' }])
-
-// Every desktop page links its news entries, categories and theme images under /hpgen/HPB/, on a
-// shop's own domain too, so such a link gives the root the feed is built under.
-const pages = urlRows([{ key: 'asset', main: '{scheme}://{host}{/base*}/hpgen/HPB{/tail*}' }])
 
 export const shopserve = definePlatform({
-  feeds: defineFeedUrls('shopserve', feeds),
-  pages: definePageUrls(pages, { lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

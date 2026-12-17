@@ -1,4 +1,4 @@
-import { imageHosts, isFlickrNsid } from '../platforms/flickr.js'
+import { imageHosts, isFlickrNsid } from '../pages/flickr.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
 

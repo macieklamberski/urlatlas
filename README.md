@@ -26,7 +26,7 @@ Each kind of URL is a table of its own on the platform:
 npm install urlatlas
 ```
 
-Every platform is a named export, and `defaultPlatforms` holds all of them.
+Every platform is a named export, and `defaultPlatforms` holds all of them. The feeds and pages tables come from `urlatlas/feeds` and `urlatlas/pages` too, one named export per provider.
 
 ### Read a page URL
 

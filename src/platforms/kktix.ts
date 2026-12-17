@@ -1,27 +1,9 @@
-import { isLocale } from 'trousse'
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { kktix as feeds } from '../feeds/kktix.js'
+import { hosts, kktix as pages } from '../pages/kktix.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['kktix.cc'] }
-
-const checks = { locale: isLocale }
-
-// The page links the feed with the locale its request negotiated, which changes only the feed's
-// title: the entries are the same with any locale or none.
-const feeds = feedRows([
-  {
-    key: 'events',
-    main: '{scheme}://{host}/events.atom',
-    aliases: ['{scheme}://{host}/events.atom?locale={locale}'],
-  },
-])
-
-const pages = urlRows([{ key: 'organizer', main: '{scheme}://{organizer}.{domain}{/tail*}' }])
 
 export const kktix = definePlatform({
   hosts,
-  feeds: defineFeedUrls('kktix', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds,
+  pages,
 })

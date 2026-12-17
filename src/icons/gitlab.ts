@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/gitlab.js'
+import { hosts } from '../pages/gitlab.js'
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 

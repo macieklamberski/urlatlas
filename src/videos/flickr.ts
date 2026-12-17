@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/flickr.js'
+import { hosts } from '../pages/flickr.js'
 import { urlRows } from '../utils/rows.js'
 import { defineTable } from '../utils/tables.js'
 

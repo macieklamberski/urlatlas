@@ -1,0 +1,10 @@
+import { checks } from '../pages/megaphone.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows } from '../utils/rows.js'
+
+const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.megaphone.fm/{showId}' }])
+
+export const megaphone = defineFeedUrls('megaphone', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})

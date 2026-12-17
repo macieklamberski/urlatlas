@@ -1,4 +1,4 @@
-import { hosts } from '../platforms/gitlab.js'
+import { hosts } from '../pages/gitlab.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
 

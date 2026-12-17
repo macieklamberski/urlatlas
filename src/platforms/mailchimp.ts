@@ -1,23 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { mailchimp as feeds } from '../feeds/mailchimp.js'
+import { hosts, mailchimp as pages } from '../pages/mailchimp.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { tenant: ['campaign-archive.com'] }
-
-// A feed on these answers 302 to the same feed on campaign-archive.com.
-const feedDomains = [...hosts.tenant, 'campaign-archive1.com', 'campaign-archive2.com']
-
-const feeds = feedRows([{ key: 'archive', main: '{scheme}://{host}/feed?u={userId}&id={listId}' }])
-
-// The archive page names its list in `id`. On any other page `id` names one campaign.
-const pages = urlRows([
-  { key: 'archive', main: '{scheme}://{host}/home?u={userId}&id={listId}' },
-  { key: 'campaign', main: '{scheme}://{host}{/tail*}?u={userId}&id={campaignId}' },
-])
 
 export const mailchimp = definePlatform({
   hosts,
-  feeds: defineFeedUrls('mailchimp', feeds, { hosts: { tenant: feedDomains } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, textCase: true } }),
+  feeds,
+  pages,
 })

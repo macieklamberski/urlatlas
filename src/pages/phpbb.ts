@@ -1,0 +1,24 @@
+import { definePageUrls } from '../utils/pages.js'
+import { urlRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+export const checks = { forumId: digitsRegex, topicId: digitsRegex }
+
+// A post link, `viewtopic.php?p={postId}`, is a topic page whose URL names no topic. The board rows
+// read every other page: the board directory itself, a script in it with its path info, and a
+// rewritten HTML page.
+const pages = urlRows([
+  { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?f={forumId}&t={topicId}' },
+  { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?t={topicId}' },
+  { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?f={forumId}' },
+  { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php' },
+  { key: 'forum', main: '{scheme}://{host}{/base*}/viewforum.php?f={forumId}' },
+  { key: 'board', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/{script}{/tail*}',
+    checks: { script: /^.+\.(?:php|html?)$/i },
+  },
+])
+
+export const phpbb = definePageUrls(pages, { checks, lenient: { textCase: true } })

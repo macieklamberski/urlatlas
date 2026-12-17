@@ -1,4 +1,4 @@
-import { checks } from '../platforms/megaphone.js'
+import { checks } from '../pages/megaphone.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 

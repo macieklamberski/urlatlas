@@ -1,44 +1,9 @@
-import type { UrlTableOptions } from 'urlmason'
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { fc2 as feeds } from '../feeds/fc2.js'
+import { hosts, fc2 as pages } from '../pages/fc2.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
-
-// A blog is one label under fc2.net.
-const hosts = { tenant: ['fc2.net'] }
-
-// A blog on fc2.com is one label under blog.fc2.com or a numbered blog{n}.fc2.com.
-const blogDomainRegex = /^blog\d*\.fc2\.com$/i
-
-// A category is named by its number, as in /blog-category-12.html, and so is a later page of it.
-const checks = { category: digitsRegex, pageNumber: digitsRegex }
-
-const options: UrlTableOptions = { hosts: { tenant: [...hosts.tenant, blogDomainRegex] } }
-
-const feeds = feedRows([
-  { key: 'comments', main: '{scheme}://{host}/?xml&comment' },
-  { key: 'trackbacks', main: '{scheme}://{host}/?xml&trackback' },
-  // The posts narrowed to one category or one tag. Their pages link only the posts feed.
-  { key: 'category', main: '{scheme}://{host}/?xml&category={category}' },
-  { key: 'tag', main: '{scheme}://{host}/?xml&utag={tag}' },
-  { key: 'posts', main: '{scheme}://{host}/?xml' },
-])
-
-// A category page and its later pages, /blog-category-{n}.html and /blog-category-{n}-{page}.html.
-// A tag page names its tag in `tag`, on any path.
-const pages = urlRows([
-  {
-    key: 'category',
-    main: '{scheme}://{host}/blog-category-{category}.html',
-    aliases: ['{scheme}://{host}/blog-category-{category}-{pageNumber}.html'],
-  },
-  { key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' },
-  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
-])
 
 export const fc2 = definePlatform({
   hosts,
-  feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
-  pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
+  feeds,
+  pages,
 })

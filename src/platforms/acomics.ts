@@ -1,22 +1,9 @@
-import { defineFeedUrls } from '../utils/feeds.js'
-import { definePageUrls } from '../utils/pages.js'
+import { acomics as feeds } from '../feeds/acomics.js'
+import { hosts, acomics as pages } from '../pages/acomics.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, urlRows } from '../utils/rows.js'
-
-const hosts = { exact: ['acomics.ru', 'www.acomics.ru'] }
-
-const feeds = feedRows([
-  { key: 'issues', main: 'https://acomics.ru/~{comic}/rss' },
-  { key: 'subscriptions', main: 'https://acomics.ru/-{username}/rss' },
-])
-
-const pages = urlRows([
-  { key: 'comic', main: 'https://acomics.ru/~{comic}{/tail*}' },
-  { key: 'user', main: 'https://acomics.ru/-{username}{/tail*}' },
-])
 
 export const acomics = definePlatform({
   hosts,
-  feeds: defineFeedUrls('acomics', feeds),
-  pages: definePageUrls(pages),
+  feeds,
+  pages,
 })
