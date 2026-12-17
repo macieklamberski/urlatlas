@@ -6,4 +6,5 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://{host}{/base*}/user/avatar/{owner}/512' },
 ])
 
+/** @deprecated Use the `gitea` table of `urlatlas/icons`. */
 export const gitea = defineFaviconUrls('gitea', favicons, { hosts })

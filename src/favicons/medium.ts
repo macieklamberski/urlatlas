@@ -27,4 +27,5 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
 ])
 
+/** @deprecated Use the `medium` table of `urlatlas/icons`. */
 export const medium = defineFaviconUrls('medium', favicons)

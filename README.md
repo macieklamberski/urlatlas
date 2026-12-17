@@ -12,7 +12,6 @@ Each kind of URL is a table of its own on the platform:
 |---|---|
 | `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it |
 | `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
-| `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
 | `icons` | Which image pictures a user, a channel or another entity a feed or page belongs to |
 | `embeds` | Which player URL plays a video, a track or a post |
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
@@ -137,62 +136,9 @@ getMainFeedUrl(substack, defaultPlatforms)
 // 'http://example.substack.com/feed'
 ```
 
-### Find a favicon
-
-A favicon row has one of four roles. `icon` is an image URL. `api` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. `placeholder` is the generic image a platform shows for an account with no picture. `artwork` is the cover of one item, as a track's, which is no icon of its account.
-
-The favicon tables come from `urlatlas/favicons`, one named export per platform:
-
-```ts
-import { github, gitlab, reddit } from 'urlatlas/favicons'
-
-github.getFaviconUrl('icon', { values: { owner: 'octocat' } })
-// 'https://github.com/octocat.png'
-
-reddit.getFaviconEntry('api', { values: { subreddit: 'rust' } })
-// {
-//   uri: 'https://www.reddit.com/r/rust/about.json',
-//   key: 'api',
-//   pointers: ['/data/community_icon', '/data/icon_img'],
-// }
-
-const site = gitlab.forSite('https://gitlab.gnome.org/GNOME')
-
-site?.getFaviconEntry('api', { values: { namespace: 'GNOME' }, variant: 'group' })
-// {
-//   uri: 'https://gitlab.gnome.org/api/v4/groups/GNOME',
-//   key: 'api',
-//   pointers: ['/avatar_url'],
-// }
-```
-
-`getMainFaviconUrl` takes a list of favicon tables and writes any size of an image as the size its row names. A self-hosted platform lists no hosts, so its rows read only with `isAnyHost`:
-
-```ts
-import { getMainFaviconUrl } from 'urlatlas'
-import * as favicons from 'urlatlas/favicons'
-
-const avatar = 'https://yt3.ggpht.com/ytc/AIdro_kX4=s88-c-k-c0x00ffffff-no-rj'
-
-getMainFaviconUrl(avatar, Object.values(favicons))
-// 'https://yt3.ggpht.com/ytc/AIdro_kX4=s900-c-k-c0x00ffffff-no-rj'
-
-const image = 'https://pixelfed.social/storage/avatars/default.jpg'
-
-favicons.pixelfed.readUrl(image, { isAnyHost: true })
-// {
-//   key: 'placeholder',
-//   values: { scheme: 'https', host: 'pixelfed.social', base: ['storage'], extension: 'jpg' },
-//   row: { key: 'placeholder', main: '{scheme}://{host}{/base*}/avatars/default.{extension}' },
-//   isAliasMatch: false,
-//   isExactMatch: false,
-//   isLenientMatch: false,
-// }
-```
-
 ### Find an icon
 
-An icons table keys each row by the entity it pictures, with the key and values the platform's pages table reads, so a page read builds its icon. A row with `pointers` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. A row marked `isPlaceholder` reads the generic image of an entity with none set, so a reader refuses it, and a build skips it:
+An icons table keys each row by the entity it pictures, with the key and values the platform's pages table reads, so a page read builds its icon. A row with `pointers` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. A row marked `isPlaceholder` reads the generic image of an entity with none set, so a reader refuses it, and a build skips it. A row keyed `image` reads an image whose URL does not say which entity it pictures, as a Reddit image of a subreddit or a user:
 
 ```ts
 import { github, lemmy } from 'urlatlas/icons'

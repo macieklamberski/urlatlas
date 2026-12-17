@@ -1,7 +1,6 @@
+import { imageHosts } from '../icons/dailymotion.js'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { faviconRows } from '../utils/rows.js'
-
-const imageHosts = { exact: [/^s\d+\.dmcdn\.net$/] }
 
 // An account without an avatar gets the generic silhouette under /d/.
 const favicons = faviconRows([
@@ -21,6 +20,7 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `dailymotion` table of `urlatlas/icons`. */
 export const dailymotion = defineFaviconUrls('dailymotion', favicons, {
   hosts: imageHosts,
 })

@@ -3,4 +3,5 @@ import { faviconRows } from '../utils/rows.js'
 
 const favicons = faviconRows([{ key: 'icon', main: 'https://a.fsdn.com/allura/p/{project}/icon' }])
 
+/** @deprecated Use the `sourceforge` table of `urlatlas/icons`. */
 export const sourceforge = defineFaviconUrls('sourceforge', favicons)

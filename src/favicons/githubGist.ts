@@ -3,6 +3,7 @@ import { faviconRows } from '../utils/rows.js'
 
 const favicons = faviconRows([{ key: 'icon', main: 'https://github.com/{username}.png' }])
 
+/** @deprecated Use the `githubGist` table of `urlatlas/icons`. */
 export const githubGist = defineFaviconUrls('github-gist', favicons, {
   lenient: { hostWww: false },
 })

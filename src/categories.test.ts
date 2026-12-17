@@ -133,9 +133,24 @@ const getReferenceRows = (name: string): Array<UrlRow> => {
 
 const iconCases: Array<[name: string, table: RowTable]> = Object.entries(icons)
 
-const isRowFilled = (row: UrlRow, keyRows: Array<UrlRow>): boolean => {
+// Keys of a platform with no pages table, as a Gravatar avatar, which no page row names.
+const unpagedKeys: Record<string, Array<string>> = {
+  gravatar: ['user'],
+  x: ['profile'],
+}
+
+// Values a row takes from a page's markup, as a Product Hunt logo's id, which no page URL carries.
+const markupNames: Record<string, Array<string>> = {
+  producthunt: ['logoUuid'],
+}
+
+// The key of an image whose URL does not say which entity it pictures, as a Reddit image of a
+// subreddit or a user.
+const imageKey = 'image'
+
+const isRowFilled = (name: string, row: UrlRow, keyRows: Array<UrlRow>): boolean => {
   const names = getPlaceholderNames(row.main).filter((placeholder) => {
-    return !['scheme', 'host', 'base'].includes(placeholder)
+    return !['scheme', 'host', 'base', ...(markupNames[name] ?? [])].includes(placeholder)
   })
 
   return keyRows.some((keyRow) => {
@@ -154,9 +169,16 @@ describe('icons', () => {
     const getKeyRows = (row: UrlRow) => {
       return referenceRows.filter((referenceRow) => referenceRow.key === row.key)
     }
-    const unknownKeyRows = table.rows.filter((row) => getKeyRows(row).length === 0)
+    const isKnownKey = (row: UrlRow) => {
+      if (row.key === imageKey) {
+        return !row.isBuildOnly
+      }
+
+      return unpagedKeys[name]?.includes(row.key) || getKeyRows(row).length > 0
+    }
+    const unknownKeyRows = table.rows.filter((row) => !isKnownKey(row))
     const strayRows = table.rows.filter((row) => {
-      return row.isBuildOnly && !isRowFilled(row, getKeyRows(row))
+      return row.isBuildOnly && !isRowFilled(name, row, getKeyRows(row))
     })
 
     expect(table.rows.length).toBeGreaterThan(0)

@@ -5,4 +5,5 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://api.tumblr.com/v2/blog/{blog}/avatar/512' },
 ])
 
+/** @deprecated Use the `tumblr` table of `urlatlas/icons`. */
 export const tumblr = defineFaviconUrls('tumblr', favicons)

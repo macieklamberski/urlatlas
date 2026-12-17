@@ -20,4 +20,5 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `flickr` table of `urlatlas/icons`. */
 export const flickr = defineFaviconUrls('flickr', favicons, { hosts: imageHosts, checks })

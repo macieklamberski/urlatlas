@@ -18,4 +18,5 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `youtube` table of `urlatlas/icons`. */
 export const youtube = defineFaviconUrls('youtube', favicons)

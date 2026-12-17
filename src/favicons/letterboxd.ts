@@ -13,4 +13,5 @@ const favicons = faviconRows([
   },
 ])
 
+/** @deprecated Use the `letterboxd` table of `urlatlas/icons`. */
 export const letterboxd = defineFaviconUrls('letterboxd', favicons)
