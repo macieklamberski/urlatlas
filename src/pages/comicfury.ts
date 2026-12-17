@@ -24,7 +24,7 @@ const pages = urlRows([
 ])
 
 export const comicfury = definePageUrls(pages, {
-  hosts: { tenant: hosts.tenant },
+  hosts,
   checks,
   lenient: { textCase: true },
 })
