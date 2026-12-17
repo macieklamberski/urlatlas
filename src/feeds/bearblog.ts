@@ -3,10 +3,10 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
 const feeds = feedRows([
-  { key: 'discover', main: 'https://bearblog.dev/discover/feed/', format: 'atom' },
+  { key: 'discover', main: '{scheme}://bearblog.dev/discover/feed/', format: 'atom' },
   {
     key: 'discover',
-    main: 'https://bearblog.dev/discover/feed/?type=rss',
+    main: '{scheme}://bearblog.dev/discover/feed/?type=rss',
     format: 'rss',
   },
   {

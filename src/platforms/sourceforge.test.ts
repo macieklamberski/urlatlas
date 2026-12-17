@@ -207,11 +207,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://sourceforge.net/u/alice/blog/feed.rss', 'https://sourceforge.net/u/alice/blog/feed'],
   [
     'http://sourceforge.net/p/example/activity/feed',
-    'https://sourceforge.net/p/example/activity/feed',
+    'http://sourceforge.net/p/example/activity/feed',
   ],
   [
     'http://sourceforge.net/p/example/news/feed.atom',
-    'https://sourceforge.net/p/example/news/feed.atom',
+    'http://sourceforge.net/p/example/news/feed.atom',
   ],
 ]
 
@@ -222,11 +222,11 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://sourceforge.net/api/file/index/project-id/126892/mtime/desc/limit/20/rss/',
-    'https://sourceforge.net/api/file/index/project-id/126892/mtime/desc/limit/20/rss',
+    'http://sourceforge.net/api/file/index/project-id/126892/mtime/desc/limit/20/rss',
   ],
   [
     'http://www.sourceforge.net/export/rss2_keepsake.php?group_id=190375',
-    'https://sourceforge.net/export/rss2_keepsake.php?group_id=190375',
+    'http://sourceforge.net/export/rss2_keepsake.php?group_id=190375',
   ],
 ]
 

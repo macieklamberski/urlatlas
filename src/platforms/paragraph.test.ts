@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { paragraph } from './paragraph.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -24,8 +24,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://paragraph.com/@alice/feed', 'https://paragraph.com/@alice/rss.xml'],
   ['https://paragraph.com/@alice/rss', 'https://paragraph.com/@alice/rss.xml'],
   ['https://paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
-  ['http://paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
-  ['http://api.paragraph.com/blogs/rss/@alice', 'https://api.paragraph.com/blogs/rss/@alice'],
+  ['http://paragraph.com/@alice/rss.xml', 'http://paragraph.com/@alice/rss.xml'],
+  ['http://api.paragraph.com/blogs/rss/@alice', 'http://api.paragraph.com/blogs/rss/@alice'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -176,7 +176,7 @@ describe('paragraph', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(paragraph.pages, [value, key, params], false)
+      expectSchemeRead(paragraph.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -185,7 +185,7 @@ describe('paragraph', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(paragraph.pages, [value, key, params], true)
+        expectSchemeRead(paragraph.pages, [value, key, params], true)
       })
     })
   })

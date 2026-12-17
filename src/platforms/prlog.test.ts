@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { prlog } from './prlog.js'
 
 const feedClaimValues: Array<string> = []
@@ -117,7 +117,7 @@ describe('prlog', () => {
   describe('getMainFeedUrl', () => {
     it('should write a pressroom feed over http as its main URL with the id in lowercase', () => {
       const value = 'http://pressroom.prlog.org/Example_Co/latest.xml'
-      const expected = 'https://pressroom.prlog.org/example_co/latest.xml'
+      const expected = 'http://pressroom.prlog.org/example_co/latest.xml'
 
       expect(getMainFeedUrl(value, [prlog])).toBe(expected)
     })
@@ -151,7 +151,7 @@ describe('prlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(prlog.pages, [value, key, params], false)
+      expectSchemeRead(prlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

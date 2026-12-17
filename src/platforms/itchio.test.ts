@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { itchio } from './itchio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -43,9 +43,9 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice.xml'],
+  ['http://www.itch.io/games/by-alice.xml', 'http://itch.io/games/by-alice.xml'],
   ['https://www.itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror.xml'],
-  ['http://www.itch.io/games/free/tag-anime.xml', 'https://itch.io/games/free/tag-anime.xml'],
+  ['http://www.itch.io/games/free/tag-anime.xml', 'http://itch.io/games/free/tag-anime.xml'],
 ]
 
 const feedLeftAloneUrls = [
@@ -538,14 +538,14 @@ describe('itchio', () => {
 
     it('should write a section feed on the www host as its main URL', () => {
       const value = 'http://www.itch.io/tools.xml'
-      const expected = 'https://itch.io/tools.xml'
+      const expected = 'http://itch.io/tools.xml'
 
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })
 
     it('should write a tag listing under a first filter that is no sort as its main URL', () => {
       const value = 'http://www.itch.io/games/genre-puzzle/tag-anime.xml'
-      const expected = 'https://itch.io/games/genre-puzzle/tag-anime.xml'
+      const expected = 'http://itch.io/games/genre-puzzle/tag-anime.xml'
 
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })
@@ -559,7 +559,7 @@ describe('itchio', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(itchio.pages, [value, key, params], false)
+      expectSchemeRead(itchio.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -576,7 +576,7 @@ describe('itchio', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(itchio.pages, [value, key, params], true)
+        expectSchemeRead(itchio.pages, [value, key, params], true)
       })
     })
   })

@@ -121,9 +121,9 @@ describe('transistor', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write a podcast feed over http under https', () => {
+    it('should keep the scheme of a podcast feed over http', () => {
       const value = 'http://feeds.transistor.fm/bob-podcast'
-      const expected = 'https://feeds.transistor.fm/bob-podcast'
+      const expected = 'http://feeds.transistor.fm/bob-podcast'
 
       expect(getMainFeedUrl(value, [transistor])).toBe(expected)
     })

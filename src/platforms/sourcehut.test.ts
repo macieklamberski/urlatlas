@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { sourcehut } from './sourcehut.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -31,17 +31,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://git.sr.ht/~alice/project/log/rss.xml', 'https://git.sr.ht/~alice/project/log/rss.xml'],
+  ['http://git.sr.ht/~alice/project/log/rss.xml', 'http://git.sr.ht/~alice/project/log/rss.xml'],
   [
     'http://git.sr.ht/~alice/project/log/master/rss.xml',
-    'https://git.sr.ht/~alice/project/log/master/rss.xml',
+    'http://git.sr.ht/~alice/project/log/master/rss.xml',
   ],
   [
     'http://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml',
-    'https://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml',
+    'http://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml',
   ],
-  ['http://git.sr.ht/~alice/project/refs/rss.xml', 'https://git.sr.ht/~alice/project/refs/rss.xml'],
-  ['http://sr.ht/~alice/project/feed.rss', 'https://sr.ht/~alice/project/feed.rss'],
+  ['http://git.sr.ht/~alice/project/refs/rss.xml', 'http://git.sr.ht/~alice/project/refs/rss.xml'],
+  ['http://sr.ht/~alice/project/feed.rss', 'http://sr.ht/~alice/project/feed.rss'],
 ]
 
 const feedMainUrls = [
@@ -273,7 +273,7 @@ describe('sourcehut', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(sourcehut.pages, [value, key, params], false)
+      expectSchemeRead(sourcehut.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -282,7 +282,7 @@ describe('sourcehut', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(sourcehut.pages, [value, key, params], true)
+        expectSchemeRead(sourcehut.pages, [value, key, params], true)
       })
     })
   })

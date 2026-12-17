@@ -22,9 +22,9 @@ const checks = { inbox: isInbox, base: isInbox, messageId: messageIdRegex }
 // that folder. An inbox's root ends in a slash, and the spelling without it redirects there, so a
 // build writes the slash.
 const pages = urlRows([
-  { key: 'message', main: 'https://lore.kernel.org/{inbox}/{messageId}{/tail*}' },
-  { key: 'inbox', main: 'https://lore.kernel.org/{inbox}/' },
-  { key: 'inbox', main: 'https://lore.kernel.org/{inbox}{/tail*}' },
+  { key: 'message', main: '{scheme}://lore.kernel.org/{inbox}/{messageId}{/tail*}' },
+  { key: 'inbox', main: '{scheme}://lore.kernel.org/{inbox}/' },
+  { key: 'inbox', main: '{scheme}://lore.kernel.org/{inbox}{/tail*}' },
   { key: 'help', main: '{scheme}://{host}{/base*}/_/text/help{/tail*}' },
   { key: 'message', main: '{scheme}://{host}{/base*}/{messageId}{/tail*}' },
   { key: 'inbox', main: '{scheme}://{host}{/base*}/' },

@@ -104,7 +104,7 @@ describe('podhome', () => {
   describe('getMainFeedUrl', () => {
     it('should write a show feed over http as its main URL', () => {
       const value = 'http://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
-      const expected = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
+      const expected = 'http://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
 
       expect(getMainFeedUrl(value, [podhome])).toBe(expected)
     })

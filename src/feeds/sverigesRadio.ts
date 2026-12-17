@@ -9,15 +9,15 @@ const feeds = feedRows([
   // A format id filters the program's articles to one format, and no page links it.
   {
     key: 'program-format',
-    main: 'https://api.sr.se/api/rss/program/{programId}?format={format}',
+    main: '{scheme}://api.sr.se/api/rss/program/{programId}?format={format}',
   },
-  { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
-  { key: 'program', main: 'https://public-api.sr.se/rss/{slug}' },
-  { key: 'program', main: 'https://api.sr.se/api/rss/pod/{podId}' },
-  { key: 'program', main: 'https://api.sr.se/api/rss/pod/itunes/{podId}' },
+  { key: 'program', main: '{scheme}://api.sr.se/api/rss/program/{programId}' },
+  { key: 'program', main: '{scheme}://public-api.sr.se/rss/{slug}' },
+  { key: 'program', main: '{scheme}://api.sr.se/api/rss/pod/{podId}' },
+  { key: 'program', main: '{scheme}://api.sr.se/api/rss/pod/itunes/{podId}' },
   // A group of programs, and a region's traffic reports, which no page the handler reads names.
-  { key: 'group', main: 'https://api.sr.se/api/rss/group/{groupId}' },
-  { key: 'traffic', main: 'https://api.sr.se/api/rss/traffic/{areaId}' },
+  { key: 'group', main: '{scheme}://api.sr.se/api/rss/group/{groupId}' },
+  { key: 'traffic', main: '{scheme}://api.sr.se/api/rss/traffic/{areaId}' },
 ])
 
 export const sverigesRadio = defineFeedUrls('sveriges-radio', feeds, { checks })

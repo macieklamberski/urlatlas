@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { flipboard } from './flipboard.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -24,7 +24,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
+  ['http://flipboard.com/@AliceDrives.rss', 'http://flipboard.com/@AliceDrives.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -238,7 +238,7 @@ describe('flipboard', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(flipboard.pages, [value, key, params], false)
+      expectSchemeRead(flipboard.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -247,7 +247,7 @@ describe('flipboard', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(flipboard.pages, [value, key, params], true)
+        expectSchemeRead(flipboard.pages, [value, key, params], true)
       })
     })
   })

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { naverBlog } from './naverBlog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -30,14 +30,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://rss.blog.naver.com/prologue.xml', 'https://rss.blog.naver.com/prologue.xml'],
+  ['http://rss.blog.naver.com/prologue.xml', 'http://rss.blog.naver.com/prologue.xml'],
   ['https://rss.blog.naver.com/alice', 'https://rss.blog.naver.com/alice.xml'],
-  ['http://rss.blog.naver.com/alice', 'https://rss.blog.naver.com/alice.xml'],
+  ['http://rss.blog.naver.com/alice', 'http://rss.blog.naver.com/alice.xml'],
   [
     'https://rss.blog.naver.com/rss/blogRss.nhn?blogId=alice',
     'https://rss.blog.naver.com/alice.xml',
   ],
-  ['http://rss.blog.naver.com/alice?rss=1.0', 'https://rss.blog.naver.com/alice.xml?rss=1.0'],
+  ['http://rss.blog.naver.com/alice?rss=1.0', 'http://rss.blog.naver.com/alice.xml?rss=1.0'],
   [
     'https://rss.blog.naver.com/rss/blogRss.nhn?blogId=alice&rss=1.0',
     'https://rss.blog.naver.com/alice.xml?rss=1.0',
@@ -308,7 +308,7 @@ describe('naverBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(naverBlog.pages, [value, key, params], false)
+      expectSchemeRead(naverBlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -325,7 +325,7 @@ describe('naverBlog', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(naverBlog.pages, [value, key, params], true)
+        expectSchemeRead(naverBlog.pages, [value, key, params], true)
       })
     })
 

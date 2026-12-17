@@ -98,31 +98,31 @@ const feeds = feedRows([
   // An asylum named on www serves its feeds on the asylums host.
   {
     key: 'posts-tag',
-    main: 'https://asylums.insanejournal.com/{asylum}/data/rss?tag={tag}',
+    main: '{scheme}://asylums.insanejournal.com/{asylum}/data/rss?tag={tag}',
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'posts-tag',
-    main: 'https://asylums.insanejournal.com/{asylum}/data/atom?tag={tag}',
+    main: '{scheme}://asylums.insanejournal.com/{asylum}/data/atom?tag={tag}',
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'posts',
-    main: 'https://asylums.insanejournal.com/{asylum}/data/rss',
+    main: '{scheme}://asylums.insanejournal.com/{asylum}/data/rss',
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'posts',
-    main: 'https://asylums.insanejournal.com/{asylum}/data/atom',
+    main: '{scheme}://asylums.insanejournal.com/{asylum}/data/atom',
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'userpics',
-    main: 'https://asylums.insanejournal.com/{asylum}/data/userpics',
+    main: '{scheme}://asylums.insanejournal.com/{asylum}/data/userpics',
     format: 'atom',
     isBuildOnly: true,
   },

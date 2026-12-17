@@ -8,8 +8,8 @@ export const hosts = {
 const pages = urlRows([
   {
     key: 'newsletter',
-    main: 'https://buttondown.com/{username}{/tail*}',
-    aliases: ['https://buttondown.email/{username}{/tail*}'],
+    main: '{scheme}://buttondown.com/{username}{/tail*}',
+    aliases: ['{scheme}://buttondown.email/{username}{/tail*}'],
   },
 ])
 

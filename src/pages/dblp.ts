@@ -18,22 +18,22 @@ export const checks = { type: venueTypeRegex, venue: dotlessRegex, personId: dot
 const pages = urlRows([
   {
     key: 'venue',
-    main: 'https://dblp.org/rec/{type}/{venue}{/tail*}',
+    main: '{scheme}://dblp.org/rec/{type}/{venue}{/tail*}',
     aliases: ['{scheme}://{host}/rec/{type}/{venue}{/tail*}'],
   },
   {
     key: 'venue',
-    main: 'https://dblp.org/db/{type}/{venue}{/tail*}',
+    main: '{scheme}://dblp.org/db/{type}/{venue}{/tail*}',
     aliases: ['{scheme}://{host}/db/{type}/{venue}{/tail*}'],
   },
   {
     key: 'venue',
-    main: 'https://dblp.org/streams/{type}/{venue}',
+    main: '{scheme}://dblp.org/streams/{type}/{venue}',
     aliases: ['{scheme}://{host}/streams/{type}/{venue}'],
   },
   {
     key: 'person',
-    main: 'https://dblp.org/pid/{group}/{personId}.html',
+    main: '{scheme}://dblp.org/pid/{group}/{personId}.html',
     aliases: [
       '{scheme}://{host}/pid/{group}/{personId}.html',
       '{scheme}://{host}/pid/{group}/{personId}',
@@ -45,7 +45,7 @@ const pages = urlRows([
       '{scheme}://{host}/pid/{group}/{personId}.rdf',
     ],
   },
-  { key: 'home', main: 'https://dblp.org{/tail*}', aliases: ['{scheme}://{host}{/tail*}'] },
+  { key: 'home', main: '{scheme}://dblp.org{/tail*}', aliases: ['{scheme}://{host}{/tail*}'] },
 ])
 
 export const dblp = definePageUrls(pages, { hosts, checks })

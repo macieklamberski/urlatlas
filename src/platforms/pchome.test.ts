@@ -14,10 +14,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://mypaper.pchome.com.tw/carol123/rss', 'https://mypaper.pchome.com.tw/carol123/rss'],
+  ['http://mypaper.pchome.com.tw/carol123/rss', 'http://mypaper.pchome.com.tw/carol123/rss'],
   [
     'http://mypaper.pchome.com.tw/carol123/rss?cid=31',
-    'https://mypaper.pchome.com.tw/carol123/rss?cid=31',
+    'http://mypaper.pchome.com.tw/carol123/rss?cid=31',
   ],
 ]
 

@@ -3,7 +3,7 @@ import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buttondown } from './buttondown.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
@@ -20,14 +20,14 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['http://buttondown.com/alice/rss', 'http://buttondown.com/alice/rss'],
   ['https://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
-  ['http://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['http://buttondown.email/alice/rss', 'http://buttondown.com/alice/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
-  ['http://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['http://www.buttondown.com/alice/rss', 'http://buttondown.com/alice/rss'],
   ['https://www.buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
 ]
 
@@ -161,7 +161,7 @@ describe('buttondown', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(buttondown.pages, [value, key, params], false)
+      expectSchemeRead(buttondown.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -170,7 +170,7 @@ describe('buttondown', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(buttondown.pages, [value, key, params], true)
+        expectSchemeRead(buttondown.pages, [value, key, params], true)
       })
     })
   })

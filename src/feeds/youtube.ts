@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
-const feedUrl = 'https://www.youtube.com/feeds/videos.xml'
+const feedUrl = '{scheme}://www.youtube.com/feeds/videos.xml'
 const playlistUrl = `${feedUrl}?playlist_id={playlistId}`
 
 // The playlists YouTube derives from a channel, the UC of its ID replaced by the prefix. The bare

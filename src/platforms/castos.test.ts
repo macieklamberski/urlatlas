@@ -19,13 +19,13 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feeds.castos.com/abc12', 'https://feeds.castos.com/abc12'],
-  ['http://feeds.castos.com/abc12?uuid=12345', 'https://feeds.castos.com/abc12?uuid=12345'],
+  ['http://feeds.castos.com/abc12', 'http://feeds.castos.com/abc12'],
+  ['http://feeds.castos.com/abc12?uuid=12345', 'http://feeds.castos.com/abc12?uuid=12345'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
-  ['http://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
+  ['http://feeds.castos.com/abc12/', 'http://feeds.castos.com/abc12'],
 ]
 
 const feedLeftAloneUrls = ['https://alice-podcast.castos.com/feed/']

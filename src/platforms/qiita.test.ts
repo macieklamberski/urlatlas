@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { qiita } from './qiita.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -29,10 +29,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.qiita.com/alice/feed', 'https://qiita.com/alice/feed'],
+  ['http://www.qiita.com/alice/feed', 'http://qiita.com/alice/feed'],
   [
     'http://www.qiita.com/official-columns/feed/atom/',
-    'https://qiita.com/official-columns/feed/atom/',
+    'http://qiita.com/official-columns/feed/atom/',
   ],
 ]
 
@@ -270,7 +270,7 @@ describe('qiita', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(qiita.pages, [value, key, params], false)
+      expectSchemeRead(qiita.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -287,7 +287,7 @@ describe('qiita', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(qiita.pages, [value, key, params], true)
+        expectSchemeRead(qiita.pages, [value, key, params], true)
       })
     })
   })

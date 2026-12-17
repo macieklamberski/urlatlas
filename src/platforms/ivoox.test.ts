@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { ivoox } from './ivoox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -64,7 +64,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
-    'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
+    'http://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   ],
   [
     'https://www.ivoox.com/_fg_f1874278_filtro_1.xml',
@@ -76,11 +76,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://de.ivoox.com/_fg_f1916740_filtro_1.xml',
-    'https://feeds.ivoox.com/feed_fg_f1916740_filtro_1.xml',
+    'http://feeds.ivoox.com/feed_fg_f1916740_filtro_1.xml',
   ],
   ['https://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
   ['https://de.ivoox.com/es/feed_fl_287_1.xml', 'https://www.ivoox.com/feed_fl_287_1.xml'],
-  ['http://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
+  ['http://www.ivoox.com/en/feed_fl_12345_1.xml', 'http://www.ivoox.com/feed_fl_12345_1.xml'],
   [
     'https://www.ivoox.com/es/itunes-feed_fp_12345-_24062013_1.xml',
     'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
@@ -358,7 +358,7 @@ describe('ivoox', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(ivoox.pages, [value, key, params], false)
+      expectSchemeRead(ivoox.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -375,7 +375,7 @@ describe('ivoox', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(ivoox.pages, [value, key, params], true)
+        expectSchemeRead(ivoox.pages, [value, key, params], true)
       })
     })
   })

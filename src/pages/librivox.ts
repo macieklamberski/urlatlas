@@ -9,8 +9,8 @@ export const checks = { audiobookId: digitsRegex }
 
 // An audiobook page is one segment, its slug. Every other page is the site's.
 const pages = urlRows([
-  { key: 'audiobook', main: 'https://librivox.org/{slug}' },
-  { key: 'site', main: 'https://librivox.org{/tail*}' },
+  { key: 'audiobook', main: '{scheme}://librivox.org/{slug}' },
+  { key: 'site', main: '{scheme}://librivox.org{/tail*}' },
 ])
 
 export const librivox = definePageUrls(pages, { checks, lenient: { trailingSlash: true } })

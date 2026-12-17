@@ -52,26 +52,26 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
-  ['http://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
+  ['http://b.hatena.ne.jp/hotentry/all.rss', 'http://b.hatena.ne.jp/hotentry.rss'],
   ['https://b.hatena.ne.jp/entrylist/all.rss', 'https://b.hatena.ne.jp/entrylist.rss'],
-  ['http://b.hatena.ne.jp/hotentry.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
-  ['http://b.hatena.ne.jp/hotentry/life.rss', 'https://b.hatena.ne.jp/hotentry/life.rss'],
+  ['http://b.hatena.ne.jp/hotentry.rss', 'http://b.hatena.ne.jp/hotentry.rss'],
+  ['http://b.hatena.ne.jp/hotentry/life.rss', 'http://b.hatena.ne.jp/hotentry/life.rss'],
   [
     'http://b.hatena.ne.jp/entrylist/entertainment.rss',
-    'https://b.hatena.ne.jp/entrylist/entertainment.rss',
+    'http://b.hatena.ne.jp/entrylist/entertainment.rss',
   ],
-  ['http://b.hatena.ne.jp/q/rpg?mode=rss', 'https://b.hatena.ne.jp/q/rpg?mode=rss'],
+  ['http://b.hatena.ne.jp/q/rpg?mode=rss', 'http://b.hatena.ne.jp/q/rpg?mode=rss'],
   [
     'https://b.hatena.ne.jp/q/rpg?mode=rss&page=2&target=title',
     'https://b.hatena.ne.jp/q/rpg?mode=rss&target=title',
   ],
   [
     'http://b.hatena.ne.jp/site/example.com?mode=rss',
-    'https://b.hatena.ne.jp/site/example.com?mode=rss',
+    'http://b.hatena.ne.jp/site/example.com?mode=rss',
   ],
   [
     'http://b.hatena.ne.jp/alice/bookmark.rss?tag=example',
-    'https://b.hatena.ne.jp/alice/bookmark.rss?tag=example',
+    'http://b.hatena.ne.jp/alice/bookmark.rss?tag=example',
   ],
 ]
 
@@ -698,7 +698,7 @@ describe('hatenaBookmark', () => {
 
     it('should write the main URL of a category of any word', () => {
       const value = 'http://b.hatena.ne.jp/entrylist/sports.rss'
-      const expected = 'https://b.hatena.ne.jp/entrylist/sports.rss'
+      const expected = 'http://b.hatena.ne.jp/entrylist/sports.rss'
 
       expect(getMainFeedUrl(value, [hatenaBookmark])).toBe(expected)
     })

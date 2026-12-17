@@ -6,22 +6,22 @@ const feeds = feedRows([
   // rows only claim the feed.
   {
     key: 'private-shelf',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?key={key}&shelf={shelf}',
+    main: '{scheme}://www.goodreads.com/review/list_rss/{userId}?key={key}&shelf={shelf}',
   },
   {
     key: 'shelf',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?shelf={shelf}',
+    main: '{scheme}://www.goodreads.com/review/list_rss/{userId}?shelf={shelf}',
   },
   {
     key: 'private-reviews',
-    main: 'https://www.goodreads.com/review/list_rss/{userId}?key={key}',
+    main: '{scheme}://www.goodreads.com/review/list_rss/{userId}?key={key}',
   },
-  { key: 'reviews', main: 'https://www.goodreads.com/review/list_rss/{userId}' },
+  { key: 'reviews', main: '{scheme}://www.goodreads.com/review/list_rss/{userId}' },
   {
     key: 'private-updates',
-    main: 'https://www.goodreads.com/user/updates_rss/{userId}?key={key}',
+    main: '{scheme}://www.goodreads.com/user/updates_rss/{userId}?key={key}',
   },
-  { key: 'updates', main: 'https://www.goodreads.com/user/updates_rss/{userId}' },
+  { key: 'updates', main: '{scheme}://www.goodreads.com/user/updates_rss/{userId}' },
 ])
 
 export const goodreads = defineFeedUrls('goodreads', feeds)

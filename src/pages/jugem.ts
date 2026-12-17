@@ -13,7 +13,7 @@ export const checks = { category: themeCategoryRegex, theme: digitsRegex }
 // host under the domains is a blog's, and the apex and `www` are the portal's. A blog on a custom
 // domain is known only by its markers, so the last row reads it only on any host.
 const pages = urlRows([
-  { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}{/tail*}' },
+  { key: 'theme', main: '{scheme}://jugem.jp/theme/{category}/{theme}{/tail*}' },
   // Every blog template loads its favicon or scripts from imaging.jugem.jp.
   { key: 'asset', main: '{scheme}://imaging.jugem.jp{/tail*}' },
   // A template loads the cookie script by the relative `./template/js/cookie.js`, which a blog

@@ -11,19 +11,26 @@ export const hosts = { exact: ['plurk.com', 'www.plurk.com'] }
 const pages = urlRows([
   {
     key: 'post',
-    main: 'https://plurk.com/p/{postId}{/tail*}',
-    aliases: ['https://plurk.com/m/p/{postId}{/tail*}'],
+    main: '{scheme}://plurk.com/p/{postId}{/tail*}',
+    aliases: ['{scheme}://plurk.com/m/p/{postId}{/tail*}'],
   },
   {
     key: 'user',
-    main: 'https://plurk.com/u/{username}{/tail*}',
-    aliases: ['https://plurk.com/m/u/{username}{/tail*}', 'https://plurk.com/m/{username}{/tail*}'],
+    main: '{scheme}://plurk.com/u/{username}{/tail*}',
+    aliases: [
+      '{scheme}://plurk.com/m/u/{username}{/tail*}',
+      '{scheme}://plurk.com/m/{username}{/tail*}',
+    ],
     checks: { username: dotlessRegex },
   },
-  { key: 'app', main: 'https://plurk.com/m', lenient: { trailingSlash: true } },
-  { key: 'app', main: 'https://plurk.com/p', lenient: { trailingSlash: true } },
-  { key: 'app', main: 'https://plurk.com/u', lenient: { trailingSlash: true } },
-  { key: 'user', main: 'https://plurk.com/{username}{/tail*}', checks: { username: dotlessRegex } },
+  { key: 'app', main: '{scheme}://plurk.com/m', lenient: { trailingSlash: true } },
+  { key: 'app', main: '{scheme}://plurk.com/p', lenient: { trailingSlash: true } },
+  { key: 'app', main: '{scheme}://plurk.com/u', lenient: { trailingSlash: true } },
+  {
+    key: 'user',
+    main: '{scheme}://plurk.com/{username}{/tail*}',
+    checks: { username: dotlessRegex },
+  },
 ])
 
 export const plurk = definePageUrls(pages, { lenient: { textCase: true } })

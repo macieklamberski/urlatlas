@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { podbean } from './podbean.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,14 +20,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feed.podbean.com/bobdoors/feed.xml', 'https://feed.podbean.com/bobdoors/feed.xml'],
+  ['http://feed.podbean.com/bobdoors/feed.xml', 'http://feed.podbean.com/bobdoors/feed.xml'],
   [
     'https://s3.amazonaws.com/feed.podbean.com/erinnotes/feed.xml',
     'https://feed.podbean.com/erinnotes/feed.xml',
   ],
-  ['http://feed.podbean.com/alice/last1/feed.xml', 'https://feed.podbean.com/alice/last1/feed.xml'],
-  ['http://alice.podbean.com/feed.xml', 'https://feed.podbean.com/alice/feed.xml'],
-  ['http://detroitwae.podbean.com/feed/', 'https://feed.podbean.com/detroitwae/feed.xml'],
+  ['http://feed.podbean.com/alice/last1/feed.xml', 'http://feed.podbean.com/alice/last1/feed.xml'],
+  ['http://alice.podbean.com/feed.xml', 'http://feed.podbean.com/alice/feed.xml'],
+  ['http://detroitwae.podbean.com/feed/', 'http://feed.podbean.com/detroitwae/feed.xml'],
   [
     'https://weddedtohenry.podbean.com/last1/feed.xml',
     'https://feed.podbean.com/weddedtohenry/feed.xml',
@@ -155,13 +155,17 @@ describe('podbean', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the podcast feed on both feed hosts and in its S3 bucket', () => {
+    it('should return the podcast feed on its feed hosts, its S3 bucket and its own host', () => {
       const value = { show: 'alice' }
       const expected: FeedSpellings = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',
           'https://feedsrc.podbean.com/alice/feed.xml',
+          'https://alice.podbean.com/feed.xml',
+          'https://alice.podbean.com/feed/',
+          'https://alice.podbean.com/feed',
+          'https://alice.podbean.com/last1/feed.xml',
         ],
         hint: { key: 'podbean:podcast' },
       }
@@ -234,7 +238,7 @@ describe('podbean', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(podbean.pages, [value, key, params], false)
+      expectSchemeRead(podbean.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

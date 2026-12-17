@@ -3,7 +3,7 @@ import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buzzsprout } from './buzzsprout.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rss.buzzsprout.com/12345.rss', { key: 'buzzsprout:podcast' }],
@@ -17,7 +17,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://rss.buzzsprout.com/12345.rss', 'https://rss.buzzsprout.com/12345.rss'],
+  ['http://rss.buzzsprout.com/12345.rss', 'http://rss.buzzsprout.com/12345.rss'],
   ['https://feeds.buzzsprout.com/12345.rss', 'https://rss.buzzsprout.com/12345.rss'],
   ['https://buzzsprout.com/12345.rss', 'https://rss.buzzsprout.com/12345.rss'],
 ]
@@ -176,7 +176,7 @@ describe('buzzsprout', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(buzzsprout.pages, [value, key, params], false)
+      expectSchemeRead(buzzsprout.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -185,7 +185,7 @@ describe('buzzsprout', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(buzzsprout.pages, [value, key, params], true)
+        expectSchemeRead(buzzsprout.pages, [value, key, params], true)
       })
     })
   })

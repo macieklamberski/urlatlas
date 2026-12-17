@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { syosetu } from './syosetu.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -161,7 +161,7 @@ describe('syosetu', () => {
   describe('getMainFeedUrl', () => {
     it('should write an author feed over http as its main URL', () => {
       const value = 'http://api.syosetu.com/writernovel/12345.Atom'
-      const expected = 'https://api.syosetu.com/writernovel/12345.Atom'
+      const expected = 'http://api.syosetu.com/writernovel/12345.Atom'
 
       expect(getMainFeedUrl(value, [syosetu])).toBe(expected)
     })
@@ -183,7 +183,7 @@ describe('syosetu', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(syosetu.pages, [value, key, params], false)
+      expectSchemeRead(syosetu.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

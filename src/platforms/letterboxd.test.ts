@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { letterboxd } from './letterboxd.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,13 +14,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
-  ['http://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
-  ['http://letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
+  ['http://embed.letterboxd.com/alice/rss/', 'http://letterboxd.com/alice/rss/'],
+  ['http://letterboxd.com/alice/rss/', 'http://letterboxd.com/alice/rss/'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
-  ['http://www.letterboxd.com/journal/rss/', 'https://letterboxd.com/journal/rss/'],
+  ['http://www.letterboxd.com/journal/rss/', 'http://letterboxd.com/journal/rss/'],
 ]
 
 const feedLeftAloneUrls = [
@@ -193,7 +193,7 @@ describe('letterboxd', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(letterboxd.pages, [value, key, params], false)
+      expectSchemeRead(letterboxd.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -202,7 +202,7 @@ describe('letterboxd', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(letterboxd.pages, [value, key, params], true)
+        expectSchemeRead(letterboxd.pages, [value, key, params], true)
       })
     })
 

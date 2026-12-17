@@ -5,12 +5,12 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'updated-pages',
-    main: 'https://w.atwiki.jp/{wiki}/rss10.xml',
+    main: '{scheme}://w.atwiki.jp/{wiki}/rss10.xml',
     format: 'rdf',
-    aliases: ['https://w.atwiki.jp/{wiki}/rss'],
+    aliases: ['{scheme}://w.atwiki.jp/{wiki}/rss'],
   },
-  { key: 'updated-pages', main: 'https://w.atwiki.jp/{wiki}/feed.atom', format: 'atom' },
-  { key: 'new-pages', main: 'https://w.atwiki.jp/{wiki}/rss10_new.xml', format: 'rdf' },
+  { key: 'updated-pages', main: '{scheme}://w.atwiki.jp/{wiki}/feed.atom', format: 'atom' },
+  { key: 'new-pages', main: '{scheme}://w.atwiki.jp/{wiki}/rss10_new.xml', format: 'rdf' },
 ])
 
 export const atwiki = defineFeedUrls('atwiki', feeds)

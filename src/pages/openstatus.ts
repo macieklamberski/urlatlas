@@ -8,7 +8,7 @@ export const hosts = { tenant: ['openstatus.dev', 'stpg.dev'] }
 // image from the hosted service, named by the page's slug.
 const pages = urlRows([
   { key: 'summary', main: '{scheme}://{host}/api/status/summary.json' },
-  { key: 'preview', main: 'https://www.openstatus.dev/api/og/page?slug={slug}' },
+  { key: 'preview', main: '{scheme}://www.openstatus.dev/api/og/page?slug={slug}' },
 ])
 
 export const openstatus = definePageUrls(pages, {

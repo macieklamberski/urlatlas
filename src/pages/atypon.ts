@@ -26,12 +26,12 @@ export const checks = { code: wordRegex }
 const pages = urlRows([
   {
     key: 'wiley-journal',
-    main: 'https://onlinelibrary.wiley.com/toc/{code}{/tail*}',
+    main: '{scheme}://onlinelibrary.wiley.com/toc/{code}{/tail*}',
     aliases: [
-      'https://onlinelibrary.wiley.com/journal/{code}{/tail*}',
-      'https://onlinelibrary.wiley.com/journals/{code}{/tail*}',
-      'https://onlinelibrary.wiley.com/loi/{code}{/tail*}',
-      'https://onlinelibrary.wiley.com/home/{code}{/tail*}',
+      '{scheme}://onlinelibrary.wiley.com/journal/{code}{/tail*}',
+      '{scheme}://onlinelibrary.wiley.com/journals/{code}{/tail*}',
+      '{scheme}://onlinelibrary.wiley.com/loi/{code}{/tail*}',
+      '{scheme}://onlinelibrary.wiley.com/home/{code}{/tail*}',
     ],
   },
   {

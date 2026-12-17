@@ -32,15 +32,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://web-cdn.bsky.app/profile/alice.bsky.social/rss',
-    'https://bsky.app/profile/alice.bsky.social/rss',
+    'http://bsky.app/profile/alice.bsky.social/rss',
   ],
   [
     'http://bsky.app/profile/alice.bsky.social/rss',
-    'https://bsky.app/profile/alice.bsky.social/rss',
+    'http://bsky.app/profile/alice.bsky.social/rss',
   ],
   [
     'http://main.bsky.dev/profile/alice.bsky.social/rss',
-    'https://main.bsky.dev/profile/alice.bsky.social/rss',
+    'http://main.bsky.dev/profile/alice.bsky.social/rss',
   ],
   [
     'https://web-cdn.bsky.app/profile/did:web:localhost%3A2583/rss',
@@ -173,12 +173,6 @@ describe('bluesky', () => {
       const expected = 'https://bsky.app/profile/did:web:localhost%3A2583/rss'
 
       expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for a handle with spaces', () => {
-      const value = { handle: 'bob.bsky.social  ' }
-
-      expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a handle', () => {

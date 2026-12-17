@@ -3,7 +3,7 @@ import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bearblog } from './bearblog.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bearblog.dev/discover/feed/', { key: 'bearblog:discover', format: 'atom' }],
@@ -37,7 +37,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.bearblog.dev/feed/?q=bearblog&type=rss',
     'https://alice.bearblog.dev/feed/?type=rss&q=bearblog',
   ],
-  ['http://bearblog.dev/discover/feed/', 'https://bearblog.dev/discover/feed/'],
+  ['http://bearblog.dev/discover/feed/', 'http://bearblog.dev/discover/feed/'],
   ['https://alice.bearblog.dev/atom/', 'https://alice.bearblog.dev/feed/'],
   ['https://alice.bearblog.dev/atom.xml', 'https://alice.bearblog.dev/feed/'],
   ['https://alice.bearblog.dev/feed.xml', 'https://alice.bearblog.dev/feed/'],
@@ -336,7 +336,7 @@ describe('bearblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(bearblog.pages, [value, key, params], false)
+      expectSchemeRead(bearblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -358,7 +358,7 @@ describe('bearblog', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(bearblog.pages, [value, key, params], true)
+        expectSchemeRead(bearblog.pages, [value, key, params], true)
       })
     })
   })

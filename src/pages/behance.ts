@@ -10,26 +10,26 @@ export const hosts = { exact: ['behance.net', 'www.behance.net'] }
 const pages = urlRows([
   {
     key: 'home',
-    main: 'https://www.behance.net/galleries',
-    aliases: ['https://www.behance.net/search', 'https://www.behance.net/search/{section}'],
+    main: '{scheme}://www.behance.net/galleries',
+    aliases: ['{scheme}://www.behance.net/search', '{scheme}://www.behance.net/search/{section}'],
   },
   {
     key: 'profile',
-    main: 'https://www.behance.net/{username}',
+    main: '{scheme}://www.behance.net/{username}',
     aliases: [
-      'https://www.behance.net/{username}/analytics',
-      'https://www.behance.net/{username}/appreciated',
-      'https://www.behance.net/{username}/followers',
-      'https://www.behance.net/{username}/following',
-      'https://www.behance.net/{username}/info',
-      'https://www.behance.net/{username}/moodboards',
-      'https://www.behance.net/{username}/projects',
-      'https://www.behance.net/{username}/resume',
-      'https://www.behance.net/{username}/services',
+      '{scheme}://www.behance.net/{username}/analytics',
+      '{scheme}://www.behance.net/{username}/appreciated',
+      '{scheme}://www.behance.net/{username}/followers',
+      '{scheme}://www.behance.net/{username}/following',
+      '{scheme}://www.behance.net/{username}/info',
+      '{scheme}://www.behance.net/{username}/moodboards',
+      '{scheme}://www.behance.net/{username}/projects',
+      '{scheme}://www.behance.net/{username}/resume',
+      '{scheme}://www.behance.net/{username}/services',
     ],
     checks: { username: wordOrHyphenRegex },
   },
-  { key: 'home', main: 'https://www.behance.net{/tail*}' },
+  { key: 'home', main: '{scheme}://www.behance.net{/tail*}' },
 ])
 
 export const behance = definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } })

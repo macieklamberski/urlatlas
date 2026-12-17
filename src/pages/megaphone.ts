@@ -15,9 +15,9 @@ export const checks = { showId: wordOrHyphenRegex, episodeId: episodeIdRegex }
 // The playlist embed names its show in `p`. The episode player names its episode in `e` or in its
 // path.
 const pages = urlRows([
-  { key: 'playlist', main: 'https://playlist.megaphone.fm{/tail*}?p={showId}' },
-  { key: 'episode', main: 'https://player.megaphone.fm{/tail*}?e={episodeId}' },
-  { key: 'episode', main: 'https://player.megaphone.fm/{episodeId}' },
+  { key: 'playlist', main: '{scheme}://playlist.megaphone.fm{/tail*}?p={showId}' },
+  { key: 'episode', main: '{scheme}://player.megaphone.fm{/tail*}?e={episodeId}' },
+  { key: 'episode', main: '{scheme}://player.megaphone.fm/{episodeId}' },
 ])
 
 export const megaphone = definePageUrls(pages, {

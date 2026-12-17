@@ -119,7 +119,7 @@ const feedUploadsPlaylistCases: Array<[YoutubeKey, string, string]> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
-    'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+    'http://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
   ],
 ]
 
@@ -134,11 +134,11 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
-    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
+    'http://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
   ],
   [
     'http://youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
-    'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
+    'http://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
   ],
 ]
 
@@ -647,7 +647,7 @@ describe('youtube', () => {
 
     it('should write a legacy user feed on the bare host as its main URL', () => {
       const value = 'http://youtube.com/feeds/videos.xml?user=alice'
-      const expected = 'https://www.youtube.com/feeds/videos.xml?user=alice'
+      const expected = 'http://www.youtube.com/feeds/videos.xml?user=alice'
 
       expect(getMainFeedUrl(value, [youtube])).toBe(expected)
     })

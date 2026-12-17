@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { hatenaFotolife } from './hatenaFotolife.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -40,17 +40,17 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://f.hatena.ne.jp/kumapu-/rss', 'https://f.hatena.ne.jp/kumapu%2D/rss'],
   ['https://f.hatena.ne.jp/kumapu-/blog/rss', 'https://f.hatena.ne.jp/kumapu%2D/blog/rss'],
-  ['http://f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
-  ['http://f.hatena.ne.jp/userlist?mode=rss', 'https://f.hatena.ne.jp/userlist?mode=rss'],
+  ['http://f.hatena.ne.jp/alice_photos/rss', 'http://f.hatena.ne.jp/alice_photos/rss'],
+  ['http://f.hatena.ne.jp/userlist?mode=rss', 'http://f.hatena.ne.jp/userlist?mode=rss'],
   [
     'http://f.hatena.ne.jp/model/Example%20Camera?mode=rss',
-    'https://f.hatena.ne.jp/model/Example%20Camera?mode=rss',
+    'http://f.hatena.ne.jp/model/Example%20Camera?mode=rss',
   ],
   [
     'http://f.hatena.ne.jp/focallength/14.30?mode=rss',
-    'https://f.hatena.ne.jp/focallength/14.30?mode=rss',
+    'http://f.hatena.ne.jp/focallength/14.30?mode=rss',
   ],
-  ['http://f.hatena.ne.jp/fotocolor/wg?mode=rss', 'https://f.hatena.ne.jp/fotocolor/wg?mode=rss'],
+  ['http://f.hatena.ne.jp/fotocolor/wg?mode=rss', 'http://f.hatena.ne.jp/fotocolor/wg?mode=rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -474,7 +474,7 @@ describe('hatenaFotolife', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(hatenaFotolife.pages, [value, key, params], false)
+      expectSchemeRead(hatenaFotolife.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -483,7 +483,7 @@ describe('hatenaFotolife', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(hatenaFotolife.pages, [value, key, params], true)
+        expectSchemeRead(hatenaFotolife.pages, [value, key, params], true)
       })
     })
   })

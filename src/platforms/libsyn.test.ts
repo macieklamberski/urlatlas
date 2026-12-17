@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { libsyn } from './libsyn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -29,10 +29,10 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.libsyn.com/12345', 'https://feeds.libsyn.com/12345/rss'],
-  ['http://feeds.libsyn.com/12345/rss', 'https://feeds.libsyn.com/12345/rss'],
+  ['http://feeds.libsyn.com/12345/rss', 'http://feeds.libsyn.com/12345/rss'],
   [
     'http://rss.libsyn.com/shows/12345/destinations/67890.xml',
-    'https://rss.libsyn.com/shows/12345/destinations/67890.xml',
+    'http://rss.libsyn.com/shows/12345/destinations/67890.xml',
   ],
 ]
 
@@ -334,7 +334,7 @@ describe('libsyn', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(libsyn.pages, [value, key, params], false)
+      expectSchemeRead(libsyn.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

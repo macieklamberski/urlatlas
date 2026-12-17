@@ -5,8 +5,8 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'newsletter',
-    main: 'https://buttondown.com/{username}/rss',
-    aliases: ['https://buttondown.email/{username}/rss'],
+    main: '{scheme}://buttondown.com/{username}/rss',
+    aliases: ['{scheme}://buttondown.email/{username}/rss'],
   },
 ])
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { teletype } from './teletype.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,8 +16,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://teletype.in/rss/bob', 'https://teletype.in/rss/bob'],
-  ['http://teletype.in/atom/bob', 'https://teletype.in/atom/bob'],
+  ['http://teletype.in/rss/bob', 'http://teletype.in/rss/bob'],
+  ['http://teletype.in/atom/bob', 'http://teletype.in/atom/bob'],
 ]
 
 const feedMainUrls = ['https://teletype.in/rss/bob', 'https://teletype.in/atom/bob']
@@ -145,7 +145,7 @@ describe('teletype', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(teletype.pages, [value, key, params], false)
+      expectSchemeRead(teletype.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

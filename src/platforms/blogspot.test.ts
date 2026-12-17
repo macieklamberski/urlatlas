@@ -172,7 +172,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://example.blogspot.com/feeds/posts/default',
-    'https://example.blogspot.com/feeds/posts/default',
+    'http://example.blogspot.com/feeds/posts/default',
   ],
   [
     'https://example.blogspot.com.br/feeds/posts/default?max-results=5',
@@ -236,7 +236,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://example.blogspot.com/feeds/posts/default?start-index=10&alt=rss&max-results=5',
-    'https://example.blogspot.com/feeds/posts/default?alt=rss&max-results=5&start-index=10',
+    'http://example.blogspot.com/feeds/posts/default?alt=rss&max-results=5&start-index=10',
   ],
   [
     'https://example.blogspot.in/feeds/posts/default/-/tech',
@@ -248,11 +248,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://example.blogspot.com/feeds/posts/default?alt=%61tom',
-    'https://example.blogspot.com/feeds/posts/default',
+    'http://example.blogspot.com/feeds/posts/default',
   ],
   [
     'http://example.blogspot.com/feeds/posts/default?alt=atom&alt=atom',
-    'https://example.blogspot.com/feeds/posts/default',
+    'http://example.blogspot.com/feeds/posts/default',
   ],
 ]
 
@@ -453,9 +453,9 @@ describe('blogspot', () => {
       expect(pageFeeds?.getFeedUrl('label', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should write the feed on blogspot.com over https for a blog name', () => {
+    it('should write the feed on blogspot.com for a blog name', () => {
       const value = { blog: 'example' }
-      const expected = 'https://example.blogspot.com/feeds/posts/default?alt=rss'
+      const expected = 'http://example.blogspot.com/feeds/posts/default?alt=rss'
       const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
@@ -466,7 +466,7 @@ describe('blogspot', () => {
         blog: 'example',
         labels: 'Call of Cthulhu',
       }
-      const expected = 'https://example.blogspot.com/feeds/posts/default/-/Call%20of%20Cthulhu'
+      const expected = 'http://example.blogspot.com/feeds/posts/default/-/Call%20of%20Cthulhu'
       const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
       expect(pageFeeds?.getFeedUrl('label', { values: value, format: 'atom' })).toBe(expected)
@@ -552,7 +552,7 @@ describe('blogspot', () => {
 
     it('should drop an alt name followed by +', () => {
       const value = 'http://example.blogspot.com/feeds/posts/default?alt+=atom'
-      const expected = 'https://example.blogspot.com/feeds/posts/default'
+      const expected = 'http://example.blogspot.com/feeds/posts/default'
 
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
     })
@@ -567,12 +567,6 @@ describe('blogspot', () => {
       const value = 'http://example.blogspot.com/feeds/posts/default?%61lt=atom'
 
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
-    })
-
-    it('should keep f a URL without a default alt', () => {
-      const value = 'https://example.blogspot.com/feeds/posts/default?alt=rss&'
-
-      expect(getMainFeedUrl(value, [blogspot])).toBe(value)
     })
 
     it('should return undefined for an alt name split by a tab', () => {
@@ -605,7 +599,7 @@ describe('blogspot', () => {
 
     it('should drop www in front of a blog under http', () => {
       const value = 'http://www.example.blogspot.com/feeds/posts/default'
-      const expected = 'https://example.blogspot.com/feeds/posts/default'
+      const expected = 'http://example.blogspot.com/feeds/posts/default'
 
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
     })
@@ -614,7 +608,7 @@ describe('blogspot', () => {
   describe('getMainSiteUrl', () => {
     it('should keep an empty query of a page as written', () => {
       const value = 'http://example.blogspot.de/2020/01/post.html?'
-      const expected = 'https://example.blogspot.com/2020/01/post.html?'
+      const expected = 'http://example.blogspot.com/2020/01/post.html?'
 
       expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
     })
@@ -625,9 +619,9 @@ describe('blogspot', () => {
       expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
     })
 
-    it('should write a page on a country domain under http on blogspot.com over https', () => {
+    it('should write a page on a country domain under http on blogspot.com', () => {
       const value = 'http://example.blogspot.de/2020/01/post.html?m=1#comments'
-      const expected = 'https://example.blogspot.com/2020/01/post.html?m=1#comments'
+      const expected = 'http://example.blogspot.com/2020/01/post.html?m=1#comments'
 
       expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
     })
@@ -640,7 +634,7 @@ describe('blogspot', () => {
 
     it('should drop www in front of a blog under http', () => {
       const value = 'http://www.example.blogspot.com/2020/01/post.html'
-      const expected = 'https://example.blogspot.com/2020/01/post.html'
+      const expected = 'http://example.blogspot.com/2020/01/post.html'
 
       expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
     })

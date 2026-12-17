@@ -16,12 +16,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
+  ['http://www.laget.se/ExempelIF/Home/NewsRss', 'http://www.laget.se/ExempelIF/Home/NewsRss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
-  ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'https://www.laget.se/ExempelIF-P14/Home/NewsRss'],
+  ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'http://www.laget.se/ExempelIF-P14/Home/NewsRss'],
 ]
 
 const feedLeftAloneUrls = ['https://www.laget.se/exempelif/home/newsrss/']

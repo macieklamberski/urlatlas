@@ -22,15 +22,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.bitchute.com/feeds/rss/channel/alicechannel/',
-    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+    'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
   [
     'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
-    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+    'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
   [
     'http://old.bitchute.com/feeds/rss/channel/alicechannel/',
-    'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
+    'http://old.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
 ]
 

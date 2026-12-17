@@ -41,9 +41,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://movie.douban.com/feed/subject/1092183/reviews',
-    'https://www.douban.com/feed/subject/1092183/reviews',
+    'http://www.douban.com/feed/subject/1092183/reviews',
   ],
-  ['http://www.douban.com/feed/review/best', 'https://www.douban.com/feed/review/best'],
+  ['http://www.douban.com/feed/review/best', 'http://www.douban.com/feed/review/best'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -51,7 +51,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://douban.com/feed/subject/1112696/reviews',
     'https://www.douban.com/feed/subject/1112696/reviews',
   ],
-  ['http://douban.com/feed/review/movie_new', 'https://www.douban.com/feed/review/movie_new'],
+  ['http://douban.com/feed/review/movie_new', 'http://www.douban.com/feed/review/movie_new'],
 ]
 
 const feedUnchangedValues: Array<string> = [

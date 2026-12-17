@@ -8,10 +8,10 @@ export const hosts = { exact: ['pypi.org', 'www.pypi.org'] }
 const pages = urlRows([
   {
     key: 'project',
-    main: 'https://pypi.org/project/{project}{/tail*}',
+    main: '{scheme}://pypi.org/project/{project}{/tail*}',
     checks: { project: wordDotOrHyphenRegex },
   },
-  { key: 'home', main: 'https://pypi.org{/tail*}' },
+  { key: 'home', main: '{scheme}://pypi.org{/tail*}' },
 ])
 
 export const pypi = definePageUrls(pages, { lenient: { textCase: true } })

@@ -17,13 +17,13 @@ export const checks = { tags: isTags }
 // source, as the user's feeds do. A site-wide tag page is tags alone, `/recent` is the recent
 // list, and every other page reads as the popular list.
 const pages = urlRows([
-  { key: 'source', main: 'https://pinboard.in/u:{username}{/tags*}/from:{source}' },
-  { key: 'source', main: 'https://pinboard.in/u:{username}/from:{source}' },
-  { key: 'user-tag', main: 'https://pinboard.in/u:{username}{/tags*}' },
-  { key: 'user', main: 'https://pinboard.in/u:{username}{/tail*}' },
-  { key: 'tag', main: 'https://pinboard.in{/tags*}' },
-  { key: 'recent', main: 'https://pinboard.in/recent' },
-  { key: 'popular', main: 'https://pinboard.in{/tail*}' },
+  { key: 'source', main: '{scheme}://pinboard.in/u:{username}{/tags*}/from:{source}' },
+  { key: 'source', main: '{scheme}://pinboard.in/u:{username}/from:{source}' },
+  { key: 'user-tag', main: '{scheme}://pinboard.in/u:{username}{/tags*}' },
+  { key: 'user', main: '{scheme}://pinboard.in/u:{username}{/tail*}' },
+  { key: 'tag', main: '{scheme}://pinboard.in{/tags*}' },
+  { key: 'recent', main: '{scheme}://pinboard.in/recent' },
+  { key: 'popular', main: '{scheme}://pinboard.in{/tail*}' },
 ])
 
 export const pinboard = definePageUrls(pages, {

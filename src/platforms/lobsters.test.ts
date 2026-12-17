@@ -28,12 +28,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://lobste.rs/top/1w/rss', 'https://lobste.rs/top/1w.rss'],
   ['https://lobste.rs/top/3m/rss', 'https://lobste.rs/top/3m.rss'],
-  ['http://lobste.rs/t/openbsd.rss', 'https://lobste.rs/t/openbsd.rss'],
+  ['http://lobste.rs/t/openbsd.rss', 'http://lobste.rs/t/openbsd.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.lobste.rs/t/kotlin.rss', 'https://lobste.rs/t/kotlin.rss'],
-  ['http://www.lobste.rs/rss?token=abc123', 'https://lobste.rs/rss?token=abc123'],
+  ['http://www.lobste.rs/rss?token=abc123', 'http://lobste.rs/rss?token=abc123'],
 ]
 
 const pageCases: Array<PageCase> = [

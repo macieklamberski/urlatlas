@@ -6,8 +6,8 @@ export const hosts = { tenant: ['simplecast.com', 'simplecast.fm'] }
 // The feed hosts serve every show by path, so their labels name no show. A show page links no
 // feed, and its token comes only from Simplecast's API.
 const pages = urlRows([
-  { key: 'feedHost', main: 'https://feeds.simplecast.com{/tail*}' },
-  { key: 'feedHost', main: 'https://rss.simplecast.com{/tail*}' },
+  { key: 'feedHost', main: '{scheme}://feeds.simplecast.com{/tail*}' },
+  { key: 'feedHost', main: '{scheme}://rss.simplecast.com{/tail*}' },
   {
     key: 'show',
     main: '{scheme}://{show}.simplecast.com{/tail*}',

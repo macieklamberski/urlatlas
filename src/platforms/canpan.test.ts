@@ -3,7 +3,7 @@ import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canpan } from './canpan.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.canpan.info/alice/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
@@ -15,11 +15,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://blog.canpan.info/alice_example/index2_0.xml',
-    'https://blog.canpan.info/alice_example/index2_0.xml',
+    'http://blog.canpan.info/alice_example/index2_0.xml',
   ],
   [
     'http://blog.canpan.info/alice-example/index1_0.rdf',
-    'https://blog.canpan.info/alice-example/index1_0.rdf',
+    'http://blog.canpan.info/alice-example/index1_0.rdf',
   ],
 ]
 
@@ -164,7 +164,7 @@ describe('canpan', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(canpan.pages, [value, key, params], false)
+      expectSchemeRead(canpan.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

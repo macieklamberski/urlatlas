@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { soundon } from './soundon.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -144,9 +144,9 @@ describe('soundon', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write a feed under http over https', () => {
+    it('should keep the scheme of a feed under http', () => {
       const value = 'http://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
-      const expected = 'https://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
+      const expected = 'http://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
 
       expect(getMainFeedUrl(value, [soundon])).toBe(expected)
     })
@@ -172,7 +172,7 @@ describe('soundon', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(soundon.pages, [value, key, params], false)
+      expectSchemeRead(soundon.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -189,7 +189,7 @@ describe('soundon', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(soundon.pages, [value, key, params], true)
+        expectSchemeRead(soundon.pages, [value, key, params], true)
       })
     })
   })

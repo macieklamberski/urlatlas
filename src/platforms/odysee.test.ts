@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { odysee } from './odysee.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -29,7 +29,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://odysee.com/$/rss/@alice/3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
     'https://odysee.com/$/rss/@alice:3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
   ],
-  ['http://odysee.com/$/rss/@alice.example:5', 'https://odysee.com/$/rss/@alice.example:5'],
+  ['http://odysee.com/$/rss/@alice.example:5', 'http://odysee.com/$/rss/@alice.example:5'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -225,7 +225,7 @@ describe('odysee', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(odysee.pages, [value, key, params], false)
+      expectSchemeRead(odysee.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -234,7 +234,7 @@ describe('odysee', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(odysee.pages, [value, key, params], true)
+        expectSchemeRead(odysee.pages, [value, key, params], true)
       })
     })
   })

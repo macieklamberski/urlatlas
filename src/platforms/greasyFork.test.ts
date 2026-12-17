@@ -194,14 +194,14 @@ describe('greasyFork', () => {
       expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
-    it('should build the scripts feed of a user on https for an http page', () => {
+    it('should build the scripts feed of a user on http for an http page', () => {
       const value = {
         scheme: 'http',
         domain: 'greasyfork.org',
         locale: 'en',
         userId: '1',
       }
-      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
+      const expected = 'http://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
 
       expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
@@ -329,10 +329,10 @@ describe('greasyFork', () => {
       expect(pageFeeds?.getFeedUrl('new', { values: params })).toBe(expected)
     })
 
-    it('should build the user feed over https for a page over http', () => {
+    it('should build the user feed over http for a page over http', () => {
       const value = 'http://greasyfork.org/users/1-alice'
       const params = { userId: '1' }
-      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
+      const expected = 'http://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
       const pageFeeds = greasyFork.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('user', { values: params })).toBe(expected)
@@ -383,9 +383,9 @@ describe('greasyFork', () => {
       expect(getMainFeedUrl(value, [greasyFork])).toBe(value)
     })
 
-    it('should write a user feed over http on https', () => {
+    it('should keep the scheme of a user feed over http', () => {
       const value = 'http://api.greasyfork.org/en/scripts.atom?by=1'
-      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1'
+      const expected = 'http://api.greasyfork.org/en/scripts.atom?by=1'
 
       expect(getMainFeedUrl(value, [greasyFork])).toBe(expected)
     })

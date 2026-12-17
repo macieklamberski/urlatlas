@@ -37,7 +37,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss',
-    'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss',
+    'http://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss',
   ],
   [
     'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345',

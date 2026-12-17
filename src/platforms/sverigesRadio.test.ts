@@ -17,9 +17,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://api.sr.se/api/rss/program/12345', 'https://api.sr.se/api/rss/program/12345'],
-  ['http://api.sr.se/api/rss/pod/itunes/12345', 'https://api.sr.se/api/rss/pod/itunes/12345'],
-  ['http://api.sr.se/api/rss/traffic/12345', 'https://api.sr.se/api/rss/traffic/12345'],
+  ['http://api.sr.se/api/rss/program/12345', 'http://api.sr.se/api/rss/program/12345'],
+  ['http://api.sr.se/api/rss/pod/itunes/12345', 'http://api.sr.se/api/rss/pod/itunes/12345'],
+  ['http://api.sr.se/api/rss/traffic/12345', 'http://api.sr.se/api/rss/traffic/12345'],
 ]
 
 const feedLeftAloneUrls = [

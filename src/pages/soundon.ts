@@ -8,8 +8,8 @@ export const hosts = { exact: ['player.soundon.fm'] }
 const pages = urlRows([
   {
     key: 'podcast',
-    main: 'https://player.soundon.fm/p/{podcastId}{/tail*}',
-    aliases: ['https://player.soundon.fm/embed?podcast={podcastId}'],
+    main: '{scheme}://player.soundon.fm/p/{podcastId}{/tail*}',
+    aliases: ['{scheme}://player.soundon.fm/embed?podcast={podcastId}'],
     checks: { podcastId: hexOrHyphenRegex },
   },
 ])

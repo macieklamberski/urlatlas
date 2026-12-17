@@ -5,7 +5,7 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'forum',
-    main: 'https://www.flickr.com/services/feeds/forums.gne',
+    main: '{scheme}://www.flickr.com/services/feeds/forums.gne',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/forums.gne',
@@ -14,7 +14,7 @@ const feeds = feedRows([
   },
   {
     key: 'forum',
-    main: 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/forums.gne?format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/forums.gne?format=rss_200',
@@ -23,7 +23,7 @@ const feeds = feedRows([
   },
   {
     key: 'faves',
-    main: 'https://www.flickr.com/services/feeds/photos_faves.gne?id={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_faves.gne?id={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_faves.gne?id={id}',
@@ -34,7 +34,7 @@ const feeds = feedRows([
   },
   {
     key: 'faves',
-    main: 'https://www.flickr.com/services/feeds/photos_faves.gne?id={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_faves.gne?id={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_faves.gne?id={id}&format=rss_200',
@@ -45,7 +45,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-pool',
-    main: 'https://www.flickr.com/services/feeds/groups_pool.gne?id={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/groups_pool.gne?id={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/groups_pool.gne?id={id}',
@@ -54,7 +54,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-pool',
-    main: 'https://www.flickr.com/services/feeds/groups_pool.gne?id={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/groups_pool.gne?id={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/groups_pool.gne?id={id}&format=rss_200',
@@ -63,7 +63,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-discuss',
-    main: 'https://www.flickr.com/services/feeds/groups_discuss.gne?id={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/groups_discuss.gne?id={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/groups_discuss.gne?id={id}',
@@ -72,7 +72,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-discuss',
-    main: 'https://www.flickr.com/services/feeds/groups_discuss.gne?id={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/groups_discuss.gne?id={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/groups_discuss.gne?id={id}&format=rss_200',
@@ -84,7 +84,7 @@ const feeds = feedRows([
   // location by member, by tag, or by member or group pool narrowed to a tag.
   {
     key: 'photos-tag',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?id={id}&tags={tags}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?id={id}&tags={tags}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?id={id}&tags={tags}',
@@ -93,7 +93,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos-tag',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?id={id}&tags={tags}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?id={id}&tags={tags}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?id={id}&tags={tags}&format=rss_200',
@@ -102,7 +102,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?id={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?id={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?id={id}',
@@ -111,7 +111,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?id={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?id={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?id={id}&format=rss_200',
@@ -120,7 +120,7 @@ const feeds = feedRows([
   },
   {
     key: 'photoset',
-    main: 'https://www.flickr.com/services/feeds/photoset.gne?nsid={id}&set={set}',
+    main: '{scheme}://www.flickr.com/services/feeds/photoset.gne?nsid={id}&set={set}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photoset.gne?nsid={id}&set={set}',
@@ -129,7 +129,7 @@ const feeds = feedRows([
   },
   {
     key: 'photoset',
-    main: 'https://www.flickr.com/services/feeds/photoset.gne?nsid={id}&set={set}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photoset.gne?nsid={id}&set={set}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photoset.gne?nsid={id}&set={set}&format=rss_200',
@@ -138,7 +138,7 @@ const feeds = feedRows([
   },
   {
     key: 'contacts',
-    main: 'https://www.flickr.com/services/feeds/photos_friends.gne?user_id={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_friends.gne?user_id={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_friends.gne?user_id={id}',
@@ -147,7 +147,7 @@ const feeds = feedRows([
   },
   {
     key: 'contacts',
-    main: 'https://www.flickr.com/services/feeds/photos_friends.gne?user_id={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_friends.gne?user_id={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_friends.gne?user_id={id}&format=rss_200',
@@ -156,7 +156,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-photos-tag',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?g={id}&tags={tags}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?g={id}&tags={tags}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?g={id}&tags={tags}',
@@ -165,7 +165,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-photos-tag',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?g={id}&tags={tags}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?g={id}&tags={tags}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?g={id}&tags={tags}&format=rss_200',
@@ -174,7 +174,7 @@ const feeds = feedRows([
   },
   {
     key: 'tag',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?tags={tags}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?tags={tags}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?tags={tags}',
@@ -183,7 +183,7 @@ const feeds = feedRows([
   },
   {
     key: 'tag',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?tags={tags}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?tags={tags}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?tags={tags}&format=rss_200',
@@ -193,7 +193,7 @@ const feeds = feedRows([
   // The pool photos through the uploads feed, which reads `g` as the group.
   {
     key: 'group-photos',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?g={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?g={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?g={id}',
@@ -202,7 +202,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-photos',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?g={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?g={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?g={id}&format=rss_200',
@@ -211,7 +211,7 @@ const feeds = feedRows([
   },
   {
     key: 'recent',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne',
@@ -220,7 +220,7 @@ const feeds = feedRows([
   },
   {
     key: 'recent',
-    main: 'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/photos_public.gne?format=rss_200',
@@ -229,7 +229,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos-tag-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?id={id}&tags={tags}',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?id={id}&tags={tags}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?id={id}&tags={tags}',
@@ -238,7 +238,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos-tag-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?id={id}&tags={tags}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?id={id}&tags={tags}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?id={id}&tags={tags}&format=rss_200',
@@ -247,7 +247,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?id={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?id={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?id={id}',
@@ -256,7 +256,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?id={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?id={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?id={id}&format=rss_200',
@@ -265,7 +265,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-tag-geo',
-    main: 'https://www.flickr.com/services/feeds/geo/?g={id}&tags={tags}',
+    main: '{scheme}://www.flickr.com/services/feeds/geo/?g={id}&tags={tags}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/geo/?g={id}&tags={tags}',
@@ -274,7 +274,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-tag-geo',
-    main: 'https://www.flickr.com/services/feeds/geo/?g={id}&tags={tags}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/geo/?g={id}&tags={tags}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/geo/?g={id}&tags={tags}&format=rss_200',
@@ -284,7 +284,7 @@ const feeds = feedRows([
   // The pool photos that carry a location.
   {
     key: 'group-geo',
-    main: 'https://www.flickr.com/services/feeds/geo/?g={id}',
+    main: '{scheme}://www.flickr.com/services/feeds/geo/?g={id}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/geo/?g={id}',
@@ -293,7 +293,7 @@ const feeds = feedRows([
   },
   {
     key: 'group-geo',
-    main: 'https://www.flickr.com/services/feeds/geo/?g={id}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/geo/?g={id}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/geo/?g={id}&format=rss_200',
@@ -302,7 +302,7 @@ const feeds = feedRows([
   },
   {
     key: 'tag-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?tags={tags}',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?tags={tags}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?tags={tags}',
@@ -311,7 +311,7 @@ const feeds = feedRows([
   },
   {
     key: 'tag-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?tags={tags}&format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?tags={tags}&format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?tags={tags}&format=rss_200',
@@ -320,7 +320,7 @@ const feeds = feedRows([
   },
   {
     key: 'recent-geo',
-    main: 'https://www.flickr.com/services/feeds/geo',
+    main: '{scheme}://www.flickr.com/services/feeds/geo',
     format: 'atom',
     aliases: [
       '{scheme}://{host}/services/feeds/geo',
@@ -329,7 +329,7 @@ const feeds = feedRows([
   },
   {
     key: 'recent-geo',
-    main: 'https://www.flickr.com/services/feeds/geo?format=rss_200',
+    main: '{scheme}://www.flickr.com/services/feeds/geo?format=rss_200',
     format: 'rss',
     aliases: [
       '{scheme}://{host}/services/feeds/geo?format=rss_200',

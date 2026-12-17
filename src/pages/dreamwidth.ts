@@ -12,13 +12,13 @@ export const checks = { username: dotlessRegex }
 const pages = urlRows([
   {
     key: 'journal',
-    main: 'https://www.dreamwidth.org/users/{username}/tag/{tag}{/tail*}',
-    aliases: ['https://www.dreamwidth.org/~{username}/tag/{tag}{/tail*}'],
+    main: '{scheme}://www.dreamwidth.org/users/{username}/tag/{tag}{/tail*}',
+    aliases: ['{scheme}://www.dreamwidth.org/~{username}/tag/{tag}{/tail*}'],
   },
   {
     key: 'journal',
-    main: 'https://www.dreamwidth.org/users/{username}{/tail*}',
-    aliases: ['https://www.dreamwidth.org/~{username}{/tail*}'],
+    main: '{scheme}://www.dreamwidth.org/users/{username}{/tail*}',
+    aliases: ['{scheme}://www.dreamwidth.org/~{username}{/tail*}'],
   },
   { key: 'journal', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
   { key: 'journal', main: '{scheme}://{host}{/tail*}' },

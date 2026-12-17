@@ -2,119 +2,90 @@ import { checks, hosts } from '../pages/bigcommerce.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
-// BigCommerce serves its own domain over https and redirects http there.
 const feeds = feedRows([
   // Without `type`, each feed answers its RSS twin.
   {
     key: 'category-new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=rss',
     format: 'rss',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=rss',
-      '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}',
-    ],
+    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}'],
   },
   {
     key: 'category-new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=atom',
     format: 'atom',
-    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=atom'],
   },
   {
     key: 'category-popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
     format: 'rss',
     aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}',
     ],
   },
   {
     key: 'category-popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
     format: 'atom',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
-    ],
   },
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=rss',
     format: 'rss',
     aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=rss',
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}',
     ],
   },
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=atom',
     format: 'atom',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=atom',
-    ],
   },
   {
     key: 'new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?type=rss',
     format: 'rss',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?type=rss',
-      '{scheme}://{store}.mybigcommerce.com/rss.php',
-    ],
+    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php'],
   },
   {
     key: 'new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?type=atom',
     format: 'atom',
-    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?type=atom'],
   },
   {
     key: 'popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
     format: 'rss',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts',
-    ],
+    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts'],
   },
   {
     key: 'popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=atom',
     format: 'atom',
-    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=atom'],
   },
   {
     key: 'featured-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
     format: 'rss',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts',
-    ],
+    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts'],
   },
   {
     key: 'featured-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=atom',
     format: 'atom',
-    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=atom'],
   },
   {
     key: 'blog',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=newblogs&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=rss',
     format: 'rss',
-    aliases: [
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=rss',
-      '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs',
-    ],
+    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs'],
   },
   {
     key: 'blog',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=newblogs&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=atom',
     format: 'atom',
-    aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=atom'],
   },
   // A store on a custom domain is known only by its session cookie, so its feeds are built here
   // but not claimed. A category page links its feeds on the store's own domain, so those are read

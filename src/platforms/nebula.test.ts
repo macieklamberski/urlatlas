@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { nebula } from './nebula.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -26,9 +26,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://rss.nebula.app/video/channels/alice-film-club.rss',
-    'https://rss.nebula.app/video/channels/alice-film-club.rss',
+    'http://rss.nebula.app/video/channels/alice-film-club.rss',
   ],
-  ['http://rss.nebula.app/video.rss', 'https://rss.nebula.app/video.rss'],
+  ['http://rss.nebula.app/video.rss', 'http://rss.nebula.app/video.rss'],
 ]
 
 const feedMainUrls = [
@@ -233,7 +233,7 @@ describe('nebula', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(nebula.pages, [value, key, params], false)
+      expectSchemeRead(nebula.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -250,7 +250,7 @@ describe('nebula', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(nebula.pages, [value, key, params], true)
+        expectSchemeRead(nebula.pages, [value, key, params], true)
       })
     })
   })

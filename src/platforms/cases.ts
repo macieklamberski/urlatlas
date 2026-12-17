@@ -95,3 +95,16 @@ export const expectRead = (
 
   expect(read).toEqual(expect.objectContaining({ key, values: params, isLenientMatch }))
 }
+
+// The same read on a table whose every row writes `{scheme}`: the values also carry the scheme
+// of the case's URL.
+export const expectSchemeRead = (
+  table: ReadTable,
+  [url, key, params]: PageCase,
+  isLenientMatch: boolean,
+  options?: UrlReadOptions,
+): void => {
+  const scheme = url.slice(0, url.indexOf(':'))
+
+  expectRead(table, [url, key, { scheme, ...params }], isLenientMatch, options)
+}

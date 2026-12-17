@@ -6,7 +6,7 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   { key: 'comic', main: '{scheme}://{comic}.thecomicseries.com/rss' },
   { key: 'comic', main: '{scheme}://{host}/rss' },
-  { key: 'reader', main: 'https://comicfury.com/read/{comic}/rss' },
+  { key: 'reader', main: '{scheme}://comicfury.com/read/{comic}/rss' },
 ])
 
 export const comicfury = defineFeedUrls('comicfury', feeds, {

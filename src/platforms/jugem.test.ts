@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { jugem } from './jugem.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -218,18 +218,18 @@ describe('jugem', () => {
         category: 'c12',
         theme: '3456',
       }
-      const expected = 'http://jugem.jp/theme/c12/3456/rss'
+      const expected = 'https://jugem.jp/theme/c12/3456/rss'
 
       expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBe(expected)
     })
 
-    it('should build the theme feed over http for a theme page over https', () => {
+    it('should build the theme feed under the scheme of a theme page', () => {
       const value = 'https://jugem.jp/theme/c12/3456/'
       const params = {
         category: 'c12',
         theme: '3456',
       }
-      const expected = 'http://jugem.jp/theme/c12/3456/rss'
+      const expected = 'https://jugem.jp/theme/c12/3456/rss'
       const pageFeeds = jugem.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('theme', { values: params, format: 'rdf' })).toBe(expected)
@@ -318,11 +318,11 @@ describe('jugem', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(jugem.pages, [value, key, params], false)
+      expectSchemeRead(jugem.pages, [value, key, params], false)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      expectRead(jugem.pages, [value, key, params], false, { isAnyHost: true })
+      expectSchemeRead(jugem.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -331,7 +331,7 @@ describe('jugem', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(jugem.pages, [value, key, params], true)
+        expectSchemeRead(jugem.pages, [value, key, params], true)
       })
     })
   })

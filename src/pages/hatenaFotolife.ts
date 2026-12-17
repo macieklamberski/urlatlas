@@ -19,25 +19,25 @@ export const checks = { username: usernameRegex, folder: isFolder }
 // A folder page ends in a slash, and `/{username}/{folder}` without it answers 404. A bare `/t`
 // and `/rss` are the user's.
 const pages = urlRows([
-  { key: 'userlist', main: 'https://f.hatena.ne.jp/userlist{/tail*}' },
-  { key: 'site-model', main: 'https://f.hatena.ne.jp/model/{model}{/tail*}' },
-  { key: 'focal-length', main: 'https://f.hatena.ne.jp/focallength/{focalLength}{/tail*}' },
-  { key: 'color', main: 'https://f.hatena.ne.jp/fotocolor/{color}{/tail*}' },
-  { key: 'tag', main: 'https://f.hatena.ne.jp/{username}/t/{tag}{/tail*}' },
-  { key: 'user', main: 'https://f.hatena.ne.jp/{username}/t{/tail*}' },
-  { key: 'favorite', main: 'https://f.hatena.ne.jp/{username}/favorite{/tail*}' },
-  { key: 'star-friends', main: 'https://f.hatena.ne.jp/{username}/starfriends{/tail*}' },
-  { key: 'model', main: 'https://f.hatena.ne.jp/{username}/rss?model={model}' },
-  { key: 'user', main: 'https://f.hatena.ne.jp/{username}/rss{/tail*}' },
+  { key: 'userlist', main: '{scheme}://f.hatena.ne.jp/userlist{/tail*}' },
+  { key: 'site-model', main: '{scheme}://f.hatena.ne.jp/model/{model}{/tail*}' },
+  { key: 'focal-length', main: '{scheme}://f.hatena.ne.jp/focallength/{focalLength}{/tail*}' },
+  { key: 'color', main: '{scheme}://f.hatena.ne.jp/fotocolor/{color}{/tail*}' },
+  { key: 'tag', main: '{scheme}://f.hatena.ne.jp/{username}/t/{tag}{/tail*}' },
+  { key: 'user', main: '{scheme}://f.hatena.ne.jp/{username}/t{/tail*}' },
+  { key: 'favorite', main: '{scheme}://f.hatena.ne.jp/{username}/favorite{/tail*}' },
+  { key: 'star-friends', main: '{scheme}://f.hatena.ne.jp/{username}/starfriends{/tail*}' },
+  { key: 'model', main: '{scheme}://f.hatena.ne.jp/{username}/rss?model={model}' },
+  { key: 'user', main: '{scheme}://f.hatena.ne.jp/{username}/rss{/tail*}' },
   // A folder page ends in a slash, and `/{username}/{folder}` without it answers 404.
   {
     key: 'folder',
-    main: 'https://f.hatena.ne.jp/{username}/{folder}/',
+    main: '{scheme}://f.hatena.ne.jp/{username}/{folder}/',
     lenient: { trailingSlash: false },
   },
-  { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },
-  { key: 'model', main: 'https://f.hatena.ne.jp/{username}{/tail*}?model={model}' },
-  { key: 'user', main: 'https://f.hatena.ne.jp/{username}{/tail*}' },
+  { key: 'folder', main: '{scheme}://f.hatena.ne.jp/{username}/{folder}/rss' },
+  { key: 'model', main: '{scheme}://f.hatena.ne.jp/{username}{/tail*}?model={model}' },
+  { key: 'user', main: '{scheme}://f.hatena.ne.jp/{username}{/tail*}' },
 ])
 
 export const hatenaFotolife = definePageUrls(pages, {

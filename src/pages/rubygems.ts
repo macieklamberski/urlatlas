@@ -9,10 +9,10 @@ export const hosts = { exact: ['rubygems.org', 'www.rubygems.org'] }
 const pages = urlRows([
   {
     key: 'gem',
-    main: 'https://rubygems.org/gems/{gem}{/tail*}',
+    main: '{scheme}://rubygems.org/gems/{gem}{/tail*}',
     checks: { gem: wordDotOrHyphenRegex },
   },
-  { key: 'home', main: 'https://rubygems.org{/tail*}' },
+  { key: 'home', main: '{scheme}://rubygems.org{/tail*}' },
 ])
 
 export const rubygems = definePageUrls(pages, { lenient: { textCase: true } })

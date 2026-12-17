@@ -10,8 +10,8 @@ const nameRegex = /^[^/:]+$/
 export const checks = { name: nameRegex, claimId: hexRegex }
 
 const pages = urlRows([
-  { key: 'channel', main: 'https://odysee.com/@{name}:{claimId}{/tail*}' },
-  { key: 'channel', main: 'https://odysee.com/@{name}{/tail*}' },
+  { key: 'channel', main: '{scheme}://odysee.com/@{name}:{claimId}{/tail*}' },
+  { key: 'channel', main: '{scheme}://odysee.com/@{name}{/tail*}' },
 ])
 
 export const odysee = definePageUrls(pages, { checks })

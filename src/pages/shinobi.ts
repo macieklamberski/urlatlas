@@ -13,7 +13,7 @@ const pageHosts = { exact: [portalHostRegex], tenant: hosts.tenant }
 const pages = urlRows([
   { key: 'banner', main: '{scheme}://{host}/admin/img/blogheader_logo.png' },
   { key: 'portal', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
-  { key: 'blog', main: 'https://{blog}.blog.shinobi.jp{/tail*}' },
+  { key: 'blog', main: '{scheme}://{blog}.blog.shinobi.jp{/tail*}' },
 ])
 
 export const shinobi = definePageUrls(pages, {

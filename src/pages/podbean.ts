@@ -7,10 +7,10 @@ export const hosts = { tenant: ['podbean.com'] }
 const pages = urlRows([
   {
     key: 'feedHost',
-    main: 'https://feed.podbean.com{/tail*}',
-    aliases: ['https://feedsrc.podbean.com{/tail*}'],
+    main: '{scheme}://feed.podbean.com{/tail*}',
+    aliases: ['{scheme}://feedsrc.podbean.com{/tail*}'],
   },
-  { key: 'podcast', main: 'https://{show}.podbean.com{/tail*}' },
+  { key: 'podcast', main: '{scheme}://{show}.podbean.com{/tail*}' },
 ])
 
 export const podbean = definePageUrls(pages, { hosts })

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { cppblog } from './cppblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -187,12 +187,12 @@ describe('cppblog', () => {
       expect(cppblog.feeds.getFeedUrl('favorites', { values: value })).toBe(expected)
     })
 
-    it('should build the posts feed on http for an https page', () => {
+    it('should build the posts feed under a scheme passed', () => {
       const value = {
         scheme: 'https',
         username: 'alice',
       }
-      const expected = 'http://www.cppblog.com/alice/rss.aspx'
+      const expected = 'https://www.cppblog.com/alice/rss.aspx'
 
       expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
@@ -295,7 +295,7 @@ describe('cppblog', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(cppblog.pages, [value, key, params], false)
+      expectSchemeRead(cppblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -304,7 +304,7 @@ describe('cppblog', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(cppblog.pages, [value, key, params], true)
+        expectSchemeRead(cppblog.pages, [value, key, params], true)
       })
     })
   })

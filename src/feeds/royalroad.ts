@@ -8,12 +8,12 @@ const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'fiction',
-    main: 'https://www.royalroad.com/syndication/{fictionId}?count={count}',
+    main: '{scheme}://www.royalroad.com/syndication/{fictionId}?count={count}',
   },
   {
     key: 'fiction',
-    main: 'https://www.royalroad.com/syndication/{fictionId}',
-    aliases: ['https://www.royalroad.com/fiction/syndication/{fictionId}'],
+    main: '{scheme}://www.royalroad.com/syndication/{fictionId}',
+    aliases: ['{scheme}://www.royalroad.com/fiction/syndication/{fictionId}'],
   },
 ])
 

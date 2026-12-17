@@ -95,7 +95,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://journals.openedition.org/example/backend?format=rssdocuments',
-    'https://journals.openedition.org/example/backend?format=rssdocuments',
+    'http://journals.openedition.org/example/backend?format=rssdocuments',
   ],
   [
     'https://journals.openedition.org/example/backend.html?format=rssdocuments&descriptionlength=800',
@@ -135,7 +135,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://journals.openedition.org/example/backend?type=review&format=rssdocuments',
-    'https://journals.openedition.org/example/backend?format=rssdocuments&type=review',
+    'http://journals.openedition.org/example/backend?format=rssdocuments&type=review',
   ],
 ]
 

@@ -36,7 +36,7 @@ const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/rss/tags/{tag}', format: 'rss' },
   { key: 'tag', main: '{scheme}://{host}/atom/tags/{tag}', format: 'atom' },
   // A user feed with a `token` query is the same feed signed for one reader.
-  { key: 'user', main: 'https://blog.hu/user/{userId}/rss' },
+  { key: 'user', main: '{scheme}://blog.hu/user/{userId}/rss' },
 ])
 
 export const blogHu = defineFeedUrls('blog-hu', feeds, {

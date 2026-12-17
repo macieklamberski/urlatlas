@@ -6,14 +6,14 @@ import { digitsRegex } from '../utils/urls.js'
 const feedChecks = { albumId: digitsRegex, username: isUsername }
 
 const feeds = feedRows([
-  { key: 'channel', main: 'https://vimeo.com/channels/{channel}/videos/rss' },
-  { key: 'group', main: 'https://vimeo.com/groups/{group}/videos/rss' },
-  { key: 'album', main: 'https://vimeo.com/album/{albumId}/rss' },
-  { key: 'likes', main: 'https://vimeo.com/{username}/likes/rss' },
+  { key: 'channel', main: '{scheme}://vimeo.com/channels/{channel}/videos/rss' },
+  { key: 'group', main: '{scheme}://vimeo.com/groups/{group}/videos/rss' },
+  { key: 'album', main: '{scheme}://vimeo.com/album/{albumId}/rss' },
+  { key: 'likes', main: '{scheme}://vimeo.com/{username}/likes/rss' },
   {
     key: 'videos',
-    main: 'https://vimeo.com/{username}/videos/rss',
-    aliases: ['https://vimeo.com/{username}/videos/all/rss'],
+    main: '{scheme}://vimeo.com/{username}/videos/rss',
+    aliases: ['{scheme}://vimeo.com/{username}/videos/all/rss'],
   },
 ])
 

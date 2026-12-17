@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { steam } from './steam.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -71,7 +71,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://store.steampowered.com/feeds/news/app/12345/',
-    'https://store.steampowered.com/feeds/news/app/12345/',
+    'http://store.steampowered.com/feeds/news/app/12345/',
   ],
   [
     'https://store.steampowered.com/feeds/news/group/12345/Example',
@@ -91,7 +91,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://steamcommunity.com/groups/examplegroup/rss',
-    'https://steamcommunity.com/groups/examplegroup/rss',
+    'http://steamcommunity.com/groups/examplegroup/rss',
   ],
 ]
 
@@ -384,7 +384,7 @@ describe('steam', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(steam.pages, [value, key, params], false)
+      expectSchemeRead(steam.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -401,7 +401,7 @@ describe('steam', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(steam.pages, [value, key, params], true)
+        expectSchemeRead(steam.pages, [value, key, params], true)
       })
     })
   })

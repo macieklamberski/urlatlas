@@ -13,21 +13,24 @@ export const slugRegex = /^[^$].*$/
 const pages = urlRows([
   {
     key: 'show',
-    main: 'https://play.acast.com/s/{slug}{/tail*}',
-    aliases: ['https://play.acast.com/$/s/{slug}{/tail*}'],
+    main: '{scheme}://play.acast.com/s/{slug}{/tail*}',
+    aliases: ['{scheme}://play.acast.com/$/s/{slug}{/tail*}'],
   },
   {
     key: 'show',
-    main: 'https://shows.acast.com/$/{slug}{/tail*}',
+    main: '{scheme}://shows.acast.com/$/{slug}{/tail*}',
     aliases: [
-      'https://embed.acast.com/$/{slug}{/tail*}',
-      'https://player.acast.com/$/{slug}{/tail*}',
+      '{scheme}://embed.acast.com/$/{slug}{/tail*}',
+      '{scheme}://player.acast.com/$/{slug}{/tail*}',
     ],
   },
   {
     key: 'show',
-    main: 'https://shows.acast.com/{slug}{/tail*}',
-    aliases: ['https://embed.acast.com/{slug}{/tail*}', 'https://player.acast.com/{slug}{/tail*}'],
+    main: '{scheme}://shows.acast.com/{slug}{/tail*}',
+    aliases: [
+      '{scheme}://embed.acast.com/{slug}{/tail*}',
+      '{scheme}://player.acast.com/{slug}{/tail*}',
+    ],
     checks: { slug: slugRegex },
   },
 ])

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { velog } from './velog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -19,8 +19,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://api.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
   ['https://api.velog.io/rss/@alice_dev', 'https://v2.velog.io/rss/@alice_dev'],
   ['https://api.velog.io/rss', 'https://v2.velog.io/rss'],
-  ['http://v2.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
-  ['http://v2.velog.io/rss', 'https://v2.velog.io/rss'],
+  ['http://v2.velog.io/rss/alice_dev', 'http://v2.velog.io/rss/alice_dev'],
+  ['http://v2.velog.io/rss', 'http://v2.velog.io/rss'],
 ]
 
 const feedLeftAloneUrls = ['https://v2.velog.io/rss/alice_dev/', 'https://v2.velog.io/rss/']
@@ -177,7 +177,7 @@ describe('velog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(velog.pages, [value, key, params], false)
+      expectSchemeRead(velog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -186,7 +186,7 @@ describe('velog', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(velog.pages, [value, key, params], true)
+        expectSchemeRead(velog.pages, [value, key, params], true)
       })
     })
   })

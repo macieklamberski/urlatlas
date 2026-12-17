@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { huffduffer } from './huffduffer.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -84,13 +84,13 @@ const feedCollectiveCases: Array<[FeedFormat, string]> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
+  ['http://huffduffer.com/alice/rss', 'http://huffduffer.com/alice/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
+  ['http://www.huffduffer.com/alice/rss', 'http://huffduffer.com/alice/rss'],
   ['https://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
-  ['http://www.huffduffer.com/popular/atom', 'https://huffduffer.com/popular/atom'],
+  ['http://www.huffduffer.com/popular/atom', 'http://huffduffer.com/popular/atom'],
   ['https://huffduffer.com/AliceSmith/rss', 'https://huffduffer.com/alicesmith/rss'],
   ['https://huffduffer.com/ALICE/collective/json', 'https://huffduffer.com/alice/collective/json'],
 ]
@@ -384,7 +384,7 @@ describe('huffduffer', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(huffduffer.pages, [value, key, params], false)
+      expectSchemeRead(huffduffer.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -401,7 +401,7 @@ describe('huffduffer', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(huffduffer.pages, [value, key, params], true)
+        expectSchemeRead(huffduffer.pages, [value, key, params], true)
       })
     })
   })

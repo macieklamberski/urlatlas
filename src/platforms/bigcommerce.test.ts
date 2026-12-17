@@ -198,7 +198,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes&type=rss',
   ],
   ['https://alice.mybigcommerce.com/rss.php', 'https://alice.mybigcommerce.com/rss.php?type=rss'],
-  ['http://alice.mybigcommerce.com/rss.php', 'https://alice.mybigcommerce.com/rss.php?type=rss'],
+  ['http://alice.mybigcommerce.com/rss.php', 'http://alice.mybigcommerce.com/rss.php?type=rss'],
   [
     'https://alice.mybigcommerce.com/rss.php?action=popularproducts',
     'https://alice.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
@@ -507,9 +507,9 @@ describe('bigcommerce', () => {
       expect(getMainFeedUrl(value, [bigcommerce])).toBe(value)
     })
 
-    it("should write an http feed on BigCommerce's domain over https", () => {
+    it("should keep the scheme of an http feed on BigCommerce's domain", () => {
       const value = 'http://alice.mybigcommerce.com/rss.php?type=rss'
-      const expected = 'https://alice.mybigcommerce.com/rss.php?type=rss'
+      const expected = 'http://alice.mybigcommerce.com/rss.php?type=rss'
 
       expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
     })

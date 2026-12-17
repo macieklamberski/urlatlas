@@ -193,7 +193,10 @@ describe('openstatus', () => {
 
     it('should read the preview image of a status page by its slug', () => {
       const value = 'https://www.openstatus.dev/api/og/page?slug=status'
-      const expected = { slug: 'status' }
+      const expected = {
+        slug: 'status',
+        scheme: 'https',
+      }
       const page = openstatus.pages.readUrl(value)
 
       expect(page?.key).toBe('preview')
@@ -202,7 +205,10 @@ describe('openstatus', () => {
 
     it('should read the preview image with a trailing slash on its path', () => {
       const value = 'https://www.openstatus.dev/api/og/page/?slug=status'
-      const expected = { slug: 'status' }
+      const expected = {
+        slug: 'status',
+        scheme: 'https',
+      }
       const page = openstatus.pages.readUrl(value)
 
       expect(page?.key).toBe('preview')

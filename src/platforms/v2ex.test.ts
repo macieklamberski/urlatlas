@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { v2ex } from './v2ex.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -24,7 +24,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.v2ex.com/index.xml', 'https://www.v2ex.com/index.xml'],
+  ['http://www.v2ex.com/index.xml', 'http://www.v2ex.com/index.xml'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -237,7 +237,7 @@ describe('v2ex', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(v2ex.pages, [value, key, params], false)
+      expectSchemeRead(v2ex.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -246,7 +246,7 @@ describe('v2ex', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(v2ex.pages, [value, key, params], true)
+        expectSchemeRead(v2ex.pages, [value, key, params], true)
       })
     })
   })

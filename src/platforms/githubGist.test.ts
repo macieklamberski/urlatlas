@@ -19,8 +19,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice.atom'],
-  ['http://gist.github.com/alice.atom', 'https://gist.github.com/alice.atom'],
-  ['http://gist.github.com/discover.atom', 'https://gist.github.com/discover.atom'],
+  ['http://gist.github.com/alice.atom', 'http://gist.github.com/alice.atom'],
+  ['http://gist.github.com/discover.atom', 'http://gist.github.com/discover.atom'],
 ]
 
 const feedLeftAloneUrls = ['https://gist.github.com/alice.atom/']

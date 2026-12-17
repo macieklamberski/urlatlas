@@ -6,10 +6,10 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'blog',
-    main: 'https://listed.to/@{username}/feed.rss',
-    aliases: ['https://listed.to/@{username}/feed'],
+    main: '{scheme}://listed.to/@{username}/feed.rss',
+    aliases: ['{scheme}://listed.to/@{username}/feed'],
   },
-  { key: 'blog', main: 'https://listed.to/authors/{id}/feed' },
+  { key: 'blog', main: '{scheme}://listed.to/authors/{id}/feed' },
 ])
 
 export const listed = defineFeedUrls('listed', feeds)

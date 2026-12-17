@@ -24,8 +24,8 @@ export const checks = { showId: digitsRegex, host: isShowHost }
 
 // The feeds and sites hosts name a show by its id in the first segment. Any other host is a show's.
 const pages = urlRows([
-  { key: 'feed', main: 'https://feeds.libsyn.com/{showId}{/tail*}' },
-  { key: 'site', main: 'https://sites.libsyn.com/{showId}{/tail*}' },
+  { key: 'feed', main: '{scheme}://feeds.libsyn.com/{showId}{/tail*}' },
+  { key: 'site', main: '{scheme}://sites.libsyn.com/{showId}{/tail*}' },
   { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}', checks: { slug: isShowLabel } },
 ])
 

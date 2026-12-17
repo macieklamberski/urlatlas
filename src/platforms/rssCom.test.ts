@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { rssCom } from './rssCom.js'
 
 const feedClaimValues: Array<string> = [
@@ -114,7 +114,7 @@ describe('rssCom', () => {
   describe('getMainFeedUrl', () => {
     it('should write a show feed over http as its main URL', () => {
       const value = 'http://media.rss.com/alice-show/feed.xml'
-      const expected = 'https://media.rss.com/alice-show/feed.xml'
+      const expected = 'http://media.rss.com/alice-show/feed.xml'
 
       expect(getMainFeedUrl(value, [rssCom])).toBe(expected)
     })
@@ -134,7 +134,7 @@ describe('rssCom', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(rssCom.pages, [value, key, params], false)
+      expectSchemeRead(rssCom.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -151,7 +151,7 @@ describe('rssCom', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(rssCom.pages, [value, key, params], true)
+        expectSchemeRead(rssCom.pages, [value, key, params], true)
       })
     })
   })

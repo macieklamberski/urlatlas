@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { ximalaya } from './ximalaya.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,12 +14,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
+  ['http://www.ximalaya.com/album/12345.xml', 'http://www.ximalaya.com/album/12345.xml'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
-  ['http://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
+  ['http://ximalaya.com/album/12345.xml', 'http://www.ximalaya.com/album/12345.xml'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -161,7 +161,7 @@ describe('ximalaya', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(ximalaya.pages, [value, key, params], false)
+      expectSchemeRead(ximalaya.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -170,7 +170,7 @@ describe('ximalaya', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(ximalaya.pages, [value, key, params], true)
+        expectSchemeRead(ximalaya.pages, [value, key, params], true)
       })
     })
   })

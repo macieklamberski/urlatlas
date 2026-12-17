@@ -7,31 +7,38 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'http://{blog}.parsiblog.com/rss/',
+    main: '{scheme}://{blog}.parsiblog.com/rss/',
     format: 'rss',
-    aliases: ['http://{blog}.parsiblog.com/RSS.aspx', 'http://{blog}.parsiblog.com/Mag/RSS.aspx'],
+    aliases: [
+      '{scheme}://{blog}.parsiblog.com/RSS.aspx',
+      '{scheme}://{blog}.parsiblog.com/Mag/RSS.aspx',
+    ],
   },
   {
     key: 'posts',
-    main: 'http://{blog}.parsiblog.com/atom/',
+    main: '{scheme}://{blog}.parsiblog.com/atom/',
     format: 'atom',
-    aliases: ['http://{blog}.parsiblog.com/ATOM.aspx'],
+    aliases: ['{scheme}://{blog}.parsiblog.com/ATOM.aspx'],
   },
   {
     key: 'posts',
-    main: 'http://{blog}.parsiblog.ir/rss/',
+    main: '{scheme}://{blog}.parsiblog.ir/rss/',
     format: 'rss',
-    aliases: ['http://{blog}.parsiblog.ir/RSS.aspx', 'http://{blog}.parsiblog.ir/Mag/RSS.aspx'],
+    aliases: [
+      '{scheme}://{blog}.parsiblog.ir/RSS.aspx',
+      '{scheme}://{blog}.parsiblog.ir/Mag/RSS.aspx',
+    ],
   },
   {
     key: 'posts',
-    main: 'http://{blog}.parsiblog.ir/atom/',
+    main: '{scheme}://{blog}.parsiblog.ir/atom/',
     format: 'atom',
-    aliases: ['http://{blog}.parsiblog.ir/ATOM.aspx'],
+    aliases: ['{scheme}://{blog}.parsiblog.ir/ATOM.aspx'],
   },
 ])
 
 export const parsiblog = defineFeedUrls('parsiblog', feeds, {
+  defaults: { scheme: 'http' },
   hosts,
   lenient: { textCase: true, tenantWww: true },
 })

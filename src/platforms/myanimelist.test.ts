@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { myanimelist } from './myanimelist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -21,10 +21,10 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
+  ['http://myanimelist.net/rss/news.xml', 'http://myanimelist.net/rss/news.xml'],
   [
     'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
-    'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
+    'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
   ],
   [
     'https://myanimelist.net/rss.php?u=AliceFox&type=rw',
@@ -33,7 +33,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
+  ['http://www.myanimelist.net/rss/news.xml', 'http://myanimelist.net/rss/news.xml'],
   ['https://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
   [
     'https://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
@@ -234,7 +234,7 @@ describe('myanimelist', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(myanimelist.pages, [value, key, params], false)
+      expectSchemeRead(myanimelist.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -251,7 +251,7 @@ describe('myanimelist', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(myanimelist.pages, [value, key, params], true)
+        expectSchemeRead(myanimelist.pages, [value, key, params], true)
       })
     })
   })

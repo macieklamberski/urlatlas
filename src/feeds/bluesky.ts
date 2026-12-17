@@ -11,10 +11,10 @@ const checks = { handle: slashlessRegex }
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://bsky.app/profile/{+handle}/rss',
-    aliases: ['https://web-cdn.bsky.app/profile/{+handle}/rss'],
+    main: '{scheme}://bsky.app/profile/{+handle}/rss',
+    aliases: ['{scheme}://web-cdn.bsky.app/profile/{+handle}/rss'],
   },
-  { key: 'posts', main: 'https://main.bsky.dev/profile/{+handle}/rss' },
+  { key: 'posts', main: '{scheme}://main.bsky.dev/profile/{+handle}/rss' },
 ])
 
 export const bluesky = defineFeedUrls('bluesky', feeds, { checks })

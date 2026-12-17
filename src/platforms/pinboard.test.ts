@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { pinboard } from './pinboard.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -51,15 +51,15 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feeds.pinboard.in/rss/u:alice/', 'https://feeds.pinboard.in/rss/u:alice/'],
+  ['http://feeds.pinboard.in/rss/u:alice/', 'http://feeds.pinboard.in/rss/u:alice/'],
   [
     'http://feeds.pinboard.in/rss/u:alice/t:programming/',
-    'https://feeds.pinboard.in/rss/u:alice/t:programming/',
+    'http://feeds.pinboard.in/rss/u:alice/t:programming/',
   ],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feeds.pinboard.in/rss/u:alice', 'https://feeds.pinboard.in/rss/u:alice/'],
+  ['http://feeds.pinboard.in/rss/u:alice', 'http://feeds.pinboard.in/rss/u:alice/'],
   [
     'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter',
     'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter/',
@@ -296,6 +296,7 @@ describe('pinboard', () => {
         username: 'alice',
         tags: ['t:js', 't:css'],
         source: 'twitter',
+        scheme: 'https',
       }
       const feed = pinboard.feeds.readUrl(value)
 
@@ -329,7 +330,7 @@ describe('pinboard', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(pinboard.pages, [value, key, params], false)
+      expectSchemeRead(pinboard.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -346,7 +347,7 @@ describe('pinboard', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(pinboard.pages, [value, key, params], true)
+        expectSchemeRead(pinboard.pages, [value, key, params], true)
       })
     })
   })

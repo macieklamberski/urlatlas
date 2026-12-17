@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { applePodcasts } from './applePodcasts.js'
 import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import { expectSchemeRead } from './cases.js'
 
 const pageCases: Array<PageCase> = [
   [
@@ -52,7 +52,7 @@ const refusedPageValues: Array<string> = [
 describe('applePodcasts', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(applePodcasts.pages, [value, key, params], false)
+      expectSchemeRead(applePodcasts.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -69,7 +69,7 @@ describe('applePodcasts', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(applePodcasts.pages, [value, key, params], true)
+        expectSchemeRead(applePodcasts.pages, [value, key, params], true)
       })
     })
   })

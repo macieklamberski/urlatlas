@@ -6,10 +6,10 @@ export const hosts = { exact: ['news.ycombinator.com'] }
 const pages = urlRows([
   {
     key: 'show',
-    main: 'https://news.ycombinator.com/show',
-    aliases: ['https://news.ycombinator.com/shownew'],
+    main: '{scheme}://news.ycombinator.com/show',
+    aliases: ['{scheme}://news.ycombinator.com/shownew'],
   },
-  { key: 'home', main: 'https://news.ycombinator.com{/tail*}' },
+  { key: 'home', main: '{scheme}://news.ycombinator.com{/tail*}' },
 ])
 
 export const hackernews = definePageUrls(pages, {

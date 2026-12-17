@@ -4,7 +4,7 @@ import { isFlickrNsid } from '../pages/flickr.js'
 import type { FeedEntry, FeedFormat, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { flickr } from './flickr.js'
 
 type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
@@ -667,7 +667,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://flickr.com/services/feeds/forums.gne',
-    'https://www.flickr.com/services/feeds/forums.gne',
+    'http://www.flickr.com/services/feeds/forums.gne',
   ],
 ]
 
@@ -916,7 +916,7 @@ describe('flickr', () => {
       const value = 'http://flickr.com/photos/87654321@N07/'
       const expected: FeedSpellings = {
         uri: [
-          'https://www.flickr.com/services/feeds/forums.gne',
+          'http://www.flickr.com/services/feeds/forums.gne',
           'http://flickr.com/services/feeds/forums.gne',
         ],
         hint: { key: 'flickr:forum', format: 'atom' },
@@ -1005,7 +1005,7 @@ describe('flickr', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(flickr.pages, [value, key, params], false)
+      expectSchemeRead(flickr.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -1014,7 +1014,7 @@ describe('flickr', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(flickr.pages, [value, key, params], true)
+        expectSchemeRead(flickr.pages, [value, key, params], true)
       })
     })
   })

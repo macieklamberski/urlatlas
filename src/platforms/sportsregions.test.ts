@@ -323,9 +323,9 @@ describe('sportsregions', () => {
       expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
     })
 
-    it("should write an http news feed on Sportsregions' domain over https", () => {
+    it("should keep the scheme of an http news feed on Sportsregions' domain", () => {
       const value = 'http://example-club.sportsregions.fr/rss/news'
-      const expected = 'https://example-club.sportsregions.fr/rss/news'
+      const expected = 'http://example-club.sportsregions.fr/rss/news'
 
       expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
     })

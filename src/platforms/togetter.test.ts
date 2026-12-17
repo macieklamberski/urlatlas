@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { togetter } from './togetter.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -24,15 +24,15 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['https://togetter.com/rss/id/bob54465820', 'https://posfie.com/@bob54465820/rss'],
-  ['http://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
-  ['http://posfie.com/@example/rss', 'https://posfie.com/@example/rss'],
-  ['http://togetter.com/rss/recent', 'https://togetter.com/rss/recent'],
+  ['http://togetter.com/rss/id/alice_blue', 'http://posfie.com/@alice_blue/rss'],
+  ['http://posfie.com/@example/rss', 'http://posfie.com/@example/rss'],
+  ['http://togetter.com/rss/recent', 'http://togetter.com/rss/recent'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['https://www.togetter.com/rss/hot', 'https://togetter.com/rss/hot'],
-  ['http://www.togetter.com/rss/news', 'https://togetter.com/rss/news'],
+  ['http://www.togetter.com/rss/news', 'http://togetter.com/rss/news'],
 ]
 
 const feedMainUrls = [
@@ -200,7 +200,7 @@ describe('togetter', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(togetter.pages, [value, key, params], false)
+      expectSchemeRead(togetter.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -217,7 +217,7 @@ describe('togetter', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(togetter.pages, [value, key, params], true)
+        expectSchemeRead(togetter.pages, [value, key, params], true)
       })
     })
   })

@@ -21,13 +21,13 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://vimeo.com/user12345/videos/all/rss', 'https://vimeo.com/user12345/videos/rss'],
-  ['http://vimeo.com/groups/example/videos/rss', 'https://vimeo.com/groups/example/videos/rss'],
-  ['http://vimeo.com/album/12345/rss', 'https://vimeo.com/album/12345/rss'],
+  ['http://vimeo.com/groups/example/videos/rss', 'http://vimeo.com/groups/example/videos/rss'],
+  ['http://vimeo.com/album/12345/rss', 'http://vimeo.com/album/12345/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.vimeo.com/alice/videos/all/rss', 'https://vimeo.com/alice/videos/rss'],
-  ['http://www.vimeo.com/alice/videos/rss', 'https://vimeo.com/alice/videos/rss'],
+  ['http://www.vimeo.com/alice/videos/all/rss', 'http://vimeo.com/alice/videos/rss'],
+  ['http://www.vimeo.com/alice/videos/rss', 'http://vimeo.com/alice/videos/rss'],
   ['https://www.vimeo.com/alice/likes/rss', 'https://vimeo.com/alice/likes/rss'],
   [
     'https://www.vimeo.com/channels/staffpicks/videos/rss',

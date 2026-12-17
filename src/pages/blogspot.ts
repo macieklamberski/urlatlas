@@ -14,10 +14,10 @@ const checks = { year: digitsRegex, month: digitsRegex }
 const sites = urlRows([
   {
     key: 'blog',
-    main: 'https://{blog}.blogspot.com/{+rest}',
+    main: '{scheme}://{blog}.blogspot.com/{+rest}',
     aliases: ['{scheme}://{blog}.{domain}/{+rest}'],
   },
-  { key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] },
+  { key: 'blog', main: '{scheme}://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] },
 ])
 
 // A blog's host names it in its label. A blog on its own domain serves the same label and post

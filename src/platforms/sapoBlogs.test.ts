@@ -32,7 +32,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://blogs.sapo.pt/commentsrss.bml?blog=carol',
-    'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
+    'http://blogs.sapo.pt/commentsrss.bml?blog=carol',
   ],
   [
     'https://blogs.sapo.pt/commentsrss.bml?ditemid=62534&blog=21ng',
@@ -343,10 +343,10 @@ describe('sapoBlogs', () => {
       expect(sapoBlogs.feeds.getFeedUrl('comments', { values: value })).toBe(expected)
     })
 
-    it('should build the comments feed over https on an http page', () => {
+    it('should build the comments feed over http on an http page', () => {
       const value = 'http://bob.blogs.sapo.pt/'
       const params = { blog: 'bob' }
-      const expected = 'https://blogs.sapo.pt/commentsrss.bml?blog=bob'
+      const expected = 'http://blogs.sapo.pt/commentsrss.bml?blog=bob'
       const pageFeeds = sapoBlogs.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments', { values: params })).toBe(expected)

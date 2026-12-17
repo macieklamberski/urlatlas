@@ -6,10 +6,10 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'podcast',
-    main: 'https://feeds.acast.com/public/shows/{slug}',
+    main: '{scheme}://feeds.acast.com/public/shows/{slug}',
     aliases: [
       // The legacy feed host answers 301 to the show's feed on feeds.acast.com, by its id.
-      'https://rss.acast.com/{slug}',
+      '{scheme}://rss.acast.com/{slug}',
     ],
   },
 ])

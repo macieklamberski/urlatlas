@@ -20,14 +20,14 @@ export const hosts = {
 // An account is `/details/@{user}` and a collection `/details/{collection}`, with nothing behind
 // it. A `sin` search runs over full text, captions or captures, which the search feed does not.
 const pages = urlRows([
-  { key: 'account', main: 'https://archive.org/details/@{user}{/tail*}' },
+  { key: 'account', main: '{scheme}://archive.org/details/@{user}{/tail*}' },
   {
     key: 'collection',
-    main: 'https://archive.org/details/{collection}',
+    main: '{scheme}://archive.org/details/{collection}',
     checks: { collection: noLeadingAtRegex },
   },
-  { key: 'textSearch', main: 'https://archive.org/search?query={query}&sin={sin}' },
-  { key: 'search', main: 'https://archive.org/search?query={query}' },
+  { key: 'textSearch', main: '{scheme}://archive.org/search?query={query}&sin={sin}' },
+  { key: 'search', main: '{scheme}://archive.org/search?query={query}' },
 ])
 
 export const internetArchive = definePageUrls(pages, {

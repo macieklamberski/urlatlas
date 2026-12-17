@@ -6,7 +6,7 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://www.postype.com/@{channel}/rss',
+    main: '{scheme}://www.postype.com/@{channel}/rss',
     aliases: ['{scheme}://{channel}.postype.com/rss', '{scheme}://{host}/rss'],
   },
 ])

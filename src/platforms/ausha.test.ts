@@ -110,7 +110,7 @@ describe('ausha', () => {
 
     it('should write a podcast feed over http as its main URL', () => {
       const value = 'http://feed.ausha.co/abc123'
-      const expected = 'https://feed.ausha.co/abc123'
+      const expected = 'http://feed.ausha.co/abc123'
 
       expect(getMainFeedUrl(value, [ausha])).toBe(expected)
     })

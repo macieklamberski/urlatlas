@@ -8,10 +8,10 @@ export const hosts = { exact: ['crates.io', 'www.crates.io'] }
 const pages = urlRows([
   {
     key: 'crate',
-    main: 'https://crates.io/crates/{crate}{/tail*}',
+    main: '{scheme}://crates.io/crates/{crate}{/tail*}',
     checks: { crate: wordOrHyphenRegex },
   },
-  { key: 'home', main: 'https://crates.io' },
+  { key: 'home', main: '{scheme}://crates.io' },
 ])
 
 export const cratesIo = definePageUrls(pages, { lenient: { textCase: true } })

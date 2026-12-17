@@ -123,9 +123,9 @@ describe('weblogLol', () => {
       expect(pageFeeds?.getFeedUrl('posts', { format: 'json' })).toBe(expected)
     })
 
-    it('should build the https feed for an http page', () => {
+    it('should build the http feed for an http page', () => {
       const value = 'http://alice.weblog.lol/'
-      const expected = 'https://alice.weblog.lol/rss.xml'
+      const expected = 'http://alice.weblog.lol/rss.xml'
       const pageFeeds = weblogLol.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
@@ -139,9 +139,9 @@ describe('weblogLol', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write an http feed over https', () => {
+    it('should keep the scheme of an http feed', () => {
       const value = 'http://alice.weblog.lol/rss.xml'
-      const expected = 'https://alice.weblog.lol/rss.xml'
+      const expected = 'http://alice.weblog.lol/rss.xml'
 
       expect(getMainFeedUrl(value, [weblogLol])).toBe(expected)
     })

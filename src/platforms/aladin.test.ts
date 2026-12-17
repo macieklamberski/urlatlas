@@ -13,10 +13,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://blog.aladin.co.kr/alice/rss', 'https://blog.aladin.co.kr/alice/rss'],
+  ['http://blog.aladin.co.kr/alice/rss', 'http://blog.aladin.co.kr/alice/rss'],
   [
     'http://blog.aladin.co.kr/712345678/category/12345678/rss',
-    'https://blog.aladin.co.kr/712345678/category/12345678/rss',
+    'http://blog.aladin.co.kr/712345678/category/12345678/rss',
   ],
 ]
 

@@ -3,6 +3,6 @@ import { urlRows } from '../utils/rows.js'
 
 export const hosts = { exact: ['blog.csdn.net'] }
 
-const pages = urlRows([{ key: 'blog', main: 'https://blog.csdn.net/{username}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: '{scheme}://blog.csdn.net/{username}{/tail*}' }])
 
 export const csdn = definePageUrls(pages)

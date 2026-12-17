@@ -3,7 +3,7 @@ import type { UrlValues } from 'urlmason'
 import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { insanejournal } from './insanejournal.js'
 
 type InsanejournalKey = Parameters<typeof insanejournal.feeds.getFeedUrl>[0]
@@ -663,7 +663,7 @@ describe('insanejournal', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(insanejournal.pages, [value, key, params], false)
+      expectSchemeRead(insanejournal.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -680,7 +680,7 @@ describe('insanejournal', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(insanejournal.pages, [value, key, params], true)
+        expectSchemeRead(insanejournal.pages, [value, key, params], true)
       })
     })
   })

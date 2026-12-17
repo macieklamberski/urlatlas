@@ -9,10 +9,10 @@ export const checks = { showId: digitsRegex }
 
 // `/show/{showId}` answers 301 to the show's page, which ends its slug with the show id.
 const pages = urlRows([
-  { key: 'show', main: 'https://www.spreaker.com/show/{showId}{/tail*}' },
+  { key: 'show', main: '{scheme}://www.spreaker.com/show/{showId}{/tail*}' },
   {
     key: 'show',
-    main: 'https://www.spreaker.com/podcast/{slug}--{showId}{/tail*}',
+    main: '{scheme}://www.spreaker.com/podcast/{slug}--{showId}{/tail*}',
     checks: { slug: wordOrHyphenRegex },
   },
 ])

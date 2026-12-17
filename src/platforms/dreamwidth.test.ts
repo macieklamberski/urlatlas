@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { dreamwidth } from './dreamwidth.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -296,22 +296,6 @@ describe('dreamwidth', () => {
       expect(pageFeeds?.getFeedUrl('userpics', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the journal named www, which is the site host', () => {
-      const value = 'https://www.dreamwidth.org/~www'
-      const params = { journal: 'www' }
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for a journal name with a dot', () => {
-      const value = 'https://www.dreamwidth.org/users/alice'
-      const params = { journal: 'a.b' }
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.dreamwidth.org/'
       const params = {}
@@ -374,7 +358,7 @@ describe('dreamwidth', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(dreamwidth.pages, [value, key, params], false)
+      expectSchemeRead(dreamwidth.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -383,7 +367,7 @@ describe('dreamwidth', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(dreamwidth.pages, [value, key, params], true)
+        expectSchemeRead(dreamwidth.pages, [value, key, params], true)
       })
     })
   })

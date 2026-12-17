@@ -18,22 +18,20 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/feed.xml', '{scheme}://{host}/feed.rss'],
     checks: newsletterChecks,
   },
-  // A profile names its publication by the label of its host, which the row above reads. Substack
-  // serves its own domain over https.
-  { key: 'newsletter', main: 'https://{username}.substack.com/feed', isBuildOnly: true },
-  // A profile names its custom domain only in the page, and Substack serves every custom domain
-  // over https.
-  { key: 'newsletter', main: 'https://{customDomain}/feed', isBuildOnly: true },
+  // A profile names its publication by the label of its host, which the row above reads.
+  { key: 'newsletter', main: '{scheme}://{username}.substack.com/feed', isBuildOnly: true },
+  // A profile names its custom domain only in the page.
+  { key: 'newsletter', main: '{scheme}://{customDomain}/feed', isBuildOnly: true },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
   // no page URL gives. A private or Spotify feed adds a listener token.
   {
     key: 'podcast',
-    main: 'https://api.substack.com/feed/podcast/{publication}.rss',
+    main: '{scheme}://api.substack.com/feed/podcast/{publication}.rss',
     aliases: ['{scheme}://{host}/feed/podcast/{publication}.rss'],
   },
   {
     key: 'podcast-section',
-    main: 'https://api.substack.com/feed/podcast/{publication}/s/{section}.rss',
+    main: '{scheme}://api.substack.com/feed/podcast/{publication}/s/{section}.rss',
     aliases: ['{scheme}://{host}/feed/podcast/{publication}/s/{section}.rss'],
   },
   {

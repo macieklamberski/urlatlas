@@ -7,19 +7,19 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://rssblog.ameba.jp/{username}/rss20.xml',
+    main: '{scheme}://rssblog.ameba.jp/{username}/rss20.xml',
     format: 'rss',
     aliases: ['{scheme}://{host}/{username}/rss20.xml'],
   },
   {
     key: 'posts',
-    main: 'https://rssblog.ameba.jp/{username}/atom.xml',
+    main: '{scheme}://rssblog.ameba.jp/{username}/atom.xml',
     format: 'atom',
     aliases: ['{scheme}://{host}/{username}/atom.xml'],
   },
   {
     key: 'posts',
-    main: 'https://rssblog.ameba.jp/{username}/rss.html',
+    main: '{scheme}://rssblog.ameba.jp/{username}/rss.html',
     format: 'rdf',
     aliases: ['{scheme}://{host}/{username}/rss.html'],
   },

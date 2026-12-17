@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { csdn } from './csdn.js'
 
 const feedClaimUrls = [
@@ -16,8 +16,8 @@ const feedClaimUrls = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://blog.csdn.net/alice_dev/rss/map', 'https://rss.csdn.net/alice_dev/rss/map'],
   ['https://blog.csdn.net/alice_dev/rss/list', 'https://rss.csdn.net/alice_dev/rss/map'],
-  ['http://blog.csdn.net/alice_dev/rss/list', 'https://rss.csdn.net/alice_dev/rss/map'],
-  ['http://rss.csdn.net/alice_dev/rss/map', 'https://rss.csdn.net/alice_dev/rss/map'],
+  ['http://blog.csdn.net/alice_dev/rss/list', 'http://rss.csdn.net/alice_dev/rss/map'],
+  ['http://rss.csdn.net/alice_dev/rss/map', 'http://rss.csdn.net/alice_dev/rss/map'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -142,7 +142,7 @@ describe('csdn', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(csdn.pages, [value, key, params], false)
+      expectSchemeRead(csdn.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

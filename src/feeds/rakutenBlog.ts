@@ -7,8 +7,8 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://api.plaza.rakuten.ne.jp/{username}/rss/',
-    aliases: ['https://api.plaza.rakuten.ne.jp/{username}/'],
+    main: '{scheme}://api.plaza.rakuten.ne.jp/{username}/rss/',
+    aliases: ['{scheme}://api.plaza.rakuten.ne.jp/{username}/'],
   },
 ])
 
