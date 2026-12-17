@@ -1,1 +1,5 @@
-export * from '../images.js'
+export { giphy } from '../images/giphy.js'
+export { imgflip } from '../images/imgflip.js'
+export { imgur } from '../images/imgur.js'
+export { tradingeconomics } from '../images/tradingeconomics.js'
+export { wikimedia } from '../images/wikimedia.js'

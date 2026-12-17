@@ -7,7 +7,7 @@ import {
   parseUrl,
   setKey,
 } from 'trousse'
-import * as faviconTables from '../src/favicons.js'
+import * as faviconTables from '../src/exports/favicons.js'
 import type { FaviconUrlRow } from '../src/types.js'
 import favicons from './favicons.jsonc'
 import { checkPlatforms, fetchWithFallback } from './utils.js'

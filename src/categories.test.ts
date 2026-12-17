@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlRow, UrlValues } from 'urlmason'
-import * as audios from './audios.js'
-import * as embeds from './embeds.js'
-import * as files from './files.js'
-import * as icons from './icons.js'
-import * as images from './images.js'
+import * as audios from './exports/audios.js'
+import * as embeds from './exports/embeds.js'
+import * as files from './exports/files.js'
+import * as icons from './exports/icons.js'
+import * as images from './exports/images.js'
+import * as thumbnails from './exports/thumbnails.js'
+import * as videos from './exports/videos.js'
 import * as platforms from './platforms.js'
-import * as thumbnails from './thumbnails.js'
 import { defineTable } from './utils/tables.js'
-import * as videos from './videos.js'
 
 type RowTable = {
   rows: Array<UrlRow>
