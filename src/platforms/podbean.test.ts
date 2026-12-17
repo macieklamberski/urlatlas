@@ -155,13 +155,17 @@ describe('podbean', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the podcast feed on both feed hosts and in its S3 bucket', () => {
+    it('should return the podcast feed on its feed hosts, its S3 bucket and its own host', () => {
       const value = { show: 'alice' }
       const expected: FeedSpellings = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',
           'https://feedsrc.podbean.com/alice/feed.xml',
+          'https://alice.podbean.com/feed.xml',
+          'https://alice.podbean.com/feed/',
+          'https://alice.podbean.com/feed',
+          'https://alice.podbean.com/last1/feed.xml',
         ],
         hint: { key: 'podbean:podcast' },
       }

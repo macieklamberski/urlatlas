@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
 // The https certificate has expired, and every page links its feeds on http at this host, the apex
-// too. A rewrite keeps the scheme it is given, since it never writes https down to http.
+// too. A rewrite keeps the scheme it is given.
 const feeds = feedRows([
   // A build writes http whatever the page's scheme, since https fails TLS.
   {

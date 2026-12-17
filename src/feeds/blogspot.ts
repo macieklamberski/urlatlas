@@ -41,9 +41,9 @@ const options: UrlTableOptions = {
   lenient: { tenantWww: true },
 }
 
-// A blog serves every feed on blogspot.com over https, and the certificate does not cover `www`
-// in front of its name. Blogger serves the posts feed at /feeds/posts/full, /atom.xml and
-// /rss.xml too, the comments feed at /feeds/comments/full, and the default feed with `alt=atom`.
+// The blogspot.com certificate does not cover `www` in front of a blog's name. Blogger serves the
+// posts feed at /feeds/posts/full, /atom.xml and /rss.xml too, the comments feed at
+// /feeds/comments/full, and the default feed with `alt=atom`.
 const feeds = feedRows([
   {
     key: 'posts',

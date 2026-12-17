@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedSpellings } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
@@ -177,10 +177,10 @@ describe('postype', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the channel feed alone without a page', () => {
+    it('should return the channel feed and its subdomain spelling without a page', () => {
       const value = { channel: 'example' }
-      const expected: FeedEntry = {
-        uri: 'https://www.postype.com/@example/rss',
+      const expected: FeedSpellings = {
+        uri: ['https://www.postype.com/@example/rss', 'https://example.postype.com/rss'],
         hint: { key: 'postype:posts' },
       }
 

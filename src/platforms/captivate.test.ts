@@ -190,10 +190,10 @@ describe('captivate', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the podcast feed on feeds.captivate.fm alone without a page', () => {
+    it('should return the podcast feed on feeds.captivate.fm and on its own host', () => {
       const value = { slug: 'bobcast' }
-      const expected: FeedEntry = {
-        uri: 'https://feeds.captivate.fm/bobcast/',
+      const expected: FeedSpellings = {
+        uri: ['https://feeds.captivate.fm/bobcast/', 'https://bobcast.captivate.fm/feed'],
         hint: { key: 'captivate:podcast' },
       }
 
