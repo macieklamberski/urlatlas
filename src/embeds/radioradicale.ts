@@ -1,7 +1,5 @@
-import type { UrlMainOptions, UrlReadOptions } from 'urlmason'
 import { defineEmbedUrls } from '../utils/embeds.js'
-import { embedRows, urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { embedRows } from '../utils/rows.js'
 
 // The apex answers 301 onto `www`.
 const embedHosts = { exact: ['www.radioradicale.it'] }
@@ -27,6 +25,8 @@ const embeds = embedRows([
     ],
     page: { main: 'https://www.radioradicale.it/scheda/{id}' },
   },
+  // The retired Flash player names the recording's Flowplayer config in `config=`.
+  { key: 'recording', main: 'https://{host}/swf/fp/{player}{?config}', unwrap: 'config' },
 ])
 
 const embedOptions = {
@@ -35,44 +35,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-// The retired Flash player, `/swf/fp/flowplayer-{version}.swf`, names its Flowplayer config in
-// `config=`, so it reads as the recording that config names.
-const flashEmbeds = urlRows([
-  { key: 'flash', main: 'https://{host}/swf/fp/{player}?config={config}' },
-])
-
-const flashOptions = {
-  hosts: embedHosts,
-  isQueryKept: false,
-  lenient: { hostWww: true, textCase: true },
-}
-
-const embedTable = defineEmbedUrls(embeds, embedOptions)
-const flashTable = defineTable(flashEmbeds, flashOptions)
-
-const getConfigUrl = (url: string): string => {
-  return flashTable.readUrl(url)?.values.config ?? url
-}
-
-// A Flash link written loosely, as with `&amp;`, keeps that mark on the config URL's read.
-const readEmbedUrl = (url: string, options?: UrlReadOptions) => {
-  const flash = flashTable.readUrl(url)
-  const read = embedTable.readUrl(flash?.values.config ?? url, options)
-
-  return read && flash?.isLenientMatch ? { ...read, isLenientMatch: true } : read
-}
-
-const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
-  return embedTable.getMainUrl(getConfigUrl(url), options)
-}
-
-const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefined => {
-  return embedTable.getPageUrl(getConfigUrl(url), options)
-}
-
-export const radioradicale = {
-  ...embedTable,
-  readUrl: readEmbedUrl,
-  getMainUrl: getMainEmbedUrl,
-  getPageUrl: getEmbedPageUrl,
-}
+export const radioradicale = defineEmbedUrls(embeds, embedOptions)
