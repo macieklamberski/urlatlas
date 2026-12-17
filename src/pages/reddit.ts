@@ -136,6 +136,7 @@ const pages = urlRows([
   },
 ])
 
+/** @deprecated Reddit retired its feeds, every subreddit feed answers 404. */
 export const reddit = definePageUrls(pages, {
   hosts,
   lenient: { textCase: true, trailingSlash: true },

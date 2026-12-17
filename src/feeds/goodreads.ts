@@ -24,4 +24,5 @@ const feeds = feedRows([
   { key: 'updates', main: '{scheme}://www.goodreads.com/user/updates_rss/{userId}' },
 ])
 
+/** @deprecated Goodreads retired its feeds, every list_rss url answers 404. */
 export const goodreads = defineFeedUrls('goodreads', feeds)

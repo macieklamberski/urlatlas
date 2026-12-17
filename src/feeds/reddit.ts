@@ -114,4 +114,5 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://www.reddit.com/.rss', aliases: ['{scheme}://{host}/.rss'] },
 ])
 
+/** @deprecated Reddit retired its feeds, every subreddit feed answers 404. */
 export const reddit = defineFeedUrls('reddit', feeds, { hosts })
