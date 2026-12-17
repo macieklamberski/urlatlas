@@ -217,18 +217,18 @@ describe('jugem', () => {
         category: 'c12',
         theme: '3456',
       }
-      const expected = 'https://jugem.jp/theme/c12/3456/rss'
+      const expected = 'http://jugem.jp/theme/c12/3456/rss'
 
       expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBe(expected)
     })
 
-    it('should build the theme feed under the scheme of a theme page', () => {
+    it('should build the theme feed over http for an https theme page', () => {
       const value = 'https://jugem.jp/theme/c12/3456/'
       const params = {
         category: 'c12',
         theme: '3456',
       }
-      const expected = 'https://jugem.jp/theme/c12/3456/rss'
+      const expected = 'http://jugem.jp/theme/c12/3456/rss'
       const pageFeeds = jugem.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('theme', { values: params, format: 'rdf' })).toBe(expected)
