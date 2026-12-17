@@ -1816,16 +1816,8 @@
   "sapoBlogs": {
     "sapo-blogs:comments": false, // 410 since 2026-11-29.
     "sapo-blogs:post-comments": false, // 410 since 2026-11-29.
-    "sapo-blogs:posts": [
-      "https://estadosentido.blogs.sapo.pt/data/rss",
-      "https://estadosentido.blogs.sapo.pt/data/atom",
-      "https://camaroteleonino.blogs.sapo.pt/data/rss",
-      "https://camaroteleonino.blogs.sapo.pt/data/atom"
-    ],
-    "sapo-blogs:tag": [
-      "https://estadosentido.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa",
-      "https://streetart.blogs.sapo.pt/data/rss?tag=gotos"
-    ]
+    "sapo-blogs:posts": false, // The service closed, 410 on 2026-12-17.
+    "sapo-blogs:tag": false // The service closed, 410 on 2026-12-17.
   },
   "seesaa": {
     "seesaa:podcast": "https://potcast-inami01.seesaa.net/index_custom.rdf",

@@ -13,6 +13,7 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://blogs.sapo.pt/commentsrss.bml?blog={blog}' },
 ])
 
+/** @deprecated SAPO Blogs closed and answers 410 on every page. Removed in the next major. */
 export const sapoBlogs = defineFeedUrls('sapo-blogs', feeds, {
   hosts,
   lenient: { tenantWww: true, trailingSlash: true },
