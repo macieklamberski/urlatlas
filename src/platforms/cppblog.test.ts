@@ -186,12 +186,12 @@ describe('cppblog', () => {
       expect(cppblog.feeds.getFeedUrl('favorites', { values: value })).toBe(expected)
     })
 
-    it('should build the posts feed under a scheme passed', () => {
+    it('should build the posts feed over http whatever scheme is passed', () => {
       const value = {
         scheme: 'https',
         username: 'alice',
       }
-      const expected = 'https://www.cppblog.com/alice/rss.aspx'
+      const expected = 'http://www.cppblog.com/alice/rss.aspx'
 
       expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })

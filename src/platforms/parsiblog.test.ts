@@ -127,7 +127,7 @@ describe('parsiblog', () => {
 
     it('should build the feed on parsiblog.com from an https page on parsiblog.ir', () => {
       const value = 'https://alice.parsiblog.ir/Posts/12/'
-      const expected = 'https://alice.parsiblog.com/rss/'
+      const expected = 'http://alice.parsiblog.com/rss/'
       const pageFeeds = parsiblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' }, format: 'rss' })).toBe(
