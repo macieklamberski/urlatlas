@@ -14,6 +14,7 @@ Each kind of URL is a table of its own on the platform:
 | `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
 | `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
 | `embeds` | Which player URL plays a video, a track or a post |
+| `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
 
 ## Usage
 
@@ -183,6 +184,22 @@ favicons.pixelfed.readUrl(image, { isAnyHost: true })
 //   isLenientMatch: false,
 // }
 ```
+
+### Find a thumbnail
+
+A thumbnail is an image that stands for an item, as a video's poster or a chart's still. The thumbnail tables come from `urlatlas/thumbnails`, one named export per provider, and a row takes the key and the values of the provider's embeds table:
+
+```ts
+import { cloudflarestream } from 'urlatlas/embeds'
+import { cloudflarestream as cloudflarestreamThumbnails } from 'urlatlas/thumbnails'
+
+const embed = cloudflarestream.readUrl('https://iframe.videodelivery.net/5653cfd537db1edbed98c5c0119f390c')
+
+cloudflarestreamThumbnails.buildUrl('video', embed?.values ?? {})
+// 'https://videodelivery.net/5653cfd537db1edbed98c5c0119f390c/thumbnails/thumbnail.jpg'
+```
+
+A build writes any `{host}` it is given, so a caller that takes the host from markup checks it with `readUrl` first.
 
 ### Check whether a URL is on a platform
 

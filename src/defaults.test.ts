@@ -5,6 +5,7 @@ import { defaultPlatforms } from './defaults.js'
 import * as embeds from './embeds.js'
 import * as favicons from './favicons.js'
 import * as platforms from './platforms.js'
+import * as thumbnails from './thumbnails.js'
 import type { FeedUrlRow, Platform } from './types.js'
 
 const placeholderRegex = /\{[/+]?(\w+)\*?\}/g
@@ -148,10 +149,15 @@ const faviconTableCases = Object.entries(favicons).map(([name, table]) => {
   return { name: `${name} favicons`, rows: table.rows }
 })
 
+const thumbnailTableCases = Object.entries(thumbnails).map(([name, table]) => {
+  return { name: `${name} thumbnails`, rows: table.rows }
+})
+
 const tableCases: Array<TableCase> = [
   ...platformTableCases,
   ...embedTableCases,
   ...faviconTableCases,
+  ...thumbnailTableCases,
 ]
 
 // The names a build of the template needs: every placeholder outside the query and the fragment,
