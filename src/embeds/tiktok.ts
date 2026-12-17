@@ -18,7 +18,7 @@ const embeds = embedRows([
     key: 'creator',
     main: 'https://www.tiktok.com/embed/@{handle}',
     aliases: ['{scheme}://{host}/embed/@{handle}', '{scheme}://{host}/@{handle}'],
-    page: 'https://www.tiktok.com/@{handle}',
+    page: { main: 'https://www.tiktok.com/@{handle}' },
   },
   {
     key: 'video',
@@ -34,7 +34,7 @@ const embeds = embedRows([
     ],
     // No player URL names the handle, so a caller passes it. A photo post's id serves the post on
     // the video page too.
-    page: 'https://www.tiktok.com/@{handle}/video/{id}',
+    page: { main: 'https://www.tiktok.com/@{handle}/video/{id}' },
   },
 ])
 

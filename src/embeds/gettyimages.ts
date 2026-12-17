@@ -7,7 +7,7 @@ const embeds = embedRows([
   {
     key: 'image',
     main: 'https://embed.gettyimages.com/embed/{id}{?query*}',
-    page: 'https://www.gettyimages.com/detail/{id}',
+    page: { main: 'https://www.gettyimages.com/detail/{id}' },
   },
 ])
 

@@ -24,13 +24,13 @@ const embeds = embedRows([
       'https://codepen.io{/owner*}/embed/preview/{id}?token={token}{&key}',
       'https://codepen.io{/owner*}/pen/{id}?token={token}{&key}',
     ],
-    page: 'https://codepen.io{/owner*}/pen/{id}/{token}{?key}',
+    page: { main: 'https://codepen.io{/owner*}/pen/{id}/{token}{?key}' },
   },
   {
     key: 'pen',
     main: 'https://codepen.io{/owner*}/embed/{id}{?key}',
     aliases: ['https://codepen.io{/owner*}/embed/preview/{id}{?key}'],
-    page: 'https://codepen.io{/owner*}/pen/{id}{?key}',
+    page: { main: 'https://codepen.io{/owner*}/pen/{id}{?key}' },
   },
 ])
 

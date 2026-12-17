@@ -24,8 +24,8 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/tv/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/tv/{shortcode}/',
     ],
-    page: 'https://www.instagram.com/p/{shortcode}/',
-    profile: 'https://www.instagram.com/{handle}/',
+    page: { main: 'https://www.instagram.com/p/{shortcode}/' },
+    profile: { main: 'https://www.instagram.com/{handle}/' },
   },
   {
     key: 'post',
@@ -37,8 +37,8 @@ const embeds = embedRows([
       '{scheme}://{host}/tv/{shortcode}/embed/captioned/',
       '{scheme}://{host}/{handle}/tv/{shortcode}/embed/captioned/',
     ],
-    page: 'https://www.instagram.com/p/{shortcode}/',
-    profile: 'https://www.instagram.com/{handle}/',
+    page: { main: 'https://www.instagram.com/p/{shortcode}/' },
+    profile: { main: 'https://www.instagram.com/{handle}/' },
   },
   {
     key: 'reel',
@@ -53,8 +53,8 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/reels/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/reels/{shortcode}/',
     ],
-    page: 'https://www.instagram.com/reel/{shortcode}/',
-    profile: 'https://www.instagram.com/{handle}/',
+    page: { main: 'https://www.instagram.com/reel/{shortcode}/' },
+    profile: { main: 'https://www.instagram.com/{handle}/' },
   },
   {
     key: 'reel',
@@ -66,8 +66,8 @@ const embeds = embedRows([
       '{scheme}://{host}/reels/{shortcode}/embed/captioned/',
       '{scheme}://{host}/{handle}/reels/{shortcode}/embed/captioned/',
     ],
-    page: 'https://www.instagram.com/reel/{shortcode}/',
-    profile: 'https://www.instagram.com/{handle}/',
+    page: { main: 'https://www.instagram.com/reel/{shortcode}/' },
+    profile: { main: 'https://www.instagram.com/{handle}/' },
   },
 ])
 

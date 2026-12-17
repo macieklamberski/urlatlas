@@ -23,7 +23,7 @@ const embeds = embedRows([
       'https://pastebin.com/dl/{id}',
       'https://pastebin.com/print/{id}',
     ],
-    page: 'https://pastebin.com/{id}',
+    page: { main: 'https://pastebin.com/{id}' },
   },
 ])
 

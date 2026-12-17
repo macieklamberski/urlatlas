@@ -18,7 +18,7 @@ const embeds = embedRows([
     key: 'webmix',
     main: 'https://www.symbaloo.com/embed/{slug}',
     aliases: ['{scheme}://{host}/embed/{slug}', '{scheme}://{host}/mix/{slug}'],
-    page: 'https://www.symbaloo.com/mix/{slug}',
+    page: { main: 'https://www.symbaloo.com/mix/{slug}' },
   },
 ])
 

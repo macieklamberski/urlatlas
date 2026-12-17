@@ -21,25 +21,25 @@ const embeds = embedRows([
       '{scheme}://{host}/podcast/{showId}/episode/{episodeSlug}-{episodeId}/',
       '{scheme}://{host}/podcast/{showSlug}-{showId}/episode/{episodeSlug}-{episodeId}/',
     ],
-    page: 'https://www.iheart.com/podcast/{showId}/episode/{episodeId}/',
+    page: { main: 'https://www.iheart.com/podcast/{showId}/episode/{episodeId}/' },
   },
   {
     key: 'podcast',
     main: 'https://www.iheart.com/podcast/{id}/?embed=true',
     aliases: ['{scheme}://{host}/podcast/{id}/', '{scheme}://{host}/podcast/{slug}-{id}/'],
-    page: 'https://www.iheart.com/podcast/{id}/',
+    page: { main: 'https://www.iheart.com/podcast/{id}/' },
   },
   {
     key: 'live',
     main: 'https://www.iheart.com/live/{id}/?embed=true',
     aliases: ['{scheme}://{host}/live/{id}/', '{scheme}://{host}/live/{slug}-{id}/'],
-    page: 'https://www.iheart.com/live/{id}/',
+    page: { main: 'https://www.iheart.com/live/{id}/' },
   },
   {
     key: 'artist',
     main: 'https://www.iheart.com/artist/{id}/?embed=true',
     aliases: ['{scheme}://{host}/artist/{id}/', '{scheme}://{host}/artist/{slug}-{id}/'],
-    page: 'https://www.iheart.com/artist/{id}/',
+    page: { main: 'https://www.iheart.com/artist/{id}/' },
   },
 ])
 

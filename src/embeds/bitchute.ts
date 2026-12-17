@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://www.bitchute.com/embed/{videoId}/',
     aliases: ['{scheme}://{host}/embed/{videoId}/', '{scheme}://{host}/video/{videoId}/'],
-    page: 'https://www.bitchute.com/video/{videoId}/',
+    page: { main: 'https://www.bitchute.com/video/{videoId}/' },
   },
 ])
 

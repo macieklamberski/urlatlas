@@ -8,8 +8,8 @@ describe('defineEmbedUrls', () => {
     {
       key: 'video',
       main: 'https://player.example.com/video/{id}',
-      page: 'https://example.com/watch/{id}',
-      profile: 'https://example.com/{user}',
+      page: { main: 'https://example.com/watch/{id}' },
+      profile: { main: 'https://example.com/{user}' },
     },
     { key: 'live', main: 'https://player.example.com/live/{channel}' },
   ])
@@ -32,7 +32,11 @@ describe('defineEmbedUrls', () => {
 
   it('should read a URL a player template reads as that row, not as a page', () => {
     const value = embedRows([
-      { key: 'video', main: 'https://player.example.com/{id}', page: 'https://example.com/{id}' },
+      {
+        key: 'video',
+        main: 'https://player.example.com/{id}',
+        page: { main: 'https://example.com/{id}' },
+      },
       {
         key: 'clip',
         main: 'https://player.example.com/clip/{id}',
@@ -50,12 +54,12 @@ describe('defineEmbedUrls', () => {
       {
         key: 'book',
         main: 'https://player.example.com/{user}/{book}#p={page}',
-        page: 'https://example.com/{user}/{book}',
+        page: { main: 'https://example.com/{user}/{book}' },
       },
       {
         key: 'book',
         main: 'https://player.example.com/{user}/{book}',
-        page: 'https://example.com/{user}/{book}',
+        page: { main: 'https://example.com/{user}/{book}' },
       },
     ])
     const table = defineEmbedUrls(value)
@@ -66,7 +70,11 @@ describe('defineEmbedUrls', () => {
 
   it('should read a page on any host when the caller asks for any host', () => {
     const value = embedRows([
-      { key: 'post', main: '{scheme}://{host}/embed/{id}', page: '{scheme}://{host}/@{user}/{id}' },
+      {
+        key: 'post',
+        main: '{scheme}://{host}/embed/{id}',
+        page: { main: '{scheme}://{host}/@{user}/{id}' },
+      },
     ])
     const table = defineEmbedUrls(value)
     const read = table.readUrl('https://social.example/@alice/123', { isAnyHost: true })
@@ -79,7 +87,7 @@ describe('defineEmbedUrls', () => {
       {
         key: 'post',
         main: 'https://player.example.com/post/{id}',
-        page: '{scheme}://{host}/@{user}/{id}',
+        page: { main: '{scheme}://{host}/@{user}/{id}' },
       },
     ])
     const table = defineEmbedUrls(value)
@@ -141,7 +149,7 @@ describe('defineEmbedUrls', () => {
       {
         key: 'article',
         main: 'https://player.example.com/{article}/{clip}',
-        page: 'https://example.com/{section}/{article}',
+        page: { main: 'https://example.com/{section}/{article}' },
       },
     ])
     const expected = {
@@ -212,13 +220,13 @@ describe('defineEmbedUrls', () => {
       {
         key: 'video',
         main: 'https://player.example.com/video/{id}',
-        page: 'https://www.example.com/watch/{id}',
-        profile: 'https://www.example.com/@{user}',
+        page: { main: 'https://www.example.com/watch/{id}' },
+        profile: { main: 'https://www.example.com/@{user}' },
       },
       {
         key: 'clip',
         main: 'https://player.example.com/clip/{id}',
-        page: 'https://clips.example.org/{id}',
+        page: { main: 'https://clips.example.org/{id}' },
       },
     ])
     const hostTable = defineEmbedUrls(hostRows, {
@@ -432,7 +440,7 @@ describe('defineEmbedUrls with wrapper rows', () => {
       {
         key: 'track',
         main: 'https://example.com/{user}/{track}/{token}',
-        page: 'https://example.com/{user}/{track}',
+        page: { main: 'https://example.com/{user}/{track}' },
       },
     ])
     const wrapped = defineEmbedUrls(rows)

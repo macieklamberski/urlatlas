@@ -19,7 +19,7 @@ const embeds = embedRows([
       'https://sketchfab.com/show/{id}',
       'https://sketchfab.com/3d-models/{slug}-{id}',
     ],
-    page: 'https://sketchfab.com/models/{id}',
+    page: { main: 'https://sketchfab.com/models/{id}' },
   },
 ])
 

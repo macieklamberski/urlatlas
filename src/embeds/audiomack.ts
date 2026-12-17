@@ -24,7 +24,7 @@ const embeds = embedRows([
       'https://audiomack.com/embed4/{artist}/{slug}',
       'https://audiomack.com/embed4-large/{artist}/{slug}',
     ],
-    page: 'https://audiomack.com/{artist}/song/{slug}',
+    page: { main: 'https://audiomack.com/{artist}/song/{slug}' },
   },
   {
     key: 'album',
@@ -42,7 +42,7 @@ const embeds = embedRows([
       'https://audiomack.com/embed3-album/{artist}/{slug}',
       'https://audiomack.com/embed4-album/{artist}/{slug}',
     ],
-    page: 'https://audiomack.com/{artist}/album/{slug}',
+    page: { main: 'https://audiomack.com/{artist}/album/{slug}' },
   },
   {
     key: 'playlist',
@@ -56,7 +56,7 @@ const embeds = embedRows([
     key: 'playlist',
     main: 'https://audiomack.com/embed/{artist}/playlist/{slug}',
     aliases: ['https://audiomack.com/embed/playlist/{artist}/{slug}'],
-    page: 'https://audiomack.com/{artist}/playlist/{slug}',
+    page: { main: 'https://audiomack.com/{artist}/playlist/{slug}' },
   },
 ])
 

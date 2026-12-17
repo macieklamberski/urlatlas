@@ -29,7 +29,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml' },
   },
   {
     key: 'sheet',
@@ -39,7 +39,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml' },
   },
   {
     key: 'sheet',
@@ -49,7 +49,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml/sheet${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml/sheet${sheetQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml' },
   },
   {
     key: 'sheet',
@@ -59,7 +59,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml' },
   },
   {
     key: 'sheet',
@@ -75,7 +75,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}#gid={tab}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}${sheetQuery}#gid={tab}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/{id}/edit',
+    page: { main: 'https://docs.google.com/spreadsheets/d/{id}/edit' },
   },
   {
     key: 'sheet',
@@ -91,7 +91,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}${sheetQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/{id}/edit',
+    page: { main: 'https://docs.google.com/spreadsheets/d/{id}/edit' },
   },
   {
     key: 'chart',
@@ -101,7 +101,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubchart${chartQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubchart${chartQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml' },
   },
   {
     key: 'chart',
@@ -111,7 +111,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubchart${chartQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml' },
   },
   {
     key: 'chart',
@@ -121,7 +121,7 @@ const embeds = embedRows([
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/gviz/chartiframe${chartQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/gviz/chartiframe${chartQuery}`,
     ],
-    page: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml',
+    page: { main: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml' },
   },
 ])
 

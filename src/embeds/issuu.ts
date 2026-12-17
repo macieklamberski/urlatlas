@@ -23,7 +23,7 @@ const embeds = embedRows([
       `${flashReaderUrl}?documentUsername={publisher}&documentName={document}&pageNumber={p}`,
       `${flashReaderUrl}?documentUsername={publisher}&documentName={document}`,
     ],
-    page: 'https://issuu.com/{publisher}/docs/{document}',
+    page: { main: 'https://issuu.com/{publisher}/docs/{document}' },
   },
   {
     key: 'config',

@@ -19,7 +19,7 @@ const embeds = embedRows([
       'https://share.vidyard.com/share/{uuid}',
       'https://embed.vidyard.com/share/{uuid}',
     ],
-    page: 'https://share.vidyard.com/watch/{uuid}',
+    page: { main: 'https://share.vidyard.com/watch/{uuid}' },
   },
 ])
 

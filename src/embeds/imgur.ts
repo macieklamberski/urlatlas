@@ -28,7 +28,7 @@ const embeds = embedRows([
       '{scheme}://{host}/topic/{tag}/{slug}-{id}',
       '{scheme}://{host}/topic/{tag}/{id}',
     ],
-    page: 'https://imgur.com/a/{id}',
+    page: { main: 'https://imgur.com/a/{id}' },
   },
   {
     key: 'image',
@@ -39,7 +39,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{id}',
       '{scheme}://i.imgur.com/{id}.gifv',
     ],
-    page: 'https://imgur.com/{id}',
+    page: { main: 'https://imgur.com/{id}' },
   },
 ])
 

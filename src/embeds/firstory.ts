@@ -13,7 +13,7 @@ const embeds = embedRows([
       'https://open.firstory.me/embed/story/{storyId}',
       'https://open.firstory.me/story/{storyId}',
     ],
-    page: 'https://open.firstory.fm/story/{storyId}',
+    page: { main: 'https://open.firstory.fm/story/{storyId}' },
   },
 ])
 

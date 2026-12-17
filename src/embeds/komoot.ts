@@ -36,7 +36,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{locale}/tour/{tourId}/embed',
       '{scheme}://{host}/{locale}/tour/{tourId}',
     ],
-    page: 'https://www.komoot.com/tour/{tourId}',
+    page: { main: 'https://www.komoot.com/tour/{tourId}' },
   },
   {
     key: 'tour',
@@ -50,7 +50,7 @@ const embeds = embedRows([
     key: 'tour',
     main: 'https://www.komoot.com/tour/{tourId}/embed',
     aliases: ['{scheme}://{host}/tour/{tourId}/embed', '{scheme}://{host}/tour/{tourId}'],
-    page: 'https://www.komoot.com/tour/{tourId}',
+    page: { main: 'https://www.komoot.com/tour/{tourId}' },
   },
   {
     key: 'collection',
@@ -59,7 +59,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}',
     ],
-    page: 'https://www.komoot.com/collection/{collectionId}/{slug}',
+    page: { main: 'https://www.komoot.com/collection/{collectionId}/{slug}' },
   },
   {
     key: 'collection',
@@ -68,7 +68,7 @@ const embeds = embedRows([
       '{scheme}://{host}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/collection/{collectionId}/{slug}',
     ],
-    page: 'https://www.komoot.com/collection/{collectionId}/{slug}',
+    page: { main: 'https://www.komoot.com/collection/{collectionId}/{slug}' },
   },
   {
     key: 'collection',

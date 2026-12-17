@@ -56,7 +56,7 @@ const embeds = embedRows([
       `{scheme}://{host}/{language}/video/{id}${videoQuery}`,
       `https://dai.ly/{id}${videoQuery}`,
     ],
-    page: 'https://www.dailymotion.com/video/{id}',
+    page: { main: 'https://www.dailymotion.com/video/{id}' },
   },
   {
     key: 'playlist',
@@ -74,7 +74,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{language}/playlist/{id}_{slug}',
       '{scheme}://{host}/{language}/playlist/{id}',
     ],
-    page: 'https://www.dailymotion.com/playlist/{id}',
+    page: { main: 'https://www.dailymotion.com/playlist/{id}' },
   },
 ])
 

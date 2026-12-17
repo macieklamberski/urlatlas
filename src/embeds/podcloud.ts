@@ -29,13 +29,13 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://podcloud.fr/podcast/{show}/episode/{episode}/player',
     aliases: ['https://podcloud.fr/podcast/{show}/episode/{episode}/player{/options*}'],
-    page: 'https://podcloud.fr/podcast/{show}/episode/{episode}',
+    page: { main: 'https://podcloud.fr/podcast/{show}/episode/{episode}' },
   },
   {
     key: 'podcast',
     main: 'https://podcloud.fr/podcast/{show}/player',
     aliases: ['https://podcloud.fr/podcast/{show}/player{/options*}'],
-    page: 'https://podcloud.fr/podcast/{show}',
+    page: { main: 'https://podcloud.fr/podcast/{show}' },
   },
 ])
 

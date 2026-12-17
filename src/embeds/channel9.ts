@@ -32,7 +32,7 @@ const embeds = embedRows([
       'https://channel9.msdn.com/blogs/{show}/{episode}',
       'https://channel9.msdn.com/series/{show}/{episode}',
     ],
-    page: 'https://learn.microsoft.com/shows/{show}/{episode}',
+    page: { main: 'https://learn.microsoft.com/shows/{show}/{episode}' },
   },
   // Channel 9 answers 301 from an event session's player onto Learn's
   // `/events/{event}/{edition}/{session}/player`, which answers through `aka.ms` onto the

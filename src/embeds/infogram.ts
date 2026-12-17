@@ -12,7 +12,7 @@ const embeds = embedRows([
     variant: 'current',
     main: 'https://e.infogram.com/_/{id}?src=embed{&live}',
     aliases: ['https://e.infogram.com/_/{id}{?live}'],
-    page: 'https://infogram.com/_/{id}',
+    page: { main: 'https://infogram.com/_/{id}' },
   },
   {
     key: 'chart',
@@ -23,7 +23,7 @@ const embeds = embedRows([
       'https://e.infogr.am/{id}{?live}',
       'https://infogr.am/{id}{?live}',
     ],
-    page: 'https://infogram.com/{id}',
+    page: { main: 'https://infogram.com/{id}' },
   },
 ])
 

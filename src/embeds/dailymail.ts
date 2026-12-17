@@ -10,13 +10,13 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://www.dailymail.co.uk/embed/video/{id}.html',
     aliases: ['https://www.dailymail.co.uk/video/{channel}/video-{id}/{slug}.html'],
-    page: 'https://www.dailymail.co.uk/video/video-{id}.html',
+    page: { main: 'https://www.dailymail.co.uk/video/video-{id}.html' },
   },
   {
     key: 'video',
     main: 'https://www.dailymail.com/embed/video/{id}.html',
     aliases: ['https://www.dailymail.com/video/{channel}/video-{id}/{slug}.html'],
-    page: 'https://www.dailymail.com/video/video-{id}.html',
+    page: { main: 'https://www.dailymail.com/video/video-{id}.html' },
   },
 ])
 

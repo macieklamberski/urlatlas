@@ -32,7 +32,7 @@ const embeds = embedRows([
       '{scheme}://{host}/routes/{id}/embed',
       '{scheme}://{host}/routes/{id}',
     ],
-    page: 'https://ridewithgps.com/routes/{id}',
+    page: { main: 'https://ridewithgps.com/routes/{id}' },
   },
   {
     key: 'trip',
@@ -51,7 +51,7 @@ const embeds = embedRows([
       '{scheme}://{host}/trips/{id}/embed',
       '{scheme}://{host}/trips/{id}',
     ],
-    page: 'https://ridewithgps.com/trips/{id}',
+    page: { main: 'https://ridewithgps.com/trips/{id}' },
   },
   {
     key: 'event',
@@ -61,7 +61,7 @@ const embeds = embedRows([
       '{scheme}://{host}/events/{eventId}-{slug}',
       '{scheme}://{host}/events/{eventId}',
     ],
-    page: 'https://ridewithgps.com/events/{eventId}',
+    page: { main: 'https://ridewithgps.com/events/{eventId}' },
   },
 ])
 

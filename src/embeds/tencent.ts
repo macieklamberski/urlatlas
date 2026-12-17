@@ -19,7 +19,7 @@ const embeds = embedRows([
       'http://static.video.qq.com/TPout.swf?vid={vid}',
       'http://imgcache.qq.com/tencentvideo_v1/playerv3/TPout.swf?vid={vid}',
     ],
-    page: 'https://v.qq.com/x/page/{vid}.html',
+    page: { main: 'https://v.qq.com/x/page/{vid}.html' },
   },
 ])
 

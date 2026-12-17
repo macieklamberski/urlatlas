@@ -27,7 +27,7 @@ const embeds = embedRows([
       '{scheme}://{host}/$/embed/{channel}/{claim}',
       '{scheme}://{host}/$/embed/{channel}%2F{claim}',
     ],
-    page: 'https://odysee.com/{channel}/{claim}',
+    page: { main: 'https://odysee.com/{channel}/{claim}' },
   },
   {
     key: 'video',
@@ -36,13 +36,13 @@ const embeds = embedRows([
       '{scheme}://{host}/$/embed/{name}:{claimId}',
       '{scheme}://{host}/$/embed/{name}/{claimId}',
     ],
-    page: 'https://odysee.com/{name}:{claimId}',
+    page: { main: 'https://odysee.com/{name}:{claimId}' },
   },
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{claim}',
     aliases: ['{scheme}://{host}/$/embed/{claim}'],
-    page: 'https://odysee.com/{claim}',
+    page: { main: 'https://odysee.com/{claim}' },
   },
 ])
 

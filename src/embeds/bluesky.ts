@@ -20,7 +20,7 @@ const embeds = embedRows([
     key: 'post',
     main: 'https://embed.bsky.app/embed/{+did}/app.bsky.feed.post/{rkey}',
     aliases: ['{scheme}://{host}/profile/{+did}/post/{rkey}'],
-    page: 'https://bsky.app/profile/{+did}/post/{rkey}',
+    page: { main: 'https://bsky.app/profile/{+did}/post/{rkey}' },
   },
   // A post addressed by its author's handle, as a `<bluesky-post>` element's blockquote links it.
   // The main URL writes the embed with the handle, which answers 400 until the handle is resolved
@@ -29,7 +29,7 @@ const embeds = embedRows([
     key: 'post',
     main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}',
     aliases: ['{scheme}://{host}/profile/{handle}/post/{rkey}'],
-    page: 'https://bsky.app/profile/{handle}/post/{rkey}',
+    page: { main: 'https://bsky.app/profile/{handle}/post/{rkey}' },
   },
 ])
 

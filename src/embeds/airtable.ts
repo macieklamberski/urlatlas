@@ -18,17 +18,17 @@ const embeds = embedRows([
   {
     key: 'view',
     main: 'https://airtable.com/embed/{baseId}/{shareId}',
-    page: 'https://airtable.com/{baseId}/{shareId}',
+    page: { main: 'https://airtable.com/{baseId}/{shareId}' },
   },
   {
     key: 'view',
     main: 'https://airtable.com/embed/{shareId}',
-    page: 'https://airtable.com/{shareId}',
+    page: { main: 'https://airtable.com/{shareId}' },
   },
   {
     key: 'form',
     main: 'https://airtable.com/embed/{baseId}/{interfaceId}/form',
-    page: 'https://airtable.com/{baseId}/{interfaceId}/form',
+    page: { main: 'https://airtable.com/{baseId}/{interfaceId}/form' },
   },
 ])
 

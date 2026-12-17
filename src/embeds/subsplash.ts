@@ -21,13 +21,13 @@ const embeds = embedRows([
       'https://subsplash.com/u/{org}/media/d/{code}',
       'https://subsplash.com/u/{org}/media/d/{code}-{slug}',
     ],
-    page: 'https://subspla.sh/{code}',
+    page: { main: 'https://subspla.sh/{code}' },
   },
   {
     key: 'media',
     main: 'https://subsplash.com/{app}/embed/mi/+{item}',
     aliases: ['https://subsplash.com/{app}/lb/mi/+{item}'],
-    page: 'https://subspla.sh/{item}',
+    page: { main: 'https://subspla.sh/{item}' },
   },
 ])
 

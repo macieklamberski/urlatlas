@@ -13,24 +13,24 @@ const embeds = embedRows([
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
-    page: 'https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
+    page: { main: 'https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}' },
   },
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i}',
     aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}'],
-    page: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i}',
+    page: { main: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i}' },
   },
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{kind}/{name}/{itemId}{?i}',
-    page: 'https://music.apple.com/{kind}/{name}/{itemId}{?i}',
+    page: { main: 'https://music.apple.com/{kind}/{name}/{itemId}{?i}' },
   },
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{kind}/{itemId}{?i}',
     aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}'],
-    page: 'https://music.apple.com/{kind}/{itemId}{?i}',
+    page: { main: 'https://music.apple.com/{kind}/{itemId}{?i}' },
   },
 ])
 

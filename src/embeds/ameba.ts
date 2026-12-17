@@ -23,7 +23,7 @@ const embeds = embedRows([
       '{scheme}://{host}/s/embed/reblog-card/{username}/entry-{entryId}.html',
       '{scheme}://{host}/{username}/entry-{entryId}.html',
     ],
-    page: 'https://ameblo.jp/{username}/entry-{entryId}.html',
+    page: { main: 'https://ameblo.jp/{username}/entry-{entryId}.html' },
   },
   {
     key: 'image',
@@ -32,7 +32,7 @@ const embeds = embedRows([
       '{scheme}://{host}/p/embed/{username}/image-{entryId}-{imageId}.html',
       '{scheme}://{host}/{username}/image-{entryId}-{imageId}.html',
     ],
-    page: 'https://ameblo.jp/{username}/image-{entryId}-{imageId}.html',
+    page: { main: 'https://ameblo.jp/{username}/image-{entryId}-{imageId}.html' },
   },
 ])
 

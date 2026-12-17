@@ -12,12 +12,12 @@ const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://stand.fm/embed/episodes/{episodeId}',
-    page: 'https://stand.fm/episodes/{episodeId}',
+    page: { main: 'https://stand.fm/episodes/{episodeId}' },
   },
   {
     key: 'channel',
     main: 'https://stand.fm/embed/channels/{channelId}',
-    page: 'https://stand.fm/channels/{channelId}',
+    page: { main: 'https://stand.fm/channels/{channelId}' },
   },
 ])
 

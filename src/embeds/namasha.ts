@@ -8,7 +8,7 @@ const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.namasha.com/embed/{id}{?t}',
-    page: 'https://www.namasha.com/v/{id}',
+    page: { main: 'https://www.namasha.com/v/{id}' },
   },
 ])
 

@@ -12,19 +12,19 @@ const embeds = embedRows([
     key: 'podcast',
     main: 'https://player.rss.com/{show}?v=2{&time}',
     aliases: ['https://player.rss.com/{show}{?time}'],
-    page: 'https://rss.com/podcasts/{show}/',
+    page: { main: 'https://rss.com/podcasts/{show}/' },
   },
   {
     key: 'latest',
     main: 'https://player.rss.com/{show}/latest?v=2{&time}',
     aliases: ['https://player.rss.com/{show}/latest{?time}'],
-    page: 'https://rss.com/podcasts/{show}/',
+    page: { main: 'https://rss.com/podcasts/{show}/' },
   },
   {
     key: 'episode',
     main: 'https://player.rss.com/{show}/{episodeId}?v=2{&time}',
     aliases: ['https://player.rss.com/{show}/{episodeId}{?time}'],
-    page: 'https://rss.com/podcasts/{show}/{episodeId}/',
+    page: { main: 'https://rss.com/podcasts/{show}/{episodeId}/' },
   },
   {
     key: 'podcast',
@@ -33,7 +33,7 @@ const embeds = embedRows([
       'https://player.rss.com/{show}/{word}?v=2{&time}',
       'https://player.rss.com/{show}/{word}{?time}',
     ],
-    page: 'https://rss.com/podcasts/{show}/',
+    page: { main: 'https://rss.com/podcasts/{show}/' },
   },
 ])
 

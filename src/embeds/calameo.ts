@@ -27,13 +27,13 @@ const embeds = embedRows([
       '{scheme}://{host}/books/{code}',
       '{scheme}://{host}/read/{code}',
     ],
-    page: 'https://www.calameo.com/books/{code}',
+    page: { main: 'https://www.calameo.com/books/{code}' },
   },
   {
     key: 'library',
     main: 'https://v.calameo.com/library/?type=account&id={account}{&rows}',
     aliases: ['{scheme}://{host}/accounts/{account}'],
-    page: 'https://www.calameo.com/accounts/{account}',
+    page: { main: 'https://www.calameo.com/accounts/{account}' },
   },
 ])
 

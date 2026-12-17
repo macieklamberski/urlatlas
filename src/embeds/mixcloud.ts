@@ -16,7 +16,7 @@ const embeds = embedRows([
     key: 'show',
     main: 'https://www.mixcloud.com/widget/iframe/?feed=/{user}/{slug}/',
     aliases: ['https://player-widget.mixcloud.com/widget/iframe/?feed=/{user}/{slug}/'],
-    page: 'https://www.mixcloud.com/{user}/{slug}/',
+    page: { main: 'https://www.mixcloud.com/{user}/{slug}/' },
   },
   // The widget's `feed` also holds the show's whole page URL, and so does the retired Flash
   // loader's.

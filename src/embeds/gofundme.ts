@@ -14,7 +14,7 @@ const embeds = embedRows([
     key: 'campaign',
     main: 'https://www.gofundme.com/f/{slug}/widget/large',
     aliases: ['{scheme}://{host}/f/{slug}/widget/{size}', '{scheme}://{host}/f/{slug}{/tail*}'],
-    page: 'https://www.gofundme.com/f/{slug}',
+    page: { main: 'https://www.gofundme.com/f/{slug}' },
   },
 ])
 

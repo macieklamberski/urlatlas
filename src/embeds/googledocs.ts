@@ -21,7 +21,7 @@ const embeds = embedRows([
       'https://docs.google.com/document/d/e/{token}/pub{?embedded}#heading={heading}',
       'https://docs.google.com/a/{workspace}/document/d/e/{token}/pub{?embedded}#heading={heading}',
     ],
-    page: 'https://docs.google.com/document/d/e/{token}/pub',
+    page: { main: 'https://docs.google.com/document/d/e/{token}/pub' },
   },
   {
     key: 'published',
@@ -30,7 +30,7 @@ const embeds = embedRows([
       'https://docs.google.com/document/d/{docId}/pub{?embedded}#heading={heading}',
       'https://docs.google.com/a/{workspace}/document/d/{docId}/pub{?embedded}#heading={heading}',
     ],
-    page: 'https://docs.google.com/document/d/{docId}/pub',
+    page: { main: 'https://docs.google.com/document/d/{docId}/pub' },
   },
   {
     key: 'published',
@@ -39,7 +39,7 @@ const embeds = embedRows([
       'https://docs.google.com/a/{workspace}/document/d/e/{token}/pub{?embedded}',
       'https://docs.google.com/document/u/{account}/d/e/{token}/pub{?embedded}',
     ],
-    page: 'https://docs.google.com/document/d/e/{token}/pub',
+    page: { main: 'https://docs.google.com/document/d/e/{token}/pub' },
   },
   {
     key: 'published',
@@ -49,7 +49,7 @@ const embeds = embedRows([
       'https://docs.google.com/document/u/{account}/d/{docId}/pub{?embedded}',
       'https://docs.google.com/document/pub?id={docId}{&embedded}',
     ],
-    page: 'https://docs.google.com/document/d/{docId}/pub',
+    page: { main: 'https://docs.google.com/document/d/{docId}/pub' },
   },
   {
     key: 'document',
@@ -67,7 +67,7 @@ const embeds = embedRows([
       'https://docs.google.com/document/u/{account}/d/{docId}/{?tab}',
       'https://docs.google.com/document/u/{account}/d/{docId}{?tab}',
     ],
-    page: 'https://docs.google.com/document/d/{docId}/edit',
+    page: { main: 'https://docs.google.com/document/d/{docId}/edit' },
   },
 ])
 

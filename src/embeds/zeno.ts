@@ -11,7 +11,7 @@ const embeds = embedRows([
     key: 'station',
     main: 'https://zeno.fm/player/{station}',
     aliases: ['{scheme}://{host}/player/{station}', '{scheme}://{host}/radio/{station}/'],
-    page: 'https://zeno.fm/radio/{station}/',
+    page: { main: 'https://zeno.fm/radio/{station}/' },
   },
 ])
 

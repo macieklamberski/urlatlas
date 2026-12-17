@@ -38,7 +38,7 @@ const embeds = embedRows([
       '{scheme}://{host}/photos/{userId}/{photoId}',
       '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}',
     ],
-    page: 'https://www.flickr.com/photos/{userId}/{photoId}/',
+    page: { main: 'https://www.flickr.com/photos/{userId}/{photoId}/' },
   },
   {
     key: 'photo',
@@ -54,7 +54,7 @@ const embeds = embedRows([
       '{scheme}://{host}/photos/{userId}/albums/{set}/player',
       '{scheme}://{host}/slideShow/index.gne?set_id={set}',
     ],
-    page: 'https://www.flickr.com/photos/{userId}/sets/{set}',
+    page: { main: 'https://www.flickr.com/photos/{userId}/sets/{set}' },
   },
   {
     key: 'group',
@@ -64,13 +64,13 @@ const embeds = embedRows([
       '{scheme}://{host}/groups/{groupId}/pool',
       '{scheme}://{host}/slideShow/index.gne?group_id={groupId}',
     ],
-    page: 'https://www.flickr.com/groups/{groupId}/',
+    page: { main: 'https://www.flickr.com/groups/{groupId}/' },
   },
   {
     key: 'gallery',
     main: 'https://embedr.flickr.com/galleries/{owner}-{galleryId}',
     aliases: ['{scheme}://{host}/photos/{owner}/galleries/{galleryId}'],
-    page: 'https://www.flickr.com/photos/{owner}/galleries/{galleryId}',
+    page: { main: 'https://www.flickr.com/photos/{owner}/galleries/{galleryId}' },
   },
   {
     key: 'photostream',
@@ -81,7 +81,7 @@ const embeds = embedRows([
       '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
     checks: { userId: isFlickrNsid },
-    page: 'https://www.flickr.com/photos/{userId}/',
+    page: { main: 'https://www.flickr.com/photos/{userId}/' },
   },
   {
     key: 'photostream',
@@ -90,7 +90,7 @@ const embeds = embedRows([
       '{scheme}://{host}/photos/{userId}/show',
       '{scheme}://{host}/slideShow/index.gne?user_id={userId}{&set_id,group_id}',
     ],
-    page: 'https://www.flickr.com/photos/{userId}/',
+    page: { main: 'https://www.flickr.com/photos/{userId}/' },
   },
 ])
 

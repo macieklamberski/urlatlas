@@ -27,8 +27,8 @@ const embeds = embedRows([
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/comment/{commentId}/',
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/{slug}/{commentId}/',
     ],
-    page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/comment/{commentId}/',
-    profile: 'https://www.reddit.com/user/{username}/',
+    page: { main: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/comment/{commentId}/' },
+    profile: { main: 'https://www.reddit.com/user/{username}/' },
   },
   {
     key: 'comment',
@@ -39,8 +39,8 @@ const embeds = embedRows([
       '{scheme}://{host}/u/{username}/comments/{postId}/comment/{commentId}/',
       '{scheme}://{host}/u/{username}/comments/{postId}/{slug}/{commentId}/',
     ],
-    page: 'https://www.reddit.com/user/{username}/comments/{postId}/comment/{commentId}/',
-    profile: 'https://www.reddit.com/user/{username}/',
+    page: { main: 'https://www.reddit.com/user/{username}/comments/{postId}/comment/{commentId}/' },
+    profile: { main: 'https://www.reddit.com/user/{username}/' },
   },
   {
     key: 'post',
@@ -49,8 +49,8 @@ const embeds = embedRows([
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/',
       '{scheme}://{host}/r/{subreddit}/comments/{postId}/{slug}/',
     ],
-    page: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/',
-    profile: 'https://www.reddit.com/user/{username}/',
+    page: { main: 'https://www.reddit.com/r/{subreddit}/comments/{postId}/' },
+    profile: { main: 'https://www.reddit.com/user/{username}/' },
   },
   {
     key: 'post',
@@ -61,14 +61,14 @@ const embeds = embedRows([
       '{scheme}://{host}/u/{username}/comments/{postId}/',
       '{scheme}://{host}/u/{username}/comments/{postId}/{slug}/',
     ],
-    page: 'https://www.reddit.com/user/{username}/comments/{postId}/',
-    profile: 'https://www.reddit.com/user/{username}/',
+    page: { main: 'https://www.reddit.com/user/{username}/comments/{postId}/' },
+    profile: { main: 'https://www.reddit.com/user/{username}/' },
   },
   {
     key: 'subreddit',
     main: 'https://embed.reddit.com/r/{subreddit}/',
     aliases: ['{scheme}://{host}/r/{subreddit}/'],
-    page: 'https://www.reddit.com/r/{subreddit}/',
+    page: { main: 'https://www.reddit.com/r/{subreddit}/' },
   },
 ])
 

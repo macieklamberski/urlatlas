@@ -12,19 +12,19 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://{host}/{episode}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/{episode}/embed{?token}'],
-    page: 'https://{host}/{episode}',
+    page: { main: 'https://{host}/{episode}' },
   },
   {
     key: 'podcast',
     main: 'https://{host}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/embed{?token}'],
-    page: 'https://{host}/',
+    page: { main: 'https://{host}/' },
   },
   {
     key: 'episode',
     main: 'https://{host}/{episode}/embed?context=external{&token}',
     aliases: ['{scheme}://{host}/{episode}{?token}'],
-    page: 'https://{host}/{episode}',
+    page: { main: 'https://{host}/{episode}' },
   },
 ])
 

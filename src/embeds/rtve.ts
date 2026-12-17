@@ -33,7 +33,7 @@ const embeds = embedRows([
       '{scheme}://{host}/swf/v2/RTVEPlayer.swf?assetID={id}_{locale}_videos',
       '{scheme}://{host}/swf/v2/embed/{id}_{locale}_videos/RTVEPlayer.swf',
     ],
-    page: 'https://www.rtve.es/v/{id}/',
+    page: { main: 'https://www.rtve.es/v/{id}/' },
   },
   {
     key: 'audio',
@@ -47,7 +47,7 @@ const embeds = embedRows([
       '{scheme}://{host}/swf/v2/embed/{id}_{locale}_audios/RTVEPlayer.swf',
       '{scheme}://{host}/swf/FLVPlayer.swf?nielsen=assetID::{id},title::{title}&config={config}',
     ],
-    page: 'https://www.rtve.es/a/{id}/',
+    page: { main: 'https://www.rtve.es/a/{id}/' },
   },
 ])
 

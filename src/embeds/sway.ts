@@ -12,7 +12,7 @@ const embeds = embedRows([
     key: 'presentation',
     main: 'https://sway.cloud.microsoft/s/{id}/embed',
     aliases: ['{scheme}://{host}/s/{id}/embed', '{scheme}://{host}/{id}'],
-    page: 'https://sway.cloud.microsoft/{id}',
+    page: { main: 'https://sway.cloud.microsoft/{id}' },
   },
 ])
 

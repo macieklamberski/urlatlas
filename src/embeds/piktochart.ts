@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'infographic',
     main: 'https://create.piktochart.com/embed/{uid}',
     aliases: ['https://magic.piktochart.com/embed/{uid}'],
-    page: 'https://create.piktochart.com/output/{uid}',
+    page: { main: 'https://create.piktochart.com/output/{uid}' },
   },
 ])
 

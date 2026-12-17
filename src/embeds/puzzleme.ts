@@ -18,7 +18,7 @@ const embeds = embedRows([
       '{scheme}://{host}/pmm/{kind}?id={id}&set={set}&embed=1',
       '{scheme}://{host}/pmm/{kind}?id={id}&set={set}',
     ],
-    page: 'https://puzzleme.amuselabs.com/pmm/{kind}?id={id}&set={set}',
+    page: { main: 'https://puzzleme.amuselabs.com/pmm/{kind}?id={id}&set={set}' },
   },
 ])
 

@@ -25,19 +25,19 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://www.listennotes.com/embedded/e/{episodeId}/{?t}',
     aliases: ['https://www.listennotes.com/{locale}/embedded/e/{episodeId}/{?t}'],
-    page: 'https://www.listennotes.com/e/{episodeId}/',
+    page: { main: 'https://www.listennotes.com/e/{episodeId}/' },
   },
   {
     key: 'episode',
     main: 'https://www.listennotes.com/podcasts/{podcastSlug}/{episode}/embed/{?t}',
     aliases: ['https://www.listennotes.com/{locale}/podcasts/{podcastSlug}/{episode}/embed/{?t}'],
-    page: 'https://www.listennotes.com/podcasts/{podcastSlug}/{episode}/',
+    page: { main: 'https://www.listennotes.com/podcasts/{podcastSlug}/{episode}/' },
   },
   {
     key: 'podcast',
     main: 'https://www.listennotes.com/podcasts/{podcast}/embed/',
     aliases: ['https://www.listennotes.com/{locale}/podcasts/{podcast}/embed/'],
-    page: 'https://www.listennotes.com/podcasts/{podcast}/',
+    page: { main: 'https://www.listennotes.com/podcasts/{podcast}/' },
   },
   {
     key: 'clip',
@@ -47,13 +47,13 @@ const embeds = embedRows([
       'https://www.listennotes.com/clips/{clip}/embed/',
       'https://www.listennotes.com/{locale}/clips/{clip}/embed/',
     ],
-    page: 'https://www.listennotes.com/podcast-clips/{clip}/',
+    page: { main: 'https://www.listennotes.com/podcast-clips/{clip}/' },
   },
   {
     key: 'playlist',
     main: 'https://www.listennotes.com/listen/{playlist}/{list}/embed/',
     aliases: ['https://www.listennotes.com/{locale}/listen/{playlist}/{list}/embed/'],
-    page: 'https://www.listennotes.com/playlists/{playlist}/{list}/',
+    page: { main: 'https://www.listennotes.com/playlists/{playlist}/{list}/' },
   },
 ])
 

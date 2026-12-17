@@ -26,7 +26,7 @@ const embeds = embedRows([
       '{scheme}://{host}/thumb/{programId}',
       '{scheme}://{host}/thumb_watch/{programId}',
     ],
-    page: 'https://live.nicovideo.jp/watch/{programId}',
+    page: { main: 'https://live.nicovideo.jp/watch/{programId}' },
   },
   {
     key: 'video',
@@ -38,7 +38,7 @@ const embeds = embedRows([
       '{scheme}://{host}/thumb/{videoId}{?from}',
       '{scheme}://{host}/thumb_watch/{videoId}{?from}',
     ],
-    page: 'https://www.nicovideo.jp/watch/{videoId}',
+    page: { main: 'https://www.nicovideo.jp/watch/{videoId}' },
   },
 ])
 

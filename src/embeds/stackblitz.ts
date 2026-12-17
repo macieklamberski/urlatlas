@@ -19,7 +19,7 @@ const embeds = embedRows([
       'https://stackblitz.com/edit/{id}{?file,initialpath,startScript}',
       'https://stackblitz.com/run/{id}{?file,initialpath,startScript}',
     ],
-    page: 'https://stackblitz.com/edit/{id}',
+    page: { main: 'https://stackblitz.com/edit/{id}' },
   },
   {
     key: 'github',
@@ -27,13 +27,13 @@ const embeds = embedRows([
     aliases: [
       'https://stackblitz.com/github/{owner}/{repo}{/path*}{?file,initialpath,startScript}',
     ],
-    page: 'https://stackblitz.com/github/{owner}/{repo}{/path*}',
+    page: { main: 'https://stackblitz.com/github/{owner}/{repo}{/path*}' },
   },
   {
     key: 'github',
     main: 'https://stackblitz.com/github/{owner}/{repo}?embed=1{&file,initialpath,startScript}',
     aliases: ['https://stackblitz.com/github/{owner}/{repo}{?file,initialpath,startScript}'],
-    page: 'https://stackblitz.com/github/{owner}/{repo}',
+    page: { main: 'https://stackblitz.com/github/{owner}/{repo}' },
   },
 ])
 

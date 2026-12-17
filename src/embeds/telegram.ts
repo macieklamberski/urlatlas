@@ -17,7 +17,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{channel}/{messageId}?embed=1',
       '{scheme}://{host}/{channel}/{messageId}',
     ],
-    page: 'https://t.me/{channel}/{messageId}',
+    page: { main: 'https://t.me/{channel}/{messageId}' },
   },
 ])
 

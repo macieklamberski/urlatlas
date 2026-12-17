@@ -17,7 +17,7 @@ const embeds = embedRows([
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/mobile/index.html#p={p}',
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/#p={p}',
     ],
-    page: 'https://anyflip.com/{user}/{book}',
+    page: { main: 'https://anyflip.com/{user}/{book}' },
   },
   {
     key: 'book',
@@ -29,7 +29,7 @@ const embeds = embedRows([
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/mobile/index.html',
       'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/',
     ],
-    page: 'https://anyflip.com/{user}/{book}',
+    page: { main: 'https://anyflip.com/{user}/{book}' },
   },
 ])
 

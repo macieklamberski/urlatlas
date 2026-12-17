@@ -19,7 +19,7 @@ const embeds = embedRows([
       'https://note.mu/{username}/n/{note}/{page}',
       '{scheme}://{host}/n/{note}',
     ],
-    page: 'https://note.com/notes/{note}',
+    page: { main: 'https://note.com/notes/{note}' },
   },
 ])
 

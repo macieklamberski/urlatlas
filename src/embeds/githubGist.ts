@@ -19,13 +19,13 @@ const embeds = embedRows([
       'https://gist.github.com/{username}/{id}.js{?file}',
       'https://gist.github.com/{username}/{id}',
     ],
-    page: 'https://gist.github.com/{username}/{id}',
+    page: { main: 'https://gist.github.com/{username}/{id}' },
   },
   {
     key: 'gist',
     main: 'https://gist.github.com/{id}.pibb{?file}',
     aliases: ['https://gist.github.com/{id}.js{?file}', 'https://gist.github.com/{id}'],
-    page: 'https://gist.github.com/{id}',
+    page: { main: 'https://gist.github.com/{id}' },
   },
 ])
 

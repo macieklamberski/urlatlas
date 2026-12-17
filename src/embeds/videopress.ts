@@ -26,7 +26,7 @@ const embeds = embedRows([
       'http://s0.videopress.com/player.swf?guid={guid}',
       'http://v.wordpress.com/{guid}',
     ],
-    page: 'https://videopress.com/v/{guid}',
+    page: { main: 'https://videopress.com/v/{guid}' },
   },
 ])
 

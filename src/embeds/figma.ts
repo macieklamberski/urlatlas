@@ -33,7 +33,9 @@ const embeds = embedRows([
       'https://embed.figma.com/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
       '{scheme}://{host}/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
     ],
-    page: 'https://www.figma.com/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
+    page: {
+      main: 'https://www.figma.com/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
+    },
   },
   // The legacy embed, `www.figma.com/embed`, holds the file's page URL in `url`, with whatever
   // query that page carries.

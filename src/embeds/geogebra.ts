@@ -25,7 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/material/iframe/id/{materialId}/height/{height}{/between*}/width/{width}',
       '{scheme}://{host}/material/iframe/id/{materialId}{/before*}/height/{height}{/between*}/width/{width}',
     ],
-    page: 'https://www.geogebra.org/m/{materialId}',
+    page: { main: 'https://www.geogebra.org/m/{materialId}' },
   },
   {
     key: 'material',
@@ -40,7 +40,7 @@ const embeds = embedRows([
       'https://ggbm.at/{materialId}',
       'http://ggbtu.be/e{materialId}',
     ],
-    page: 'https://www.geogebra.org/m/{materialId}',
+    page: { main: 'https://www.geogebra.org/m/{materialId}' },
   },
 ])
 

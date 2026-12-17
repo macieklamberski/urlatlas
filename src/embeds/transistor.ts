@@ -16,13 +16,13 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://share.transistor.fm/e/{id}#t={t}',
     aliases: ['https://share.transistor.fm/e/{id}/{option}#t={t}'],
-    page: 'https://share.transistor.fm/s/{id}',
+    page: { main: 'https://share.transistor.fm/s/{id}' },
   },
   {
     key: 'episode',
     main: 'https://share.transistor.fm/e/{id}',
     aliases: ['https://share.transistor.fm/e/{id}/{option}'],
-    page: 'https://share.transistor.fm/s/{id}',
+    page: { main: 'https://share.transistor.fm/s/{id}' },
   },
 ])
 

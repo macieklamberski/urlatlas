@@ -12,7 +12,7 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://ok.ru/videoembed/{id}',
     aliases: ['{scheme}://{host}/videoembed/{id}', '{scheme}://{host}/video/{id}'],
-    page: 'https://ok.ru/video/{id}',
+    page: { main: 'https://ok.ru/video/{id}' },
   },
 ])
 

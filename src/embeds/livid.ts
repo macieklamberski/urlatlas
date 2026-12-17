@@ -14,7 +14,7 @@ const embeds = embedRows([
     key: 'video',
     main: `https://livid.com/embed/{id}${videoQuery}`,
     aliases: [`https://livid.com/watch/{id}${videoQuery}`],
-    page: 'https://livid.com/watch/{id}',
+    page: { main: 'https://livid.com/watch/{id}' },
   },
   { key: 'video', main: `https://livid.com/oe/{account}/video/{number}${videoQuery}` },
 ])

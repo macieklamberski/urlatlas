@@ -22,7 +22,7 @@ const embeds = embedRows([
       '{scheme}://{host}/widget/content/video/rss/video_{id}.rss',
       'https://video.corriere.it{/path*}/{id}',
     ],
-    page: 'https://video.corriere.it/x/{id}',
+    page: { main: 'https://video.corriere.it/x/{id}' },
   },
   // The retired frame `/widget/players/` holds the video's feed URL in `videoId`.
   {

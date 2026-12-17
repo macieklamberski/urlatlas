@@ -26,14 +26,14 @@ const embeds = embedRows([
     ],
     // No player URL names the article's section, as `technology`, so a caller passes it. The
     // article answers 404 under another section or none.
-    page: 'https://www.bbc.com/news/{section}-{articleNumber}',
+    page: { main: 'https://www.bbc.com/news/{section}-{articleNumber}' },
   },
   // `bbc.co.uk` serves the same news article as `bbc.com`, so its page reads as the news player's.
   {
     key: 'news',
     variant: 'ukPage',
     main: 'https://www.bbc.com/news/av-embeds/{articleNumber}/vpid/{pid}',
-    page: 'https://www.bbc.co.uk/news/{section}-{articleNumber}',
+    page: { main: 'https://www.bbc.co.uk/news/{section}-{articleNumber}' },
     isBuildOnly: true,
   },
   // The news player plays an article's clip by its number, with or without its section, and answers
@@ -48,7 +48,7 @@ const embeds = embedRows([
       '{scheme}://{host}/news/av/{section}-{articleNumber}',
       '{scheme}://{host}/news/av/{section}-{articleNumber}/{slug}',
     ],
-    page: 'https://www.bbc.com/news/av/{section}-{articleNumber}',
+    page: { main: 'https://www.bbc.com/news/av/{section}-{articleNumber}' },
   },
   {
     key: 'worldService',
@@ -64,7 +64,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{language}/av-embeds/{section}-{articleNumber}',
       '{scheme}://{host}/{language}/{section}-{articleNumber}/embed',
     ],
-    page: 'https://www.bbc.com/{language}/{section}-{articleNumber}',
+    page: { main: 'https://www.bbc.com/{language}/{section}-{articleNumber}' },
   },
   {
     key: 'programme',
@@ -76,7 +76,7 @@ const embeds = embedRows([
       '{scheme}://{host}/iplayer/playlist/{pid}{/tail*}',
       '{scheme}://{host}/comedy/forge-assets/extra/playlist/{pid}.xml',
     ],
-    page: 'https://www.bbc.co.uk/programmes/{pid}',
+    page: { main: 'https://www.bbc.co.uk/programmes/{pid}' },
   },
 ])
 

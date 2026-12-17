@@ -22,7 +22,7 @@ const embeds = embedRows([
       '{scheme}://video.fc2.com/content/{videoId}/',
       '{scheme}://video.fc2.com/{language}/content/{videoId}/',
     ],
-    page: 'https://video.fc2.com/content/{videoId}/',
+    page: { main: 'https://video.fc2.com/content/{videoId}/' },
   },
 ])
 

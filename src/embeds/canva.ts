@@ -8,22 +8,22 @@ const embeds = embedRows([
   {
     key: 'design',
     main: 'https://www.canva.com/design/{designId}/{token}/view?embed',
-    page: 'https://www.canva.com/design/{designId}/{token}/view',
+    page: { main: 'https://www.canva.com/design/{designId}/{token}/view' },
   },
   {
     key: 'design',
     main: 'https://www.canva.com/design/{designId}/view?embed',
-    page: 'https://www.canva.com/design/{designId}/view',
+    page: { main: 'https://www.canva.com/design/{designId}/view' },
   },
   {
     key: 'video',
     main: 'https://www.canva.com/design/{designId}/{token}/watch?embed',
-    page: 'https://www.canva.com/design/{designId}/{token}/watch',
+    page: { main: 'https://www.canva.com/design/{designId}/{token}/watch' },
   },
   {
     key: 'video',
     main: 'https://www.canva.com/design/{designId}/watch?embed',
-    page: 'https://www.canva.com/design/{designId}/watch',
+    page: { main: 'https://www.canva.com/design/{designId}/watch' },
   },
 ])
 

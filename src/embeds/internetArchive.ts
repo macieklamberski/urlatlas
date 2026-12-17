@@ -28,7 +28,7 @@ const embeds = embedRows([
     key: 'item',
     main: `https://archive.org/embed/{id}{/file*}${playerQuery}`,
     aliases: [`https://archive.org/details/{id}{/file*}${playerQuery}`],
-    page: 'https://archive.org/details/{id}{/file*}',
+    page: { main: 'https://archive.org/details/{id}{/file*}' },
   },
   {
     key: 'item',
@@ -47,7 +47,7 @@ const embeds = embedRows([
       'https://www.archive.org/audio/xspf-maker.php?identifier={id}',
       `${flowPlayerStart}{id}%2F{flowFile}${flowPlayerEnd}`,
     ],
-    page: 'https://archive.org/details/{id}',
+    page: { main: 'https://archive.org/details/{id}' },
   },
   // The XSPF player's `playlist_url` holds the URL of the item's playlist.
   {

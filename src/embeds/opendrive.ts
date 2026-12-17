@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'file',
     main: 'https://www.opendrive.com/player/{id}',
     aliases: ['https://www.opendrive.com/listen/{id}'],
-    page: 'https://od.lk/f/{id}',
+    page: { main: 'https://od.lk/f/{id}' },
   },
 ])
 

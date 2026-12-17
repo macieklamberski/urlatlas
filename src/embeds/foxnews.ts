@@ -20,7 +20,7 @@ const embeds = embedRows([
       'https://video.foxnews.com/v/{id}/{slug}',
       'https://video.foxnews.com/v/{id}',
     ],
-    page: 'https://www.foxnews.com/video/{id}',
+    page: { main: 'https://www.foxnews.com/video/{id}' },
   },
   {
     key: 'foxbusiness',
@@ -30,7 +30,7 @@ const embeds = embedRows([
       'https://video.foxbusiness.com/v/{id}/{slug}',
       'https://video.foxbusiness.com/v/{id}',
     ],
-    page: 'https://www.foxbusiness.com/video/{id}',
+    page: { main: 'https://www.foxbusiness.com/video/{id}' },
   },
 ])
 

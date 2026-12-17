@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'poll',
     main: 'https://strawpoll.com/embed/{pollId}',
     aliases: ['https://strawpoll.com/embed/polls/{pollId}'],
-    page: 'https://strawpoll.com/{pollId}',
+    page: { main: 'https://strawpoll.com/{pollId}' },
   },
 ])
 

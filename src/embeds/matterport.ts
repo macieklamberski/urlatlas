@@ -8,7 +8,7 @@ const embeds = embedRows([
   {
     key: 'model',
     main: 'https://my.matterport.com/show/?m={id}{&start,sm,sp,sq,sr,ss,sf,sz,lang}',
-    page: 'https://my.matterport.com/show/?m={id}',
+    page: { main: 'https://my.matterport.com/show/?m={id}' },
   },
 ])
 

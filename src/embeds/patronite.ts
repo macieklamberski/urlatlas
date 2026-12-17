@@ -8,7 +8,7 @@ const embeds = embedRows([
     key: 'widget',
     main: 'https://patronite.pl/widget/{slug}/{id}/small/light/colorful',
     aliases: ['https://patronite.pl/widget/{slug}/{id}/{size}/{foreground}/{background}'],
-    page: 'https://patronite.pl/{slug}',
+    page: { main: 'https://patronite.pl/{slug}' },
   },
 ])
 

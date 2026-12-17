@@ -20,22 +20,22 @@ const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://podomatic.com/embed/html5/episode/{id}',
-    page: 'https://www.podomatic.com/episodes/{id}',
+    page: { main: 'https://www.podomatic.com/episodes/{id}' },
   },
   {
     key: 'podcast',
     main: 'https://podomatic.com/embed/html5/podcast/{id}',
-    page: 'https://www.podomatic.com/podcasts/{subdomain}',
+    page: { main: 'https://www.podomatic.com/podcasts/{subdomain}' },
   },
   {
     key: 'episode',
     main: 'https://podomatic.com/embed/v2/podcast/{podcastId}?episode_id={episodeId}',
-    page: 'https://www.podomatic.com/episodes/{episodeId}',
+    page: { main: 'https://www.podomatic.com/episodes/{episodeId}' },
   },
   {
     key: 'podcast',
     main: 'https://podomatic.com/embed/v2/podcast/{podcastId}',
-    page: 'https://www.podomatic.com/podcasts/{subdomain}',
+    page: { main: 'https://www.podomatic.com/podcasts/{subdomain}' },
   },
 ])
 

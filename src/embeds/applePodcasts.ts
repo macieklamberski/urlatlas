@@ -18,7 +18,7 @@ const embeds = embedRows([
       'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}?i={episodeId}',
       'https://podcasts.apple.com/{locale}/podcast/id{id}?i={episodeId}',
     ],
-    page: 'https://podcasts.apple.com/{locale}/episode/{episodeId}',
+    page: { main: 'https://podcasts.apple.com/{locale}/episode/{episodeId}' },
   },
   {
     key: 'episode',
@@ -29,7 +29,7 @@ const embeds = embedRows([
       'https://podcasts.apple.com/podcast/{name}/id{id}?i={episodeId}',
       'https://podcasts.apple.com/podcast/id{id}?i={episodeId}',
     ],
-    page: 'https://podcasts.apple.com/us/episode/{episodeId}',
+    page: { main: 'https://podcasts.apple.com/us/episode/{episodeId}' },
   },
   {
     key: 'podcast',
@@ -40,7 +40,7 @@ const embeds = embedRows([
       'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}',
       'https://podcasts.apple.com/{locale}/podcast/{id}',
     ],
-    page: 'https://podcasts.apple.com/{locale}/podcast/id{id}',
+    page: { main: 'https://podcasts.apple.com/{locale}/podcast/id{id}' },
   },
   {
     key: 'podcast',
@@ -51,7 +51,7 @@ const embeds = embedRows([
       'https://podcasts.apple.com/podcast/{name}/id{id}',
       'https://podcasts.apple.com/podcast/id{id}',
     ],
-    page: 'https://podcasts.apple.com/podcast/id{id}',
+    page: { main: 'https://podcasts.apple.com/podcast/id{id}' },
   },
 ])
 

@@ -39,7 +39,7 @@ const embeds = embedRows([
       `{scheme}://{host}/file/u/{account}/d/{id}/edit${fileQuery}`,
       '{scheme}://{host}/open?id={id}{&resourcekey}',
     ],
-    page: 'https://drive.google.com/file/d/{id}/view',
+    page: { main: 'https://drive.google.com/file/d/{id}/view' },
   },
   {
     key: 'folder',
@@ -49,7 +49,7 @@ const embeds = embedRows([
       `{scheme}://drive.google.com/drive/folders/{id}${fileQuery}`,
       `{scheme}://drive.google.com/drive/u/{account}/folders/{id}${fileQuery}`,
     ],
-    page: 'https://drive.google.com/drive/folders/{id}',
+    page: { main: 'https://drive.google.com/drive/folders/{id}' },
   },
 ])
 

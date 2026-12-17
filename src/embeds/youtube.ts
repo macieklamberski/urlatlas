@@ -73,7 +73,7 @@ const embeds = embedRows([
     key: 'live-stream',
     main: 'https://www.youtube.com/embed/live_stream?channel={channelId}',
     aliases: ['{scheme}://{host}/embed/live_stream?channel={channelId}'],
-    page: 'https://www.youtube.com/channel/{channelId}',
+    page: { main: 'https://www.youtube.com/channel/{channelId}' },
   },
   {
     key: 'live-stream',
@@ -84,7 +84,7 @@ const embeds = embedRows([
     key: 'uploads',
     main: 'https://www.youtube.com/embed?listType=user_uploads&list={user}',
     aliases: ['{scheme}://{host}/embed?listType=user_uploads&list={user}'],
-    page: 'https://www.youtube.com/user/{user}',
+    page: { main: 'https://www.youtube.com/user/{user}' },
   },
   {
     key: 'playlist',
@@ -96,7 +96,7 @@ const embeds = embedRows([
       '{scheme}://{host}/embed?listType=playlist&list={list}',
       '{scheme}://{host}/playlist?list={list}',
     ],
-    page: 'https://www.youtube.com/playlist?list={list}',
+    page: { main: 'https://www.youtube.com/playlist?list={list}' },
   },
   {
     key: 'playlist',
@@ -165,13 +165,13 @@ const embeds = embedRows([
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
       'https://youtube.googleapis.com/v/{videoId}&{settings}',
     ],
-    page: 'https://www.youtube.com/watch?v={videoId}',
+    page: { main: 'https://www.youtube.com/watch?v={videoId}' },
   },
   {
     key: 'flash-playlist',
     main: 'https://www.youtube.com/p/{flashList}',
     aliases: ['{scheme}://{host}/p/{flashList}', '{scheme}://{host}/p/{flashList}&{settings}'],
-    page: 'https://www.youtube.com/playlist?list=PL{flashList}',
+    page: { main: 'https://www.youtube.com/playlist?list=PL{flashList}' },
   },
 ])
 

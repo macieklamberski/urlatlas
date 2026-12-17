@@ -8,7 +8,7 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://share.tmz.com/videos/{slug}/',
     aliases: ['https://share.tmz.com/watch/{slug}/'],
-    page: 'https://www.tmz.com/watch/{slug}/',
+    page: { main: 'https://www.tmz.com/watch/{slug}/' },
   },
 ])
 

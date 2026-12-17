@@ -27,7 +27,7 @@ const embeds = embedRows([
       '{scheme}://{host}/wiki/{namespace}:{name}{?uselang}',
       '{scheme}://{host}/w/index.php?title={namespace}:{name}{&uselang}',
     ],
-    page: 'https://{host}/wiki/File:{name}',
+    page: { main: 'https://{host}/wiki/File:{name}' },
   },
 ])
 

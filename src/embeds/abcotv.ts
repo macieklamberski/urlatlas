@@ -23,7 +23,7 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://{host}/video/embed?pid={pid}',
     aliases: ['{scheme}://{host}/videoClip/{pid}'],
-    page: 'https://{host}/videoClip/{pid}/',
+    page: { main: 'https://{host}/videoClip/{pid}/' },
   },
 ])
 

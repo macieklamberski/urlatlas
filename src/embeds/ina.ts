@@ -21,7 +21,7 @@ const embeds = embedRows([
       '{scheme}://www.ina.fr/player/embed/w/{width}/h/{height}/id_notice/{id}/id_utilisateur/{user}/hash/{hash}',
       '{scheme}://www.ina.fr/video/{id}',
     ],
-    page: 'https://www.ina.fr/video/{id}',
+    page: { main: 'https://www.ina.fr/video/{id}' },
   },
 ])
 

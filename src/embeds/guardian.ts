@@ -16,7 +16,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{section}/video/{year}/{month}/{day}/{slug}/json',
       '{scheme}://{host}/{section}/video/{year}/{month}/{day}/{slug}',
     ],
-    page: 'https://www.theguardian.com/{section}/video/{year}/{month}/{day}/{slug}',
+    page: { main: 'https://www.theguardian.com/{section}/video/{year}/{month}/{day}/{slug}' },
   },
   // The retired player host answers 404 to every frame. Its `u` holds the video page's path, which
   // resolves against the page host.

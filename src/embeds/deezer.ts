@@ -26,7 +26,7 @@ const embeds = embedRows([
       'https://www.deezer.com/embedded/small-widget.swf?idSong={id}',
       'https://www.deezer.com/swf/singlePlayer.swf?idSong={id}',
     ],
-    page: 'https://www.deezer.com/track/{id}',
+    page: { main: 'https://www.deezer.com/track/{id}' },
   },
   {
     key: 'album',
@@ -36,7 +36,7 @@ const embeds = embedRows([
       'https://www.deezer.com/plugins/player?type=album&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=album&id={id}',
     ],
-    page: 'https://www.deezer.com/album/{id}',
+    page: { main: 'https://www.deezer.com/album/{id}' },
   },
   {
     key: 'playlist',
@@ -48,7 +48,7 @@ const embeds = embedRows([
       'https://www.deezer.com/embedded/widget.swf?path={id}',
       'https://www.deezer.com/embed/player?pid={id}',
     ],
-    page: 'https://www.deezer.com/playlist/{id}',
+    page: { main: 'https://www.deezer.com/playlist/{id}' },
   },
   {
     key: 'episode',
@@ -60,7 +60,7 @@ const embeds = embedRows([
       'https://www.deezer.com/plugins/player?type=episodes&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=episodes&id={id}',
     ],
-    page: 'https://www.deezer.com/episode/{id}',
+    page: { main: 'https://www.deezer.com/episode/{id}' },
   },
   {
     key: 'show',
@@ -72,7 +72,7 @@ const embeds = embedRows([
       'https://www.deezer.com/plugins/player?type=podcast&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=podcast&id={id}',
     ],
-    page: 'https://www.deezer.com/show/{id}',
+    page: { main: 'https://www.deezer.com/show/{id}' },
   },
 ])
 
