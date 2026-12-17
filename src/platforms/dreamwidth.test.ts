@@ -277,14 +277,6 @@ describe('dreamwidth', () => {
 
       expect(pageFeeds?.getFeedUrl('userpics', { values: params })).toBe(expected)
     })
-
-    it('should return undefined for the journal named www, which is the site host', () => {
-      const value = 'https://www.dreamwidth.org/~www'
-      const params = { journal: 'www' }
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

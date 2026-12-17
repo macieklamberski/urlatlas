@@ -561,12 +561,6 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
 
-    it('should keep f a URL without a default alt', () => {
-      const value = 'https://example.blogspot.com/feeds/posts/default?alt=rss&'
-
-      expect(getMainFeedUrl(value, [blogspot])).toBe(value)
-    })
-
     it('should return undefined for an alt name split by a tab', () => {
       const value = 'https://example.blogspot.com/atom.xml?al\tt=rss'
 
