@@ -5,10 +5,10 @@ import { feedRows } from '../utils/rows.js'
 const feedHosts = { tenant: ['blog.sme.sk'] }
 
 const feeds = feedRows([
-  { key: 'site', main: 'https://blog.sme.sk/rss' },
+  { key: 'site', main: '{scheme}://blog.sme.sk/rss' },
   {
     key: 'posts',
-    main: 'https://blog.sme.sk/{username}/rss',
+    main: '{scheme}://blog.sme.sk/{username}/rss',
     aliases: ['{scheme}://{username}.blog.sme.sk/rss'],
   },
 ])

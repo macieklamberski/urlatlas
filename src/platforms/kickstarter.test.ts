@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { kickstarter } from './kickstarter.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -23,11 +23,11 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.kickstarter.com/projects/alice/example/posts.atom',
-    'https://www.kickstarter.com/projects/alice/example/posts.atom',
+    'http://www.kickstarter.com/projects/alice/example/posts.atom',
   ],
   [
     'http://www.kickstarter.com/projects/feed.atom',
-    'https://www.kickstarter.com/projects/feed.atom',
+    'http://www.kickstarter.com/projects/feed.atom',
   ],
 ]
 
@@ -37,7 +37,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.kickstarter.com/projects/alice/example/posts.atom',
   ],
   ['https://kickstarter.com/projects/feed.atom', 'https://www.kickstarter.com/projects/feed.atom'],
-  ['http://kickstarter.com/pages/example.atom', 'https://www.kickstarter.com/pages/example.atom'],
+  ['http://kickstarter.com/pages/example.atom', 'http://www.kickstarter.com/pages/example.atom'],
 ]
 
 const feedMainUrls = [
@@ -240,7 +240,7 @@ describe('kickstarter', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(kickstarter.pages, [value, key, params], false)
+      expectSchemeRead(kickstarter.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -249,7 +249,7 @@ describe('kickstarter', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(kickstarter.pages, [value, key, params], true)
+        expectSchemeRead(kickstarter.pages, [value, key, params], true)
       })
     })
   })

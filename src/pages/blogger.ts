@@ -7,10 +7,10 @@ export const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.c
 const sites = urlRows([
   {
     key: 'site',
-    main: 'https://www.blogger.com/{+rest}',
-    aliases: ['https://beta.blogger.com/{+rest}'],
+    main: '{scheme}://www.blogger.com/{+rest}',
+    aliases: ['{scheme}://beta.blogger.com/{+rest}'],
   },
-  { key: 'site', main: 'https://www.blogger.com', aliases: ['https://beta.blogger.com'] },
+  { key: 'site', main: '{scheme}://www.blogger.com', aliases: ['{scheme}://beta.blogger.com'] },
 ])
 
 const pages = urlRows([])

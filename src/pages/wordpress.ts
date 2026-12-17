@@ -91,7 +91,7 @@ export const wordpressPageOptions = {
 
 // An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed.
 const pages = urlRows([
-  { key: 'platform-feed', main: 'https://home.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://home.blog/feed/', lenient: { trailingSlash: false } },
   ...wordpressSitePages,
 ])
 

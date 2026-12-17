@@ -13,7 +13,7 @@ const checks = { section: asciiSlugRegex }
 // A site on its own domain is read under its origin.
 const pages = urlRows([
   // The classic editor loads its client script from Webnode's CDN.
-  { key: 'client', main: 'https://d11bh4d8fhuq47.cloudfront.net/_system/client{/tail*}' },
+  { key: 'client', main: '{scheme}://d11bh4d8fhuq47.cloudfront.net/_system/client{/tail*}' },
   // Articles, e-shop products and article archives belong to the site, and their slugs can repeat
   // a section's slug.
   { key: 'site', main: '{scheme}://{host}/archive{/tail*}' },

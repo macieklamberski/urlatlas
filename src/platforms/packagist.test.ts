@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { packagist } from './packagist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -53,12 +53,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://packagist.org/feeds/packages.rss', 'https://packagist.org/feeds/packages.rss'],
+  ['http://packagist.org/feeds/packages.rss', 'http://packagist.org/feeds/packages.rss'],
   [
     'http://packagist.org/feeds/package.alice/example-package.atom',
-    'https://packagist.org/feeds/package.alice/example-package.atom',
+    'http://packagist.org/feeds/package.alice/example-package.atom',
   ],
-  ['http://packagist.org/feeds/vendor.alice.rss', 'https://packagist.org/feeds/vendor.alice.rss'],
+  ['http://packagist.org/feeds/vendor.alice.rss', 'http://packagist.org/feeds/vendor.alice.rss'],
 ]
 
 const feedMainUrls = [
@@ -343,7 +343,7 @@ describe('packagist', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(packagist.pages, [value, key, params], false)
+      expectSchemeRead(packagist.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -360,7 +360,7 @@ describe('packagist', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(packagist.pages, [value, key, params], true)
+        expectSchemeRead(packagist.pages, [value, key, params], true)
       })
     })
   })

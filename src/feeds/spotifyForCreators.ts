@@ -2,7 +2,7 @@ import { checks } from '../pages/spotifyForCreators.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
-const feeds = feedRows([{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }])
+const feeds = feedRows([{ key: 'podcast', main: '{scheme}://anchor.fm/s/{stationId}/podcast/rss' }])
 
 export const spotifyForCreators = defineFeedUrls('spotify-for-creators', feeds, {
   checks,

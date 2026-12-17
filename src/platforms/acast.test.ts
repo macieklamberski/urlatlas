@@ -3,7 +3,7 @@ import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.acast.com/public/shows/bob-sea-podcast', { key: 'acast:podcast' }],
@@ -19,10 +19,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://rss.acast.com/bobseapodcast', 'https://feeds.acast.com/public/shows/bobseapodcast'],
-  ['http://rss.acast.com/bobseapodcast', 'https://feeds.acast.com/public/shows/bobseapodcast'],
+  ['http://rss.acast.com/bobseapodcast', 'http://feeds.acast.com/public/shows/bobseapodcast'],
   [
     'http://feeds.acast.com/public/shows/alicetravels',
-    'https://feeds.acast.com/public/shows/alicetravels',
+    'http://feeds.acast.com/public/shows/alicetravels',
   ],
 ]
 
@@ -198,7 +198,7 @@ describe('acast', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(acast.pages, [value, key, params], false)
+      expectSchemeRead(acast.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

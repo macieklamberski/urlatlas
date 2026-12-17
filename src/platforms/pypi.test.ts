@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { pypi } from './pypi.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,9 +20,9 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://pypi.org/rss/project/md5util/releases.xml',
-    'https://pypi.org/rss/project/md5util/releases.xml',
+    'http://pypi.org/rss/project/md5util/releases.xml',
   ],
-  ['http://pypi.org/rss/updates.xml', 'https://pypi.org/rss/updates.xml'],
+  ['http://pypi.org/rss/updates.xml', 'http://pypi.org/rss/updates.xml'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -169,7 +169,7 @@ describe('pypi', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(pypi.pages, [value, key, params], false)
+      expectSchemeRead(pypi.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -186,7 +186,7 @@ describe('pypi', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(pypi.pages, [value, key, params], true)
+        expectSchemeRead(pypi.pages, [value, key, params], true)
       })
     })
   })

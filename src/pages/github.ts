@@ -12,32 +12,32 @@ export const checks = { owner: dotlessRegex }
 const pages = urlRows([
   {
     key: 'discussions',
-    main: 'https://github.com/orgs/{org}/discussions/categories/{category}{/tail*}',
+    main: '{scheme}://github.com/orgs/{org}/discussions/categories/{category}{/tail*}',
   },
-  { key: 'discussions', main: 'https://github.com/orgs/{org}/discussions{/tail*}' },
-  { key: 'user', main: 'https://github.com/orgs/{owner}{/tail*}' },
-  { key: 'user', main: 'https://github.com/{owner}' },
-  { key: 'user', main: 'https://github.com/{owner}.atom' },
-  { key: 'user', main: 'https://github.com/{owner}.gpg' },
-  { key: 'user', main: 'https://github.com/{owner}.keys' },
-  { key: 'user', main: 'https://github.com/{owner}.png' },
-  { key: 'repo-wiki', main: 'https://github.com/{owner}/{repo}/wiki{/tail*}' },
+  { key: 'discussions', main: '{scheme}://github.com/orgs/{org}/discussions{/tail*}' },
+  { key: 'user', main: '{scheme}://github.com/orgs/{owner}{/tail*}' },
+  { key: 'user', main: '{scheme}://github.com/{owner}' },
+  { key: 'user', main: '{scheme}://github.com/{owner}.atom' },
+  { key: 'user', main: '{scheme}://github.com/{owner}.gpg' },
+  { key: 'user', main: '{scheme}://github.com/{owner}.keys' },
+  { key: 'user', main: '{scheme}://github.com/{owner}.png' },
+  { key: 'repo-wiki', main: '{scheme}://github.com/{owner}/{repo}/wiki{/tail*}' },
   {
     key: 'repo-discussions',
-    main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}{/tail*}',
+    main: '{scheme}://github.com/{owner}/{repo}/discussions/categories/{category}{/tail*}',
   },
-  { key: 'repo-discussions', main: 'https://github.com/{owner}/{repo}/discussions{/tail*}' },
+  { key: 'repo-discussions', main: '{scheme}://github.com/{owner}/{repo}/discussions{/tail*}' },
   {
     key: 'repo',
-    main: 'https://github.com/{owner}/{repo}/tree/{branch}',
-    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}'],
+    main: '{scheme}://github.com/{owner}/{repo}/tree/{branch}',
+    aliases: ['{scheme}://github.com/{owner}/{repo}/commits/{branch}'],
   },
   {
     key: 'repo',
-    main: 'https://github.com/{owner}/{repo}/blob/{branch}{/path*}',
-    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}{/path*}'],
+    main: '{scheme}://github.com/{owner}/{repo}/blob/{branch}{/path*}',
+    aliases: ['{scheme}://github.com/{owner}/{repo}/commits/{branch}{/path*}'],
   },
-  { key: 'repo', main: 'https://github.com/{owner}/{repo}{/tail*}' },
+  { key: 'repo', main: '{scheme}://github.com/{owner}/{repo}{/tail*}' },
 ])
 
 export const github = definePageUrls(pages, {

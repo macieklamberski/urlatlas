@@ -20,26 +20,26 @@ export const videoIdRegex = /^[^_&]+$/
 const pages = urlRows([
   {
     key: 'trending',
-    main: 'https://www.dailymotion.com',
-    aliases: ['https://www.dailymotion.com/trending'],
+    main: '{scheme}://www.dailymotion.com',
+    aliases: ['{scheme}://www.dailymotion.com/trending'],
   },
   {
     key: 'playlist',
-    main: 'https://www.dailymotion.com/playlist/{id}{/tail*}',
+    main: '{scheme}://www.dailymotion.com/playlist/{id}{/tail*}',
     checks: { id: wordOrHyphenRegex },
   },
   {
     key: 'video',
-    main: 'https://www.dailymotion.com/video/{id}_{slug}',
+    main: '{scheme}://www.dailymotion.com/video/{id}_{slug}',
     checks: { id: videoIdRegex },
   },
-  { key: 'video', main: 'https://www.dailymotion.com/video/{id}', checks: { id: videoIdRegex } },
-  { key: 'search', main: 'https://www.dailymotion.com/search/{query}{/tail*}' },
-  { key: 'channel', main: 'https://www.dailymotion.com/channel/{channel}{/tail*}' },
+  { key: 'video', main: '{scheme}://www.dailymotion.com/video/{id}', checks: { id: videoIdRegex } },
+  { key: 'search', main: '{scheme}://www.dailymotion.com/search/{query}{/tail*}' },
+  { key: 'channel', main: '{scheme}://www.dailymotion.com/channel/{channel}{/tail*}' },
   {
     key: 'user',
-    main: 'https://www.dailymotion.com/{username}',
-    aliases: ['https://www.dailymotion.com/user/{username}'],
+    main: '{scheme}://www.dailymotion.com/{username}',
+    aliases: ['{scheme}://www.dailymotion.com/user/{username}'],
   },
 ])
 

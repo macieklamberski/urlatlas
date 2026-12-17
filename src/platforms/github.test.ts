@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { github } from './github.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -51,11 +51,11 @@ const feedRefusedValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://github.com/alice.atom', 'https://github.com/alice.atom'],
+  ['http://github.com/alice.atom', 'http://github.com/alice.atom'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.github.com/alice.atom', 'https://github.com/alice.atom'],
+  ['http://www.github.com/alice.atom', 'http://github.com/alice.atom'],
   ['https://www.github.com/acme/app/wiki.atom', 'https://github.com/acme/app/wiki.atom'],
   [
     'https://www.github.com/acme/app/commits/main/LICENSE.atom',
@@ -402,7 +402,7 @@ describe('github', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(github.pages, [value, key, params], false)
+      expectSchemeRead(github.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -419,7 +419,7 @@ describe('github', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(github.pages, [value, key, params], true)
+        expectSchemeRead(github.pages, [value, key, params], true)
       })
     })
   })

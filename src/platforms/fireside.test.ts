@@ -70,7 +70,7 @@ const refusedPageValues: Array<string> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alicecast.fireside.fm/rss', 'https://feeds.fireside.fm/alicecast/rss'],
-  ['http://alicecast.fireside.fm/rss', 'https://feeds.fireside.fm/alicecast/rss'],
+  ['http://alicecast.fireside.fm/rss', 'http://feeds.fireside.fm/alicecast/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -188,10 +188,10 @@ describe('fireside', () => {
       expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should keep the RSS feed over https for an http show page', () => {
+    it('should build the RSS feed over http for an http show page', () => {
       const value = 'http://alicecast.fireside.fm/'
       const params = { slug: 'alicecast' }
-      const expected = 'https://feeds.fireside.fm/alicecast/rss'
+      const expected = 'http://feeds.fireside.fm/alicecast/rss'
       const pageFeeds = fireside.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'rss' })).toBe(expected)
@@ -288,9 +288,9 @@ describe('fireside', () => {
       expectMainFeedUrl(fireside, [value, expected], false)
     })
 
-    it('should write an http feed on the feed host over https', () => {
+    it('should keep the scheme of an http feed on the feed host', () => {
       const value = 'http://feeds.fireside.fm/alicecast/rss'
-      const expected = 'https://feeds.fireside.fm/alicecast/rss'
+      const expected = 'http://feeds.fireside.fm/alicecast/rss'
 
       expect(getMainFeedUrl(value, [fireside])).toBe(expected)
     })

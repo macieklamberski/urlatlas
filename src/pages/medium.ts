@@ -8,20 +8,20 @@ export const hosts = { exact: ['medium.com', 'www.medium.com'], tenant: ['medium
 // subdomain to one tag. The route words take any letter case: `/Tag/javascript` serves the tag
 // page, whose canonical URL is `/tag/javascript`.
 const pages = urlRows([
-  { key: 'user', main: 'https://medium.com/@{username}{/tail*}' },
-  { key: 'tag', main: 'https://medium.com/tag/{tag}{/tail*}' },
+  { key: 'user', main: '{scheme}://medium.com/@{username}{/tail*}' },
+  { key: 'tag', main: '{scheme}://medium.com/tag/{tag}{/tail*}' },
   // `/p/{id}` is a post's short link and `/m/` holds Medium's own routes, as `/m/signin`, so
   // neither names a publication.
-  { key: 'post', main: 'https://medium.com/p/{id}{/tail*}' },
-  { key: 'app', main: 'https://medium.com/m{/tail*}' },
+  { key: 'post', main: '{scheme}://medium.com/p/{id}{/tail*}' },
+  { key: 'app', main: '{scheme}://medium.com/m{/tail*}' },
   {
     key: 'publication',
-    main: 'https://medium.com/{publication}/tagged/{tag}{/tail*}',
+    main: '{scheme}://medium.com/{publication}/tagged/{tag}{/tail*}',
     checks: { publication: noLeadingAtRegex },
   },
   {
     key: 'publication',
-    main: 'https://medium.com/{publication}{/tail*}',
+    main: '{scheme}://medium.com/{publication}{/tail*}',
     checks: { publication: noLeadingAtRegex },
   },
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/tagged/{tag}{/tail*}' },

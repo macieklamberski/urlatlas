@@ -5,10 +5,10 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'videos',
-    main: 'https://odysee.com/$/rss/@{name}:{claimId}',
+    main: '{scheme}://odysee.com/$/rss/@{name}:{claimId}',
     aliases: [
       // The same feed with the claim ID as its own path segment.
-      'https://odysee.com/$/rss/@{name}/{claimId}',
+      '{scheme}://odysee.com/$/rss/@{name}/{claimId}',
     ],
   },
 ])

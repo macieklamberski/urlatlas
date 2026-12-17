@@ -5,7 +5,7 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'podcast',
-    main: 'https://feeds.castos.com/{feedId}',
+    main: '{scheme}://feeds.castos.com/{feedId}',
     aliases: [
       // The show site redirects /feed to its feeds.castos.com URL.
       '{scheme}://{host}/feed',

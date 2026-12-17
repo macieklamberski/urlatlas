@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { neocities } from './neocities.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,12 +14,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
+  ['http://neocities.org/site/alice.rss', 'http://neocities.org/site/alice.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
-  ['http://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
+  ['http://www.neocities.org/site/alice.rss', 'http://neocities.org/site/alice.rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -136,7 +136,7 @@ describe('neocities', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(neocities.pages, [value, key, params], false)
+      expectSchemeRead(neocities.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -153,7 +153,7 @@ describe('neocities', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(neocities.pages, [value, key, params], true)
+        expectSchemeRead(neocities.pages, [value, key, params], true)
       })
     })
   })

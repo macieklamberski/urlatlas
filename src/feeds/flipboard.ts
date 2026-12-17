@@ -6,15 +6,15 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'profile',
-    main: 'https://flipboard.com/@{username}.rss',
+    main: '{scheme}://flipboard.com/@{username}.rss',
     aliases: [
-      'https://flipboard.com/@{username}/followers.rss',
-      'https://flipboard.com/@{username}/following.rss',
-      'https://flipboard.com/@{username}/magazines.rss',
+      '{scheme}://flipboard.com/@{username}/followers.rss',
+      '{scheme}://flipboard.com/@{username}/following.rss',
+      '{scheme}://flipboard.com/@{username}/magazines.rss',
     ],
   },
-  { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}.rss' },
-  { key: 'topic', main: 'https://flipboard.com/topic/{topic}.rss' },
+  { key: 'magazine', main: '{scheme}://flipboard.com/@{username}/{magazine}.rss' },
+  { key: 'topic', main: '{scheme}://flipboard.com/topic/{topic}.rss' },
 ])
 
 export const flipboard = defineFeedUrls('flipboard', feeds)

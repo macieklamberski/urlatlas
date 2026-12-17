@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { royalroad } from './royalroad.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -22,7 +22,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.royalroad.com/fiction/syndication/12345',
     'https://www.royalroad.com/syndication/12345',
   ],
-  ['http://www.royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
+  ['http://www.royalroad.com/syndication/12345', 'http://www.royalroad.com/syndication/12345'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -33,7 +33,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
   [
     'http://royalroad.com/syndication/12345?count=1',
-    'https://www.royalroad.com/syndication/12345?count=1',
+    'http://www.royalroad.com/syndication/12345?count=1',
   ],
 ]
 
@@ -208,7 +208,7 @@ describe('royalroad', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(royalroad.pages, [value, key, params], false)
+      expectSchemeRead(royalroad.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -225,7 +225,7 @@ describe('royalroad', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(royalroad.pages, [value, key, params], true)
+        expectSchemeRead(royalroad.pages, [value, key, params], true)
       })
     })
   })

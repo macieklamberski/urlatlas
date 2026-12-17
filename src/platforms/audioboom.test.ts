@@ -16,12 +16,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://audioboom.com/channels/5016155.rss', 'https://audioboom.com/channels/5016155.rss'],
+  ['http://audioboom.com/channels/5016155.rss', 'http://audioboom.com/channels/5016155.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.audioboom.com/channels/5050302.rss', 'https://audioboom.com/channels/5050302.rss'],
-  ['http://www.audioboom.com/playlists/12345.rss', 'https://audioboom.com/playlists/12345.rss'],
+  ['http://www.audioboom.com/playlists/12345.rss', 'http://audioboom.com/playlists/12345.rss'],
 ]
 
 const pageCases: Array<PageCase> = [

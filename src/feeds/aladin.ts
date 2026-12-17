@@ -6,9 +6,9 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'category',
-    main: 'https://blog.aladin.co.kr/{username}/category/{categoryId}/rss',
+    main: '{scheme}://blog.aladin.co.kr/{username}/category/{categoryId}/rss',
   },
-  { key: 'posts', main: 'https://blog.aladin.co.kr/{username}/rss' },
+  { key: 'posts', main: '{scheme}://blog.aladin.co.kr/{username}/rss' },
 ])
 
 export const aladin = defineFeedUrls('aladin', feeds, {

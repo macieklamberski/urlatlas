@@ -8,17 +8,17 @@ export const hosts = { exact: ['ch.nicovideo.jp'] }
 const pages = urlRows([
   {
     key: 'live',
-    main: 'https://ch.nicovideo.jp/{channel}/live{/tail*}',
+    main: '{scheme}://ch.nicovideo.jp/{channel}/live{/tail*}',
     checks: { channel: wordOrHyphenRegex },
   },
   {
     key: 'blomaga',
-    main: 'https://ch.nicovideo.jp/{channel}/blomaga{/tail*}',
+    main: '{scheme}://ch.nicovideo.jp/{channel}/blomaga{/tail*}',
     checks: { channel: wordOrHyphenRegex },
   },
   {
     key: 'channel',
-    main: 'https://ch.nicovideo.jp/{channel}{/tail*}',
+    main: '{scheme}://ch.nicovideo.jp/{channel}{/tail*}',
     checks: { channel: wordOrHyphenRegex },
   },
 ])

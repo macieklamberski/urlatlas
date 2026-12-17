@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { megaphone } from './megaphone.js'
 
 const feedClaimValues: Array<string> = [
@@ -136,7 +136,7 @@ describe('megaphone', () => {
   describe('getMainFeedUrl', () => {
     it('should write a show feed over http as its main URL', () => {
       const value = 'http://feeds.megaphone.fm/ABC1234567890'
-      const expected = 'https://feeds.megaphone.fm/ABC1234567890'
+      const expected = 'http://feeds.megaphone.fm/ABC1234567890'
 
       expect(getMainFeedUrl(value, [megaphone])).toBe(expected)
     })
@@ -176,7 +176,7 @@ describe('megaphone', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(megaphone.pages, [value, key, params], false)
+      expectSchemeRead(megaphone.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -185,7 +185,7 @@ describe('megaphone', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(megaphone.pages, [value, key, params], true)
+        expectSchemeRead(megaphone.pages, [value, key, params], true)
       })
     })
   })

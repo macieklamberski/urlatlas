@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { rakutenBlog } from './rakutenBlog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,10 +17,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://api.plaza.rakuten.ne.jp/alicestaff/',
     'https://api.plaza.rakuten.ne.jp/alicestaff/rss/',
   ],
-  ['http://api.plaza.rakuten.ne.jp/alicestaff/', 'https://api.plaza.rakuten.ne.jp/alicestaff/rss/'],
+  ['http://api.plaza.rakuten.ne.jp/alicestaff/', 'http://api.plaza.rakuten.ne.jp/alicestaff/rss/'],
   [
     'http://api.plaza.rakuten.ne.jp/alicestaff/rss/',
-    'https://api.plaza.rakuten.ne.jp/alicestaff/rss/',
+    'http://api.plaza.rakuten.ne.jp/alicestaff/rss/',
   ],
 ]
 
@@ -184,7 +184,7 @@ describe('rakutenBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(rakutenBlog.pages, [value, key, params], false)
+      expectSchemeRead(rakutenBlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

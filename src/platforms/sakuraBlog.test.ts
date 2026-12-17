@@ -174,11 +174,11 @@ describe('sakuraBlog', () => {
       expect(spellings).toEqual(expected)
     })
 
-    it('should build rss.xml over https for a page opened over http', () => {
+    it('should build rss.xml over http for a page opened over http', () => {
       const value = 'http://alice.sblo.jp/'
       const params = {}
       const expected: FeedEntry = {
-        uri: 'https://alice.sblo.jp/rss.xml',
+        uri: 'http://alice.sblo.jp/rss.xml',
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead, expectSchemeRead } from './cases.js'
 import { goope } from './goope.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -29,7 +29,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://r.goope.jp/example/feed.rss', 'https://r.goope.jp/example/feed.rss'],
+  ['http://r.goope.jp/example/feed.rss', 'http://r.goope.jp/example/feed.rss'],
   ['https://r.goope.jp/example/t_123456/feed.rss', 'https://r.goope.jp/example/feed.rss'],
   [
     'https://r.goope.jp/example/t_123456/shokokai/member/feed.rss',
@@ -261,10 +261,10 @@ describe('goope', () => {
   })
 
   describe('forSite', () => {
-    it('should build the news feed of a free site over https for a page over http', () => {
+    it('should build the news feed of a free site over http for a page over http', () => {
       const value = 'http://r.goope.jp/example/'
       const params = { site: 'example' }
-      const expected = 'https://r.goope.jp/example/feed.rss'
+      const expected = 'http://r.goope.jp/example/feed.rss'
       const pageFeeds = goope.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', { values: params, format: 'rdf' })).toBe(expected)
@@ -317,7 +317,7 @@ describe('goope', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(goope.pages, [value, key, params], false)
+      expectSchemeRead(goope.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -337,7 +337,7 @@ describe('goope', () => {
 
       expect(page?.key).toBe('members')
       expect(page?.isLenientMatch).toBe(true)
-      expect(page?.values).toEqual({ site: 'example' })
+      expect(page?.values).toEqual({ site: 'example', scheme: 'https' })
     })
   })
 })

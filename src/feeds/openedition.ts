@@ -9,42 +9,42 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'entity',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&identity={entity}',
+    main: '{scheme}://journals.openedition.org/{journal}/backend?format=rssdocuments&identity={entity}',
     aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&identity={entity}',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&identity={entity}',
+      '{scheme}://journals.openedition.org/{journal}/backend.html?format=rssdocuments&identity={entity}',
+      '{scheme}://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&identity={entity}',
     ],
   },
   {
     key: 'index-entry',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&idcontainer={entry}',
+    main: '{scheme}://journals.openedition.org/{journal}/backend?format=rssdocuments&idcontainer={entry}',
     aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&idcontainer={entry}',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&idcontainer={entry}',
+      '{scheme}://journals.openedition.org/{journal}/backend.html?format=rssdocuments&idcontainer={entry}',
+      '{scheme}://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&idcontainer={entry}',
     ],
   },
   {
     key: 'documents',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments',
+    main: '{scheme}://journals.openedition.org/{journal}/backend?format=rssdocuments',
     aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments',
+      '{scheme}://journals.openedition.org/{journal}/backend.html?format=rssdocuments',
+      '{scheme}://journals.openedition.org/{journal}/?page=backend&format=rssdocuments',
     ],
   },
   {
     key: 'issues',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssnumeros',
+    main: '{scheme}://journals.openedition.org/{journal}/backend?format=rssnumeros',
     aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssnumeros',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssnumeros',
+      '{scheme}://journals.openedition.org/{journal}/backend.html?format=rssnumeros',
+      '{scheme}://journals.openedition.org/{journal}/?page=backend&format=rssnumeros',
     ],
   },
   {
     key: 'reviews',
-    main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments&type=review',
+    main: '{scheme}://journals.openedition.org/{journal}/backend?format=rssdocuments&type=review',
     aliases: [
-      'https://journals.openedition.org/{journal}/backend.html?format=rssdocuments&type=review',
-      'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&type=review',
+      '{scheme}://journals.openedition.org/{journal}/backend.html?format=rssdocuments&type=review',
+      '{scheme}://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&type=review',
     ],
   },
 ])

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { substack } from './substack.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -45,11 +45,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://alice.substack.com/feed/podcast/12345.rss',
-    'https://api.substack.com/feed/podcast/12345.rss',
+    'http://api.substack.com/feed/podcast/12345.rss',
   ],
   [
     'http://api.substack.com/feed/podcast/12345.rss',
-    'https://api.substack.com/feed/podcast/12345.rss',
+    'http://api.substack.com/feed/podcast/12345.rss',
   ],
   [
     'https://alice.substack.com/feed/podcast/12345/s/678.rss',
@@ -305,12 +305,12 @@ describe('substack', () => {
       expect(substack.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
 
-    it('should build the newsletter feed of a publication over https for an http page', () => {
+    it('should build the newsletter feed of a publication over http for an http page', () => {
       const value = {
         scheme: 'http',
         username: 'alice',
       }
-      const expected = 'https://alice.substack.com/feed'
+      const expected = 'http://alice.substack.com/feed'
 
       expect(substack.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
@@ -635,7 +635,7 @@ describe('substack', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(substack.pages, [value, key, params], false)
+      expectSchemeRead(substack.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

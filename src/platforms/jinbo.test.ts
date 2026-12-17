@@ -150,14 +150,14 @@ const blogFeedCases: Array<[JinboKey, FeedFormat, string]> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://blog.jinbo.net/bobworld/rss', 'https://blog.jinbo.net/bobworld/rss'],
+  ['http://blog.jinbo.net/bobworld/rss', 'http://blog.jinbo.net/bobworld/rss'],
   [
     'http://blog.jinbo.net/alice/atom/response/1234',
-    'https://blog.jinbo.net/alice/atom/response/1234',
+    'http://blog.jinbo.net/alice/atom/response/1234',
   ],
-  ['http://blog.jinbo.net/alice/rss/comment', 'https://blog.jinbo.net/alice/rss/comment'],
-  ['http://blog.jinbo.net/alice/rss/line', 'https://blog.jinbo.net/alice/rss/line'],
-  ['http://blog.jinbo.net/alice/atom/line', 'https://blog.jinbo.net/alice/atom/line'],
+  ['http://blog.jinbo.net/alice/rss/comment', 'http://blog.jinbo.net/alice/rss/comment'],
+  ['http://blog.jinbo.net/alice/rss/line', 'http://blog.jinbo.net/alice/rss/line'],
+  ['http://blog.jinbo.net/alice/atom/line', 'http://blog.jinbo.net/alice/atom/line'],
 ]
 
 const feedLeftAloneUrls = ['http://blog.jinbo.net/bobworld/atom/']

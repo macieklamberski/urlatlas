@@ -4,11 +4,11 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'podcast',
-    main: 'https://feed.firstory.me/rss/user/{cuid}',
+    main: '{scheme}://feed.firstory.me/rss/user/{cuid}',
     aliases: [
       // Served spellings, which redirect to the one above. Claimed, never built.
-      'https://open.firstory.me/rss/user/{cuid}',
-      'https://open.firstory.fm/rss/user/{cuid}',
+      '{scheme}://open.firstory.me/rss/user/{cuid}',
+      '{scheme}://open.firstory.fm/rss/user/{cuid}',
     ],
   },
 ])

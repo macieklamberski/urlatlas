@@ -8,26 +8,26 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'hot',
-    main: 'https://b.hatena.ne.jp/hotentry.rss',
-    aliases: ['https://b.hatena.ne.jp/hotentry/all.rss'],
+    main: '{scheme}://b.hatena.ne.jp/hotentry.rss',
+    aliases: ['{scheme}://b.hatena.ne.jp/hotentry/all.rss'],
   },
-  { key: 'hot-category', main: 'https://b.hatena.ne.jp/hotentry/{category}.rss' },
+  { key: 'hot-category', main: '{scheme}://b.hatena.ne.jp/hotentry/{category}.rss' },
   {
     key: 'new',
-    main: 'https://b.hatena.ne.jp/entrylist.rss',
-    aliases: ['https://b.hatena.ne.jp/entrylist/all.rss'],
+    main: '{scheme}://b.hatena.ne.jp/entrylist.rss',
+    aliases: ['{scheme}://b.hatena.ne.jp/entrylist/all.rss'],
   },
-  { key: 'new-category', main: 'https://b.hatena.ne.jp/entrylist/{category}.rss' },
+  { key: 'new-category', main: '{scheme}://b.hatena.ne.jp/entrylist/{category}.rss' },
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
-    main: 'https://b.hatena.ne.jp/q/{query}?mode=rss{&target,sort,users,date_range,safe}',
+    main: '{scheme}://b.hatena.ne.jp/q/{query}?mode=rss{&target,sort,users,date_range,safe}',
   },
-  { key: 'user-tag', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}' },
-  { key: 'bookmarks', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss' },
+  { key: 'user-tag', main: '{scheme}://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}' },
+  { key: 'bookmarks', main: '{scheme}://b.hatena.ne.jp/{username}/bookmark.rss' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'site', main: 'https://b.hatena.ne.jp/site{/site*}?mode=rss&sort={sort}' },
-  { key: 'site', main: 'https://b.hatena.ne.jp/site{/site*}?mode=rss' },
+  { key: 'site', main: '{scheme}://b.hatena.ne.jp/site{/site*}?mode=rss&sort={sort}' },
+  { key: 'site', main: '{scheme}://b.hatena.ne.jp/site{/site*}?mode=rss' },
 ])
 
 export const hatenaBookmark = defineFeedUrls('hatena-bookmark', feeds, {

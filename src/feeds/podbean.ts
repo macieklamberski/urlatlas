@@ -5,13 +5,13 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'podcast',
-    main: 'https://feed.podbean.com/{show}/feed.xml',
+    main: '{scheme}://feed.podbean.com/{show}/feed.xml',
     aliases: [
       // The feed host's S3 bucket serves the same feed. S3 is shared, so the bucket segment is
       // literal.
-      'https://s3.amazonaws.com/feed.podbean.com/{show}/feed.xml',
+      '{scheme}://s3.amazonaws.com/feed.podbean.com/{show}/feed.xml',
       // A second feed host, which redirects to the feed host under the same show.
-      'https://feedsrc.podbean.com/{show}/feed.xml',
+      '{scheme}://feedsrc.podbean.com/{show}/feed.xml',
       // The show's old feed path redirects to the feed host under the same show, 3 of 3 shows
       // probed. The host spelling builds the feed from a show page.
       '{scheme}://{show}.podbean.com/feed.xml',
@@ -25,7 +25,7 @@ const feeds = feedRows([
   },
   // The show's feed cut to its latest episode. No other count is served: `last2` and `last5`
   // redirect away.
-  { key: 'latest', main: 'https://feed.podbean.com/{show}/last1/feed.xml' },
+  { key: 'latest', main: '{scheme}://feed.podbean.com/{show}/last1/feed.xml' },
 ])
 
 export const podbean = defineFeedUrls('podbean', feeds, { hosts })

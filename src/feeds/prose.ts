@@ -5,8 +5,8 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'discovery',
-    main: 'https://prose.sh/rss',
-    aliases: ['https://prose.sh/rss.atom'],
+    main: '{scheme}://prose.sh/rss',
+    aliases: ['{scheme}://prose.sh/rss.atom'],
   },
   {
     key: 'tag',

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { deviantart } from './deviantart.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -87,7 +87,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://backend.deviantart.com/rss.xml?q=special:dd',
-    'https://backend.deviantart.com/rss.xml?q=special:dd',
+    'http://backend.deviantart.com/rss.xml?q=special:dd',
   ],
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:green',
@@ -414,7 +414,7 @@ describe('deviantart', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(deviantart.pages, [value, key, params], false)
+      expectSchemeRead(deviantart.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -423,7 +423,7 @@ describe('deviantart', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(deviantart.pages, [value, key, params], true)
+        expectSchemeRead(deviantart.pages, [value, key, params], true)
       })
     })
   })

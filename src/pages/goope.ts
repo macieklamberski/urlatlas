@@ -11,18 +11,18 @@ export const checks = { templateId: digitsRegex }
 // another template, and a chamber of commerce site keeps its pages under /shokokai.
 const pages = urlRows([
   // Every theme prints the site's QR code from r.goope.jp unless the owner hides it.
-  { key: 'qr', main: 'https://r.goope.jp/qr{/tail*}' },
+  { key: 'qr', main: '{scheme}://r.goope.jp/qr{/tail*}' },
   {
     key: 'members',
-    main: 'https://r.goope.jp/{site}/shokokai/member{/tail*}',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/member{/tail*}'],
+    main: '{scheme}://r.goope.jp/{site}/shokokai/member{/tail*}',
+    aliases: ['{scheme}://r.goope.jp/{site}/t_{templateId}/shokokai/member{/tail*}'],
   },
   {
     key: 'association',
-    main: 'https://r.goope.jp/{site}/shokokai{/tail*}',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai{/tail*}'],
+    main: '{scheme}://r.goope.jp/{site}/shokokai{/tail*}',
+    aliases: ['{scheme}://r.goope.jp/{site}/t_{templateId}/shokokai{/tail*}'],
   },
-  { key: 'site', main: 'https://r.goope.jp/{site}{/tail*}' },
+  { key: 'site', main: '{scheme}://r.goope.jp/{site}{/tail*}' },
   { key: 'platform', main: '{scheme}://goope.jp{/tail*}' },
   // A favicon uploaded to a site loads from cdn.goope.jp.
   { key: 'asset', main: '{scheme}://cdn.goope.jp{/tail*}' },

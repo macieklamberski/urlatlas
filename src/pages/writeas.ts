@@ -8,8 +8,8 @@ export const hosts = { exact: ['write.as', 'www.write.as'] }
 export const checks = { username: dotlessRegex }
 
 const pages = urlRows([
-  { key: 'tag', main: 'https://write.as/{username}/tag:{tag}{/tail*}' },
-  { key: 'blog', main: 'https://write.as/{username}{/tail*}' },
+  { key: 'tag', main: '{scheme}://write.as/{username}/tag:{tag}{/tail*}' },
+  { key: 'blog', main: '{scheme}://write.as/{username}{/tail*}' },
 ])
 
 export const writeas = definePageUrls(pages, { checks, lenient: { textCase: true } })

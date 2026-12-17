@@ -10,38 +10,38 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'blog',
-    main: 'https://{site}.wildapricot.org/page-{page}/BlogPost/{id}/RSS',
+    main: '{scheme}://{site}.wildapricot.org/page-{page}/BlogPost/{id}/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/page-{page}/BlogPost/{id}/RSS'],
   },
   {
     key: 'events',
-    main: 'https://{site}.wildapricot.org/page-{page}/EventModule/{id}/RSS',
+    main: '{scheme}://{site}.wildapricot.org/page-{page}/EventModule/{id}/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/page-{page}/EventModule/{id}/RSS'],
   },
   {
     key: 'page',
-    main: 'https://{site}.wildapricot.org/page-{page}/RSS',
+    main: '{scheme}://{site}.wildapricot.org/page-{page}/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/page-{page}/RSS'],
   },
   {
     key: 'page',
-    main: 'https://{site}.wildapricot.org/widget/RSS',
+    main: '{scheme}://{site}.wildapricot.org/widget/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/widget/RSS'],
   },
   // A page's other spellings name no page id, so each is a row of its own.
   {
     key: 'page',
-    main: 'https://{site}.wildapricot.org/{name}/RSS',
+    main: '{scheme}://{site}.wildapricot.org/{name}/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/{name}/RSS'],
   },
   {
     key: 'page',
-    main: 'https://{site}.wildapricot.org/widget/{name}/RSS',
+    main: '{scheme}://{site}.wildapricot.org/widget/{name}/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/widget/{name}/RSS'],
   },
   {
     key: 'page',
-    main: 'https://{site}.wildapricot.org/RSS',
+    main: '{scheme}://{site}.wildapricot.org/RSS',
     aliases: ['{scheme}://{site}.wildapricot.org/RSS'],
   },
   { key: 'blog', main: '{scheme}://{host}/page-{page}/BlogPost/{id}/RSS' },

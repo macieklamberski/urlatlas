@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { zenn } from './zenn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -21,10 +21,10 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://zenn.dev/feed', 'https://zenn.dev/feed'],
-  ['http://zenn.dev/alice/feed?all=1', 'https://zenn.dev/alice/feed?all=1'],
-  ['http://zenn.dev/topics/react/feed', 'https://zenn.dev/topics/react/feed'],
-  ['http://zenn.dev/p/team_zenn/feed', 'https://zenn.dev/p/team_zenn/feed'],
+  ['http://zenn.dev/feed', 'http://zenn.dev/feed'],
+  ['http://zenn.dev/alice/feed?all=1', 'http://zenn.dev/alice/feed?all=1'],
+  ['http://zenn.dev/topics/react/feed', 'http://zenn.dev/topics/react/feed'],
+  ['http://zenn.dev/p/team_zenn/feed', 'http://zenn.dev/p/team_zenn/feed'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -241,7 +241,7 @@ describe('zenn', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(zenn.pages, [value, key, params], false)
+      expectSchemeRead(zenn.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -250,7 +250,7 @@ describe('zenn', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(zenn.pages, [value, key, params], true)
+        expectSchemeRead(zenn.pages, [value, key, params], true)
       })
     })
   })

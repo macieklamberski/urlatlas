@@ -3,7 +3,7 @@ import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atwiki } from './atwiki.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://w.atwiki.jp/example/rss10.xml', { key: 'atwiki:updated-pages', format: 'rdf' }],
@@ -15,9 +15,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://w.atwiki.jp/example/rss', 'https://w.atwiki.jp/example/rss10.xml'],
-  ['http://w.atwiki.jp/example/rss', 'https://w.atwiki.jp/example/rss10.xml'],
-  ['http://w.atwiki.jp/example/rss10.xml', 'https://w.atwiki.jp/example/rss10.xml'],
-  ['http://w.atwiki.jp/example/feed.atom', 'https://w.atwiki.jp/example/feed.atom'],
+  ['http://w.atwiki.jp/example/rss', 'http://w.atwiki.jp/example/rss10.xml'],
+  ['http://w.atwiki.jp/example/rss10.xml', 'http://w.atwiki.jp/example/rss10.xml'],
+  ['http://w.atwiki.jp/example/feed.atom', 'http://w.atwiki.jp/example/feed.atom'],
 ]
 
 const feedMainUrls = [
@@ -176,7 +176,7 @@ describe('atwiki', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(atwiki.pages, [value, key, params], false)
+      expectSchemeRead(atwiki.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

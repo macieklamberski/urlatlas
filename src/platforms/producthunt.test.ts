@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { producthunt } from './producthunt.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,15 +27,15 @@ const feedPageValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.producthunt.com/feed', 'https://www.producthunt.com/feed'],
+  ['http://www.producthunt.com/feed', 'http://www.producthunt.com/feed'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://producthunt.com/feed', 'https://www.producthunt.com/feed'],
-  ['http://producthunt.com/feed', 'https://www.producthunt.com/feed'],
+  ['http://producthunt.com/feed', 'http://www.producthunt.com/feed'],
   [
     'http://producthunt.com/feed?category=example',
-    'https://www.producthunt.com/feed?category=example',
+    'http://www.producthunt.com/feed?category=example',
   ],
 ]
 
@@ -188,7 +188,7 @@ describe('producthunt', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(producthunt.pages, [value, key, params], false)
+      expectSchemeRead(producthunt.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -205,7 +205,7 @@ describe('producthunt', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(producthunt.pages, [value, key, params], true)
+        expectSchemeRead(producthunt.pages, [value, key, params], true)
       })
     })
   })

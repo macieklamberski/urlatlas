@@ -4,13 +4,13 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'podcast',
-    main: 'https://promodj.com/{username}/podcast.xml',
-    aliases: ['https://promodj.com/{username}/podcast_alt.xml'],
+    main: '{scheme}://promodj.com/{username}/podcast.xml',
+    aliases: ['{scheme}://promodj.com/{username}/podcast_alt.xml'],
   },
-  { key: 'content', main: 'https://promodj.com/{username}/rss.xml' },
-  { key: 'blog', main: 'https://promodj.com/{username}/blog.xml' },
-  { key: 'favorites', main: 'https://promodj.com/{username}/bookmarks.xml' },
-  { key: 'events', main: 'https://promodj.com/{username}/avisha.xml' },
+  { key: 'content', main: '{scheme}://promodj.com/{username}/rss.xml' },
+  { key: 'blog', main: '{scheme}://promodj.com/{username}/blog.xml' },
+  { key: 'favorites', main: '{scheme}://promodj.com/{username}/bookmarks.xml' },
+  { key: 'events', main: '{scheme}://promodj.com/{username}/avisha.xml' },
 ])
 
 export const promodj = defineFeedUrls('promodj', feeds)

@@ -20,7 +20,7 @@ export const newsletterChecks = { host: isPublicationHost }
 const pages = urlRows([
   {
     key: 'profile',
-    main: 'https://substack.com/@{username}{/tail*}',
+    main: '{scheme}://substack.com/@{username}{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
   { key: 'section', main: '{scheme}://{host}/s/{slug}{/tail*}', checks: newsletterChecks },

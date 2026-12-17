@@ -66,10 +66,10 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
-  ['http://www.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
+  ['http://www.reddit.com/r/examplesub.rss', 'http://www.reddit.com/r/examplesub/.rss'],
   ['https://old.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['https://new.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
-  ['http://old.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
+  ['http://old.reddit.com/r/examplesub.rss', 'http://www.reddit.com/r/examplesub/.rss'],
   ['https://www.reddit.com/r/ExampleSub.rss', 'https://www.reddit.com/r/ExampleSub/.rss'],
   [
     'https://www.reddit.com/r/examplesub+othersub.rss',
@@ -85,24 +85,24 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   ['https://old.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['https://new.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
-  ['http://old.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
+  ['http://old.reddit.com/r/examplesub/.rss', 'http://www.reddit.com/r/examplesub/.rss'],
   ['https://www.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   [
     'https://old.reddit.com/r/examplesub/.rss?limit=5',
     'https://www.reddit.com/r/examplesub/.rss?limit=5',
   ],
   ['https://old.reddit.com/r/examplesub/.rss#top', 'https://www.reddit.com/r/examplesub/.rss#top'],
-  ['http://www.reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
+  ['http://www.reddit.com/r/examplesub/.rss', 'http://www.reddit.com/r/examplesub/.rss'],
   ['https://old.reddit.com/r/examplesub/top/.rss', 'https://www.reddit.com/r/examplesub/top/.rss'],
   ['https://new.reddit.com/r/examplesub/top/.rss', 'https://www.reddit.com/r/examplesub/top/.rss'],
   [
     'https://old.reddit.com/r/examplesub/top/.rss?_=1782881925',
     'https://www.reddit.com/r/examplesub/top/.rss?_=1782881925',
   ],
-  ['http://www.reddit.com/r/examplesub/top/.rss', 'https://www.reddit.com/r/examplesub/top/.rss'],
+  ['http://www.reddit.com/r/examplesub/top/.rss', 'http://www.reddit.com/r/examplesub/top/.rss'],
   [
     'http://www.reddit.com/r/examplesub/top/.rss?t=month',
-    'https://www.reddit.com/r/examplesub/top/.rss?t=month',
+    'http://www.reddit.com/r/examplesub/top/.rss?t=month',
   ],
   [
     'https://www.reddit.com/r/examplesub/top/.rss?t=month&limit=5',
@@ -118,7 +118,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.reddit.com/r/examplesub/comments/.rss',
-    'https://www.reddit.com/r/examplesub/comments/.rss',
+    'http://www.reddit.com/r/examplesub/comments/.rss',
   ],
   [
     'https://old.reddit.com/r/examplesub/comments/abc123/.rss',
@@ -126,7 +126,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.reddit.com/r/examplesub/comments/abc123/.rss',
-    'https://www.reddit.com/r/examplesub/comments/abc123/.rss',
+    'http://www.reddit.com/r/examplesub/comments/abc123/.rss',
   ],
   [
     'https://old.reddit.com/user/alice/comments/abc123/.rss',
@@ -145,7 +145,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.reddit.com/user/alice/m/examplemulti/.rss',
   ],
   ['https://old.reddit.com/user/alice/.rss', 'https://www.reddit.com/user/alice/.rss'],
-  ['http://www.reddit.com/user/alice/.rss', 'https://www.reddit.com/user/alice/.rss'],
+  ['http://www.reddit.com/user/alice/.rss', 'http://www.reddit.com/user/alice/.rss'],
   [
     'https://old.reddit.com/domain/example.com/.rss',
     'https://www.reddit.com/domain/example.com/.rss',
@@ -162,7 +162,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on',
-    'https://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on',
+    'http://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on',
   ],
   [
     'https://www.reddit.com/r/examplesub/search.rss?restrict_sr=on&q=rust',
@@ -170,10 +170,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.reddit.com/search.rss?q=typescript',
-    'https://www.reddit.com/search.rss?q=typescript',
+    'http://www.reddit.com/search.rss?q=typescript',
   ],
-  ['http://www.reddit.com/.rss', 'https://www.reddit.com/.rss'],
-  ['http://www.reddit.com/top/.rss?t=week', 'https://www.reddit.com/top/.rss?t=week'],
+  ['http://www.reddit.com/.rss', 'http://www.reddit.com/.rss'],
+  ['http://www.reddit.com/top/.rss?t=week', 'http://www.reddit.com/top/.rss?t=week'],
   [
     'https://www.reddit.com/top/.rss?t=week&limit=5',
     'https://www.reddit.com/top/.rss?t=week&limit=5',
@@ -183,7 +183,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['https://reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
-  ['http://reddit.com/r/examplesub/.rss', 'https://www.reddit.com/r/examplesub/.rss'],
+  ['http://reddit.com/r/examplesub/.rss', 'http://www.reddit.com/r/examplesub/.rss'],
   ['https://reddit.com/r/examplesub/top/.rss', 'https://www.reddit.com/r/examplesub/top/.rss'],
   [
     'https://reddit.com/r/examplesub/top/.rss?t=month',

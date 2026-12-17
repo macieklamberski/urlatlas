@@ -32,15 +32,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://web-cdn.bsky.app/profile/alice.bsky.social/rss',
-    'https://bsky.app/profile/alice.bsky.social/rss',
+    'http://bsky.app/profile/alice.bsky.social/rss',
   ],
   [
     'http://bsky.app/profile/alice.bsky.social/rss',
-    'https://bsky.app/profile/alice.bsky.social/rss',
+    'http://bsky.app/profile/alice.bsky.social/rss',
   ],
   [
     'http://main.bsky.dev/profile/alice.bsky.social/rss',
-    'https://main.bsky.dev/profile/alice.bsky.social/rss',
+    'http://main.bsky.dev/profile/alice.bsky.social/rss',
   ],
   [
     'https://web-cdn.bsky.app/profile/did:web:localhost%3A2583/rss',

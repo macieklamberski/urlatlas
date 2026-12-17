@@ -10,10 +10,10 @@ export const checks = { owner: ownerRegex }
 
 // An article sits under its author, a user or an organization, so any deeper page is the owner's.
 const pages = urlRows([
-  { key: 'home', main: 'https://dev.to' },
-  { key: 'latest', main: 'https://dev.to/latest' },
-  { key: 'tag', main: 'https://dev.to/t/{tag}{/tail*}' },
-  { key: 'profile', main: 'https://dev.to/{owner}{/tail*}' },
+  { key: 'home', main: '{scheme}://dev.to' },
+  { key: 'latest', main: '{scheme}://dev.to/latest' },
+  { key: 'tag', main: '{scheme}://dev.to/t/{tag}{/tail*}' },
+  { key: 'profile', main: '{scheme}://dev.to/{owner}{/tail*}' },
 ])
 
 export const devto = definePageUrls(pages, {

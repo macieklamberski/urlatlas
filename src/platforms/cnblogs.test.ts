@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { cnblogs } from './cnblogs.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -19,12 +19,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
+  ['http://www.cnblogs.com/example/rss', 'http://www.cnblogs.com/example/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
-  ['http://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
+  ['http://cnblogs.com/example/rss', 'http://www.cnblogs.com/example/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -214,7 +214,7 @@ describe('cnblogs', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(cnblogs.pages, [value, key, params], false)
+      expectSchemeRead(cnblogs.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -223,7 +223,7 @@ describe('cnblogs', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(cnblogs.pages, [value, key, params], true)
+        expectSchemeRead(cnblogs.pages, [value, key, params], true)
       })
     })
   })

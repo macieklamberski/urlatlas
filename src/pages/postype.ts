@@ -8,10 +8,10 @@ export const hosts = { exact: ['postype.com', 'www.postype.com'], tenant: ['post
 const pages = urlRows([
   {
     key: 'channel',
-    main: 'https://www.postype.com/@{channel}',
-    aliases: ['https://www.postype.com/@{channel}/rss'],
+    main: '{scheme}://www.postype.com/@{channel}',
+    aliases: ['{scheme}://www.postype.com/@{channel}/rss'],
   },
-  { key: 'post', main: 'https://www.postype.com/@{channel}{/tail*}' },
+  { key: 'post', main: '{scheme}://www.postype.com/@{channel}{/tail*}' },
   { key: 'subdomain', main: '{scheme}://{channel}.{domain}{/tail*}' },
 ])
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { writeas } from './writeas.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,7 +16,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
+  ['http://write.as/quietquill/feed/', 'http://write.as/quietquill/feed/'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -205,7 +205,7 @@ describe('writeas', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(writeas.pages, [value, key, params], false)
+      expectSchemeRead(writeas.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -214,7 +214,7 @@ describe('writeas', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(writeas.pages, [value, key, params], true)
+        expectSchemeRead(writeas.pages, [value, key, params], true)
       })
     })
   })

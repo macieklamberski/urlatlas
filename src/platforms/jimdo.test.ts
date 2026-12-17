@@ -142,9 +142,9 @@ describe('jimdo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it("should write an http feed on Jimdo's domain over https", () => {
+    it("should keep the scheme of an http feed on Jimdo's domain", () => {
       const value = 'http://example.jimdofree.com/rss/blog'
-      const expected = 'https://example.jimdofree.com/rss/blog'
+      const expected = 'http://example.jimdofree.com/rss/blog'
 
       expect(getMainFeedUrl(value, [jimdo])).toBe(expected)
     })

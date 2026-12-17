@@ -15,16 +15,16 @@ export const checks = { tail: isPage }
 const pages = urlRows([
   {
     key: 'package',
-    main: 'https://packagist.org/packages/{vendor}/{name}{/tail*}',
+    main: '{scheme}://packagist.org/packages/{vendor}/{name}{/tail*}',
     checks: { name: isPage },
   },
   {
     key: 'vendor',
-    main: 'https://packagist.org/packages/{vendor}',
+    main: '{scheme}://packagist.org/packages/{vendor}',
     checks: { vendor: isPage },
   },
-  { key: 'extensions', main: 'https://packagist.org/extensions{/tail*}' },
-  { key: 'home', main: 'https://packagist.org{/tail*}' },
+  { key: 'extensions', main: '{scheme}://packagist.org/extensions{/tail*}' },
+  { key: 'home', main: '{scheme}://packagist.org{/tail*}' },
 ])
 
 export const packagist = definePageUrls(pages, {

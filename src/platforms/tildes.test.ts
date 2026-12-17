@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { tildes } from './tildes.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -37,16 +37,16 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://tildes.net/~example/topics.rss', 'https://tildes.net/~example/topics.rss'],
+  ['http://tildes.net/~example/topics.rss', 'http://tildes.net/~example/topics.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.tildes.net/~example/topics.rss?tag=example',
-    'https://tildes.net/~example/topics.rss?tag=example',
+    'http://tildes.net/~example/topics.rss?tag=example',
   ],
-  ['http://www.tildes.net/topics.rss', 'https://tildes.net/topics.rss'],
-  ['http://www.tildes.net/topics.atom?tag=example', 'https://tildes.net/topics.atom?tag=example'],
+  ['http://www.tildes.net/topics.rss', 'http://tildes.net/topics.rss'],
+  ['http://www.tildes.net/topics.atom?tag=example', 'http://tildes.net/topics.atom?tag=example'],
 ]
 
 const feedLeftAloneUrls = [
@@ -274,7 +274,7 @@ describe('tildes', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(tildes.pages, [value, key, params], false)
+      expectSchemeRead(tildes.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -291,7 +291,7 @@ describe('tildes', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(tildes.pages, [value, key, params], true)
+        expectSchemeRead(tildes.pages, [value, key, params], true)
       })
     })
   })

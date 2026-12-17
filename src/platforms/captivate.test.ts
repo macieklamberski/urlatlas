@@ -3,7 +3,7 @@ import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
@@ -26,10 +26,10 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
-  ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
+  ['http://feeds.captivate.fm/bobcast/', 'http://feeds.captivate.fm/bobcast/'],
+  ['http://feeds.captivate.fm/n/example-network/', 'http://feeds.captivate.fm/n/example-network/'],
   ['https://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
-  ['http://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
+  ['http://bobcast.captivate.fm/feed', 'http://feeds.captivate.fm/bobcast/'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -239,7 +239,7 @@ describe('captivate', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(captivate.pages, [value, key, params], false)
+      expectSchemeRead(captivate.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

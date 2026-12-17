@@ -357,16 +357,16 @@ describe('wildApricot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it("should write an http feed on Wild Apricot's domain over https", () => {
+    it("should keep the scheme of an http feed on Wild Apricot's domain", () => {
       const value = 'http://alice.wildapricot.org/page-12345/RSS'
-      const expected = 'https://alice.wildapricot.org/page-12345/RSS'
+      const expected = 'http://alice.wildapricot.org/page-12345/RSS'
 
       expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
     })
 
-    it("should write an http feed under a page's path over https", () => {
+    it("should keep the scheme of an http feed under a page's path", () => {
       const value = 'http://alice.wildapricot.org/news/RSS'
-      const expected = 'https://alice.wildapricot.org/news/RSS'
+      const expected = 'http://alice.wildapricot.org/news/RSS'
 
       expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
     })

@@ -8,20 +8,23 @@ export const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
 const pages = urlRows([
   {
     key: 'recent',
-    main: 'https://observablehq.com/recent',
-    aliases: ['https://observablehq.com/public?sort=publish_time'],
+    main: '{scheme}://observablehq.com/recent',
+    aliases: ['{scheme}://observablehq.com/public?sort=publish_time'],
   },
   {
     key: 'trending',
-    main: 'https://observablehq.com/trending',
-    aliases: ['https://observablehq.com/public?sort={sort}', 'https://observablehq.com/public'],
+    main: '{scheme}://observablehq.com/trending',
+    aliases: [
+      '{scheme}://observablehq.com/public?sort={sort}',
+      '{scheme}://observablehq.com/public',
+    ],
   },
   {
     key: 'collection',
-    main: 'https://observablehq.com/@{owner}/collection/{collection}{/tail*}',
-    aliases: ['https://observablehq.com/@{owner}/-/collection/{collection}{/tail*}'],
+    main: '{scheme}://observablehq.com/@{owner}/collection/{collection}{/tail*}',
+    aliases: ['{scheme}://observablehq.com/@{owner}/-/collection/{collection}{/tail*}'],
   },
-  { key: 'user', main: 'https://observablehq.com/@{owner}{/tail*}' },
+  { key: 'user', main: '{scheme}://observablehq.com/@{owner}{/tail*}' },
 ])
 
 export const observable = definePageUrls(pages, {

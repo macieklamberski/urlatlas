@@ -275,16 +275,16 @@ describe('chambermaster', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write an http feed on a chamber subdomain over https', () => {
+    it('should keep the scheme of an http feed on a chamber subdomain', () => {
       const value = 'http://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
-      const expected = 'https://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
+      const expected = 'http://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
 
       expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
     })
 
-    it('should write an http feed on memberzone.com over https', () => {
+    it('should keep the scheme of an http feed on memberzone.com', () => {
       const value = 'http://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
-      const expected = 'https://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
+      const expected = 'http://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
 
       expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
     })

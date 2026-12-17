@@ -8,18 +8,18 @@ export const hosts = { exact: ['nebula.tv', 'www.nebula.tv'] }
 const pages = urlRows([
   {
     key: 'explore',
-    main: 'https://nebula.tv/explore{/tail*}?category={category}',
+    main: '{scheme}://nebula.tv/explore{/tail*}?category={category}',
     aliases: [
-      'https://nebula.tv/videos{/tail*}?category={category}',
-      'https://nebula.tv?category={category}',
+      '{scheme}://nebula.tv/videos{/tail*}?category={category}',
+      '{scheme}://nebula.tv?category={category}',
     ],
   },
   {
     key: 'explore',
-    main: 'https://nebula.tv/explore{/tail*}',
-    aliases: ['https://nebula.tv/videos{/tail*}', 'https://nebula.tv'],
+    main: '{scheme}://nebula.tv/explore{/tail*}',
+    aliases: ['{scheme}://nebula.tv/videos{/tail*}', '{scheme}://nebula.tv'],
   },
-  { key: 'channel', main: 'https://nebula.tv/{slug}{/tail*}' },
+  { key: 'channel', main: '{scheme}://nebula.tv/{slug}{/tail*}' },
 ])
 
 export const nebula = definePageUrls(pages, { lenient: { textCase: true } })

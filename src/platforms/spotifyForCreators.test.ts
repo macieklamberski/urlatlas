@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { EmbedMainUrlCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
 const feedClaimUrls = [
@@ -14,7 +14,7 @@ const feedClaimUrls = [
 const edgeFeedClaimUrls = ['https://www.anchor.fm/s/1a2b3c4d/podcast/rss']
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
+  ['http://anchor.fm/s/1a2b3c4d/podcast/rss', 'http://anchor.fm/s/1a2b3c4d/podcast/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -180,7 +180,7 @@ describe('spotifyForCreators', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(spotifyForCreators.pages, [value, key, params], false)
+      expectSchemeRead(spotifyForCreators.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -207,7 +207,7 @@ describe('spotifyForCreators', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(spotifyForCreators.pages, [value, key, params], true)
+        expectSchemeRead(spotifyForCreators.pages, [value, key, params], true)
       })
     })
   })

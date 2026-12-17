@@ -11,8 +11,8 @@ export const checks = { username: usernameRegex }
 // The simple view, the feed, the OPML and the paged views are pages of the whole antenna. A page
 // of one group names it in `gid`.
 const pages = urlRows([
-  { key: 'group', main: 'https://a.hatena.ne.jp/{username}{/tail*}?gid={groupId}' },
-  { key: 'antenna', main: 'https://a.hatena.ne.jp/{username}{/tail*}' },
+  { key: 'group', main: '{scheme}://a.hatena.ne.jp/{username}{/tail*}?gid={groupId}' },
+  { key: 'antenna', main: '{scheme}://a.hatena.ne.jp/{username}{/tail*}' },
 ])
 
 export const hatenaAntenna = definePageUrls(pages, { checks, lenient: { textCase: true } })

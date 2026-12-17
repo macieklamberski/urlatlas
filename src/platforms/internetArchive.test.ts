@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { internetArchive } from './internetArchive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -122,7 +122,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://archive.org/advancedsearch.php?output=rss&q=creator%3Aalice',
-    'https://archive.org/advancedsearch.php?q=creator:alice&output=rss',
+    'http://archive.org/advancedsearch.php?q=creator:alice&output=rss',
   ],
   [
     'https://cors.archive.org/services/collection-rss.php?mediatype=movies',
@@ -134,19 +134,19 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://archive.org/services/collection-rss.php?query=subject%3Aexample',
-    'https://archive.org/services/collection-rss.php?query=subject:example',
+    'http://archive.org/services/collection-rss.php?query=subject:example',
   ],
   [
     'http://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
-    'https://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
+    'http://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
   ],
   [
     'http://web1.archive.org/services/collection-rss.php?collection=adviews_unguentine',
-    'https://archive.org/services/collection-rss.php?collection=adviews_unguentine',
+    'http://archive.org/services/collection-rss.php?collection=adviews_unguentine',
   ],
   [
     'http://movie0.archive.org/services/collection-rss.php?collection=etree',
-    'https://archive.org/services/collection-rss.php?collection=etree',
+    'http://archive.org/services/collection-rss.php?collection=etree',
   ],
   [
     'https://cors.archive.org/bookmarks/brewster?output=rss',
@@ -161,7 +161,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.archive.org/services/collection-rss.php?mediatype=audio',
-    'https://archive.org/services/collection-rss.php?mediatype=audio',
+    'http://archive.org/services/collection-rss.php?mediatype=audio',
   ],
   [
     'https://www.archive.org/bookmarks/alice?output=rss',
@@ -444,7 +444,7 @@ describe('internetArchive', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(internetArchive.pages, [value, key, params], false)
+      expectSchemeRead(internetArchive.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -461,7 +461,7 @@ describe('internetArchive', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(internetArchive.pages, [value, key, params], true)
+        expectSchemeRead(internetArchive.pages, [value, key, params], true)
       })
     })
   })

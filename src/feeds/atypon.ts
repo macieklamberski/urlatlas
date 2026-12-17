@@ -9,11 +9,11 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'journal',
-    main: 'https://onlinelibrary.wiley.com/feed/{code}/most-recent',
+    main: '{scheme}://onlinelibrary.wiley.com/feed/{code}/most-recent',
     format: 'rss',
     aliases: [
-      'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
-      'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
     ],
   },
   {
@@ -23,13 +23,13 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}'],
   },
   // Taylor & Francis's spelling writes its host, which the row above takes from the URL.
-  { key: 'journal', main: 'https://www.tandfonline.com/feed/rss/{code}', format: 'rdf' },
+  { key: 'journal', main: '{scheme}://www.tandfonline.com/feed/rss/{code}', format: 'rdf' },
   {
     key: 'most-cited',
-    main: 'https://onlinelibrary.wiley.com/feed/{code}/most-cited',
+    main: '{scheme}://onlinelibrary.wiley.com/feed/{code}/most-cited',
     format: 'rss',
     aliases: [
-      'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode={code}',
     ],
   },
   {

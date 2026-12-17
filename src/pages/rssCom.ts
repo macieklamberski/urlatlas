@@ -6,10 +6,10 @@ export const hosts = { exact: ['rss.com', 'www.rss.com'] }
 
 // A page also sits under a locale, as /es/podcasts/ and /it/podcasts/.
 const pages = urlRows([
-  { key: 'podcast', main: 'https://rss.com/podcasts/{show}{/tail*}' },
+  { key: 'podcast', main: '{scheme}://rss.com/podcasts/{show}{/tail*}' },
   {
     key: 'podcast',
-    main: 'https://rss.com/{locale}/podcasts/{show}{/tail*}',
+    main: '{scheme}://rss.com/{locale}/podcasts/{show}{/tail*}',
     checks: { locale: isLocale },
   },
 ])

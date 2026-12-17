@@ -3,7 +3,7 @@ import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { art19 } from './art19.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rss.art19.com/alice-show', { key: 'art19:show' }],
@@ -15,10 +15,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://rss.art19.com/alice-show', 'https://rss.art19.com/alice-show'],
+  ['http://rss.art19.com/alice-show', 'http://rss.art19.com/alice-show'],
   [
     'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
-    'https://rss.art19.com/alternate_feeds/user/example-show/abc123',
+    'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
   ],
 ]
 
@@ -174,7 +174,7 @@ describe('art19', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(art19.pages, [value, key, params], false)
+      expectSchemeRead(art19.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -191,7 +191,7 @@ describe('art19', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(art19.pages, [value, key, params], true)
+        expectSchemeRead(art19.pages, [value, key, params], true)
       })
     })
   })

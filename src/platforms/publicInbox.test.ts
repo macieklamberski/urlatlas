@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { publicInbox } from './publicInbox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,10 +27,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://lore.kernel.org/example/new.atom', 'https://lore.kernel.org/example/new.atom'],
+  ['http://lore.kernel.org/example/new.atom', 'http://lore.kernel.org/example/new.atom'],
   [
     'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
-    'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
+    'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
   ],
 ]
 
@@ -236,7 +236,7 @@ describe('publicInbox', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(publicInbox.pages, [value, key, params], false)
+      expectSchemeRead(publicInbox.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

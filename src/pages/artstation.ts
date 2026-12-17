@@ -10,11 +10,11 @@ export const checks = { username: dotlessRegex }
 // The home page lists the site's artwork, and a single artwork at `/artwork/{id}` names its artist
 // only in the page.
 const pages = urlRows([
-  { key: 'project', main: 'https://artstation.com/artwork/{artworkId}{/tail*}' },
-  { key: 'artwork', main: 'https://artstation.com/artwork' },
-  { key: 'artwork', main: 'https://artstation.com' },
-  { key: 'profile', main: 'https://{username}.artstation.com{/tail*}' },
-  { key: 'profile', main: 'https://artstation.com/{username}{/tail*}' },
+  { key: 'project', main: '{scheme}://artstation.com/artwork/{artworkId}{/tail*}' },
+  { key: 'artwork', main: '{scheme}://artstation.com/artwork' },
+  { key: 'artwork', main: '{scheme}://artstation.com' },
+  { key: 'profile', main: '{scheme}://{username}.artstation.com{/tail*}' },
+  { key: 'profile', main: '{scheme}://artstation.com/{username}{/tail*}' },
 ])
 
 export const artstation = definePageUrls(pages, {

@@ -3,7 +3,7 @@ import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogHu } from './blogHu.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.hu/rss2', { key: 'blog-hu:posts', format: 'rss' }],
@@ -48,7 +48,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.hu/comments/rss', 'https://example.blog.hu/comments/rss2'],
   ['https://example.blog.hu/comments/comments/rss', 'https://example.blog.hu/comments/rss2'],
   ['https://example.blog.hu/comments/comments/rss2', 'https://example.blog.hu/comments/rss2'],
-  ['http://blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
+  ['http://blog.hu/user/12345/rss', 'http://blog.hu/user/12345/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -485,7 +485,7 @@ describe('blogHu', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(blogHu.pages, [value, key, params], false)
+      expectSchemeRead(blogHu.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -502,7 +502,7 @@ describe('blogHu', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(blogHu.pages, [value, key, params], true)
+        expectSchemeRead(blogHu.pages, [value, key, params], true)
       })
     })
   })

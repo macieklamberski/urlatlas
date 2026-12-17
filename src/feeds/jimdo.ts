@@ -8,12 +8,12 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'blog',
-    main: 'https://{site}.jimdofree.com/rss/blog',
+    main: '{scheme}://{site}.jimdofree.com/rss/blog',
     aliases: ['{scheme}://{site}.jimdofree.com/rss/blog'],
   },
   {
     key: 'blog-tag',
-    main: 'https://{site}.jimdofree.com/rss/blog/{tag}',
+    main: '{scheme}://{site}.jimdofree.com/rss/blog/{tag}',
     aliases: ['{scheme}://{site}.jimdofree.com/rss/blog/{tag}'],
   },
   { key: 'blog', main: '{scheme}://{host}/rss/blog', isBuildOnly: true },

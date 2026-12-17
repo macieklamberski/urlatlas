@@ -20,9 +20,9 @@ export const checks = { host: isBlogHost, username: wordOrHyphenRegex }
 
 // On www a script names the blog in its `id` query: the blog itself, one post or one diary entry.
 const pages = urlRows([
-  { key: 'blog', main: 'https://www.bloggang.com/mainblog.php?id={username}' },
-  { key: 'post', main: 'https://www.bloggang.com/viewblog.php?id={username}' },
-  { key: 'diary', main: 'https://www.bloggang.com/viewdiary.php?id={username}' },
+  { key: 'blog', main: '{scheme}://www.bloggang.com/mainblog.php?id={username}' },
+  { key: 'post', main: '{scheme}://www.bloggang.com/viewblog.php?id={username}' },
+  { key: 'diary', main: '{scheme}://www.bloggang.com/viewdiary.php?id={username}' },
   {
     key: 'blog',
     main: '{scheme}://{username}.{domain}{/tail*}',

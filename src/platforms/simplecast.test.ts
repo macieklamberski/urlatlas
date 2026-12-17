@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { simplecast } from './simplecast.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -22,8 +22,8 @@ const refusedFeedValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feeds.simplecast.com/Ab3cDe9F', 'https://feeds.simplecast.com/Ab3cDe9F'],
-  ['http://rss.simplecast.com/podcasts/4789/rss', 'https://rss.simplecast.com/podcasts/4789/rss'],
+  ['http://feeds.simplecast.com/Ab3cDe9F', 'http://feeds.simplecast.com/Ab3cDe9F'],
+  ['http://rss.simplecast.com/podcasts/4789/rss', 'http://rss.simplecast.com/podcasts/4789/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -96,7 +96,7 @@ describe('simplecast', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(simplecast.pages, [value, key, params], false)
+      expectSchemeRead(simplecast.pages, [value, key, params], false)
     })
 
     it.each(pageMainUrlCases)('should write %s as its main URL', (value, expected) => {

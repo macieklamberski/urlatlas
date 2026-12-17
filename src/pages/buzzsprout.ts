@@ -6,6 +6,8 @@ export const hosts = { exact: ['buzzsprout.com', 'www.buzzsprout.com'] }
 
 export const checks = { podcastId: digitsRegex }
 
-const pages = urlRows([{ key: 'podcast', main: 'https://www.buzzsprout.com/{podcastId}{/tail*}' }])
+const pages = urlRows([
+  { key: 'podcast', main: '{scheme}://www.buzzsprout.com/{podcastId}{/tail*}' },
+])
 
 export const buzzsprout = definePageUrls(pages, { checks })

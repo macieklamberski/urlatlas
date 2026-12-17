@@ -22,8 +22,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://ameblo.jp/carol-retro/atom.xml', 'https://rssblog.ameba.jp/carol-retro/atom.xml'],
   ['https://ameblo.jp/bob6262/rss.html', 'https://rssblog.ameba.jp/bob6262/rss.html'],
   ['https://www.ameblo.jp/bob6262/rss20.xml', 'https://rssblog.ameba.jp/bob6262/rss20.xml'],
-  ['http://ameblo.jp/bob6262/atom.xml', 'https://rssblog.ameba.jp/bob6262/atom.xml'],
-  ['http://rssblog.ameba.jp/carol-retro/rss.html', 'https://rssblog.ameba.jp/carol-retro/rss.html'],
+  ['http://ameblo.jp/bob6262/atom.xml', 'http://rssblog.ameba.jp/bob6262/atom.xml'],
+  ['http://rssblog.ameba.jp/carol-retro/rss.html', 'http://rssblog.ameba.jp/carol-retro/rss.html'],
 ]
 
 const feedMainUrls = [
@@ -191,7 +191,7 @@ describe('ameblo', () => {
       const params = { username: 'bob6262' }
       const expected: FeedSpellings = {
         uri: [
-          'https://rssblog.ameba.jp/bob6262/rss20.xml',
+          'http://rssblog.ameba.jp/bob6262/rss20.xml',
           'http://www.ameblo.jp/bob6262/rss20.xml',
         ],
         hint: {

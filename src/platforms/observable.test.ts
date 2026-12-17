@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { observable } from './observable.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -18,11 +18,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://api.observablehq.com/documents/public.rss',
-    'https://api.observablehq.com/documents/public.rss',
+    'http://api.observablehq.com/documents/public.rss',
   ],
   [
     'http://api.observablehq.com/documents/@alice.rss',
-    'https://api.observablehq.com/documents/@alice.rss',
+    'http://api.observablehq.com/documents/@alice.rss',
   ],
 ]
 
@@ -207,7 +207,7 @@ describe('observable', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(observable.pages, [value, key, params], false)
+      expectSchemeRead(observable.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -216,7 +216,7 @@ describe('observable', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(observable.pages, [value, key, params], true)
+        expectSchemeRead(observable.pages, [value, key, params], true)
       })
     })
   })

@@ -35,26 +35,26 @@ export const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: is
 // A member page names the member by NSID or by the path alias the account picked, which the feeds
 // do not take, so `userId` is unchecked. A group page names the group by NSID alone.
 const pages = urlRows([
-  { key: 'forum', main: 'https://flickr.com/help/forum{/tail*}' },
-  { key: 'tag', main: 'https://flickr.com/photos/tags/{tags}{/tail*}' },
+  { key: 'forum', main: '{scheme}://flickr.com/help/forum{/tail*}' },
+  { key: 'tag', main: '{scheme}://flickr.com/photos/tags/{tags}{/tail*}' },
   // The tag index lists popular tags and names no member.
-  { key: 'tags', main: 'https://flickr.com/photos/tags' },
-  { key: 'photostream', main: 'https://flickr.com/photos/{userId}' },
-  { key: 'favorites', main: 'https://flickr.com/photos/{userId}/favorites{/tail*}' },
-  { key: 'albums', main: 'https://flickr.com/photos/{userId}/albums' },
+  { key: 'tags', main: '{scheme}://flickr.com/photos/tags' },
+  { key: 'photostream', main: '{scheme}://flickr.com/photos/{userId}' },
+  { key: 'favorites', main: '{scheme}://flickr.com/photos/{userId}/favorites{/tail*}' },
+  { key: 'albums', main: '{scheme}://flickr.com/photos/{userId}/albums' },
   {
     key: 'album',
-    main: 'https://flickr.com/photos/{userId}/albums/{set}{/tail*}',
-    aliases: ['https://flickr.com/photos/{userId}/sets/{set}{/tail*}'],
+    main: '{scheme}://flickr.com/photos/{userId}/albums/{set}{/tail*}',
+    aliases: ['{scheme}://flickr.com/photos/{userId}/sets/{set}{/tail*}'],
   },
-  { key: 'userTag', main: 'https://flickr.com/photos/{userId}/tags/{tags}{/tail*}' },
-  { key: 'galleries', main: 'https://flickr.com/photos/{userId}/galleries' },
-  { key: 'subpage', main: 'https://flickr.com/photos/{userId}{/tail*}' },
+  { key: 'userTag', main: '{scheme}://flickr.com/photos/{userId}/tags/{tags}{/tail*}' },
+  { key: 'galleries', main: '{scheme}://flickr.com/photos/{userId}/galleries' },
+  { key: 'subpage', main: '{scheme}://flickr.com/photos/{userId}{/tail*}' },
   // The member's profile. Its subpages, as contacts, list other members, so the row takes no tail.
-  { key: 'profile', main: 'https://flickr.com/people/{userId}' },
-  { key: 'group-pool', main: 'https://flickr.com/groups/{id}/pool{/tail*}' },
-  { key: 'group-discuss', main: 'https://flickr.com/groups/{id}/discuss{/tail*}' },
-  { key: 'group', main: 'https://flickr.com/groups/{id}{/tail*}' },
+  { key: 'profile', main: '{scheme}://flickr.com/people/{userId}' },
+  { key: 'group-pool', main: '{scheme}://flickr.com/groups/{id}/pool{/tail*}' },
+  { key: 'group-discuss', main: '{scheme}://flickr.com/groups/{id}/discuss{/tail*}' },
+  { key: 'group', main: '{scheme}://flickr.com/groups/{id}{/tail*}' },
 ])
 
 export const flickr = definePageUrls(pages, {

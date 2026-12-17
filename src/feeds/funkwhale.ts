@@ -8,7 +8,11 @@ const feeds = feedRows([
   { key: 'channel', main: '{scheme}://{host}/api/v1/channels/{channel}/rss' },
   // A remote channel has its feed on its own instance, which the page names by host alone and
   // which serves the feed over https.
-  { key: 'channel', main: 'https://{instance}/api/v1/channels/{channel}/rss', isBuildOnly: true },
+  {
+    key: 'channel',
+    main: '{scheme}://{instance}/api/v1/channels/{channel}/rss',
+    isBuildOnly: true,
+  },
 ])
 
 export const funkwhale = withFeedBuildHooks(defineFeedUrls('funkwhale', feeds), {

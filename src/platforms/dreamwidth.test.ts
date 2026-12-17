@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { dreamwidth } from './dreamwidth.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -374,7 +374,7 @@ describe('dreamwidth', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(dreamwidth.pages, [value, key, params], false)
+      expectSchemeRead(dreamwidth.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -383,7 +383,7 @@ describe('dreamwidth', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(dreamwidth.pages, [value, key, params], true)
+        expectSchemeRead(dreamwidth.pages, [value, key, params], true)
       })
     })
   })

@@ -10,39 +10,39 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'blog',
-    main: 'https://rss.blog.naver.com/{blogId}.xml',
+    main: '{scheme}://rss.blog.naver.com/{blogId}.xml',
     format: 'rss',
     isBuildOnly: true,
     aliases: [
-      'https://rss.blog.naver.com/{blogId}',
-      'https://rss.blog.naver.com/rss/blogRss.nhn?blogId={blogId}',
+      '{scheme}://rss.blog.naver.com/{blogId}',
+      '{scheme}://rss.blog.naver.com/rss/blogRss.nhn?blogId={blogId}',
     ],
   },
   {
     key: 'blog',
-    main: 'https://rss.blog.naver.com/{blogId}.xml?rss=1.0',
+    main: '{scheme}://rss.blog.naver.com/{blogId}.xml?rss=1.0',
     format: 'rdf',
     aliases: [
-      'https://rss.blog.naver.com/{blogId}?rss=1.0',
-      'https://rss.blog.naver.com/rss/blogRss.nhn?blogId={blogId}&rss=1.0',
+      '{scheme}://rss.blog.naver.com/{blogId}?rss=1.0',
+      '{scheme}://rss.blog.naver.com/rss/blogRss.nhn?blogId={blogId}&rss=1.0',
     ],
   },
   {
     key: 'blog',
-    main: 'https://rss.blog.naver.com/{blogId}.xml?atom=0.3',
+    main: '{scheme}://rss.blog.naver.com/{blogId}.xml?atom=0.3',
     format: 'atom',
     aliases: [
-      'https://rss.blog.naver.com/{blogId}?atom=0.3',
-      'https://rss.blog.naver.com/rss/blogRss.nhn?atom=0.3&blogId={blogId}',
+      '{scheme}://rss.blog.naver.com/{blogId}?atom=0.3',
+      '{scheme}://rss.blog.naver.com/rss/blogRss.nhn?atom=0.3&blogId={blogId}',
     ],
   },
   {
     key: 'blog',
-    main: 'https://rss.blog.naver.com/{blogId}.xml',
+    main: '{scheme}://rss.blog.naver.com/{blogId}.xml',
     format: 'rss',
     aliases: [
-      'https://rss.blog.naver.com/{blogId}',
-      'https://rss.blog.naver.com/rss/blogRss.nhn?blogId={blogId}',
+      '{scheme}://rss.blog.naver.com/{blogId}',
+      '{scheme}://rss.blog.naver.com/rss/blogRss.nhn?blogId={blogId}',
     ],
   },
 ])

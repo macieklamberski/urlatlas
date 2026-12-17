@@ -6,12 +6,12 @@ const feeds = feedRows([
   // Before the board rows, so a pins feed never reads as a board named feed.
   {
     key: 'pins',
-    main: 'https://www.pinterest.com/{username}/feed.rss',
+    main: '{scheme}://www.pinterest.com/{username}/feed.rss',
     aliases: ['{scheme}://{host}/{username}/feed.rss'],
   },
   {
     key: 'board',
-    main: 'https://www.pinterest.com/{username}/{board}.rss',
+    main: '{scheme}://www.pinterest.com/{username}/{board}.rss',
     aliases: ['{scheme}://{host}/{username}/{board}.rss'],
   },
 ])

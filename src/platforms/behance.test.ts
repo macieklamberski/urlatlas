@@ -3,7 +3,7 @@ import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { behance } from './behance.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
@@ -24,9 +24,9 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.behance.net/feeds/user?username=alice',
-    'https://www.behance.net/feeds/user?username=alice',
+    'http://www.behance.net/feeds/user?username=alice',
   ],
-  ['http://www.behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
+  ['http://www.behance.net/feeds/projects', 'http://www.behance.net/feeds/projects'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -204,7 +204,7 @@ describe('behance', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(behance.pages, [value, key, params], false)
+      expectSchemeRead(behance.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -213,7 +213,7 @@ describe('behance', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(behance.pages, [value, key, params], true)
+        expectSchemeRead(behance.pages, [value, key, params], true)
       })
     })
   })

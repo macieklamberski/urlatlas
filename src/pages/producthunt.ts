@@ -4,9 +4,9 @@ import { urlRows } from '../utils/rows.js'
 export const hosts = { exact: ['producthunt.com', 'www.producthunt.com'] }
 
 const pages = urlRows([
-  { key: 'product', main: 'https://www.producthunt.com/products/{slug}{/tail*}' },
-  { key: 'topic', main: 'https://www.producthunt.com/topics/{topic}' },
-  { key: 'home', main: 'https://www.producthunt.com{/tail*}' },
+  { key: 'product', main: '{scheme}://www.producthunt.com/products/{slug}{/tail*}' },
+  { key: 'topic', main: '{scheme}://www.producthunt.com/topics/{topic}' },
+  { key: 'home', main: '{scheme}://www.producthunt.com{/tail*}' },
 ])
 
 export const producthunt = definePageUrls(pages, {

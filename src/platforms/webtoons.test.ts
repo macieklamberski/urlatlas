@@ -30,7 +30,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
-    'https://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
+    'http://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
   ],
 ]
 

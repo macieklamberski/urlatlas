@@ -8,13 +8,13 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://medium.com/@{username}/feed',
-    aliases: ['https://medium.com/feed/@{username}'],
+    main: '{scheme}://medium.com/@{username}/feed',
+    aliases: ['{scheme}://medium.com/feed/@{username}'],
   },
-  { key: 'tag', main: 'https://medium.com/feed/tag/{tag}' },
-  { key: 'tagged', main: 'https://medium.com/feed/{publication}/tagged/{tag}' },
+  { key: 'tag', main: '{scheme}://medium.com/feed/tag/{tag}' },
+  { key: 'tagged', main: '{scheme}://medium.com/feed/{publication}/tagged/{tag}' },
   { key: 'tagged', main: '{scheme}://{host}/feed/tagged/{tag}' },
-  { key: 'publication', main: 'https://medium.com/feed/{publication}' },
+  { key: 'publication', main: '{scheme}://medium.com/feed/{publication}' },
   { key: 'publication', main: '{scheme}://{host}/feed' },
 ])
 

@@ -10,12 +10,12 @@ export const checks = { hash: commitHashRegex }
 // A repository sits on the git host and a project on the apex, both under the owner. The owner's
 // own page is the same on the apex and on the service hosts.
 const pages = urlRows([
-  { key: 'repo', main: 'https://git.sr.ht/~{owner}/{repo}{/tail*}' },
-  { key: 'project', main: 'https://sr.ht/~{owner}/{project}{/tail*}' },
+  { key: 'repo', main: '{scheme}://git.sr.ht/~{owner}/{repo}{/tail*}' },
+  { key: 'project', main: '{scheme}://sr.ht/~{owner}/{project}{/tail*}' },
   {
     key: 'user',
-    main: 'https://sr.ht/~{owner}',
-    aliases: ['https://git.sr.ht/~{owner}', 'https://todo.sr.ht/~{owner}'],
+    main: '{scheme}://sr.ht/~{owner}',
+    aliases: ['{scheme}://git.sr.ht/~{owner}', '{scheme}://todo.sr.ht/~{owner}'],
   },
 ])
 

@@ -18,8 +18,8 @@ export const checks = { comic: comicRegex, host: isComicHost }
 
 // On the apex a comic's profile names it in the `url` query, and its reader in the path.
 const pages = urlRows([
-  { key: 'profile', main: 'https://comicfury.com/comicprofile.php?url={comic}' },
-  { key: 'reader', main: 'https://comicfury.com/read/{comic}{/tail*}' },
+  { key: 'profile', main: '{scheme}://comicfury.com/comicprofile.php?url={comic}' },
+  { key: 'reader', main: '{scheme}://comicfury.com/read/{comic}{/tail*}' },
   { key: 'comic', main: '{scheme}://{comic}.{domain}{/tail*}' },
 ])
 

@@ -5,20 +5,20 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'group-tag',
-    main: 'https://tildes.net/~{group}/topics.rss?tag={tag}',
+    main: '{scheme}://tildes.net/~{group}/topics.rss?tag={tag}',
     format: 'rss',
   },
   {
     key: 'group-tag',
-    main: 'https://tildes.net/~{group}/topics.atom?tag={tag}',
+    main: '{scheme}://tildes.net/~{group}/topics.atom?tag={tag}',
     format: 'atom',
   },
-  { key: 'group', main: 'https://tildes.net/~{group}/topics.rss', format: 'rss' },
-  { key: 'group', main: 'https://tildes.net/~{group}/topics.atom', format: 'atom' },
-  { key: 'tag', main: 'https://tildes.net/topics.rss?tag={tag}', format: 'rss' },
-  { key: 'tag', main: 'https://tildes.net/topics.atom?tag={tag}', format: 'atom' },
-  { key: 'topics', main: 'https://tildes.net/topics.rss', format: 'rss' },
-  { key: 'topics', main: 'https://tildes.net/topics.atom', format: 'atom' },
+  { key: 'group', main: '{scheme}://tildes.net/~{group}/topics.rss', format: 'rss' },
+  { key: 'group', main: '{scheme}://tildes.net/~{group}/topics.atom', format: 'atom' },
+  { key: 'tag', main: '{scheme}://tildes.net/topics.rss?tag={tag}', format: 'rss' },
+  { key: 'tag', main: '{scheme}://tildes.net/topics.atom?tag={tag}', format: 'atom' },
+  { key: 'topics', main: '{scheme}://tildes.net/topics.rss', format: 'rss' },
+  { key: 'topics', main: '{scheme}://tildes.net/topics.atom', format: 'atom' },
 ])
 
 export const tildes = defineFeedUrls('tildes', feeds)

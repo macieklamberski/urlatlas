@@ -28,7 +28,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://note.mu/hashtag/AI/rss', 'https://note.com/hashtag/AI/rss'],
   ['https://note.mu/notemag/m/m7244518f06ae/rss', 'https://note.com/notemag/m/m7244518f06ae/rss'],
   ['https://note.mu/alice/rss', 'https://note.com/alice/rss'],
-  ['http://note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
+  ['http://note.com/bob_smith/rss', 'http://note.com/bob_smith/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [

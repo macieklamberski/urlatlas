@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { comicfury } from './comicfury.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -22,12 +22,12 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+  ['http://comicfury.com/read/alice/rss', 'http://comicfury.com/read/alice/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
-  ['http://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+  ['http://www.comicfury.com/read/alice/rss', 'http://comicfury.com/read/alice/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -255,10 +255,10 @@ describe('comicfury', () => {
       expect(comicfury.feeds.getFeedUrl('reader', { values: value })).toBe(expected)
     })
 
-    it('should build the reader feed on comicfury.com over https from an http www page', () => {
+    it('should build the reader feed on comicfury.com over http from an http www page', () => {
       const value = 'http://www.comicfury.com/read/alice'
       const params = { comic: 'alice' }
-      const expected = 'https://comicfury.com/read/alice/rss'
+      const expected = 'http://comicfury.com/read/alice/rss'
       const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('reader', { values: params })).toBe(expected)
@@ -311,7 +311,7 @@ describe('comicfury', () => {
 
     it('should write a reader feed with a trailing slash as its main URL', () => {
       const value = 'http://www.comicfury.com/read/alice/rss/'
-      const expected = 'https://comicfury.com/read/alice/rss'
+      const expected = 'http://comicfury.com/read/alice/rss'
 
       expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
@@ -356,7 +356,7 @@ describe('comicfury', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(comicfury.pages, [value, key, params], false)
+      expectSchemeRead(comicfury.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -373,7 +373,7 @@ describe('comicfury', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(comicfury.pages, [value, key, params], true)
+        expectSchemeRead(comicfury.pages, [value, key, params], true)
       })
     })
   })

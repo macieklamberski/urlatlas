@@ -6,10 +6,10 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'blog',
-    main: 'https://rss.csdn.net/{username}/rss/map',
+    main: '{scheme}://rss.csdn.net/{username}/rss/map',
     aliases: [
-      'https://blog.csdn.net/{username}/rss/map',
-      'https://blog.csdn.net/{username}/rss/list',
+      '{scheme}://blog.csdn.net/{username}/rss/map',
+      '{scheme}://blog.csdn.net/{username}/rss/list',
     ],
   },
 ])

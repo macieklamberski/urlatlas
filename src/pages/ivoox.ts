@@ -20,9 +20,9 @@ export const checks = { locale: isLocale }
 const pages = urlRows([
   {
     key: 'podcast',
-    main: 'https://www.ivoox.com/{slug}_sq_f{podcastId}_{page}.html',
+    main: '{scheme}://www.ivoox.com/{slug}_sq_f{podcastId}_{page}.html',
     aliases: [
-      'https://www.ivoox.com/{locale}/{slug}_sq_f{podcastId}_{page}.html',
+      '{scheme}://www.ivoox.com/{locale}/{slug}_sq_f{podcastId}_{page}.html',
       '{scheme}://{host}/{slug}_sq_f{podcastId}_{page}.html',
       '{scheme}://{host}/{locale}/{slug}_sq_f{podcastId}_{page}.html',
     ],
@@ -30,9 +30,9 @@ const pages = urlRows([
   },
   {
     key: 'episode',
-    main: 'https://www.ivoox.com/{slug}_rf_{episodeId}_{page}.html',
+    main: '{scheme}://www.ivoox.com/{slug}_rf_{episodeId}_{page}.html',
     aliases: [
-      'https://www.ivoox.com/{locale}/{slug}_rf_{episodeId}_{page}.html',
+      '{scheme}://www.ivoox.com/{locale}/{slug}_rf_{episodeId}_{page}.html',
       '{scheme}://{host}/{slug}_rf_{episodeId}_{page}.html',
       '{scheme}://{host}/{locale}/{slug}_rf_{episodeId}_{page}.html',
     ],

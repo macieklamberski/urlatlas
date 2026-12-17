@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { prose } from './prose.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -38,8 +38,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.prose.sh/feed.xml?tag=go', 'https://alice.prose.sh/rss?tag=go'],
   ['https://alice.prose.sh/atom.xml?tag=go', 'https://alice.prose.sh/rss?tag=go'],
   ['https://prose.sh/rss.atom', 'https://prose.sh/rss'],
-  ['http://prose.sh/rss', 'https://prose.sh/rss'],
-  ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
+  ['http://prose.sh/rss', 'http://prose.sh/rss'],
+  ['http://prose.sh/rss.atom', 'http://prose.sh/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -299,7 +299,7 @@ describe('prose', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(prose.pages, [value, key, params], false)
+      expectSchemeRead(prose.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { omnystudio } from './omnystudio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -37,7 +37,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://omny.fm/shows/example-show/playlists/podcast.rss',
-    'https://omny.fm/shows/example-show/playlists/podcast.rss',
+    'http://omny.fm/shows/example-show/playlists/podcast.rss',
   ],
 ]
 
@@ -233,7 +233,7 @@ describe('omnystudio', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(omnystudio.pages, [value, key, params], false)
+      expectSchemeRead(omnystudio.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -242,7 +242,7 @@ describe('omnystudio', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(omnystudio.pages, [value, key, params], true)
+        expectSchemeRead(omnystudio.pages, [value, key, params], true)
       })
     })
   })

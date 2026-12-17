@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { postype } from './postype.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -19,7 +19,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+  ['http://www.postype.com/@example/rss', 'http://www.postype.com/@example/rss'],
   ['https://example.postype.com/rss', 'https://www.postype.com/@example/rss'],
 ]
 
@@ -27,7 +27,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
   ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
   ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
-  ['http://example.postype.com/rss/', 'https://www.postype.com/@example/rss'],
+  ['http://example.postype.com/rss/', 'http://www.postype.com/@example/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -226,7 +226,7 @@ describe('postype', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(postype.pages, [value, key, params], false)
+      expectSchemeRead(postype.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -237,7 +237,7 @@ describe('postype', () => {
       const value = 'https://www.postype.com/@example/rss'
       const expected = {
         key: 'channel',
-        values: { channel: 'example' },
+        values: { channel: 'example', scheme: 'https' },
       }
 
       expect(postype.pages.readUrl(value)).toEqual(expect.objectContaining(expected))
@@ -245,7 +245,7 @@ describe('postype', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(postype.pages, [value, key, params], true)
+        expectSchemeRead(postype.pages, [value, key, params], true)
       })
     })
   })

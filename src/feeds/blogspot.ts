@@ -47,7 +47,7 @@ const options: UrlTableOptions = {
 const feeds = feedRows([
   {
     key: 'posts',
-    main: `https://{blog}.blogspot.com/feeds/posts/default${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/default${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/posts/default${feedQuery}`,
@@ -60,7 +60,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts',
-    main: `https://{blog}.blogspot.com/feeds/posts/default?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/posts/default?alt=rss${altFeedQuery}`,
@@ -71,7 +71,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts-summary',
-    main: `https://{blog}.blogspot.com/feeds/posts/summary${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/summary${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/posts/summary${feedQuery}`,
@@ -80,13 +80,13 @@ const feeds = feedRows([
   },
   {
     key: 'posts-summary',
-    main: `https://{blog}.blogspot.com/feeds/posts/summary?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/summary?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary?alt=rss${altFeedQuery}`],
   },
   {
     key: 'comments',
-    main: `https://{blog}.blogspot.com/feeds/comments/default${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/comments/default${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/comments/default${feedQuery}`,
@@ -97,13 +97,13 @@ const feeds = feedRows([
   },
   {
     key: 'comments',
-    main: `https://{blog}.blogspot.com/feeds/comments/default?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [`{scheme}://{blog}.{domain}/feeds/comments/default?alt=rss${altFeedQuery}`],
   },
   {
     key: 'comments-summary',
-    main: `https://{blog}.blogspot.com/feeds/comments/summary${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/comments/summary${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/comments/summary${feedQuery}`,
@@ -112,13 +112,13 @@ const feeds = feedRows([
   },
   {
     key: 'comments-summary',
-    main: `https://{blog}.blogspot.com/feeds/comments/summary?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/comments/summary?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [`{scheme}://{blog}.{domain}/feeds/comments/summary?alt=rss${altFeedQuery}`],
   },
   {
     key: 'post-comments',
-    main: `https://{blog}.blogspot.com/feeds/{postId}/comments/default${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/{postId}/comments/default${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/{postId}/comments/default${feedQuery}`,
@@ -127,14 +127,14 @@ const feeds = feedRows([
   },
   {
     key: 'post-comments',
-    main: `https://{blog}.blogspot.com/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [`{scheme}://{blog}.{domain}/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`],
   },
   // Several labels, as `/-/{a}/{b}`, give the posts carrying all of them.
   {
     key: 'label',
-    main: `https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/default/-{/labels*}${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}${feedQuery}`,
@@ -143,13 +143,13 @@ const feeds = feedRows([
   },
   {
     key: 'label',
-    main: `https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/default/-{/labels*}?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [`{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}?alt=rss${altFeedQuery}`],
   },
   {
     key: 'label-summary',
-    main: `https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}${feedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}${feedQuery}`,
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}${feedQuery}`,
@@ -158,7 +158,7 @@ const feeds = feedRows([
   },
   {
     key: 'label-summary',
-    main: `https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}?alt=rss${altFeedQuery}`,
+    main: `{scheme}://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}?alt=rss${altFeedQuery}`],
   },

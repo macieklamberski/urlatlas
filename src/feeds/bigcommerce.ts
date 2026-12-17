@@ -7,7 +7,7 @@ const feeds = feedRows([
   // Without `type`, each feed answers its RSS twin.
   {
     key: 'category-new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=rss',
@@ -16,13 +16,13 @@ const feeds = feedRows([
   },
   {
     key: 'category-new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=atom',
     format: 'atom',
     aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?categoryid={categoryId}&type=atom'],
   },
   {
     key: 'category-popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
@@ -31,7 +31,7 @@ const feeds = feedRows([
   },
   {
     key: 'category-popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
     format: 'atom',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
@@ -40,7 +40,7 @@ const feeds = feedRows([
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=rss',
@@ -50,7 +50,7 @@ const feeds = feedRows([
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=atom',
     format: 'atom',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=searchproducts&search_query={query}&type=atom',
@@ -58,7 +58,7 @@ const feeds = feedRows([
   },
   {
     key: 'new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?type=rss',
@@ -67,13 +67,13 @@ const feeds = feedRows([
   },
   {
     key: 'new-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?type=atom',
     format: 'atom',
     aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?type=atom'],
   },
   {
     key: 'popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
@@ -82,13 +82,13 @@ const feeds = feedRows([
   },
   {
     key: 'popular-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=atom',
     format: 'atom',
     aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=popularproducts&type=atom'],
   },
   {
     key: 'featured-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
@@ -97,13 +97,13 @@ const feeds = feedRows([
   },
   {
     key: 'featured-products',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=atom',
     format: 'atom',
     aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=featuredproducts&type=atom'],
   },
   {
     key: 'blog',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=newblogs&type=rss',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=rss',
     format: 'rss',
     aliases: [
       '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=rss',
@@ -112,7 +112,7 @@ const feeds = feedRows([
   },
   {
     key: 'blog',
-    main: 'https://{store}.mybigcommerce.com/rss.php?action=newblogs&type=atom',
+    main: '{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=atom',
     format: 'atom',
     aliases: ['{scheme}://{store}.mybigcommerce.com/rss.php?action=newblogs&type=atom'],
   },

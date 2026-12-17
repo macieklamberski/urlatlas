@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { dblp } from './dblp.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -25,15 +25,15 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dblp.org/feed/', 'https://dblp.org/feed/new.rss'],
-  ['http://dblp.org/feed/new.rss', 'https://dblp.org/feed/new.rss'],
-  ['http://dblp.org/pid/10/3248.rss', 'https://dblp.org/pid/10/3248.rss'],
+  ['http://dblp.org/feed/new.rss', 'http://dblp.org/feed/new.rss'],
+  ['http://dblp.org/pid/10/3248.rss', 'http://dblp.org/pid/10/3248.rss'],
   ['https://dblp.uni-trier.de/pid/10/3248.rss', 'https://dblp.org/pid/10/3248.rss'],
   [
     'https://dblp.uni-trier.de/feed/streams/conf/igarss.rss',
     'https://dblp.org/feed/streams/conf/igarss.rss',
   ],
   ['https://dblp.uni-trier.de/feed/', 'https://dblp.org/feed/new.rss'],
-  ['http://dblp.uni-trier.de/pid/10/3248.rss', 'https://dblp.org/pid/10/3248.rss'],
+  ['http://dblp.uni-trier.de/pid/10/3248.rss', 'http://dblp.org/pid/10/3248.rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -220,7 +220,7 @@ describe('dblp', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(dblp.pages, [value, key, params], false)
+      expectSchemeRead(dblp.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -229,7 +229,7 @@ describe('dblp', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(dblp.pages, [value, key, params], true)
+        expectSchemeRead(dblp.pages, [value, key, params], true)
       })
     })
   })

@@ -12,14 +12,14 @@ export const checks = { language: isLocale }
 const pages = urlRows([
   {
     key: 'blog',
-    main: 'https://lichess.org/@/{username}/blog{/tail*}',
+    main: '{scheme}://lichess.org/@/{username}/blog{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
-  { key: 'community', main: 'https://lichess.org/blog/community' },
-  { key: 'community', main: 'https://lichess.org/{language}/blog/community' },
-  { key: 'topic', main: 'https://lichess.org/blog/topic/{topic}{/tail*}' },
-  { key: 'officialBlog', main: 'https://lichess.org/blog/{id}/{slug}' },
-  { key: 'officialBlog', main: 'https://lichess.org/blog' },
+  { key: 'community', main: '{scheme}://lichess.org/blog/community' },
+  { key: 'community', main: '{scheme}://lichess.org/{language}/blog/community' },
+  { key: 'topic', main: '{scheme}://lichess.org/blog/topic/{topic}{/tail*}' },
+  { key: 'officialBlog', main: '{scheme}://lichess.org/blog/{id}/{slug}' },
+  { key: 'officialBlog', main: '{scheme}://lichess.org/blog' },
 ])
 
 export const lichess = definePageUrls(pages, {

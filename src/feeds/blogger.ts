@@ -30,19 +30,19 @@ const feeds = feedRows([
   // empty `alt` an error, so no row reads either.
   {
     key: 'feed',
-    main: `https://www.blogger.com/feeds{/feedPath*}${feedQuery}`,
+    main: `{scheme}://www.blogger.com/feeds{/feedPath*}${feedQuery}`,
     format: 'atom',
     aliases: [
-      `https://www.blogger.com/feeds{/feedPath*}?alt=atom${altFeedQuery}`,
-      `https://beta.blogger.com/feeds{/feedPath*}${feedQuery}`,
-      `https://beta.blogger.com/feeds{/feedPath*}?alt=atom${altFeedQuery}`,
+      `{scheme}://www.blogger.com/feeds{/feedPath*}?alt=atom${altFeedQuery}`,
+      `{scheme}://beta.blogger.com/feeds{/feedPath*}${feedQuery}`,
+      `{scheme}://beta.blogger.com/feeds{/feedPath*}?alt=atom${altFeedQuery}`,
     ],
   },
   {
     key: 'feed',
-    main: `https://www.blogger.com/feeds{/feedPath*}?alt=rss${altFeedQuery}`,
+    main: `{scheme}://www.blogger.com/feeds{/feedPath*}?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: [`https://beta.blogger.com/feeds{/feedPath*}?alt=rss${altFeedQuery}`],
+    aliases: [`{scheme}://beta.blogger.com/feeds{/feedPath*}?alt=rss${altFeedQuery}`],
   },
 ])
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { hearthis } from './hearthis.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -28,7 +28,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice/podcast/'],
-  ['http://hearthis.at/alice/podcast/', 'https://hearthis.at/alice/podcast/'],
+  ['http://hearthis.at/alice/podcast/', 'http://hearthis.at/alice/podcast/'],
   [
     'https://hearthis.at/set/12345-67890/podcast/feed/',
     'https://hearthis.at/set/12345-67890/podcast/',
@@ -41,15 +41,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://hearthis.at/set/12345-67890/podcast/rss.xml/',
     'https://hearthis.at/set/12345-67890/podcast/',
   ],
-  ['http://hearthis.at/set/12345-67890/podcast/', 'https://hearthis.at/set/12345-67890/podcast/'],
+  ['http://hearthis.at/set/12345-67890/podcast/', 'http://hearthis.at/set/12345-67890/podcast/'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://hearthis.at/alice/podcast', 'https://hearthis.at/alice/podcast/'],
-  ['http://www.hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice/podcast/'],
-  ['http://www.hearthis.at/alice/podcast/', 'https://hearthis.at/alice/podcast/'],
+  ['http://www.hearthis.at/alice/podcast.xml', 'http://hearthis.at/alice/podcast/'],
+  ['http://www.hearthis.at/alice/podcast/', 'http://hearthis.at/alice/podcast/'],
   ['https://www.hearthis.at/alice/rss/', 'https://hearthis.at/alice/rss/'],
-  ['http://www.hearthis.at/new_tracks.rss', 'https://hearthis.at/new_tracks.rss'],
+  ['http://www.hearthis.at/new_tracks.rss', 'http://hearthis.at/new_tracks.rss'],
 ]
 
 const feedMainUrls = [
@@ -208,7 +208,7 @@ describe('hearthis', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(hearthis.pages, [value, key, params], false)
+      expectSchemeRead(hearthis.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -217,7 +217,7 @@ describe('hearthis', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(hearthis.pages, [value, key, params], true)
+        expectSchemeRead(hearthis.pages, [value, key, params], true)
       })
     })
   })

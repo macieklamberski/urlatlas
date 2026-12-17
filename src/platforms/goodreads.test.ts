@@ -45,7 +45,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.goodreads.com/user/updates_rss/12345',
-    'https://www.goodreads.com/user/updates_rss/12345',
+    'http://www.goodreads.com/user/updates_rss/12345',
   ],
   [
     'https://www.goodreads.com/review/list_rss/12345?shelf=read&key=abc123',
@@ -54,7 +54,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://goodreads.com/review/list_rss/12345', 'https://www.goodreads.com/review/list_rss/12345'],
+  ['http://goodreads.com/review/list_rss/12345', 'http://www.goodreads.com/review/list_rss/12345'],
   [
     'https://goodreads.com/review/list_rss/12345',
     'https://www.goodreads.com/review/list_rss/12345',

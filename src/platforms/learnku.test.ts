@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { learnku } from './learnku.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -18,8 +18,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://learnku.com/feed', 'https://learnku.com/feed'],
-  ['http://learnku.com/example/feed', 'https://learnku.com/example/feed'],
+  ['http://learnku.com/feed', 'http://learnku.com/feed'],
+  ['http://learnku.com/example/feed', 'http://learnku.com/example/feed'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -177,7 +177,7 @@ describe('learnku', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(learnku.pages, [value, key, params], false)
+      expectSchemeRead(learnku.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -186,7 +186,7 @@ describe('learnku', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(learnku.pages, [value, key, params], true)
+        expectSchemeRead(learnku.pages, [value, key, params], true)
       })
     })
   })

@@ -7,13 +7,13 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'news',
-    main: 'https://{club}.sportsregions.fr/rss/news',
+    main: '{scheme}://{club}.sportsregions.fr/rss/news',
     aliases: ['{scheme}://{club}.sportsregions.fr/rss/news'],
   },
   // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'filtered-events',
-    main: 'https://{club}.sportsregions.fr/rss/evenement?type_id={typeId}&groupe_id={groupId}',
+    main: '{scheme}://{club}.sportsregions.fr/rss/evenement?type_id={typeId}&groupe_id={groupId}',
     aliases: [
       '{scheme}://{club}.sportsregions.fr/rss/evenement?type_id={typeId}&groupe_id={groupId}',
     ],
@@ -21,17 +21,17 @@ const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'filtered-events',
-    main: 'https://{club}.sportsregions.fr/rss/evenement?type_id={typeId}',
+    main: '{scheme}://{club}.sportsregions.fr/rss/evenement?type_id={typeId}',
     aliases: ['{scheme}://{club}.sportsregions.fr/rss/evenement?type_id={typeId}'],
   },
   {
     key: 'filtered-events',
-    main: 'https://{club}.sportsregions.fr/rss/evenement?groupe_id={groupId}',
+    main: '{scheme}://{club}.sportsregions.fr/rss/evenement?groupe_id={groupId}',
     aliases: ['{scheme}://{club}.sportsregions.fr/rss/evenement?groupe_id={groupId}'],
   },
   {
     key: 'events',
-    main: 'https://{club}.sportsregions.fr/rss/evenement',
+    main: '{scheme}://{club}.sportsregions.fr/rss/evenement',
     aliases: ['{scheme}://{club}.sportsregions.fr/rss/evenement'],
   },
   { key: 'news', main: '{scheme}://{host}/rss/news', isBuildOnly: true },

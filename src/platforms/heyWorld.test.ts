@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { heyWorld } from './heyWorld.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -108,9 +108,9 @@ describe('heyWorld', () => {
       expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
     })
 
-    it('should write an http blog feed over https', () => {
+    it('should keep the scheme of an http blog feed', () => {
       const value = 'http://world.hey.com/alice/feed.atom'
-      const expected = 'https://world.hey.com/alice/feed.atom'
+      const expected = 'http://world.hey.com/alice/feed.atom'
 
       expect(getMainFeedUrl(value, [heyWorld])).toBe(expected)
     })
@@ -136,7 +136,7 @@ describe('heyWorld', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(heyWorld.pages, [value, key, params], false)
+      expectSchemeRead(heyWorld.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

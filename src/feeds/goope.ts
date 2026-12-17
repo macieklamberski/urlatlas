@@ -6,22 +6,22 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'member-news',
-    main: 'https://r.goope.jp/{site}/shokokai/member/feed.rss',
+    main: '{scheme}://r.goope.jp/{site}/shokokai/member/feed.rss',
     format: 'rdf',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/member/feed.rss'],
+    aliases: ['{scheme}://r.goope.jp/{site}/t_{templateId}/shokokai/member/feed.rss'],
   },
   {
     key: 'news',
-    main: 'https://r.goope.jp/{site}/feed.rss',
+    main: '{scheme}://r.goope.jp/{site}/feed.rss',
     format: 'rdf',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/feed.rss'],
+    aliases: ['{scheme}://r.goope.jp/{site}/t_{templateId}/feed.rss'],
   },
   // A federation of chambers of commerce collects its chambers' news under /shokokai.
   {
     key: 'association-news',
-    main: 'https://r.goope.jp/{site}/shokokai/feed.rss',
+    main: '{scheme}://r.goope.jp/{site}/shokokai/feed.rss',
     format: 'rdf',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/feed.rss'],
+    aliases: ['{scheme}://r.goope.jp/{site}/t_{templateId}/shokokai/feed.rss'],
   },
   // A site on its own domain is known only by its markers, so its feeds are built but not
   // claimed. Claimed, these rows would read r.goope.jp/shokokai/member/feed.rss, a redirect to

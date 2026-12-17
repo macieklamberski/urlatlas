@@ -19,7 +19,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
+  ['http://www.pinterest.com/alice/feed.rss', 'http://www.pinterest.com/alice/feed.rss'],
   ['https://uk.pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
   [
     'https://uk.pinterest.com/alice/garden-ideas.rss',
@@ -27,7 +27,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://uk.pinterest.com/alice/garden-ideas.rss',
-    'https://www.pinterest.com/alice/garden-ideas.rss',
+    'http://www.pinterest.com/alice/garden-ideas.rss',
   ],
 ]
 

@@ -7,10 +7,10 @@ import { digitsRegex, wordRegex } from '../utils/urls.js'
 const checks = { token: wordRegex, legacyId: digitsRegex }
 
 const feeds = feedRows([
-  { key: 'podcast', main: 'https://feeds.simplecast.com/{token}' },
+  { key: 'podcast', main: '{scheme}://feeds.simplecast.com/{token}' },
   // The old numeric feed answers 301 to the show's current feed, on the token host or off the
   // platform. No page names the id, so the row is claimed and never built.
-  { key: 'podcast', main: 'https://rss.simplecast.com/podcasts/{legacyId}/rss' },
+  { key: 'podcast', main: '{scheme}://rss.simplecast.com/podcasts/{legacyId}/rss' },
 ])
 
 export const simplecast = defineFeedUrls('simplecast', feeds, { checks })

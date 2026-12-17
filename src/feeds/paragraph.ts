@@ -7,14 +7,14 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'blog',
-    main: 'https://paragraph.com/@{username}/rss.xml',
+    main: '{scheme}://paragraph.com/@{username}/rss.xml',
     aliases: [
-      'https://paragraph.com/@{username}/feed',
-      'https://paragraph.com/@{username}/rss',
-      'https://paragraph.com/api/blogs/rss/@{username}',
+      '{scheme}://paragraph.com/@{username}/feed',
+      '{scheme}://paragraph.com/@{username}/rss',
+      '{scheme}://paragraph.com/api/blogs/rss/@{username}',
     ],
   },
-  { key: 'blog', main: 'https://api.paragraph.com/blogs/rss/@{username}' },
+  { key: 'blog', main: '{scheme}://api.paragraph.com/blogs/rss/@{username}' },
 ])
 
 export const paragraph = defineFeedUrls('paragraph', feeds)

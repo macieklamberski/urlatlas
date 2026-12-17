@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { medium } from './medium.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,25 +27,25 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
-  ['http://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['http://medium.com/feed/@carol', 'http://medium.com/@carol/feed'],
   ['https://medium.com/feed/@alice.example', 'https://medium.com/@alice.example/feed'],
   ['https://medium.com/feed/@Carol', 'https://medium.com/@Carol/feed'],
   ['https://medium.com/feed/@carol?source=rss', 'https://medium.com/@carol/feed?source=rss'],
   ['https://medium.com/feed/@carol#top', 'https://medium.com/@carol/feed#top'],
-  ['http://medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
-  ['http://medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
+  ['http://medium.com/@carol/feed', 'http://medium.com/@carol/feed'],
+  ['http://medium.com/feed/tag/fake-news', 'http://medium.com/feed/tag/fake-news'],
   [
     'http://medium.com/feed/example-weekly/tagged/machine-learning',
-    'https://medium.com/feed/example-weekly/tagged/machine-learning',
+    'http://medium.com/feed/example-weekly/tagged/machine-learning',
   ],
-  ['http://medium.com/feed/example-weekly', 'https://medium.com/feed/example-weekly'],
+  ['http://medium.com/feed/example-weekly', 'http://medium.com/feed/example-weekly'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
-  ['http://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['http://www.medium.com/feed/@carol', 'http://medium.com/@carol/feed'],
   ['https://www.medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
-  ['http://www.medium.com/@carol/feed?source=rss', 'https://medium.com/@carol/feed?source=rss'],
+  ['http://www.medium.com/@carol/feed?source=rss', 'http://medium.com/@carol/feed?source=rss'],
   ['https://www.medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
   [
     'https://www.medium.com/feed/example-weekly/tagged/machine-learning',
@@ -458,7 +458,7 @@ describe('medium', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(medium.pages, [value, key, params], false)
+      expectSchemeRead(medium.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -467,7 +467,7 @@ describe('medium', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(medium.pages, [value, key, params], true)
+        expectSchemeRead(medium.pages, [value, key, params], true)
       })
     })
   })

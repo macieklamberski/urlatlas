@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { arena } from './arena.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.are.na/alice/feed/rss', { key: 'arena:profile' }],
@@ -15,7 +15,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
+  ['http://www.are.na/alice/feed/rss', 'http://www.are.na/alice/feed/rss'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -199,7 +199,7 @@ describe('arena', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(arena.pages, [value, key, params], false)
+      expectSchemeRead(arena.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -208,7 +208,7 @@ describe('arena', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(arena.pages, [value, key, params], true)
+        expectSchemeRead(arena.pages, [value, key, params], true)
       })
     })
   })

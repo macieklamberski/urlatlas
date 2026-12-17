@@ -132,9 +132,9 @@ describe('bangumi', () => {
       expect(feedUrl).toBeUndefined()
     })
 
-    it('should build the blog feed over https for a page over http', () => {
+    it('should build the blog feed over http for a page over http', () => {
       const value = 'http://bangumi.tv/'
-      const expected = 'https://bgm.tv/feed/blog/all'
+      const expected = 'http://bgm.tv/feed/blog/all'
       const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('blog')
 
       expect(feedUrl).toBe(expected)
@@ -172,9 +172,9 @@ describe('bangumi', () => {
       expect(getMainFeedUrl(value, [bangumi])).toBe(expected)
     })
 
-    it('should return the https URL for a blog feed over http', () => {
+    it('should keep the scheme of a blog feed over http', () => {
       const value = 'http://bgm.tv/feed/blog/all'
-      const expected = 'https://bgm.tv/feed/blog/all'
+      const expected = 'http://bgm.tv/feed/blog/all'
 
       expect(getMainFeedUrl(value, [bangumi])).toBe(expected)
     })

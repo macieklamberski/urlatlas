@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead, expectSchemeRead } from './cases.js'
 import { webnode } from './webnode.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -235,7 +235,7 @@ describe('webnode', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(webnode.pages, [value, key, params], false)
+      expectSchemeRead(webnode.pages, [value, key, params], false)
     })
 
     it.each(rootPageCases)(

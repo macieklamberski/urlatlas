@@ -3,7 +3,7 @@ import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atypon } from './atypon.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead, expectSchemeRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   [
@@ -102,7 +102,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
-    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
+    'http://onlinelibrary.wiley.com/feed/12345678/most-recent',
   ],
   [
     'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',
@@ -371,10 +371,10 @@ describe('atypon', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should build the RSS journal feed over https for an http Wiley page', () => {
+    it('should build the RSS journal feed over http for an http Wiley page', () => {
       const value = 'http://onlinelibrary.wiley.com/journal/12345678'
       const params = { code: '12345678' }
-      const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-recent'
+      const expected = 'http://onlinelibrary.wiley.com/feed/12345678/most-recent'
       const feedUrl = atypon.feeds
         .forSite(value)
         ?.getFeedUrl('journal', { values: params, format: 'rss' })
@@ -492,7 +492,7 @@ describe('atypon', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(atypon.pages, [value, key, params], false)
+      expectSchemeRead(atypon.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

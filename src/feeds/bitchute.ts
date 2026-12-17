@@ -7,10 +7,10 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'channel',
-    main: 'https://api.bitchute.com/feeds/rss/channel/{channel}/',
-    aliases: ['https://www.bitchute.com/feeds/rss/channel/{channel}/'],
+    main: '{scheme}://api.bitchute.com/feeds/rss/channel/{channel}/',
+    aliases: ['{scheme}://www.bitchute.com/feeds/rss/channel/{channel}/'],
   },
-  { key: 'channel', main: 'https://old.bitchute.com/feeds/rss/channel/{channel}/' },
+  { key: 'channel', main: '{scheme}://old.bitchute.com/feeds/rss/channel/{channel}/' },
 ])
 
 export const bitchute = defineFeedUrls('bitchute', feeds)

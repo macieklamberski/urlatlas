@@ -7,6 +7,6 @@ export const hosts = { exact: ['cnblogs.com', 'www.cnblogs.com'] }
 // A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
 export const checks = { username: dotlessRegex }
 
-const pages = urlRows([{ key: 'blog', main: 'https://www.cnblogs.com/{username}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: '{scheme}://www.cnblogs.com/{username}{/tail*}' }])
 
 export const cnblogs = definePageUrls(pages, { checks })

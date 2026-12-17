@@ -8,9 +8,9 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
   {
     key: 'post-comments',
-    main: 'https://blogs.sapo.pt/commentsrss.bml?blog={blog}&ditemid={postId}',
+    main: '{scheme}://blogs.sapo.pt/commentsrss.bml?blog={blog}&ditemid={postId}',
   },
-  { key: 'comments', main: 'https://blogs.sapo.pt/commentsrss.bml?blog={blog}' },
+  { key: 'comments', main: '{scheme}://blogs.sapo.pt/commentsrss.bml?blog={blog}' },
 ])
 
 export const sapoBlogs = defineFeedUrls('sapo-blogs', feeds, {

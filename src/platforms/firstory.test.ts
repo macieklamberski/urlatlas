@@ -15,7 +15,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
-    'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
+    'http://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
   ],
   [
     'https://open.firstory.me/rss/user/ckabcdefgh0123456789klmno',

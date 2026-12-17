@@ -8,7 +8,7 @@ import { expectMainFeedUrl } from './cases.js'
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.blogger.com/feeds/123/posts/default',
-    'https://www.blogger.com/feeds/123/posts/default',
+    'http://www.blogger.com/feeds/123/posts/default',
   ],
   [
     'https://beta.blogger.com/feeds/123/456/comments/default',
@@ -32,27 +32,27 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default?redirect=false',
-    'https://www.blogger.com/feeds/123/posts/default?redirect=false',
+    'http://www.blogger.com/feeds/123/posts/default?redirect=false',
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default?orderby=updated',
-    'https://www.blogger.com/feeds/123/posts/default?orderby=updated',
+    'http://www.blogger.com/feeds/123/posts/default?orderby=updated',
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default?start-index=10&max-results=5',
-    'https://www.blogger.com/feeds/123/posts/default?max-results=5&start-index=10',
+    'http://www.blogger.com/feeds/123/posts/default?max-results=5&start-index=10',
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default?updated-min=2024-01-01&published-min=2024-01-01&updated-max=2024-12-31&published-max=2024-12-31',
-    'https://www.blogger.com/feeds/123/posts/default?published-min=2024-01-01&published-max=2024-12-31&updated-min=2024-01-01&updated-max=2024-12-31',
+    'http://www.blogger.com/feeds/123/posts/default?published-min=2024-01-01&published-max=2024-12-31&updated-min=2024-01-01&updated-max=2024-12-31',
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default/-/tech',
-    'https://www.blogger.com/feeds/123/posts/default/-/tech',
+    'http://www.blogger.com/feeds/123/posts/default/-/tech',
   ],
   [
     'http://www.blogger.com/feeds/123/comments/default',
-    'https://www.blogger.com/feeds/123/comments/default',
+    'http://www.blogger.com/feeds/123/comments/default',
   ],
 ]
 
@@ -81,9 +81,9 @@ describe('blogger', () => {
   })
 
   describe('getMainSiteUrl', () => {
-    it('should write a page of the site on its main host and scheme', () => {
+    it('should write a page of the site on its main host', () => {
       const value = 'http://blogger.com/about'
-      const expected = 'https://www.blogger.com/about'
+      const expected = 'http://www.blogger.com/about'
 
       expect(getMainSiteUrl(value, [blogger])).toBe(expected)
     })

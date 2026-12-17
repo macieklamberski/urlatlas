@@ -11,11 +11,11 @@ const checks = { id: digitsRegex }
 const pages = urlRows([
   {
     key: 'podcast',
-    main: 'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}{/tail*}',
+    main: '{scheme}://podcasts.apple.com/{locale}/podcast/{name}/id{id}{/tail*}',
     aliases: [
-      'https://podcasts.apple.com/{locale}/podcast/id{id}{/tail*}',
-      'https://podcasts.apple.com/podcast/{name}/id{id}{/tail*}',
-      'https://podcasts.apple.com/podcast/id{id}{/tail*}',
+      '{scheme}://podcasts.apple.com/{locale}/podcast/id{id}{/tail*}',
+      '{scheme}://podcasts.apple.com/podcast/{name}/id{id}{/tail*}',
+      '{scheme}://podcasts.apple.com/podcast/id{id}{/tail*}',
     ],
   },
 ])

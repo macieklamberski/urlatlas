@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { spreaker } from './spreaker.js'
 
 const feedClaimUrls = [
@@ -20,11 +20,11 @@ const edgeFeedClaimUrls = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.spreaker.com/show/12345/episodes/feed',
-    'https://www.spreaker.com/show/12345/episodes/feed',
+    'http://www.spreaker.com/show/12345/episodes/feed',
   ],
   [
     'http://www.spreaker.com/user/8960064/episodes/feed',
-    'https://www.spreaker.com/user/8960064/episodes/feed',
+    'http://www.spreaker.com/user/8960064/episodes/feed',
   ],
 ]
 
@@ -39,7 +39,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://spreaker.com/user/9560906/episodes/feed',
-    'https://www.spreaker.com/user/9560906/episodes/feed',
+    'http://www.spreaker.com/user/9560906/episodes/feed',
   ],
 ]
 
@@ -185,7 +185,7 @@ describe('spreaker', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(spreaker.pages, [value, key, params], false)
+      expectSchemeRead(spreaker.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -202,7 +202,7 @@ describe('spreaker', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(spreaker.pages, [value, key, params], true)
+        expectSchemeRead(spreaker.pages, [value, key, params], true)
       })
     })
   })

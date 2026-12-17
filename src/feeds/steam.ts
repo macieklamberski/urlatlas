@@ -8,35 +8,35 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'news',
-    main: 'https://store.steampowered.com/feeds/news/app/{appId}/',
+    main: '{scheme}://store.steampowered.com/feeds/news/app/{appId}/',
     aliases: [
-      'https://store.steampowered.com/feeds/news/app/{appId}/{appName}',
-      'https://store.steampowered.com/feeds/newshub/app/{appId}',
+      '{scheme}://store.steampowered.com/feeds/news/app/{appId}/{appName}',
+      '{scheme}://store.steampowered.com/feeds/newshub/app/{appId}',
     ],
   },
-  { key: 'community-news', main: 'https://steamcommunity.com/games/{game}/rss' },
-  { key: 'group', main: 'https://steamcommunity.com/groups/{group}/rss' },
+  { key: 'community-news', main: '{scheme}://steamcommunity.com/games/{game}/rss' },
+  { key: 'group', main: '{scheme}://steamcommunity.com/groups/{group}/rss' },
   {
     key: 'group-news',
-    main: 'https://store.steampowered.com/feeds/news/group/{clanId}',
+    main: '{scheme}://store.steampowered.com/feeds/news/group/{clanId}',
     aliases: [
-      'https://store.steampowered.com/feeds/news/group/{clanId}/{name}',
-      'https://store.steampowered.com/feeds/newshub/group/{clanId}',
+      '{scheme}://store.steampowered.com/feeds/news/group/{clanId}/{name}',
+      '{scheme}://store.steampowered.com/feeds/newshub/group/{clanId}',
     ],
   },
   {
     key: 'news-collection',
-    main: 'https://store.steampowered.com/feeds/news/collection/{collection}',
+    main: '{scheme}://store.steampowered.com/feeds/news/collection/{collection}',
     aliases: [
-      'https://store.steampowered.com/feeds/news/collection/{collection}/{name}',
-      'https://store.steampowered.com/feeds/newshub/collection/{collection}',
+      '{scheme}://store.steampowered.com/feeds/news/collection/{collection}/{name}',
+      '{scheme}://store.steampowered.com/feeds/newshub/collection/{collection}',
     ],
   },
-  { key: 'daily-deals', main: 'https://store.steampowered.com/feeds/daily_deals.xml' },
-  { key: 'new-releases', main: 'https://store.steampowered.com/feeds/newreleases.xml' },
+  { key: 'daily-deals', main: '{scheme}://store.steampowered.com/feeds/daily_deals.xml' },
+  { key: 'new-releases', main: '{scheme}://store.steampowered.com/feeds/newreleases.xml' },
   {
     key: 'weekly-top-sellers',
-    main: 'https://store.steampowered.com/feeds/weeklytopsellers.xml',
+    main: '{scheme}://store.steampowered.com/feeds/weeklytopsellers.xml',
   },
 ])
 

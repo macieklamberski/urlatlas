@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { hatenaAntenna } from './hatenaAntenna.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -207,7 +207,7 @@ describe('hatenaAntenna', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(hatenaAntenna.pages, [value, key, params], false)
+      expectSchemeRead(hatenaAntenna.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -219,7 +219,7 @@ describe('hatenaAntenna', () => {
       const page = hatenaAntenna.pages.readUrl(value)
 
       expect(page?.key).toBe('group')
-      expect(page?.values).toEqual({ username: 'alice', groupId: '390986' })
+      expect(page?.values).toEqual({ username: 'alice', groupId: '390986', scheme: 'https' })
     })
   })
 })

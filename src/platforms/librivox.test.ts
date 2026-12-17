@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { librivox } from './librivox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,8 +17,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://librivox.org/rss/12345', 'https://librivox.org/rss/12345'],
-  ['http://librivox.org/rss/latest_releases', 'https://librivox.org/rss/latest_releases'],
+  ['http://librivox.org/rss/12345', 'http://librivox.org/rss/12345'],
+  ['http://librivox.org/rss/latest_releases', 'http://librivox.org/rss/latest_releases'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -161,7 +161,7 @@ describe('librivox', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      expectRead(librivox.pages, [value, key, params], false)
+      expectSchemeRead(librivox.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -170,7 +170,7 @@ describe('librivox', () => {
 
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectRead(librivox.pages, [value, key, params], true)
+        expectSchemeRead(librivox.pages, [value, key, params], true)
       })
     })
   })
