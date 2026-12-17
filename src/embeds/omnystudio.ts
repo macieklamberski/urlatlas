@@ -1,6 +1,6 @@
 import { hosts } from '../pages/omnystudio.js'
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A clip's artwork sits beside its page as `image.jpg`, and no slug holds a dot.
@@ -9,7 +9,7 @@ const checks = { clip: dotlessRegex, playlist: dotlessRegex }
 // The player matches its route words in lowercase only and answers 308 from a trailing slash and
 // 301 from www. `media` picks the video rendering and `t` a start position. A clip's and a
 // playlist's page name the same item, and refuse framing.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'clip',
     main: 'https://omny.fm/shows/{show}/{clip}/embed{?media,t}',
@@ -35,4 +35,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const omnystudio = defineTable(embeds, embedOptions)
+export const omnystudio = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // Every account host serves its forms, as `form.typeform.com` does. The apex redirects to www,
 // which serves no form.
@@ -9,7 +9,7 @@ const hosts = { tenant: ['typeform.com'] }
 // account's own host serves the same form. The server matches `to` in lowercase only and answers
 // the same with a trailing slash. A form kept in Typeform's EU data center plays on
 // `form.eu.typeform.com`, which serves every other form too, so its main URL keeps that host.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'form',
     main: 'https://form.typeform.com/to/{formId}',
@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const typeform = defineTable(embeds, embedOptions)
+export const typeform = defineEmbedUrls(embeds, embedOptions)

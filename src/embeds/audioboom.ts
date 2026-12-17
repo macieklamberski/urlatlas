@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex, versionRegex } from '../utils/urls.js'
 
 // The player serves on embeds.audioboom.com and on the site's own hosts. audioboo.fm was the
@@ -14,7 +14,7 @@ const checks = { postId: digitsRegex, slug: dotlessRegex, version: versionRegex 
 
 // Every version of the player plays the post, and v4 is the current one. The post page names the
 // same post, and `/boos/` is the pre-rename route, which answers 301 to `/posts/`.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'post',
     main: 'https://embeds.audioboom.com/posts/{postId}/embed/v4',
@@ -45,4 +45,4 @@ const embedOptions = {
   lenient: { trailingSlash: true },
 }
 
-export const audioboom = defineTable(embeds, embedOptions)
+export const audioboom = defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The widget routes serve on the widget host and on the host of the retired Flash frame.
 const widgetHosts = { exact: ['cdn.flipsnack.com', 'files.flipsnack.com'] }
@@ -8,7 +8,7 @@ const widgetHosts = { exact: ['cdn.flipsnack.com', 'files.flipsnack.com'] }
 // reads it in the browser. The older widgets and the retired Flash frame name the same item in
 // `hash`. The embed's `hash` is the base64 of the account id and the item hash, which no
 // template can decode, so the embed is its own main URL.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'flipbook',
     main: 'https://cdn.flipsnack.com/widget/v2/widget.html?hash={hash}',
@@ -32,4 +32,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const flipsnack = defineTable(embeds, embedOptions)
+export const flipsnack = defineEmbedUrls(embeds, embedOptions)
