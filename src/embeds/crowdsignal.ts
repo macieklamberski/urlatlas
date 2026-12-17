@@ -2,10 +2,10 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// The retired Polldaddy hosts. `secure.` and `static.` serve the loader script, and the poll page
-// on the apex and `www.` answers 301 onto `poll.fm/{pollId}`.
-const loaderHosts = {
-  exact: ['polldaddy.com', 'secure.polldaddy.com', 'static.polldaddy.com'],
+// `poll.fm` serves the poll. On the retired Polldaddy hosts, `secure.` and `static.` serve the
+// loader script, and the poll page on the apex and `www.` answers 301 onto `poll.fm/{pollId}`.
+const pollHosts = {
+  exact: ['poll.fm', 'polldaddy.com', 'secure.polldaddy.com', 'static.polldaddy.com'],
 }
 
 // A poll id is digits, which keeps the frame's own `/embed` route from reading as a poll.
@@ -30,7 +30,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: loaderHosts,
+  hosts: pollHosts,
   checks,
   isQueryKept: false,
   isFragmentKept: false,

@@ -5,7 +5,15 @@ import { embedRows } from '../utils/rows.js'
 
 // Microsoft Learn took over Channel 9's videos, and `docs.microsoft.com` answers 301 onto
 // `learn.microsoft.com` with the path kept.
-const hosts = { exact: ['learn.microsoft.com', 'docs.microsoft.com'] }
+const hosts = {
+  exact: [
+    'learn.microsoft.com',
+    'docs.microsoft.com',
+    'learn-video.azurefd.net',
+    'aka.ms',
+    'channel9.msdn.com',
+  ],
+}
 
 const checks = { locale: isLocaleOrRegion }
 

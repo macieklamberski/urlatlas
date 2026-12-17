@@ -3,7 +3,7 @@ import { embedRows } from '../utils/rows.js'
 
 // An account's own domain serves its books at the root. A book there can live on that domain
 // alone, so the main URL keeps it.
-const customHosts = { tenant: ['aflip.in', 'hflip.co'] }
+const embedHosts = { exact: ['heyzine.com', 'cdn.heyzine.com'], tenant: ['aflip.in', 'hflip.co'] }
 
 // The viewer serves a book on `heyzine.com` and `cdn.heyzine.com` by its id or its custom slug,
 // with or without `.html`, the same bytes either way. A slug the publisher did not write with
@@ -43,7 +43,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: customHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   isFragmentKept: false,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
