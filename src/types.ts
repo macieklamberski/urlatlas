@@ -1,4 +1,5 @@
 import type {
+  UrlBuildOptions,
   UrlHosts,
   UrlMainOptions,
   UrlMatch,
@@ -103,6 +104,29 @@ export type IconUrlRow<Key extends string = string> = UrlRow<Key> & {
   // The generic image of an entity with none set: a read returns it, so a caller refuses it, and a
   // build skips it.
   isPlaceholder?: boolean
+}
+
+// A built icon URL with the pointers and value of the row that built it.
+export type IconEntry<Key extends string = string> = {
+  uri: string
+  key: Key
+  pointers?: Array<string>
+  value?: string
+}
+
+export type IconUrlTable<Key extends string = string, Row = IconUrlRow<Key>> = Omit<
+  UrlTable<Key, Row>,
+  'forSite'
+> & {
+  // The URL the first row of the key builds, a placeholder row skipped, with that row's fields.
+  getIconEntry: (
+    key: Key,
+    values?: UrlValues,
+    options?: UrlBuildOptions<Row>,
+  ) => IconEntry<Key> | undefined
+  forSite: (
+    url: string,
+  ) => Pick<IconUrlTable<Key, Row>, 'buildUrl' | 'buildUrls' | 'getIconEntry'> | undefined
 }
 
 // The role of a favicon row: an image URL, a JSON URL that holds the image, a generic image to

@@ -15,6 +15,8 @@ export type {
   FeedHint,
   FeedSpellings,
   FeedUrlTable,
+  IconEntry,
+  IconUrlTable,
   Platform,
 } from '../types.js'
 export { getMainFaviconUrl } from '../utils/favicons.js'

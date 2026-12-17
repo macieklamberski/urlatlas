@@ -8,6 +8,7 @@ import type {
   FaviconUrlTable,
   PlatformTableOptions,
 } from '../types.js'
+import { buildRowEntry } from './icons.js'
 import type { ExactRow } from './rows.js'
 import { defineTable } from './tables.js'
 
@@ -42,32 +43,25 @@ export const defineFaviconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends F
       key: Key,
       { values, rawValues, variant }: FaviconBuildOptions = {},
     ): BuiltSpellings | undefined => {
-      for (const row of urls.rows) {
-        if (row.key !== key || (variant !== undefined && row.variant !== variant)) {
-          continue
+      const entry = buildRowEntry(urls.rows, key, (isRow, row) => {
+        if (variant !== undefined && row.variant !== variant) {
+          return
         }
 
-        const uris = page.buildUrls(key, values, {
-          rawValues,
-          select: (candidate) => candidate.main === row.main && candidate.variant === row.variant,
-        })
+        const uris = page.buildUrls(key, values, { rawValues, select: isRow })
 
         if (uris.length === 0) {
-          continue
+          return
         }
 
-        const built: BuiltSpellings = { uri: uris, key }
+        return uris
+      })
 
-        if (row.pointers) {
-          built.pointers = row.pointers
-        }
-
-        if (row.value) {
-          built.value = row.value
-        }
-
-        return built
+      if (!entry) {
+        return
       }
+
+      return { ...entry, key }
     }
 
     return {
