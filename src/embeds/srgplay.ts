@@ -39,7 +39,7 @@ const embeds = embedRows([
       'https://www.sf.tv/videoplayer/embed/{id}&{settings}',
       'https://videoportal.sf.tv/video?id={id}',
     ],
-    page: 'https://www.srf.ch/play/tv/-/video/-?urn=urn:srf:video:{id}',
+    page: { main: 'https://www.srf.ch/play/tv/-/video/-?urn=urn:srf:video:{id}' },
   },
   {
     key: 'video',
@@ -52,7 +52,7 @@ const embeds = embedRows([
       'https://www.rts.ch/play/tv/{show}/video/{slug}?urn=urn:rts:video:{id}{&startTime}',
       'https://www.rts.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
-    page: 'https://www.rts.ch/play/tv/-/video/-?urn=urn:rts:video:{id}',
+    page: { main: 'https://www.rts.ch/play/tv/-/video/-?urn=urn:rts:video:{id}' },
   },
   {
     key: 'video',
@@ -65,7 +65,7 @@ const embeds = embedRows([
       'https://www.rsi.ch/play/tv/{show}/video/{slug}?urn=urn:rsi:video:{id}{&startTime}',
       'https://www.rsi.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
-    page: 'https://www.rsi.ch/play/tv/-/video/-?urn=urn:rsi:video:{id}',
+    page: { main: 'https://www.rsi.ch/play/tv/-/video/-?urn=urn:rsi:video:{id}' },
   },
   {
     key: 'video',
@@ -78,7 +78,7 @@ const embeds = embedRows([
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn=urn:rtr:video:{id}{&startTime}',
       'https://www.rtr.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
     ],
-    page: 'https://www.rtr.ch/play/tv/-/video/-?urn=urn:rtr:video:{id}',
+    page: { main: 'https://www.rtr.ch/play/tv/-/video/-?urn=urn:rtr:video:{id}' },
   },
   {
     key: 'media',

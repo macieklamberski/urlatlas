@@ -15,13 +15,13 @@ const embeds = embedRows([
       '{scheme}://{host}/shows/{show}/episodes/{episode}/embed',
       '{scheme}://{host}/shows/{show}/episodes/{episode}',
     ],
-    page: 'https://art19.com/shows/{show}/episodes/{episode}',
+    page: { main: 'https://art19.com/shows/{show}/episodes/{episode}' },
   },
   {
     key: 'show',
     main: 'https://art19.com/shows/{show}/embed',
     aliases: ['{scheme}://{host}/shows/{show}/embed', '{scheme}://{host}/shows/{show}'],
-    page: 'https://art19.com/shows/{show}',
+    page: { main: 'https://art19.com/shows/{show}' },
   },
 ])
 

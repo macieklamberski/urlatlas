@@ -23,7 +23,7 @@ const embeds = embedRows([
       'https://embed.tumblr.com/embed/post/t:{blogKey}/{postId}',
       'https://embed.tumblr.com/embed/post/{blogKey}/{postId}',
     ],
-    page: 'https://www.tumblr.com/{blog}/{postId}',
+    page: { main: 'https://www.tumblr.com/{blog}/{postId}' },
   },
   {
     key: 'post',
@@ -33,7 +33,7 @@ const embeds = embedRows([
       '{scheme}://www.tumblr.com/{blog}/{postId}{/tail*}',
       '{scheme}://{blog}.tumblr.com/post/{postId}{/tail*}',
     ],
-    page: 'https://www.tumblr.com/{blog}/{postId}',
+    page: { main: 'https://www.tumblr.com/{blog}/{postId}' },
   },
 ])
 

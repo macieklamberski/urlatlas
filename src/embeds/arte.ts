@@ -17,7 +17,7 @@ const embeds = embedRows([
       'https://www.arte.tv/guide/{language}/{id}/{slug}',
       'https://api.arte.tv/api/player/{version}/config/{language}/{id}',
     ],
-    page: 'https://www.arte.tv/{language}/videos/{id}/',
+    page: { main: 'https://www.arte.tv/{language}/videos/{id}/' },
   },
   // The retired players hold the program's config URL in `json_url`, under
   // `/player/{playerVersion}/` or no version, as `index.html` or `index.php`. The versioned ones

@@ -14,13 +14,13 @@ const embeds = embedRows([
     key: 'show',
     main: 'https://www.buzzsprout.com/{podcastId}?iframe=true&tags={tags}',
     aliases: ['{scheme}://{host}/{podcastId}.js?tags={tags}'],
-    page: 'https://www.buzzsprout.com/{podcastId}',
+    page: { main: 'https://www.buzzsprout.com/{podcastId}' },
   },
   {
     key: 'show',
     main: 'https://www.buzzsprout.com/{podcastId}?iframe=true',
     aliases: ['{scheme}://{host}/{podcastId}.js', '{scheme}://{host}/{podcastId}'],
-    page: 'https://www.buzzsprout.com/{podcastId}',
+    page: { main: 'https://www.buzzsprout.com/{podcastId}' },
   },
   // The embed code writes the episode's slug, which is decorative. A build given no slug leaves it
   // out.
@@ -33,7 +33,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{podcastId}/{episodeId}-{slug}',
       '{scheme}://{host}/{podcastId}/episodes/{episodeId}-{slug}',
     ],
-    page: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}',
+    page: { main: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}' },
   },
   {
     key: 'episode',
@@ -44,7 +44,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{podcastId}/{episodeId}',
       '{scheme}://{host}/{podcastId}/episodes/{episodeId}',
     ],
-    page: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}',
+    page: { main: 'https://www.buzzsprout.com/{podcastId}/episodes/{episodeId}' },
   },
 ])
 

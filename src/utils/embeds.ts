@@ -45,10 +45,6 @@ const getHostAliases = (
   return [`{scheme}://{host}${template.slice(origin[0].length)}`]
 }
 
-const getLinkMain = (link: EmbedLinkRow | undefined): string | undefined => {
-  return isString(link) ? link : link?.main
-}
-
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
 // its row only when no player template reads the URL, so a page never outranks a row's own
@@ -69,15 +65,13 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     key: Row['key'],
     link: EmbedLinkRow | undefined,
   ): Array<UrlRow<Row['key']>> => {
-    const main = getLinkMain(link)
-
-    if (!main) {
+    if (!link) {
       return []
     }
 
-    const aliases = isString(link) ? [] : (link?.aliases ?? [])
+    const aliases = [...(link.aliases ?? []), ...getHostAliases(link.main, isTableHost)]
 
-    return [{ key, main, aliases: [...aliases, ...getHostAliases(main, isTableHost)] }]
+    return [{ key, main: link.main, aliases }]
   }
 
   const pageRows = rows.flatMap((row) => toLinkRows(row.key, row.page))
@@ -100,7 +94,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     return table.buildUrl(page.key, page.values, {
       ...writeOptions,
       rawValues: page.rawValues,
-      select: (row) => getLinkMain(row.page) === page.row.main,
+      select: (row) => row.page?.main === page.row.main,
     })
   }
 
@@ -146,7 +140,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
 
   const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
     const read = readUrl(url, pageOptions)
-    const page = getLinkMain(read?.row.page)
+    const page = read?.row.page?.main
 
     if (!read || !page) {
       return

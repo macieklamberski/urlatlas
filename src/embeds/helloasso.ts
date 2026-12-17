@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'form',
     main: 'https://www.helloasso.com/associations/{org}/{kind}/{slug}/widget',
     aliases: ['https://www.helloasso.com/associations/{org}/{kind}/{slug}/widget-{variant}'],
-    page: 'https://www.helloasso.com/associations/{org}/{kind}/{slug}',
+    page: { main: 'https://www.helloasso.com/associations/{org}/{kind}/{slug}' },
   },
 ])
 

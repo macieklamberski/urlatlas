@@ -22,7 +22,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{language}/view/{slug}-{id}',
       '{scheme}://{host}/{language}/view/{id}',
     ],
-    page: 'https://tenor.com/view/{id}',
+    page: { main: 'https://tenor.com/view/{id}' },
   },
 ])
 

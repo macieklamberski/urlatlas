@@ -13,7 +13,7 @@ const embeds = embedRows([
       'https://www.imdb.com/video/{source}/{id}/imdb/embed',
       'https://www.imdb.com/video/{source}/{id}/',
     ],
-    page: 'https://www.imdb.com/video/{id}/',
+    page: { main: 'https://www.imdb.com/video/{id}/' },
   },
 ])
 

@@ -14,12 +14,12 @@ const embeds = embedRows([
   {
     key: 'show',
     main: 'https://www.democracynow.org/embed/show/{year}/{month}/{day}',
-    page: 'https://www.democracynow.org/shows/{year}/{month}/{day}',
+    page: { main: 'https://www.democracynow.org/shows/{year}/{month}/{day}' },
   },
   {
     key: 'headlines',
     main: 'https://www.democracynow.org/embed/headlines/{year}/{month}/{day}',
-    page: 'https://www.democracynow.org/{year}/{month}/{day}/headlines',
+    page: { main: 'https://www.democracynow.org/{year}/{month}/{day}/headlines' },
   },
   {
     key: 'story',
@@ -27,7 +27,7 @@ const embeds = embedRows([
     aliases: [
       'https://www.democracynow.org/embed_show_v2/{width}/{year}/{month}/{day}/story/{slug}',
     ],
-    page: 'https://www.democracynow.org/{year}/{month}/{day}/{slug}',
+    page: { main: 'https://www.democracynow.org/{year}/{month}/{day}/{slug}' },
   },
 ])
 

@@ -18,22 +18,22 @@ const embeds = embedRows([
   {
     key: 'notebook',
     main: 'https://observablehq.com/embed/@{owner}/{notebook}@{version}{?cells,cell}',
-    page: 'https://observablehq.com/@{owner}/{notebook}',
+    page: { main: 'https://observablehq.com/@{owner}/{notebook}' },
   },
   {
     key: 'notebook',
     main: 'https://observablehq.com/embed/@{owner}/{notebook}{?cells,cell}',
-    page: 'https://observablehq.com/@{owner}/{notebook}',
+    page: { main: 'https://observablehq.com/@{owner}/{notebook}' },
   },
   {
     key: 'notebook',
     main: 'https://observablehq.com/embed/{id}@{version}{?cells,cell}',
-    page: 'https://observablehq.com/d/{id}',
+    page: { main: 'https://observablehq.com/d/{id}' },
   },
   {
     key: 'notebook',
     main: 'https://observablehq.com/embed/{id}{?cells,cell}',
-    page: 'https://observablehq.com/d/{id}',
+    page: { main: 'https://observablehq.com/d/{id}' },
   },
 ])
 

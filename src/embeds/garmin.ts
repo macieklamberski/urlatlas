@@ -19,7 +19,7 @@ const embeds = embedRows([
       'https://connect.garmin.com/modern/activity/{id}',
       'https://connect.garmin.com/activity/{id}',
     ],
-    page: 'https://connect.garmin.com/app/activity/{id}',
+    page: { main: 'https://connect.garmin.com/app/activity/{id}' },
   },
   {
     key: 'course',
@@ -33,7 +33,7 @@ const embeds = embedRows([
       'https://connect.garmin.com/modern/course/{id}',
       'https://connect.garmin.com/course/{id}',
     ],
-    page: 'https://connect.garmin.com/app/course/{id}',
+    page: { main: 'https://connect.garmin.com/app/course/{id}' },
   },
 ])
 

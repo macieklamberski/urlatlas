@@ -32,7 +32,7 @@ const embeds = embedRows([
       '{scheme}://{host}/embed/{libraryId}/{videoId}{?t,loop}',
       '{scheme}://{host}/play/{libraryId}/{videoId}{?t,loop}',
     ],
-    page: 'https://player.mediadelivery.net/play/{libraryId}/{videoId}',
+    page: { main: 'https://player.mediadelivery.net/play/{libraryId}/{videoId}' },
   },
 ])
 

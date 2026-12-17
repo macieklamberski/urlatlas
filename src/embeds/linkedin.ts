@@ -15,13 +15,13 @@ const embeds = embedRows([
     key: 'post',
     main: 'https://www.linkedin.com/embed/feed/update/urn:li:activity:{activityId}',
     aliases: ['{scheme}://www.linkedin.com/posts/{slug}-activity-{activityId}-{token}'],
-    page: 'https://www.linkedin.com/feed/update/urn:li:activity:{activityId}',
+    page: { main: 'https://www.linkedin.com/feed/update/urn:li:activity:{activityId}' },
   },
   {
     key: 'post',
     main: 'https://www.linkedin.com/embed/feed/update/{urn}',
     aliases: ['{scheme}://www.linkedin.com/feed/update/{urn}'],
-    page: 'https://www.linkedin.com/feed/update/{urn}',
+    page: { main: 'https://www.linkedin.com/feed/update/{urn}' },
   },
 ])
 

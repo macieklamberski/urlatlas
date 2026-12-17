@@ -29,13 +29,13 @@ const embeds = embedRows([
       '{scheme}://{host}/runs/{activityId}/embed/{embedToken}',
       '{scheme}://{host}/activities/{activityId}',
     ],
-    page: 'https://www.strava.com/activities/{activityId}',
+    page: { main: 'https://www.strava.com/activities/{activityId}' },
   },
   {
     key: 'route',
     main: 'https://strava-embeds.com/route/{routeId}',
     aliases: ['{scheme}://{host}/routes/{routeId}'],
-    page: 'https://www.strava.com/routes/{routeId}',
+    page: { main: 'https://www.strava.com/routes/{routeId}' },
   },
   {
     key: 'athlete',
@@ -59,7 +59,7 @@ const embeds = embedRows([
       '{scheme}://{host}/segments/{segmentId}/embed',
       '{scheme}://{host}/segments/{segmentId}',
     ],
-    page: 'https://www.strava.com/segments/{segmentId}',
+    page: { main: 'https://www.strava.com/segments/{segmentId}' },
   },
 ])
 

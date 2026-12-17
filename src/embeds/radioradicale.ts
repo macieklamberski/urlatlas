@@ -25,7 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/scheda/{id}/{slug}',
       '{scheme}://{host}/scheda/{id}',
     ],
-    page: 'https://www.radioradicale.it/scheda/{id}',
+    page: { main: 'https://www.radioradicale.it/scheda/{id}' },
   },
 ])
 

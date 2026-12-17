@@ -21,19 +21,19 @@ const embeds = embedRows([
       '{scheme}://{host}/v/{slug}/oembed#t={t}&{+options}',
       '{scheme}://{host}/v/{slug}#t={t}&{+options}',
     ],
-    page: 'https://media.ccc.de/v/{slug}',
+    page: { main: 'https://media.ccc.de/v/{slug}' },
   },
   {
     key: 'talk',
     main: 'https://media.ccc.de/v/{slug}/oembed#t={t}',
     aliases: ['{scheme}://{host}/v/{slug}/oembed#t={t}', '{scheme}://{host}/v/{slug}#t={t}'],
-    page: 'https://media.ccc.de/v/{slug}',
+    page: { main: 'https://media.ccc.de/v/{slug}' },
   },
   {
     key: 'talk',
     main: 'https://media.ccc.de/v/{slug}/oembed',
     aliases: ['{scheme}://{host}/v/{slug}/oembed', '{scheme}://{host}/v/{slug}'],
-    page: 'https://media.ccc.de/v/{slug}',
+    page: { main: 'https://media.ccc.de/v/{slug}' },
   },
 ])
 

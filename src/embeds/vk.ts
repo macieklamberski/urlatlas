@@ -23,19 +23,19 @@ const embeds = embedRows([
       '{scheme}://{host}/video_embed?oid={oid}&id={id}{&hash,t}',
       '{scheme}://{host}/video{oid}_{id}{?t}',
     ],
-    page: 'https://vkvideo.ru/video{oid}_{id}',
+    page: { main: 'https://vkvideo.ru/video{oid}_{id}' },
   },
   {
     key: 'clip',
     main: 'https://vk.ru/clip_ext.php?oid={oid}&id={id}{&hash,t}',
     aliases: ['{scheme}://{host}/clip_ext.php?oid={oid}&id={id}{&hash,t}'],
-    page: 'https://vkvideo.ru/clip{oid}_{id}',
+    page: { main: 'https://vkvideo.ru/clip{oid}_{id}' },
   },
   {
     key: 'post',
     main: 'https://vk.ru/widget_post.php?owner_id={ownerId}&post_id={postId}&hash={hash}',
     aliases: ['{scheme}://{host}/widget_post.php?owner_id={ownerId}&post_id={postId}&hash={hash}'],
-    page: 'https://vk.ru/wall{ownerId}_{postId}',
+    page: { main: 'https://vk.ru/wall{ownerId}_{postId}' },
   },
   {
     key: 'playlist',

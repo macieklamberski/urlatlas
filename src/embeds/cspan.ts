@@ -13,7 +13,7 @@ const embeds = embedRows([
       'https://www.c-span.org/video/?{id}/{slug}{&start}',
       'https://www.c-span.org/video/?{id}{&start}',
     ],
-    page: 'https://www.c-span.org/video/?{id}',
+    page: { main: 'https://www.c-span.org/video/?{id}' },
   },
 ])
 

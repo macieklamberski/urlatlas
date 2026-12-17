@@ -26,14 +26,14 @@ const embeds = embedRows([
     key: 'webmap',
     main: `https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap={id}${mapViewerQuery}`,
     aliases: [`{scheme}://{host}/apps/mapviewer/index.html?webmap={id}${mapViewerQuery}`],
-    page: 'https://www.arcgis.com/apps/mapviewer/index.html?webmap={id}',
+    page: { main: 'https://www.arcgis.com/apps/mapviewer/index.html?webmap={id}' },
   },
   {
     key: 'webmap',
     variant: 'classicEmbed',
     main: `https://www.arcgis.com/apps/Embed/index.html?webmap={id}${classicEmbedQuery}`,
     aliases: [`{scheme}://{host}/apps/Embed/index.html?webmap={id}${classicEmbedQuery}`],
-    page: 'https://www.arcgis.com/home/webmap/embedViewer.html?webmap={id}',
+    page: { main: 'https://www.arcgis.com/home/webmap/embedViewer.html?webmap={id}' },
   },
   {
     key: 'webmap',
@@ -44,13 +44,13 @@ const embeds = embedRows([
       '{scheme}://{host}/home/webmap/templates/OnePane/basicviewer/embed.html?webmap={id}&gcsextent={extent}',
       '{scheme}://{host}/home/webmap/templates/OnePane/basicviewer/embed.html?webmap={id}',
     ],
-    page: 'https://www.arcgis.com/home/webmap/embedViewer.html?webmap={id}',
+    page: { main: 'https://www.arcgis.com/home/webmap/embedViewer.html?webmap={id}' },
   },
   {
     key: 'app',
     main: 'https://www.arcgis.com/apps/instant/{template}/index.html?appid={id}{&locale}',
     aliases: ['{scheme}://{host}/apps/instant/{template}/index.html?appid={id}{&locale}'],
-    page: 'https://www.arcgis.com/apps/instant/{template}/index.html?appid={id}',
+    page: { main: 'https://www.arcgis.com/apps/instant/{template}/index.html?appid={id}' },
   },
   // The app shell names the dashboard in the fragment, with the dashboard's settings behind it
   // after a `?` or a second `#`, and the retired Operations Dashboard shell answers 301 onto it.
@@ -65,31 +65,31 @@ const embeds = embedRows([
       '{scheme}://{host}/apps/opsdashboard/index.html#/{dashboardId}',
       '{scheme}://{host}/apps/dashboards/{dashboardId}{?locale}',
     ],
-    page: 'https://www.arcgis.com/apps/dashboards/{dashboardId}',
+    page: { main: 'https://www.arcgis.com/apps/dashboards/{dashboardId}' },
   },
   // The route word serves the same story capitalized.
   {
     key: 'story',
     main: 'https://storymaps.arcgis.com/stories/{id}{?locale}',
     aliases: ['https://storymaps.arcgis.com/Stories/{id}{?locale}'],
-    page: 'https://storymaps.arcgis.com/stories/{id}',
+    page: { main: 'https://storymaps.arcgis.com/stories/{id}' },
   },
   // `item` opens that item of a collection.
   {
     key: 'collection',
     main: 'https://storymaps.arcgis.com/collections/{id}{?item,locale}',
-    page: 'https://storymaps.arcgis.com/collections/{id}',
+    page: { main: 'https://storymaps.arcgis.com/collections/{id}' },
   },
   // A page of an experience opens the experience on that page.
   {
     key: 'experience',
     main: 'https://experience.arcgis.com/experience/{id}/page/{page}{?locale}',
-    page: 'https://experience.arcgis.com/experience/{id}',
+    page: { main: 'https://experience.arcgis.com/experience/{id}' },
   },
   {
     key: 'experience',
     main: 'https://experience.arcgis.com/experience/{id}{?locale}',
-    page: 'https://experience.arcgis.com/experience/{id}',
+    page: { main: 'https://experience.arcgis.com/experience/{id}' },
   },
 ])
 

@@ -21,7 +21,7 @@ const embeds = embedRows([
       '{scheme}://{media}.giphy.com/media/{id}/giphy.gif',
       '{scheme}://{media}.giphy.com/media/v1.{cid}/{id}/giphy.gif',
     ],
-    page: 'https://giphy.com/gifs/{id}',
+    page: { main: 'https://giphy.com/gifs/{id}' },
   },
 ])
 

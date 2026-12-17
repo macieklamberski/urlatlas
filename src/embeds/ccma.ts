@@ -22,7 +22,7 @@ const embeds = embedRows([
       '{scheme}://{host}/video/{id}/',
       '{scheme}://{host}/videos/{id}',
     ],
-    page: 'https://www.ccma.cat/video/{id}/',
+    page: { main: 'https://www.ccma.cat/video/{id}/' },
   },
   {
     key: 'audio',

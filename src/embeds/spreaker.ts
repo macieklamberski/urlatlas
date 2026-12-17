@@ -19,7 +19,7 @@ const embeds = embedRows([
       '{scheme}://{host}/episode/{episodeId}',
       '{scheme}://{host}/episode/{slug}--{episodeId}',
     ],
-    page: 'https://www.spreaker.com/episode/{episodeId}',
+    page: { main: 'https://www.spreaker.com/episode/{episodeId}' },
   },
   {
     key: 'show',
@@ -29,7 +29,7 @@ const embeds = embedRows([
       '{scheme}://{host}/show/{showId}',
       '{scheme}://{host}/podcast/{slug}--{showId}',
     ],
-    page: 'https://www.spreaker.com/show/{showId}',
+    page: { main: 'https://www.spreaker.com/show/{showId}' },
   },
 ])
 

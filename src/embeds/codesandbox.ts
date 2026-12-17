@@ -14,13 +14,13 @@ const embeds = embedRows([
     key: 'project',
     main: 'https://codesandbox.io/p/{kind}/{id}?embed=1{&file}',
     aliases: ['https://codesandbox.io/p/{kind}/{id}{?file}'],
-    page: 'https://codesandbox.io/p/{kind}/{id}',
+    page: { main: 'https://codesandbox.io/p/{kind}/{id}' },
   },
   {
     key: 'sandbox',
     main: 'https://codesandbox.io/embed/{id}{?module}',
     aliases: ['https://codesandbox.io/s/{id}{?module}'],
-    page: 'https://codesandbox.io/s/{id}',
+    page: { main: 'https://codesandbox.io/s/{id}' },
   },
 ])
 

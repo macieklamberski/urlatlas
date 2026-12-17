@@ -23,7 +23,7 @@ const embeds = embedRows([
       'http://files.indavideo.hu/player/vc_o.swf?vID={id}',
       'http://assets.indavideo.hu/swf/player.swf?vID={id}',
     ],
-    page: 'https://indavideo.hu/video/{id}',
+    page: { main: 'https://indavideo.hu/video/{id}' },
   },
 ])
 

@@ -16,7 +16,7 @@ const embeds = embedRows([
       'https://www.bundestag.de/mediathek/video?videoid={id}',
       'https://www.bundestag.de/mediathek?videoid={id}',
     ],
-    page: 'https://dbtg.tv/cvid/{id}',
+    page: { main: 'https://dbtg.tv/cvid/{id}' },
   },
 ])
 

@@ -12,13 +12,13 @@ const embeds = embedRows([
   {
     key: 'app',
     main: 'https://store.steampowered.com/widget/{appId}/{subId}/{?t}',
-    page: 'https://store.steampowered.com/app/{appId}/',
+    page: { main: 'https://store.steampowered.com/app/{appId}/' },
   },
   {
     key: 'app',
     main: 'https://store.steampowered.com/widget/{appId}/{?t}',
     aliases: ['https://store.steampowered.com/app/{appId}/{slug}/'],
-    page: 'https://store.steampowered.com/app/{appId}/',
+    page: { main: 'https://store.steampowered.com/app/{appId}/' },
   },
 ])
 

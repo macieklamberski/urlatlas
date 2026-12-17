@@ -27,7 +27,7 @@ const embeds = embedRows([
       'https://public.tableausoftware.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
       'https://publicrevizit.tableausoftware.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
     ],
-    page: 'https://public.tableau.com/views/{workbook}/{sheet}',
+    page: { main: 'https://public.tableau.com/views/{workbook}/{sheet}' },
   },
 ])
 

@@ -6,12 +6,12 @@ const embeds = embedRows([
   {
     key: 'card',
     main: 'https://www.kickstarter.com/projects/{creator}/{project}/widget/card.html',
-    page: 'https://www.kickstarter.com/projects/{creator}/{project}',
+    page: { main: 'https://www.kickstarter.com/projects/{creator}/{project}' },
   },
   {
     key: 'video',
     main: 'https://www.kickstarter.com/projects/{creator}/{project}/widget/video.html',
-    page: 'https://www.kickstarter.com/projects/{creator}/{project}',
+    page: { main: 'https://www.kickstarter.com/projects/{creator}/{project}' },
   },
 ])
 

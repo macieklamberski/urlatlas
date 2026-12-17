@@ -101,7 +101,7 @@ const embeds = embedRows([
     key: 'playlist',
     main: 'https://soundcloud.com/{username}/sets/{set}',
     aliases: ['{scheme}://{host}/{username}/sets/{set}'],
-    page: 'https://soundcloud.com/{username}/sets/{set}',
+    page: { main: 'https://soundcloud.com/{username}/sets/{set}' },
   },
   // Above the user row: once its tab check refuses a track, only templates of the same shape read,
   // and a token in the query is another shape.
@@ -117,13 +117,13 @@ const embeds = embedRows([
     key: 'user',
     main: 'https://soundcloud.com/{username}',
     aliases: ['{scheme}://{host}/{username}', '{scheme}://{host}/{username}/{tab}'],
-    page: 'https://soundcloud.com/{username}',
+    page: { main: 'https://soundcloud.com/{username}' },
   },
   {
     key: 'track',
     main: 'https://soundcloud.com/{username}/{track}',
     aliases: ['{scheme}://{host}/{username}/{track}'],
-    page: 'https://soundcloud.com/{username}/{track}',
+    page: { main: 'https://soundcloud.com/{username}/{track}' },
   },
   {
     key: 'share',

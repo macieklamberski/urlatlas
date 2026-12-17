@@ -20,7 +20,7 @@ const embeds = embedRows([
   {
     key: 'video',
     main: 'https://prezi.com/v/embed/{id}/',
-    page: 'https://prezi.com/v/view/{id}/',
+    page: { main: 'https://prezi.com/v/view/{id}/' },
   },
   {
     key: 'presentation',
@@ -32,7 +32,7 @@ const embeds = embedRows([
       'https://prezi.com/view/{id}/',
     ],
     checks: { id: shareTokenRegex },
-    page: 'https://prezi.com/view/{id}/',
+    page: { main: 'https://prezi.com/view/{id}/' },
   },
   {
     key: 'presentation',
@@ -45,7 +45,7 @@ const embeds = embedRows([
       'https://prezi.com/view/{id}/',
       'https://prezi.com/{id}/{slug}/',
     ],
-    page: 'https://prezi.com/p/{id}/',
+    page: { main: 'https://prezi.com/p/{id}/' },
   },
   {
     key: 'design',

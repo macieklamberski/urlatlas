@@ -22,7 +22,7 @@ const embeds = embedRows([
       '{scheme}://{host}/{locale}/embed/{id}',
       '{scheme}://{host}/video/{id}',
     ],
-    page: 'https://www.ganjingworld.com/video/{id}',
+    page: { main: 'https://www.ganjingworld.com/video/{id}' },
   },
 ])
 

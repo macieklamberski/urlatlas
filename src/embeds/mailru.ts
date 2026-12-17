@@ -35,7 +35,7 @@ const embeds = embedRows([
       // biome-ignore lint/suspicious/noTemplateCurlyInString: The `$` is the file's separator.
       'https://content.video.mail.ru/{type}/{user}/{album}/${counter}$0${duration}',
     ],
-    page: 'https://my.mail.ru/{type}/{user}/video/{album}/{counter}.html',
+    page: { main: 'https://my.mail.ru/{type}/{user}/video/{album}/{counter}.html' },
   },
   {
     key: 'video',

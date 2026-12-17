@@ -12,7 +12,7 @@ const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.megatv.com/embed/?p=2020{post}',
-    page: 'https://www.megatv.com/?p={post}',
+    page: { main: 'https://www.megatv.com/?p={post}' },
   },
   {
     key: 'video',

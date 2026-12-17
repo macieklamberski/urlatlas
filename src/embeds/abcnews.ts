@@ -24,7 +24,7 @@ const embeds = embedRows([
       '{scheme}://{host}/video/{id}',
       '{scheme}://{host}/{section}/video/{slug}-{id}',
     ],
-    page: 'https://abcnews.com/video/{id}',
+    page: { main: 'https://abcnews.com/video/{id}' },
   },
 ])
 

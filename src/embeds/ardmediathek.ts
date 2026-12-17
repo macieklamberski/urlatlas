@@ -15,7 +15,7 @@ const embeds = embedRows([
       'https://www.ardmediathek.de/{channel}/player/{id}',
       'https://www.ardmediathek.de/video/{show}/{title}/{channel}/{id}',
     ],
-    page: 'https://www.ardmediathek.de/video/{id}',
+    page: { main: 'https://www.ardmediathek.de/video/{id}' },
   },
 ])
 

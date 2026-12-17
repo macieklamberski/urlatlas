@@ -9,12 +9,12 @@ const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.hudl.com/embed/video/{kind}/{owner}/{id}',
-    page: 'https://www.hudl.com/video/{kind}/{owner}/{id}',
+    page: { main: 'https://www.hudl.com/video/{kind}/{owner}/{id}' },
   },
   {
     key: 'video',
     main: 'https://www.hudl.com/embed/video/{id}',
-    page: 'https://www.hudl.com/video/{id}',
+    page: { main: 'https://www.hudl.com/video/{id}' },
   },
   { key: 'athlete', main: 'https://www.hudl.com/embed/athlete/{athleteId}/highlights/{reel}' },
 ])

@@ -15,7 +15,7 @@ const embeds = embedRows([
     key: 'graphic',
     main: 'https://flo.uri.sh/{kind}/{id}/embed',
     aliases: ['https://public.flourish.studio/{kind}/{id}/embed'],
-    page: 'https://public.flourish.studio/{kind}/{id}/',
+    page: { main: 'https://public.flourish.studio/{kind}/{id}/' },
   },
 ])
 

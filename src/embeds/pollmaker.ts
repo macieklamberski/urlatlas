@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'poll',
     main: 'https://poll-maker.com/frame{pollId}',
     aliases: ['https://poll-maker.com/results{pollId}'],
-    page: 'https://poll-maker.com/poll{pollId}',
+    page: { main: 'https://poll-maker.com/poll{pollId}' },
   },
 ])
 

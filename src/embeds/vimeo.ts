@@ -32,7 +32,7 @@ const embeds = embedRows([
     key: 'showcase',
     main: 'https://vimeo.com/showcase/{showcaseId}/embed',
     aliases: ['https://vimeo.com/album/{showcaseId}/embed', 'https://vimeo.com/album/{showcaseId}'],
-    page: 'https://vimeo.com/showcase/{showcaseId}',
+    page: { main: 'https://vimeo.com/showcase/{showcaseId}' },
   },
   // A build writes a public event unless it selects the `unlisted` variant, which keeps the hash.
   {
@@ -43,7 +43,7 @@ const embeds = embedRows([
       'https://vimeo.com/event/{eventId}/embed/interaction',
       'https://player.vimeo.com/event/{eventId}',
     ],
-    page: 'https://vimeo.com/event/{eventId}',
+    page: { main: 'https://vimeo.com/event/{eventId}' },
   },
   // The player pauses at an `end` in the fragment, with or without a start before it.
   {
@@ -59,7 +59,7 @@ const embeds = embedRows([
       'https://player2.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}#t={+t}&end={+end}',
     ],
-    page: 'https://vimeo.com/{id}/{h}',
+    page: { main: 'https://vimeo.com/{id}/{h}' },
   },
   {
     key: 'video',
@@ -77,7 +77,7 @@ const embeds = embedRows([
       'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}#t={+t}&end={+end}',
       'https://vimeo.com/album/{showcaseId}/video/{id}{?loop}#t={+t}&end={+end}',
     ],
-    page: 'https://vimeo.com/{id}',
+    page: { main: 'https://vimeo.com/{id}' },
   },
   {
     key: 'video',
@@ -90,7 +90,7 @@ const embeds = embedRows([
       'https://player2.vimeo.com/video/{id}?h={h}{&loop}#end={+end}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}#end={+end}',
     ],
-    page: 'https://vimeo.com/{id}/{h}',
+    page: { main: 'https://vimeo.com/{id}/{h}' },
   },
   {
     key: 'video',
@@ -106,7 +106,7 @@ const embeds = embedRows([
       'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}#end={+end}',
       'https://vimeo.com/album/{showcaseId}/video/{id}{?loop}#end={+end}',
     ],
-    page: 'https://vimeo.com/{id}',
+    page: { main: 'https://vimeo.com/{id}' },
   },
   // A page or a player shared at a position carries it as `t` in the query, which the player
   // ignores, so the main URL moves it into the fragment as written. Where the fragment names a
@@ -128,7 +128,7 @@ const embeds = embedRows([
       'https://vimeo.com/{id}/{h}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}&h={h}{&loop}',
     ],
-    page: 'https://vimeo.com/{id}/{h}',
+    page: { main: 'https://vimeo.com/{id}/{h}' },
   },
   {
     key: 'video',
@@ -148,7 +148,7 @@ const embeds = embedRows([
       'https://player.vimeo.com/video/{id}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}{&loop}',
     ],
-    page: 'https://vimeo.com/{id}',
+    page: { main: 'https://vimeo.com/{id}' },
   },
   {
     key: 'video',
@@ -159,7 +159,7 @@ const embeds = embedRows([
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}',
       'https://vimeo.com/{id}?h={h}{&loop}',
     ],
-    page: 'https://vimeo.com/{id}/{h}',
+    page: { main: 'https://vimeo.com/{id}/{h}' },
   },
   {
     key: 'video',
@@ -174,14 +174,14 @@ const embeds = embedRows([
       'https://vimeo.com/moogaloop.swf?clip_id={id}',
       'https://staging.vimeo.com/moogaloop.swf?clip_id={id}',
     ],
-    page: 'https://vimeo.com/{id}',
+    page: { main: 'https://vimeo.com/{id}' },
   },
   {
     key: 'event',
     variant: 'unlisted',
     main: 'https://vimeo.com/event/{eventId}/embed/{h}',
     aliases: ['https://vimeo.com/event/{eventId}/embed/{h}/interaction'],
-    page: 'https://vimeo.com/event/{eventId}/{h}',
+    page: { main: 'https://vimeo.com/event/{eventId}/{h}' },
   },
 ])
 

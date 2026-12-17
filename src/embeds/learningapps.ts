@@ -25,7 +25,7 @@ const embeds = embedRows([
       'https://learningapps.org/{id}',
     ],
     checks: { id: digitsRegex },
-    page: 'https://learningapps.org/{id}',
+    page: { main: 'https://learningapps.org/{id}' },
   },
   {
     key: 'exercise',

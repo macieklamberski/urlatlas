@@ -13,7 +13,7 @@ const embeds = embedRows([
       '{scheme}://imgflip.com/gif/{id}',
       '{scheme}://i.imgflip.com/{id}.gif',
     ],
-    page: 'https://imgflip.com/gif/{id}',
+    page: { main: 'https://imgflip.com/gif/{id}' },
   },
 ])
 

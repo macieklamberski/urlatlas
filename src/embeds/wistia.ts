@@ -25,7 +25,7 @@ const embeds = embedRows([
     ],
     // No player URL names the account, so a caller passes it. Another account's host answers with
     // its sign-in page.
-    page: 'https://{account}.wistia.com/medias/{mediaId}',
+    page: { main: 'https://{account}.wistia.com/medias/{mediaId}' },
   },
   {
     key: 'channel',

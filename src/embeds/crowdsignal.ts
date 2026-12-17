@@ -20,12 +20,12 @@ const embeds = embedRows([
     key: 'poll',
     main: 'https://poll.fm/{pollId}/embed',
     aliases: ['{scheme}://{host}/p/{pollId}.js', '{scheme}://{host}/poll/{pollId}/'],
-    page: 'https://poll.fm/{pollId}',
+    page: { main: 'https://poll.fm/{pollId}' },
   },
   {
     key: 'survey',
     main: 'https://{account}.survey.fm/{slug}?iframe=1',
-    page: 'https://{account}.survey.fm/{slug}',
+    page: { main: 'https://{account}.survey.fm/{slug}' },
   },
 ])
 

@@ -27,7 +27,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed?uri=spotify:track:{id}',
       'https://embed.spotify.com/?uri=spotify:track:{id}',
     ],
-    page: 'https://open.spotify.com/track/{id}',
+    page: { main: 'https://open.spotify.com/track/{id}' },
   },
   {
     key: 'album',
@@ -40,7 +40,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed?uri=spotify:album:{id}',
       'https://embed.spotify.com/?uri=spotify:album:{id}',
     ],
-    page: 'https://open.spotify.com/album/{id}',
+    page: { main: 'https://open.spotify.com/album/{id}' },
   },
   {
     key: 'playlist',
@@ -57,7 +57,7 @@ const embeds = embedRows([
       'https://embed.spotify.com/?uri=spotify:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:user:{user}:playlist:{id}',
     ],
-    page: 'https://open.spotify.com/playlist/{id}',
+    page: { main: 'https://open.spotify.com/playlist/{id}' },
   },
   {
     key: 'artist',
@@ -70,7 +70,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed?uri=spotify:artist:{id}',
       'https://embed.spotify.com/?uri=spotify:artist:{id}',
     ],
-    page: 'https://open.spotify.com/artist/{id}',
+    page: { main: 'https://open.spotify.com/artist/{id}' },
   },
   {
     key: 'show',
@@ -84,7 +84,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed?uri=spotify:show:{id}',
       'https://embed.spotify.com/?uri=spotify:show:{id}',
     ],
-    page: 'https://open.spotify.com/show/{id}',
+    page: { main: 'https://open.spotify.com/show/{id}' },
   },
   {
     key: 'episode',
@@ -98,7 +98,7 @@ const embeds = embedRows([
       'https://open.spotify.com/embed?uri=spotify:episode:{id}',
       'https://embed.spotify.com/?uri=spotify:episode:{id}',
     ],
-    page: 'https://open.spotify.com/episode/{id}',
+    page: { main: 'https://open.spotify.com/episode/{id}' },
   },
   // The player's `uri` also holds the item's page URL, of any kind of item, and so does the
   // retired player's. A kind's player plays the item its `uri` names, of whatever kind.

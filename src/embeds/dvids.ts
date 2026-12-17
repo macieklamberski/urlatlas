@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'video',
     main: 'https://www.dvidshub.net/video/embed/{id}',
     aliases: ['https://www.dvidshub.net/video/{id}/{slug}'],
-    page: 'https://www.dvidshub.net/video/{id}',
+    page: { main: 'https://www.dvidshub.net/video/{id}' },
   },
 ])
 

@@ -25,7 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/ressources-pedagogiques/{id}-{slug}.html',
       '{scheme}://{host}/{lang}/{resources}/{id}/html5/{slug}.htm',
     ],
-    page: 'https://www.educaplay.com/learning-resources/{id}-{slug}.html',
+    page: { main: 'https://www.educaplay.com/learning-resources/{id}-{slug}.html' },
   },
 ])
 

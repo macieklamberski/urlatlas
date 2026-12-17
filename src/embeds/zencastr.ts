@@ -10,7 +10,7 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://zencastr.com/embed/{episodeId}',
     aliases: ['{scheme}://{host}/embed/{episodeId}', '{scheme}://{host}/z/{episodeId}'],
-    page: 'https://zencastr.com/z/{episodeId}',
+    page: { main: 'https://zencastr.com/z/{episodeId}' },
   },
 ])
 

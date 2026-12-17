@@ -20,7 +20,7 @@ const embeds = embedRows([
       '{scheme}://{host}/projects/{id}/fullscreen',
       '{scheme}://{host}/projects/{id}/',
     ],
-    page: 'https://scratch.mit.edu/projects/{id}/',
+    page: { main: 'https://scratch.mit.edu/projects/{id}/' },
   },
 ])
 

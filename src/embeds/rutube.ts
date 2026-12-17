@@ -44,7 +44,7 @@ const embeds = embedRows([
       'https://rutube.ru/player.swf?hash={id}',
       'https://video.rutube.ru/{id}',
     ],
-    page: 'https://rutube.ru/video/{id}/',
+    page: { main: 'https://rutube.ru/video/{id}/' },
   },
 ])
 

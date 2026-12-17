@@ -12,19 +12,19 @@ const embeds = embedRows([
   {
     key: 'boxOffice',
     main: 'https://www.tickettailor.com/all-tickets/{box}/?widget=true',
-    page: 'https://www.tickettailor.com/all-tickets/{box}/',
+    page: { main: 'https://www.tickettailor.com/all-tickets/{box}/' },
   },
   {
     key: 'event',
     variant: 'selectDate',
     main: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date?widget=true',
-    page: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date',
+    page: { main: 'https://www.tickettailor.com/events/{box}/{eventId}/select-date' },
   },
   {
     key: 'event',
     variant: 'event',
     main: 'https://www.tickettailor.com/events/{box}/{eventId}?widget=true',
-    page: 'https://www.tickettailor.com/events/{box}/{eventId}',
+    page: { main: 'https://www.tickettailor.com/events/{box}/{eventId}' },
   },
   {
     key: 'checkout',

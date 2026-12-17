@@ -17,19 +17,19 @@ const embeds = embedRows([
     key: 'episode',
     main: 'https://redcircle.com/embedded-player/sh/{showUuid}/ep/{episodeUuid}',
     aliases: ['{scheme}://{host}/embedded-player/sh/{showUuid}/ep/{episodeUuid}'],
-    page: 'https://redcircle.com/shows/{showUuid}/episodes/{episodeUuid}',
+    page: { main: 'https://redcircle.com/shows/{showUuid}/episodes/{episodeUuid}' },
   },
   {
     key: 'show',
     main: 'https://redcircle.com/embedded-show-webplayer/{showUuid}',
     aliases: ['https://api.podcache.net/embedded-show-player/sh/{showUuid}'],
-    page: 'https://redcircle.com/shows/{showUuid}',
+    page: { main: 'https://redcircle.com/shows/{showUuid}' },
   },
   // A show's player and page also take its name, as `wabi-sabi-lifestyle`, and load the same show.
   {
     key: 'show',
     main: 'https://redcircle.com/embedded-show-webplayer/{show}',
-    page: 'https://redcircle.com/shows/{show}',
+    page: { main: 'https://redcircle.com/shows/{show}' },
   },
 ])
 

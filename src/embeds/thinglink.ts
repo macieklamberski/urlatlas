@@ -20,7 +20,7 @@ const embeds = embedRows([
       '{scheme}://{host}/scene/{sceneId}',
       '{scheme}://{host}/video/{sceneId}',
     ],
-    page: 'https://www.thinglink.com/scene/{sceneId}',
+    page: { main: 'https://www.thinglink.com/scene/{sceneId}' },
   },
 ])
 

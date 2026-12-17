@@ -19,7 +19,7 @@ const embeds = embedRows([
       '{scheme}://asciinema.org/a/{id}.svg',
       '{scheme}://asciinema.org/a/{id}.png',
     ],
-    page: 'https://asciinema.org/a/{id}',
+    page: { main: 'https://asciinema.org/a/{id}' },
   },
 ])
 

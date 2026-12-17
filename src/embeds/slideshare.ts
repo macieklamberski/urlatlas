@@ -17,7 +17,7 @@ const embeds = embedRows([
     key: 'deck',
     main: 'https://www.slideshare.net/slideshow/embed_code/key/{embedKey}',
     aliases: ['{scheme}://{host}/slideshow/embed_code/key/{embedKey}'],
-    profile: 'https://www.slideshare.net/{account}',
+    profile: { main: 'https://www.slideshare.net/{account}' },
   },
   {
     key: 'deck',
@@ -26,7 +26,7 @@ const embeds = embedRows([
       '{scheme}://{host}/slideshow/embed_code/{deckId}',
       '{scheme}://{host}/slideshow/embed_code/{deckId}&{settings}',
     ],
-    profile: 'https://www.slideshare.net/{account}',
+    profile: { main: 'https://www.slideshare.net/{account}' },
   },
 ])
 

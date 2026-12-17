@@ -15,7 +15,7 @@ const embeds = embedRows([
       'https://traileraddict.com/watch/{id}/{slug}/{kind}',
       'https://v.traileraddict.com/{id}',
     ],
-    page: 'https://traileraddict.com/watch/{id}',
+    page: { main: 'https://traileraddict.com/watch/{id}' },
   },
 ])
 

@@ -37,7 +37,7 @@ const embeds = embedRows([
       'https://d1.scribdassets.com/ScribdViewer.swf?document_id={id}&page={start_page}{&access_key}',
       'https://d1.scribdassets.com/ScribdViewer.swf?document_id={id}{&access_key}',
     ],
-    page: 'https://www.scribd.com/document/{id}',
+    page: { main: 'https://www.scribd.com/document/{id}' },
   },
 ])
 

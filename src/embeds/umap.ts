@@ -13,12 +13,12 @@ const embeds = embedRows([
   {
     key: 'map',
     main: 'https://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}{#view}',
-    page: 'https://{host}/{lang}/map/{slug}_{id}',
+    page: { main: 'https://{host}/{lang}/map/{slug}_{id}' },
   },
   {
     key: 'map',
     main: 'https://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}',
-    page: 'https://{host}/{lang}/map/{slug}_{id}',
+    page: { main: 'https://{host}/{lang}/map/{slug}_{id}' },
   },
 ])
 

@@ -12,7 +12,7 @@ const embeds = embedRows([
       'https://embed.wakelet.com/wakes/{wakeId}/{layout}',
       'https://embed.wakelet.com/wakes/{wakeId}',
     ],
-    page: 'https://wakelet.com/wake/{wakeId}',
+    page: { main: 'https://wakelet.com/wake/{wakeId}' },
   },
 ])
 

@@ -14,7 +14,7 @@ const embeds = embedRows([
       'https://docs.google.com/a/{workspace}/forms/d/e/{id}/viewform{?embedded,query*}',
       'https://docs.google.com/a/{workspace}/forms/u/{account}/d/e/{id}/viewform{?embedded,query*}',
     ],
-    page: 'https://docs.google.com/forms/d/e/{id}/viewform{?query*}',
+    page: { main: 'https://docs.google.com/forms/d/e/{id}/viewform{?query*}' },
   },
   // A Drive file id answers 301 to the form's published id, which the server assigns.
   {
@@ -25,13 +25,13 @@ const embeds = embedRows([
       'https://docs.google.com/a/{workspace}/forms/d/{id}/viewform{?embedded,query*}',
       'https://docs.google.com/a/{workspace}/forms/u/{account}/d/{id}/viewform{?embedded,query*}',
     ],
-    page: 'https://docs.google.com/forms/d/{id}/viewform{?query*}',
+    page: { main: 'https://docs.google.com/forms/d/{id}/viewform{?query*}' },
   },
   // A short link names a form only through its redirect.
   {
     key: 'share',
     main: 'https://forms.gle/{code}',
-    page: 'https://forms.gle/{code}',
+    page: { main: 'https://forms.gle/{code}' },
   },
 ])
 

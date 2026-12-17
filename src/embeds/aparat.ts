@@ -17,7 +17,7 @@ const embeds = embedRows([
       'https://www.aparat.com/video/video/embed/videohash/{id}',
       'https://www.aparat.com/embed/{id}',
     ],
-    page: 'https://www.aparat.com/v/{id}',
+    page: { main: 'https://www.aparat.com/v/{id}' },
   },
 ])
 

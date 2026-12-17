@@ -16,13 +16,13 @@ const embeds = embedRows([
       '{scheme}://{host}/@{handle}/post/{id}/EMBED/',
       '{scheme}://{host}/@{handle}/post/{id}',
     ],
-    page: 'https://www.threads.com/@{handle}/post/{id}',
+    page: { main: 'https://www.threads.com/@{handle}/post/{id}' },
   },
   {
     key: 'post',
     main: 'https://www.threads.com/t/{id}/embed/',
     aliases: ['{scheme}://{host}/t/{id}/embed/', '{scheme}://{host}/t/{id}'],
-    page: 'https://www.threads.com/t/{id}',
+    page: { main: 'https://www.threads.com/t/{id}' },
   },
 ])
 

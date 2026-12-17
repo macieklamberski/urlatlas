@@ -25,7 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/cnn/.element/js/{+version}/video/evp/module.js?vid=/video/{id}',
       '{scheme}://{host}/videos/{+id}',
     ],
-    page: 'https://www.cnn.com/videos/{+id}',
+    page: { main: 'https://www.cnn.com/videos/{+id}' },
   },
 ])
 

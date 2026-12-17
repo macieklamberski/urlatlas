@@ -21,7 +21,7 @@ const embeds = embedRows([
       'https://www.smore.com/{key}-{slug}',
       'https://www.smore.com/{key}',
     ],
-    page: 'https://app.smore.com/n/{key}',
+    page: { main: 'https://app.smore.com/n/{key}' },
   },
 ])
 

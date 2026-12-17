@@ -14,7 +14,7 @@ const embeds = embedRows([
     key: 'form',
     main: 'https://donorbox.org/embed/{slug}{?amount,default_interval,language}',
     aliases: ['https://donorbox.org/{slug}{?amount,default_interval,language}'],
-    page: 'https://donorbox.org/{slug}',
+    page: { main: 'https://donorbox.org/{slug}' },
   },
 ])
 

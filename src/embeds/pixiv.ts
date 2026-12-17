@@ -25,12 +25,12 @@ const embeds = embedRows([
       '{scheme}://www.pixiv.net/{language}/artworks/{id}',
       '{scheme}://www.pixiv.net/member_illust.php?illust_id={id}',
     ],
-    page: 'https://www.pixiv.net/artworks/{id}',
+    page: { main: 'https://www.pixiv.net/artworks/{id}' },
   },
   {
     key: 'novel',
     main: 'https://embed.pixiv.net/oembed_iframe.php?type=novel&id={id}',
-    page: 'https://www.pixiv.net/novel/show.php?id={id}',
+    page: { main: 'https://www.pixiv.net/novel/show.php?id={id}' },
   },
 ])
 

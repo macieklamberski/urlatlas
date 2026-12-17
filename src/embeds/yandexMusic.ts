@@ -38,8 +38,8 @@ const embeds = embedRows([
       '{scheme}://{host}/iframe/#track/{track}:{album}',
       '{scheme}://{host}/album/{album}/track/{track}',
     ],
-    page: 'https://music.yandex.ru/album/{album}/track/{track}',
-    profile: 'https://music.yandex.ru/artist/{artist}{/tail*}',
+    page: { main: 'https://music.yandex.ru/album/{album}/track/{track}' },
+    profile: { main: 'https://music.yandex.ru/artist/{artist}{/tail*}' },
   },
   {
     key: 'track',
@@ -50,8 +50,8 @@ const embeds = embedRows([
       '{scheme}://{host}/embed/{track}/track.swf',
       '{scheme}://{host}/track/{track}',
     ],
-    page: 'https://music.yandex.ru/track/{track}',
-    profile: 'https://music.yandex.ru/artist/{artist}{/tail*}',
+    page: { main: 'https://music.yandex.ru/track/{track}' },
+    profile: { main: 'https://music.yandex.ru/artist/{artist}{/tail*}' },
   },
   {
     key: 'album',
@@ -63,8 +63,8 @@ const embeds = embedRows([
       '{scheme}://{host}/iframe/#album/{album}',
       '{scheme}://{host}/album/{album}',
     ],
-    page: 'https://music.yandex.ru/album/{album}',
-    profile: 'https://music.yandex.ru/artist/{artist}{/tail*}',
+    page: { main: 'https://music.yandex.ru/album/{album}' },
+    profile: { main: 'https://music.yandex.ru/artist/{artist}{/tail*}' },
   },
   {
     key: 'playlist',
@@ -76,7 +76,7 @@ const embeds = embedRows([
       '{scheme}://{host}/iframe/#playlist/{owner}/{playlist}',
       '{scheme}://{host}/users/{owner}/playlists/{playlist}',
     ],
-    page: 'https://music.yandex.ru/users/{owner}/playlists/{playlist}',
+    page: { main: 'https://music.yandex.ru/users/{owner}/playlists/{playlist}' },
   },
 ])
 

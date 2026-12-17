@@ -24,7 +24,7 @@ const embeds = embedRows([
       'http://player.youku.com/player.php/Type/Folder/Fid/{folder}/Ob/{order}/sid/{id}/v.swf',
       'http://static.youku.com/{version}/v/swf/{player}.swf?VideoIDS={id}',
     ],
-    page: 'https://v.youku.com/v_show/id_{id}.html',
+    page: { main: 'https://v.youku.com/v_show/id_{id}.html' },
   },
 ])
 

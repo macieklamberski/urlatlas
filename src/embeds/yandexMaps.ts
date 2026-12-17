@@ -40,13 +40,13 @@ const embeds = embedRows([
     key: 'shortLink',
     main: 'https://yandex.ru/map-widget/v1/-/{code}',
     aliases: ['https://yandex.ru/maps/-/{code}', 'https://api-maps.yandex.ru/frame/v1/-/{code}'],
-    page: 'https://yandex.ru/maps/-/{code}',
+    page: { main: 'https://yandex.ru/maps/-/{code}' },
   },
   {
     key: 'shortLink',
     main: 'https://{host}/map-widget/v1/-/{code}',
     aliases: ['{scheme}://{host}/maps/-/{code}'],
-    page: 'https://{host}/maps/-/{code}',
+    page: { main: 'https://{host}/maps/-/{code}' },
   },
   {
     key: 'view',

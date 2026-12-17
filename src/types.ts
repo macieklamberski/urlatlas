@@ -32,8 +32,11 @@ export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
   format?: FeedFormat
 }
 
-// A page or profile template, or its main spelling with the spellings it reads and never builds.
-export type EmbedLinkRow = string | { main: string; aliases?: Array<string> }
+// A page or profile: its main spelling, and the spellings it reads and never builds.
+export type EmbedLinkRow = {
+  main: string
+  aliases?: Array<string>
+}
 
 // An embed row, with the template of its item's page beside its player, and the template of the
 // author's profile its item links. A wrapper row names in `unwrap` the query parameter of its own

@@ -9,7 +9,7 @@ const embeds = embedRows([
     key: 'panorama',
     main: 'https://www.360cities.net/embed_iframe/{id}',
     aliases: ['https://www.360cities.net/krpano/external_embed/{id}.xml'],
-    page: 'https://www.360cities.net/image/{id}',
+    page: { main: 'https://www.360cities.net/image/{id}' },
   },
 ])
 

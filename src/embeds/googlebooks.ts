@@ -25,7 +25,7 @@ const embeds = embedRows([
       '{scheme}://{host}/books?id={id}&output=embed{&pg,dq,q,vq}',
       '{scheme}://{host}/books?id={id}{&pg,dq,q,vq}',
     ],
-    page: 'https://books.google.com/books?id={id}{&pg}',
+    page: { main: 'https://books.google.com/books?id={id}{&pg}' },
   },
 ])
 

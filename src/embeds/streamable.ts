@@ -14,7 +14,7 @@ const embeds = embedRows([
       'https://streamable.com/s/{id}/{token}{?loop,t}',
       'https://streamable.com/{id}{?loop,t}',
     ],
-    page: 'https://streamable.com/{id}',
+    page: { main: 'https://streamable.com/{id}' },
   },
   {
     key: 'clip',
