@@ -17,6 +17,7 @@ Each kind of URL is a table of its own on the platform:
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
 | `images` | Which file is the image an embed or a page shows, as a GIF or a chart |
 | `videos` | Which video file an embed or a page plays |
+| `audios` | Which audio file an embed or a page plays, as a podcast episode's mp3 |
 
 ## Usage
 
@@ -229,6 +230,20 @@ const embed = imgur.readUrl('https://imgur.com/iUq9luK/embed')
 
 imgurVideos.buildUrl('image', embed?.values ?? {})
 // 'https://i.imgur.com/iUq9luK.mp4'
+```
+
+### Find an audio file
+
+The audio tables come from `urlatlas/audios`, and a row takes the key and the values of the provider's embeds table, so a reader can play the file in an `<audio>`:
+
+```ts
+import { spreaker } from 'urlatlas/embeds'
+import { spreaker as spreakerAudios } from 'urlatlas/audios'
+
+const embed = spreaker.readUrl('https://widget.spreaker.com/player?episode_id=73938460')
+
+spreakerAudios.buildUrl('episode', embed?.values ?? {})
+// 'https://api.spreaker.com/v2/episodes/73938460/play.mp3'
 ```
 
 ### Check whether a URL is on a platform

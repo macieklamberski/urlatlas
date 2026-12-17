@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { isString } from 'trousse'
 import { defineTable, type UrlRow, type UrlTable, type UrlValues } from 'urlmason'
+import * as audios from './audios.js'
 import { defaultPlatforms } from './defaults.js'
 import * as embeds from './embeds.js'
 import * as favicons from './favicons.js'
@@ -163,6 +164,10 @@ const videoTableCases = Object.entries(videos).map(([name, table]) => {
   return { name: `${name} videos`, rows: table.rows }
 })
 
+const audioTableCases = Object.entries(audios).map(([name, table]) => {
+  return { name: `${name} audios`, rows: table.rows }
+})
+
 const tableCases: Array<TableCase> = [
   ...platformTableCases,
   ...embedTableCases,
@@ -170,6 +175,7 @@ const tableCases: Array<TableCase> = [
   ...imageTableCases,
   ...thumbnailTableCases,
   ...videoTableCases,
+  ...audioTableCases,
 ]
 
 // The names a build of the template needs: every placeholder outside the query and the fragment,

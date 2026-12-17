@@ -26,6 +26,10 @@
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     },
+    "./audios": {
+      "types": "./dist/audios.d.mts",
+      "default": "./dist/audios.mjs"
+    },
     "./embeds": {
       "types": "./dist/embeds.d.mts",
       "default": "./dist/embeds.mjs"
@@ -56,7 +60,7 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "build": "tsdown --entry.index src/exports/index.ts --entry.embeds src/exports/embeds.ts --entry.favicons src/exports/favicons.ts --entry.images src/exports/images.ts --entry.thumbnails src/exports/thumbnails.ts --entry.videos src/exports/videos.ts --format esm --dts --clean --unbundle --root src"
+    "build": "tsdown --entry.index src/exports/index.ts --entry.audios src/exports/audios.ts --entry.embeds src/exports/embeds.ts --entry.favicons src/exports/favicons.ts --entry.images src/exports/images.ts --entry.thumbnails src/exports/thumbnails.ts --entry.videos src/exports/videos.ts --format esm --dts --clean --unbundle --root src"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

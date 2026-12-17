@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlRow, UrlValues } from 'urlmason'
+import * as audios from './audios.js'
 import * as embeds from './embeds.js'
 import * as images from './images.js'
 import * as thumbnails from './thumbnails.js'
@@ -43,6 +44,7 @@ const categoryCases: Array<CategoryCase> = [
   ...getCategoryCases('thumbnails', thumbnails),
   ...getCategoryCases('images', images),
   ...getCategoryCases('videos', videos),
+  ...getCategoryCases('audios', audios),
 ]
 
 // Keys of an item with a page and no embed, as an Imgflip meme image.
