@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // `static01.nyt.com` answers 301 onto `www.nytimes.com` on the same path, and
 // `graphics8.nytimes.com` carried the player in older posts.
@@ -9,7 +9,7 @@ const embedHosts = {
 
 // The Brightcove-era `bcvideo` player names the video the way the current player does, and the
 // current player plays its ids.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.nytimes.com/video/players/offsite/index.html?videoId={id}',
@@ -25,4 +25,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const nytimes = defineTable(embeds, embedOptions)
+export const nytimes = defineEmbedUrls(embeds, embedOptions)

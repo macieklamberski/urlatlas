@@ -1,6 +1,6 @@
 import { startsWithAnyOf } from 'trousse'
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 
 // The form host on jotform.com, .ca, .co, .me and .us, and on the regional and legacy
@@ -27,7 +27,7 @@ const checks = { id: digitsRegex }
 
 // The form serves at the bare id and at `/form/{id}`, and the inline loader `/jsform/{id}`
 // writes it in place.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'form',
     main: 'https://form.jotform.com/{id}{?query*}',
@@ -47,4 +47,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const jotform = defineTable(embeds, embedOptions)
+export const jotform = defineEmbedUrls(embeds, embedOptions)

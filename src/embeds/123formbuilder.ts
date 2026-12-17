@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // 123ContactForm is the platform's former name, and its www host answers 301 to the same paths on
@@ -16,7 +16,7 @@ const checks = { id: digitsRegex }
 // www to the form host, which serves the same form as `/{id}`. The share link `/form-{id}/`
 // answers 301 to the form page. The loader script `/embed/{id}.js` writes the form in place. The
 // route words answer in lowercase only, and the form page the same with a trailing slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'form',
     main: 'https://form.123formbuilder.com/{id}',
@@ -38,4 +38,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const oneTwoThreeFormBuilder = defineTable(embeds, embedOptions)
+export const oneTwoThreeFormBuilder = defineEmbedUrls(embeds, embedOptions)

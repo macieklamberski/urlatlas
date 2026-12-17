@@ -1,5 +1,5 @@
-import { urlRows } from '../utils/rows.js'
-import { defineTable } from '../utils/tables.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The v3 player and the v2 widget take the same ids.
@@ -12,7 +12,7 @@ const checks = { version: digitsRegex }
 // bare or as index.html, and the v3 player is the one Ausha's share dialog writes. An episode and
 // its show are often named together, and the episode is the finer of the two. `t` is where
 // playback starts.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://player.ausha.co/?podcastId={podcastId}&v=3{&t}',
@@ -41,4 +41,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const ausha = defineTable(embeds, embedOptions)
+export const ausha = defineEmbedUrls(embeds, embedOptions)
