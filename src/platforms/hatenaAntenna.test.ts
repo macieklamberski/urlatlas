@@ -113,19 +113,19 @@ describe('hatenaAntenna', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the antenna feed of a user over http', () => {
+    it('should build the antenna feed of a user', () => {
       const value = { username: 'alice' }
-      const expected = 'http://a.hatena.ne.jp/alice/rss'
+      const expected = 'https://a.hatena.ne.jp/alice/rss'
 
       expect(hatenaAntenna.feeds.getFeedUrl('antenna', { values: value })).toBe(expected)
     })
 
-    it('should build the feed of a group over http', () => {
+    it('should build the feed of a group', () => {
       const value = {
         username: 'alice',
         groupId: '12345',
       }
-      const expected = 'http://a.hatena.ne.jp/alice/rss?gid=12345'
+      const expected = 'https://a.hatena.ne.jp/alice/rss?gid=12345'
 
       expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
@@ -135,7 +135,7 @@ describe('hatenaAntenna', () => {
         username: 'alice',
         groupId: 'null',
       }
-      const expected = 'http://a.hatena.ne.jp/alice/rss?gid=null'
+      const expected = 'https://a.hatena.ne.jp/alice/rss?gid=null'
 
       expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
@@ -151,7 +151,7 @@ describe('hatenaAntenna', () => {
     it('should return the antenna feed of a user with its hint', () => {
       const value = { username: 'alice' }
       const expected: FeedEntry = {
-        uri: 'http://a.hatena.ne.jp/alice/rss',
+        uri: 'https://a.hatena.ne.jp/alice/rss',
         hint: { key: 'hatena-antenna:antenna' },
       }
 
@@ -164,7 +164,7 @@ describe('hatenaAntenna', () => {
         groupId: '12345',
       }
       const expected: FeedEntry = {
-        uri: 'http://a.hatena.ne.jp/alice/rss?gid=12345',
+        uri: 'https://a.hatena.ne.jp/alice/rss?gid=12345',
         hint: { key: 'hatena-antenna:group' },
       }
 

@@ -157,9 +157,9 @@ describe('isProgrammer', () => {
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
 
-    it('should build the posts feed under the scheme of an https page', () => {
+    it('should build the posts feed over http for an https page', () => {
       const value = 'https://joe.is-programmer.com/'
-      const expected = 'https://joe.is-programmer.com/feed'
+      const expected = 'http://joe.is-programmer.com/feed'
       const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)

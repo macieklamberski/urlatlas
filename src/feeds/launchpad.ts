@@ -2,7 +2,6 @@ import { checks } from '../pages/launchpad.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
-// Launchpad advertises its feeds over http, and the http URLs redirect to https.
 const feeds = feedRows([
   {
     key: 'project-announcements',
@@ -43,5 +42,4 @@ const feeds = feedRows([
 
 export const launchpad = defineFeedUrls('launchpad', feeds, {
   checks,
-  defaults: { scheme: 'http' },
 })

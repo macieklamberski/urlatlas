@@ -7,18 +7,17 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   {
     key: 'category',
-    main: '{scheme}://www.cppblog.com/{username}/category/{categoryId}.html/rss',
+    main: 'http://www.cppblog.com/{username}/category/{categoryId}.html/rss',
   },
   {
     key: 'favorites',
-    main: '{scheme}://www.cppblog.com/{username}/favorite/{favoriteId}.html/rss',
+    main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html/rss',
   },
-  { key: 'posts', main: '{scheme}://www.cppblog.com/{username}/rss.aspx' },
-  { key: 'comments', main: '{scheme}://www.cppblog.com/{username}/CommentsRSS.aspx' },
+  { key: 'posts', main: 'http://www.cppblog.com/{username}/rss.aspx' },
+  { key: 'comments', main: 'http://www.cppblog.com/{username}/CommentsRSS.aspx' },
 ])
 
 export const cppblog = defineFeedUrls('cppblog', feeds, {
   checks,
-  defaults: { scheme: 'http' },
   lenient: { textCase: true },
 })
