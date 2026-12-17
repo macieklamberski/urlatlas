@@ -10,7 +10,13 @@ import type {
   UrlWriteOptions,
 } from 'urlmason'
 import locales from '../locales.json' with { type: 'json' }
-import type { EmbedItemRow, EmbedPageOptions, EmbedUrlRow, EmbedUrlTable } from '../types.js'
+import type {
+  EmbedItemRow,
+  EmbedLinkRow,
+  EmbedPageOptions,
+  EmbedUrlRow,
+  EmbedUrlTable,
+} from '../types.js'
 import type { ExactRow } from './rows.js'
 import { defineTable } from './tables.js'
 
@@ -39,6 +45,10 @@ const getHostAliases = (
   return [`{scheme}://{host}${template.slice(origin[0].length)}`]
 }
 
+const getLinkMain = (link: EmbedLinkRow | undefined): string | undefined => {
+  return isString(link) ? link : link?.main
+}
+
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
 // its row only when no player template reads the URL, so a page never outranks a row's own
@@ -55,17 +65,23 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     return !!hostRoots.readUrl(`https://${host}/`)
   }
 
-  const pageRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
-    return row.page
-      ? [{ key: row.key, main: row.page, aliases: getHostAliases(row.page, isTableHost) }]
-      : []
-  })
+  const toLinkRows = (
+    key: Row['key'],
+    link: EmbedLinkRow | undefined,
+  ): Array<UrlRow<Row['key']>> => {
+    const main = getLinkMain(link)
 
-  const profileRows = rows.flatMap((row): Array<UrlRow<Row['key']>> => {
-    return row.profile
-      ? [{ key: row.key, main: row.profile, aliases: getHostAliases(row.profile, isTableHost) }]
-      : []
-  })
+    if (!main) {
+      return []
+    }
+
+    const aliases = isString(link) ? [] : (link?.aliases ?? [])
+
+    return [{ key, main, aliases: [...aliases, ...getHostAliases(main, isTableHost)] }]
+  }
+
+  const pageRows = rows.flatMap((row) => toLinkRows(row.key, row.page))
+  const profileRows = rows.flatMap((row) => toLinkRows(row.key, row.profile))
 
   const table = defineTable<Row>(rows, options)
   const pages = defineTable(pageRows, options)
@@ -84,7 +100,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     return table.buildUrl(page.key, page.values, {
       ...writeOptions,
       rawValues: page.rawValues,
-      select: (row) => row.page === page.row.main,
+      select: (row) => getLinkMain(row.page) === page.row.main,
     })
   }
 
@@ -130,7 +146,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
 
   const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
     const read = readUrl(url, pageOptions)
-    const page = read?.row.page
+    const page = getLinkMain(read?.row.page)
 
     if (!read || !page) {
       return

@@ -21,7 +21,11 @@ const embeds = embedRows([
       '{scheme}://{host}/talks/{slug}{?language}',
       '{scheme}://{host}/embed/{slug}{?language}',
     ],
-    page: 'https://www.ted.com/talks/{slug}',
+    // The .html alias names www.ted.com, or the main template's longer fixed text reads it first.
+    page: {
+      main: 'https://www.ted.com/talks/{slug}',
+      aliases: ['{scheme}://www.ted.com/talks/{slug}.html', '{scheme}://{host}/talks/{slug}.html'],
+    },
   },
 ])
 

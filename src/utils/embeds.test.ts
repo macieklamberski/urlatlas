@@ -165,6 +165,36 @@ describe('defineEmbedUrls', () => {
     expect(table.readPageUrl(value)).toMatchObject(expected)
   })
 
+  describe('with link aliases', () => {
+    const aliasRows = embedRows([
+      {
+        key: 'video',
+        main: 'https://player.example.com/{id}',
+        page: { main: 'https://example.com/v/{id}', aliases: ['https://example.com/v/{id}.html'] },
+        profile: { main: 'https://example.com/{user}', aliases: ['https://example.com/u/{user}'] },
+      },
+    ])
+    const aliasTable = defineEmbedUrls(aliasRows)
+
+    it('should read a page alias', () => {
+      const read = aliasTable.readPageUrl('https://example.com/v/abc.html')
+
+      expect(read?.values).toEqual({ id: 'abc' })
+    })
+
+    it('should build the main spelling of a page with aliases', () => {
+      const expected = 'https://example.com/v/abc'
+
+      expect(aliasTable.getPageUrl('https://player.example.com/abc')).toBe(expected)
+    })
+
+    it('should read a profile alias', () => {
+      const read = aliasTable.readProfileUrl('https://example.com/u/alice')
+
+      expect(read?.values).toEqual({ user: 'alice' })
+    })
+  })
+
   it('should read no page from a player URL', () => {
     expect(table.readPageUrl('https://player.example.com/video/abc')).toBeUndefined()
   })
