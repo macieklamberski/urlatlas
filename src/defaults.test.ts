@@ -8,6 +8,7 @@ import * as images from './images.js'
 import * as platforms from './platforms.js'
 import * as thumbnails from './thumbnails.js'
 import type { FeedUrlRow, Platform } from './types.js'
+import * as videos from './videos.js'
 
 const placeholderRegex = /\{[/+]?(\w+)\*?\}/g
 // A host of several labels whose last label is a placeholder, as `api.{domain}`.
@@ -158,12 +159,17 @@ const thumbnailTableCases = Object.entries(thumbnails).map(([name, table]) => {
   return { name: `${name} thumbnails`, rows: table.rows }
 })
 
+const videoTableCases = Object.entries(videos).map(([name, table]) => {
+  return { name: `${name} videos`, rows: table.rows }
+})
+
 const tableCases: Array<TableCase> = [
   ...platformTableCases,
   ...embedTableCases,
   ...faviconTableCases,
   ...imageTableCases,
   ...thumbnailTableCases,
+  ...videoTableCases,
 ]
 
 // The names a build of the template needs: every placeholder outside the query and the fragment,

@@ -16,6 +16,7 @@ Each kind of URL is a table of its own on the platform:
 | `embeds` | Which player URL plays a video, a track or a post |
 | `thumbnails` | Which image stands for a video, a chart or another item, from the values its embed reads |
 | `images` | Which file is the image an embed or a page shows, as a GIF or a chart |
+| `videos` | Which video file an embed or a page plays |
 
 ## Usage
 
@@ -214,6 +215,20 @@ const embed = giphy.readUrl('https://giphy.com/embed/3o7TKMt1VVNkHV2PaE')
 
 giphyImages.buildUrl('gif', embed?.values ?? {})
 // 'https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif'
+```
+
+### Find a video file
+
+The video tables come from `urlatlas/videos`, and a row takes the key and the values of the provider's embeds table, so a reader can play the file in a `<video>`:
+
+```ts
+import { imgur } from 'urlatlas/embeds'
+import { imgur as imgurVideos } from 'urlatlas/videos'
+
+const embed = imgur.readUrl('https://imgur.com/iUq9luK/embed')
+
+imgurVideos.buildUrl('image', embed?.values ?? {})
+// 'https://i.imgur.com/iUq9luK.mp4'
 ```
 
 ### Check whether a URL is on a platform

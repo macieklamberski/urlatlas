@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlRow } from 'urlmason'
+import type { UrlRow, UrlValues } from 'urlmason'
 import * as embeds from './embeds.js'
 import * as images from './images.js'
 import * as thumbnails from './thumbnails.js'
+import { defineTable } from './utils/tables.js'
+import * as videos from './videos.js'
 
 type RowTable = {
   rows: Array<UrlRow>
@@ -23,20 +25,8 @@ const getPlaceholderNames = (template: string): Array<string> => {
   return names
 }
 
-const getKeyNames = (table: RowTable, key: string): Array<string> => {
-  const names: Array<string> = []
-
-  for (const row of table.rows) {
-    if (row.key !== key) {
-      continue
-    }
-
-    for (const template of [row.main, ...(row.aliases ?? [])]) {
-      names.push(...getPlaceholderNames(template))
-    }
-  }
-
-  return names
+const getRowNames = (row: UrlRow): Array<string> => {
+  return [row.main, ...(row.aliases ?? [])].flatMap(getPlaceholderNames)
 }
 
 type CategoryCase = [label: string, name: string, table: RowTable]
@@ -52,6 +42,7 @@ const getCategoryCases = (category: string, tables: Record<string, RowTable>) =>
 const categoryCases: Array<CategoryCase> = [
   ...getCategoryCases('thumbnails', thumbnails),
   ...getCategoryCases('images', images),
+  ...getCategoryCases('videos', videos),
 ]
 
 // Keys of an item with a page and no embed, as an Imgflip meme image.
@@ -59,7 +50,18 @@ const unembeddedKeys: Record<string, Array<string>> = {
   'imgflip images': ['image'],
 }
 
-// A row reads the values its item's embed reads, so a caller builds one from the other.
+// Values a row only reads, as a Flickr video's quality, which no embed carries.
+const readOnlyNames: Record<string, Array<string>> = {
+  'flickr videos': ['quality'],
+}
+
+const sampleValues: UrlValues = {
+  scheme: 'https',
+  host: 'commons.wikimedia.org',
+}
+
+// Each row of a key takes its values from one embed row of the key, and the values of an embed row
+// build the key, so a caller builds one from the other.
 describe('categories', () => {
   it.each(categoryCases)('should key the %s like its embeds table', (label, name, table) => {
     const embedTable = embedTables[name]
@@ -67,19 +69,40 @@ describe('categories', () => {
     expect(embedTable).toBeDefined()
     expect(table.rows.length).toBeGreaterThan(0)
 
-    for (const row of table.rows) {
-      if (unembeddedKeys[label]?.includes(row.key)) {
+    // Built on made-up values, which the table's own checks need not take.
+    const uncheckedTable = defineTable(table.rows.map((row) => ({ ...row, checks: undefined })))
+
+    for (const key of new Set(table.rows.map((row) => row.key))) {
+      if (unembeddedKeys[label]?.includes(key)) {
         continue
       }
 
-      const embedNames = getKeyNames(embedTable, row.key)
+      const embedRows = embedTable.rows.filter((embedRow) => embedRow.key === key)
+      const readOnly = readOnlyNames[label] ?? []
+      const strayRows = table.rows.filter((row) => {
+        // A row's scheme comes from the table's default, so no embed row has to give it.
+        const names = getPlaceholderNames(row.main).filter((name) => {
+          return name !== 'scheme' && !readOnly.includes(name)
+        })
 
-      expect(embedTable.rows.map((embedRow) => embedRow.key)).toContain(row.key)
+        return (
+          row.key === key &&
+          !embedRows.some((embedRow) => {
+            const embedNames = getRowNames(embedRow)
 
-      // A row's scheme comes from the table's default, so no embed row has to give it.
-      const names = getPlaceholderNames(row.main).filter((name) => name !== 'scheme')
+            return names.every((name) => embedNames.includes(name))
+          })
+        )
+      })
+      const builtUrls = embedRows.map((embedRow) => {
+        const values = Object.fromEntries(getRowNames(embedRow).map((name) => [name, '42']))
 
-      expect(embedNames).toEqual(expect.arrayContaining(names))
+        return uncheckedTable.buildUrl(key, { ...values, ...sampleValues })
+      })
+
+      expect(embedRows.length).toBeGreaterThan(0)
+      expect(strayRows).toHaveLength(0)
+      expect(builtUrls.some(Boolean)).toBe(true)
     }
   })
 })
