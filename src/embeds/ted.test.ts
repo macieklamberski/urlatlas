@@ -130,6 +130,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const htmlPageValues: Array<string> = [
+  'https://www.ted.com/talks/ethan_zuckerman.html',
+  'https://embed.ted.com/talks/ethan_zuckerman.html',
+]
+
 describe('ted', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ted, [value, key, params], false)
@@ -145,6 +150,12 @@ describe('ted', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(ted.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(htmlPageValues)('should read the slug of the retired .html page %s', (value) => {
+    const read = ted.readPageUrl(value)
+
+    expect(read?.values.slug).toBe('ethan_zuckerman')
   })
 
   it('should build the embed of a talk', () => {
