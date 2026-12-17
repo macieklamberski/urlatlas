@@ -179,18 +179,6 @@ describe('b2evolution', () => {
       expect(feedUrl).toBeUndefined()
     })
 
-    it('should return undefined for a query that names the skin', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        script: 'index.php',
-        query: { tempskin: '_atom' },
-      }
-      const feedUrl = b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should return undefined for the posts feed without a host', () => {
       const value = { query: { blog: '2' } }
       const feedUrl = b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })

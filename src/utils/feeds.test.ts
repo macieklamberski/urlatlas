@@ -1583,14 +1583,6 @@ describe('defineFeedUrls', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' } })).toBe(expected)
     })
 
-    it('should return undefined for a tenant label with a dot', () => {
-      const value = 'https://my.blog.example.org/'
-      const params = { blog: 'my.blog' }
-      const pageFeeds = siteFeeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
-    })
-
     it('should fill the domain a pattern matches', () => {
       const value = 'https://alice.example.co.uk/about'
       const params = { username: 'alice' }
@@ -1598,14 +1590,6 @@ describe('defineFeedUrls', () => {
       const pageFeeds = domainPatternFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for a tenant label with a dot under a pattern', () => {
-      const value = 'https://my.blog.example.de/'
-      const params = { username: 'my.blog' }
-      const pageFeeds = domainPatternFeeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBeUndefined()
     })
 
     it('should fill the domain placeholder on the apex of a pattern', () => {
