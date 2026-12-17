@@ -18,7 +18,7 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/atom.xml'],
   },
   // The portal answers https with a redirect to http, which the theme feed names as its own URL.
-  { key: 'theme', main: '{scheme}://jugem.jp/theme/{category}/{theme}/rss', format: 'rdf' },
+  { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/rss', format: 'rdf' },
 ])
 
 export const jugem = defineFeedUrls('jugem', feeds, { hosts, checks })
