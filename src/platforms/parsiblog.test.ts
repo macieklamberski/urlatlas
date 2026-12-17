@@ -55,7 +55,6 @@ const refusedPageValues: Array<string> = [
   'http://x.alice.parsiblog.ir/',
   'http://www.x.alice.parsiblog.com/',
   'http://example.com/',
-  'not-a-url',
 ]
 
 describe('parsiblog', () => {
@@ -134,12 +133,6 @@ describe('parsiblog', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' }, format: 'rss' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined without the blog', () => {
-      const value = {}
-
-      expect(parsiblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

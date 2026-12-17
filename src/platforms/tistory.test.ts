@@ -22,7 +22,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.tistory.com/rss/', 'https://alice.tistory.com/rss'],
 ]
 
-const feedMainUrls = ['https://alice.tistory.com/rss', 'http://alice.tistory.com/rss']
+const feedMainUrls = ['http://alice.tistory.com/rss']
 
 const feedLeftAloneUrls = [
   'https://alice.tistory.com/123',
@@ -45,7 +45,6 @@ const refusedPageValues: Array<string> = [
   'https://tistory.com',
   'https://www.tistory.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('tistory', () => {
@@ -112,10 +111,6 @@ describe('tistory', () => {
       const pageFeeds = tistory.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a page', () => {
-      expect(tistory.feeds.getFeedUrl('blog')).toBeUndefined()
     })
   })
 

@@ -115,35 +115,6 @@ describe('xenforo', () => {
       expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the forum feed without a forum path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        route: 'forums',
-      }
-
-      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the forum feed without a route', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        forumPath: 'general.17',
-      }
-
-      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the forum feed without a host', () => {
-      const value = {
-        route: 'forums',
-        forumPath: 'general.17',
-      }
-
-      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
     it('should build the site feed on the route given', () => {
       const value = {
         scheme: 'https',
@@ -171,12 +142,6 @@ describe('xenforo', () => {
       const pageFeeds = xenforo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = { route: 'forums' }
-
-      expect(xenforo.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 

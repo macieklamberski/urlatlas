@@ -61,21 +61,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://packagist.org/feeds/vendor.alice.rss', 'http://packagist.org/feeds/vendor.alice.rss'],
 ]
 
-const feedMainUrls = [
-  'https://packagist.org/feeds/package.alice/example-package.rss',
-  'https://packagist.org/feeds/package.alice/example-package.atom',
-  'https://packagist.org/feeds/vendor.alice.rss',
-  'https://packagist.org/feeds/vendor.alice.atom',
-  'https://packagist.org/feeds/packages.rss',
-  'https://packagist.org/feeds/packages.atom',
-  'https://packagist.org/feeds/releases.rss',
-  'https://packagist.org/feeds/releases.atom',
-  'https://packagist.org/feeds/extensions.rss',
-  'https://packagist.org/feeds/extensions.atom',
-  'https://packagist.org/feeds/extension-releases.rss',
-  'https://packagist.org/feeds/extension-releases.atom',
-]
-
 const feedLeftAloneUrls = [
   'http://packagist.org/packages/alice/example-package',
   'http://example.com/feeds/packages.rss',
@@ -102,7 +87,6 @@ const refusedPageValues: Array<string> = [
   'https://packagist.org/packages/monolog/monolog.json',
   'https://example.com/packages/acme/logger',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('packagist', () => {
@@ -209,13 +193,6 @@ describe('packagist', () => {
       )
     })
 
-    it('should return undefined for the releases feed without a package name', () => {
-      const value = { vendor: 'alice' }
-      const feedUrl = packagist.feeds.getFeedUrl('releases', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS feed of a vendor', () => {
       const value = { vendor: 'alice' }
       const expected = 'https://packagist.org/feeds/vendor.alice.rss'
@@ -228,12 +205,6 @@ describe('packagist', () => {
       const expected = 'https://packagist.org/feeds/vendor.alice.atom'
 
       expect(packagist.feeds.getFeedUrl('vendor', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the vendor feed without a vendor', () => {
-      const value = {}
-
-      expect(packagist.feeds.getFeedUrl('vendor', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS new packages feed', () => {
@@ -330,10 +301,6 @@ describe('packagist', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(packagist, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(packagist, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

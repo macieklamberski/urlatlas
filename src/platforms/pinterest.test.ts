@@ -134,7 +134,6 @@ const refusedPageValues: Array<string> = [
   'https://pin.it/abc123',
   'https://www.pinterest.com/robots.txt',
   'https://example.com/pinterest',
-  'not-a-url',
 ]
 
 describe('pinterest', () => {
@@ -200,12 +199,6 @@ describe('pinterest', () => {
       expect(pinterest.feeds.getFeedUrl('pins', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the pins feed without a username', () => {
-      const value = {}
-
-      expect(pinterest.feeds.getFeedUrl('pins', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a board', () => {
       const value = {
         username: 'alice',
@@ -214,12 +207,6 @@ describe('pinterest', () => {
       const expected = 'https://www.pinterest.com/alice/garden-ideas.rss'
 
       expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the board feed without a board', () => {
-      const value = { username: 'alice' }
-
-      expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
   })
 

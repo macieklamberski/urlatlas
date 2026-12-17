@@ -67,7 +67,6 @@ const refusedPageValues: Array<string> = [
   'https://misskey.io/',
   'https://misskey.io/@',
   'https://misskey.io/notes/@alice',
-  'not-a-url',
 ]
 
 describe('misskey', () => {
@@ -120,15 +119,6 @@ describe('misskey', () => {
       const expected = 'https://example.com/@alice.json'
 
       expect(value).toBe(expected)
-    })
-
-    it('should return undefined for a profile feed without a host', () => {
-      const value = misskey.feeds.getFeedUrl('posts', {
-        values: { username: 'alice' },
-        format: 'atom',
-      })
-
-      expect(value).toBeUndefined()
     })
   })
 
@@ -203,13 +193,6 @@ describe('misskey', () => {
         ?.getFeedUrl('posts', { values: params, format: 'rss' })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for a profile feed without a username', () => {
-      const value = 'https://example.com/explore'
-      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', { format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

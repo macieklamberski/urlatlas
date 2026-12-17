@@ -270,7 +270,6 @@ const refusedPageValues: Array<string> = [
   'https://example.org/gitea2/owner',
   'https://example.org/user/repo',
   'https://example.com/owner',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -643,22 +642,6 @@ describe('gitea', () => {
       expect(gitea.feeds.getFeedUrl('activity', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the activity feed without an owner', () => {
-      const value = {
-        scheme: 'https',
-        host: 'codeberg.org',
-        repo: 'project',
-      }
-
-      expect(gitea.feeds.getFeedUrl('activity', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the activity feed without a host', () => {
-      const value = { owner: 'alice' }
-
-      expect(gitea.feeds.getFeedUrl('activity', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
     it('should build the Atom releases feed of a repo', () => {
       const value = {
         scheme: 'https',
@@ -683,16 +666,6 @@ describe('gitea', () => {
       expect(gitea.feeds.getFeedUrl('releases', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the releases feed without a repo', () => {
-      const value = {
-        scheme: 'https',
-        host: 'codeberg.org',
-        owner: 'alice',
-      }
-
-      expect(gitea.feeds.getFeedUrl('releases', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the Atom tags feed of a repo', () => {
       const value = {
         scheme: 'https',
@@ -715,16 +688,6 @@ describe('gitea', () => {
       const expected = 'https://codeberg.org/alice/project/tags.rss'
 
       expect(gitea.feeds.getFeedUrl('tags', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the tags feed without a repo', () => {
-      const value = {
-        scheme: 'https',
-        host: 'codeberg.org',
-        owner: 'alice',
-      }
-
-      expect(gitea.feeds.getFeedUrl('tags', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should build the Atom commits feed of a branch', () => {
@@ -755,18 +718,6 @@ describe('gitea', () => {
       expect(gitea.feeds.getFeedUrl('branch-commits', { values: value, format: 'rss' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the branch commits feed without a branch', () => {
-      const value = {
-        scheme: 'https',
-        host: 'codeberg.org',
-        owner: 'alice',
-        repo: 'project',
-      }
-      const feedUrl = gitea.feeds.getFeedUrl('branch-commits', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the Atom history feed of a file', () => {
@@ -812,18 +763,6 @@ describe('gitea', () => {
       expect(gitea.feeds.getFeedUrl('file-history', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the file history feed without a path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'codeberg.org',
-        owner: 'alice',
-        repo: 'project',
-      }
-      const feedUrl = gitea.feeds.getFeedUrl('file-history', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

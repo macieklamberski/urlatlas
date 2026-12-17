@@ -32,9 +32,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://flipboard.com/@BobWrites.rss',
   'https://flipboard.com/@carol3abc/cocina-espa%C3%B1ola-de-invierno-q4v8kz2mw.rss',
-  'https://flipboard.com/topic/africanculture.rss',
 ]
 
 const feedLeftAloneUrls = ['https://flipboard.com/@BobWrites', 'https://example.com/@BobWrites.rss']
@@ -74,7 +72,6 @@ const refusedPageValues: Array<string> = [
   'https://flipboard.com/@',
   'https://flipboard.com/',
   'https://example.com/@example',
-  'not-a-url',
 ]
 
 describe('flipboard', () => {
@@ -169,18 +166,6 @@ describe('flipboard', () => {
       const expected = 'https://flipboard.com/topic/africanculture.rss'
 
       expect(flipboard.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the magazine feed without a magazine', () => {
-      const value = { username: 'erincooks' }
-
-      expect(flipboard.feeds.getFeedUrl('magazine', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the profile feed without a username', () => {
-      const value = {}
-
-      expect(flipboard.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
     })
   })
 

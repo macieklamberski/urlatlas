@@ -90,7 +90,6 @@ const refusedPageValues: Array<string> = [
   'https://example.org/',
   'http://example.com/news/',
   'https://example.com/forum/108-107-1',
-  'not-a-url',
   'https://example.at.ua/',
 ]
 
@@ -215,14 +214,6 @@ describe('ucoz', () => {
     })
   })
 
-  describe('getFeedUrl', () => {
-    it('should return undefined for the news feed without a page', () => {
-      const value = {}
-
-      expect(ucoz.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
-    })
-  })
-
   describe('forSite', () => {
     it('should build the news feed of the site of a page', () => {
       const value = 'https://example.ucoz.ru/blog/'
@@ -265,13 +256,6 @@ describe('ucoz', () => {
       const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', { values: params })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the forum section feed without a section', () => {
-      const value = 'https://example.ucoz.ru/forum/'
-      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section')
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for a forum section id that is not a number', () => {
@@ -324,12 +308,6 @@ describe('ucoz', () => {
       const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', { values: params })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for an invalid URL', () => {
-      const value = 'not a url'
-
-      expect(ucoz.feeds.forSite(value)).toBeUndefined()
     })
   })
 

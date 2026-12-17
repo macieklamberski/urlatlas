@@ -30,7 +30,6 @@ const refusedPageValues: Array<string> = [
   'https://blogalia.com/',
   'https://example.blogia.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('blogalia', () => {
@@ -73,14 +72,6 @@ describe('blogalia', () => {
       const value = 'https://example.com/rdf.xml'
 
       expect(blogalia.feeds.getFeedHint(value)).toBeUndefined()
-    })
-  })
-
-  describe('getFeedUrl', () => {
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(blogalia.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 

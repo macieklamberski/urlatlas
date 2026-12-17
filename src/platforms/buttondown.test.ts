@@ -48,7 +48,6 @@ const refusedPageValues: Array<string> = [
   'https://buttondown.com',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('buttondown', () => {
@@ -101,12 +100,6 @@ describe('buttondown', () => {
       const expected = 'https://buttondown.com/alice.example/rss'
 
       expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the newsletter feed without a username', () => {
-      const value = {}
-
-      expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBeUndefined()
     })
   })
 

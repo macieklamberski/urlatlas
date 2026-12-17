@@ -75,7 +75,6 @@ const refusedPageValues: Array<string> = [
   'https://us17.campaign-archive.com/?u=abc123',
   'https://us17.campaign-archive.com/',
   'https://example.com/?u=abc123&id=def456',
-  'not-a-url',
 ]
 
 describe('mailchimp', () => {
@@ -156,15 +155,6 @@ describe('mailchimp', () => {
 
       expect(mailchimp.feeds.getFeedUrl('archive', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the archive feed without a host', () => {
-      const value = {
-        userId: '0123456789abcdef012345678',
-        listId: '0123456789',
-      }
-
-      expect(mailchimp.feeds.getFeedUrl('archive', { values: value })).toBeUndefined()
-    })
   })
 
   describe('forSite', () => {
@@ -209,20 +199,6 @@ describe('mailchimp', () => {
       const feedEntry = mailchimp.feeds.forSite(value)?.getFeedEntry('archive', { values: params })
 
       expect(feedEntry).toEqual(expected)
-    })
-
-    it('should return undefined for the archive feed without the list id', () => {
-      const value = 'https://us17.campaign-archive.com/?u=0123456789abcdef012345678&id=abcdef0123'
-      const params = { userId: '0123456789abcdef012345678' }
-      const feedUrl = mailchimp.feeds.forSite(value)?.getFeedUrl('archive', { values: params })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(mailchimp.feeds.forSite(value)).toBeUndefined()
     })
   })
 

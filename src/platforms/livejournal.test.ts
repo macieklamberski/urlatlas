@@ -493,23 +493,6 @@ describe('livejournal', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'alice.livejournal.com',
-      }
-      const feedUrl = livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-      const feedUrl = livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

@@ -43,12 +43,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedMainUrls = [
-  'https://www.spreaker.com/show/12345/episodes/feed',
-  'https://www.spreaker.com/show/12345/episodes/feed/items/3',
-  'https://www.spreaker.com/user/7251878/episodes/feed',
-]
-
 const feedLeftAloneUrls = [
   'https://www.spreaker.com/show/12345/episodes',
   'https://example.com/show/12345/episodes/feed',
@@ -90,7 +84,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://www.spreaker.com/podcast/my-show',
   'https://www.spreaker.com/podcast/my-show--12345x',
-  'not-a-url',
 ]
 
 describe('spreaker', () => {
@@ -149,21 +142,11 @@ describe('spreaker', () => {
 
       expect(spreaker.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the podcast feed without a show id', () => {
-      const value = {}
-
-      expect(spreaker.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(spreaker, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(spreaker, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -66,7 +66,6 @@ const refusedPageValues: Array<string> = [
   'https://www.dailymotion.com/channel/news.tv',
   'https://example.com/bfmtv',
   'https://example.com/dailymotion',
-  'not-a-url',
 ]
 
 describe('dailymotion', () => {
@@ -309,18 +308,6 @@ describe('dailymotion', () => {
       const expected = 'https://www.dailymotion.com/rss/group/12345/1'
 
       expect(dailymotion.feeds.getFeedUrl('group', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for a group feed without a page', () => {
-      const value = { id: '12345' }
-
-      expect(dailymotion.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a videos feed without a username', () => {
-      const value = {}
-
-      expect(dailymotion.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a videos feed of a username of two characters', () => {

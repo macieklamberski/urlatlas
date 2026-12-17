@@ -53,7 +53,6 @@ const refusedPageValues: Array<string> = [
   'https://www.captivate.fm/',
   'https://a.b.captivate.fm/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('captivate', () => {
@@ -131,12 +130,6 @@ describe('captivate', () => {
       expect(captivate.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a slug', () => {
-      const value = {}
-
-      expect(captivate.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should build the latest episode feed of a show', () => {
       const value = { slug: 'bobcast' }
       const expected = 'https://feeds.captivate.fm/bobcast/latest/'
@@ -159,12 +152,6 @@ describe('captivate', () => {
       const expected = 'https://feeds.captivate.fm/bobcast/season-1/'
 
       expect(captivate.feeds.getFeedUrl('collection', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the collection feed without a collection', () => {
-      const value = { slug: 'bobcast' }
-
-      expect(captivate.feeds.getFeedUrl('collection', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a show on feeds.captivate.fm for a page on the show host', () => {

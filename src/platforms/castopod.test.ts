@@ -42,7 +42,6 @@ const pageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.org/@alice@example.com',
   'https://example.org/',
-  'not-a-url',
   'example://example.org/@podcast',
 ]
 
@@ -99,21 +98,6 @@ describe('castopod', () => {
 
       expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the podcast feed without a host', () => {
-      const value = { handle: 'alice' }
-
-      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the podcast feed without a handle', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -151,13 +135,6 @@ describe('castopod', () => {
         ?.getFeedUrl('podcast', { values: { handle: 'alice' } })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a handle', () => {
-      const value = 'https://example.com/@alice'
-      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast')
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

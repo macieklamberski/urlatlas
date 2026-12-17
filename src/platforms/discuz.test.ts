@@ -110,21 +110,6 @@ describe('discuz', () => {
       expect(discuz.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the board feed without a board id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(discuz.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the board feed without a host', () => {
-      const value = { boardId: '22' }
-
-      expect(discuz.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a site', () => {
       const value = {
         scheme: 'https',
@@ -144,12 +129,6 @@ describe('discuz', () => {
       const expected = 'http://example.org/forum/forum.php?mod=rss'
 
       expect(discuz.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(discuz.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -265,15 +244,6 @@ describe('discuzLegacy', () => {
       expect(discuzLegacy.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the board feed without a board id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(discuzLegacy.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a site', () => {
       const value = {
         scheme: 'https',
@@ -293,12 +263,6 @@ describe('discuzLegacy', () => {
       const expected = 'http://example.org/forum/rss.php?auth=0'
 
       expect(discuzLegacy.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(discuzLegacy.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 

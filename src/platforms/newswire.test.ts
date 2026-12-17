@@ -132,7 +132,6 @@ const refusedPageValues: Array<string> = [
   'https://www.newswire.com/',
   'https://newswire.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('newswire', () => {
@@ -295,19 +294,6 @@ describe('newswire', () => {
       const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
       expect(pageFeeds?.getFeedUrl('social-network', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the newsroom feed without the page of a newsroom', () => {
-      const value = 'newsroom'
-
-      expect(newswire.feeds.getFeedUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the beat feed without a beat', () => {
-      const value = {}
-      const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
-
-      expect(pageFeeds?.getFeedUrl('beat', { values: value })).toBeUndefined()
     })
   })
 

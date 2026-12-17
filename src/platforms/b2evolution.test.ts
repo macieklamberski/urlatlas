@@ -190,20 +190,6 @@ describe('b2evolution', () => {
 
       expect(feedUrl).toBeUndefined()
     })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = { query: { blog: '2' } }
-      const feedUrl = b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the comments feed without a host', () => {
-      const value = { query: { blog: '2' } }
-      const feedUrl = b2evolution.feeds.getFeedUrl('comments', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

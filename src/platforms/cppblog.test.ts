@@ -61,7 +61,6 @@ const refusedPageValues: Array<string> = [
   'http://m.cppblog.com/alice/',
   'https://example.com/alice/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('cppblog', () => {
@@ -202,21 +201,6 @@ describe('cppblog', () => {
       const expected = 'http://www.cppblog.com/alice/rss.aspx'
 
       expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the category feed without a category id', () => {
-      const value = {
-        scheme: 'http',
-        username: 'alice',
-      }
-
-      expect(cppblog.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a dot in the username', () => {

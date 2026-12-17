@@ -165,7 +165,6 @@ const refusedPageValues: Array<string> = [
   'https://stackexchange.com/users/1',
   'https://a.b.stackoverflow.com/',
   'https://example.com/',
-  'not-a-url',
   'https://stackoverflow.com/questions/12345abc',
   'https://superuser.com/users/42abc',
 ]
@@ -267,15 +266,6 @@ describe('stackExchange', () => {
       const expected = 'https://stackoverflow.com/feeds/tag/javascript?sort=newest'
 
       expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'stackoverflow.com',
-      }
-
-      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a question', () => {

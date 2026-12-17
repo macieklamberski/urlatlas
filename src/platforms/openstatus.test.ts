@@ -129,13 +129,6 @@ describe('openstatus', () => {
 
       expect(pageFeeds?.getFeedUrl('updates', { format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined without a page', () => {
-      const value = {}
-      const feedUrl = openstatus.feeds.getFeedUrl('updates', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

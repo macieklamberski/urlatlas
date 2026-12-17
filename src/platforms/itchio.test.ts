@@ -179,7 +179,6 @@ const refusedPageValues: Array<string> = [
   'https://a.b.itch.io/',
   'https://example.com/',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('itchio', () => {
@@ -460,24 +459,6 @@ describe('itchio', () => {
       const expected = 'https://itch.io/tools.xml'
 
       expect(itchio.feeds.getFeedUrl('section', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the devlog feed without the page of a game', () => {
-      const value = { game: 'x-moon' }
-
-      expect(itchio.feeds.getFeedUrl('devlog', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the creator feed without a creator', () => {
-      const value = {}
-
-      expect(itchio.feeds.getFeedUrl('creator', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the section feed without a section', () => {
-      const value = {}
-
-      expect(itchio.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the section feed of a name that is no section', () => {

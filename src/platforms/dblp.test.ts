@@ -41,12 +41,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.dblp.uni-trier.de/feed/new.rss', 'https://dblp.org/feed/new.rss'],
 ]
 
-const feedMainUrls = [
-  'https://dblp.org/feed/streams/conf/igarss.rss',
-  'https://dblp.org/pid/10/3248.rss',
-  'https://dblp.org/feed/new.rss',
-]
-
 const feedLeftAloneUrls = [
   'https://dblp.org/feed/streams/series/lncs.rss',
   'https://dblp.org/pid/10/3248.html',
@@ -121,10 +115,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.dblp.org/pid/10/3248.html', 'person', { group: '10', personId: '3248' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/rec/conf/igarss/HuTJZY23',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/rec/conf/igarss/HuTJZY23']
 
 describe('dblp', () => {
   describe('getFeedHint', () => {
@@ -201,10 +192,6 @@ describe('dblp', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(dblp, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(dblp, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

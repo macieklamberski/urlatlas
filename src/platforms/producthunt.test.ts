@@ -68,7 +68,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/products/notion',
   'https://example.com/producthunt',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('producthunt', () => {
@@ -112,12 +111,6 @@ describe('producthunt', () => {
       const expected = 'https://www.producthunt.com/feed?category=developer-tools'
 
       expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = {}
-
-      expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
   })
 

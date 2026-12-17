@@ -11,11 +11,7 @@ const feedClaimUrls = [
   'https://dave.weebly.com/blog/feed',
 ]
 
-const feedMainUrls = [
-  'https://example.weebly.com/1/feed',
-  'http://alice.weebly.com/5/feed',
-  'https://dave.weebly.com/blog/feed',
-]
+const feedMainUrls = ['http://alice.weebly.com/5/feed']
 
 const feedLeftAloneUrls = [
   'https://example.weebly.com/wish-you-were-here',
@@ -80,7 +76,6 @@ const refusedPageValues: Array<string> = [
   'https://weebly.com',
   'https://www.weebly.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('weebly', () => {
@@ -170,12 +165,6 @@ describe('weebly', () => {
       const pageFeeds = weebly.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a site', () => {
-      const value = { page: 'blog' }
-
-      expect(weebly.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

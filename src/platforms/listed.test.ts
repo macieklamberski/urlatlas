@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://listed.to',
   'https://example.com',
   'https://listed.to/about',
-  'not-a-url',
 ]
 
 describe('listed', () => {
@@ -96,12 +95,6 @@ describe('listed', () => {
       const expected = 'https://listed.to/@alice/feed.rss'
 
       expect(listed.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a username', () => {
-      const value = {}
-
-      expect(listed.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

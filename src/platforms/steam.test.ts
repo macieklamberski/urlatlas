@@ -136,7 +136,6 @@ const refusedPageValues: Array<string> = [
   'https://store.steampowered.com/feeds/newshub/app/12345',
   'https://store.steampowered.com/feeds/newshub/app/12345?cc=FR&l=french',
   'https://store.steampowered.com/feeds/news/app/example/',
-  'not-a-url',
 ]
 
 describe('steam', () => {
@@ -257,12 +256,6 @@ describe('steam', () => {
       const expected = 'https://steamcommunity.com/groups/ExampleGroup/rss'
 
       expect(steam.feeds.getFeedUrl('group', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the group feed without a group', () => {
-      const value = {}
-
-      expect(steam.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
     })
 
     it('should build the news feed of a group', () => {

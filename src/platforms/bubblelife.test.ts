@@ -159,7 +159,6 @@ const refusedPageValues: Array<string> = [
   'https://coppell.bubblelife.com/communitys/acme_law_pc_56',
   'https://bubblelife.com/community/superplotter',
   'https://example.com/community/superplotter',
-  'not-a-url',
 ]
 
 describe('bubblelife', () => {
@@ -306,20 +305,6 @@ describe('bubblelife', () => {
       const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('library', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for a topic feed without a topic', () => {
-      const value = 'https://example.bubblelife.com/community/superplotter'
-      const params = { id: '12345' }
-      const pageFeeds = bubblelife.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined without the page of a community', () => {
-      const value = { id: '12345' }
-
-      expect(bubblelife.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

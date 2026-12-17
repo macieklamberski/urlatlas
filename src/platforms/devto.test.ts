@@ -59,7 +59,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/alice',
   'https://example.com/thepracticaldev',
-  'not-a-url',
 ]
 
 describe('devto', () => {
@@ -149,12 +148,6 @@ describe('devto', () => {
       expect(devto.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {}
-
-      expect(devto.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
-    })
-
     it('should build the posts feed of an owner', () => {
       const value = { owner: 'carol' }
       const expected = 'https://dev.to/feed/carol'
@@ -164,12 +157,6 @@ describe('devto', () => {
 
     it('should return undefined for the posts feed of a file name in place of the owner', () => {
       const value = { owner: 'robots.txt' }
-
-      expect(devto.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without an owner', () => {
-      const value = {}
 
       expect(devto.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })

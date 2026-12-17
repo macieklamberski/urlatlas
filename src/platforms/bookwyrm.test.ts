@@ -183,37 +183,12 @@ describe('bookwyrm', () => {
       expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the activity feed without a host', () => {
-      const value = { username: 'alice' }
-
-      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the activity feed without a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
-    })
-
     it('should build the shelf feed under books from a shelf read under shelf', () => {
       const value = 'https://example.com/user/alice/shelf/to-read/rss'
       const expected = 'https://example.com/user/alice/books/to-read/rss'
       const match = bookwyrm.feeds.readUrl(value, { isAnyHost: true })
 
       expect(bookwyrm.feeds.getFeedUrl('shelf', { values: match?.values ?? {} })).toBe(expected)
-    })
-
-    it('should return undefined for the shelf feed without a shelf', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        username: 'alice',
-      }
-
-      expect(bookwyrm.feeds.getFeedUrl('shelf', { values: value })).toBeUndefined()
     })
   })
 

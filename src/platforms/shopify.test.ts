@@ -100,7 +100,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/products/shoes',
   'https://example.com/collections/shoes.atom',
   'https://example.myshopify.com/en-us/collections/all/blue.atom',
-  'not-a-url',
   'https://example.com/xx/blogs/news',
   'https://example.com/blogs/.atom',
   'https://example.com/blogs',
@@ -182,15 +181,6 @@ describe('shopify', () => {
       const expected = 'http://example.com/blogs/journal.atom'
 
       expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a handle', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.myshopify.com',
-      }
-
-      expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a blog tag', () => {

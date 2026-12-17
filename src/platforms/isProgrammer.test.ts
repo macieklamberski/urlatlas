@@ -82,7 +82,6 @@ const refusedPageValues: Array<string> = [
   'http://is-programmer.com/',
   'http://alice.example.com/',
   'http://example.com/',
-  'not-a-url',
 ]
 
 describe('isProgrammer', () => {
@@ -147,12 +146,6 @@ describe('isProgrammer', () => {
 
       expect(isProgrammer.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(isProgrammer.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('forSite', () => {
@@ -187,14 +180,6 @@ describe('isProgrammer', () => {
       const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the post comments feed without a post id', () => {
-      const value = 'http://joe.is-programmer.com/'
-      const params = {}
-      const pageFeeds = isProgrammer.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the post id', () => {

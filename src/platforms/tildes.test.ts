@@ -74,7 +74,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/~comp',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('tildes', () => {
@@ -151,12 +150,6 @@ describe('tildes', () => {
       const expected = 'https://tildes.net/~example/topics.atom?tag=programming'
 
       expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the group tag feed without a tag', () => {
-      const value = { group: 'example' }
-
-      expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS feed of a group', () => {

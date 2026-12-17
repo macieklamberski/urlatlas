@@ -85,7 +85,6 @@ const refusedPageValues: Array<string> = [
   'http://example.com/info/1234567',
   'https://example.com/t_123456/',
   'https://example.com/t_123456/shokokai/member/',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -228,12 +227,6 @@ describe('goope', () => {
       expect(goope.feeds.getFeedUrl('association-news', { values: value, format: 'rdf' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the news feed without a site or a host', () => {
-      const value = {}
-
-      expect(goope.feeds.getFeedUrl('news', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 

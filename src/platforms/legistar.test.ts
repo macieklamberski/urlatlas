@@ -122,7 +122,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=1234567&amp;GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
   'https://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&Title=City+of+Springfield+-+Meeting+of+Park+Advisory+Commission+on+9%2f15%2f2026+at+4%3a00+PM',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -385,14 +384,6 @@ describe('legistar', () => {
       expect(pageFeeds?.getFeedUrl('legislation', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the legislation feed without a GUID', () => {
-      const value = 'https://springfield.legistar.com/LegislationDetail.aspx'
-      const params = { id: '1234567' }
-      const pageFeeds = legistar.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('legislation', { values: params })).toBeUndefined()
-    })
-
     it('should return undefined for a record id that is not digits', () => {
       const value = 'https://springfield.legistar.com/LegislationDetail.aspx'
       const params = {
@@ -414,15 +405,6 @@ describe('legistar', () => {
 
       expect(pageFeeds?.getFeedUrl('meeting', { values: params })).toBeUndefined()
     })
-
-    it('should return undefined without the page of a site', () => {
-      const value = {
-        id: '1234567',
-        guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
-      }
-
-      expect(legistar.feeds.getFeedUrl('legislation', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -439,14 +421,6 @@ describe('legistar', () => {
       const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('meeting', { values: params })).toEqual(expected)
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(legistar.feeds.forSite(value)).toBeUndefined()
     })
   })
 

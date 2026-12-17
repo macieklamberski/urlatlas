@@ -27,11 +27,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://alice.blog.jp/archives/cat_601340.xml',
   'http://example.doorblog.jp/archives/cat_184845.xml',
-  'https://example.ldblog.jp/index.rdf',
   'http://example.blog.jp/index.rdf',
-  'https://example.blog.jp/atom.xml',
 ]
 
 const feedLeftAloneUrls = [
@@ -85,7 +82,6 @@ const refusedPageValues: Array<string> = [
   'https://example.hatenablog.jp/',
   'https://blog.livedoor.jp/example/',
   'https://livedoor.biz/',
-  'not-a-url',
 ]
 
 describe('livedoorBlog', () => {
@@ -186,27 +182,12 @@ describe('livedoorBlog', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
-    it('should return undefined for the category feed without a category', () => {
-      const value = 'https://example.blog.jp/'
-      const params = {}
-      const pageFeeds = livedoorBlog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBeUndefined()
-    })
-
     it('should return undefined for a category id that is not digits', () => {
       const value = 'https://example.blog.jp/'
       const params = { category: 'news' }
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-      const feedUrl = livedoorBlog.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

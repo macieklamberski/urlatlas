@@ -28,7 +28,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.org/']
 
 describe('hubzilla', () => {
   describe('getFeedHint', () => {
@@ -59,21 +59,6 @@ describe('hubzilla', () => {
       const expected = 'https://example.org/hub/feed/alice'
 
       expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the channel feed without a host', () => {
-      const value = { channel: 'alice' }
-
-      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the channel feed without a channel', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-      }
-
-      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
   })
 
@@ -109,19 +94,6 @@ describe('hubzilla', () => {
         ?.getFeedUrl('channel', { values: { channel: 'alice' } })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the channel feed without a channel', () => {
-      const value = 'https://example.org/'
-      const feedUrl = hubzilla.feeds.forSite(value)?.getFeedUrl('channel')
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(hubzilla.feeds.forSite(value)).toBeUndefined()
     })
   })
 

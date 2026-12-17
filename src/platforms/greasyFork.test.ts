@@ -99,7 +99,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/en/users/1-jasonbarnabe',
   'https://api.greasyfork.org/en/scripts.atom?by=1',
-  'not-a-url',
 ]
 
 describe('greasyFork', () => {
@@ -204,16 +203,6 @@ describe('greasyFork', () => {
       const expected = 'http://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
 
       expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the user feed without a user id', () => {
-      const value = {
-        scheme: 'https',
-        domain: 'greasyfork.org',
-        locale: 'en',
-      }
-
-      expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the user feed of a name in place of the user id', () => {

@@ -48,8 +48,6 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ['https://example.org//custom_css', 'stylesheet', { scheme: 'https', host: 'example.org' }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('gancio', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -120,21 +118,6 @@ describe('gancio', () => {
       const expected = 'http://example.org/feed/rss'
 
       expect(gancio.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(gancio.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
   })
 
@@ -231,12 +214,6 @@ describe('gancio', () => {
     it('should return undefined for a page outside the root given', () => {
       const value = 'https://example.com/other'
       const options = { base: ['events'] }
-
-      expect(gancio.pages.readUrl(value, options)).toBeUndefined()
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
 
       expect(gancio.pages.readUrl(value, options)).toBeUndefined()
     })

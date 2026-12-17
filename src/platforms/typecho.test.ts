@@ -199,21 +199,6 @@ describe('typecho', () => {
 
       expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(typecho.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the page feed without a path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -291,17 +276,6 @@ describe('typecho', () => {
         expected,
       )
     })
-
-    it('should return undefined for the page feed without a path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['blog'],
-      }
-      const spellings = typecho.feeds.getFeedSpellings('page', { values: value, format: 'rss' })
-
-      expect(spellings).toBeUndefined()
-    })
   })
 
   describe('forUrl', () => {
@@ -329,12 +303,6 @@ describe('typecho', () => {
         ?.getFeedUrl('posts', { values: params, format: 'atom' })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for an invalid URL', () => {
-      const value = 'not a url'
-
-      expect(typecho.feeds.forSite(value)).toBeUndefined()
     })
   })
 

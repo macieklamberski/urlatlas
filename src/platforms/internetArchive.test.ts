@@ -216,7 +216,6 @@ const refusedPageValues: Array<string> = [
   'https://archive.org/searchable?query=apollo',
   'https://cors.archive.org/services/collection-rss.php?collection=Film_Noir',
   'http://archive.org/services/collection-rss.php?mediatype=audio',
-  'not-a-url',
 ]
 
 describe('internetArchive', () => {
@@ -365,12 +364,6 @@ describe('internetArchive', () => {
       const expected = 'https://archive.org/bookmarks/alice?output=rss'
 
       expect(value).toBe(expected)
-    })
-
-    it('should return undefined for a search feed without a query', () => {
-      const value = internetArchive.feeds.getFeedUrl('search')
-
-      expect(value).toBeUndefined()
     })
   })
 

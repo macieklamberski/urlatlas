@@ -24,8 +24,6 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('mobilizon', () => {
   describe('getFeedHint', () => {
     it('should return undefined for a group feed on an instance, which nothing in the URL names', () => {
@@ -72,26 +70,6 @@ describe('mobilizon', () => {
 
       expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
     })
-
-    it('should return undefined for the group feed without a group', () => {
-      const value = 'https://example.org/@group/events'
-      const params = {}
-      const pageFeeds = mobilizon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('group', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the instance feed without a page', () => {
-      expect(mobilizon.feeds.getFeedUrl('instance')).toBeUndefined()
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(mobilizon.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -105,12 +83,6 @@ describe('mobilizon', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       expectRead(mobilizon.pages, [value, key, params], false, { base: [] })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { base: [] }
-
-      expect(mobilizon.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

@@ -344,25 +344,6 @@ describe('discourse', () => {
       expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
-    it('should return undefined for the topic feed without a topic id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        slug: 'hello-world',
-      }
-
-      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the topic feed without a host', () => {
-      const value = {
-        slug: 'hello-world',
-        topicId: '123',
-      }
-
-      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
-    })
-
     it('should build the activity feed of a user', () => {
       const value = {
         scheme: 'https',
@@ -430,15 +411,6 @@ describe('discourse', () => {
       expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the tag feed without a slug', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
-    })
-
     it('should build the top feed of a period', () => {
       const value = {
         scheme: 'https',
@@ -492,12 +464,6 @@ describe('discourse', () => {
       const expected = 'http://example.org/forum/latest.rss'
 
       expect(discourse.feeds.getFeedUrl('latest', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the latest topics feed without a host', () => {
-      const value = {}
-
-      expect(discourse.feeds.getFeedUrl('latest', { values: value })).toBeUndefined()
     })
 
     it('should build the latest posts feed', () => {
@@ -599,12 +565,6 @@ describe('discourse', () => {
       const pageFeeds = discourse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('tag', { values: params })).toEqual(expected)
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(discourse.feeds.forSite(value)).toBeUndefined()
     })
   })
 

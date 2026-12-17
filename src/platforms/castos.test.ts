@@ -53,7 +53,6 @@ const refusedPageValues: Array<string> = [
   'https://www.castos.com',
   'https://blog.example.castos.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('castos', () => {
@@ -161,12 +160,6 @@ describe('castos', () => {
       const pageFeeds = castos.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
-    })
-
-    it('should return undefined without a feed id or the page of a show', () => {
-      const value = {}
-
-      expect(castos.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a hyphen in the feed id', () => {

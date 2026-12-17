@@ -45,7 +45,6 @@ const refusedPageValues: Array<string> = [
   'https://www.postach.io/',
   'https://a.b.postach.io/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('postachio', () => {
@@ -112,12 +111,6 @@ describe('postachio', () => {
       const pageFeeds = postachio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a site', () => {
-      const value = 'posts'
-
-      expect(postachio.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

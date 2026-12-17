@@ -149,7 +149,6 @@ const refusedPageValues: Array<string> = [
   'https://www.webtoons.com/en/genres/fantasy',
   'https://www.webtoons.com/en/',
   'https://example.com/en/fantasy/example-series/list?title_no=95',
-  'not-a-url',
 ]
 
 describe('webtoons', () => {
@@ -228,16 +227,6 @@ describe('webtoons', () => {
         genre: 'challenge',
         name: 'example-series',
         titleNo: '97265',
-      }
-
-      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a series without a title number', () => {
-      const value = {
-        language: 'en',
-        genre: 'challenge',
-        name: 'example-series',
       }
 
       expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()

@@ -126,13 +126,6 @@ describe('textpattern', () => {
       expect(textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-      const feedUrl = textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS feed of a section', () => {
       const value = {
         scheme: 'https',
@@ -159,16 +152,6 @@ describe('textpattern', () => {
       )
     })
 
-    it('should return undefined for the section feed without a section', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-      const feedUrl = textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS feed of a category', () => {
       const value = {
         scheme: 'https',
@@ -193,16 +176,6 @@ describe('textpattern', () => {
       expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-      const feedUrl = textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

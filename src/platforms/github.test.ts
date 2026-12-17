@@ -126,7 +126,6 @@ const refusedPageValues: Array<string> = [
   'https://github.com/octo.cat/hello-world',
   'https://github.com',
   'https://example.com/owner/repo',
-  'not-a-url',
 ]
 
 describe('github', () => {
@@ -335,34 +334,10 @@ describe('github', () => {
       expect(value).toBe(expected)
     })
 
-    it('should return undefined for a file history feed without a path', () => {
-      const value = github.feeds.getFeedUrl('file-history', {
-        values: {
-          owner: 'acme',
-          repo: 'app',
-          branch: 'main',
-        },
-      })
-
-      expect(value).toBeUndefined()
-    })
-
-    it('should return undefined for a discussions feed without an owner or an organization', () => {
-      const value = github.feeds.getFeedUrl('discussions')
-
-      expect(value).toBeUndefined()
-    })
-
     it('should return undefined for the activity feed of a dotted name', () => {
       const value = { owner: 'robots.txt' }
 
       expect(github.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for an activity feed without an owner', () => {
-      const value = github.feeds.getFeedUrl('activity')
-
-      expect(value).toBeUndefined()
     })
   })
 

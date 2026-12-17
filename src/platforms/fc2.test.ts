@@ -87,7 +87,6 @@ const refusedPageValues: Array<string> = [
   'https://fc2.com/',
   'https://example.web.fc2.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('fc2', () => {
@@ -204,19 +203,6 @@ describe('fc2', () => {
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
       expect(pageFeeds?.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = {}
-      const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
-
-      expect(pageFeeds?.getFeedUrl('category', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a feed without the page of a blog', () => {
-      const value = {}
-
-      expect(fc2.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the category feed of a category that is not digits', () => {

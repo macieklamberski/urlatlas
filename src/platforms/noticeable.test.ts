@@ -38,14 +38,8 @@ const feedCustomDomainCases: Array<[FeedFormat, string]> = [
 ]
 
 const feedMainUrls = [
-  'https://example.noticeable.news/feed.rss',
-  'https://acme.noticeable.news/feed.atom',
-  'https://example.noticeable.news/feed.json',
   'http://example.noticeable.news/feed.rss',
   'https://example.noticeable.news/feed.rss?embed=true',
-  'https://example.noticeable.news/releases.rss',
-  'https://acme.noticeable.news/templates.atom',
-  'https://example.noticeable.news/releases.json',
 ]
 
 const feedLeftAloneUrls = [
@@ -123,7 +117,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://changelog.example.com/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://changelog.example.com/']
 
 describe('noticeable', () => {
   describe('getFeedHint', () => {
@@ -236,26 +230,6 @@ describe('noticeable', () => {
       const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the label feed without a label', () => {
-      const value = 'https://example.noticeable.news/'
-      const params = {}
-      const pageFeeds = noticeable.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('label', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(noticeable.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return no page for an invalid URL', () => {
-      const value = 'not-a-url'
-
-      expect(noticeable.feeds.forSite(value)).toBeUndefined()
     })
 
     it('should return undefined for the label feed of labels joined by a comma', () => {

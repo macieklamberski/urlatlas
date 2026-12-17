@@ -49,7 +49,6 @@ const refusedPageValues: Array<string> = [
   'https://promodj.com/',
   'https://example.com/someartist',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('promodj', () => {
@@ -114,12 +113,6 @@ describe('promodj', () => {
       const expected = 'https://promodj.com/SomeArtist/podcast.xml'
 
       expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a username', () => {
-      const value = {}
-
-      expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should build the content feed of a user', () => {

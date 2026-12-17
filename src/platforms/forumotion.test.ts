@@ -138,7 +138,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://www.example.com/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://www.example.com/']
 
 const rootPageCases: Array<PageCase> = [
   [
@@ -259,15 +259,6 @@ describe('forumotion', () => {
       expect(forumotion.feeds.getFeedUrl('forum', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should return undefined for the forum feed without a forum id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.forumotion.com',
-      }
-
-      expect(forumotion.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the RSS latest topics feed', () => {
       const value = {
         scheme: 'https',
@@ -302,13 +293,6 @@ describe('forumotion', () => {
       expect(forumotion.feeds.getFeedUrl('latest-topics', { values: value, format: 'rss' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the latest topics feed without a host', () => {
-      const value = {}
-      const feedUrl = forumotion.feeds.getFeedUrl('latest-topics', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

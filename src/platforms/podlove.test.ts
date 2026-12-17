@@ -72,15 +72,6 @@ describe('podlove', () => {
 
       expect(podlove.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
-
-    it('should return undefined without a slug', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(podlove.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {

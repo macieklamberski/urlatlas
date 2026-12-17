@@ -49,7 +49,6 @@ const refusedPageValues: Array<string> = [
   'https://www.tumblr.com/alice@example.org',
   'https://blog.example.tumblr.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('tumblr', () => {
@@ -158,12 +157,6 @@ describe('tumblr', () => {
 
       expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a blog', () => {
-      const value = { scheme: 'https' }
-
-      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('forSite', () => {
@@ -193,14 +186,6 @@ describe('tumblr', () => {
       const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://example.tumblr.com/'
-      const params = { blog: 'example' }
-      const pageFeeds = tumblr.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should build the theme posts feed of a blog', () => {

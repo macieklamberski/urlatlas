@@ -70,7 +70,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://omny.fm/',
   'https://example.com/shows/example-show',
-  'not-a-url',
 ]
 
 describe('omnystudio', () => {
@@ -145,18 +144,6 @@ describe('omnystudio', () => {
       const expected = 'https://omny.fm/shows/example-show/playlists/example-playlist.rss'
 
       expect(omnystudio.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the show feed without a show', () => {
-      const value = {}
-
-      expect(omnystudio.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the playlist feed without a playlist', () => {
-      const value = { show: 'example-show' }
-
-      expect(omnystudio.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
   })
 

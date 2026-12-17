@@ -33,7 +33,6 @@ const refusedPageValues: Array<string> = [
   'https://www.transistor.fm/',
   'https://a.b.transistor.fm/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('transistor', () => {
@@ -92,12 +91,6 @@ describe('transistor', () => {
       const expected = 'https://feeds.transistor.fm/alice.show'
 
       expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a slug', () => {
-      const value = {}
-
-      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

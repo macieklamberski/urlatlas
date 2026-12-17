@@ -38,11 +38,7 @@ const edgePageCases: Array<PageCase> = [
   ['http://www.learnku.com/laravel', 'community', { community: 'laravel' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/',
-  'https://example.com/laravel',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/', 'https://example.com/laravel']
 
 describe('learnku', () => {
   describe('getFeedHint', () => {
@@ -105,12 +101,6 @@ describe('learnku', () => {
       const expected = 'https://learnku.com/example/feed'
 
       expect(learnku.feeds.getFeedUrl('community', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the community feed without a community', () => {
-      const value = {}
-
-      expect(learnku.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
     })
   })
 

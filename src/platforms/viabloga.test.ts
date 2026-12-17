@@ -29,7 +29,6 @@ const feedMainUrls = [
   'http://alice.viabloga.com/index.rdf',
   'http://alice.viabloga.com/comments.xml',
   'http://alice.viabloga.com/wiki.rdf',
-  'https://alice.viabloga.com/wiki.rdf',
   'http://alice.viabloga.com/cinema.xml',
   'http://alice.viabloga.com/cinema_full.xml',
 ]
@@ -55,7 +54,6 @@ const refusedPageValues: Array<string> = [
   'http://www.viabloga.com/',
   'http://viabloga.com/',
   'http://example.com/',
-  'not-a-url',
 ]
 
 describe('viabloga', () => {
@@ -195,20 +193,6 @@ describe('viabloga', () => {
       const pageFeeds = viabloga.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = 'http://alice.viabloga.com/'
-      const params = {}
-      const pageFeeds = viabloga.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(viabloga.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

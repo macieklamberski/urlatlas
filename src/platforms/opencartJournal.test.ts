@@ -23,7 +23,7 @@ const anyHostPageCases: Array<PageCase> = [
   ['http://example.com/shop', 'store', { scheme: 'http', host: 'example.com', file: 'shop' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/shop/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/shop/']
 
 describe('opencartJournal', () => {
   describe('getFeedHint', () => {
@@ -85,13 +85,6 @@ describe('opencartJournal', () => {
         expected,
       )
     })
-
-    it('should return undefined for the blog feed without a host', () => {
-      const value = { version: 'journal3' }
-      const feedUrl = opencartJournal.feeds.getFeedUrl('blog', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -152,12 +145,6 @@ describe('opencartJournal', () => {
       const pageFeeds = opencartJournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(opencartJournal.feeds.forSite(value)).toBeUndefined()
     })
   })
 

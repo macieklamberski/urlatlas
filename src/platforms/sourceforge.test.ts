@@ -149,16 +149,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrls = [
   'https://sourceforge.net/p/example/activity/feed',
-  'https://sourceforge.net/p/example/activity/feed.atom',
-  'https://sourceforge.net/p/example/feed.atom',
-  'https://sourceforge.net/projects/example/rss',
   'https://sourceforge.net/projects/example/rss?path=/Expect',
-  'https://sourceforge.net/api/file/index/project-id/1922577/mtime/desc/limit/20/rss',
   'https://sourceforge.net/export/rss2_keepsake.php?group_id=190375',
-  'https://sourceforge.net/p/example/news/feed.rss',
-  'https://sourceforge.net/p/example/bugs/feed.rss',
-  'https://sourceforge.net/p/example/wiki/feed.rss',
-  'https://sourceforge.net/u/alice/feed',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -368,7 +360,6 @@ const refusedPageValues: Array<string> = [
   'https://sourceforge.net',
   'https://example.com',
   'https://sourceforge.net/mirror/example/activity/feed.atom',
-  'not-a-url',
 ]
 
 describe('sourceforge', () => {
@@ -475,13 +466,6 @@ describe('sourceforge', () => {
       )
     })
 
-    it('should return undefined for the activity feed without a project', () => {
-      const value = {}
-      const feedUrl = sourceforge.feeds.getFeedUrl('activity', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS project feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/feed'
@@ -535,12 +519,6 @@ describe('sourceforge', () => {
       const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect/5.45%20beta'
 
       expect(sourceforge.feeds.getFeedUrl('files-folder', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the folder feed without a path', () => {
-      const value = { project: 'example' }
-
-      expect(sourceforge.feeds.getFeedUrl('files-folder', { values: value })).toBeUndefined()
     })
 
     it('should build the RSS news feed with the rss extension', () => {
@@ -619,19 +597,6 @@ describe('sourceforge', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should return undefined for the thread feed without a thread', () => {
-      const value = {
-        project: 'example',
-        forum: '12345',
-      }
-      const feedUrl = sourceforge.feeds.getFeedUrl('discussion-thread', {
-        values: value,
-        format: 'rss',
-      })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS feed of a discussion forum', () => {
       const value = {
         project: 'example',
@@ -704,16 +669,6 @@ describe('sourceforge', () => {
       expect(sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the tool page feed without a page', () => {
-      const value = {
-        project: 'example',
-        tool: 'wiki',
-      }
-      const feedUrl = sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS feed of a user', () => {

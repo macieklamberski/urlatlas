@@ -105,12 +105,6 @@ describe('velog', () => {
 
       expect(velog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(velog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {

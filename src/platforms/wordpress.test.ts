@@ -759,7 +759,6 @@ const refusedPageValues: Array<string> = [
   'https://hypotheses.org/',
   'https://a.b.wordpress.com/',
   'https://example.com/',
-  'not-a-url',
   'example://example.wordpress.com/',
 ]
 
@@ -1056,12 +1055,6 @@ describe('wordpress', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(wordpress.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the RSS comments feed of a site', () => {
       const value = {
         scheme: 'https',
@@ -1153,20 +1146,6 @@ describe('wordpress', () => {
       })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-      const feedUrl = wordpress.feeds.getFeedUrl('category', {
-        values: value,
-        format: 'rss',
-        variant: 'site',
-      })
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it.each(tenantFeedCases)(

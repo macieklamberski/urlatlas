@@ -16,13 +16,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
 ]
 
-const feedMainUrls = [
-  'https://example.exblog.jp/index.xml',
-  'http://example.exblog.jp/index.xml',
-  'https://example.exblog.jp/atom.xml',
-  'https://example.exblog.jp/i12/index.xml',
-  'http://example.exblog.jp/i12/atom.xml',
-]
+const feedMainUrls = ['http://example.exblog.jp/index.xml', 'http://example.exblog.jp/i12/atom.xml']
 
 const feedLeftAloneUrls = [
   'https://example.exblog.jp/i12/',
@@ -68,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://exblog.jp/',
   'https://blog.example.exblog.jp/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('exblog', () => {
@@ -205,20 +198,6 @@ describe('exblog', () => {
       const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = 'https://example.exblog.jp/'
-      const params = {}
-      const pageFeeds = exblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(exblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

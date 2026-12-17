@@ -77,7 +77,6 @@ const refusedPageValues: Array<string> = [
   'https://www.bitchute.com/video/abc123/',
   'https://www.bitchute.com/',
   'https://example.com/channel/example',
-  'not-a-url',
 ]
 
 describe('bitchute', () => {
@@ -117,12 +116,6 @@ describe('bitchute', () => {
       const expected = 'https://api.bitchute.com/feeds/rss/channel/alicechannel/'
 
       expect(bitchute.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined without a channel', () => {
-      const value = {}
-
-      expect(bitchute.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
   })
 

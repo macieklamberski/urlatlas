@@ -43,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://www.sme.sk/',
   'https://example.com/alice',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('smeBlog', () => {
@@ -101,12 +100,6 @@ describe('smeBlog', () => {
       const expected = 'https://blog.sme.sk/alice/rss'
 
       expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

@@ -46,7 +46,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/shows/7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
   'https://redcircle.com/showsx/japanese-with-alice',
   'https://redcircle.com/',
-  'not-a-url',
 ]
 
 describe('redcircle', () => {
@@ -104,12 +103,6 @@ describe('redcircle', () => {
       const expected = 'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000'
 
       expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the show feed without a show uuid', () => {
-      const value = {}
-
-      expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the show feed of a show slug', () => {

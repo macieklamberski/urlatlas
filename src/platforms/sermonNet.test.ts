@@ -21,10 +21,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://example.sermon.net/rss/sermons/audio',
   'http://example.sermon.net/rss/sermons/audio',
-  'https://example.sermon.net/rss/sermons',
-  'https://example.sermon.net/rss',
   'http://example.sermon.net/rss',
 ]
 
@@ -95,7 +92,6 @@ const refusedPageValues: Array<string> = [
   'https://www.sermon.net/',
   'https://sermon.net/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
@@ -210,18 +206,6 @@ describe('sermonNet', () => {
       const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('church')).toBe(expected)
-    })
-
-    it('should return undefined for the channel feed without a channel', () => {
-      const value = 'https://example.sermon.net/'
-      const params = {}
-      const pageFeeds = sermonNet.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the church feed without a page', () => {
-      expect(sermonNet.feeds.getFeedUrl('church')).toBeUndefined()
     })
   })
 

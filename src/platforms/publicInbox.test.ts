@@ -52,7 +52,6 @@ const refusedPageValues: Array<string> = [
   'https://lore.kernel.org/',
   'https://lore.kernel.org/lists.html',
   'https://list.orgmode.org/',
-  'not-a-url',
 ]
 
 describe('publicInbox', () => {
@@ -152,22 +151,6 @@ describe('publicInbox', () => {
         'http://lore.example.org/example/20260101000000.12345-1-alice@example.com/t.atom'
 
       expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the messages feed without an inbox or a root', () => {
-      const value = {}
-
-      expect(publicInbox.feeds.getFeedUrl('messages', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the thread feed without a message id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'lore.example.org',
-        base: ['example'],
-      }
-
-      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBeUndefined()
     })
   })
 

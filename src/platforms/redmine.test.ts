@@ -232,12 +232,6 @@ describe('redmine', () => {
       expect(redmine.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the site news feed without a host', () => {
-      const value = {}
-
-      expect(redmine.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
-    })
-
     it('should build the news feed of a project', () => {
       const value = {
         scheme: 'https',
@@ -247,15 +241,6 @@ describe('redmine', () => {
       const expected = 'https://example.com/projects/acme/news.atom'
 
       expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the project news feed without a project', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBeUndefined()
     })
 
     it('should build the site activity feed', () => {

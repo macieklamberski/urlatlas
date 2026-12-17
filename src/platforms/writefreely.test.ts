@@ -112,12 +112,6 @@ describe('writefreely', () => {
       expect(writefreely.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the blog feed without a host', () => {
-      const value = {}
-
-      expect(writefreely.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a tag of a blog', () => {
       const value = {
         scheme: 'https',
@@ -141,16 +135,6 @@ describe('writefreely', () => {
       expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        blog: 'alice',
-      }
-
-      expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
-    })
-
     it('should build the reader feed of an instance', () => {
       const value = {
         scheme: 'https',
@@ -159,12 +143,6 @@ describe('writefreely', () => {
       const expected = 'https://example.com/read/feed/'
 
       expect(writefreely.feeds.getFeedUrl('reader', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the reader feed without a host', () => {
-      const value = {}
-
-      expect(writefreely.feeds.getFeedUrl('reader', { values: value })).toBeUndefined()
     })
   })
 

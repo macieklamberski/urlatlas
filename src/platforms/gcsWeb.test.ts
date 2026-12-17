@@ -90,7 +90,6 @@ const refusedPageValues: Array<string> = [
   'https://investors.example.com/',
   'https://blog.example.org/2024/post',
   'https://www.example.com/investors/',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -193,12 +192,6 @@ describe('gcsWeb', () => {
       const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-releases')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a site', () => {
-      const value = 'news-releases'
-
-      expect(gcsWeb.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

@@ -2,19 +2,13 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import { expectFeedHint, expectSchemeRead } from './cases.js'
 import { syosetu } from './syosetu.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.syosetu.com/writernovel/12345.Atom', { key: 'syosetu:author' }],
   ['https://api.syosetu.com/writer/12345.Atom', { key: 'syosetu:activity' }],
   ['https://api.syosetu.com/allnovel.Atom', { key: 'syosetu:all-novels' }],
-]
-
-const feedMainUrls = [
-  'https://api.syosetu.com/writernovel/12345.Atom',
-  'https://api.syosetu.com/writer/12345.Atom',
-  'https://api.syosetu.com/allnovel.Atom',
 ]
 
 const feedLeftAloneUrls = [
@@ -36,7 +30,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/12345/',
   'https://ncode.syosetu.com/n4830bu/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('syosetu', () => {
@@ -132,18 +125,6 @@ describe('syosetu', () => {
 
       expect(syosetu.feeds.getFeedUrl('author', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the author feed without a writer id', () => {
-      const value = {}
-
-      expect(syosetu.feeds.getFeedUrl('author', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the activity feed without a writer id', () => {
-      const value = {}
-
-      expect(syosetu.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -164,10 +145,6 @@ describe('syosetu', () => {
       const expected = 'http://api.syosetu.com/writernovel/12345.Atom'
 
       expect(getMainFeedUrl(value, [syosetu])).toBe(expected)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(syosetu, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

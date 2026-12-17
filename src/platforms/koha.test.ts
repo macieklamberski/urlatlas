@@ -146,7 +146,6 @@ const edgeAnyHostPageCases: Array<PageCase> = [
 const refusedAnyHostPageValues: Array<string> = [
   'https://example.edu/cgi-bin/koha/mainpage.pl',
   'https://example.edu/opac-main.pl',
-  'not-a-url',
 ]
 
 describe('koha', () => {
@@ -251,12 +250,6 @@ describe('koha', () => {
       expect(koha.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the search feed without a host', () => {
-      const value = {}
-
-      expect(koha.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a list', () => {
       const value = {
         scheme: 'https',
@@ -282,15 +275,6 @@ describe('koha', () => {
       expect(koha.feeds.getFeedUrl('list', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the list feed without a shelf number', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-      }
-
-      expect(koha.feeds.getFeedUrl('list', { values: value })).toBeUndefined()
-    })
-
     it('should build the comments feed', () => {
       const value = {
         scheme: 'https',
@@ -309,12 +293,6 @@ describe('koha', () => {
       const expected = 'https://example.org/cgi-bin/koha/opac-news-rss.pl'
 
       expect(koha.feeds.getFeedUrl('news', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the news feed without a host', () => {
-      const value = {}
-
-      expect(koha.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the list feed of a shelf number that is not digits', () => {

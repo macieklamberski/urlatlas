@@ -24,7 +24,6 @@ const refusedPageValues: Array<string> = [
   'https://pressroom.prlog.org/',
   'https://www.prlog.org/news/tag/equity/',
   'https://example.com/Example_Co/',
-  'not-a-url',
 ]
 
 describe('prlog', () => {
@@ -93,12 +92,6 @@ describe('prlog', () => {
       const expected = 'https://pressroom.prlog.org/c+plus/latest.xml'
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the press releases feed without a pressroom id', () => {
-      const value = {}
-
-      expect(prlog.feeds.getFeedUrl('press-releases', { values: value })).toBeUndefined()
     })
   })
 

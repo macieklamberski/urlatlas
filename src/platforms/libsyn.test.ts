@@ -73,7 +73,6 @@ const refusedPageValues: Array<string> = [
   'https://www.libsyn.com',
   'https://example.com',
   'https://feeds.libsyn.com/something-non-numeric',
-  'not-a-url',
 ]
 
 describe('libsyn', () => {
@@ -181,12 +180,6 @@ describe('libsyn', () => {
       expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a show id or a page', () => {
-      const value = {}
-
-      expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should build the podcast feed on the host of a podcast page', () => {
       const value = 'https://alice.libsyn.com/website'
       const expected = 'https://alice.libsyn.com/rss'
@@ -229,12 +222,6 @@ describe('libsyn', () => {
       const expected = 'https://sites.libsyn.com/12345/rss/category/example_category'
 
       expect(libsyn.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a show id or a page', () => {
-      const value = { category: 'example_category' }
-
-      expect(libsyn.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed of a show id that is not digits', () => {

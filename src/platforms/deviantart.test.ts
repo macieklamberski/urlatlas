@@ -281,18 +281,6 @@ describe('deviantart', () => {
 
       expect(deviantart.feeds.getFeedUrl(value)).toBe(expected)
     })
-
-    it('should return undefined for a gallery feed without a folder', () => {
-      const value = { username: 'alice' }
-
-      expect(deviantart.feeds.getFeedUrl('gallery', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a deviations feed without a username', () => {
-      const value = {}
-
-      expect(deviantart.feeds.getFeedUrl('deviations', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

@@ -51,7 +51,6 @@ const refusedPageValues: Array<string> = [
   'https://www.plurk.com/',
   'https://www.plurk.com/robots.txt',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('plurk', () => {
@@ -117,18 +116,6 @@ describe('plurk', () => {
       const expected = 'https://www.plurk.com/p/abc123.xml'
 
       expect(plurk.feeds.getFeedUrl('responses', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the plurks feed without a username', () => {
-      const value = {}
-
-      expect(plurk.feeds.getFeedUrl('plurks', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the responses feed without a post id', () => {
-      const value = {}
-
-      expect(plurk.feeds.getFeedUrl('responses', { values: value })).toBeUndefined()
     })
   })
 

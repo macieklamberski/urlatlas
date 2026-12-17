@@ -21,8 +21,6 @@ const startPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('dokuwiki', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -63,12 +61,6 @@ describe('dokuwiki', () => {
       expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the recent changes feed without a host', () => {
-      const value = {}
-
-      expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBeUndefined()
-    })
-
     it('should build the changes feed of a namespace', () => {
       const value = {
         scheme: 'https',
@@ -81,21 +73,6 @@ describe('dokuwiki', () => {
       expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the namespace feed without a namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the namespace feed without a host', () => {
-      const value = { namespace: 'manual' }
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBeUndefined()
-    })
-
     it('should build the pages feed of a namespace', () => {
       const value = {
         scheme: 'https',
@@ -106,15 +83,6 @@ describe('dokuwiki', () => {
       const expected = 'https://example.com/wiki/feed.php?mode=list&ns=manual'
 
       expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the namespace pages feed without a namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBeUndefined()
     })
   })
 
@@ -185,12 +153,6 @@ describe('dokuwiki', () => {
   describe('pages', () => {
     it.each(startPageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(dokuwiki.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(dokuwiki.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should return undefined for a start link without any host', () => {

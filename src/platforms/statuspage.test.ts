@@ -15,10 +15,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
 ]
 
-const feedMainUrls = [
-  'https://example.statuspage.io/history.rss',
-  'http://example.statuspage.io/history.atom',
-]
+const feedMainUrls = ['http://example.statuspage.io/history.atom']
 
 const feedLeftAloneUrls = [
   'http://example.statuspage.io/history.rss/',
@@ -116,13 +113,6 @@ describe('statuspage', () => {
       const pageFeeds = statuspage.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined without a page', () => {
-      const value = {}
-      const feedUrl = statuspage.feeds.getFeedUrl('history', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

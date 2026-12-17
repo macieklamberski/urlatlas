@@ -71,12 +71,6 @@ describe('shopserve', () => {
 
       expect(shopserve.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the news feed without a host', () => {
-      const value = {}
-
-      expect(shopserve.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

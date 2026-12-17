@@ -62,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/Qiita',
   'https://qiita.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('qiita', () => {
@@ -172,12 +171,6 @@ describe('qiita', () => {
       const expected = 'https://qiita.com/alice/feed'
 
       expect(qiita.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(qiita.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

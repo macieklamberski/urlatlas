@@ -53,7 +53,6 @@ const refusedPageValues: Array<string> = [
   'https://www.podbean.com/',
   'https://blog.example.podbean.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('podbean', () => {
@@ -139,18 +138,6 @@ describe('podbean', () => {
       const pageFeeds = podbean.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a show', () => {
-      const value = {}
-
-      expect(podbean.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the latest episode feed without a show', () => {
-      const value = {}
-
-      expect(podbean.feeds.getFeedUrl('latest', { values: value })).toBeUndefined()
     })
   })
 

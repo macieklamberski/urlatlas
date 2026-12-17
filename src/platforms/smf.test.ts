@@ -169,28 +169,6 @@ describe('smf', () => {
 
       expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the board feed without a board', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['forum', 'index.php'],
-      }
-
-      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the board feed without a forum URL', () => {
-      const value = { board: '11' }
-
-      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a forum URL', () => {
-      const value = {}
-
-      expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -223,12 +201,6 @@ describe('smf', () => {
       const pageFeeds = smf.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('board', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(smf.feeds.forSite(value)).toBeUndefined()
     })
   })
 

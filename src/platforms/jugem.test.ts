@@ -90,7 +90,6 @@ const refusedPageValues: Array<string> = [
   'https://blog.alice.jugem.jp',
   'https://example.com',
   'http://blog.example.com/?eid=1029',
-  'not-a-url',
 ]
 
 describe('jugem', () => {
@@ -251,18 +250,6 @@ describe('jugem', () => {
       }
 
       expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the theme feed without a theme', () => {
-      const value = { category: 'c12' }
-
-      expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(jugem.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 

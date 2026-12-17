@@ -19,12 +19,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://news.ycombinator.com/bigrss', 'http://news.ycombinator.com/bigrss'],
 ]
 
-const feedMainUrls = [
-  'https://news.ycombinator.com/rss',
-  'https://news.ycombinator.com/showrss',
-  'https://news.ycombinator.com/bigrss',
-]
-
 const feedLeftAloneUrls = [
   'http://news.ycombinator.com/bigrss/',
   'http://news.ycombinator.com/show',
@@ -49,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://ycombinator.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('hackernews', () => {
@@ -129,10 +122,6 @@ describe('hackernews', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(hackernews, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(hackernews, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

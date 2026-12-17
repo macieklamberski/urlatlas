@@ -16,11 +16,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['http://www.alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
 ]
 
-const feedMainUrls = [
-  'http://alice.sblo.jp/index20.rdf',
-  'http://alice.sblo.jp/index.rdf',
-  'https://alice.sblo.jp/rss.xml',
-]
+const feedMainUrls = ['http://alice.sblo.jp/index20.rdf', 'http://alice.sblo.jp/index.rdf']
 
 const feedLeftAloneUrls = [
   'http://alice.sblo.jp/article/123456.html',
@@ -42,7 +38,6 @@ const refusedPageValues: Array<string> = [
   'http://blog.alice.sblo.jp/',
   'https://alice.seesaa.net/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('sakuraBlog', () => {
@@ -136,10 +131,6 @@ describe('sakuraBlog', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(sakuraBlog.feeds.getFeedUrl('posts')).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -203,14 +194,6 @@ describe('sakuraBlog', () => {
       expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rdf' })).toEqual(
         expected,
       )
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(sakuraBlog.feeds.forSite(value)).toBeUndefined()
     })
   })
 

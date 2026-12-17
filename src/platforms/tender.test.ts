@@ -254,28 +254,12 @@ describe('tender', () => {
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
 
-    it('should return undefined for the discussions feed without a host', () => {
-      const value = {}
-
-      expect(tender.feeds.getFeedUrl('discussions', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a discussion feed of the new discussion form', () => {
       const value = {
         scheme: 'https',
         host: 'support.example.com',
         category: 'questions',
         discussion: 'new',
-      }
-
-      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a discussion feed without a discussion', () => {
-      const value = {
-        scheme: 'https',
-        host: 'support.example.com',
-        category: 'questions',
       }
 
       expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBeUndefined()

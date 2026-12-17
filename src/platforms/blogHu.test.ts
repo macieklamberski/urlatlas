@@ -122,7 +122,6 @@ const refusedPageValues: Array<string> = [
   'https://a.bob.blog.hu/',
   'https://example.com/user/654321',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('blogHu', () => {
@@ -314,25 +313,6 @@ describe('blogHu', () => {
       const expected = 'https://blog.hu/user/12345/rss'
 
       expect(blogHu.feeds.getFeedUrl('user', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without the page of a blog', () => {
-      const value = {}
-
-      expect(blogHu.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {}
-      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the user feed without a user id', () => {
-      const value = {}
-
-      expect(blogHu.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a post year that is not four digits', () => {

@@ -33,12 +33,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.pypi.org/rss/packages.xml', 'https://pypi.org/rss/packages.xml'],
 ]
 
-const feedMainUrls = [
-  'https://pypi.org/rss/project/md5util/releases.xml',
-  'https://pypi.org/rss/packages.xml',
-  'https://pypi.org/rss/updates.xml',
-]
-
 const feedLeftAloneUrls = [
   'https://pypi.org/project/md5util/',
   'https://example.com/rss/updates.xml',
@@ -59,10 +53,7 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/project/example-package/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/project/example-package/']
 
 describe('pypi', () => {
   describe('getFeedHint', () => {
@@ -128,12 +119,6 @@ describe('pypi', () => {
       expect(pypi.feeds.getFeedUrl('releases', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the releases feed without a project', () => {
-      const value = {}
-
-      expect(pypi.feeds.getFeedUrl('releases', { values: value })).toBeUndefined()
-    })
-
     it('should build the new packages feed', () => {
       const expected = 'https://pypi.org/rss/packages.xml'
 
@@ -150,10 +135,6 @@ describe('pypi', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(pypi, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(pypi, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

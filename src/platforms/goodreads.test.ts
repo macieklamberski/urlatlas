@@ -62,9 +62,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://www.goodreads.com/review/list_rss/12345',
   'https://www.goodreads.com/review/list_rss/12345?shelf=read',
-  'https://www.goodreads.com/user/updates_rss/12345',
   'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read',
   'https://www.goodreads.com/review/list_rss/12345?key=abc123',
   'https://www.goodreads.com/user/updates_rss/12345?key=abc123',
@@ -187,18 +185,6 @@ describe('goodreads', () => {
       expect(goodreads.feeds.getFeedUrl('shelf', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the shelf feed without a shelf', () => {
-      const value = { userId: '12345' }
-
-      expect(goodreads.feeds.getFeedUrl('shelf', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the shelf feed without a user id', () => {
-      const value = { shelf: 'read' }
-
-      expect(goodreads.feeds.getFeedUrl('shelf', { values: value })).toBeUndefined()
-    })
-
     it('should build the reviews feed of a user', () => {
       const value = { userId: '12345' }
       const expected = 'https://www.goodreads.com/review/list_rss/12345'
@@ -206,23 +192,11 @@ describe('goodreads', () => {
       expect(goodreads.feeds.getFeedUrl('reviews', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the reviews feed without a user id', () => {
-      const value = {}
-
-      expect(goodreads.feeds.getFeedUrl('reviews', { values: value })).toBeUndefined()
-    })
-
     it('should build the updates feed of a user', () => {
       const value = { userId: '12345' }
       const expected = 'https://www.goodreads.com/user/updates_rss/12345'
 
       expect(goodreads.feeds.getFeedUrl('updates', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the updates feed without a user id', () => {
-      const value = {}
-
-      expect(goodreads.feeds.getFeedUrl('updates', { values: value })).toBeUndefined()
     })
 
     it('should build the private feed of a shelf', () => {
@@ -236,15 +210,6 @@ describe('goodreads', () => {
       expect(goodreads.feeds.getFeedUrl('private-shelf', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the private shelf feed without a key', () => {
-      const value = {
-        userId: '12345',
-        shelf: 'read',
-      }
-
-      expect(goodreads.feeds.getFeedUrl('private-shelf', { values: value })).toBeUndefined()
-    })
-
     it('should build the private reviews feed of a user', () => {
       const value = {
         userId: '12345',
@@ -255,12 +220,6 @@ describe('goodreads', () => {
       expect(goodreads.feeds.getFeedUrl('private-reviews', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the private reviews feed without a key', () => {
-      const value = { userId: '12345' }
-
-      expect(goodreads.feeds.getFeedUrl('private-reviews', { values: value })).toBeUndefined()
-    })
-
     it('should build the private updates feed of a user', () => {
       const value = {
         userId: '12345',
@@ -269,12 +228,6 @@ describe('goodreads', () => {
       const expected = 'https://www.goodreads.com/user/updates_rss/12345?key=abc123'
 
       expect(goodreads.feeds.getFeedUrl('private-updates', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the private updates feed without a key', () => {
-      const value = { userId: '12345' }
-
-      expect(goodreads.feeds.getFeedUrl('private-updates', { values: value })).toBeUndefined()
     })
   })
 

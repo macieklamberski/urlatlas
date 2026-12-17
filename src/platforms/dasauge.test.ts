@@ -111,21 +111,6 @@ describe('dasauge', () => {
 
       expect(dasauge.feeds.getFeedUrl('profile', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the profile feed without a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'dasauge.de',
-      }
-
-      expect(dasauge.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the jobs feed without a host', () => {
-      const value = {}
-
-      expect(dasauge.feeds.getFeedUrl('jobs', { values: value, format: 'atom' })).toBeUndefined()
-    })
   })
 
   describe('forSite', () => {

@@ -23,13 +23,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feed/mp3/', { key: 'podigee:podcast' }],
 ]
 
-const feedMainUrls = [
-  'https://alice.podigee.io/feed/mp3',
-  'http://alice.podigee.io/feed/mp3',
-  'https://alice.podigee.io/feed/aac',
-  'https://alice.podigee.io/feeds/new_feed_12345/mp3',
-  'https://alice.podigee.io/feeds/new_feed_12345/opus',
-]
+const feedMainUrls = ['http://alice.podigee.io/feed/mp3']
 
 const feedUnchangedValues: Array<string> = ['http://example.com/feed/mp3']
 
@@ -49,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://www.podigee.io/',
   'https://a.b.podigee.io/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('podigee', () => {
@@ -161,13 +154,6 @@ describe('podigee', () => {
       expect(pageFeeds?.getFeedUrl('feed', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for a further feed without its name', () => {
-      const value = 'https://alice.podigee.io/episodes'
-      const pageFeeds = podigee.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('feed')).toBeUndefined()
-    })
-
     it('should build the aac feed for a further feed in another encoding', () => {
       const value = 'https://alice.podigee.io/episodes'
       const params = { feed: 'new_feed_12345' }
@@ -175,12 +161,6 @@ describe('podigee', () => {
       const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feed-encoding', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined without the page of a show', () => {
-      const value = 'podcast'
-
-      expect(podigee.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

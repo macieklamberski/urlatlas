@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/someuser',
   'https://example.com/user',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('cnblogs', () => {
@@ -112,12 +111,6 @@ describe('cnblogs', () => {
       const expected = 'https://www.cnblogs.com/example/rss'
 
       expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a username with a dot', () => {

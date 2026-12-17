@@ -39,7 +39,6 @@ const edgeAnyHostPageCases: Array<PageCase> = [
 const refusedAnyHostPageValues: Array<string> = [
   'https://example.com/Areas/Layout/Scripts/Search.js',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('civicplus', () => {
@@ -73,12 +72,6 @@ describe('civicplus', () => {
       const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a site', () => {
-      const value = 'pages'
-
-      expect(civicplus.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

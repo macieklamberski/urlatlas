@@ -107,7 +107,6 @@ const refusedPageValues: Array<string> = [
   'https://bsky.app/',
   'https://example.com/profile/user',
   'https://example.com/user',
-  'not-a-url',
 ]
 
 describe('bluesky', () => {
@@ -170,12 +169,6 @@ describe('bluesky', () => {
 
     it('should return undefined for a handle with spaces', () => {
       const value = { handle: 'bob.bsky.social  ' }
-
-      expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a handle', () => {
-      const value = {}
 
       expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })

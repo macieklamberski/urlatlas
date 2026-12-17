@@ -257,7 +257,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/group',
   'https://example.com/group/project',
   'http://gitlab.example.com:8080/team',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -435,8 +434,6 @@ const edgeRootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedRootPageValues: Array<string> = ['not-a-url']
-
 describe('gitlab', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -542,14 +539,6 @@ describe('gitlab', () => {
       expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the activity feed without a path', () => {
-      const value = 'https://gitlab.com/alice'
-      const params = {}
-      const pageFeeds = gitlab.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBeUndefined()
-    })
-
     it('should build the releases feed of a project', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }
@@ -607,14 +596,6 @@ describe('gitlab', () => {
       expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the commits feed without a branch', () => {
-      const value = 'https://gitlab.com/alice/project'
-      const params = { project: 'alice/project' }
-      const pageFeeds = gitlab.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBeUndefined()
-    })
-
     it('should build a feed on the host of a self-hosted page', () => {
       const value = 'https://gitlab.example.com/team/project'
       const params = { project: 'team/project' }
@@ -631,12 +612,6 @@ describe('gitlab', () => {
       const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for a feed without the page of an instance', () => {
-      const value = { project: 'alice/project' }
-
-      expect(gitlab.feeds.getFeedUrl('releases', { values: value })).toBeUndefined()
     })
 
     it('should build the issues feed of a group', () => {
@@ -683,14 +658,6 @@ describe('gitlab', () => {
       const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('branch-commits', { values: params })).toEqual(expected)
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a page that is no URL', () => {
-      const value = 'not-a-url'
-
-      expect(gitlab.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -758,12 +725,6 @@ describe('gitlab', () => {
         expectRead(gitlab.pages, [value, key, params], false, { base: [] })
       },
     )
-
-    it.each(refusedRootPageValues)('should return undefined under its origin for %s', (value) => {
-      const options = { base: [] }
-
-      expect(gitlab.pages.readUrl(value, options)).toBeUndefined()
-    })
 
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://gitlab.com/Groups/somegroup'

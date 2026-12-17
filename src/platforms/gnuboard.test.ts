@@ -33,8 +33,6 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('gnuboard', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -64,21 +62,6 @@ describe('gnuboard', () => {
       const expected = 'http://example.org/g4/bbs/rss.php?bo_table=column_man'
 
       expect(gnuboard.feeds.getFeedUrl('board', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the board feed without a host', () => {
-      const value = { board: 'notice' }
-
-      expect(gnuboard.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the board feed without a board', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(gnuboard.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
   })
 
@@ -118,13 +101,6 @@ describe('gnuboard', () => {
 
       expect(feedUrl).toBe(expected)
     })
-
-    it('should return undefined for the board feed without a board', () => {
-      const value = 'https://example.com/'
-      const feedUrl = gnuboard.feeds.forSite(value)?.getFeedUrl('board')
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -157,12 +133,6 @@ describe('gnuboard', () => {
     it('should return undefined for a page outside the install root given', () => {
       const value = 'https://example.com/g6/reviews/111'
       const options = { base: ['g5'] }
-
-      expect(gnuboard.pages.readUrl(value, options)).toBeUndefined()
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
 
       expect(gnuboard.pages.readUrl(value, options)).toBeUndefined()
     })

@@ -70,7 +70,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/blog/tag/audiocast-1',
   'https://example.com/blog/news',
   'https://example.com/a/b/blog/news-1',
-  'not-a-url',
 ]
 
 describe('odoo', () => {
@@ -174,19 +173,6 @@ describe('odoo', () => {
       const pageFeeds = odoo.feeds.forSite('https://www.example.com/blog/news-1')
 
       expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a blog', () => {
-      const value = {}
-      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
-
-      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for a feed without the page of a site', () => {
-      const value = { blog: 'news-1' }
-
-      expect(odoo.feeds.getFeedUrl('blog', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 

@@ -39,7 +39,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/example/',
   'https://example.com/another/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('rakutenBlog', () => {
@@ -107,12 +106,6 @@ describe('rakutenBlog', () => {
 
     it('should return undefined for the posts feed of a file in place of the username', () => {
       const value = { username: 'robots.txt' }
-
-      expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
 
       expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })

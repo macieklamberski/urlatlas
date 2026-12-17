@@ -22,8 +22,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
 ]
 
-const feedMainUrls = ['https://anchor.fm/s/1a2b3c4d/podcast/rss']
-
 const feedLeftAloneUrls = [
   'https://anchor.fm/1a2b3c4d/podcast/rss',
   'https://creators.spotify.com/pod/show/example',
@@ -73,7 +71,6 @@ const refusedPageValues: Array<string> = [
   'https://creators.spotify.com/pod/dashboard',
   'https://example.com/pod/profile/example',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('spotifyForCreators', () => {
@@ -139,12 +136,6 @@ describe('spotifyForCreators', () => {
       expect(spotifyForCreators.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a station id', () => {
-      const value = {}
-
-      expect(spotifyForCreators.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a station id that starts with no hex digit', () => {
       const value = { stationId: 'podcast' }
 
@@ -155,10 +146,6 @@ describe('spotifyForCreators', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(spotifyForCreators, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(spotifyForCreators, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

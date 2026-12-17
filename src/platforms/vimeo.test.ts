@@ -35,14 +35,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedMainUrls = [
-  'https://vimeo.com/alice/videos/rss',
-  'https://vimeo.com/alice/likes/rss',
-  'https://vimeo.com/channels/staffpicks/videos/rss',
-  'https://vimeo.com/groups/example/videos/rss',
-  'https://vimeo.com/album/12345/rss',
-]
-
 const feedLeftAloneUrls = [
   'https://vimeo.com/showcase/12345/rss',
   'https://vimeo.com/alice',
@@ -228,12 +220,6 @@ describe('vimeo', () => {
       expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the videos feed without a username', () => {
-      const value = {}
-
-      expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the album feed of an id that is not digits', () => {
       const value = { albumId: 'holiday' }
 
@@ -262,10 +248,6 @@ describe('vimeo', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(vimeo, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(vimeo, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

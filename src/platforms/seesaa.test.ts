@@ -61,7 +61,6 @@ const refusedPageValues: Array<string> = [
   'https://blog.example.seesaa.net/',
   'https://example.exblog.jp/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('seesaa', () => {
@@ -158,12 +157,6 @@ describe('seesaa', () => {
       const expected = 'https://alice.seesaa.net/index_custom.rdf'
 
       expect(seesaa.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(seesaa.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

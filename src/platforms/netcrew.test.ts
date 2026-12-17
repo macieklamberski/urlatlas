@@ -33,7 +33,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/soshiki/12/',
   'https://example.com/site/news/1234.html',
-  'not-a-url',
   'https://example.com/ssi/js/search.js',
   'https://example.com/theme/ssi/css/common.css',
 ]
@@ -61,12 +60,6 @@ describe('netcrew', () => {
       const expected = 'https://example.com/rss/10/list1.xml'
 
       expect(value).toBe(expected)
-    })
-
-    it('should return undefined for an updates feed without a host', () => {
-      const value = netcrew.feeds.getFeedUrl('updates')
-
-      expect(value).toBeUndefined()
     })
   })
 

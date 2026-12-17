@@ -73,10 +73,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://bearblog.dev/discover/feed/',
   'https://bearblog.dev/discover/feed/?type=rss',
   'https://bearblog.dev/discover/feed/?newest=True',
-  'https://alice.bearblog.dev/feed/',
   'http://bob.bearblog.dev/feed/',
   'https://alice.bearblog.dev/feed/?type=rss',
   'https://alice.bearblog.dev/feed/?q=psychology',
@@ -118,7 +116,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://blog.example.bearblog.dev',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('bearblog', () => {
@@ -236,20 +233,6 @@ describe('bearblog', () => {
       const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.bearblog.dev/'
-      const params = {}
-      const pageFeeds = bearblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(bearblog.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 

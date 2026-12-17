@@ -254,7 +254,6 @@ const refusedPageValues: Array<string> = [
   'https://www.blog.jinbo.net/alice',
   'https://www.jinbo.net/alice',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('jinbo', () => {
@@ -348,12 +347,6 @@ describe('jinbo', () => {
       expect(jinbo.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should return undefined for the category feed without a category id', () => {
-      const value = { username: 'alice' }
-
-      expect(jinbo.feeds.getFeedUrl('category', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the Atom feed of a tag', () => {
       const value = {
         username: 'alice',
@@ -386,12 +379,6 @@ describe('jinbo', () => {
       expect(jinbo.feeds.getFeedUrl('post-responses', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(jinbo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

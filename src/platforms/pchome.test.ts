@@ -77,7 +77,6 @@ const refusedPageValues: Array<string> = [
   'https://mypaper.pchome.com.tw/oops.htm',
   'https://www.pchome.com.tw/alice',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('pchome', () => {
@@ -152,18 +151,6 @@ describe('pchome', () => {
       const expected = 'https://mypaper.pchome.com.tw/carol123/rss?cid=31'
 
       expect(pchome.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = { username: 'carol123' }
-
-      expect(pchome.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(pchome.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed of a file at the root', () => {

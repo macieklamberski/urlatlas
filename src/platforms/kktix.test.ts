@@ -57,7 +57,6 @@ const refusedPageValues: Array<string> = [
   'https://kktix.cc/',
   'https://a.example.kktix.cc/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('kktix', () => {

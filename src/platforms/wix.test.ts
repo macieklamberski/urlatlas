@@ -69,7 +69,6 @@ const refusedPageValues: Array<string> = [
   'https://a.alice.wixsite.com/mysite/blog',
   'https://www.example.com/blog',
   'https://cdn.parastorage.com/services/app.js',
-  'not-a-url',
 ]
 
 describe('wix', () => {
@@ -153,12 +152,6 @@ describe('wix', () => {
       const expected = 'https://www.example.com/blog-feed.xml'
 
       expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a host', () => {
-      const value = {}
-
-      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

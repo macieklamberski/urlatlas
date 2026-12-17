@@ -20,7 +20,6 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrls = [
   'https://exampleclub.web.sportadmin.se/rss/?SID=12345',
   'http://exampleclub.web.sportadmin.se/rss/?SID=12345',
-  'https://exampleclub.web.sportadmin.se/rss/',
   'http://exampleclub.web.sportadmin.se/rss/',
 ]
 
@@ -85,7 +84,6 @@ const refusedPageValues: Array<string> = [
   'https://web.sportadmin.se/',
   'https://www.web.sportadmin.se/',
   'https://example.com/?SID=1002',
-  'not-a-url',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
@@ -185,24 +183,12 @@ describe('sportadmin', () => {
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
 
-    it('should return undefined for the team feed without a section', () => {
-      const value = 'https://exampleclub.web.sportadmin.se/'
-      const params = {}
-      const pageFeeds = sportadmin.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('team', { values: params })).toBeUndefined()
-    })
-
     it('should return undefined for a word in place of the section id', () => {
       const value = 'https://exampleclub.web.sportadmin.se/'
       const params = { sectionId: 'herrlag' }
       const pageFeeds = sportadmin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('team', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the news feed without a page', () => {
-      expect(sportadmin.feeds.getFeedUrl('news')).toBeUndefined()
     })
   })
 

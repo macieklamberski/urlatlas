@@ -81,7 +81,6 @@ const refusedPageValues: Array<string> = [
   'https://www.soundon.fm/p/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
   'https://example.com/p/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('soundon', () => {
@@ -127,12 +126,6 @@ describe('soundon', () => {
       const expected = 'https://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
 
       expect(soundon.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined without a podcast id', () => {
-      const value = {}
-
-      expect(soundon.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

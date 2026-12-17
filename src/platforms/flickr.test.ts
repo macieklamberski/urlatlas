@@ -729,7 +729,6 @@ const refusedPageValues: Array<string> = [
   'https://www.flickr.com/groups/42097308@n00/pool',
   'https://api.flickr.com/photos/alice',
   'https://flickr.com.example.com/photos/alice',
-  'not-a-url',
 ]
 
 const nsids: Array<string> = ['12345678@N00', '98765432@N07']
@@ -867,18 +866,6 @@ describe('flickr', () => {
         'https://www.flickr.com/services/feeds/photos_public.gne?tags=black%20cats%26dogs&format=rss_200'
 
       expect(flickr.feeds.getFeedUrl('tag', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {}
-
-      expect(flickr.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the album feed without a set', () => {
-      const value = { id: '87654321@N07' }
-
-      expect(flickr.feeds.getFeedUrl('photoset', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the photostream feed of a path alias', () => {

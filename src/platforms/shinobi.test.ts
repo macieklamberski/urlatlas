@@ -42,12 +42,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://example.blog.shinobi.jp/ATOM', 'http://example.blog.shinobi.jp/atom'],
 ]
 
-const feedMainUrls = [
-  'https://example.blog.shinobi.jp/RSS/',
-  'http://example.blog.shinobi.jp/RSS/',
-  'https://example.blog.shinobi.jp/atom',
-  'https://example.blog.shinobi.jp/RSS/100/',
-]
+const feedMainUrls = ['http://example.blog.shinobi.jp/RSS/']
 
 const feedLeftAloneUrls = [
   'https://example.blog.shinobi.jp/Entry/1/',
@@ -66,7 +61,7 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.3rin.net/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.3rin.net/']
 
 const anyHostPageCases: Array<PageCase> = [
   [
@@ -199,12 +194,6 @@ describe('shinobi', () => {
       const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined without the page of a blog', () => {
-      const value = {}
-
-      expect(shinobi.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

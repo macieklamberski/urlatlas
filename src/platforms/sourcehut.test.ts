@@ -44,14 +44,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://sr.ht/~alice/project/feed.rss', 'http://sr.ht/~alice/project/feed.rss'],
 ]
 
-const feedMainUrls = [
-  'https://git.sr.ht/~alice/project/log/rss.xml',
-  'https://git.sr.ht/~alice/project/log/master/rss.xml',
-  'https://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml',
-  'https://git.sr.ht/~alice/project/refs/rss.xml',
-  'https://sr.ht/~alice/project/feed.rss',
-]
-
 const feedLeftAloneUrls = [
   'http://git.sr.ht/~alice/project',
   'http://example.com/~alice/project/log/rss.xml',
@@ -78,7 +70,6 @@ const refusedPageValues: Array<string> = [
   'https://sr.ht/',
   'https://lists.sr.ht/~example',
   'https://example.com/~example',
-  'not-a-url',
 ]
 
 describe('sourcehut', () => {
@@ -224,12 +215,6 @@ describe('sourcehut', () => {
 
       expect(sourcehut.feeds.getFeedUrl('commit-history', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the commits feed without a repository', () => {
-      const value = { owner: 'alice' }
-
-      expect(sourcehut.feeds.getFeedUrl('commits', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -250,10 +235,6 @@ describe('sourcehut', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(sourcehut, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(sourcehut, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

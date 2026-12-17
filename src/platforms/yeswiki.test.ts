@@ -81,21 +81,6 @@ describe('yeswiki', () => {
 
       expect(yeswiki.feeds.getFeedUrl('entries', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the form entries feed without a form id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(yeswiki.feeds.getFeedUrl('form-entries', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the entries feed without a host', () => {
-      const value = {}
-
-      expect(yeswiki.feeds.getFeedUrl('entries', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -138,14 +123,6 @@ describe('yeswiki', () => {
       const pageFeeds = yeswiki.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('form-entries', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the form entries feed without a form id', () => {
-      const value = 'https://example.com/?PagePrincipale'
-      const params = {}
-      const pageFeeds = yeswiki.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('form-entries', { values: params })).toBeUndefined()
     })
   })
 

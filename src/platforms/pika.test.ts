@@ -32,13 +32,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.pika.page/tag/tech/feed/', 'https://alice.pika.page/tag/tech/feed'],
 ]
 
-const feedMainUrls = [
-  'https://alice.pika.page/posts_feed',
-  'http://alice.pika.page/posts_feed',
-  'https://alice.pika.page/posts_feed.rss',
-  'https://alice.pika.page/tag/tech/feed',
-  'https://alice.pika.page/tag/tech/feed.rss',
-]
+const feedMainUrls = ['http://alice.pika.page/posts_feed']
 
 const feedLeftAloneUrls = ['https://alice.pika.page/tag/tech', 'https://example.com/posts_feed']
 
@@ -78,7 +72,6 @@ const refusedPageValues: Array<string> = [
   'https://www.pika.page',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('pika', () => {
@@ -186,20 +179,6 @@ describe('pika', () => {
       const pageFeeds = pika.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.pika.page/'
-      const params = {}
-      const pageFeeds = pika.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(pika.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 

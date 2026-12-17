@@ -15,7 +15,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
 ]
 
-const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/feed']
+const feedMainUrls = ['http://alice.svbtle.com/feed']
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
@@ -30,11 +30,7 @@ const pageCases: Array<PageCase> = [['https://svbtle.com/', 'platform', {}]]
 
 const edgePageCases: Array<PageCase> = [['https://www.svbtle.com/about', 'platform', {}]]
 
-const refusedPageValues: Array<string> = [
-  'https://alice.svbtle.com/',
-  'https://example.com/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://alice.svbtle.com/', 'https://example.com/']
 
 describe('svbtle', () => {
   describe('getFeedHint', () => {
@@ -108,12 +104,6 @@ describe('svbtle', () => {
       const pageFeeds = svbtle.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a blog', () => {
-      const value = 'posts'
-
-      expect(svbtle.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

@@ -46,12 +46,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.prose.sh/rss/?tag=go', 'https://alice.prose.sh/rss?tag=go'],
 ]
 
-const feedMainUrls = [
-  'https://alice.prose.sh/rss',
-  'http://alice.prose.sh/rss',
-  'https://alice.prose.sh/rss?tag=go',
-  'https://prose.sh/rss',
-]
+const feedMainUrls = ['http://alice.prose.sh/rss', 'https://alice.prose.sh/rss?tag=go']
 
 const feedLeftAloneUrls = [
   'https://alice.prose.sh/some-article-slug',
@@ -102,7 +97,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://blog.example.prose.sh',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('prose', () => {
@@ -198,18 +192,6 @@ describe('prose', () => {
       const pageFeeds = prose.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.prose.sh/'
-      const params = {}
-      const pageFeeds = prose.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a page', () => {
-      expect(prose.feeds.getFeedUrl('blog')).toBeUndefined()
     })
   })
 

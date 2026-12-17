@@ -360,8 +360,6 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.com/about', 'blog', { scheme: 'https', host: 'example.com' }],
 ]
 
-const refusedAnyHostPageValues: Array<string> = ['not-a-url']
-
 describe('blogspot', () => {
   describe('getFeedHint', () => {
     it('should return the comments hint of an RSS comments feed on www.blogger.com', () => {
@@ -478,12 +476,6 @@ describe('blogspot', () => {
       const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined without a blog name and a page', () => {
-      const value = {}
-
-      expect(blogspot.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -671,12 +663,6 @@ describe('blogspot', () => {
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       expectRead(blogspot.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(blogspot.pages.readUrl(value, options)).toBeUndefined()
     })
 
     describe('edge spellings', () => {

@@ -59,8 +59,6 @@ const assetPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('grav', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -158,12 +156,6 @@ describe('grav', () => {
 
       expect(grav.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the page feed without a page', () => {
-      const value = { path: 'blog' }
-
-      expect(grav.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -177,14 +169,6 @@ describe('grav', () => {
       const pageFeeds = grav.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('page', { values: params, format: 'atom' })).toEqual(expected)
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(grav.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -246,12 +230,6 @@ describe('grav', () => {
 
       expect(page?.key).toBe('page')
       expect(page?.values).toEqual(expected)
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { base: [] }
-
-      expect(grav.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

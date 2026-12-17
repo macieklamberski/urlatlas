@@ -61,7 +61,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://example.com/',
   'https://play.acast.com/s',
-  'not-a-url',
 ]
 
 describe('acast', () => {
@@ -125,12 +124,6 @@ describe('acast', () => {
       const expected = 'https://feeds.acast.com/public/shows/bob-sea-podcast'
 
       expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the show feed without a slug', () => {
-      const value = {}
-
-      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

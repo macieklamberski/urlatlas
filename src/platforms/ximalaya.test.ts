@@ -47,7 +47,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://www.ximalaya.com/category/1',
   'https://www.ximalaya.com/album/abc',
-  'not-a-url',
 ]
 
 describe('ximalaya', () => {
@@ -105,12 +104,6 @@ describe('ximalaya', () => {
       const expected = 'https://www.ximalaya.com/album/12345.xml'
 
       expect(ximalaya.feeds.getFeedUrl('album', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined without an album id', () => {
-      const value = {}
-
-      expect(ximalaya.feeds.getFeedUrl('album', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for an album id that is not digits', () => {

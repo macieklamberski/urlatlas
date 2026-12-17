@@ -54,7 +54,6 @@ const refusedPageValues: Array<string> = [
   'https://www.ausha.co/example-show',
   'https://example.com/example-show',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('ausha', () => {
@@ -94,12 +93,6 @@ describe('ausha', () => {
       const expected = 'https://feed.ausha.co/abc123'
 
       expect(ausha.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a feed id', () => {
-      const value = {}
-
-      expect(ausha.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

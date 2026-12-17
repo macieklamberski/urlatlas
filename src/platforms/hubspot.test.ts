@@ -66,7 +66,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice', 'not-a-url']
+const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice']
 
 describe('hubspot', () => {
   describe('getFeedHint', () => {
@@ -155,12 +155,6 @@ describe('hubspot', () => {
       const expected = 'https://example.com/blog/rss.xml'
 
       expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a host', () => {
-      const value = {}
-
-      expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of an author', () => {

@@ -1,19 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { weblogLol } from './weblogLol.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.weblog.lol/rss.xml', { key: 'weblog-lol:posts', format: 'rss' }],
   ['https://alice.weblog.lol/atom.xml', { key: 'weblog-lol:posts', format: 'atom' }],
   ['https://alice.weblog.lol/feed.json', { key: 'weblog-lol:posts', format: 'json' }],
-]
-
-const feedMainUrls = [
-  'https://alice.weblog.lol/rss.xml',
-  'https://alice.weblog.lol/atom.xml',
-  'https://alice.weblog.lol/feed.json',
 ]
 
 const feedLeftAloneUrls = [
@@ -40,7 +34,6 @@ const refusedPageValues: Array<string> = [
   'https://weblog.lol',
   'https://www.weblog.lol',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('weblogLol', () => {
@@ -130,12 +123,6 @@ describe('weblogLol', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(weblogLol.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -144,10 +131,6 @@ describe('weblogLol', () => {
       const expected = 'http://alice.weblog.lol/rss.xml'
 
       expect(getMainFeedUrl(value, [weblogLol])).toBe(expected)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(weblogLol, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

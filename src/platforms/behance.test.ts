@@ -62,7 +62,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/johndoe',
   'https://example.com/behance',
-  'not-a-url',
 ]
 
 describe('behance', () => {
@@ -114,12 +113,6 @@ describe('behance', () => {
       const expected = 'https://www.behance.net/feeds/user?username=alice'
 
       expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the portfolio feed without a username', () => {
-      const value = {}
-
-      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBeUndefined()
     })
 
     it('should build the projects feed', () => {

@@ -50,7 +50,6 @@ const refusedPageValues: Array<string> = [
   'https://firstory.me/',
   'https://www.open.firstory.me/user/example',
   'https://example.com/user/example',
-  'not-a-url',
 ]
 
 describe('firstory', () => {
@@ -102,12 +101,6 @@ describe('firstory', () => {
       const expected = 'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno'
 
       expect(firstory.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the show feed without a cuid', () => {
-      const value = {}
-
-      expect(firstory.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

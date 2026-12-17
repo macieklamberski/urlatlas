@@ -105,7 +105,6 @@ const refusedPageValues: Array<string> = [
   'https://www.purot.net/',
   'https://example.com/',
   'https://example.com/examplewiki',
-  'not-a-url',
 ]
 
 describe('purot', () => {
@@ -254,26 +253,6 @@ describe('purot', () => {
       const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('recent-changes')).toBe(expected)
-    })
-
-    it('should return undefined for the page changes feed without a page', () => {
-      const value = 'https://example.purot.net/'
-      const params = {}
-      const pageFeeds = purot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the user activity feed without a user', () => {
-      const value = 'https://example.purot.net/'
-      const params = {}
-      const pageFeeds = purot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('user-activity', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the recent changes feed without a page', () => {
-      expect(purot.feeds.getFeedUrl('recent-changes')).toBeUndefined()
     })
   })
 

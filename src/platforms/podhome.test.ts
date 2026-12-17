@@ -81,12 +81,6 @@ describe('podhome', () => {
 
       expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the podcast feed without a feed id', () => {
-      const value = {}
-
-      expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

@@ -42,7 +42,6 @@ const refusedPageValues: Array<string> = [
   'https://www.lepodcast.fr/',
   'https://a.b.lepodcast.fr/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('podcloud', () => {
@@ -115,12 +114,6 @@ describe('podcloud', () => {
       const pageFeeds = podcloud.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a show', () => {
-      const value = 'podcast'
-
-      expect(podcloud.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

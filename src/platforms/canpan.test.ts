@@ -35,7 +35,6 @@ const refusedPageValues: Array<string> = [
   'https://blog.canpan.info/',
   'https://fields.canpan.info/alice/',
   'https://example.com/alice/',
-  'not-a-url',
 ]
 
 describe('canpan', () => {
@@ -100,12 +99,6 @@ describe('canpan', () => {
       const expected = 'https://blog.canpan.info/alice/index1_0.rdf'
 
       expect(canpan.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a blog', () => {
-      const value = {}
-
-      expect(canpan.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

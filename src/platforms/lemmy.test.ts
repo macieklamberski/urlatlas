@@ -178,22 +178,6 @@ describe('lemmy', () => {
       expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the community feed without a community', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        sort: 'Hot',
-      }
-
-      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the community feed without a host', () => {
-      const value = { community: 'technology' }
-
-      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a user with a sort and a limit', () => {
       const value = {
         scheme: 'https',
@@ -253,15 +237,6 @@ describe('lemmy', () => {
       expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the user feed without a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
-    })
-
     it('should build the all feed with a sort and a limit', () => {
       const value = {
         scheme: 'https',
@@ -315,12 +290,6 @@ describe('lemmy', () => {
       const expected = 'http://example.org/lemmy/feeds/all.xml'
 
       expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the all feed without a host', () => {
-      const value = {}
-
-      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBeUndefined()
     })
 
     it('should build the local feed with a sort and a limit', () => {

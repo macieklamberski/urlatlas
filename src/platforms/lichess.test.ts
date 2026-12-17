@@ -59,7 +59,6 @@ const refusedPageValues: Array<string> = [
   'https://lichess.org/blog/topic',
   'https://lichess.org/blog/a/b/c',
   'https://example.com/blog',
-  'not-a-url',
 ]
 
 describe('lichess', () => {

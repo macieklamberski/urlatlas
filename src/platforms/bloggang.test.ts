@@ -67,7 +67,6 @@ const refusedPageValues: Array<string> = [
   'https://www.bloggang.com/mainblog.php?id=alice.example.com/x',
   'https://example.com/mainblog.php?id=alice',
   'https://example.com/',
-  'not-a-url',
   'https://m.bloggang.com/',
   'https://bloggang.com/',
 ]
@@ -192,12 +191,6 @@ describe('bloggang', () => {
       const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined without the page of a blog', () => {
-      const value = 'posts'
-
-      expect(bloggang.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

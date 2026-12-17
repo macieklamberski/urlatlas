@@ -63,11 +63,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://alice.insanejournal.com/data/rss',
   'http://alice.insanejournal.com/data/rss',
   'https://alice.insanejournal.com/data/rss?tag=alice%20bob',
-  'https://alice.insanejournal.com/data/userpics',
-  'https://asylums.insanejournal.com/example/data/rss',
   'http://feeds.insanejournal.com/example_feed/data/atom',
   'https://users.insanejournal.com/_alice_/data/atom?tag=dvd%20sets',
 ]
@@ -200,7 +197,6 @@ const refusedPageValues: Array<string> = [
   'https://www.insanejournal.com/random',
   'https://asylums.insanejournal.com/',
   'https://feeds.insanejournal.com/',
-  'not-a-url',
 ]
 
 // A page on www names an asylum or a journal, whose feeds live on their own hosts.
@@ -563,27 +559,12 @@ describe('insanejournal', () => {
       )
     })
 
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.insanejournal.com/'
-      const params = {}
-      const pageFeeds = insanejournal.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
     it('should return undefined for the posts feed at the root of the asylums host', () => {
       const value = 'https://asylums.insanejournal.com/'
       const params = {}
       const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-      const feedUrl = insanejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

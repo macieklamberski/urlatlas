@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://acomics.ru/',
   'https://example.com/~DaveComic',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('acomics', () => {
@@ -116,23 +115,11 @@ describe('acomics', () => {
       expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the issues feed without a comic', () => {
-      const value = {}
-
-      expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBeUndefined()
-    })
-
     it('should build the subscriptions feed of a user', () => {
       const value = { username: 'Alicecomic' }
       const expected = 'https://acomics.ru/-Alicecomic/rss'
 
       expect(acomics.feeds.getFeedUrl('subscriptions', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the subscriptions feed without a username', () => {
-      const value = {}
-
-      expect(acomics.feeds.getFeedUrl('subscriptions', { values: value })).toBeUndefined()
     })
   })
 

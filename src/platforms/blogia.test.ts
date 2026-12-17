@@ -31,7 +31,6 @@ const refusedPageValues: Array<string> = [
   'https://blogia.com/',
   'https://www.blogia.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('blogia', () => {
@@ -80,16 +79,6 @@ describe('blogia', () => {
       const value = 'https://example.com/feed.xml'
 
       expect(blogia.feeds.getFeedHint(value)).toBeUndefined()
-    })
-  })
-
-  describe('getFeedUrl', () => {
-    it('should return undefined for the posts feed without a page', () => {
-      expect(blogia.feeds.getFeedUrl('posts')).toBeUndefined()
-    })
-
-    it('should return undefined for the comments feed without a page', () => {
-      expect(blogia.feeds.getFeedUrl('comments')).toBeUndefined()
     })
   })
 

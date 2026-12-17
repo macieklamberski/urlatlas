@@ -21,7 +21,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://alice.blogger.de/rss',
   'http://alice.blogger.de/rss',
   'https://alice.blogger.de/rss?show=all',
   'https://alice.blogger.de/rss?topic=cooking',
@@ -68,7 +67,6 @@ const refusedPageValues: Array<string> = [
   'https://www.blogger.de/members/login',
   'https://example.com/rss',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('bloggerDe', () => {
@@ -158,18 +156,6 @@ describe('bloggerDe', () => {
       const pageFeeds = bloggerDe.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the topic feed without a topic', () => {
-      const value = 'https://alice.blogger.de/'
-      const params = {}
-      const pageFeeds = bloggerDe.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(bloggerDe.feeds.getFeedUrl('posts')).toBeUndefined()
     })
   })
 

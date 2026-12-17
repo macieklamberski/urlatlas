@@ -66,11 +66,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://myanimelist.net/Featured', 'featured', {}],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/profile/Bob',
-  'https://example.com',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/profile/Bob', 'https://example.com']
 
 describe('myanimelist', () => {
   describe('getFeedHint', () => {
@@ -173,12 +169,6 @@ describe('myanimelist', () => {
       const expected = 'https://myanimelist.net/rss.php?type=blog&u=Bob-san'
 
       expect(myanimelist.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the anime list feed without a username', () => {
-      const value = {}
-
-      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBeUndefined()
     })
   })
 

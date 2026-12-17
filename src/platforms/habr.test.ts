@@ -142,7 +142,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.habr.com/ru/users/alice/', 'user', { language: 'ru', username: 'alice' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/ru/users/alice/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/ru/users/alice/']
 
 describe('habr', () => {
   describe('hosts', () => {

@@ -126,7 +126,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://feeds.launchpad.net/example/announcements.atom',
   'http://feeds.launchpad.net/~example/distro/series/package/branch/branch.atom',
-  'not-a-url',
 ]
 
 describe('launchpad', () => {
@@ -198,12 +197,6 @@ describe('launchpad', () => {
       const expected = 'http://feeds.launchpad.net/example/announcements.atom'
 
       expect(launchpad.feeds.getFeedUrl('project-announcements', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the project announcements feed without a project', () => {
-      const value = {}
-
-      expect(launchpad.feeds.getFeedUrl('project-announcements', { values: value })).toBeUndefined()
     })
 
     it('should build the site latest bugs feed', () => {

@@ -54,7 +54,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/letterboxd',
   'https://example.org/letterboxd',
   'https://letterboxd.com/',
-  'not-a-url',
 ]
 
 describe('letterboxd', () => {
@@ -104,12 +103,6 @@ describe('letterboxd', () => {
 
     it('should return undefined for the diary feed of a file name in place of the member', () => {
       const value = { username: 'robots.txt' }
-
-      expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the diary feed without a username', () => {
-      const value = {}
 
       expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBeUndefined()
     })

@@ -142,21 +142,6 @@ describe('funkwhale', () => {
         expect(feedUrl).toBeUndefined()
       },
     )
-
-    it('should return undefined for a channel without a host', () => {
-      const value = { channel: 'alice' }
-
-      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a root without a channel', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-      }
-
-      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

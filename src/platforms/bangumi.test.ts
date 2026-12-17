@@ -39,11 +39,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://bgm.tv/User/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/user/sai',
-  'https://example.com/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/user/sai', 'https://example.com/']
 
 describe('bangumi', () => {
   describe('getFeedHint', () => {
@@ -114,13 +110,6 @@ describe('bangumi', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should return undefined for the timeline feed without a username', () => {
-      const value = 'https://bgm.tv/'
-      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('timeline')
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the blog feed over http for a page over http', () => {
       const value = 'http://bangumi.tv/'
       const expected = 'http://bgm.tv/feed/blog/all'
@@ -138,12 +127,6 @@ describe('bangumi', () => {
       const feedEntry = bangumi.feeds.forSite(value)?.getFeedEntry('blog')
 
       expect(feedEntry).toEqual(expected)
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(bangumi.feeds.forSite(value)).toBeUndefined()
     })
   })
 

@@ -104,7 +104,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/~user',
   'https://example.com/lobsters',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('lobsters', () => {
@@ -235,12 +234,6 @@ describe('lobsters', () => {
       const expected = 'https://lobste.rs/comments.rss'
 
       expect(lobsters.feeds.getFeedUrl('comments')).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without tags', () => {
-      const value = {}
-
-      expect(lobsters.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
   })
 

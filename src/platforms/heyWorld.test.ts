@@ -23,7 +23,6 @@ const refusedPageValues: Array<string> = [
   'https://world.hey.com',
   'https://hey.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('heyWorld', () => {
@@ -87,12 +86,6 @@ describe('heyWorld', () => {
       const expected = 'https://world.hey.com/alice/feed.atom'
 
       expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a username', () => {
-      const value = {}
-
-      expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

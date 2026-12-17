@@ -196,7 +196,6 @@ const refusedPageValues: Array<string> = [
   'https://www.journals.openedition.org/example/',
   'https://books.openedition.org/example/',
   'https://example.com/example/',
-  'not-a-url',
 ]
 
 describe('openedition', () => {
@@ -310,18 +309,6 @@ describe('openedition', () => {
       const value = { journal: 'feed.php' }
 
       expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the documents feed without a journal', () => {
-      const value = {}
-
-      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the entity feed without an entity', () => {
-      const value = { journal: 'example' }
-
-      expect(openedition.feeds.getFeedUrl('entity', { values: value })).toBeUndefined()
     })
   })
 

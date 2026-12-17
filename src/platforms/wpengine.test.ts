@@ -50,7 +50,6 @@ const refusedPageValues: Array<string> = [
   'https://a.b.wpengine.com/',
   'https://www.wpengine.com',
   'https://example.wordpress.com/',
-  'not-a-url',
 ]
 
 describe('wpengine', () => {

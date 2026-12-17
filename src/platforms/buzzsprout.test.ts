@@ -43,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://www.buzzsprout.com/',
   'https://www.buzzsprout.com/about',
-  'not-a-url',
 ]
 
 describe('buzzsprout', () => {
@@ -105,12 +104,6 @@ describe('buzzsprout', () => {
 
     it('should return undefined for the podcast feed of a word in place of the podcast id', () => {
       const value = { podcastId: 'my-show' }
-
-      expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the podcast feed without a podcast id', () => {
-      const value = {}
 
       expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })

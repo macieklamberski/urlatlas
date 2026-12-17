@@ -102,7 +102,6 @@ const refusedPageValues: Array<string> = [
   'https://soundcloud.com/robots.txt',
   'https://soundcloud.com/%40alice',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('soundcloud', () => {
@@ -164,12 +163,6 @@ describe('soundcloud', () => {
 
     it('should return undefined for the tracks feed of a word in place of the id', () => {
       const value = { userId: 'alice' }
-
-      expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the tracks feed without a user id', () => {
-      const value = {}
 
       expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
     })

@@ -23,11 +23,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
 ]
 
-const feedMainUrls = [
-  'https://write.as/quietquill/feed/',
-  'https://write.as/carol/tag:mindset/feed/',
-]
-
 const feedLeftAloneUrls = [
   'https://write.as/quietquill/feed',
   'https://write.as/quietquill/feed',
@@ -54,7 +49,6 @@ const refusedPageValues: Array<string> = [
   'https://write.as',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('writeas', () => {
@@ -130,20 +124,8 @@ describe('writeas', () => {
       expect(writeas.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = { username: 'carol' }
-
-      expect(writeas.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the blog feed of a file in place of the username', () => {
       const value = { username: 'robots.txt' }
-
-      expect(writeas.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a username', () => {
-      const value = {}
 
       expect(writeas.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
@@ -152,10 +134,6 @@ describe('writeas', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(writeas, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(writeas, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

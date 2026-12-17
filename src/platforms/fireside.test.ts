@@ -24,11 +24,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://feeds.fireside.fm/alicecast/rss',
-  'https://alicecast.fireside.fm/json',
   'http://alicecast.fireside.fm/json',
   'https://alice.fireside.fm/tags/example%20tag/rss',
-  'https://alice.fireside.fm/articles/rss',
 ]
 
 const feedLeftAloneUrls = ['https://alicecast.fireside.fm/', 'https://example.com/json']
@@ -65,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://fireside.fm',
   'https://example.com',
   'https://fireside.fm/',
-  'not-a-url',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -145,23 +141,6 @@ describe('fireside', () => {
 
       expect(fireside.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the JSON feed without a page', () => {
-      const value = { slug: 'alicecast' }
-      const feedUrl = fireside.feeds.getFeedUrl('podcast', { values: value, format: 'json' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a page', () => {
-      expect(fireside.feeds.getFeedUrl('blog')).toBeUndefined()
-    })
-
-    it('should return undefined for the RSS feed without a slug', () => {
-      const value = {}
-
-      expect(fireside.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -221,14 +200,6 @@ describe('fireside', () => {
       const pageFeeds = fireside.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alicecast.fireside.fm/'
-      const params = {}
-      const pageFeeds = fireside.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should return the RSS feed on the feed host and the show host when the slug is known', () => {

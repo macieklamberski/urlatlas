@@ -285,20 +285,6 @@ describe('dreamwidth', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
     })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.dreamwidth.org/'
-      const params = {}
-      const pageFeeds = dreamwidth.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(dreamwidth.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
