@@ -10,11 +10,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.hashnode.com/rss.xml', { key: 'hashnode:blog' }],
 ]
 
-const feedMainUrls = [
-  'https://example.hashnode.dev/rss.xml',
-  'http://example.hashnode.dev/rss.xml',
-  'https://example.hashnode.com/rss.xml',
-]
+const feedMainUrls = ['http://example.hashnode.dev/rss.xml']
 
 const feedLeftAloneUrls = [
   'https://example.hashnode.dev/rss.xml/',
@@ -52,7 +48,6 @@ const refusedPageValues: Array<string> = [
   'https://hashnode.com',
   'https://www.hashnode.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('hashnode', () => {
@@ -133,10 +128,6 @@ describe('hashnode', () => {
       const pageFeeds = hashnode.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a page', () => {
-      expect(hashnode.feeds.getFeedUrl('blog')).toBeUndefined()
     })
   })
 

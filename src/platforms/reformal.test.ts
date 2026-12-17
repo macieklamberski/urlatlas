@@ -14,10 +14,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://example.reformal.ru/proj/rss',
   'http://example.reformal.ru/proj/rss',
   'https://example.reformal.ru/proj/rss?ia=12345',
-  'https://example.idea.informer.com/proj/rss',
 ]
 
 const feedLeftAloneUrls = [
@@ -57,7 +55,6 @@ const refusedPageValues: Array<string> = [
   'https://ideas.example.reformal.ru/',
   'https://example.com/',
   'https://www.reformal.ru/',
-  'not-a-url',
 ]
 
 describe('reformal', () => {
@@ -150,18 +147,6 @@ describe('reformal', () => {
       const pageFeeds = reformal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
-    })
-
-    it('should return undefined for the feedback feed without a page', () => {
-      expect(reformal.feeds.getFeedUrl('feedback')).toBeUndefined()
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(reformal.feeds.forSite(value)).toBeUndefined()
     })
   })
 

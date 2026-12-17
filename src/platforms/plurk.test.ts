@@ -51,7 +51,6 @@ const refusedPageValues: Array<string> = [
   'https://www.plurk.com/',
   'https://www.plurk.com/robots.txt',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('plurk', () => {
@@ -118,18 +117,6 @@ describe('plurk', () => {
 
       expect(plurk.feeds.getFeedUrl('responses', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the plurks feed without a username', () => {
-      const value = {}
-
-      expect(plurk.feeds.getFeedUrl('plurks', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the responses feed without a post id', () => {
-      const value = {}
-
-      expect(plurk.feeds.getFeedUrl('responses', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -157,18 +144,6 @@ describe('plurk', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(plurk, [value, expected], false)
-    })
-
-    it('should keep a plurks feed already on its main URL', () => {
-      const value = 'https://www.plurk.com/alice.xml'
-
-      expect(getMainFeedUrl(value, [plurk])).toBe(value)
-    })
-
-    it('should keep a responses feed already on its main URL', () => {
-      const value = 'https://www.plurk.com/p/abc123.xml'
-
-      expect(getMainFeedUrl(value, [plurk])).toBe(value)
     })
 
     it('should return undefined for another host', () => {

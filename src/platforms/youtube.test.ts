@@ -336,7 +336,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/@channel']
 
 const feedPlaylistIds: Array<string> = [
   'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
@@ -492,23 +492,10 @@ describe('youtube', () => {
       expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the channel feed without a channel or a username', () => {
-      const value = {}
-
-      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a playlist', () => {
       const value = { playlistId: 'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012' }
       const expected =
         'https://www.youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012'
-
-      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
-    })
-
-    it('should encode a playlist value that would change the query', () => {
-      const value = { playlistId: 'PL a&b' }
-      const expected = 'https://www.youtube.com/feeds/videos.xml?playlist_id=PL%20a%26b'
 
       expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })

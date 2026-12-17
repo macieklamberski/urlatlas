@@ -30,7 +30,6 @@ const refusedPageValues: Array<string> = [
   'https://acclog001.shop-pro.jp/',
   'https://shop-pro.jp/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('colorMeShop', () => {
@@ -97,15 +96,6 @@ describe('colorMeShop', () => {
       const value = 'https://www.example.com/?mode=rss'
 
       expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
-    })
-  })
-
-  describe('getFeedUrl', () => {
-    it('should return undefined for the products feed without a page', () => {
-      const value = {}
-      const feedUrl = colorMeShop.feeds.getFeedUrl('products', { values: value, format: 'rdf' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

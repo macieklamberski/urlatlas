@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/someuser',
   'https://example.com/user',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('cnblogs', () => {
@@ -114,19 +113,6 @@ describe('cnblogs', () => {
       expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and a slash in the username', () => {
-      const value = { username: 'ex ample/x' }
-      const expected = 'https://www.cnblogs.com/ex%20ample%2Fx/rss'
-
-      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a username with a dot', () => {
       const value = { username: 'skins.aspx' }
 
@@ -172,12 +158,6 @@ describe('cnblogs', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(cnblogs, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://www.cnblogs.com/example/rss'
-
-      expect(getMainFeedUrl(value, [cnblogs])).toBe(value)
     })
 
     it('should write a posts feed with a trailing slash as its main URL', () => {

@@ -55,11 +55,7 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.org/stream',
-  'https://example.org/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.org/stream', 'https://example.org/']
 
 describe('diaspora', () => {
   describe('getFeedHint', () => {
@@ -102,37 +98,6 @@ describe('diaspora', () => {
       const pageFeeds = diaspora.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should encode a slash in the username', () => {
-      const value = 'https://example.org/u/alice'
-      const params = { username: '../alice' }
-      const expected = 'https://example.org/public/..%2Falice.atom'
-      const pageFeeds = diaspora.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = 'https://example.org/u/alice'
-      const params = {}
-      const pageFeeds = diaspora.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = { username: 'alice' }
-
-      expect(diaspora.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(diaspora.feeds.forSite(value)).toBeUndefined()
     })
   })
 

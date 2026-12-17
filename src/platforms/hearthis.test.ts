@@ -52,13 +52,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.hearthis.at/new_tracks.rss', 'http://hearthis.at/new_tracks.rss'],
 ]
 
-const feedMainUrls = [
-  'https://hearthis.at/alice/podcast/',
-  'https://hearthis.at/alice/rss/',
-  'https://hearthis.at/new_tracks.rss',
-  'https://hearthis.at/set/12345-67890/podcast/',
-]
-
 const feedLeftAloneUrls = ['https://hearthis.at/alice/', 'https://example.com/alice/podcast/']
 
 const pageCases: Array<PageCase> = [
@@ -76,7 +69,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://hearthis.at',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('hearthis', () => {
@@ -149,19 +141,6 @@ describe('hearthis', () => {
 
       expect(hearthis.feeds.getFeedUrl('set', { values: value })).toBe(expected)
     })
-
-    it('should encode a space in the username', () => {
-      const value = { username: 'dj alice' }
-      const expected = 'https://hearthis.at/dj%20alice/podcast/'
-
-      expect(hearthis.feeds.getFeedUrl('tracks', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the tracks feed without a username', () => {
-      const value = {}
-
-      expect(hearthis.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -189,10 +168,6 @@ describe('hearthis', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(hearthis, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(hearthis, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

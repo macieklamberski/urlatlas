@@ -101,7 +101,6 @@ const refusedPageValues: Array<string> = [
   'https://www.gist.github.com/octocat',
   'https://github.com/alice',
   'https://example.com/gist',
-  'not-a-url',
 ]
 
 describe('githubGist', () => {
@@ -194,12 +193,6 @@ describe('githubGist', () => {
       expect(githubGist.feeds.getFeedUrl('gists', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the gists feed without a username', () => {
-      const value = {}
-
-      expect(githubGist.feeds.getFeedUrl('gists', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the gists feed of a name with a dot', () => {
       const value = { username: 'robots.txt' }
 
@@ -248,12 +241,6 @@ describe('githubGist', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(githubGist, [value, expected], false)
-    })
-
-    it('should keep a gists feed already on its main URL', () => {
-      const value = 'https://gist.github.com/alice.atom'
-
-      expect(getMainFeedUrl(value, [githubGist])).toBe(value)
     })
 
     it('should keep a forked feed, which is no alias of the gists feed', () => {

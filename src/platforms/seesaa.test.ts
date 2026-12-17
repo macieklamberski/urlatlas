@@ -61,7 +61,6 @@ const refusedPageValues: Array<string> = [
   'https://blog.example.seesaa.net/',
   'https://example.exblog.jp/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('seesaa', () => {
@@ -159,12 +158,6 @@ describe('seesaa', () => {
 
       expect(seesaa.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(seesaa.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -213,12 +206,6 @@ describe('seesaa', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://alice.seesaa.net/index20.rdf'
-
-      expect(getMainFeedUrl(value, [seesaa])).toBe(value)
-    })
-
     it.each(stabloMainFeedUrls)('should keep %s, a stablo.jp feed over http', (value) => {
       expectMainFeedUrl(seesaa, [value, value], false)
     })

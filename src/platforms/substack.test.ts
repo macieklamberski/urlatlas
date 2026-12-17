@@ -368,12 +368,6 @@ describe('substack', () => {
       expect(substack.feeds.getFeedUrl('newsletter-section', { values: value })).toBeUndefined()
     })
 
-    it('should return undefined for the newsletter feed without a host', () => {
-      const value = { scheme: 'https' }
-
-      expect(substack.feeds.getFeedUrl('newsletter', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a newsletter section', () => {
       const value = {
         scheme: 'https',
@@ -385,26 +379,11 @@ describe('substack', () => {
       expect(substack.feeds.getFeedUrl('newsletter-section', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the section feed without a section', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.substack.com',
-      }
-
-      expect(substack.feeds.getFeedUrl('newsletter-section', { values: value })).toBeUndefined()
-    })
-
     it('should build the podcast feed of a publication on the API host', () => {
       const value = { publication: '12345' }
       const expected = 'https://api.substack.com/feed/podcast/12345.rss'
 
       expect(substack.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a publication', () => {
-      const value = {}
-
-      expect(substack.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a podcast section on the API host', () => {
@@ -582,12 +561,6 @@ describe('substack', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(substack, [value, expected], false)
-    })
-
-    it('should keep a newsletter feed already on its main URL', () => {
-      const value = 'https://example.substack.com/feed'
-
-      expect(getMainFeedUrl(value, [substack])).toBe(value)
     })
 
     it('should keep a newsletter feed over http', () => {

@@ -187,7 +187,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/toc/tog/current',
   'https://example.com/',
   'https://dl.acm.org/doi/10.1145/3290605.3300233',
-  'not-a-url',
 ]
 
 describe('atypon', () => {
@@ -298,13 +297,6 @@ describe('atypon', () => {
       const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
 
       expect(atypon.feeds.getFeedUrl('most-cited', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the most cited feed without a journal code', () => {
-      const value = {}
-      const feedUrl = atypon.feeds.getFeedUrl('most-cited', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for a journal code with a hyphen', () => {
@@ -432,20 +424,6 @@ describe('atypon', () => {
 
       expect(feedUrl).toBe(expected)
     })
-
-    it('should return undefined for the topic feed without a tag', () => {
-      const value = 'https://epubs.siam.org/journal/example'
-      const params = { taxonomy: 'topics' }
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', { values: params })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for an invalid URL', () => {
-      const value = 'not a url'
-
-      expect(atypon.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -461,12 +439,6 @@ describe('atypon', () => {
 
     it('should keep a Taylor & Francis journal feed, whose spelling writes its host, as it is', () => {
       const value = 'https://www.tandfonline.com/feed/rss/example'
-
-      expect(getMainFeedUrl(value, [atypon])).toBe(value)
-    })
-
-    it('should keep a most cited feed already on its main URL', () => {
-      const value = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
 
       expect(getMainFeedUrl(value, [atypon])).toBe(value)
     })

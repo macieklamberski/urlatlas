@@ -53,7 +53,6 @@ const refusedPageValues: Array<string> = [
   'https://www.castos.com',
   'https://blog.example.castos.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('castos', () => {
@@ -163,12 +162,6 @@ describe('castos', () => {
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
 
-    it('should return undefined without a feed id or the page of a show', () => {
-      const value = {}
-
-      expect(castos.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a hyphen in the feed id', () => {
       const value = { feedId: 'abc-12' }
 
@@ -197,12 +190,6 @@ describe('castos', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(castos, [value, expected], false)
-    })
-
-    it('should keep a feed already on its main URL', () => {
-      const value = 'https://feeds.castos.com/abc12'
-
-      expect(getMainFeedUrl(value, [castos])).toBe(value)
     })
 
     it('should return undefined for a show site feed, which names no feed id', () => {

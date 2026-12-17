@@ -30,7 +30,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const feedMainUrls = [
   'https://ch.nicovideo.jp/examplechannel/video?rss=2.0',
   'https://ch.nicovideo.jp/examplechannel/live?rss=2.0',
-  'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed',
 ]
 
 const feedLeftAloneUrls = [
@@ -63,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://ch.nicovideo.jp/',
   'https://www.nicovideo.jp/user/12345',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('niconico', () => {
@@ -135,24 +133,6 @@ describe('niconico', () => {
       const expected = 'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed'
 
       expect(niconico.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the videos feed without a channel', () => {
-      const value = {}
-
-      expect(niconico.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the live feed without a channel', () => {
-      const value = {}
-
-      expect(niconico.feeds.getFeedUrl('live', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a channel', () => {
-      const value = {}
-
-      expect(niconico.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

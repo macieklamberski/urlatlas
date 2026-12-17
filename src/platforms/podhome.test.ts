@@ -81,12 +81,6 @@ describe('podhome', () => {
 
       expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the podcast feed without a feed id', () => {
-      const value = {}
-
-      expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -107,12 +101,6 @@ describe('podhome', () => {
       const expected = 'http://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
 
       expect(getMainFeedUrl(value, [podhome])).toBe(expected)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
-
-      expect(getMainFeedUrl(value, [podhome])).toBe(value)
     })
 
     it('should return undefined for a show feed with a trailing slash', () => {

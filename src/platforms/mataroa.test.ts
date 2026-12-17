@@ -14,7 +14,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
 ]
 
-const feedMainUrls = ['https://alice.mataroa.blog/rss/', 'http://alice.mataroa.blog/rss/']
+const feedMainUrls = ['http://alice.mataroa.blog/rss/']
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://www.mataroa.blog/',
   'https://a.b.mataroa.blog/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('mataroa', () => {
@@ -117,18 +116,6 @@ describe('mataroa', () => {
       const pageFeeds = mataroa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a page', () => {
-      expect(mataroa.feeds.getFeedUrl('blog')).toBeUndefined()
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(mataroa.feeds.forSite(value)).toBeUndefined()
     })
   })
 

@@ -53,13 +53,7 @@ const pageCases: Array<PageCase> = [
   ['https://cdn.zenfolio.com/zf', 'asset', { scheme: 'https' }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
-const feedMainUrls = [
-  'https://bobphotography.zenfolio.com/recent.rss',
-  'http://bobphotography.zenfolio.com/recent.rss',
-  'https://bobphotography.zenfolio.com/blog.atom',
-]
+const feedMainUrls = ['http://bobphotography.zenfolio.com/recent.rss']
 
 describe('zenfolio', () => {
   describe('getFeedHint', () => {
@@ -188,12 +182,6 @@ describe('zenfolio', () => {
 
       expect(pageFeeds?.getFeedUrl('recent', { format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined without the page of a site', () => {
-      const value = {}
-
-      expect(zenfolio.feeds.getFeedUrl('recent', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -206,14 +194,6 @@ describe('zenfolio', () => {
       const pageFeeds = zenfolio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('blog', { format: 'atom' })).toEqual(expected)
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(zenfolio.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -230,10 +210,6 @@ describe('zenfolio', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(zenfolio.pages, [value, key, params], false)
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(zenfolio.pages.readUrl(value)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

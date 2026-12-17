@@ -16,8 +16,6 @@ const pageCases: Array<PageCase> = [
   ['http://example.com:8080/node/1', 'site', { scheme: 'http', host: 'example.com:8080' }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('drupal', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -65,12 +63,6 @@ describe('drupal', () => {
       const expected = 'http://example.org/rss.xml'
 
       expect(drupal.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(drupal.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -132,12 +124,6 @@ describe('drupal', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(drupal.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(drupal.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

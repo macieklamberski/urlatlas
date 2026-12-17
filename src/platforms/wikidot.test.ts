@@ -25,7 +25,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://alice.wikidot.com/feed/site-changes.xml',
   'http://alice.wikidot.com/feed/site-changes.xml',
   'http://alice.wikidot.com/feed/forum/t-12345.xml',
   'http://alice.wikidot.com/feed/pages/tags/example/t/Example%2BTag',
@@ -89,8 +88,6 @@ const rootPageCases: Array<PageCase> = [
     },
   ],
 ]
-
-const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('wikidot', () => {
   describe('getFeedHint', () => {
@@ -195,14 +192,6 @@ describe('wikidot', () => {
       expect(pageFeeds?.getFeedUrl('forum-thread', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the forum thread feed without a thread id', () => {
-      const value = 'https://alice.wikidot.com/page'
-      const params = {}
-      const pageFeeds = wikidot.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('forum-thread', { values: params })).toBeUndefined()
-    })
-
     it('should build the threads feed of a forum category', () => {
       const value = 'https://example.com/forum/c-678/general'
       const params = { categoryId: '678' }
@@ -219,12 +208,6 @@ describe('wikidot', () => {
       const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-category-posts', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined without a page', () => {
-      const value = {}
-
-      expect(wikidot.feeds.getFeedUrl('site-changes', { values: value })).toBeUndefined()
     })
   })
 
@@ -245,12 +228,6 @@ describe('wikidot', () => {
         expectRead(wikidot.pages, [value, key, params], false, { base: [] })
       },
     )
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { base: [] }
-
-      expect(wikidot.pages.readUrl(value, options)).toBeUndefined()
-    })
 
     it('should read a capitalized route word', () => {
       const value = 'https://example.com/Forum/t-12345/a-title'

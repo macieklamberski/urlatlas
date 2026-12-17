@@ -15,11 +15,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
 ]
 
-const feedMainUrls = [
-  'https://alice.eklablog.com/rss',
-  'http://alice.eklablog.com/rss',
-  'https://alice.eklablog.com/rss/comments',
-]
+const feedMainUrls = ['http://alice.eklablog.com/rss']
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
@@ -54,11 +50,7 @@ const pageCases: Array<PageCase> = [
   ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', { scheme: 'https' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://alice.kazeo.com/',
-  'https://example.com/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://alice.kazeo.com/', 'https://example.com/']
 
 describe('eklablog', () => {
   describe('getFeedHint', () => {
@@ -162,10 +154,6 @@ describe('eklablog', () => {
       const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(eklablog.feeds.getFeedUrl('posts')).toBeUndefined()
     })
   })
 

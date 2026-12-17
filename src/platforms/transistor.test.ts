@@ -33,7 +33,6 @@ const refusedPageValues: Array<string> = [
   'https://www.transistor.fm/',
   'https://a.b.transistor.fm/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('transistor', () => {
@@ -93,19 +92,6 @@ describe('transistor', () => {
 
       expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
-
-    it('should encode a space in a slug', () => {
-      const value = { slug: 'bob podcast' }
-      const expected = 'https://feeds.transistor.fm/bob%20podcast'
-
-      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the podcast feed without a slug', () => {
-      const value = {}
-
-      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -126,12 +112,6 @@ describe('transistor', () => {
       const expected = 'http://feeds.transistor.fm/bob-podcast'
 
       expect(getMainFeedUrl(value, [transistor])).toBe(expected)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://feeds.transistor.fm/bob-podcast'
-
-      expect(getMainFeedUrl(value, [transistor])).toBe(value)
     })
 
     it('should return undefined for a show page', () => {

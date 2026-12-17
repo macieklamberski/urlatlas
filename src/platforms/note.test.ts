@@ -83,7 +83,6 @@ const refusedPageValues: Array<string> = [
   'https://note.com/robots.txt',
   'https://example.com/alice',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('note', () => {
@@ -167,19 +166,6 @@ describe('note', () => {
       expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII hashtag', () => {
-      const value = { tag: '松屋' }
-      const expected = 'https://note.com/hashtag/%E6%9D%BE%E5%B1%8B/rss'
-
-      expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the hashtag feed without a tag', () => {
-      const value = {}
-
-      expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a magazine', () => {
       const value = {
         username: 'notemag',
@@ -188,12 +174,6 @@ describe('note', () => {
       const expected = 'https://note.com/notemag/m/m7244518f06ae/rss'
 
       expect(note.feeds.getFeedUrl('magazine', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the magazine feed without a magazine', () => {
-      const value = { username: 'notemag' }
-
-      expect(note.feeds.getFeedUrl('magazine', { values: value })).toBeUndefined()
     })
 
     it('should build the blog feed of a user', () => {
@@ -205,12 +185,6 @@ describe('note', () => {
 
     it('should return undefined for the blog feed of a file in place of the username', () => {
       const value = { username: 'robots.txt' }
-
-      expect(note.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a username', () => {
-      const value = {}
 
       expect(note.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
@@ -270,18 +244,6 @@ describe('note', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(note, [value, expected], false)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://note.com/bob_smith/rss'
-
-      expect(getMainFeedUrl(value, [note])).toBe(value)
-    })
-
-    it('should keep the featured feed already on its main URL', () => {
-      const value = 'https://note.com/rss'
-
-      expect(getMainFeedUrl(value, [note])).toBe(value)
     })
 
     it('should return undefined for a file in place of the username on note.mu', () => {

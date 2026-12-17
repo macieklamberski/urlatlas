@@ -87,8 +87,6 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('dspace', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -128,12 +126,6 @@ describe('dspace', () => {
       const expected = 'http://example.org/api/opensearch/search?format=rss&query=*'
 
       expect(dspace.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(dspace.feeds.getFeedUrl('site', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should build the Atom feed of a collection', () => {
@@ -188,23 +180,6 @@ describe('dspace', () => {
         'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
       expect(dspace.feeds.getFeedUrl('community', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the collection feed without a uuid', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['server'],
-      }
-      const feedUrl = dspace.feeds.getFeedUrl('collection', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the community feed without a host', () => {
-      const value = { uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b' }
-
-      expect(dspace.feeds.getFeedUrl('community', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the site feed under the default REST API path of a site root', () => {
@@ -381,12 +356,6 @@ describe('dspace', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(dspace.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(dspace.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

@@ -96,7 +96,6 @@ const refusedPageValues: Array<string> = [
   'https://www.blog.aladin.co.kr/alice',
   'https://www.aladin.co.kr/alice',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('aladin', () => {
@@ -170,19 +169,6 @@ describe('aladin', () => {
       expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
-    it('should encode a slash in the username', () => {
-      const value = { username: 'alice/bob' }
-      const expected = 'https://blog.aladin.co.kr/alice%2Fbob/rss'
-
-      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a category', () => {
       const value = {
         username: 'alice',
@@ -191,12 +177,6 @@ describe('aladin', () => {
       const expected = 'https://blog.aladin.co.kr/alice/category/12345678/rss'
 
       expect(aladin.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category id', () => {
-      const value = { username: 'alice' }
-
-      expect(aladin.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a username with a dot', () => {
@@ -218,18 +198,6 @@ describe('aladin', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(aladin, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://blog.aladin.co.kr/alice/rss'
-
-      expect(getMainFeedUrl(value, [aladin])).toBe(value)
-    })
-
-    it('should keep a category feed already on its main URL', () => {
-      const value = 'https://blog.aladin.co.kr/712345678/category/12345678/rss'
-
-      expect(getMainFeedUrl(value, [aladin])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

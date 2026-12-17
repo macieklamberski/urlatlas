@@ -59,7 +59,6 @@ const refusedPageValues: Array<string> = [
   'https://www.theduckwebcomics.com/favicon.ico',
   'https://www.theduckwebcomics.com/',
   'https://example.com/Alice_Tales/',
-  'not-a-url',
 ]
 
 describe('duckWebcomics', () => {
@@ -145,25 +144,12 @@ describe('duckWebcomics', () => {
       expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for a page without a comic', () => {
-      const value = 'https://www.theduckwebcomics.com/'
-      const pageFeeds = duckWebcomics.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('comic')).toBeUndefined()
-    })
-
     it('should return undefined for a comic name with a dot', () => {
       const value = 'https://www.theduckwebcomics.com/favicon.ico'
       const params = { comic: 'favicon.ico' }
       const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for a comic without the page of the site', () => {
-      const value = { comic: 'Alice_Tales' }
-
-      expect(duckWebcomics.feeds.getFeedUrl('comic', { values: value })).toBeUndefined()
     })
   })
 

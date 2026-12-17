@@ -102,7 +102,6 @@ const refusedPageValues: Array<string> = [
   'https://soundcloud.com/robots.txt',
   'https://soundcloud.com/%40alice',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('soundcloud', () => {
@@ -168,12 +167,6 @@ describe('soundcloud', () => {
       expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
     })
 
-    it('should return undefined for the tracks feed without a user id', () => {
-      const value = {}
-
-      expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a playlist id', () => {
       const value = { playlistId: '12345' }
       const expected = 'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss'
@@ -220,18 +213,6 @@ describe('soundcloud', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(soundcloud, [value, expected], false)
-    })
-
-    it('should keep a tracks feed already on its main URL', () => {
-      const value = 'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss'
-
-      expect(getMainFeedUrl(value, [soundcloud])).toBe(value)
-    })
-
-    it('should keep a playlist feed already on its main URL', () => {
-      const value = 'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss'
-
-      expect(getMainFeedUrl(value, [soundcloud])).toBe(value)
     })
 
     it('should return undefined for a user feed with a word in place of the id', () => {

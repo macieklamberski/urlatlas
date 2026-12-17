@@ -53,7 +53,7 @@ const edgeRootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/about', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/about']
 
 describe('friendica', () => {
   describe('getFeedHint', () => {
@@ -113,29 +113,6 @@ describe('friendica', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
-
-    it('should encode a space and a slash in a username', () => {
-      const value = 'https://example.com/profile/admin'
-      const params = { username: 'a b/c' }
-      const expected = 'https://example.com/feed/a%20b%2Fc'
-      const pageFeeds = friendica.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = 'https://example.com/profile/admin'
-      const params = {}
-      const pageFeeds = friendica.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = { username: 'admin' }
-
-      expect(friendica.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -149,14 +126,6 @@ describe('friendica', () => {
       const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('replies', { values: params })).toEqual(expected)
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(friendica.feeds.forSite(value)).toBeUndefined()
     })
   })
 

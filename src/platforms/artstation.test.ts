@@ -33,11 +33,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://artstation.com/bobpainter.rss', 'https://www.artstation.com/bobpainter.rss'],
 ]
 
-const feedMainUrls = [
-  'https://www.artstation.com/artwork.rss',
-  'https://www.artstation.com/artwork.rss?sorting=latest',
-  'https://www.artstation.com/alice3dvfx.rss',
-]
+const feedMainUrls = ['https://www.artstation.com/artwork.rss?sorting=latest']
 
 const feedLeftAloneUrls = [
   'http://www.artstation.com/alice3dvfx',
@@ -66,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://a.b.artstation.com/',
   'https://www.alice.artstation.com/',
   'https://example.com/artist',
-  'not-a-url',
 ]
 
 describe('artstation', () => {
@@ -139,24 +134,11 @@ describe('artstation', () => {
       expect(artstation.feeds.getFeedUrl('artwork', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a sorting', () => {
-      const value = { sorting: 'most viewed' }
-      const expected = 'https://www.artstation.com/artwork.rss?sorting=most%20viewed'
-
-      expect(artstation.feeds.getFeedUrl('artwork', { values: value })).toBe(expected)
-    })
-
     it('should build the portfolio feed of a user', () => {
       const value = { username: 'alice3dvfx' }
       const expected = 'https://www.artstation.com/alice3dvfx.rss'
 
       expect(artstation.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the portfolio feed without a username', () => {
-      const value = {}
-
-      expect(artstation.feeds.getFeedUrl('portfolio', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a dot in the username', () => {

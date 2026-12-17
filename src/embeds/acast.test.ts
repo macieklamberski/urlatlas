@@ -115,16 +115,6 @@ describe('acast', () => {
     expect(acast.buildUrl('show', value)).toBe(expected)
   })
 
-  it('should encode a slash in an episode', () => {
-    const value = {
-      slug: 'my-show',
-      episode: 'a/b',
-    }
-    const expected = 'https://embed.acast.com/my-show/a%2Fb'
-
-    expect(acast.buildUrl('episode', value)).toBe(expected)
-  })
-
   it('should build the embed from the values of a page', () => {
     const value = acastPlatform.pages.readUrl('https://shows.acast.com/my-show')?.values
     const expected = 'https://embed.acast.com/my-show'

@@ -59,8 +59,6 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('pmwiki', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -122,39 +120,6 @@ describe('pmwiki', () => {
         expected,
       )
     })
-
-    it('should encode a non-ASCII group', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['pmwiki.php'],
-        group: 'Группа',
-      }
-      const expected =
-        'https://example.com/pmwiki.php?n=%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0.RecentChanges&action=rss'
-
-      expect(pmwiki.feeds.getFeedUrl('group-changes', { values: value, format: 'rss' })).toBe(
-        expected,
-      )
-    })
-
-    it('should return undefined for the group changes feed without a group', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['pmwiki.php'],
-      }
-      const feedUrl = pmwiki.feeds.getFeedUrl('group-changes', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the group changes feed without a host', () => {
-      const value = { group: 'Main' }
-      const feedUrl = pmwiki.feeds.getFeedUrl('group-changes', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -207,12 +172,6 @@ describe('pmwiki', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(pmwiki.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(pmwiki.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

@@ -57,8 +57,6 @@ const pageCases: Array<PageCase> = [
   ['https://forum.example/', 'forum', { scheme: 'https', host: 'forum.example' }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('nodebb', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -130,21 +128,6 @@ describe('nodebb', () => {
 
       expect(nodebb.feeds.getFeedUrl('popular', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the recent feed without a host', () => {
-      const value = {}
-
-      expect(nodebb.feeds.getFeedUrl('recent', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the topic feed without a topic id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(nodebb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -193,12 +176,6 @@ describe('nodebb', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(nodebb.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(nodebb.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

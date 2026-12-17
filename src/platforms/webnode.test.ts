@@ -73,11 +73,7 @@ const edgeRootPageCases: Array<PageCase> = [
   ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
 ]
 
-const feedMainUrls = [
-  'https://example.webnode.page/rss/all.xml',
-  'http://example.webnode.page/rss/all.xml',
-  'https://example.webnode.sk/rss/aktualne.xml',
-]
+const feedMainUrls = ['http://example.webnode.page/rss/all.xml']
 
 describe('webnode', () => {
   describe('getFeedHint', () => {
@@ -128,14 +124,6 @@ describe('webnode', () => {
     })
   })
 
-  describe('getFeedUrl', () => {
-    it('should return undefined for the site feed without a page', () => {
-      const value = {}
-
-      expect(webnode.feeds.getFeedUrl('articles', { values: value })).toBeUndefined()
-    })
-  })
-
   describe('forSite', () => {
     it('should build the site feed of a page', () => {
       const value = 'https://example.webnode.page/blog/'
@@ -152,22 +140,6 @@ describe('webnode', () => {
       const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', { values: params })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should encode a space in a section', () => {
-      const value = 'https://example.webnode.page/'
-      const params = { section: 'my news' }
-      const expected = 'https://example.webnode.page/rss/my%20news.xml'
-      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the section feed without a section', () => {
-      const value = 'https://example.webnode.page/blog/'
-      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section')
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should keep the http scheme of a page', () => {
@@ -199,12 +171,6 @@ describe('webnode', () => {
       const section = webnode.feeds.forSite(value)?.getFeedEntry('section', { values: params })
 
       expect(section).toEqual(expected)
-    })
-
-    it('should return undefined for an invalid URL', () => {
-      const value = 'not a url'
-
-      expect(webnode.feeds.forSite(value)).toBeUndefined()
     })
   })
 

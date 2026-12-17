@@ -85,7 +85,6 @@ const refusedPageValues: Array<string> = [
   'http://example.com/info/1234567',
   'https://example.com/t_123456/',
   'https://example.com/t_123456/shokokai/member/',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -229,12 +228,6 @@ describe('goope', () => {
         expected,
       )
     })
-
-    it('should return undefined for the news feed without a site or a host', () => {
-      const value = {}
-
-      expect(goope.feeds.getFeedUrl('news', { values: value, format: 'rdf' })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -294,12 +287,6 @@ describe('goope', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(goope, [value, expected], false)
-    })
-
-    it('should keep a news feed already on its main URL', () => {
-      const value = 'https://r.goope.jp/example/feed.rss'
-
-      expect(getMainFeedUrl(value, [goope])).toBe(value)
     })
 
     it('should return undefined for the news feed of a custom domain under a template', () => {

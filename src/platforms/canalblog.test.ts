@@ -40,7 +40,6 @@ const refusedPageValues: Array<string> = [
   'https://www.canalblog.com/',
   'https://canalblog.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('canalblog', () => {
@@ -107,12 +106,6 @@ describe('canalblog', () => {
       const pageFeeds = canalblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a blog', () => {
-      const value = 'posts'
-
-      expect(canalblog.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

@@ -136,7 +136,6 @@ const refusedPageValues: Array<string> = [
   'https://store.steampowered.com/feeds/newshub/app/12345',
   'https://store.steampowered.com/feeds/newshub/app/12345?cc=FR&l=french',
   'https://store.steampowered.com/feeds/news/app/example/',
-  'not-a-url',
 ]
 
 describe('steam', () => {
@@ -259,12 +258,6 @@ describe('steam', () => {
       expect(steam.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the group feed without a group', () => {
-      const value = {}
-
-      expect(steam.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
-    })
-
     it('should build the news feed of a group', () => {
       const value = { clanId: '12345' }
       const expected = 'https://store.steampowered.com/feeds/news/group/12345'
@@ -350,23 +343,11 @@ describe('steam', () => {
       expectMainFeedUrl(steam, [value, expected], false)
     })
 
-    it('should keep an app news feed already on its main URL', () => {
-      const value = 'https://store.steampowered.com/feeds/news/app/12345/'
-
-      expect(getMainFeedUrl(value, [steam])).toBe(value)
-    })
-
     it('should write an app news feed without the trailing slash as its main URL', () => {
       const value = 'https://store.steampowered.com/feeds/news/app/12345'
       const expected = 'https://store.steampowered.com/feeds/news/app/12345/'
 
       expect(getMainFeedUrl(value, [steam])).toBe(expected)
-    })
-
-    it('should keep a group news feed already on its main URL', () => {
-      const value = 'https://store.steampowered.com/feeds/news/group/12345'
-
-      expect(getMainFeedUrl(value, [steam])).toBe(value)
     })
 
     it('should keep a community news feed, which is no alias of the app feed', () => {

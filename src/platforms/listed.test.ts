@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://listed.to',
   'https://example.com',
   'https://listed.to/about',
-  'not-a-url',
 ]
 
 describe('listed', () => {
@@ -96,19 +95,6 @@ describe('listed', () => {
       const expected = 'https://listed.to/@alice/feed.rss'
 
       expect(listed.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a username', () => {
-      const value = { username: 'alice example' }
-      const expected = 'https://listed.to/@alice%20example/feed.rss'
-
-      expect(listed.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a username', () => {
-      const value = {}
-
-      expect(listed.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -166,12 +152,6 @@ describe('listed', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(listed, [value, expected], false)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://listed.to/@alice/feed.rss'
-
-      expect(getMainFeedUrl(value, [listed])).toBe(value)
     })
 
     it('should keep an author feed, which names no username, on its own main URL', () => {

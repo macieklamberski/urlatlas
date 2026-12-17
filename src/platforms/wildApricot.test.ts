@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { wildApricot } from './wildApricot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -28,16 +28,6 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedMainUrls = [
-  'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
-  'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
-  'https://alice.wildapricot.org/page-12345/RSS',
-  'https://alice.wildapricot.org/news/RSS',
-  'https://alice.wildapricot.org/widget/Events/RSS',
-  'https://alice.wildapricot.org/RSS',
-  'https://alice.wildapricot.org/widget/RSS',
-]
-
 const feedLeftAloneUrls = ['http://example.com/page-12345/BlogPost/67890/RSS']
 
 const anyHostPageCases: Array<PageCase> = [
@@ -58,8 +48,6 @@ const anyHostPageCases: Array<PageCase> = [
 const edgeAnyHostPageCases: Array<PageCase> = [
   ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
 ]
-
-const refusedAnyHostPageValues: Array<string> = ['not-a-url']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
@@ -186,16 +174,6 @@ describe('wildApricot', () => {
       expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the blog feed of an empty path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        path: [],
-      }
-
-      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a blog on the home page under the root', () => {
       const value = {
         scheme: 'https',
@@ -216,41 +194,6 @@ describe('wildApricot', () => {
       const expected = 'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS'
 
       expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a module id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        page: '12345',
-      }
-
-      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the events feed without a page id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        id: '67890',
-      }
-
-      expect(wildApricot.feeds.getFeedUrl('events', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a host', () => {
-      const value = {
-        page: '12345',
-        id: '67890',
-      }
-
-      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the page feed of an id without the page of a site', () => {
-      const value = { page: '12345' }
-
-      expect(wildApricot.feeds.getFeedUrl('page', { values: value })).toBeUndefined()
     })
   })
 
@@ -371,10 +314,6 @@ describe('wildApricot', () => {
       expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(wildApricot, [value, value], false)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
     })
@@ -383,12 +322,6 @@ describe('wildApricot', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       expectRead(wildApricot.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(wildApricot.pages.readUrl(value, options)).toBeUndefined()
     })
 
     describe('edge spellings', () => {

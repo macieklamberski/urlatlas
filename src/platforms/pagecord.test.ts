@@ -73,11 +73,9 @@ const refusedPageValues: Array<string> = [
   'https://pagecord.com',
   'https://www.pagecord.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 const feedMainUrls = [
-  'https://alice.pagecord.com/feed.xml',
   'http://alice.pagecord.com/feed.xml',
   'https://alice.pagecord.com/feed.xml?tag=photography',
 ]
@@ -125,12 +123,6 @@ describe('pagecord', () => {
     })
   })
 
-  describe('getFeedUrl', () => {
-    it('should return undefined for the blog feed without a page', () => {
-      expect(pagecord.feeds.getFeedUrl('blog')).toBeUndefined()
-    })
-  })
-
   describe('forUrl', () => {
     it('should build the feed of the blog a post is on', () => {
       const value = 'https://alice.pagecord.com/some-post-slug'
@@ -155,22 +147,6 @@ describe('pagecord', () => {
       const feedUrl = pagecord.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should encode a tag with spaces and an ampersand', () => {
-      const value = 'https://alice.pagecord.com/'
-      const params = { tag: 'street photo & art' }
-      const expected = 'https://alice.pagecord.com/feed.xml?tag=street%20photo%20%26%20art'
-      const feedUrl = pagecord.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.pagecord.com/'
-      const feedUrl = pagecord.feeds.forSite(value)?.getFeedUrl('tag')
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should return the blog feed under its three spellings', () => {

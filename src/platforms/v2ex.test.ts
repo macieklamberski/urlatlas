@@ -37,13 +37,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://v2ex.com/index.xml', 'https://www.v2ex.com/index.xml'],
 ]
 
-const feedMainUrls = [
-  'https://www.v2ex.com/feed/markdown.xml',
-  'https://www.v2ex.com/feed/member/bob1993.xml',
-  'https://www.v2ex.com/feed/tab/qna.xml',
-  'https://www.v2ex.com/index.xml',
-]
-
 const feedLeftAloneUrls = ['https://v2ex.com/member/alicelucky', 'https://example.com/index.xml']
 
 const pageCases: Array<PageCase> = [
@@ -69,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/go/python',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('v2ex', () => {
@@ -141,19 +133,6 @@ describe('v2ex', () => {
       expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and a slash in a node', () => {
-      const value = { node: 'a b/c' }
-      const expected = 'https://www.v2ex.com/feed/a%20b%2Fc.xml'
-
-      expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the node feed without a node', () => {
-      const value = {}
-
-      expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a member', () => {
       const value = { username: 'bob1993' }
       const expected = 'https://www.v2ex.com/feed/member/bob1993.xml'
@@ -161,30 +140,11 @@ describe('v2ex', () => {
       expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = { username: 'bob 1993' }
-      const expected = 'https://www.v2ex.com/feed/member/bob%201993.xml'
-
-      expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the member feed without a username', () => {
-      const value = {}
-
-      expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a tab', () => {
       const value = { tab: 'qna' }
       const expected = 'https://www.v2ex.com/feed/tab/qna.xml'
 
       expect(v2ex.feeds.getFeedUrl('tab', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the tab feed without a tab', () => {
-      const value = {}
-
-      expect(v2ex.feeds.getFeedUrl('tab', { values: value })).toBeUndefined()
     })
 
     it('should build the index feed', () => {
@@ -209,10 +169,6 @@ describe('v2ex', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(v2ex, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(v2ex, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

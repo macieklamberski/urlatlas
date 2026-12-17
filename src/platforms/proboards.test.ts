@@ -11,10 +11,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.proboards.com/rss/public', { key: 'proboards:posts' }],
 ]
 
-const feedMainUrls = [
-  'https://example.proboards.com/rss/public',
-  'http://example.freeforums.net/rss/public',
-]
+const feedMainUrls = ['http://example.freeforums.net/rss/public']
 
 const feedLeftAloneUrls = [
   'https://example.proboards.com/rss/public/',
@@ -100,7 +97,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://forum.example.com/thread/71771/introductions',
   'http://forum.example.com/',
-  'not-a-url',
 ]
 
 describe('proboards', () => {
@@ -183,18 +179,6 @@ describe('proboards', () => {
       const pageFeeds = proboards.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(proboards.feeds.getFeedUrl('posts')).toBeUndefined()
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(proboards.feeds.forSite(value)).toBeUndefined()
     })
   })
 

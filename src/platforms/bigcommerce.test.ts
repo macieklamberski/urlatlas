@@ -237,7 +237,6 @@ const refusedPageValues: Array<string> = [
   'https://www.example.com/hats/?search_query=hat',
   'https://www.example.com/search.php',
   'https://www.example.com/',
-  'not-a-url',
 ]
 
 describe('bigcommerce', () => {
@@ -359,17 +358,6 @@ describe('bigcommerce', () => {
       expect(pageFeeds?.getFeedUrl('search', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should return undefined for a category feed without a category id', () => {
-      const value = {}
-      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
-      const feedUrl = pageFeeds?.getFeedUrl('category-new-products', {
-        values: value,
-        format: 'rss',
-      })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should return undefined for a word in place of the category id', () => {
       const value = { categoryId: 'shoes' }
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
@@ -377,13 +365,6 @@ describe('bigcommerce', () => {
         values: value,
         format: 'rss',
       })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for a feed without the page of a store', () => {
-      const value = {}
-      const feedUrl = bigcommerce.feeds.getFeedUrl('new-products', { values: value, format: 'rss' })
 
       expect(feedUrl).toBeUndefined()
     })

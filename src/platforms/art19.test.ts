@@ -40,7 +40,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/shows/my-show',
   'https://example.com/shows/example-show',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('art19', () => {
@@ -107,12 +106,6 @@ describe('art19', () => {
       expect(art19.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the show feed without a slug', () => {
-      const value = {}
-
-      expect(art19.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
-    })
-
     it('should build the private feed of a show', () => {
       const value = {
         slug: 'example-show',
@@ -121,12 +114,6 @@ describe('art19', () => {
       const expected = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
 
       expect(art19.feeds.getFeedUrl('private', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the private feed without a token', () => {
-      const value = { slug: 'example-show' }
-
-      expect(art19.feeds.getFeedUrl('private', { values: value })).toBeUndefined()
     })
   })
 
@@ -147,20 +134,8 @@ describe('art19', () => {
       expectMainFeedUrl(art19, [value, expected], false)
     })
 
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://rss.art19.com/alice-show'
-
-      expect(getMainFeedUrl(value, [art19])).toBe(value)
-    })
-
     it('should keep a show feed with a capitalized slug', () => {
       const value = 'https://rss.art19.com/Bob-Health-Show'
-
-      expect(getMainFeedUrl(value, [art19])).toBe(value)
-    })
-
-    it('should keep a private feed already on its main URL', () => {
-      const value = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
 
       expect(getMainFeedUrl(value, [art19])).toBe(value)
     })

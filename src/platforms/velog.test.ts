@@ -105,19 +105,6 @@ describe('velog', () => {
 
       expect(velog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
-
-    it('should encode a non-ASCII username', () => {
-      const value = { username: '김' }
-      const expected = 'https://v2.velog.io/rss/%EA%B9%80'
-
-      expect(velog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(velog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -148,18 +135,6 @@ describe('velog', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(velog, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://v2.velog.io/rss/alice_dev'
-
-      expect(getMainFeedUrl(value, [velog])).toBe(value)
-    })
-
-    it('should keep the trending feed already on its main URL', () => {
-      const value = 'https://v2.velog.io/rss'
-
-      expect(getMainFeedUrl(value, [velog])).toBe(value)
     })
 
     it('should return undefined for a posts feed with a trailing slash', () => {

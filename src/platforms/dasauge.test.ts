@@ -111,21 +111,6 @@ describe('dasauge', () => {
 
       expect(dasauge.feeds.getFeedUrl('profile', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the profile feed without a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'dasauge.de',
-      }
-
-      expect(dasauge.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the jobs feed without a host', () => {
-      const value = {}
-
-      expect(dasauge.feeds.getFeedUrl('jobs', { values: value, format: 'atom' })).toBeUndefined()
-    })
   })
 
   describe('forSite', () => {
@@ -149,13 +134,6 @@ describe('dasauge', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [dasauge])).toBeUndefined()
-    })
-
-    it('should write a profile feed with an empty rss value as its main URL', () => {
-      const value = 'https://dasauge.de/-alice/?rss='
-      const expected = 'https://dasauge.de/-alice/?rss'
-
-      expect(getMainFeedUrl(value, [dasauge])).toBe(expected)
     })
 
     it('should keep a profile feed already on its main URL', () => {

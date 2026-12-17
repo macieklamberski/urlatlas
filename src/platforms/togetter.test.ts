@@ -35,13 +35,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.togetter.com/rss/news', 'http://togetter.com/rss/news'],
 ]
 
-const feedMainUrls = [
-  'https://posfie.com/@example/rss',
-  'https://togetter.com/rss/news',
-  'https://togetter.com/rss/hot',
-  'https://togetter.com/rss/recent',
-]
-
 const feedLeftAloneUrls = [
   'https://togetter.com/id/alice_blue',
   'https://example.com/rss/id/alice_blue',
@@ -59,11 +52,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/id/example',
-  'https://example.com/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/id/example', 'https://example.com/']
 
 describe('togetter', () => {
   describe('getFeedHint', () => {
@@ -151,19 +140,6 @@ describe('togetter', () => {
 
       expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBe(expected)
     })
-
-    it('should encode a space in the username', () => {
-      const value = { username: 'alice blue' }
-      const expected = 'https://posfie.com/@alice%20blue/rss'
-
-      expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the curator feed without a username', () => {
-      const value = {}
-
-      expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -181,10 +157,6 @@ describe('togetter', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(togetter, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(togetter, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

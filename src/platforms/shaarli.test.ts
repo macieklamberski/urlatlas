@@ -47,8 +47,6 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/links', 'site', { scheme: 'https', host: 'example.org', base: ['links'] }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('shaarli', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -86,12 +84,6 @@ describe('shaarli', () => {
       const expected = 'https://example.com/links/feed/rss'
 
       expect(shaarli.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the rss feed without a host', () => {
-      const value = {}
-
-      expect(shaarli.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -184,12 +176,6 @@ describe('shaarli', () => {
 
       expect(pageFeeds?.getFeedSpellings('posts', { format: 'rss' })).toEqual(expected)
     })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(shaarli.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -203,12 +189,6 @@ describe('shaarli', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(shaarli.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(shaarli.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

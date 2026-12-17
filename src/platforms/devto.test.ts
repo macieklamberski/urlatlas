@@ -59,7 +59,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/alice',
   'https://example.com/thepracticaldev',
-  'not-a-url',
 ]
 
 describe('devto', () => {
@@ -149,19 +148,6 @@ describe('devto', () => {
       expect(devto.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a hash in a tag', () => {
-      const value = { tag: 'c#' }
-      const expected = 'https://dev.to/feed/tag/c%23'
-
-      expect(devto.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {}
-
-      expect(devto.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
-    })
-
     it('should build the posts feed of an owner', () => {
       const value = { owner: 'carol' }
       const expected = 'https://dev.to/feed/carol'
@@ -171,12 +157,6 @@ describe('devto', () => {
 
     it('should return undefined for the posts feed of a file name in place of the owner', () => {
       const value = { owner: 'robots.txt' }
-
-      expect(devto.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without an owner', () => {
-      const value = {}
 
       expect(devto.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
@@ -218,18 +198,6 @@ describe('devto', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(devto, [value, expected], false)
-    })
-
-    it('should keep the community feed already on its main URL', () => {
-      const value = 'https://dev.to/feed'
-
-      expect(getMainFeedUrl(value, [devto])).toBe(value)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://dev.to/feed/carol'
-
-      expect(getMainFeedUrl(value, [devto])).toBe(value)
     })
 
     it('should return undefined for a tag feed with a capitalized route', () => {

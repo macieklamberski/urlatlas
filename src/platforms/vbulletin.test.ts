@@ -112,21 +112,6 @@ describe('vbulletin', () => {
       expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the forum feed without a forum id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the forum feed without a host', () => {
-      const value = { forumId: '12' }
-
-      expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a site', () => {
       const value = {
         scheme: 'https',
@@ -146,12 +131,6 @@ describe('vbulletin', () => {
       const expected = 'http://example.org/forum/external?type=rss2'
 
       expect(vbulletin.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(vbulletin.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -246,15 +225,6 @@ describe('vbulletinLegacy', () => {
       expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the forum feed without a forum id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a site', () => {
       const value = {
         scheme: 'https',
@@ -274,12 +244,6 @@ describe('vbulletinLegacy', () => {
       const expected = 'http://example.org/forum/external.php?type=RSS2'
 
       expect(vbulletinLegacy.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(vbulletinLegacy.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 

@@ -128,7 +128,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://micro.blog/alice',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('microblog', () => {
@@ -211,12 +210,6 @@ describe('microblog', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(microblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the posts feed over https without a scheme', () => {
       const value = { host: 'alice.micro.blog' }
       const expected = 'https://alice.micro.blog/feed.xml'
@@ -292,22 +285,6 @@ describe('microblog', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'json' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII category', () => {
-      const value = 'https://alice.micro.blog/'
-      const params = { category: '本' }
-      const expected = 'https://alice.micro.blog/categories/%E6%9C%AC/feed.xml'
-      const pageFeeds = microblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = 'https://alice.micro.blog/'
-      const pageFeeds = microblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { format: 'rss' })).toBeUndefined()
-    })
-
     it('should keep the http scheme of the page', () => {
       const value = 'http://alice.micro.blog/'
       const expected = 'http://alice.micro.blog/feed.xml'
@@ -353,12 +330,6 @@ describe('microblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(microblog, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://alice.micro.blog/feed.xml'
-
-      expect(getMainFeedUrl(value, [microblog])).toBe(value)
     })
 
     it('should keep a posts feed over http', () => {

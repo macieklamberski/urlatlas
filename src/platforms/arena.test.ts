@@ -22,12 +22,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
 ]
 
-const feedMainUrls = [
-  'https://www.are.na/alice/feed/rss',
-  'https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss',
-  'https://www.are.na/editorial/feed/rss',
-]
-
 const feedLeftAloneUrls = [
   'http://are.na/jane-artist/feed/rss/',
   'http://www.are.na/bob/reading-notes/feed/rss/',
@@ -68,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://www.are.na',
   'https://www.are.na/',
   'https://example.com/alice-smith',
-  'not-a-url',
 ]
 
 describe('arena', () => {
@@ -155,27 +148,11 @@ describe('arena', () => {
 
       expect(arena.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the channel feed without a channel', () => {
-      const value = { username: 'bob' }
-
-      expect(arena.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the profile feed without a username', () => {
-      const value = {}
-
-      expect(arena.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(arena, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(arena, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

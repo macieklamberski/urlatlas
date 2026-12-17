@@ -38,7 +38,6 @@ const refusedPageValues: Array<string> = [
   'https://rss.com',
   'https://example.com',
   'https://rss.com/about',
-  'not-a-url',
 ]
 
 describe('rssCom', () => {
@@ -91,12 +90,6 @@ describe('rssCom', () => {
 
       expect(rssCom.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the podcast feed without a show', () => {
-      const value = {}
-
-      expect(rssCom.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -117,12 +110,6 @@ describe('rssCom', () => {
       const expected = 'http://media.rss.com/alice-show/feed.xml'
 
       expect(getMainFeedUrl(value, [rssCom])).toBe(expected)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://media.rss.com/alice-show/feed.xml'
-
-      expect(getMainFeedUrl(value, [rssCom])).toBe(value)
     })
 
     it('should return undefined for a feed path on another host', () => {

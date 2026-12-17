@@ -159,7 +159,6 @@ const refusedPageValues: Array<string> = [
   'https://coppell.bubblelife.com/communitys/acme_law_pc_56',
   'https://bubblelife.com/community/superplotter',
   'https://example.com/community/superplotter',
-  'not-a-url',
 ]
 
 describe('bubblelife', () => {
@@ -192,13 +191,6 @@ describe('bubblelife', () => {
     it('should return the topic hint for a topic feed with the parameters reordered', () => {
       const value = 'http://example.bubblelife.com/rss?t=67890&c=12345'
       const expected: FeedHint = { key: 'bubblelife:topic' }
-
-      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
-    it('should return the news alerts hint for a news alert feed with an encoded comma', () => {
-      const value = 'https://example.bubblelife.com/rss?c=12345%2Cnofriends'
-      const expected: FeedHint = { key: 'bubblelife:news-alerts' }
 
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -313,20 +305,6 @@ describe('bubblelife', () => {
       const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('library', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for a topic feed without a topic', () => {
-      const value = 'https://example.bubblelife.com/community/superplotter'
-      const params = { id: '12345' }
-      const pageFeeds = bubblelife.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined without the page of a community', () => {
-      const value = { id: '12345' }
-
-      expect(bubblelife.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

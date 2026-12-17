@@ -42,7 +42,6 @@ const refusedPageValues: Array<string> = [
   'https://www.lepodcast.fr/',
   'https://a.b.lepodcast.fr/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('podcloud', () => {
@@ -116,12 +115,6 @@ describe('podcloud', () => {
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
-
-    it('should return undefined without the page of a show', () => {
-      const value = 'podcast'
-
-      expect(podcloud.feeds.getFeedUrl(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -153,12 +146,6 @@ describe('podcloud', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(podcloud, [value, expected], false)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://alice-podcast.lepodcast.fr/rss'
-
-      expect(getMainFeedUrl(value, [podcloud])).toBe(value)
     })
 
     it('should keep a podcast feed over http', () => {

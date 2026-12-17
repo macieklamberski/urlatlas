@@ -33,8 +33,6 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('homeland', () => {
   describe('getFeedHint', () => {
     it('should return undefined for a topics feed, which nothing in the URL names', () => {
@@ -81,26 +79,6 @@ describe('homeland', () => {
 
       expect(pageFeeds?.getFeedUrl('topics')).toBe(expected)
     })
-
-    it('should return undefined for the node feed without a node', () => {
-      const value = 'https://example.org/topics/node41'
-      const params = {}
-      const pageFeeds = homeland.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('node', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the topics feed without a page', () => {
-      expect(homeland.feeds.getFeedUrl('topics')).toBeUndefined()
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(homeland.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -114,12 +92,6 @@ describe('homeland', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(homeland.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(homeland.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

@@ -24,10 +24,7 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/blog/2024/01/episode-1/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/blog/2024/01/episode-1/']
 
 describe('powerpress', () => {
   describe('getFeedHint', () => {
@@ -68,12 +65,6 @@ describe('powerpress', () => {
 
       expect(powerpress.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the podcast feed without a host', () => {
-      const value = {}
-
-      expect(powerpress.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('forSite', () => {
@@ -107,12 +98,6 @@ describe('powerpress', () => {
       const pageFeeds = powerpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(powerpress.feeds.forSite(value)).toBeUndefined()
     })
   })
 

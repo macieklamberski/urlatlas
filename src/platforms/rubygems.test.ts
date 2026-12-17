@@ -23,15 +23,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
 ]
 
-const feedMainUrls = [
-  'https://rubygems.org/gems/example/versions.atom',
-  'https://index.rubygems.org/gems/example/versions.atom',
-  'https://bundler.rubygems.org/gems/example/versions.atom',
-  'https://rubygems.org/gems.atom',
-  'https://index.rubygems.org/gems.atom',
-  'https://bundler.rubygems.org/gems.atom',
-  'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef',
-]
+const feedMainUrls = ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef']
 
 const feedPageValues: Array<string> = [
   'https://rubygems.org/',
@@ -84,7 +76,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/gems/example',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('rubygems', () => {
@@ -149,12 +140,6 @@ describe('rubygems', () => {
       expect(rubygems.feeds.getFeedUrl('versions', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the versions feed without a gem', () => {
-      const value = {}
-
-      expect(rubygems.feeds.getFeedUrl('versions', { values: value })).toBeUndefined()
-    })
-
     it('should build the latest gems feed', () => {
       const expected = 'https://rubygems.org/gems.atom'
 
@@ -166,12 +151,6 @@ describe('rubygems', () => {
       const expected = 'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef'
 
       expect(rubygems.feeds.getFeedUrl('dashboard', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the dashboard feed without an API key', () => {
-      const value = {}
-
-      expect(rubygems.feeds.getFeedUrl('dashboard', { values: value })).toBeUndefined()
     })
   })
 

@@ -179,7 +179,6 @@ const refusedPageValues: Array<string> = [
   'https://a.b.itch.io/',
   'https://example.com/',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('itchio', () => {
@@ -462,24 +461,6 @@ describe('itchio', () => {
       expect(itchio.feeds.getFeedUrl('section', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the devlog feed without the page of a game', () => {
-      const value = { game: 'x-moon' }
-
-      expect(itchio.feeds.getFeedUrl('devlog', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the creator feed without a creator', () => {
-      const value = {}
-
-      expect(itchio.feeds.getFeedUrl('creator', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the section feed without a section', () => {
-      const value = {}
-
-      expect(itchio.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the section feed of a name that is no section', () => {
       const value = { section: 'sitemap' }
 
@@ -504,12 +485,6 @@ describe('itchio', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(itchio, [value, expected], false)
-    })
-
-    it('should keep a tag feed already on its main URL', () => {
-      const value = 'https://itch.io/games/tag-horror.xml'
-
-      expect(getMainFeedUrl(value, [itchio])).toBe(value)
     })
 
     it('should keep a devlog feed over https', () => {

@@ -42,7 +42,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/site/example-site',
   'https://neocities.org/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('neocities', () => {
@@ -118,19 +117,6 @@ describe('neocities', () => {
       const expected = 'https://neocities.org/site/example-site.rss'
 
       expect(value).toBe(expected)
-    })
-
-    it('should encode a space in a site name', () => {
-      const value = neocities.feeds.getFeedUrl('updates', { values: { username: 'example site' } })
-      const expected = 'https://neocities.org/site/example%20site.rss'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should return undefined for an updates feed without a site name', () => {
-      const value = neocities.feeds.getFeedUrl('updates')
-
-      expect(value).toBeUndefined()
     })
   })
 

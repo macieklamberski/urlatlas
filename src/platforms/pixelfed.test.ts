@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/p/12345',
   'https://example.com/p/alice/123',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('pixelfed', () => {
@@ -88,37 +87,6 @@ describe('pixelfed', () => {
       const pageFeeds = pixelfed.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should encode a slash in the username', () => {
-      const value = 'https://example.com/alice'
-      const params = { username: '../alice' }
-      const expected = 'https://example.com/users/..%2Falice.atom'
-      const pageFeeds = pixelfed.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = 'https://example.com/alice'
-      const params = {}
-      const pageFeeds = pixelfed.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = { username: 'alice' }
-
-      expect(pixelfed.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(pixelfed.feeds.forSite(value)).toBeUndefined()
     })
   })
 

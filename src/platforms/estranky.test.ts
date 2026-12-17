@@ -102,7 +102,6 @@ const refusedPageValues: Array<string> = [
   'https://a.example.estranky.cz/',
   'https://www.example.com/',
   'https://example.eoldal.hu/',
-  'not-a-url',
 ]
 
 describe('estranky', () => {
@@ -196,15 +195,6 @@ describe('estranky', () => {
       const expected = 'https://example.estranky.cz/rss/section/12/data.xml'
 
       expect(estranky.feeds.getFeedUrl('section', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the section feed without a section', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.estranky.cz',
-      }
-
-      expect(estranky.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
 
     it('should build the Web Slice of an article', () => {

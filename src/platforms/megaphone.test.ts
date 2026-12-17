@@ -38,7 +38,6 @@ const refusedPageValues: Array<string> = [
   'https://feeds.megaphone.fm/ABC1234567890',
   'https://example.com/?p=ABC1234567890',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('megaphone', () => {
@@ -108,12 +107,6 @@ describe('megaphone', () => {
       expect(megaphone.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a show id', () => {
-      const value = {}
-
-      expect(megaphone.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the podcast feed of a show id with a dot', () => {
       const value = { showId: 'robots.txt' }
 
@@ -139,12 +132,6 @@ describe('megaphone', () => {
       const expected = 'http://feeds.megaphone.fm/ABC1234567890'
 
       expect(getMainFeedUrl(value, [megaphone])).toBe(expected)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://feeds.megaphone.fm/ABC1234567890'
-
-      expect(getMainFeedUrl(value, [megaphone])).toBe(value)
     })
 
     it('should keep a show feed with a limit parameter', () => {

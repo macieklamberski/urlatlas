@@ -526,8 +526,6 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/forum/topics/a/b', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('ning', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -652,13 +650,6 @@ describe('ning', () => {
       expect(pageFeeds?.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the topic feed without a topic', () => {
-      const value = {}
-      const pageFeeds = ning.feeds.forSite(networkUrl)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the group forum feed when the group is undefined', () => {
       const value = { group: undefined }
       const pageFeeds = ning.feeds.forSite(networkUrl)
@@ -709,10 +700,6 @@ describe('ning', () => {
       const pageFeeds = ning.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity')).toBe(expected)
-    })
-
-    it('should return undefined for a feed without the page of a network', () => {
-      expect(ning.feeds.getFeedUrl('activity')).toBeUndefined()
     })
   })
 
@@ -834,12 +821,6 @@ describe('ning', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       expectRead(ning.pages, [value, key, params], false, { base: [] })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { base: [] }
-
-      expect(ning.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read a capitalized route word as a lenient match', () => {

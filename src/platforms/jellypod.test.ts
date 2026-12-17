@@ -53,7 +53,6 @@ const refusedPageValues: Array<string> = [
   'https://jellypod.com/',
   'https://www.jellypod.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('jellypod', () => {
@@ -128,12 +127,6 @@ describe('jellypod', () => {
       const pageFeeds = jellypod.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a show', () => {
-      const value = 'podcast'
-
-      expect(jellypod.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

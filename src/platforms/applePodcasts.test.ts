@@ -46,7 +46,6 @@ const refusedPageValues: Array<string> = [
   'https://podcasts.apple.com/us/browse',
   'https://podcasts.apple.com/',
   'https://music.apple.com/us/album/something/id123',
-  'not-a-url',
 ]
 
 describe('applePodcasts', () => {

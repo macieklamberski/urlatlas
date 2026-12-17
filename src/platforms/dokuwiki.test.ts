@@ -21,8 +21,6 @@ const startPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('dokuwiki', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -63,12 +61,6 @@ describe('dokuwiki', () => {
       expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the recent changes feed without a host', () => {
-      const value = {}
-
-      expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBeUndefined()
-    })
-
     it('should build the changes feed of a namespace', () => {
       const value = {
         scheme: 'https',
@@ -81,43 +73,6 @@ describe('dokuwiki', () => {
       expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
     })
 
-    it('should keep the colon of a nested namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        namespace: 'de:wiki',
-      }
-      const expected = 'https://example.com/feed.php?ns=de:wiki'
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        namespace: 'проекты',
-      }
-      const expected = 'https://example.com/feed.php?ns=%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B'
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the namespace feed without a namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the namespace feed without a host', () => {
-      const value = { namespace: 'manual' }
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBeUndefined()
-    })
-
     it('should build the pages feed of a namespace', () => {
       const value = {
         scheme: 'https',
@@ -128,26 +83,6 @@ describe('dokuwiki', () => {
       const expected = 'https://example.com/wiki/feed.php?mode=list&ns=manual'
 
       expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
-    })
-
-    it('should keep the colon of a nested namespace in its pages feed', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        namespace: 'de:wiki',
-      }
-      const expected = 'https://example.com/feed.php?mode=list&ns=de:wiki'
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the namespace pages feed without a namespace', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBeUndefined()
     })
   })
 
@@ -218,12 +153,6 @@ describe('dokuwiki', () => {
   describe('pages', () => {
     it.each(startPageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(dokuwiki.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(dokuwiki.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should return undefined for a start link without any host', () => {

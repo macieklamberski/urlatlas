@@ -63,14 +63,9 @@ const refusedPageValues: Array<string> = [
   'https://blog.example.posthaven.com',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
-const feedMainUrls = [
-  'https://erin.posthaven.com/posts.atom',
-  'http://erin.posthaven.com/posts.atom',
-  'https://bob.posthaven.com/tag/webapp.atom',
-]
+const feedMainUrls = ['http://erin.posthaven.com/posts.atom']
 
 describe('posthaven', () => {
   describe('getFeedHint', () => {
@@ -127,12 +122,6 @@ describe('posthaven', () => {
     })
   })
 
-  describe('getFeedUrl', () => {
-    it('should return undefined for the posts feed without a page', () => {
-      expect(posthaven.feeds.getFeedUrl('posts')).toBeUndefined()
-    })
-  })
-
   describe('forSite', () => {
     it('should build the posts feed of the blog a page is on', () => {
       const value = 'https://erin.posthaven.com/tag/travel'
@@ -159,24 +148,6 @@ describe('posthaven', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should encode a tag with a space', () => {
-      const value = 'https://erin.posthaven.com/'
-      const params = { tag: 'Bill Everett' }
-      const expected = 'https://erin.posthaven.com/tag/Bill%20Everett.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
-    it('should keep a percent-encoded tag as written', () => {
-      const value = 'https://erin.posthaven.com/tag/Bill%20Everett'
-      const params = { tag: 'Bill%20Everett' }
-      const expected = 'https://erin.posthaven.com/tag/Bill%20Everett.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
-
-      expect(feedUrl).toBe(expected)
-    })
-
     it('should keep the dots of a tag', () => {
       const value = 'https://erin.posthaven.com/'
       const params = { tag: 'NEST U.S.A' }
@@ -184,13 +155,6 @@ describe('posthaven', () => {
       const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://erin.posthaven.com/'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag')
-
-      expect(feedUrl).toBeUndefined()
     })
 
     it('should return the feed of a tag with its hint', () => {

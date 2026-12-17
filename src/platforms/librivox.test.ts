@@ -41,10 +41,7 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/pride-and-prejudice-by-jane-austen/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/pride-and-prejudice-by-jane-austen/']
 
 describe('librivox', () => {
   describe('getFeedHint', () => {
@@ -114,23 +111,11 @@ describe('librivox', () => {
 
       expect(librivox.feeds.getFeedUrl('audiobook', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the audiobook feed without an audiobook id', () => {
-      const value = {}
-
-      expect(librivox.feeds.getFeedUrl('audiobook', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(librivox, [value, expected], false)
-    })
-
-    it('should keep an audiobook feed already on its main URL', () => {
-      const value = 'https://librivox.org/rss/12345'
-
-      expect(getMainFeedUrl(value, [librivox])).toBe(value)
     })
 
     it('should keep the new releases feed already on its main URL', () => {

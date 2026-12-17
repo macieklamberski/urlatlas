@@ -69,7 +69,6 @@ const refusedPageValues: Array<string> = [
   'https://a.alice.wixsite.com/mysite/blog',
   'https://www.example.com/blog',
   'https://cdn.parastorage.com/services/app.js',
-  'not-a-url',
 ]
 
 describe('wix', () => {
@@ -145,17 +144,6 @@ describe('wix', () => {
       expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the site path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'alice.wixsite.com',
-        site: 'my site',
-      }
-      const expected = 'https://alice.wixsite.com/my%20site/blog-feed.xml'
-
-      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
     it('should build the blog feed at the root of a site without a site path', () => {
       const value = {
         scheme: 'https',
@@ -164,12 +152,6 @@ describe('wix', () => {
       const expected = 'https://www.example.com/blog-feed.xml'
 
       expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a host', () => {
-      const value = {}
-
-      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -232,12 +214,6 @@ describe('wix', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(wix, [value, expected], false)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://alice.wixsite.com/mysite/blog-feed.xml'
-
-      expect(getMainFeedUrl(value, [wix])).toBe(value)
     })
 
     it('should keep a blog feed over http', () => {

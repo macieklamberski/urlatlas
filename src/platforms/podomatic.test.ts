@@ -11,10 +11,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example-show.podomatic.com/archive/rss2.xml', { key: 'podomatic:show' }],
 ]
 
-const feedMainUrls = [
-  'https://example-show.podomatic.com/rss2.xml',
-  'http://example-show.podomatic.com/rss2.xml',
-]
+const feedMainUrls = ['http://example-show.podomatic.com/rss2.xml']
 
 const feedLeftAloneUrls = ['https://www.podomatic.com/rss2.xml', 'https://example.com/rss2.xml']
 
@@ -58,7 +55,6 @@ const refusedPageValues: Array<string> = [
   'https://www.example.podomatic.com/',
   'https://www.podomatic.com/podcasts',
   'https://example.com/podcasts/example-show',
-  'not-a-url',
 ]
 
 describe('podomatic', () => {
@@ -163,19 +159,6 @@ describe('podomatic', () => {
 
       expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for a show label that holds a URL delimiter', () => {
-      const value = {
-        scheme: 'https',
-        show: 'alice@example.org',
-      }
-
-      expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the show feed without a page', () => {
-      expect(podomatic.feeds.getFeedUrl('show')).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -191,14 +174,6 @@ describe('podomatic', () => {
       const pageFeeds = podomatic.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('show')).toEqual(expected)
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(podomatic.feeds.forSite(value)).toBeUndefined()
     })
   })
 

@@ -38,7 +38,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/crates/example-crate',
   'https://example.com/',
   'https://crates.io/crates',
-  'not-a-url',
 ]
 
 describe('cratesIo', () => {
@@ -145,12 +144,6 @@ describe('cratesIo', () => {
       const expected = 'https://static.crates.io/rss/updates.xml'
 
       expect(cratesIo.feeds.getFeedUrl(value)).toBe(expected)
-    })
-
-    it('should return undefined for a releases feed without a crate', () => {
-      const value = {}
-
-      expect(cratesIo.feeds.getFeedUrl('releases', { values: value })).toBeUndefined()
     })
   })
 

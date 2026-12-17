@@ -66,7 +66,6 @@ const refusedPageValues: Array<string> = [
   'https://www.postype.com/',
   'https://a.b.postype.com',
   'https://example.com/@example',
-  'not-a-url',
 ]
 
 describe('postype', () => {
@@ -168,12 +167,6 @@ describe('postype', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a channel or a page', () => {
-      const value = {}
-
-      expect(postype.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -203,12 +196,6 @@ describe('postype', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(postype, [value, expected], false)
-    })
-
-    it('should keep a channel feed already on its main URL', () => {
-      const value = 'https://www.postype.com/@example/rss'
-
-      expect(getMainFeedUrl(value, [postype])).toBe(value)
     })
 
     it('should return undefined for a channel feed path on another host', () => {

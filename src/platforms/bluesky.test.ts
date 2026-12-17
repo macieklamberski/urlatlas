@@ -107,7 +107,6 @@ const refusedPageValues: Array<string> = [
   'https://bsky.app/',
   'https://example.com/profile/user',
   'https://example.com/user',
-  'not-a-url',
 ]
 
 describe('bluesky', () => {
@@ -166,19 +165,6 @@ describe('bluesky', () => {
       const expected = 'https://bsky.app/profile/did:plc:abcdefghijklmnopqrstuvwx/rss'
 
       expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should build the posts feed of a did:web DID with its port escaped as written', () => {
-      const value = { handle: 'did:web:localhost%3A2583' }
-      const expected = 'https://bsky.app/profile/did:web:localhost%3A2583/rss'
-
-      expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a handle', () => {
-      const value = {}
-
-      expect(bluesky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

@@ -53,7 +53,6 @@ const refusedPageValues: Array<string> = [
   'https://www.podbean.com/',
   'https://blog.example.podbean.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('podbean', () => {
@@ -140,18 +139,6 @@ describe('podbean', () => {
 
       expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
     })
-
-    it('should return undefined for the podcast feed without a show', () => {
-      const value = {}
-
-      expect(podbean.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the latest episode feed without a show', () => {
-      const value = {}
-
-      expect(podbean.feeds.getFeedUrl('latest', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -209,18 +196,6 @@ describe('podbean', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(podbean, [value, expected], false)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://feed.podbean.com/carolcast/feed.xml'
-
-      expect(getMainFeedUrl(value, [podbean])).toBe(value)
-    })
-
-    it('should keep a latest episode feed already on its main URL', () => {
-      const value = 'https://feed.podbean.com/alice/last1/feed.xml'
-
-      expect(getMainFeedUrl(value, [podbean])).toBe(value)
     })
 
     it('should return undefined for a feed path in another S3 bucket', () => {

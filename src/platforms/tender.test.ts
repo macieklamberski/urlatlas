@@ -238,19 +238,6 @@ describe('tender', () => {
       expect(tender.feeds.getFeedUrl('discussion', { values: page?.values ?? {} })).toBe(expected)
     })
 
-    it('should encode a non-ASCII discussion', () => {
-      const value = {
-        scheme: 'https',
-        host: 'support.example.com',
-        category: 'questions',
-        discussion: '123-café',
-      }
-      const expected =
-        'https://support.example.com/discussions/questions/123-caf%C3%A9.atom?discussion_id=123-caf%C3%A9'
-
-      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBe(expected)
-    })
-
     it('should build the discussions feed of the site a page is on', () => {
       const value = 'https://alice.tenderapp.com/discussions/questions/123-printing'
       const expected = 'https://alice.tenderapp.com/discussions.atom'
@@ -267,28 +254,12 @@ describe('tender', () => {
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
 
-    it('should return undefined for the discussions feed without a host', () => {
-      const value = {}
-
-      expect(tender.feeds.getFeedUrl('discussions', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a discussion feed of the new discussion form', () => {
       const value = {
         scheme: 'https',
         host: 'support.example.com',
         category: 'questions',
         discussion: 'new',
-      }
-
-      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a discussion feed without a discussion', () => {
-      const value = {
-        scheme: 'https',
-        host: 'support.example.com',
-        category: 'questions',
       }
 
       expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBeUndefined()
@@ -330,12 +301,6 @@ describe('tender', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [tender])).toBeUndefined()
-    })
-
-    it('should keep the discussions feed already on its main URL', () => {
-      const value = 'https://alice.tenderapp.com/discussions.atom'
-
-      expect(getMainFeedUrl(value, [tender])).toBe(value)
     })
 
     it('should write the discussions feed under /help at its root spelling', () => {

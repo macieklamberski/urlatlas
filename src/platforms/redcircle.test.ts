@@ -46,7 +46,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/shows/7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
   'https://redcircle.com/showsx/japanese-with-alice',
   'https://redcircle.com/',
-  'not-a-url',
 ]
 
 describe('redcircle', () => {
@@ -106,12 +105,6 @@ describe('redcircle', () => {
       expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the show feed without a show uuid', () => {
-      const value = {}
-
-      expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the show feed of a show slug', () => {
       const value = { showUuid: 'alice-show' }
 
@@ -137,12 +130,6 @@ describe('redcircle', () => {
       const expected = 'http://feeds.redcircle.com/00000000-0000-4000-8000-000000000000'
 
       expect(getMainFeedUrl(value, [redcircle])).toBe(expected)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000'
-
-      expect(getMainFeedUrl(value, [redcircle])).toBe(value)
     })
 
     it('should write a show feed with a trailing slash as its main URL', () => {

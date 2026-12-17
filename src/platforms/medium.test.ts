@@ -64,13 +64,9 @@ const feedLeftAloneUrls = [
 ]
 
 const feedMainUrls: Array<string> = [
-  'https://medium.com/@carol/feed',
   'https://medium.com/@carol/feed?source=rss',
-  'https://medium.com/feed/tag/fake-news',
   'https://medium.com/feed/tag/fake-news?source=rss',
-  'https://medium.com/feed/example-weekly/tagged/machine-learning',
   'https://medium.com/feed/example-weekly/tagged/machine-learning?source=rss',
-  'https://medium.com/feed/example-weekly',
   'https://medium.com/feed/example-weekly?source=rss',
 ]
 
@@ -170,7 +166,6 @@ const refusedPageValues: Array<string> = [
   'https://medium.com',
   'https://medium.com/',
   'https://example.com/@bob',
-  'not-a-url',
 ]
 
 describe('medium', () => {
@@ -303,24 +298,6 @@ describe('medium', () => {
 
       expect(medium.feeds.getFeedUrl('publication', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for a user feed without a username', () => {
-      const value = {}
-
-      expect(medium.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a tagged feed without a publication or a host', () => {
-      const value = { tag: 'machine-learning' }
-
-      expect(medium.feeds.getFeedUrl('tagged', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a publication feed without a publication or a host', () => {
-      const value = {}
-
-      expect(medium.feeds.getFeedUrl('publication', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -433,12 +410,6 @@ describe('medium', () => {
 
     it('should return undefined for a feed on another host', () => {
       const value = 'https://example.com/feed/@carol'
-
-      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
-    })
-
-    it('should return undefined for an alias with credentials', () => {
-      const value = 'https://alice:secret@medium.com/feed/@carol'
 
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })

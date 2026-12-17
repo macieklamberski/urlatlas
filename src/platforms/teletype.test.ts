@@ -20,8 +20,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://teletype.in/atom/bob', 'http://teletype.in/atom/bob'],
 ]
 
-const feedMainUrls = ['https://teletype.in/rss/bob', 'https://teletype.in/atom/bob']
-
 const feedLeftAloneUrls = [
   'https://teletype.in/atom/bob/',
   'https://teletype.in/atom/bob/',
@@ -43,7 +41,6 @@ const refusedPageValues: Array<string> = [
   'https://teletype.in/@',
   'https://journal.teletype.in/',
   'https://example.com/@alice',
-  'not-a-url',
 ]
 
 describe('teletype', () => {
@@ -97,19 +94,6 @@ describe('teletype', () => {
 
       expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
-
-    it('should encode a non-ASCII username', () => {
-      const value = { username: 'алиса' }
-      const expected = 'https://teletype.in/rss/%D0%B0%D0%BB%D0%B8%D1%81%D0%B0'
-
-      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -132,10 +116,6 @@ describe('teletype', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(teletype, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(teletype, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

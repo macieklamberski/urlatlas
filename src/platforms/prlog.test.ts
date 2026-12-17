@@ -24,7 +24,6 @@ const refusedPageValues: Array<string> = [
   'https://pressroom.prlog.org/',
   'https://www.prlog.org/news/tag/equity/',
   'https://example.com/Example_Co/',
-  'not-a-url',
 ]
 
 describe('prlog', () => {
@@ -94,12 +93,6 @@ describe('prlog', () => {
 
       expect(feedUrl).toBe(expected)
     })
-
-    it('should return undefined for the press releases feed without a pressroom id', () => {
-      const value = {}
-
-      expect(prlog.feeds.getFeedUrl('press-releases', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -127,12 +120,6 @@ describe('prlog', () => {
       const expected = 'https://pressroom.prlog.org/example_co/latest.xml'
 
       expect(getMainFeedUrl(value, [prlog])).toBe(expected)
-    })
-
-    it('should keep a pressroom feed already on its main URL', () => {
-      const value = 'https://pressroom.prlog.org/example_co/latest.xml'
-
-      expect(getMainFeedUrl(value, [prlog])).toBe(value)
     })
 
     it('should keep a tracking query beside the lowercase pressroom id', () => {

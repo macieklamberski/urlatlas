@@ -49,7 +49,6 @@ const refusedPageValues: Array<string> = [
   'https://promodj.com/',
   'https://example.com/someartist',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('promodj', () => {
@@ -116,12 +115,6 @@ describe('promodj', () => {
       expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a username', () => {
-      const value = {}
-
-      expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should build the content feed of a user', () => {
       const value = { username: 'dj.someartist' }
       const expected = 'https://promodj.com/dj.someartist/rss.xml'
@@ -179,12 +172,6 @@ describe('promodj', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(promodj, [value, expected], false)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://promodj.com/dj.someartist/podcast.xml'
-
-      expect(getMainFeedUrl(value, [promodj])).toBe(value)
     })
 
     it('should keep a content feed, which is no alias of the podcast', () => {

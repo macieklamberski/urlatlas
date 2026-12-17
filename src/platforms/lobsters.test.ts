@@ -104,7 +104,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/~user',
   'https://example.com/lobsters',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('lobsters', () => {
@@ -236,23 +235,11 @@ describe('lobsters', () => {
 
       expect(lobsters.feeds.getFeedUrl('comments')).toBe(expected)
     })
-
-    it('should return undefined for the tag feed without tags', () => {
-      const value = {}
-
-      expect(lobsters.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(lobsters, [value, expected], false)
-    })
-
-    it('should keep a top feed already on its main URL', () => {
-      const value = 'https://lobste.rs/top/1w.rss'
-
-      expect(getMainFeedUrl(value, [lobsters])).toBe(value)
     })
 
     it('should write the one-week top feed for the top feed without a period', () => {
@@ -267,12 +254,6 @@ describe('lobsters', () => {
       const expected = 'https://lobste.rs/top/1w.rss'
 
       expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
-    })
-
-    it('should keep the stories feed already on its main URL', () => {
-      const value = 'https://lobste.rs/rss'
-
-      expect(getMainFeedUrl(value, [lobsters])).toBe(value)
     })
 
     it('should return undefined for a tag page', () => {

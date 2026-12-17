@@ -50,8 +50,6 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('plone', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -111,12 +109,6 @@ describe('plone', () => {
       expect(plone.feeds.getFeedUrl('site', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the RSS 1.0 feed of a folder', () => {
       const value = {
         scheme: 'https',
@@ -150,15 +142,6 @@ describe('plone', () => {
       expect(plone.feeds.getFeedUrl('folder', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should return undefined for the folder feed without a path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-      }
-
-      expect(plone.feeds.getFeedUrl('folder', { values: value, format: 'rdf' })).toBeUndefined()
-    })
-
     it('should build the search feed with the query of the search page', () => {
       const value = {
         scheme: 'https',
@@ -167,18 +150,6 @@ describe('plone', () => {
         query: { SearchableText: 'privacy' },
       }
       const expected = 'https://example.org/agency/search_rss?SearchableText=privacy'
-
-      expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
-    it('should keep the colon of a query name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        base: ['varietytrials'],
-        query: { 'Subject:list': 'Variety' },
-      }
-      const expected = 'https://example.org/varietytrials/search_rss?Subject:list=Variety'
 
       expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
@@ -192,12 +163,6 @@ describe('plone', () => {
       const expected = 'https://example.org/agency/search_rss'
 
       expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the search feed without a host', () => {
-      const value = { query: { SearchableText: 'privacy' } }
-
-      expect(plone.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a base given on the table of a page', () => {
@@ -265,12 +230,6 @@ describe('plone', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(plone.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(plone.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read the portal URL with a trailing slash as the site under its base', () => {

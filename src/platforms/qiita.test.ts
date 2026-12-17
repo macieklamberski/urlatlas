@@ -62,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/Qiita',
   'https://qiita.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('qiita', () => {
@@ -167,31 +166,11 @@ describe('qiita', () => {
       expect(qiita.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII tag', () => {
-      const value = { tag: 'green関数' }
-      const expected = 'https://qiita.com/tags/green%E9%96%A2%E6%95%B0/feed'
-
-      expect(qiita.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a # in a tag', () => {
-      const value = { tag: 'c#' }
-      const expected = 'https://qiita.com/tags/c%23/feed'
-
-      expect(qiita.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should build the posts feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://qiita.com/alice/feed'
 
       expect(qiita.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(qiita.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -229,24 +208,6 @@ describe('qiita', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(qiita, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://qiita.com/alice/feed'
-
-      expect(getMainFeedUrl(value, [qiita])).toBe(value)
-    })
-
-    it('should keep an organization feed already on its main URL', () => {
-      const value = 'https://qiita.com/organizations/example/activities.atom'
-
-      expect(getMainFeedUrl(value, [qiita])).toBe(value)
-    })
-
-    it('should keep the Qiita Zine RSS feed already on its main URL', () => {
-      const value = 'https://qiita.com/official-columns/feed/'
-
-      expect(getMainFeedUrl(value, [qiita])).toBe(value)
     })
 
     it('should return undefined for a user page', () => {

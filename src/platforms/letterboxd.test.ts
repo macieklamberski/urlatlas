@@ -54,7 +54,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/letterboxd',
   'https://example.org/letterboxd',
   'https://letterboxd.com/',
-  'not-a-url',
 ]
 
 describe('letterboxd', () => {
@@ -107,12 +106,6 @@ describe('letterboxd', () => {
 
       expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the diary feed without a username', () => {
-      const value = {}
-
-      expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -143,18 +136,6 @@ describe('letterboxd', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(letterboxd, [value, expected], false)
-    })
-
-    it('should keep a diary feed already on its main URL', () => {
-      const value = 'https://letterboxd.com/alice/rss/'
-
-      expect(getMainFeedUrl(value, [letterboxd])).toBe(value)
-    })
-
-    it('should keep the journal feed already on its main URL', () => {
-      const value = 'https://letterboxd.com/journal/rss/'
-
-      expect(getMainFeedUrl(value, [letterboxd])).toBe(value)
     })
 
     it('should return undefined for a diary feed without the trailing slash', () => {

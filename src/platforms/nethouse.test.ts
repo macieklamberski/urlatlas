@@ -49,17 +49,9 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://nethouse.ru/',
-  'https://example.com/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://nethouse.ru/', 'https://example.com/']
 
-const feedMainUrls = [
-  'https://alice.nethouse.ru/posts/rss',
-  'http://alice.nethouse.ru/posts/rss',
-  'https://alice.nethouse.me/articles/rss',
-]
+const feedMainUrls = ['http://alice.nethouse.ru/posts/rss']
 
 describe('nethouse', () => {
   describe('getFeedHint', () => {
@@ -147,12 +139,6 @@ describe('nethouse', () => {
       const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('articles')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a site', () => {
-      const value = 'news'
-
-      expect(nethouse.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

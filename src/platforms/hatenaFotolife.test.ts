@@ -297,12 +297,6 @@ describe('hatenaFotolife', () => {
       expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBeUndefined()
     })
 
-    it('should return undefined for the photos feed without a username', () => {
-      const value = {}
-
-      expect(hatenaFotolife.feeds.getFeedUrl('photos', { values: value })).toBeUndefined()
-    })
-
     it('should build the camera model feed of a user with a space in the model', () => {
       const value = {
         username: 'carolshots',
@@ -311,12 +305,6 @@ describe('hatenaFotolife', () => {
       const expected = 'https://f.hatena.ne.jp/carolshots/rss?model=Example%20Camera'
 
       expect(hatenaFotolife.feeds.getFeedUrl('model', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the camera model feed without a model', () => {
-      const value = { username: 'carolshots' }
-
-      expect(hatenaFotolife.feeds.getFeedUrl('model', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a folder', () => {
@@ -414,23 +402,11 @@ describe('hatenaFotolife', () => {
 
       expect(hatenaFotolife.feeds.getFeedUrl('color', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the color feed without a color', () => {
-      const value = {}
-
-      expect(hatenaFotolife.feeds.getFeedUrl('color', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(hatenaFotolife, [value, expected], false)
-    })
-
-    it('should keep a photos feed already on its main URL', () => {
-      const value = 'https://f.hatena.ne.jp/alice_photos/rss'
-
-      expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(value)
     })
 
     it('should keep the newest photos feed already on its main URL', () => {

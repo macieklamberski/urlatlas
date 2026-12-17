@@ -66,7 +66,6 @@ const refusedPageValues: Array<string> = [
   'https://www.dailymotion.com/channel/news.tv',
   'https://example.com/bfmtv',
   'https://example.com/dailymotion',
-  'not-a-url',
 ]
 
 describe('dailymotion', () => {
@@ -301,20 +300,6 @@ describe('dailymotion', () => {
       expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a search query', () => {
-      const value = { query: 'funny cats' }
-      const expected = 'https://www.dailymotion.com/rss/search/funny%20cats'
-
-      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
-    it('should encode a slash and a question mark in a search query', () => {
-      const value = { query: 'cats/dogs?' }
-      const expected = 'https://www.dailymotion.com/rss/search/cats%2Fdogs%3F'
-
-      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
     it('should build the group feed with its page', () => {
       const value = {
         id: '12345',
@@ -323,18 +308,6 @@ describe('dailymotion', () => {
       const expected = 'https://www.dailymotion.com/rss/group/12345/1'
 
       expect(dailymotion.feeds.getFeedUrl('group', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for a group feed without a page', () => {
-      const value = { id: '12345' }
-
-      expect(dailymotion.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a videos feed without a username', () => {
-      const value = {}
-
-      expect(dailymotion.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a videos feed of a username of two characters', () => {

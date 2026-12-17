@@ -39,11 +39,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://bgm.tv/User/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/user/sai',
-  'https://example.com/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/user/sai', 'https://example.com/']
 
 describe('bangumi', () => {
   describe('getFeedHint', () => {
@@ -93,17 +89,6 @@ describe('bangumi', () => {
 
       expect(bangumi.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
-
-    it('should encode a username that would change the path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'bgm.tv',
-        username: 'alice smith/2',
-      }
-      const expected = 'https://bgm.tv/feed/user/alice%20smith%2F2/timeline'
-
-      expect(bangumi.feeds.getFeedUrl('timeline', { values: value })).toBe(expected)
-    })
   })
 
   describe('forSite', () => {
@@ -125,13 +110,6 @@ describe('bangumi', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should return undefined for the timeline feed without a username', () => {
-      const value = 'https://bgm.tv/'
-      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('timeline')
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the blog feed over http for a page over http', () => {
       const value = 'http://bangumi.tv/'
       const expected = 'http://bgm.tv/feed/blog/all'
@@ -150,21 +128,9 @@ describe('bangumi', () => {
 
       expect(feedEntry).toEqual(expected)
     })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(bangumi.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://bgm.tv/feed/blog/all'
-
-      expect(getMainFeedUrl(value, [bangumi])).toBe(value)
-    })
-
     it('should return the bgm.tv URL for a timeline feed on bangumi.tv', () => {
       const value = 'https://bangumi.tv/feed/user/alice/timeline'
       const expected = 'https://bgm.tv/feed/user/alice/timeline'

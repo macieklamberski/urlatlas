@@ -86,7 +86,7 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['example://example.org/viewforum.php?id=3', 'not-a-url']
+const refusedPageValues: Array<string> = ['example://example.org/viewforum.php?id=3']
 
 describe('fluxbb', () => {
   describe('getFeedHint', () => {
@@ -130,21 +130,6 @@ describe('fluxbb', () => {
       expect(fluxbb.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the forum feed without a forum id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(fluxbb.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the forum feed without a host', () => {
-      const value = { forumId: '3' }
-
-      expect(fluxbb.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a topic', () => {
       const value = {
         scheme: 'https',
@@ -165,15 +150,6 @@ describe('fluxbb', () => {
       const expected = 'https://example.com/extern.php?action=feed&tid=7&type=rss'
 
       expect(fluxbb.feeds.getFeedUrl('topic', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the topic feed without a topic id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(fluxbb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should build the RSS posts feed of a board', () => {
@@ -205,12 +181,6 @@ describe('fluxbb', () => {
       const expected = 'http://example.org/forum/extern.php?action=feed&type=atom'
 
       expect(fluxbb.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(fluxbb.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

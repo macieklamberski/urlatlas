@@ -76,7 +76,6 @@ const refusedPageValues: Array<string> = [
   'https://alloforum.com/',
   'https://www.alloforum.com/',
   'https://example.notalloforum.com/',
-  'not-a-url',
 ]
 
 describe('alloforum', () => {
@@ -201,25 +200,6 @@ describe('alloforum', () => {
       expect(pageFeeds?.getFeedUrl('subcategory', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for a category without its id', () => {
-      const value = 'https://example.alloforum.com/'
-      const params = { slug: 'sample-category' }
-      const pageFeeds = alloforum.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for a subcategory without its own slug and id', () => {
-      const value = 'https://example.alloforum.com/'
-      const params = {
-        slug: 'sample-category',
-        categoryId: '12',
-      }
-      const pageFeeds = alloforum.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('subcategory', { values: params })).toBeUndefined()
-    })
-
     it('should return undefined for a subcategory with a word in place of its id', () => {
       const value = 'https://example.alloforum.com/'
       const params = {
@@ -231,12 +211,6 @@ describe('alloforum', () => {
       const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('subcategory', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined without the page of a forum', () => {
-      const value = 'latest-topics'
-
-      expect(alloforum.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

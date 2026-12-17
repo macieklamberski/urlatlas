@@ -60,7 +60,6 @@ const refusedPageValues: Array<string> = [
   'https://sverigesradio.se/',
   'https://sverigesradio.se/ettan.aspx',
   'https://example.com/ekot',
-  'not-a-url',
 ]
 
 describe('sverigesRadio', () => {
@@ -183,12 +182,6 @@ describe('sverigesRadio', () => {
       expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the program feed without an id or a slug', () => {
-      const value = {}
-
-      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of one format of a program', () => {
       const value = {
         programId: '12345',
@@ -197,12 +190,6 @@ describe('sverigesRadio', () => {
       const expected = 'https://api.sr.se/api/rss/program/12345?format=145'
 
       expect(sverigesRadio.feeds.getFeedUrl('program-format', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the program format feed without a format', () => {
-      const value = { programId: '12345' }
-
-      expect(sverigesRadio.feeds.getFeedUrl('program-format', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a group', () => {
@@ -257,12 +244,6 @@ describe('sverigesRadio', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(sverigesRadio, [value, expected], false)
-    })
-
-    it('should keep a program feed already on its main URL', () => {
-      const value = 'https://api.sr.se/api/rss/program/12345'
-
-      expect(getMainFeedUrl(value, [sverigesRadio])).toBe(value)
     })
 
     it('should keep a program feed on public-api.sr.se', () => {

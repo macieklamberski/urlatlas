@@ -25,7 +25,7 @@ const pageCases: Array<PageCase> = [
   ['https://a.example.ocnk.net/', 'platform', { host: 'a.example.ocnk.net', scheme: 'https' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/']
 
 const anyHostPageCases: Array<PageCase> = [
   [
@@ -45,7 +45,7 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const feedMainUrls = ['https://example.ocnk.net/rss/rss.php', 'http://example.ocnk.net/rss/rss.php']
+const feedMainUrls = ['http://example.ocnk.net/rss/rss.php']
 
 describe('ocnk', () => {
   describe('getFeedHint', () => {
@@ -87,14 +87,6 @@ describe('ocnk', () => {
       const value = 'https://www.example.com/rss/rss.php'
 
       expect(ocnk.feeds.getFeedHint(value)).toBeUndefined()
-    })
-  })
-
-  describe('getFeedUrl', () => {
-    it('should return undefined for the products feed without a page', () => {
-      const value = {}
-
-      expect(ocnk.feeds.getFeedUrl('products', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 

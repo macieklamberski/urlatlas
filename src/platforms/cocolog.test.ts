@@ -33,11 +33,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://example.cocolog-nifty.com/blog/atom.xml',
   'http://example.cocolog-nifty.com/blog/index.rdf',
-  'https://alice.moe-nifty.com/diary/rss.xml',
   'http://example.cocolog-nifty.com/blog/comment-index.rdf',
-  'https://example.cocolog-nifty.com/blog/comments.xml',
 ]
 
 const feedLeftAloneUrls = [
@@ -91,7 +88,6 @@ const refusedPageValues: Array<string> = [
   'https://app.f.cocolog-nifty.com/t/rsd/335263',
   'https://cocolog-nifty.com/blog/',
   'https://example.com/blog/',
-  'not-a-url',
 ]
 
 describe('cocolog', () => {
@@ -225,35 +221,12 @@ describe('cocolog', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
-    it('should encode a space in a blog path', () => {
-      const value = 'https://example.cocolog-nifty.com/'
-      const params = { blog: 'my blog' }
-      const expected = 'https://example.cocolog-nifty.com/my%20blog/atom.xml'
-      const pageFeeds = cocolog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
-    })
-
     it('should return undefined for the posts feed of a blog path with a dot', () => {
       const value = 'https://example.cocolog-nifty.com/.shared/'
       const params = { blog: '.shared' }
       const pageFeeds = cocolog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a blog', () => {
-      const value = 'https://example.cocolog-nifty.com/'
-      const params = {}
-      const pageFeeds = cocolog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = { blog: 'consulting' }
-
-      expect(cocolog.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 

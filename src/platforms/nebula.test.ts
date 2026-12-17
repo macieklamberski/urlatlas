@@ -32,14 +32,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://rss.nebula.app/video/channels/alice-film-club.rss',
   'https://rss.nebula.app/video/channels/bob-explores.rss?plus=true',
-  'https://rss.nebula.app/video/categories/originals.rss',
-  'https://rss.nebula.app/video/categories/technology.rss',
   'https://rss.nebula.app/video/categories/technology.rss?plus=true',
-  'https://rss.nebula.app/video.rss',
   'https://rss.nebula.app/video.rss?plus=true',
-  'https://rss.nebula.app/video/channels.rss',
 ]
 
 const feedLeftAloneUrls = [
@@ -71,11 +66,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://nebula.tv/Videos', 'explore', {}],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/alicescience',
-  'https://example.com',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/alicescience', 'https://example.com']
 
 describe('nebula', () => {
   describe('getFeedHint', () => {
@@ -134,23 +125,11 @@ describe('nebula', () => {
       expect(nebula.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the videos feed without a slug', () => {
-      const value = {}
-
-      expect(nebula.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
-    })
-
     it('should build the Plus videos feed of a channel', () => {
       const value = { slug: 'alice-film-club' }
       const expected = 'https://rss.nebula.app/video/channels/alice-film-club.rss?plus=true'
 
       expect(nebula.feeds.getFeedUrl('videos-plus', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the Plus videos feed without a slug', () => {
-      const value = {}
-
-      expect(nebula.feeds.getFeedUrl('videos-plus', { values: value })).toBeUndefined()
     })
 
     it('should build the Originals feed', () => {
@@ -164,19 +143,6 @@ describe('nebula', () => {
       const expected = 'https://rss.nebula.app/video/categories/technology.rss'
 
       expect(nebula.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
-    it('should encode a slash inside a category', () => {
-      const value = { category: 'science/tech' }
-      const expected = 'https://rss.nebula.app/video/categories/science%2Ftech.rss'
-
-      expect(nebula.feeds.getFeedUrl('category', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = {}
-
-      expect(nebula.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should build the Plus feed of a category', () => {

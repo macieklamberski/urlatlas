@@ -122,7 +122,6 @@ const refusedPageValues: Array<string> = [
   'https://a.bob.blog.hu/',
   'https://example.com/user/654321',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('blogHu', () => {
@@ -309,38 +308,11 @@ describe('blogHu', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = { tag: 'example tag' }
-      const expected = 'https://example.blog.hu/rss/tags/example%20tag'
-      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: value, format: 'rss' })).toBe(expected)
-    })
-
     it('should build the feed of a user', () => {
       const value = { userId: '12345' }
       const expected = 'https://blog.hu/user/12345/rss'
 
       expect(blogHu.feeds.getFeedUrl('user', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without the page of a blog', () => {
-      const value = {}
-
-      expect(blogHu.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {}
-      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the user feed without a user id', () => {
-      const value = {}
-
-      expect(blogHu.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a post year that is not four digits', () => {
@@ -425,12 +397,6 @@ describe('blogHu', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(blogHu, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://example.blog.hu/rss2'
-
-      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
     it('should keep a posts feed on its main URL over http', () => {

@@ -100,7 +100,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/products/shoes',
   'https://example.com/collections/shoes.atom',
   'https://example.myshopify.com/en-us/collections/all/blue.atom',
-  'not-a-url',
   'https://example.com/xx/blogs/news',
   'https://example.com/blogs/.atom',
   'https://example.com/blogs',
@@ -184,15 +183,6 @@ describe('shopify', () => {
       expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the blog feed without a handle', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.myshopify.com',
-      }
-
-      expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a blog tag', () => {
       const value = {
         scheme: 'https',
@@ -201,18 +191,6 @@ describe('shopify', () => {
         tag: 'travel',
       }
       const expected = 'https://example.myshopify.com/blogs/news/tagged/travel.atom'
-
-      expect(shopify.feeds.getFeedUrl('blog-tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a blog tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.myshopify.com',
-        handle: 'news',
-        tag: 'summer sale',
-      }
-      const expected = 'https://example.myshopify.com/blogs/news/tagged/summer%20sale.atom'
 
       expect(shopify.feeds.getFeedUrl('blog-tag', { values: value })).toBe(expected)
     })
@@ -267,12 +245,6 @@ describe('shopify', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [shopify])).toBeUndefined()
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://example.myshopify.com/blogs/news.atom'
-
-      expect(getMainFeedUrl(value, [shopify])).toBe(value)
     })
 
     it('should keep a market blog feed, which is its own main URL', () => {

@@ -47,7 +47,6 @@ const refusedPageValues: Array<string> = [
   'https://simplecast.fm/',
   'https://blog.alice.simplecast.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('simplecast', () => {

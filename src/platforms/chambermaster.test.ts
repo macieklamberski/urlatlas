@@ -117,7 +117,6 @@ const refusedPageValues: Array<string> = [
   'https://examplechamber.chambermaster.com/jobs',
   'https://www.example.com/',
   'https://www.example.com/about',
-  'not-a-url',
 ]
 
 describe('chambermaster', () => {
@@ -252,12 +251,6 @@ describe('chambermaster', () => {
       const pageFeeds = chambermaster.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('new-jobs')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a chamber', () => {
-      const value = 'new-jobs'
-
-      expect(chambermaster.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

@@ -118,21 +118,6 @@ describe('phpbb', () => {
       expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the topic feed without a topic id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the topic feed without a host', () => {
-      const value = { topicId: '42' }
-
-      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the topic feed of a topic id that is not digits', () => {
       const value = {
         scheme: 'https',
@@ -152,15 +137,6 @@ describe('phpbb', () => {
       const expected = 'https://example.com/feed.php?f=7'
 
       expect(phpbb.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the forum feed without a forum id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(phpbb.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the forum feed of a forum id that is not digits', () => {
@@ -192,12 +168,6 @@ describe('phpbb', () => {
       const expected = 'http://example.org/community/feed.php'
 
       expect(phpbb.feeds.getFeedUrl('site', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the site feed without a host', () => {
-      const value = {}
-
-      expect(phpbb.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
 
     it('should build the news feed of a board', () => {

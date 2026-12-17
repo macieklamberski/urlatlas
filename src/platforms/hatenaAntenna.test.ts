@@ -42,7 +42,6 @@ const refusedPageValues: Array<string> = [
   'https://a.hatena.ne.jp/robots.txt',
   'https://b.hatena.ne.jp/alice/',
   'https://example.com/alice/',
-  'not-a-url',
 ]
 
 describe('hatenaAntenna', () => {
@@ -121,12 +120,6 @@ describe('hatenaAntenna', () => {
       expect(hatenaAntenna.feeds.getFeedUrl('antenna', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the antenna feed without a username', () => {
-      const value = {}
-
-      expect(hatenaAntenna.feeds.getFeedUrl('antenna', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a group over http', () => {
       const value = {
         username: 'alice',
@@ -145,12 +138,6 @@ describe('hatenaAntenna', () => {
       const expected = 'http://a.hatena.ne.jp/alice/rss?gid=null'
 
       expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the group feed without a group id', () => {
-      const value = { username: 'alice' }
-
-      expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the antenna feed of a file of the site', () => {

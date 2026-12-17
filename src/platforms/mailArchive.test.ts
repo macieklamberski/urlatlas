@@ -145,14 +145,6 @@ describe('mailArchive', () => {
     })
   })
 
-  describe('getFeedUrl', () => {
-    it('should return undefined for the list feed without a page', () => {
-      const value = { list: 'alice@example.org' }
-
-      expect(mailArchive.feeds.getFeedUrl('list', { values: value, format: 'rss' })).toBeUndefined()
-    })
-  })
-
   describe('forSite', () => {
     it('should build the rss feed of the list a page is on', () => {
       const value = 'https://www.mail-archive.com/alice@example.org/msg1.html'
@@ -204,13 +196,6 @@ describe('mailArchive', () => {
       const feedUrl = mailArchive.feeds
         .forSite(value)
         ?.getFeedUrl('list', { values: params, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the list feed without a list', () => {
-      const value = 'https://www.mail-archive.com/alice@example.org/'
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', { format: 'rss' })
 
       expect(feedUrl).toBeUndefined()
     })

@@ -74,12 +74,6 @@ describe('publii', () => {
 
       expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'json' })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-
-      expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {

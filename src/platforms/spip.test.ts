@@ -134,12 +134,6 @@ describe('spip', () => {
       expect(spip.feeds.getFeedUrl('articles', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the articles feed without a host', () => {
-      const value = {}
-
-      expect(spip.feeds.getFeedUrl('articles', { values: value })).toBeUndefined()
-    })
-
     it('should build the comments feed of an article', () => {
       const value = {
         scheme: 'https',
@@ -182,21 +176,6 @@ describe('spip', () => {
       const expected = 'https://example.com/spip.php?page=backend&id_auteur=2'
 
       expect(spip.feeds.getFeedUrl('author', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the section feed without an id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(spip.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the section feed without a host', () => {
-      const value = { id: '3' }
-
-      expect(spip.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
   })
 

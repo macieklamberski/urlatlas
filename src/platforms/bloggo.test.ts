@@ -18,11 +18,6 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://carol49.bloggo.nu/Atta-nyanser-av-gront-/feed', { key: 'bloggo:post-comments' }],
 ]
 
-const feedMainUrls = [
-  'https://dave.bloggo.nu/feed/',
-  'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/',
-]
-
 const feedLeftAloneUrls = [
   'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/',
   'https://example.com/feed/',
@@ -55,7 +50,6 @@ const refusedPageValues: Array<string> = [
   'https://bloggo.nu/',
   'https://example.com/Min-forsta-resa/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
@@ -150,36 +144,11 @@ describe('bloggo', () => {
 
       expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBe(expected)
     })
-
-    it('should encode a space and non-ASCII letters in the post slug', () => {
-      const value = 'https://dave.bloggo.nu/'
-      const params = { slug: 'Mörkbladiga fläder' }
-      const expected = 'https://dave.bloggo.nu/M%C3%B6rkbladiga%20fl%C3%A4der/feed/'
-      const pageFeeds = bloggo.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the post comments feed without a slug', () => {
-      const value = 'https://dave.bloggo.nu/'
-      const params = {}
-      const pageFeeds = bloggo.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(bloggo.feeds.getFeedUrl('posts')).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(bloggo, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(bloggo, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

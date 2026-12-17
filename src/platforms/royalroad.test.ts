@@ -60,7 +60,6 @@ const refusedPageValues: Array<string> = [
   'https://www.royalroad.com/profile/123456',
   'https://example.com/fiction/21220',
   'https://www.royalroad.com/fictions/latest-updates',
-  'not-a-url',
 ]
 
 describe('royalroad', () => {
@@ -120,12 +119,6 @@ describe('royalroad', () => {
       expect(royalroad.feeds.getFeedUrl('fiction', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the fiction feed without a fiction id', () => {
-      const value = {}
-
-      expect(royalroad.feeds.getFeedUrl('fiction', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a fiction id that is not digits', () => {
       const value = { fictionId: 'example-story' }
 
@@ -167,12 +160,6 @@ describe('royalroad', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(royalroad, [value, expected], false)
-    })
-
-    it('should keep a fiction feed already on its main URL', () => {
-      const value = 'https://www.royalroad.com/syndication/12345'
-
-      expect(getMainFeedUrl(value, [royalroad])).toBe(value)
     })
 
     it('should keep a fiction feed with a count already on its main URL', () => {

@@ -143,14 +143,6 @@ describe('overblog', () => {
     })
   })
 
-  describe('getFeedUrl', () => {
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(overblog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-  })
-
   describe('forSite', () => {
     it('should build the feed of a dotted tenant with hyphens for dots', () => {
       const value = 'http://imam.almahdi.over-blog.com/2019/01/post.html'

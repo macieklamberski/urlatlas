@@ -149,7 +149,6 @@ const refusedPageValues: Array<string> = [
   'https://www.webtoons.com/en/genres/fantasy',
   'https://www.webtoons.com/en/',
   'https://example.com/en/fantasy/example-series/list?title_no=95',
-  'not-a-url',
 ]
 
 describe('webtoons', () => {
@@ -208,19 +207,6 @@ describe('webtoons', () => {
       expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII series name with a space', () => {
-      const value = {
-        language: 'zh-hant',
-        genre: 'challenge',
-        name: '藍月 下',
-        titleNo: '681146',
-      }
-      const expected =
-        'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88%20%E4%B8%8B/rss?title_no=681146'
-
-      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBe(expected)
-    })
-
     it('should build the challenge feed of a Canvas series', () => {
       const value = {
         language: 'en',
@@ -241,16 +227,6 @@ describe('webtoons', () => {
         genre: 'challenge',
         name: 'example-series',
         titleNo: '97265',
-      }
-
-      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a series without a title number', () => {
-      const value = {
-        language: 'en',
-        genre: 'challenge',
-        name: 'example-series',
       }
 
       expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()

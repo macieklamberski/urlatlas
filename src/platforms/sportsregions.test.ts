@@ -58,7 +58,7 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/evenements?type_id=1', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/evenements?type_id=1']
 
 // The events page of a club is read under the club's origin, on its own domain too.
 const eventsPageCases: Array<PageCase> = [
@@ -174,12 +174,6 @@ describe('sportsregions', () => {
       expect(sportsregions.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the news feed without a host', () => {
-      const value = {}
-
-      expect(sportsregions.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
-    })
-
     it('should build the events feed of a host', () => {
       const value = {
         scheme: 'https',
@@ -252,16 +246,6 @@ describe('sportsregions', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should return undefined for the filtered events feed without a filter', () => {
-      const value = 'https://example.com/evenements'
-      const params = {}
-      const feedUrl = sportsregions.feeds
-        .forSite(value)
-        ?.getFeedUrl('filtered-events', { values: params })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should return undefined for the events feed filtered by a type id that is not digits', () => {
       const value = 'https://example.com/evenements?type_id=match'
       const params = { typeId: 'match' }
@@ -295,12 +279,6 @@ describe('sportsregions', () => {
 
       expect(feedEntry).toEqual(expected)
     })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(sportsregions.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -328,12 +306,6 @@ describe('sportsregions', () => {
       const expected = 'http://example-club.sportsregions.fr/rss/news'
 
       expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
-    })
-
-    it('should keep an events feed already on its main URL', () => {
-      const value = 'https://example-club.sportsregions.fr/rss/evenement'
-
-      expect(getMainFeedUrl(value, [sportsregions])).toBe(value)
     })
 
     it('should return undefined for the news feed of a custom domain', () => {

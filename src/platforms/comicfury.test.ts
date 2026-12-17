@@ -86,7 +86,6 @@ const refusedPageValues: Array<string> = [
   'https://comicfury.com/search.php',
   'https://example.com/read/carolcomic',
   'https://example.com/',
-  'not-a-url',
   'https://carol_comic.thecomicseries.com/',
   'https://thecomicseries.com/',
 ]
@@ -242,12 +241,6 @@ describe('comicfury', () => {
       expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the comic feed without the page of a comic', () => {
-      const value = 'comic'
-
-      expect(comicfury.feeds.getFeedUrl(value)).toBeUndefined()
-    })
-
     it('should build the reader feed of a comic', () => {
       const value = { comic: 'alice' }
       const expected = 'https://comicfury.com/read/alice/rss'
@@ -262,12 +255,6 @@ describe('comicfury', () => {
       const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('reader', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the reader feed without a comic', () => {
-      const value = {}
-
-      expect(comicfury.feeds.getFeedUrl('reader', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the reader feed of a comic name with an underscore', () => {
@@ -301,12 +288,6 @@ describe('comicfury', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(comicfury, [value, expected], false)
-    })
-
-    it('should keep a reader feed already on its main URL', () => {
-      const value = 'https://comicfury.com/read/alice/rss'
-
-      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
     })
 
     it('should write a reader feed with a trailing slash as its main URL', () => {

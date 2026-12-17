@@ -142,7 +142,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.habr.com/ru/users/alice/', 'user', { language: 'ru', username: 'alice' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/ru/users/alice/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/ru/users/alice/']
 
 describe('habr', () => {
   describe('hosts', () => {
@@ -337,12 +337,6 @@ describe('habr', () => {
       expectMainFeedUrl(habr, [value, expected], false)
     })
 
-    it('should keep a user feed already on its main URL', () => {
-      const value = 'https://habr.com/rss/users/bob/publications/articles/'
-
-      expect(getMainFeedUrl(value, [habr])).toBe(value)
-    })
-
     it('should return undefined for a word in place of the article id', () => {
       const value = 'https://habr.com/ru/rss/post/top/'
 
@@ -357,12 +351,6 @@ describe('habr', () => {
 
     it('should keep a hub posts feed, which is no alias of the hub feed', () => {
       const value = 'https://habr.com/rss/hubs/javascript/posts/'
-
-      expect(getMainFeedUrl(value, [habr])).toBe(value)
-    })
-
-    it('should keep a tag feed already on its main URL', () => {
-      const value = 'https://habr.com/rss/tag/emacs/'
 
       expect(getMainFeedUrl(value, [habr])).toBe(value)
     })

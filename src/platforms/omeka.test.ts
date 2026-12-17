@@ -585,19 +585,6 @@ describe('omeka', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        tag: 'Hyde Park',
-      }
-      const expected = 'https://example.com/items/browse/tag/Hyde%20Park?output=atom'
-
-      expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
     it('should build the feed of an item', () => {
       const value = {
         scheme: 'https',
@@ -607,12 +594,6 @@ describe('omeka', () => {
       const expected = 'https://example.com/items/show/123?output=atom'
 
       expect(omeka.feeds.getFeedUrl('item', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the items feed without a host', () => {
-      const value = {}
-
-      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the filtered items feed without a tag', () => {

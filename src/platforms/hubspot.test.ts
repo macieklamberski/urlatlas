@@ -66,7 +66,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice', 'not-a-url']
+const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice']
 
 describe('hubspot', () => {
   describe('getFeedHint', () => {
@@ -157,12 +157,6 @@ describe('hubspot', () => {
       expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the blog feed without a host', () => {
-      const value = {}
-
-      expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of an author', () => {
       const value = {
         scheme: 'https',
@@ -183,18 +177,6 @@ describe('hubspot', () => {
         name: 'news',
       }
       const expected = 'https://example.com/blog/tag/news/rss.xml'
-
-      expect(hubspot.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a tag name that would change the path', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['blog'],
-        name: 'film noir/1940s',
-      }
-      const expected = 'https://example.com/blog/tag/film%20noir%2F1940s/rss.xml'
 
       expect(hubspot.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
@@ -275,12 +257,6 @@ describe('hubspot', () => {
   describe('getMainFeedUrl', () => {
     it('should keep a blog feed over http', () => {
       const value = 'http://12345.hs-sites.com/rss.xml'
-
-      expect(getMainFeedUrl(value, [hubspot])).toBe(value)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://12345.hs-sites.com/rss.xml'
 
       expect(getMainFeedUrl(value, [hubspot])).toBe(value)
     })

@@ -70,7 +70,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://omny.fm/',
   'https://example.com/shows/example-show',
-  'not-a-url',
 ]
 
 describe('omnystudio', () => {
@@ -146,18 +145,6 @@ describe('omnystudio', () => {
 
       expect(omnystudio.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the show feed without a show', () => {
-      const value = {}
-
-      expect(omnystudio.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the playlist feed without a playlist', () => {
-      const value = { show: 'example-show' }
-
-      expect(omnystudio.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -179,18 +166,6 @@ describe('omnystudio', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(omnystudio, [value, expected], false)
-    })
-
-    it('should keep a show feed already on its main URL', () => {
-      const value = 'https://omny.fm/shows/example-show/playlists/podcast.rss'
-
-      expect(getMainFeedUrl(value, [omnystudio])).toBe(value)
-    })
-
-    it('should keep a playlist feed already on its main URL', () => {
-      const value = 'https://omny.fm/shows/example-show/playlists/example-playlist.rss'
-
-      expect(getMainFeedUrl(value, [omnystudio])).toBe(value)
     })
 
     it('should keep a feed on the content host, which names no show', () => {

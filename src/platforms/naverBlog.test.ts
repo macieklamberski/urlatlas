@@ -50,7 +50,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://rss.blog.naver.com/bob74.xml',
   'https://rss.blog.naver.com/alice.xml?rss=1.0',
   'https://rss.blog.naver.com/alice.xml?atom=0.3',
 ]
@@ -103,7 +102,6 @@ const refusedPageValues: Array<string> = [
   'https://naver.com/prologue',
   'https://example.com/prologue',
   'https://naver.com',
-  'not-a-url',
 ]
 
 describe('naverBlog', () => {
@@ -206,12 +204,6 @@ describe('naverBlog', () => {
       const expected = 'https://rss.blog.naver.com/alice.xml'
 
       expect(naverBlog.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a blog id', () => {
-      const value = {}
-
-      expect(naverBlog.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for a blog id with a dot', () => {

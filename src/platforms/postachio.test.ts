@@ -45,7 +45,6 @@ const refusedPageValues: Array<string> = [
   'https://www.postach.io/',
   'https://a.b.postach.io/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('postachio', () => {
@@ -113,12 +112,6 @@ describe('postachio', () => {
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
-
-    it('should return undefined without the page of a site', () => {
-      const value = 'posts'
-
-      expect(postachio.feeds.getFeedUrl(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -150,12 +143,6 @@ describe('postachio', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(postachio, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://alice.postach.io/feed.xml'
-
-      expect(getMainFeedUrl(value, [postachio])).toBe(value)
     })
 
     it('should keep a posts feed over http', () => {

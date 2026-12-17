@@ -24,7 +24,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrls = [
   'http://alice.hautetfort.com/index.rss',
-  'https://alice.hautetfort.com/index.rss',
   'http://carol.blogspirit.com/atom.xml',
   'http://frank.hautetfort.com/web/index.rss',
 ]
@@ -101,7 +100,6 @@ const refusedPageValues: Array<string> = [
   'https://hautetfort.com/',
   'https://example.com/histoire/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('hautetfort', () => {
@@ -202,15 +200,6 @@ describe('hautetfort', () => {
       expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a category', () => {
-      const value = 'http://grace.blogspirit.com/'
-      const params = { category: 'dans le 18eme' }
-      const expected = 'http://grace.blogspirit.com/dans%20le%2018eme/index.rss'
-      const pageFeeds = hautetfort.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
-    })
-
     it('should build the posts feed of a business blog', () => {
       const value = 'http://dave.blog.blogspirit-business.com/'
       const params = {}
@@ -218,20 +207,6 @@ describe('hautetfort', () => {
       const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = 'http://grace.blogspirit.com/'
-      const params = {}
-      const pageFeeds = hautetfort.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(hautetfort.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

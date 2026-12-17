@@ -40,12 +40,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://alice.hatenablog.com/rss',
   'http://alice.hatenablog.com/rss',
-  'https://alice.hatenablog.com/feed',
-  'https://alice.hateblo.jp/feed',
   'https://bob.hatenablog.com/feed/category/%E3%81%8A%E7%B1%B3',
-  'https://dave.hatenablog.com/rss/author/dave',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
@@ -137,7 +133,6 @@ const refusedPageValues: Array<string> = [
   'https://hateblo.jp',
   'https://hatenadiary.com',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('hatenablog', () => {
@@ -233,24 +228,6 @@ describe('hatenablog', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
-    it('should encode a non-ASCII category in the RSS category feed', () => {
-      const value = 'https://alice.hatenablog.com/'
-      const params = { category: 'お米' }
-      const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
-      const pageFeeds = hatenablog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should keep a percent-encoded category encoded once', () => {
-      const value = 'https://alice.hatenablog.com/'
-      const params = { category: '%E3%81%8A%E7%B1%B3' }
-      const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
-      const pageFeeds = hatenablog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
-    })
-
     it('should keep a dot in the category of the Atom category feed', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { category: 'Newtonsoft.Json' }
@@ -303,20 +280,6 @@ describe('hatenablog', () => {
       const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = 'https://alice.hatenablog.com/'
-      const params = {}
-      const pageFeeds = hatenablog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(hatenablog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

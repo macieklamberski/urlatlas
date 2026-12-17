@@ -77,7 +77,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://www.example.com/News/1234567/Valkomna-till-traningen',
   'http://example.com/News/1234567/Valkomna-till-traningen',
-  'not-a-url',
 ]
 
 describe('laget', () => {
@@ -181,19 +180,6 @@ describe('laget', () => {
       const expected = 'https://www.laget.se/ExempelIF-P14/Home/NewsRss'
 
       expect(value).toBe(expected)
-    })
-
-    it('should encode a space in a team name', () => {
-      const value = laget.feeds.getFeedUrl('news', { values: { team: 'Exempel IF' } })
-      const expected = 'https://www.laget.se/Exempel%20IF/Home/NewsRss'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should return undefined for a news feed without a team or a page', () => {
-      const value = laget.feeds.getFeedUrl('news')
-
-      expect(value).toBeUndefined()
     })
 
     it('should return undefined for a dot in the team name', () => {

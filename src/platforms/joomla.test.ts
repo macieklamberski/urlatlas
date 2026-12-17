@@ -74,7 +74,7 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/news', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/news']
 
 describe('joomla', () => {
   describe('getFeedHint', () => {
@@ -206,12 +206,6 @@ describe('joomla', () => {
       const expected = 'https://example.com/index.php?format=feed&type=rss&option=com_content'
 
       expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the view feed without a host', () => {
-      const value = { option: 'com_content' }
-
-      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

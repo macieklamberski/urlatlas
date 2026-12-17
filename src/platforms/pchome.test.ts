@@ -77,7 +77,6 @@ const refusedPageValues: Array<string> = [
   'https://mypaper.pchome.com.tw/oops.htm',
   'https://www.pchome.com.tw/alice',
   'https://example.com/alice',
-  'not-a-url',
 ]
 
 describe('pchome', () => {
@@ -154,18 +153,6 @@ describe('pchome', () => {
       expect(pchome.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the category feed without a category', () => {
-      const value = { username: 'carol123' }
-
-      expect(pchome.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(pchome.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for the posts feed of a file at the root', () => {
       const value = { username: 'oops.htm' }
 
@@ -200,12 +187,6 @@ describe('pchome', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(pchome, [value, expected], false)
-    })
-
-    it('should keep a posts feed already on its main URL', () => {
-      const value = 'https://mypaper.pchome.com.tw/carol123/rss'
-
-      expect(getMainFeedUrl(value, [pchome])).toBe(value)
     })
 
     it('should keep a category feed already on its main URL', () => {

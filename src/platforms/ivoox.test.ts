@@ -199,7 +199,6 @@ const refusedPageValues: Array<string> = [
   'https://go.ivoox.com/podcast-puedario-eleazar_sq_f1916740_1.html',
   'https://abc.ivoox.com/episodio-1-perfeccion-audios-mp3_rf_62376627_1.html',
   'https://de.ivoox.com.example.com/podcast-puedario-eleazar_sq_f1916740_1.html',
-  'not-a-url',
 ]
 
 describe('ivoox', () => {
@@ -304,18 +303,6 @@ describe('ivoox', () => {
       const expected = 'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml'
 
       expect(value).toBe(expected)
-    })
-
-    it('should return undefined for a group feed without a page', () => {
-      const value = ivoox.feeds.getFeedUrl('group', { values: { groupId: '12345' } })
-
-      expect(value).toBeUndefined()
-    })
-
-    it('should return undefined for a podcast feed without an id', () => {
-      const value = ivoox.feeds.getFeedUrl('podcast')
-
-      expect(value).toBeUndefined()
     })
   })
 

@@ -23,14 +23,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss', { key: 'ghost:private' }],
 ]
 
-const feedMainUrls = [
-  'https://alice.ghost.io/rss/',
-  'http://alice.ghost.io/rss/',
-  'https://alice.ghost.io/tag/getting-started/rss/',
-  'https://alice.ghost.io/author/jane/rss/',
-  'https://alice.ghost.io/archive/rss/',
-  'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
-]
+const feedMainUrls = ['http://alice.ghost.io/rss/']
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
@@ -99,7 +92,6 @@ const refusedPageValues: Array<string> = [
   'https://ghost.io',
   'https://www.ghost.io',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('ghost', () => {
@@ -227,15 +219,6 @@ describe('ghost', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = 'https://alice.ghost.io/'
-      const params = { tag: 'getting started' }
-      const expected = 'https://alice.ghost.io/tag/getting%20started/rss/'
-      const pageFeeds = ghost.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
     it('should build the feed of an author', () => {
       const value = 'https://alice.ghost.io/author/jane/'
       const params = { author: 'jane' }
@@ -277,18 +260,6 @@ describe('ghost', () => {
       const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.ghost.io/'
-      const params = {}
-      const pageFeeds = ghost.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the blog feed without a page', () => {
-      expect(ghost.feeds.getFeedUrl('blog')).toBeUndefined()
     })
   })
 

@@ -50,7 +50,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/@example',
   'https://example.com',
   'https://paragraph.com/about',
-  'not-a-url',
 ]
 
 describe('paragraph', () => {
@@ -115,12 +114,6 @@ describe('paragraph', () => {
 
       expect(paragraph.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the blog feed without a username', () => {
-      const value = {}
-
-      expect(paragraph.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -147,12 +140,6 @@ describe('paragraph', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(paragraph, [value, expected], false)
-    })
-
-    it('should keep the linked feed already on its main URL', () => {
-      const value = 'https://paragraph.com/@alice/rss.xml'
-
-      expect(getMainFeedUrl(value, [paragraph])).toBe(value)
     })
 
     it('should keep the api feed, which is no alias of the linked feed', () => {

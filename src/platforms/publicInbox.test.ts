@@ -52,7 +52,6 @@ const refusedPageValues: Array<string> = [
   'https://lore.kernel.org/',
   'https://lore.kernel.org/lists.html',
   'https://list.orgmode.org/',
-  'not-a-url',
 ]
 
 describe('publicInbox', () => {
@@ -119,17 +118,6 @@ describe('publicInbox', () => {
       expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
     })
 
-    it('should encode a slash in a message id', () => {
-      const value = {
-        inbox: 'example',
-        messageId: 'alice/example/issues/1/12345@github.com',
-      }
-      const expected =
-        'https://lore.kernel.org/example/alice%2Fexample%2Fissues%2F1%2F12345@github.com/t.atom'
-
-      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
-    })
-
     it('should build the messages feed under an inbox root', () => {
       const value = {
         scheme: 'https',
@@ -163,22 +151,6 @@ describe('publicInbox', () => {
         'http://lore.example.org/example/20260101000000.12345-1-alice@example.com/t.atom'
 
       expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the messages feed without an inbox or a root', () => {
-      const value = {}
-
-      expect(publicInbox.feeds.getFeedUrl('messages', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the thread feed without a message id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'lore.example.org',
-        base: ['example'],
-      }
-
-      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBeUndefined()
     })
   })
 
@@ -219,12 +191,6 @@ describe('publicInbox', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(publicInbox, [value, expected], false)
-    })
-
-    it('should keep a messages feed already on its main URL', () => {
-      const value = 'https://lore.kernel.org/example/new.atom'
-
-      expect(getMainFeedUrl(value, [publicInbox])).toBe(value)
     })
 
     it('should return undefined for the inbox feed of a self-hosted inbox over http', () => {

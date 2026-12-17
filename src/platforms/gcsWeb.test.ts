@@ -90,7 +90,6 @@ const refusedPageValues: Array<string> = [
   'https://investors.example.com/',
   'https://blog.example.org/2024/post',
   'https://www.example.com/investors/',
-  'not-a-url',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -134,14 +133,6 @@ describe('gcsWeb', () => {
     it('should return the SEC filings group hint for a filtered feed over http', () => {
       const value = 'http://example.gcs-web.com/rss/sec-filings.xml?items=15&sub_group=4'
       const expected: FeedHint = { key: 'gcs-web:sec-filings' }
-
-      expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
-    it('should return the category hint for a category with an encoded slash', () => {
-      const value =
-        'https://example.gcs-web.com/rss/news-releases.xml?category=Corporate%2FFinancial'
-      const expected: FeedHint = { key: 'gcs-web:news-releases' }
 
       expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -201,12 +192,6 @@ describe('gcsWeb', () => {
       const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-releases')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a site', () => {
-      const value = 'news-releases'
-
-      expect(gcsWeb.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

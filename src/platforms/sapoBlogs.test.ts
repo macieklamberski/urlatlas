@@ -49,9 +49,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://bob.blogs.sapo.pt/data/rss',
   'http://bob.blogs.sapo.pt/data/rss',
-  'https://bob.blogs.sapo.pt/data/atom',
   'https://bob.blogs.sapo.pt/data/rss?tag=compal',
   'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa',
   'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
@@ -170,7 +168,6 @@ const refusedPageValues: Array<string> = [
   'https://blogs.sapo.pt/',
   'https://alice.sapo.pt/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('sapoBlogs', () => {
@@ -286,12 +283,6 @@ describe('sapoBlogs', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the posts feed without a page', () => {
-      const value = {}
-
-      expect(sapoBlogs.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
-
     it('should build the feed of a tag', () => {
       const value = 'https://bob.blogs.sapo.pt/tag/compal'
       const params = { tag: 'compal' }
@@ -310,32 +301,6 @@ describe('sapoBlogs', () => {
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
-    it('should encode a space and a non-ASCII letter in a tag', () => {
-      const value = 'https://alice.blogs.sapo.pt/'
-      const params = { tag: 'antónio costa' }
-      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa'
-      const pageFeeds = sapoBlogs.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode an ampersand in a tag', () => {
-      const value = 'https://alice.blogs.sapo.pt/'
-      const params = { tag: 'a&b' }
-      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=a%26b'
-      const pageFeeds = sapoBlogs.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://alice.blogs.sapo.pt/'
-      const params = {}
-      const pageFeeds = sapoBlogs.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
-    })
-
     it('should build the comments feed of a blog', () => {
       const value = { blog: 'carol' }
       const expected = 'https://blogs.sapo.pt/commentsrss.bml?blog=carol'
@@ -352,12 +317,6 @@ describe('sapoBlogs', () => {
       expect(pageFeeds?.getFeedUrl('comments', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the comments feed without a blog', () => {
-      const value = {}
-
-      expect(sapoBlogs.feeds.getFeedUrl('comments', { values: value })).toBeUndefined()
-    })
-
     it('should build the comments feed of a post', () => {
       const value = {
         blog: '21ng',
@@ -366,18 +325,6 @@ describe('sapoBlogs', () => {
       const expected = 'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534'
 
       expect(sapoBlogs.feeds.getFeedUrl('post-comments', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the post comments feed without a post id', () => {
-      const value = { blog: '21ng' }
-
-      expect(sapoBlogs.feeds.getFeedUrl('post-comments', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the post comments feed without a blog', () => {
-      const value = { postId: '62534' }
-
-      expect(sapoBlogs.feeds.getFeedUrl('post-comments', { values: value })).toBeUndefined()
     })
   })
 

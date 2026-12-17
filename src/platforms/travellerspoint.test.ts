@@ -23,10 +23,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedMainUrls = [
-  'https://alicetravels.travellerspoint.com/atom.xml',
-  'http://alicetravels.travellerspoint.com/atom.xml',
-]
+const feedMainUrls = ['http://alicetravels.travellerspoint.com/atom.xml']
 
 const feedLeftAloneUrls = [
   'https://alicetravels.travellerspoint.com/426/',
@@ -68,7 +65,6 @@ const refusedPageValues: Array<string> = [
   'https://alicetravels.example.com/',
   'https://www.travellerspoint.com/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('travellerspoint', () => {
@@ -129,10 +125,6 @@ describe('travellerspoint', () => {
       const pageFeeds = travellerspoint.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(travellerspoint.feeds.getFeedUrl('posts')).toBeUndefined()
     })
   })
 

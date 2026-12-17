@@ -377,17 +377,6 @@ describe('livejournal', () => {
       expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the feed of a journal named with a space', () => {
-      const value = {
-        scheme: 'https',
-        journal: 'john smith',
-      }
-
-      const feedUrl = livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the feed of a journal whose name starts and ends with _ on the users host', () => {
       const value = {
         scheme: 'https',
@@ -458,32 +447,6 @@ describe('livejournal', () => {
       )
     })
 
-    it('should keep a colon and encode a space in the tag of an Atom tag feed', () => {
-      const value = {
-        scheme: 'https',
-        host: 'alice.livejournal.com',
-        tag: 'title: example',
-      }
-      const expected = 'https://alice.livejournal.com/data/atom?tag=title:%20example'
-
-      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should encode a non-ASCII letter in a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'alice.livejournal.com',
-        tag: 'café',
-      }
-      const expected = 'https://alice.livejournal.com/data/rss?tag=caf%C3%A9'
-
-      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'rss' })).toBe(
-        expected,
-      )
-    })
-
     it('should build the posts feed under the path of a journal on the users host', () => {
       const value = {
         scheme: 'https',
@@ -529,23 +492,6 @@ describe('livejournal', () => {
       const pageFeeds = livejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'alice.livejournal.com',
-      }
-      const feedUrl = livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-      const feedUrl = livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

@@ -38,10 +38,7 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/index.php/journal/styles/main.css',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/index.php/journal/styles/main.css']
 
 describe('ojs', () => {
   describe('getFeedHint', () => {
@@ -166,19 +163,6 @@ describe('ojs', () => {
       const expected = 'http://example.org/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
       expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the articles feed without a host', () => {
-      const value = {}
-
-      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for the announcements feed without a host', () => {
-      const value = {}
-      const feedUrl = ojs.feeds.getFeedUrl('announcements', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

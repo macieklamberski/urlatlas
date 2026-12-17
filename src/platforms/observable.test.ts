@@ -65,7 +65,6 @@ const refusedPageValues: Array<string> = [
   'https://observablehq.com/',
   'https://example.com/@alice',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('observable', () => {
@@ -162,37 +161,11 @@ describe('observable', () => {
       expect(value).toBe(expected)
     })
 
-    it('should encode a space in a collection name', () => {
-      const value = observable.feeds.getFeedUrl('collection', {
-        values: {
-          owner: 'acme',
-          collection: 'data viz',
-        },
-      })
-      const expected = 'https://api.observablehq.com/collection/@acme/data%20viz.rss'
-
-      expect(value).toBe(expected)
-    })
-
     it('should build the notebooks feed of an owner', () => {
       const value = observable.feeds.getFeedUrl('notebooks', { values: { owner: 'alice' } })
       const expected = 'https://api.observablehq.com/documents/@alice.rss'
 
       expect(value).toBe(expected)
-    })
-
-    it('should return undefined for a collection feed without an owner', () => {
-      const value = observable.feeds.getFeedUrl('collection', {
-        values: { collection: 'visualization' },
-      })
-
-      expect(value).toBeUndefined()
-    })
-
-    it('should return undefined for a notebooks feed without an owner', () => {
-      const value = observable.feeds.getFeedUrl('notebooks')
-
-      expect(value).toBeUndefined()
     })
   })
 

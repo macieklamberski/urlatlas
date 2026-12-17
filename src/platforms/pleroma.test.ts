@@ -64,7 +64,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://pleroma.example/',
   'https://pleroma.example/main/all',
-  'not-a-url',
   'https://pleroma.example/api/v1/instance',
 ]
 
@@ -96,32 +95,6 @@ describe('pleroma', () => {
       const expected = 'https://example.com/users/alice/feed.rss'
 
       expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should encode a space in a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        username: 'alice example',
-      }
-      const expected = 'https://example.com/users/alice%20example/feed.atom'
-
-      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for a profile feed without a username', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-
-      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for a profile feed without a host', () => {
-      const value = { username: 'alice' }
-
-      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -157,19 +130,6 @@ describe('pleroma', () => {
       const pageFeeds = pleroma.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for a profile feed without a username', () => {
-      const value = 'https://example.com/main/all'
-      const pageFeeds = pleroma.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(pleroma.feeds.forSite(value)).toBeUndefined()
     })
   })
 

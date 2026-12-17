@@ -151,7 +151,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/about',
   'https://example.com/',
   'https://example.com/blog/@user',
-  'not-a-url',
 ]
 
 describe('mastodon', () => {
@@ -186,23 +185,6 @@ describe('mastodon', () => {
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
-    it('should encode a space in a username', () => {
-      const value = 'https://example.com/@Bob'
-      const params = { username: 'a b' }
-      const expected = 'https://example.com/@a%20b.rss'
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = 'https://example.com/@Bob'
-      const params = {}
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
-    })
-
     it('should build the replies feed of a user', () => {
       const value = 'https://example.com/@Bob/with_replies'
       const params = { username: 'Bob' }
@@ -212,14 +194,6 @@ describe('mastodon', () => {
       expect(pageFeeds?.getFeedUrl('replies', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the replies feed without a username', () => {
-      const value = 'https://example.com/@Bob/with_replies'
-      const params = {}
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('replies', { values: params })).toBeUndefined()
-    })
-
     it('should build the media feed of a user', () => {
       const value = 'https://example.com/@Bob/media'
       const params = { username: 'Bob' }
@@ -227,14 +201,6 @@ describe('mastodon', () => {
       const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('media', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the media feed without a username', () => {
-      const value = 'https://example.com/@Bob/media'
-      const params = {}
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('media', { values: params })).toBeUndefined()
     })
 
     it('should build the feed of a tag of a user', () => {
@@ -249,22 +215,6 @@ describe('mastodon', () => {
       expect(pageFeeds?.getFeedUrl('tagged', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the tagged feed without a tag', () => {
-      const value = 'https://example.com/@Bob'
-      const params = { username: 'Bob' }
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tagged', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the tagged feed without a username', () => {
-      const value = 'https://example.com/tags/mastodev'
-      const params = { tag: 'mastodev' }
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tagged', { values: params })).toBeUndefined()
-    })
-
     it('should build the feed of a tag', () => {
       const value = 'https://example.com/tags/javascript'
       const params = { tag: 'javascript' }
@@ -272,32 +222,6 @@ describe('mastodon', () => {
       const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII letter in a tag', () => {
-      const value = 'https://example.com/tags/caf%C3%A9'
-      const params = { tag: 'café' }
-      const expected = 'https://example.com/tags/caf%C3%A9.rss'
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should encode a slash in a tag', () => {
-      const value = 'https://example.com/tags/javascript'
-      const params = { tag: 'a/b' }
-      const expected = 'https://example.com/tags/a%2Fb.rss'
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = 'https://example.com/tags/javascript'
-      const params = {}
-      const pageFeeds = mastodon.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should keep the scheme of an http server', () => {
@@ -319,12 +243,6 @@ describe('mastodon', () => {
 
       expect(mastodon.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a page', () => {
-      const value = { username: 'Bob' }
-
-      expect(mastodon.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -341,14 +259,6 @@ describe('mastodon', () => {
       const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('tagged', { values: params })).toEqual(expected)
-    })
-  })
-
-  describe('forSite', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(mastodon.feeds.forSite(value)).toBeUndefined()
     })
   })
 

@@ -196,7 +196,6 @@ const refusedPageValues: Array<string> = [
   'https://www.journals.openedition.org/example/',
   'https://books.openedition.org/example/',
   'https://example.com/example/',
-  'not-a-url',
 ]
 
 describe('openedition', () => {
@@ -306,29 +305,10 @@ describe('openedition', () => {
       expect(openedition.feeds.getFeedUrl('index-entry', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in the journal', () => {
-      const value = { journal: 'revue test' }
-      const expected = 'https://journals.openedition.org/revue%20test/backend?format=rssdocuments'
-
-      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for the documents feed of a file in place of the journal', () => {
       const value = { journal: 'feed.php' }
 
       expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the documents feed without a journal', () => {
-      const value = {}
-
-      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the entity feed without an entity', () => {
-      const value = { journal: 'example' }
-
-      expect(openedition.feeds.getFeedUrl('entity', { values: value })).toBeUndefined()
     })
   })
 

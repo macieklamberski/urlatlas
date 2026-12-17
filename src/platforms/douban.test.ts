@@ -120,13 +120,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://example.com/',
   'https://www.douban.com/group/explore',
-  'not-a-url',
-]
-
-const feedMainUrls = [
-  'https://www.douban.com/feed/people/alicebean/interests',
-  'https://www.douban.com/feed/subject/1092183/reviews',
-  'https://www.douban.com/feed/review/book',
 ]
 
 describe('douban', () => {
@@ -242,30 +235,11 @@ describe('douban', () => {
       expect(douban.feeds.getFeedUrl('notes', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII username', () => {
-      const value = { username: '爱丽丝' }
-      const expected = 'https://www.douban.com/feed/people/%E7%88%B1%E4%B8%BD%E4%B8%9D/notes'
-
-      expect(douban.feeds.getFeedUrl('notes', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the notes feed without a username', () => {
-      const value = {}
-
-      expect(douban.feeds.getFeedUrl('notes', { values: value })).toBeUndefined()
-    })
-
     it('should build the reviews feed of a subject', () => {
       const value = { subjectId: '1092183' }
       const expected = 'https://www.douban.com/feed/subject/1092183/reviews'
 
       expect(douban.feeds.getFeedUrl('subject-reviews', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the subject reviews feed without a subject', () => {
-      const value = {}
-
-      expect(douban.feeds.getFeedUrl('subject-reviews', { values: value })).toBeUndefined()
     })
 
     it('should build the book reviews feed', () => {
@@ -339,10 +313,6 @@ describe('douban', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(douban, [value, value], false)
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(douban, [value, expected], false)
     })

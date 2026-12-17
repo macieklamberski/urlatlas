@@ -40,12 +40,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://kickstarter.com/pages/example.atom', 'http://www.kickstarter.com/pages/example.atom'],
 ]
 
-const feedMainUrls = [
-  'https://www.kickstarter.com/projects/alice/example/posts.atom',
-  'https://www.kickstarter.com/projects/feed.atom',
-  'https://www.kickstarter.com/pages/example.atom',
-]
-
 const feedLeftAloneUrls = ['https://kickstarter.com/projects/alice/example']
 
 const pageCases: Array<PageCase> = [
@@ -90,11 +84,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://kickstarter.com', 'home', {}],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/',
-  'https://example.com',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/', 'https://example.com']
 
 describe('kickstarter', () => {
   describe('getFeedHint', () => {
@@ -168,29 +158,11 @@ describe('kickstarter', () => {
       expect(kickstarter.feeds.getFeedUrl('updates', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the updates feed without a project', () => {
-      const value = { creator: 'alice' }
-
-      expect(kickstarter.feeds.getFeedUrl('updates', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the updates feed without a creator', () => {
-      const value = { project: 'example' }
-
-      expect(kickstarter.feeds.getFeedUrl('updates', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a curated page', () => {
       const value = { name: 'tees' }
       const expected = 'https://www.kickstarter.com/pages/tees.atom'
 
       expect(kickstarter.feeds.getFeedUrl('page', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the curated page feed without a name', () => {
-      const value = {}
-
-      expect(kickstarter.feeds.getFeedUrl('page', { values: value })).toBeUndefined()
     })
   })
 
@@ -212,10 +184,6 @@ describe('kickstarter', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(kickstarter, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(kickstarter, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

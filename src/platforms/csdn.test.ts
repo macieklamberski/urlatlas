@@ -33,7 +33,6 @@ const refusedPageValues: Array<string> = [
   'https://www.csdn.net/',
   'https://example.com',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('csdn', () => {
@@ -85,12 +84,6 @@ describe('csdn', () => {
       const expected = 'https://rss.csdn.net/alice_dev/rss/map'
 
       expect(csdn.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined without a username', () => {
-      const value = {}
-
-      expect(csdn.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

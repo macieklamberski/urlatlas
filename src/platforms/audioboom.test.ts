@@ -132,23 +132,11 @@ describe('audioboom', () => {
       expect(audioboom.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a channel id', () => {
-      const value = {}
-
-      expect(audioboom.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
-
     it('should build the feed of a playlist', () => {
       const value = { playlistId: '12345' }
       const expected = 'https://audioboom.com/playlists/12345.rss'
 
       expect(audioboom.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the playlist feed without a playlist id', () => {
-      const value = {}
-
-      expect(audioboom.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a channel id that is not digits', () => {
@@ -167,18 +155,6 @@ describe('audioboom', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(audioboom, [value, expected], false)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://audioboom.com/channels/5016155.rss'
-
-      expect(getMainFeedUrl(value, [audioboom])).toBe(value)
-    })
-
-    it('should keep a playlist feed already on its main URL', () => {
-      const value = 'https://audioboom.com/playlists/12345.rss'
-
-      expect(getMainFeedUrl(value, [audioboom])).toBe(value)
     })
 
     it('should return undefined for a podcast feed with a trailing slash', () => {

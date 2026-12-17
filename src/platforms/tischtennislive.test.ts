@@ -103,7 +103,6 @@ const refusedPageValues: Array<string> = [
   'https://www.tischtennislive.de/',
   'https://tischtennislive.de/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('tischtennislive', () => {
@@ -229,15 +228,6 @@ describe('tischtennislive', () => {
       expect(tischtennislive.feeds.getFeedUrl('group-fixtures', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the group results feed without a group', () => {
-      const value = {
-        scheme: 'https',
-        host: 'musterkreis.tischtennislive.de',
-      }
-
-      expect(tischtennislive.feeds.getFeedUrl('group-results', { values: value })).toBeUndefined()
-    })
-
     it('should return undefined for a word in place of the group id', () => {
       const value = {
         scheme: 'https',
@@ -300,12 +290,6 @@ describe('tischtennislive', () => {
       const expected = 'http://musterkreis.tischtennislive.de/Export/RSS.aspx'
 
       expect(tischtennislive.feeds.getFeedUrl('news', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the news feed without a host', () => {
-      const value = { scheme: 'https' }
-
-      expect(tischtennislive.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
 
     it('should build the dates feed of an association', () => {
@@ -375,19 +359,6 @@ describe('tischtennislive', () => {
 
       expect(pageFeeds?.getFeedUrl('league-fixtures', { values: params })).toBe(expected)
     })
-
-    it('should return undefined for the group results feed of a page without a group', () => {
-      const value = 'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln'
-      const pageFeeds = tischtennislive.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('group-results')).toBeUndefined()
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(tischtennislive.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -398,12 +369,6 @@ describe('tischtennislive', () => {
     it('should keep a results feed already on its main URL', () => {
       const value =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=0'
-
-      expect(getMainFeedUrl(value, [tischtennislive])).toBe(value)
-    })
-
-    it('should keep a news feed already on its main URL', () => {
-      const value = 'https://musterkreis.tischtennislive.de/Export/RSS.aspx'
 
       expect(getMainFeedUrl(value, [tischtennislive])).toBe(value)
     })

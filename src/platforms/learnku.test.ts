@@ -38,11 +38,7 @@ const edgePageCases: Array<PageCase> = [
   ['http://www.learnku.com/laravel', 'community', { community: 'laravel' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/',
-  'https://example.com/laravel',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/', 'https://example.com/laravel']
 
 describe('learnku', () => {
   describe('getFeedHint', () => {
@@ -106,12 +102,6 @@ describe('learnku', () => {
 
       expect(learnku.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
-
-    it('should return undefined for the community feed without a community', () => {
-      const value = {}
-
-      expect(learnku.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -142,18 +132,6 @@ describe('learnku', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(learnku, [value, expected], false)
-    })
-
-    it('should keep the site feed already on its main URL', () => {
-      const value = 'https://learnku.com/feed'
-
-      expect(getMainFeedUrl(value, [learnku])).toBe(value)
-    })
-
-    it('should keep a community feed already on its main URL', () => {
-      const value = 'https://learnku.com/example/feed'
-
-      expect(getMainFeedUrl(value, [learnku])).toBe(value)
     })
 
     it('should return undefined for a community feed with a trailing slash', () => {

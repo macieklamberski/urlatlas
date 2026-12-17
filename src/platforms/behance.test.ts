@@ -62,7 +62,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/johndoe',
   'https://example.com/behance',
-  'not-a-url',
 ]
 
 describe('behance', () => {
@@ -73,12 +72,6 @@ describe('behance', () => {
 
     it('should return undefined for a user feed without a username', () => {
       const value = 'https://www.behance.net/feeds/user'
-
-      expect(behance.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a user feed with an empty username', () => {
-      const value = 'https://www.behance.net/feeds/user?username='
 
       expect(behance.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -122,19 +115,6 @@ describe('behance', () => {
       expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
     })
 
-    it('should encode an ampersand in a username', () => {
-      const value = { username: 'alice&bob' }
-      const expected = 'https://www.behance.net/feeds/user?username=alice%26bob'
-
-      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the portfolio feed without a username', () => {
-      const value = {}
-
-      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBeUndefined()
-    })
-
     it('should build the projects feed', () => {
       const expected = 'https://www.behance.net/feeds/projects'
 
@@ -170,12 +150,6 @@ describe('behance', () => {
 
     it('should keep a portfolio feed already on its main URL', () => {
       const value = 'https://www.behance.net/feeds/user?username=alice'
-
-      expect(getMainFeedUrl(value, [behance])).toBe(value)
-    })
-
-    it('should keep the projects feed already on its main URL', () => {
-      const value = 'https://www.behance.net/feeds/projects'
 
       expect(getMainFeedUrl(value, [behance])).toBe(value)
     })

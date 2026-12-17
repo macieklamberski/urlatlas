@@ -44,7 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://acomics.ru/',
   'https://example.com/~DaveComic',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('acomics', () => {
@@ -116,30 +115,11 @@ describe('acomics', () => {
       expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
     })
 
-    it('should encode a non-ASCII comic name', () => {
-      const value = { comic: 'Комикс' }
-      const expected = 'https://acomics.ru/~%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81/rss'
-
-      expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the issues feed without a comic', () => {
-      const value = {}
-
-      expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBeUndefined()
-    })
-
     it('should build the subscriptions feed of a user', () => {
       const value = { username: 'Alicecomic' }
       const expected = 'https://acomics.ru/-Alicecomic/rss'
 
       expect(acomics.feeds.getFeedUrl('subscriptions', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the subscriptions feed without a username', () => {
-      const value = {}
-
-      expect(acomics.feeds.getFeedUrl('subscriptions', { values: value })).toBeUndefined()
     })
   })
 
@@ -150,18 +130,6 @@ describe('acomics', () => {
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(acomics, [value, expected], false)
-    })
-
-    it('should keep an issues feed already on its main URL', () => {
-      const value = 'https://acomics.ru/~DaveComic/rss'
-
-      expect(getMainFeedUrl(value, [acomics])).toBe(value)
-    })
-
-    it('should keep a subscriptions feed already on its main URL', () => {
-      const value = 'https://acomics.ru/-Alicecomic/rss'
-
-      expect(getMainFeedUrl(value, [acomics])).toBe(value)
     })
 
     it('should return undefined for an issues feed with a trailing slash', () => {

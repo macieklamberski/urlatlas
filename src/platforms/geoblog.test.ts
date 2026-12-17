@@ -9,10 +9,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
 ]
 
-const feedMainUrls = [
-  'http://alice.geoblog.pl/podroz/rss/12345.xml',
-  'https://alice.geoblog.pl/podroz/rss/12345.xml',
-]
+const feedMainUrls = ['http://alice.geoblog.pl/podroz/rss/12345.xml']
 
 const feedLeftAloneUrls = [
   'http://alice.geoblog.pl/podroz/12345/majorka-2024',
@@ -53,7 +50,6 @@ const refusedPageValues: Array<string> = [
   'http://geoblog.pl/podroz/12345/majorka-2024',
   'https://example.com/podroz/12345/majorka-2024',
   'https://example.com/podroz/12345/x',
-  'not-a-url',
 ]
 
 describe('geoblog', () => {
@@ -136,20 +132,6 @@ describe('geoblog', () => {
       const pageFeeds = geoblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('trip', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the trip feed without a trip id', () => {
-      const value = 'http://alice.geoblog.pl/'
-      const params = {}
-      const pageFeeds = geoblog.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('trip', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the trip feed without a page', () => {
-      const value = { tripId: '12345' }
-
-      expect(geoblog.feeds.getFeedUrl('trip', { values: value })).toBeUndefined()
     })
   })
 

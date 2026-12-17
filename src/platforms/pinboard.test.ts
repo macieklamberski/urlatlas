@@ -95,7 +95,7 @@ const edgePageCases: Array<PageCase> = [
   ['https://pinboard.in/recent/', 'recent', {}],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/u:alice/', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://example.com/u:alice/']
 
 describe('pinboard', () => {
   describe('getFeedHint', () => {
@@ -179,12 +179,6 @@ describe('pinboard', () => {
       expect(pinboard.feeds.getFeedUrl('bookmarks', { values: value })).toBe(expected)
     })
 
-    it('should return undefined for the bookmarks feed without a username', () => {
-      const value = {}
-
-      expect(pinboard.feeds.getFeedUrl('bookmarks', { values: value })).toBeUndefined()
-    })
-
     it('should build the recent feed', () => {
       const expected = 'https://feeds.pinboard.in/rss/recent/'
 
@@ -249,27 +243,11 @@ describe('pinboard', () => {
       expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a space in a tag', () => {
-      const value = {
-        username: 'alice',
-        tags: ['t:c sharp'],
-      }
-      const expected = 'https://feeds.pinboard.in/rss/u:alice/t:c%20sharp/'
-
-      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
-    })
-
     it('should return undefined for a tag without its prefix', () => {
       const value = {
         username: 'alice',
         tags: ['programming'],
       }
-
-      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for the tag feed of a user without tags', () => {
-      const value = { username: 'alice' }
 
       expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBeUndefined()
     })

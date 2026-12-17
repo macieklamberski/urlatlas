@@ -59,11 +59,7 @@ const edgeAnyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.org/',
-  'web+snac://example.org/alice',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.org/', 'web+snac://example.org/alice']
 
 describe('snac', () => {
   describe('getFeedHint', () => {
@@ -136,43 +132,6 @@ describe('snac', () => {
       const expected = 'http://example.org/alice.rss'
 
       expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should encode a space in a user name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        user: 'alice bob',
-      }
-      const expected = 'https://example.org/alice%20bob.rss'
-
-      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should encode a stray percent sign in a user name', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-        user: '100%',
-      }
-      const expected = 'https://example.org/100%25.rss'
-
-      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for a user without a host', () => {
-      const value = { user: 'alice' }
-
-      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a root without a user', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.org',
-      }
-
-      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

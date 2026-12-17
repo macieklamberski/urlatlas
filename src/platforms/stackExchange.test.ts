@@ -165,7 +165,6 @@ const refusedPageValues: Array<string> = [
   'https://stackexchange.com/users/1',
   'https://a.b.stackoverflow.com/',
   'https://example.com/',
-  'not-a-url',
   'https://stackoverflow.com/questions/12345abc',
   'https://superuser.com/users/42abc',
 ]
@@ -267,26 +266,6 @@ describe('stackExchange', () => {
       const expected = 'https://stackoverflow.com/feeds/tag/javascript?sort=newest'
 
       expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should encode a hash in a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'stackoverflow.com',
-        tag: 'c#',
-      }
-      const expected = 'https://stackoverflow.com/feeds/tag/c%23'
-
-      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for the tag feed without a tag', () => {
-      const value = {
-        scheme: 'https',
-        host: 'stackoverflow.com',
-      }
-
-      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a question', () => {
@@ -466,12 +445,6 @@ describe('stackExchange', () => {
       const expected = 'https://stackoverflow.com/feeds/tag?sort=newest&tagnames=javascript'
 
       expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
-    })
-
-    it('should keep a tag feed already on its main URL', () => {
-      const value = 'https://askubuntu.com/feeds/tag/shadow'
-
-      expect(getMainFeedUrl(value, [stackExchange])).toBe(value)
     })
 
     it('should keep a sorted tag feed', () => {

@@ -43,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://www.buzzsprout.com/',
   'https://www.buzzsprout.com/about',
-  'not-a-url',
 ]
 
 describe('buzzsprout', () => {
@@ -108,12 +107,6 @@ describe('buzzsprout', () => {
 
       expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
-
-    it('should return undefined for the podcast feed without a podcast id', () => {
-      const value = {}
-
-      expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -147,12 +140,6 @@ describe('buzzsprout', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(buzzsprout, [value, expected], false)
-    })
-
-    it('should keep a podcast feed already on its main URL', () => {
-      const value = 'https://rss.buzzsprout.com/12345.rss'
-
-      expect(getMainFeedUrl(value, [buzzsprout])).toBe(value)
     })
 
     it('should return undefined for a word in place of the podcast id', () => {

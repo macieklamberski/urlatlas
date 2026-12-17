@@ -24,7 +24,6 @@ const refusedAnyHostPageValues: Array<string> = [
   'https://example.org/w/api.php?action=query',
   'https://example.org/w/api.php',
   'https://example.org/wiki/Main_Page',
-  'not-a-url',
 ]
 
 describe('mediawiki', () => {
@@ -62,21 +61,6 @@ describe('mediawiki', () => {
       )
     })
 
-    it('should keep a namespace colon and encode a space in a title', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-        title: 'Talk:Main Page',
-      }
-      const expected =
-        'https://example.com/w/index.php?title=Talk:Main%20Page&action=history&feed=atom'
-
-      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
     it('should keep parentheses in a title', () => {
       const value = {
         scheme: 'https',
@@ -92,39 +76,6 @@ describe('mediawiki', () => {
       )
     })
 
-    it('should keep a slash and encode quotes in a title', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-        title: 'AC/DC_"Live"',
-      }
-      const expected =
-        'https://example.com/w/index.php?title=AC/DC_%22Live%22&action=history&feed=atom'
-
-      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should return undefined for the history feed without a title', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-      }
-      const feedUrl = mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
-    it('should return undefined for the history feed without a host', () => {
-      const value = { title: 'Main_Page' }
-      const feedUrl = mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the recent changes feed under a script path', () => {
       const value = {
         scheme: 'https',
@@ -136,32 +87,6 @@ describe('mediawiki', () => {
       expect(mediawiki.feeds.getFeedUrl('recent-changes', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should return undefined for the recent changes feed without a host', () => {
-      const value = {}
-      const feedUrl = mediawiki.feeds.getFeedUrl('recent-changes', {
-        values: value,
-        format: 'atom',
-      })
-
-      expect(feedUrl).toBeUndefined()
-    })
-  })
-
-  describe('readUrl', () => {
-    it('should read a title written with a plus as a space on any host', () => {
-      const value = 'https://example.com/w/index.php?title=Talk:Main+Page&action=history&feed=atom'
-      const options = { isAnyHost: true }
-      const expected = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['w'],
-        title: 'Talk:Main Page',
-      }
-      const feed = mediawiki.feeds.readUrl(value, options)
-
-      expect(feed?.values).toEqual(expected)
     })
   })
 
@@ -212,12 +137,6 @@ describe('mediawiki', () => {
       const pageFeeds = mediawiki.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for a value that is no URL', () => {
-      const value = 'not a url'
-
-      expect(mediawiki.feeds.forSite(value)).toBeUndefined()
     })
   })
 

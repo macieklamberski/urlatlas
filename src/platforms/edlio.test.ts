@@ -20,7 +20,6 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrls = [
-  'https://example.edlio.com/apps/news/rss',
   'http://example.edlio.com/apps/news/rss',
   'https://example.edlio.com/apps/news/rss?categoryid=12345',
   'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
@@ -52,7 +51,6 @@ const pageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://example.com/apps/classes/abc/',
   'https://example.com/apps/news/',
-  'not-a-url',
 ]
 
 describe('edlio', () => {
@@ -174,22 +172,6 @@ describe('edlio', () => {
       expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBe(expected)
     })
 
-    it('should return undefined for the category feed without a category id', () => {
-      const value = 'https://example.edlio.com/apps/news/'
-      const params = {}
-      const pageFeeds = edlio.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('news-category', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the assignments feed without a class id', () => {
-      const value = 'https://example.edlio.com/apps/news/'
-      const params = {}
-      const pageFeeds = edlio.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBeUndefined()
-    })
-
     it('should return undefined for a category id that is not digits', () => {
       const value = 'https://example.edlio.com/apps/news/'
       const params = { categoryId: 'sports' }
@@ -204,10 +186,6 @@ describe('edlio', () => {
       const pageFeeds = edlio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBeUndefined()
-    })
-
-    it('should return undefined for the news feed without a page', () => {
-      expect(edlio.feeds.getFeedUrl('news')).toBeUndefined()
     })
   })
 

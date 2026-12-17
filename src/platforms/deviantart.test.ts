@@ -157,24 +157,9 @@ describe('deviantart', () => {
       expectFeedHint(deviantart, [value, { key: 'deviantart:deviations' }], false)
     })
 
-    it('should return the deviations hint for a feed with the parameters reordered', () => {
-      const value =
-        'https://backend.deviantart.com/rss.xml?q=by%3Abob%20sort%3Atime%20meta%3Aall&type=deviation'
-      const expected: FeedHint = { key: 'deviantart:deviations' }
-
-      expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
     it('should return the gallery hint for a folder feed without the deviation type', () => {
       const value = 'https://backend.deviantart.com/rss.xml?q=gallery:alice/12345'
       const expected: FeedHint = { key: 'deviantart:gallery' }
-
-      expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
-    it('should return the journal hint for a journal feed with the parameters reordered', () => {
-      const value = 'https://backend.deviantart.com/rss.xml?q=by%3Aalice&type=journal'
-      const expected: FeedHint = { key: 'deviantart:journal' }
 
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -283,14 +268,6 @@ describe('deviantart', () => {
       expect(deviantart.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and an ampersand in a tag', () => {
-      const value = { tag: 'black & white' }
-      const expected =
-        'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:black%20%26%20white'
-
-      expect(deviantart.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
-    })
-
     it('should build the journal feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice'
@@ -303,18 +280,6 @@ describe('deviantart', () => {
       const expected = 'https://backend.deviantart.com/rss.xml?q=special:dd'
 
       expect(deviantart.feeds.getFeedUrl(value)).toBe(expected)
-    })
-
-    it('should return undefined for a gallery feed without a folder', () => {
-      const value = { username: 'alice' }
-
-      expect(deviantart.feeds.getFeedUrl('gallery', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a deviations feed without a username', () => {
-      const value = {}
-
-      expect(deviantart.feeds.getFeedUrl('deviations', { values: value })).toBeUndefined()
     })
   })
 

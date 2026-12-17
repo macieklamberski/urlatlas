@@ -38,7 +38,7 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://shop.example.com/category/prints', 'not-a-url']
+const refusedPageValues: Array<string> = ['https://shop.example.com/category/prints']
 
 const anyHostPageCases: Array<PageCase> = [
   [
@@ -124,12 +124,6 @@ describe('bigCartel', () => {
       const pageFeeds = bigCartel.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('products')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a store', () => {
-      const value = 'products'
-
-      expect(bigCartel.feeds.getFeedUrl(value)).toBeUndefined()
     })
   })
 

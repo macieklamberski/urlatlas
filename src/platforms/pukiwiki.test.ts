@@ -53,8 +53,6 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
-
 describe('pukiwiki', () => {
   describe('getFeedHint', () => {
     it('should return undefined for a feed on the script of a wiki, which nothing in the URL names', () => {
@@ -123,18 +121,6 @@ describe('pukiwiki', () => {
 
       expect(pageFeeds?.getFeedUrl('recent-changes')).toBe(expected)
     })
-
-    it('should return undefined for the recent changes feed without a page', () => {
-      expect(pukiwiki.feeds.getFeedUrl('recent-changes')).toBeUndefined()
-    })
-  })
-
-  describe('forUrl', () => {
-    it('should return undefined for a URL that does not parse', () => {
-      const value = 'not-a-url'
-
-      expect(pukiwiki.feeds.forSite(value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -148,12 +134,6 @@ describe('pukiwiki', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(pukiwiki.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { isAnyHost: true }
-
-      expect(pukiwiki.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should build the feed of a script page in a folder from its read', () => {

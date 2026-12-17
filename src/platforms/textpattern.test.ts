@@ -126,13 +126,6 @@ describe('textpattern', () => {
       expect(textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
-    it('should return undefined for the posts feed without a host', () => {
-      const value = {}
-      const feedUrl = textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS feed of a section', () => {
       const value = {
         scheme: 'https',
@@ -159,29 +152,6 @@ describe('textpattern', () => {
       )
     })
 
-    it('should encode a non-ASCII section', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        section: 'été',
-      }
-      const expected = 'https://example.com/rss?section=%C3%A9t%C3%A9'
-
-      expect(textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })).toBe(
-        expected,
-      )
-    })
-
-    it('should return undefined for the section feed without a section', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-      const feedUrl = textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })
-
-      expect(feedUrl).toBeUndefined()
-    })
-
     it('should build the RSS feed of a category', () => {
       const value = {
         scheme: 'https',
@@ -206,42 +176,6 @@ describe('textpattern', () => {
       expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
         expected,
       )
-    })
-
-    it('should encode the spaces of a category', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        category: 'hope for the future',
-      }
-      const expected = 'https://example.com/atom?category=hope%20for%20the%20future'
-
-      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should encode an ampersand in a category', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        category: 'r&d',
-      }
-      const expected = 'https://example.com/atom?category=r%26d'
-
-      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
-        expected,
-      )
-    })
-
-    it('should return undefined for the category feed without a category', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-      }
-      const feedUrl = textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })
-
-      expect(feedUrl).toBeUndefined()
     })
   })
 

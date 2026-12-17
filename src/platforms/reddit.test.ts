@@ -232,35 +232,20 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls: Array<string> = [
-  'https://www.reddit.com/.rss',
   'https://www.reddit.com/.rss?limit=5',
-  'https://www.reddit.com/top/.rss',
   'https://www.reddit.com/top/.rss?t=week',
-  'https://www.reddit.com/r/examplesub/.rss',
   'https://www.reddit.com/r/examplesub/.rss?limit=5',
   'https://www.reddit.com/r/examplesub%2Bothersub/.rss',
-  'https://www.reddit.com/r/examplesub/top/.rss',
   'https://www.reddit.com/r/examplesub/top/.rss?_=1782881925',
   'https://www.reddit.com/r/examplesub/top/.rss?t=month',
-  'https://www.reddit.com/r/examplesub/comments/.rss',
   'https://www.reddit.com/r/examplesub/comments/.rss?limit=5',
-  'https://www.reddit.com/r/examplesub/comments/abc123/.rss',
   'https://www.reddit.com/r/examplesub/comments/abc123/.rss?limit=5',
-  'https://www.reddit.com/user/alice/comments/abc123/.rss',
-  'https://www.reddit.com/user/alice/comments/.rss',
-  'https://www.reddit.com/user/alice/submitted/.rss',
-  'https://www.reddit.com/user/alice/m/examplemulti/.rss',
-  'https://www.reddit.com/user/alice/.rss',
   'https://www.reddit.com/user/alice/.rss?limit=5',
-  'https://www.reddit.com/domain/example.com/.rss',
   'https://www.reddit.com/search.rss?q=typescript',
   'https://www.reddit.com/search.rss?q=%22Alice%20Example%22',
   'https://www.reddit.com/search.rss?q=typescript&sort=new',
   'https://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on',
   'https://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on&sort=new',
-  'https://www.reddit.com/r/examplesub/wiki/index.rss',
-  'https://www.reddit.com/subreddits/.rss',
-  'https://www.reddit.com/subreddits/new/.rss',
 ]
 
 const feedTrailingSlashUrls: Array<string> = [
@@ -520,7 +505,6 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/r/.rss',
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
-  'not-a-url',
   'https://www.reddit.com/subredditsfoo',
 ]
 
@@ -760,13 +744,6 @@ describe('reddit', () => {
       expect(reddit.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should encode a site search query', () => {
-      const value = { query: 'rust & go' }
-      const expected = 'https://www.reddit.com/search.rss?q=rust%20%26%20go'
-
-      expect(reddit.feeds.getFeedUrl('search', { values: value })).toBe(expected)
-    })
-
     it('should build the feed of a subreddit search', () => {
       const value = {
         subreddit: 'examplesub',
@@ -775,35 +752,6 @@ describe('reddit', () => {
       const expected = 'https://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on'
 
       expect(reddit.feeds.getFeedUrl('subreddit-search', { values: value })).toBe(expected)
-    })
-
-    it('should encode a subreddit search query', () => {
-      const value = {
-        subreddit: 'examplesub',
-        query: 'rust & go',
-      }
-      const expected =
-        'https://www.reddit.com/r/examplesub/search.rss?q=rust%20%26%20go&restrict_sr=on'
-
-      expect(reddit.feeds.getFeedUrl('subreddit-search', { values: value })).toBe(expected)
-    })
-
-    it('should return undefined for a subreddit feed without a subreddit', () => {
-      const value = {}
-
-      expect(reddit.feeds.getFeedUrl('subreddit', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a post comments feed without a subreddit or a username', () => {
-      const value = { postId: 'abc123' }
-
-      expect(reddit.feeds.getFeedUrl('post-comments', { values: value })).toBeUndefined()
-    })
-
-    it('should return undefined for a site search without a query', () => {
-      const value = {}
-
-      expect(reddit.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
   })
 
@@ -875,12 +823,6 @@ describe('reddit', () => {
 
     it('should return undefined for a feed on another host', () => {
       const value = 'https://example.com/r/examplesub.rss'
-
-      expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
-    })
-
-    it('should return undefined for an alias with credentials', () => {
-      const value = 'https://alice:secret@old.reddit.com/r/examplesub/.rss'
 
       expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
     })

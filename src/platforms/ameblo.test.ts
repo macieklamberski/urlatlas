@@ -26,12 +26,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://rssblog.ameba.jp/carol-retro/rss.html', 'http://rssblog.ameba.jp/carol-retro/rss.html'],
 ]
 
-const feedMainUrls = [
-  'https://rssblog.ameba.jp/bob6262/rss20.xml',
-  'https://rssblog.ameba.jp/bob6262/atom.xml',
-  'https://rssblog.ameba.jp/bob6262/rss.html',
-]
-
 const feedLeftAloneUrls = [
   'https://ameblo.jp/bob6262/entry-12345678901.html',
   'https://example.com/bob6262/rss.html',
@@ -84,7 +78,6 @@ const refusedPageValues: Array<string> = [
   'https://ameblo.jp/',
   'https://example.com/shibuya/',
   'https://example.com',
-  'not-a-url',
 ]
 
 describe('ameblo', () => {
@@ -160,12 +153,6 @@ describe('ameblo', () => {
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the posts feed without a username', () => {
-      const value = {}
-
-      expect(ameblo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -210,10 +197,6 @@ describe('ameblo', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(ameblo, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(ameblo, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

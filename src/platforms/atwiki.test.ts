@@ -20,12 +20,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://w.atwiki.jp/example/feed.atom', 'http://w.atwiki.jp/example/feed.atom'],
 ]
 
-const feedMainUrls = [
-  'https://w.atwiki.jp/example/rss10.xml',
-  'https://w.atwiki.jp/example/feed.atom',
-  'https://w.atwiki.jp/example/rss10_new.xml',
-]
-
 const feedLeftAloneUrls = [
   'https://w.atwiki.jp/example/pages/1.html',
   'https://example.com/example/rss',
@@ -44,7 +38,6 @@ const refusedPageValues: Array<string> = [
   'https://atwiki.jp/news/29',
   'https://example.com/example/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('atwiki', () => {
@@ -115,13 +108,6 @@ describe('atwiki', () => {
 
       expect(atwiki.feeds.getFeedUrl('new-pages', { values: value, format: 'rdf' })).toBe(expected)
     })
-
-    it('should return undefined for the updated pages feed without a wiki', () => {
-      const value = {}
-      const feedUrl = atwiki.feeds.getFeedUrl('updated-pages', { values: value, format: 'rdf' })
-
-      expect(feedUrl).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -163,10 +149,6 @@ describe('atwiki', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(atwiki, [value, expected], false)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(atwiki, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

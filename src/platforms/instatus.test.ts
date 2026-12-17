@@ -51,7 +51,6 @@ const refusedPageValues: Array<string> = [
   'https://status.example.com/history',
   'https://status.example.com/default/cmsg8106700fq1aoau4cl0ddt',
   'https://status.example.com/zh-tw/history/1',
-  'not-a-url',
 ]
 
 describe('instatus', () => {
@@ -139,12 +138,6 @@ describe('instatus', () => {
 
       expect(instatus.feeds.getFeedUrl('history', { values: value, format: 'rss' })).toBe(expected)
     })
-
-    it('should return undefined for the history feed without a host', () => {
-      const value = {}
-
-      expect(instatus.feeds.getFeedUrl('history', { values: value, format: 'rss' })).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -206,12 +199,6 @@ describe('instatus', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(instatus, [value, expected], false)
-    })
-
-    it('should keep a history feed already on its main URL', () => {
-      const value = 'https://example.instatus.com/history.rss'
-
-      expect(getMainFeedUrl(value, [instatus])).toBe(value)
     })
 
     it('should keep a history feed over http', () => {

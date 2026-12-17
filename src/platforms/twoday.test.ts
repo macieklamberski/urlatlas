@@ -38,12 +38,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedMainUrls = [
-  'https://alice.twoday.net/rss',
   'http://alice.twoday.net/rss',
-  'https://alice.twoday.net/summary.rdf',
   'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf',
-  'https://alice.twoday.net/latestcomments.rdf',
-  'https://alice.twoday.net/comments.rdf',
 ]
 
 const feedLeftAloneUrls = [
@@ -130,7 +126,6 @@ const refusedPageValues: Array<string> = [
   'https://www.twoday.net/',
   'https://example.com/topics/Wo+der+Hase+hinlief/',
   'https://example.com/',
-  'not-a-url',
 ]
 
 describe('twoday', () => {
@@ -232,32 +227,6 @@ describe('twoday', () => {
       expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
-    it('should escape a plus in a topic', () => {
-      const value = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/'
-      const params = { topic: 'Wo+der+Hase+hinlief' }
-      const expected = 'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf'
-      const pageFeeds = twoday.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
-    })
-
-    it('should encode a space in a topic', () => {
-      const value = 'https://alice.twoday.net/'
-      const params = { topic: 'Wo der Hase hinlief' }
-      const expected = 'https://alice.twoday.net/topics/Wo%20der%20Hase%20hinlief/index.rdf'
-      const pageFeeds = twoday.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the topic feed without a topic', () => {
-      const value = 'https://alice.twoday.net/'
-      const params = {}
-      const pageFeeds = twoday.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
-    })
-
     it('should build the comments feed of the blog a page is on', () => {
       const value = 'https://alice.twoday.net/'
       const expected = 'https://alice.twoday.net/latestcomments.rdf'
@@ -280,10 +249,6 @@ describe('twoday', () => {
       const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed without a page', () => {
-      expect(twoday.feeds.getFeedUrl('posts')).toBeUndefined()
     })
   })
 

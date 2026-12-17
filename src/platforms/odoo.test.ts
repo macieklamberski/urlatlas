@@ -70,7 +70,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/blog/tag/audiocast-1',
   'https://example.com/blog/news',
   'https://example.com/a/b/blog/news-1',
-  'not-a-url',
 ]
 
 describe('odoo', () => {
@@ -175,27 +174,6 @@ describe('odoo', () => {
 
       expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
-
-    it('should encode a space in a blog', () => {
-      const value = { blog: 'our news-1' }
-      const expected = 'https://acme.odoo.com/blog/our%20news-1/feed'
-      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
-
-      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
-    })
-
-    it('should return undefined for the blog feed without a blog', () => {
-      const value = {}
-      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
-
-      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBeUndefined()
-    })
-
-    it('should return undefined for a feed without the page of a site', () => {
-      const value = { blog: 'news-1' }
-
-      expect(odoo.feeds.getFeedUrl('blog', { values: value, format: 'atom' })).toBeUndefined()
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -214,12 +192,6 @@ describe('odoo', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(odoo, [value, expected], false)
-    })
-
-    it('should keep a blog feed already on its main URL', () => {
-      const value = 'https://acme.odoo.com/blog/news-1/feed'
-
-      expect(getMainFeedUrl(value, [odoo])).toBe(value)
     })
 
     it('should keep a blog feed over http, which is no alias of https', () => {

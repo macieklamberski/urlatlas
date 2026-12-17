@@ -43,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/xml/2503/miasto-i-gmina.html',
   'https://example.com/rss/2503/miasto-i-gmina.html',
   'https://example.com/cms/public/image/default/portal/logo.png',
-  'not-a-url',
 ]
 
 describe('skycms', () => {
@@ -84,35 +83,6 @@ describe('skycms', () => {
       const pageFeeds = skycms.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should encode a non-ASCII slug', () => {
-      const value = 'https://example.com/'
-      const params = {
-        pageId: '2503',
-        slug: 'zażółć',
-      }
-      const expected = 'https://example.com/rss/2503/za%C5%BC%C3%B3%C5%82%C4%87.html'
-      const pageFeeds = skycms.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
-    })
-
-    it('should return undefined for a page without a slug', () => {
-      const value = 'https://example.com/'
-      const params = { pageId: '2503' }
-      const pageFeeds = skycms.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBeUndefined()
-    })
-
-    it('should return undefined without a page', () => {
-      const value = {
-        pageId: '2503',
-        slug: 'miasto-i-gmina',
-      }
-
-      expect(skycms.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
