@@ -27,8 +27,4 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const webnode = definePageUrls(pages, {
-  hosts: { ...hosts, exact: ['d11bh4d8fhuq47.cloudfront.net'] },
-  checks,
-  lenient: { textCase: true },
-})
+export const webnode = definePageUrls(pages, { hosts, checks, lenient: { textCase: true } })

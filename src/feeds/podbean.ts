@@ -2,8 +2,6 @@ import { hosts } from '../pages/podbean.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
-const feedHosts = { ...hosts, exact: ['s3.amazonaws.com'] }
-
 const feeds = feedRows([
   {
     key: 'podcast',
@@ -30,4 +28,4 @@ const feeds = feedRows([
   { key: 'latest', main: '{scheme}://feed.podbean.com/{show}/last1/feed.xml' },
 ])
 
-export const podbean = defineFeedUrls('podbean', feeds, { hosts: feedHosts })
+export const podbean = defineFeedUrls('podbean', feeds, { hosts })
