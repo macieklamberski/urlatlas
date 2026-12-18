@@ -59,6 +59,10 @@ const categoryCases: Array<CategoryCase> = [
 // Keys of an item with no embed and no page row, as an Imgflip meme image or a Dropbox file.
 const unembeddedKeys: Record<string, Array<string>> = {
   'imgflip images': ['image'],
+  'smartframe images': ['image'],
+  'substack videos': ['video'],
+  'substack audios': ['audio'],
+  'wechat audios': ['voice'],
   'dropbox files': ['file'],
 }
 
