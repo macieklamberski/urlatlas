@@ -1743,19 +1743,24 @@
     "redcircle:show": "https://feeds.redcircle.com/e8ab057c-683d-4375-a197-2dcc42d4f851"
   },
   "reddit": {
-    "reddit:comments": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:domain": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:multireddit": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:post-comments": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:posts": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:search": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:subreddit": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:subreddit-search": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:subreddits": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:user": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:user-comments": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:user-submitted": false, // Reddit retired its feeds, 404 on 2026-12-17.
-    "reddit:wiki": false // Reddit retired its feeds, 404 on 2026-12-17.
+    "reddit:comments": "https://www.reddit.com/r/programming/comments/.rss",
+    "reddit:domain": "https://www.reddit.com/domain/github.com/.rss",
+    "reddit:multireddit": "https://www.reddit.com/user/kjoneslol/m/sfwpornnetwork/.rss",
+    "reddit:post-comments": "https://www.reddit.com/r/programming/comments/1qoxwdt/.rss",
+    "reddit:posts": "https://www.reddit.com/.rss",
+    "reddit:search": "https://www.reddit.com/search.rss?q=typescript",
+    "reddit:subreddit": [
+      "https://www.reddit.com/r/programming/.rss",
+      "https://www.reddit.com/r/programming/new/.rss",
+      "https://www.reddit.com/r/programming/top/.rss?t=week",
+      "https://www.reddit.com/r/programming+javascript/.rss"
+    ],
+    "reddit:subreddit-search": "https://www.reddit.com/r/programming/search.rss?q=rust&restrict_sr=on",
+    "reddit:subreddits": "https://www.reddit.com/subreddits/.rss",
+    "reddit:user": "https://www.reddit.com/user/spez/.rss",
+    "reddit:user-comments": "https://www.reddit.com/user/spez/comments/.rss",
+    "reddit:user-submitted": "https://www.reddit.com/user/spez/submitted/.rss",
+    "reddit:wiki": false // empty feed on every subreddit tried.
   },
   "redmine": {
     "redmine:activity": "https://www.redmine.org/activity.atom",
@@ -1809,10 +1814,24 @@
     ]
   },
   "sapoBlogs": {
-    "sapo-blogs:comments": false, // 410 since 2026-11-29.
-    "sapo-blogs:post-comments": false, // 410 since 2026-11-29.
-    "sapo-blogs:posts": false, // The service closed, 410 on 2026-12-17.
-    "sapo-blogs:tag": false // The service closed, 410 on 2026-12-17.
+    "sapo-blogs:comments": [
+      "https://blogs.sapo.pt/commentsrss.bml?blog=estadosentido",
+      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa"
+    ],
+    "sapo-blogs:post-comments": [
+      "https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534",
+      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa&ditemid=26117"
+    ],
+    "sapo-blogs:posts": [
+      "https://estadosentido.blogs.sapo.pt/data/rss",
+      "https://estadosentido.blogs.sapo.pt/data/atom",
+      "https://camaroteleonino.blogs.sapo.pt/data/rss",
+      "https://camaroteleonino.blogs.sapo.pt/data/atom"
+    ],
+    "sapo-blogs:tag": [
+      "https://estadosentido.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa",
+      "https://streetart.blogs.sapo.pt/data/rss?tag=gotos"
+    ]
   },
   "seesaa": {
     "seesaa:podcast": "https://potcast-inami01.seesaa.net/index_custom.rdf",
