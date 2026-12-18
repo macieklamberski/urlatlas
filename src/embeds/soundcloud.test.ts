@@ -239,6 +239,16 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://on.soundcloud.com/0najajuRGrJ1TMJv89', 'share', { code: '0najajuRGrJ1TMJv89' }],
   [
+    'https://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
+    'track',
+    { scheme: 'https', trackId: '2386923495', slug: 'linear-digressions-ai' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
+    'track',
+    { scheme: 'https', trackId: '2386923495', slug: 'linear-digressions-ai' },
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/oc32m',
     'share',
     { code: 'oc32m' },
@@ -268,8 +278,9 @@ const refusedEmbedValues: Array<string> = [
   'https://w.soundcloud.com/player/?url=https%3A//example.com/x',
   'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/abc',
   'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1857599997color=%23ff5500auto_play=false',
-  'https://w.soundcloud.com/player/?url=https%3A//feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
   'https://soundcloud.com/robots.txt',
+  'https://feeds.soundcloud.com/stream/linear-digressions-ai.mp3',
+  'https://feeds.soundcloud.com/users/soundcloud:users:220400255/sounds.rss',
   'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94-jk1b3m',
   'https://evil.test/player/?url=https%3A//api.soundcloud.com/tracks/293',
   'https://w.soundcloud.com/player/',
@@ -284,6 +295,14 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/2386923495',
+  ],
+  [
+    'http://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/2386923495',
+  ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/960916747&color=%23ff5500&auto_play=true&show_teaser=false',
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/960916747',
@@ -436,6 +455,7 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const pagelessEmbedValues: Array<string> = [
+  'https://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
   'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/183',
   'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy%3Fsecret_token%3Ds-vd94Qjk1b3m',
   'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94Qjk1b3m',
