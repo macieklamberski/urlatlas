@@ -2,8 +2,12 @@ import { describe, expect, it } from 'bun:test'
 import { isString, parseUrl } from 'trousse'
 import { defaultPlatforms } from '../src/exports/index.js'
 import feeds from './feeds.jsonc'
+import { deprecationsKey } from './utils.js'
 
-const checkList: Record<string, Record<string, unknown>> = feeds
+const {
+  [deprecationsKey]: deprecations,
+  ...checkList
+}: Record<string, Record<string, unknown>> = feeds
 const entries = Object.values(checkList).flatMap((kinds) => Object.entries(kinds))
 
 // A kind with no public sample holds `false`, with its reason in a comment beside it.
@@ -32,6 +36,15 @@ describe('feeds check list', () => {
     const value = entries
       .filter(([, entry]) => !isSkip(entry) && !isSample(entry))
       .map(([key]) => key)
+    const expected: Array<string> = []
+
+    expect(value).toEqual(expected)
+  })
+
+  it('should name only platform blocks of the list as deprecated', () => {
+    const value = Object.keys(deprecations ?? {}).filter(
+      (platform) => !Object.hasOwn(checkList, platform),
+    )
     const expected: Array<string> = []
 
     expect(value).toEqual(expected)

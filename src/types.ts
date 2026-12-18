@@ -202,15 +202,6 @@ export type PlatformBase = {
   // The closed sets of values the platform publishes, by placeholder name, as Lemmy's sorts. A
   // check still reads any value of the right shape, so a value the platform adds later reads too.
   values?: Record<string, ReadonlyArray<string>>
-  // Set on a platform whose feeds no longer answer. Its tables and samples stay, and the weekly
-  // check skips its samples.
-  deprecated?: PlatformDeprecation
-}
-
-// Why a platform's feeds no longer answer, and the day, as YYYY-MM-DD, that a probe found it.
-export type PlatformDeprecation = {
-  reason: string
-  date: string
 }
 
 // Any favicon table. A table takes only its own keys, so only a table of no keys stands for every

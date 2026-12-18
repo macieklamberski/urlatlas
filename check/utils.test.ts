@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import { redcircle, reddit } from '../src/platforms.js'
 import { getCheckedPlatforms } from './utils.js'
 
 describe('getCheckedPlatforms', () => {
@@ -13,7 +12,7 @@ describe('getCheckedPlatforms', () => {
       ['redcircle', ['https://feeds.redcircle.com/e8ab057c-683d-4375-a197-2dcc42d4f851']],
     ]
 
-    expect(getCheckedPlatforms(value, { redcircle })).toEqual(expected)
+    expect(getCheckedPlatforms(value)).toEqual(expected)
   })
 
   it('should leave out a kind with no public sample', () => {
@@ -24,31 +23,29 @@ describe('getCheckedPlatforms', () => {
     }
     const expected: Array<[string, Array<string>]> = [['redcircle', []]]
 
-    expect(getCheckedPlatforms(value, { redcircle })).toEqual(expected)
+    expect(getCheckedPlatforms(value)).toEqual(expected)
   })
 
-  it('should leave out every sample of a deprecated platform', () => {
+  it('should leave out every sample of a platform the list marks deprecated', () => {
     const value = {
+      _deprecations: {
+        reddit: {
+          reason: 'Reddit retired its feeds, every subreddit feed answers 404.',
+          date: '2026-12-17',
+        },
+      },
       reddit: {
         'reddit:subreddit': 'https://www.reddit.com/r/programming/.rss',
         'reddit:user': 'https://www.reddit.com/user/spez/.rss',
       },
-    }
-    const expected: Array<[string, Array<string>]> = []
-
-    expect(getCheckedPlatforms(value, { reddit })).toEqual(expected)
-  })
-
-  it('should list the samples of a block no platform names', () => {
-    const value = {
-      bing: {
-        'bing:news': 'https://www.bing.com/news/search?q=typescript&format=rss',
+      redcircle: {
+        'redcircle:show': 'https://feeds.redcircle.com/e8ab057c-683d-4375-a197-2dcc42d4f851',
       },
     }
     const expected: Array<[string, Array<string>]> = [
-      ['bing', ['https://www.bing.com/news/search?q=typescript&format=rss']],
+      ['redcircle', ['https://feeds.redcircle.com/e8ab057c-683d-4375-a197-2dcc42d4f851']],
     ]
 
-    expect(getCheckedPlatforms(value, {})).toEqual(expected)
+    expect(getCheckedPlatforms(value)).toEqual(expected)
   })
 })

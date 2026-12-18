@@ -1,5 +1,4 @@
 import { parseFeed } from 'feedsmith'
-import * as platforms from '../src/platforms.js'
 import feeds from './feeds.jsonc'
 import { checkPlatforms, fetchWithFallback, getCheckedPlatforms } from './utils.js'
 
@@ -17,4 +16,4 @@ const checkUrl = async (url: string) => {
   }
 }
 
-await checkPlatforms(getCheckedPlatforms(feeds, platforms), checkUrl)
+await checkPlatforms(getCheckedPlatforms(feeds), checkUrl)

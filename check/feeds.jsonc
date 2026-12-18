@@ -1,4 +1,18 @@
 {
+  "_deprecations": {
+    "goodreads": {
+      "reason": "Goodreads retired its feeds, every list_rss url answers 404.",
+      "date": "2026-12-17"
+    },
+    "reddit": {
+      "reason": "Reddit retired its feeds, every subreddit feed answers 404.",
+      "date": "2026-12-17"
+    },
+    "sapoBlogs": {
+      "reason": "SAPO Blogs closed and answers 410 on every page.",
+      "date": "2026-12-17"
+    }
+  },
   "acast": {
     "acast:podcast": "https://feeds.acast.com/public/shows/my-dad-wrote-a-porno"
   },
