@@ -3,7 +3,17 @@ import { embedRows } from '../utils/rows.js'
 import { digitsRegex, signedDigitsRegex, wordDotOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 // img.mail.ru served the Flash player, and the imgsmail.ru asset hosts answer 301 onto it.
-const flashHosts = { exact: ['img.mail.ru'], subdomain: ['imgsmail.ru'] }
+const embedHosts = {
+  exact: [
+    'my.mail.ru',
+    'videoapi.my.mail.ru',
+    'api.video.mail.ru',
+    'video.mail.ru',
+    'content.video.mail.ru',
+    'img.mail.ru',
+  ],
+  subdomain: ['imgsmail.ru'],
+}
 
 // A video is named by its owner's type and name, an album and a counter. A name holds a dot, as an
 // email domain, and an album a dot or a hyphen.
@@ -51,7 +61,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: flashHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },

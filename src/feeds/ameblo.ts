@@ -2,6 +2,8 @@ import { hosts } from '../pages/ameblo.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
+const feedHosts = { exact: [...hosts.exact, 'rssblog.ameba.jp'] }
+
 // A blog page links its feed on rssblog.ameba.jp, and ameblo.jp serves the same feeds under the
 // same paths.
 const feeds = feedRows([
@@ -25,4 +27,4 @@ const feeds = feedRows([
   },
 ])
 
-export const ameblo = defineFeedUrls('ameblo', feeds, { hosts })
+export const ameblo = defineFeedUrls('ameblo', feeds, { hosts: feedHosts })

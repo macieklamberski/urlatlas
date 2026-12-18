@@ -3,7 +3,7 @@ import { embedRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www.
-const pageHosts = { exact: ['www.figma.com'] }
+const embedHosts = { exact: ['www.figma.com', 'embed.figma.com'] }
 
 // The community catalogue's `community/file/{id}` fills the same three segments as a file, with the
 // key `file` for every file there is.
@@ -43,7 +43,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: pageHosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { ampersandEntity: true, hostWww: true },

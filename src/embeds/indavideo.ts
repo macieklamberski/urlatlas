@@ -2,7 +2,9 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // embed.indavideo.hu answers 302 onto indavideo.hu for the same path.
-const embedHosts = { exact: ['indavideo.hu', 'embed.indavideo.hu'] }
+const embedHosts = {
+  exact: ['indavideo.hu', 'embed.indavideo.hu', 'files.indavideo.hu', 'assets.indavideo.hu'],
+}
 
 // A video id is lowercase hex: the player answers an empty shell for it in capitals.
 const videoIdRegex = /^[\da-f]+$/

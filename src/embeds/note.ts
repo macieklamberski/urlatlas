@@ -1,8 +1,9 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
-// A publication serves its notes on its own label, as `biz.note.com`.
-const publicationHosts = { tenant: ['note.com'] }
+// A publication serves its notes on its own label, as `biz.note.com`, and `note.mu` is note's
+// former domain.
+const embedHosts = { exact: ['note.mu'], tenant: ['note.com'] }
 
 // The embed is `/embed/notes/{note}`, and answers 200 with an empty shell for a made-up id. A
 // note's page, under its author or its publication, and `/notes/{note}`, which answers 301 to the
@@ -24,7 +25,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: publicationHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },
 }
