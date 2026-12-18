@@ -1,5 +1,5 @@
 import { type Browser, chromium } from 'playwright'
-import { decodePercent, isHostOrSubdomainOf, parseUrl, sleep } from 'trousse'
+import { coerceArray, decodePercent, isHostOrSubdomainOf, isString, parseUrl, sleep } from 'trousse'
 import * as constants from './constants.js'
 
 const timeoutMs = 30_000
@@ -138,6 +138,25 @@ const getBrowser = async () => {
 const closeBrowser = async () => {
   await browser?.close()
   browser = undefined
+}
+
+// The key of the map of deprecated platforms in a check list, by block name, each with its
+// reason and the date a probe found its feeds gone. A listed block keeps its samples, and none of
+// them is fetched.
+export const deprecationsKey = '_deprecations'
+
+// The sample URLs of each block of a check list. A kind with no public sample holds `false` in
+// place of its URLs.
+export const getCheckedPlatforms = (
+  checkList: Record<string, Record<string, unknown>>,
+): Array<[string, Array<string>]> => {
+  const deprecations = checkList[deprecationsKey] ?? {}
+
+  return Object.entries(checkList)
+    .filter(([platform]) => platform !== deprecationsKey && !Object.hasOwn(deprecations, platform))
+    .map(([platform, kinds]) => {
+      return [platform, Object.values(kinds).flatMap(coerceArray).filter(isString)]
+    })
 }
 
 export const checkPlatforms = async (

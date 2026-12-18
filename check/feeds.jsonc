@@ -1,4 +1,18 @@
 {
+  "_deprecations": {
+    "goodreads": {
+      "reason": "Goodreads retired its feeds, every list_rss url answers 404.",
+      "date": "2026-12-17"
+    },
+    "reddit": {
+      "reason": "Reddit retired its feeds, every subreddit feed answers 404.",
+      "date": "2026-12-17"
+    },
+    "sapoBlogs": {
+      "reason": "SAPO Blogs closed and answers 410 on every page.",
+      "date": "2026-12-17"
+    }
+  },
   "acast": {
     "acast:podcast": "https://feeds.acast.com/public/shows/my-dad-wrote-a-porno"
   },
@@ -1814,10 +1828,24 @@
     ]
   },
   "sapoBlogs": {
-    "sapo-blogs:comments": false, // 410 since 2026-11-29.
-    "sapo-blogs:post-comments": false, // 410 since 2026-11-29.
-    "sapo-blogs:posts": false, // The service closed, 410 on 2026-12-17.
-    "sapo-blogs:tag": false // The service closed, 410 on 2026-12-17.
+    "sapo-blogs:comments": [
+      "https://blogs.sapo.pt/commentsrss.bml?blog=estadosentido",
+      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa"
+    ],
+    "sapo-blogs:post-comments": [
+      "https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534",
+      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa&ditemid=26117"
+    ],
+    "sapo-blogs:posts": [
+      "https://estadosentido.blogs.sapo.pt/data/rss",
+      "https://estadosentido.blogs.sapo.pt/data/atom",
+      "https://camaroteleonino.blogs.sapo.pt/data/rss",
+      "https://camaroteleonino.blogs.sapo.pt/data/atom"
+    ],
+    "sapo-blogs:tag": [
+      "https://estadosentido.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa",
+      "https://streetart.blogs.sapo.pt/data/rss?tag=gotos"
+    ]
   },
   "seesaa": {
     "seesaa:podcast": "https://potcast-inami01.seesaa.net/index_custom.rdf",

@@ -31,6 +31,7 @@ const pages = urlRows([
   },
 ])
 
+/** @deprecated Spotify for Creators pages redirect to open.spotify.com, which links no feed. */
 export const spotifyForCreators = definePageUrls(pages, {
   checks,
   lenient: { trailingSlash: true, textCase: true },

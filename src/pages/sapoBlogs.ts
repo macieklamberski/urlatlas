@@ -29,5 +29,5 @@ const readPageUrl = (url: string, options?: UrlReadOptions) => {
   return readPlusAsSpace(pageTable.readUrl(url, options), ['tag'])
 }
 
-/** @deprecated SAPO Blogs closed and answers 410 on every page. Removed in the next major. */
+/** @deprecated SAPO Blogs closed and answers 410 on every page. */
 export const sapoBlogs = { ...pageTable, readUrl: readPageUrl } as const
