@@ -7,4 +7,5 @@ export const sapoBlogs = definePlatform({
   hosts,
   feeds,
   pages,
+  deprecated: { reason: 'SAPO Blogs closed and answers 410 on every page.', date: '2026-12-17' },
 })

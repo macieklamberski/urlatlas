@@ -7,4 +7,8 @@ export const goodreads = definePlatform({
   hosts,
   feeds,
   pages,
+  deprecated: {
+    reason: 'Goodreads retired its feeds, every list_rss url answers 404.',
+    date: '2026-12-17',
+  },
 })

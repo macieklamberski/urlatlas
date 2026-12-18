@@ -1,5 +1,6 @@
 import { type Browser, chromium } from 'playwright'
-import { decodePercent, isHostOrSubdomainOf, parseUrl, sleep } from 'trousse'
+import { coerceArray, decodePercent, isHostOrSubdomainOf, isString, parseUrl, sleep } from 'trousse'
+import type { Platform } from '../src/types.js'
 import * as constants from './constants.js'
 
 const timeoutMs = 30_000
@@ -138,6 +139,20 @@ const getBrowser = async () => {
 const closeBrowser = async () => {
   await browser?.close()
   browser = undefined
+}
+
+// The sample URLs of each block of a check list, named by its platform's export. A kind with no
+// public sample holds `false` in place of its URLs. A deprecated platform keeps its samples in the
+// list, and none of them is fetched.
+export const getCheckedPlatforms = (
+  checkList: Record<string, Record<string, unknown>>,
+  platforms: Record<string, Platform>,
+): Array<[string, Array<string>]> => {
+  return Object.entries(checkList)
+    .filter(([platform]) => !platforms[platform]?.deprecated)
+    .map(([platform, kinds]) => {
+      return [platform, Object.values(kinds).flatMap(coerceArray).filter(isString)]
+    })
 }
 
 export const checkPlatforms = async (

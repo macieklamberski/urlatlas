@@ -7,4 +7,8 @@ export const reddit = definePlatform({
   hosts,
   feeds,
   pages,
+  deprecated: {
+    reason: 'Reddit retired its feeds, every subreddit feed answers 404.',
+    date: '2026-12-17',
+  },
 })

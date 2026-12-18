@@ -18,6 +18,7 @@ export type {
   IconEntry,
   IconUrlTable,
   Platform,
+  PlatformDeprecation,
 } from '../types.js'
 export { getMainFaviconUrl } from '../utils/favicons.js'
 export { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
