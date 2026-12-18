@@ -2,12 +2,6 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// `static01.nyt.com` answers 301 onto `www.nytimes.com` on the same path, and
-// `graphics8.nytimes.com` carried the player in older posts.
-const embedHosts = {
-  exact: ['www.nytimes.com', 'graphics8.nytimes.com', 'static01.nyt.com'],
-}
-
 // A dated article's year is digits, so `/interactive/2019/12/19/…` falls through to its own row.
 const checks = { year: digitsRegex }
 
@@ -22,9 +16,15 @@ const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.nytimes.com/video/players/offsite/index.html?videoId={id}',
+    // `static01.nyt.com` answers 301 onto `www.nytimes.com` on the same path, and
+    // `graphics8.nytimes.com` carried the player in older posts.
     aliases: [
-      '{scheme}://{host}/video/players/offsite/index.html?videoId={id}',
-      '{scheme}://{host}/bcvideo/1.0/iframe/embed.html?videoId={id}',
+      '{scheme}://www.nytimes.com/video/players/offsite/index.html?videoId={id}',
+      '{scheme}://graphics8.nytimes.com/video/players/offsite/index.html?videoId={id}',
+      '{scheme}://static01.nyt.com/video/players/offsite/index.html?videoId={id}',
+      '{scheme}://www.nytimes.com/bcvideo/1.0/iframe/embed.html?videoId={id}',
+      '{scheme}://graphics8.nytimes.com/bcvideo/1.0/iframe/embed.html?videoId={id}',
+      '{scheme}://static01.nyt.com/bcvideo/1.0/iframe/embed.html?videoId={id}',
     ],
   },
   { key: 'article', main: cardUrl, unwrap: 'url' },
@@ -78,7 +78,6 @@ const embeds = embedRows([
 
 // WordPress adds its `#?secret=` handshake to the card, which the card ignores.
 const embedOptions = {
-  hosts: embedHosts,
   checks,
   isQueryKept: false,
   isFallThrough: true,

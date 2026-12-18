@@ -12,17 +12,17 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://static01.nyt.com/video/players/offsite/index.html?videoId=100000010648638',
     'video',
-    { scheme: 'https', host: 'static01.nyt.com', id: '100000010648638' },
+    { scheme: 'https', id: '100000010648638' },
   ],
   [
     'https://graphics8.nytimes.com/video/players/offsite/index.html?videoId=100000004077071',
     'video',
-    { scheme: 'https', host: 'graphics8.nytimes.com', id: '100000004077071' },
+    { scheme: 'https', id: '100000004077071' },
   ],
   [
     'http://graphics8.nytimes.com/bcvideo/1.0/iframe/embed.html?videoId=1247464583973&playerType=embed',
     'video',
-    { scheme: 'http', host: 'graphics8.nytimes.com', id: '1247464583973' },
+    { scheme: 'http', id: '1247464583973' },
   ],
   [
     'https://www.nytimes.com/svc/oembed/html/?url=https%3A%2F%2Fwww.nytimes.com%2F2020%2F04%2F13%2Fscience%2Fputin-russia-disinformation-health-coronavirus.html',
