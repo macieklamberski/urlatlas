@@ -1,7 +1,7 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-export const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/] }
+export const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/, 'bcfiles.bitchute.com'] }
 
 // The `_large` rendition is 570 by 556, the `_medium` one a 400 by 400 square.
 // A channel without an image shows the site's share image.

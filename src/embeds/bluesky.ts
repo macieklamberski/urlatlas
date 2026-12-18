@@ -10,6 +10,8 @@ const didRegex = /^did:[a-z]+:[\w.:%-]+$/
 // A handle is a domain name of two or more labels, as `alice.bsky.social`.
 const handleRegex = /^[a-z\d-]+(?:\.[a-z\d-]+)+$/i
 
+const embedHosts = { exact: [...hosts.exact, 'embed.bsky.app'] }
+
 const checks = { did: didRegex, handle: handleRegex }
 
 // The embed lives on embed.bsky.app alone, whatever host the post was read on. The post page on
@@ -34,7 +36,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },

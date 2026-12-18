@@ -8,6 +8,8 @@ import { digitsRegex } from '../utils/urls.js'
 // group with text glued on, as `set_id={set}/`, reads as no slideshow rather than the stream.
 const emptyRegex = /^$/
 
+const embedHosts = { exact: [...hosts.exact, 'embedr.flickr.com'] }
+
 const checks = {
   photoId: digitsRegex,
   set: digitsRegex,
@@ -97,7 +99,7 @@ const embeds = embedRows([
 // A URL a row's check refuses passes on to the rows below it, as a stream under a path alias to the
 // page player.
 const embedOptions = {
-  hosts,
+  hosts: embedHosts,
   checks,
   isQueryKept: false,
   isFallThrough: true,

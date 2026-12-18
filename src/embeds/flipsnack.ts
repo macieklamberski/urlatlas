@@ -1,8 +1,9 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
-// The widget routes serve on the widget host and on the host of the retired Flash frame.
-const widgetHosts = { exact: ['cdn.flipsnack.com', 'files.flipsnack.com'] }
+// The widget routes serve on the widget host and on the host of the retired Flash frame, and
+// widget v2 on `player.`.
+const widgetHosts = { exact: ['cdn.flipsnack.com', 'files.flipsnack.com', 'player.flipsnack.com'] }
 
 // Widget v2 plays every item by its hash. The widget answers the same shell for any hash and
 // reads it in the browser. The older widgets and the retired Flash frame name the same item in

@@ -3,8 +3,12 @@ import { embedRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The portal answers 301 from `arcgis.com` onto `www.arcgis.com`. An organization's own host,
-// `{org}.maps.arcgis.com`, serves the portal's embeds on the same paths.
-const embedHosts = { exact: ['www.arcgis.com'], tenant: ['maps.arcgis.com'] }
+// `{org}.maps.arcgis.com`, serves the portal's embeds on the same paths. Story maps live on a host
+// of their own.
+const embedHosts = {
+  exact: ['www.arcgis.com', 'storymaps.arcgis.com'],
+  tenant: ['maps.arcgis.com'],
+}
 
 // A dashboard is an item id, hex, which tells it from the app shell `index.html` on its route.
 const checks = { dashboardId: hexRegex }

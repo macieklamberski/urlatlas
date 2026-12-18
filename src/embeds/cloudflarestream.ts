@@ -1,8 +1,12 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
-// Every publisher plays its videos on its own `customer-{code}` label.
-const accountHosts = { tenant: ['cloudflarestream.com'] }
+// Every publisher plays its videos on its own `customer-{code}` label, and the shared player on
+// the videodelivery.net hosts.
+const accountHosts = {
+  exact: ['iframe.videodelivery.net', 'watch.videodelivery.net', 'embed.videodelivery.net'],
+  tenant: ['cloudflarestream.com'],
+}
 
 // `startTime` is where the video starts and `loop` whether it repeats. A publisher's player
 // answers 404 off its `/iframe` route, and its `/watch` page plays the same video. The shared

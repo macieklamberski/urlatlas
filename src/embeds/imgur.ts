@@ -4,7 +4,7 @@ import { wordRegex } from '../utils/urls.js'
 
 // The mobile host and www answer 301 onto imgur.com. `i.imgur.com` serves files and names a post
 // only through its gifv page.
-const embedHosts = { exact: ['imgur.com', 'm.imgur.com'] }
+const embedHosts = { exact: ['imgur.com', 'm.imgur.com', 'i.imgur.com'] }
 
 // A post id is word characters, which ends it at the hyphen behind a slug and refuses a file name.
 const checks = { id: wordRegex }
