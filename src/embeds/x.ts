@@ -12,8 +12,6 @@ const embedHosts = {
   exact: [
     'x.com',
     'twitter.com',
-    'platform.twitter.com',
-    'platform.x.com',
     'mobile.twitter.com',
     nitterHostRegex,
     'xcancel.com', // Nitter

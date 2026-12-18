@@ -9,8 +9,6 @@ import { embedRows } from '../utils/rows.js'
 // named, and the main URL writes the one that plays.
 const embedHosts = {
   exact: [
-    'geo.dailymotion.com',
-    'dai.ly',
     'dailymotion.com',
     'dailymotion.co.uk',
     'dailymotion.es',

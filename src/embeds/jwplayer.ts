@@ -4,13 +4,7 @@ import { embedRows } from '../utils/rows.js'
 // Bits on the Run, JW Player's former name, served the same player routes on its own host, and
 // its media and player ids play on `cdn.jwplayer.com`.
 const embedHosts = {
-  exact: [
-    'cdn.jwplayer.com',
-    'content.jwplatform.com',
-    'content.bitsontherun.com',
-    'jwpsrv.com',
-    'www.thrashermagazine.com',
-  ],
+  exact: ['cdn.jwplayer.com', 'content.jwplatform.com', 'content.bitsontherun.com'],
 }
 
 // The first hyphen ends the media id and starts the player id.

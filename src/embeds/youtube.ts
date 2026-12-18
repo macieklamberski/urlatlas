@@ -30,8 +30,6 @@ const embedHosts = {
     'web1.nyc.youtube.com',
     'youtube-nocookie.com',
     'www.youtube-nocookie.com',
-    'youtu.be',
-    'youtube.googleapis.com',
     frontendHostRegex,
     'invidio.us', // Invidious
     'yewtu.be', // Invidious

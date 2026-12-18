@@ -3,8 +3,6 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
-const embedHosts = { exact: [...hosts.exact, 'widget.spreaker.com'] }
-
 // An id is digits: `episode_id=latest` names no episode.
 const checks = { episodeId: digitsRegex, showId: digitsRegex, slug: wordOrHyphenRegex }
 
@@ -36,7 +34,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: embedHosts,
+  hosts,
   checks,
   isQueryKept: false,
   lenient: { trailingSlash: true },

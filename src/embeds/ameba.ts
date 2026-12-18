@@ -3,9 +3,6 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// The movie player lives on a host of its own.
-const embedHosts = { exact: [...hosts.exact, 'static.blog-video.jp'] }
-
 // An entry ID and an image ID are digits, which is where an image page's two IDs split.
 const checks = { entryId: digitsRegex, imageId: digitsRegex }
 
@@ -40,7 +37,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: embedHosts,
+  hosts,
   checks,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },
