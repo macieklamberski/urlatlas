@@ -2,9 +2,9 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // Every publisher plays its videos on its own `customer-{code}` label, and the shared player on
-// the videodelivery.net hosts.
+// `iframe.videodelivery.net` and `watch.videodelivery.net` serves the same routes.
 const accountHosts = {
-  exact: ['iframe.videodelivery.net', 'watch.videodelivery.net', 'embed.videodelivery.net'],
+  exact: ['iframe.videodelivery.net', 'watch.videodelivery.net'],
   tenant: ['cloudflarestream.com'],
 }
 

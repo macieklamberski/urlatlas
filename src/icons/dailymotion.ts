@@ -1,7 +1,7 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-export const imageHosts = { exact: [/^s\d+\.dmcdn\.net$/, 'api.dailymotion.com'] }
+export const imageHosts = { exact: [/^s\d+\.dmcdn\.net$/] }
 
 // An account without an avatar gets the generic silhouette under /d/.
 const icons = iconRows([

@@ -5,7 +5,7 @@ import { hexOrHyphenRegex } from '../utils/urls.js'
 // The retired players named a video by its feed on the widget host. The regional
 // `video.corrieredelmezzogiorno.corriere.it` keeps videos of its own, which `video.corriere.it`
 // answers with 404, so its rows write `video.corriere.it` alone.
-const hosts = { exact: ['video.corriere.it'], subdomain: ['corriereobjects.it'] }
+const hosts = { subdomain: ['corriereobjects.it'] }
 
 // A video is a uuid, or a number on the oldest ones, so a section or a slug of a page reads as no
 // video.

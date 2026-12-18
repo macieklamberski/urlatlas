@@ -3,7 +3,7 @@ import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // tiktok.com answers 301 onto www.
-const embedHosts = { exact: ['tiktok.com', 'm.tiktok.com'] }
+const embedHosts = { exact: ['tiktok.com'] }
 
 // A video id is digits, which tells `/embed/{id}` from the creator frame `/embed/@{handle}`.
 const checks = { id: digitsRegex }

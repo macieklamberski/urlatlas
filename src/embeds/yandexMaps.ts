@@ -4,7 +4,7 @@ import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Each country host serves the same widget in its own language, as `yandex.com` in English, so a
 // frame keeps the host it names.
-const hosts = { exact: [getBrandDomainCheck('yandex'), 'api-maps.yandex.ru'] }
+const hosts = { exact: [getBrandDomainCheck('yandex')] }
 
 // A Constructor map is `um=constructor:{id}`. The widget shows no map for the prefix in capitals,
 // so the main URL writes it in lowercase. The same `um` also carries `mymaps:` maps, which no row

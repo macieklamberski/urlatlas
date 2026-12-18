@@ -4,15 +4,7 @@ import { dotlessRegex } from '../utils/urls.js'
 
 // `video.wordpress.com` is the player host the oEmbed answer writes, and `videopress.com` serves
 // the same player. Both answer 301 from `www`.
-const embedHosts = {
-  exact: [
-    'videopress.com',
-    'video.wordpress.com',
-    'v0.wordpress.com',
-    's0.videopress.com',
-    'v.wordpress.com',
-  ],
-}
+const embedHosts = { exact: ['videopress.com', 'video.wordpress.com'] }
 
 // A guid never holds a dot, so a root file on the Flash host, as a swf, names no video.
 const checks = { guid: dotlessRegex }
