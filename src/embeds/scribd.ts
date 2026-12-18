@@ -2,8 +2,8 @@ import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // Every language host of scribd.com, as `fr.` and `de.`, serves the same routes, and so did `d.`,
-// the host of the retired Flash viewer.
-const documentHosts = { subdomain: ['scribd.com'] }
+// the host of the retired Flash viewer, which loaded from `d1.scribdassets.com`.
+const embedHosts = { exact: ['d1.scribdassets.com'], subdomain: ['scribd.com'] }
 
 // The parameters an embed keeps: the access key a private document opens only with, and the page
 // reading starts on.
@@ -42,7 +42,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: documentHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },
 }

@@ -21,4 +21,7 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const wix = definePageUrls(pages, { hosts, checks })
+export const wix = definePageUrls(pages, {
+  hosts: { ...hosts, exact: ['static.parastorage.com'] },
+  checks,
+})

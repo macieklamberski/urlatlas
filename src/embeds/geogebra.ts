@@ -4,7 +4,9 @@ import { embedRows } from '../utils/rows.js'
 // The bare domain answers 302 onto `www`. The retired `tube` host no longer resolves, and its
 // numeric ids still name materials: the materials API answers for them under their new id, and the
 // material page answers 301 onto it.
-const embedHosts = { exact: ['www.geogebra.org', 'geogebra.org', 'tube.geogebra.org'] }
+const embedHosts = {
+  exact: ['www.geogebra.org', 'geogebra.org', 'tube.geogebra.org', 'ggbm.at', 'ggbtu.be'],
+}
 
 // The share dialog frames a material on `/material/iframe/id/{id}`. `width` and `height` set the
 // size the applet is laid out at before it is scaled into the frame, and the applet lays out at

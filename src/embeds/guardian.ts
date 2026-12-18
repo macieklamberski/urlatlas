@@ -3,7 +3,14 @@ import { embedRows } from '../utils/rows.js'
 
 // `guardian.co.uk` answers 301 onto `www.theguardian.com` with the path kept, and the apex
 // `theguardian.com` onto `www`.
-const pageHosts = { exact: ['theguardian.com', 'guardian.co.uk'] }
+const embedHosts = {
+  exact: [
+    'theguardian.com',
+    'guardian.co.uk',
+    'embed.theguardian.com',
+    'embedded-video.guardianapps.co.uk',
+  ],
+}
 
 // The player's path is the video page's own, behind `/embed/video`. The server answers 404 to a
 // route word in another case and to a trailing slash. The retired Flash player named its video by
@@ -29,7 +36,7 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  hosts: pageHosts,
+  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true },
 }
