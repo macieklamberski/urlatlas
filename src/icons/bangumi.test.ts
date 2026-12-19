@@ -24,6 +24,13 @@ describe('bangumi', () => {
     expect(isPlaceholder).toBe(true)
   })
 
+  it('should read a resized default avatar as a placeholder', () => {
+    const value = 'https://lain.bgm.tv/r/200/pic/user/l/icon.jpg'
+    const isPlaceholder = bangumi.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
   it('should not read an uploaded avatar', () => {
     const value = 'https://lain.bgm.tv/pic/user/l/000/00/00/2.jpg?r=1322480632'
 

@@ -1,7 +1,7 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-// A site can turn the users route off, and then answers 404.
+// A site can turn the users route off, and then answers 404, as every wordpress.com site does.
 const icons = iconRows([
   {
     key: 'author',

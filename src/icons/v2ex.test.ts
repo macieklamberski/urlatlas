@@ -31,4 +31,17 @@ describe('v2ex', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should read the default node image as a placeholder', () => {
+    const value = 'https://www.v2ex.com/static/img/node_default_large.png'
+    const isPlaceholder = v2ex.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should not read another static image as a placeholder', () => {
+    const value = 'https://www.v2ex.com/static/img/v2ex@2x.png'
+
+    expect(v2ex.readUrl(value)).toBeUndefined()
+  })
 })
