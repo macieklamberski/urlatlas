@@ -5,7 +5,7 @@ describe('stackExchange', () => {
   it('should build the API URL of a user on a site', () => {
     const value = {
       userId: '22656',
-      site: 'stackoverflow.com',
+      host: 'stackoverflow.com',
     }
     const expected = 'https://api.stackexchange.com/2.3/users/22656?site=stackoverflow.com'
 
@@ -15,7 +15,7 @@ describe('stackExchange', () => {
   it('should build the API URL of a user on a network site', () => {
     const value = {
       userId: '2',
-      site: 'math.stackexchange.com',
+      host: 'math.stackexchange.com',
     }
     const expected = 'https://api.stackexchange.com/2.3/users/2?site=math.stackexchange.com'
 
@@ -25,7 +25,7 @@ describe('stackExchange', () => {
   it('should give the profile image pointer of a user', () => {
     const value = {
       userId: '22656',
-      site: 'stackoverflow.com',
+      host: 'stackoverflow.com',
     }
     const expected = ['/items/0/profile_image']
     const entry = stackExchange.getIconEntry('user', value)
