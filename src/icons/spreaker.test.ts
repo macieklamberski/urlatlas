@@ -31,4 +31,12 @@ describe('spreaker', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should read the stock microphone image as a placeholder', () => {
+    const value =
+      'https://d3wo5wojvuv7l.cloudfront.net/images.spreaker.com/nuvolari-assets/green_square_mic.jpg'
+    const isPlaceholder = spreaker.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
 })

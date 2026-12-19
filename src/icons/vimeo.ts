@@ -17,18 +17,6 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/portrait_huge'],
   },
-  {
-    key: 'group',
-    main: '{scheme}://vimeo.com/api/v2/group/{group}/info.json',
-    isBuildOnly: true,
-    pointers: ['/logo'],
-  },
-  {
-    key: 'channel',
-    main: '{scheme}://vimeo.com/api/v2/channel/{channel}/info.json',
-    isBuildOnly: true,
-    pointers: ['/logo'],
-  },
 ])
 
 export const vimeo = defineIconUrls(icons)

@@ -16,4 +16,12 @@ describe('hearthis', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should read the stock user image as a placeholder', () => {
+    const value =
+      'https://img.hearthis.at/7/5/8/_/uploads/dummy/user/w512_h512_q70_ptrue_v2_----cropped_user_00857.png'
+    const isPlaceholder = hearthis.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
 })

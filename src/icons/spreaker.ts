@@ -1,7 +1,14 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
+// A show without cover art gets a stock microphone image from nuvolari-assets, and a user without
+// an image gets null.
 const icons = iconRows([
+  {
+    key: 'show',
+    main: '{scheme}://d3wo5wojvuv7l.cloudfront.net/images.spreaker.com/nuvolari-assets/{file}',
+    isPlaceholder: true,
+  },
   {
     key: 'show',
     main: '{scheme}://api.spreaker.com/v2/shows/{showId}',
