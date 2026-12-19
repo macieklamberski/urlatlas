@@ -23,6 +23,13 @@ describe('internetArchive', () => {
     expect(isPlaceholder).toBe(true)
   })
 
+  it('should read the unknown account picture as a placeholder', () => {
+    const value = 'https://archive.org/images/person2.png'
+    const isPlaceholder = internetArchive.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
   it('should read the not found picture as a placeholder', () => {
     const value = 'https://archive.org/images/notfound.png'
     const isPlaceholder = internetArchive.readUrl(value)?.row.isPlaceholder
