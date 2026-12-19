@@ -4,7 +4,7 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'user',
-    main: 'https://qiita.com/api/v2/users/{username}',
+    main: '{scheme}://qiita.com/api/v2/users/{username}',
     isBuildOnly: true,
     pointers: ['/profile_image_url'],
   },

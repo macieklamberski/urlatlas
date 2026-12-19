@@ -4,13 +4,13 @@ import { iconRows } from '../utils/rows.js'
 const icons = iconRows([
   {
     key: 'member',
-    main: 'https://www.v2ex.com/api/members/show.json?username={username}',
+    main: '{scheme}://www.v2ex.com/api/members/show.json?username={username}',
     isBuildOnly: true,
     pointers: ['/avatar_large'],
   },
   {
     key: 'node',
-    main: 'https://www.v2ex.com/api/nodes/show.json?name={node}',
+    main: '{scheme}://www.v2ex.com/api/nodes/show.json?name={node}',
     isBuildOnly: true,
     pointers: ['/avatar_large'],
   },
