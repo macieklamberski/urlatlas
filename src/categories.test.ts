@@ -140,6 +140,7 @@ const iconCases: Array<[name: string, table: RowTable]> = Object.entries(icons)
 // Keys of a platform with no pages table, as a Gravatar avatar, which no page row names.
 const unpagedKeys: Record<string, Array<string>> = {
   gravatar: ['user'],
+  hatena: ['user'],
   x: ['profile'],
 }
 
