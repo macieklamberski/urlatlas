@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'bun:test'
+import { vimeo } from './vimeo.js'
+
+describe('vimeo', () => {
+  it('should build the API URL of a user', () => {
+    const value = { username: 'staff' }
+    const expected = 'https://vimeo.com/api/v2/staff/info.json'
+
+    expect(vimeo.buildUrl('user', value)).toBe(expected)
+  })
+
+  it('should give the portrait pointer of a user', () => {
+    const value = { username: 'staff' }
+    const expected = ['/portrait_huge']
+    const entry = vimeo.getIconEntry('user', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
+
+  it('should build the API URL of a group', () => {
+    const value = { group: 'motion' }
+    const expected = 'https://vimeo.com/api/v2/group/motion/info.json'
+
+    expect(vimeo.buildUrl('group', value)).toBe(expected)
+  })
+
+  it('should give the logo pointer of a channel', () => {
+    const value = { channel: 'staffpicks' }
+    const expected = ['/logo']
+    const entry = vimeo.getIconEntry('channel', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
+
+  it('should read the default portrait as a placeholder', () => {
+    const value = 'https://i.vimeocdn.com/portrait/defaults-blue-v2_300x300?region=us'
+    const isPlaceholder = vimeo.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should not read an uploaded portrait as a placeholder', () => {
+    const value =
+      'https://i.vimeocdn.com/portrait/121863746_300x300?subrect=0%2C0%2C344%2C344&r=cover&v=1&region=us'
+    const isPlaceholder = vimeo.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBeUndefined()
+  })
+})
