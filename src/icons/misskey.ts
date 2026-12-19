@@ -5,7 +5,8 @@ import { iconRows } from '../utils/rows.js'
 // identicons off redirects to avatar.png. An unknown account redirects to user-unknown.png.
 const icons = iconRows([
   { key: 'profile', main: '{scheme}://{host}/identicon/{acct}', isPlaceholder: true },
-  { key: 'profile', main: '{scheme}://{host}/static-assets/{file}', isPlaceholder: true },
+  { key: 'profile', main: '{scheme}://{host}/static-assets/avatar.png', isPlaceholder: true },
+  { key: 'profile', main: '{scheme}://{host}/static-assets/user-unknown.png', isPlaceholder: true },
   // The route redirects to the avatar on the instance's media proxy.
   { key: 'profile', main: '{scheme}://{host}/avatar/@{username}' },
 ])

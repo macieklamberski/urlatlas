@@ -38,4 +38,10 @@ describe('misskey', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should not read another static asset as a placeholder', () => {
+    const value = 'https://misskey.io/static-assets/splash.png'
+
+    expect(misskey.readUrl(value, { isAnyHost: true })).toBeUndefined()
+  })
 })

@@ -9,4 +9,11 @@ describe('friendica', () => {
 
     expect(site?.buildUrl('profile', value)).toBe(expected)
   })
+
+  it('should read the default photo on any node as a placeholder', () => {
+    const value = 'https://libranet.de/images/person-300.jpg'
+    const isPlaceholder = friendica.readUrl(value, { isAnyHost: true })?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
 })
