@@ -14,7 +14,6 @@ const embedCases: Array<EmbedCase> = [
     'album',
     {
       album: '1196866932',
-      rest: 'size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=small/transparent=true/',
     },
   ],
   ['https://bandcamp.com/EmbeddedPlayer/?album=1196866932', 'album', { album: '1196866932' }],
@@ -24,7 +23,6 @@ const embedCases: Array<EmbedCase> = [
     'album',
     {
       album: '1866610573',
-      rest: 'size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/tracklist=true/tracks=1112563518,682497575,1160362223,1285506387,4133464774/esig=7adbc523e32b7a4fee12470d506dc15a/',
     },
   ],
   [
@@ -32,9 +30,7 @@ const embedCases: Array<EmbedCase> = [
     'album',
     {
       album: '2182110545',
-      options: 'size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=small',
       start: '38',
-      rest: 'transparent=true/',
     },
   ],
   [
@@ -42,9 +38,7 @@ const embedCases: Array<EmbedCase> = [
     'track',
     {
       album: '1578579597',
-      options: 'size=large/bgcol=333333/tracklist=false/artwork=small',
       track: '1637967854',
-      rest: 'transparent=true/',
     },
   ],
   [
@@ -57,27 +51,20 @@ const embedCases: Array<EmbedCase> = [
     'track',
     {
       album: '3807347294',
-      options:
-        'size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/tracklist=false',
       track: '2464352004',
-      rest: 'esig=76671557f3fab5a5a868dbbabaa73d70/',
     },
   ],
   [
     'https://bandcamp.com/EmbeddedPlayer/v=2/track=2747530839/album=2568747696/size=large/bgcol=ffffff/',
     'track',
-    { track: '2747530839', album: '2568747696', rest: 'size=large/bgcol=ffffff/' },
+    { track: '2747530839', album: '2568747696' },
   ],
   [
     'https://bandcamp.com/EmbeddedPlayer/track=1637967854/size=large/tracklist=false/artwork=small/',
     'track',
     { track: '1637967854' },
   ],
-  [
-    'https://bandcamp.com/EmbeddedPlayer/track=42/size=tall/',
-    'track',
-    { track: '42', rest: 'size=tall/' },
-  ],
+  ['https://bandcamp.com/EmbeddedPlayer/track=42/size=tall/', 'track', { track: '42' }],
   [
     'https://bandcamp.com/VideoEmbed?track=2729551355&bgcol=333333&linkcol=e99708',
     'video',
@@ -87,16 +74,13 @@ const embedCases: Array<EmbedCase> = [
     'https://bandcamp.com/EmbeddedPlayer/size=large/bgcol=ffffff/linkcol=333333/tracklist=false/artwork=small/track=1637967854/transparent=true/',
     'track',
     {
-      options: 'size=large/bgcol=ffffff/linkcol=333333/tracklist=false/artwork=small',
       track: '1637967854',
-      rest: 'transparent=true/',
     },
   ],
   [
     'https://bandcamp.com/EmbeddedPlayer/size=large/bgcol=ffffff/linkcol=333333/tracklist=false/artwork=small/album=1578579597/',
     'album',
     {
-      options: 'size=large/bgcol=ffffff/linkcol=333333/tracklist=false/artwork=small',
       album: '1578579597',
     },
   ],
@@ -106,7 +90,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://bandcamp.com/EmbeddedPlayer/ALBUM=3373381116/size=large/',
     'album',
-    { album: '3373381116', rest: 'size=large/' },
+    { album: '3373381116' },
   ],
   ['https://bandcamp.com/EmbeddedPlayer/album=1196866932', 'album', { album: '1196866932' }],
 ]
