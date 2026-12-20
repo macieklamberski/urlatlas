@@ -19,6 +19,22 @@ const thumbnailCases: Array<ThumbnailCase> = [
     'video',
     { scheme: 'https', host: 'www.dailymotion.com', size: '160x120', id: 'x7tgad0' },
   ],
+  [
+    'https://www.dailymotion.com/thumbnail/video/x7tgad0_the-new-dailymotion',
+    'video',
+    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0', slug: 'the-new-dailymotion' },
+  ],
+  [
+    'https://www.dailymotion.com/thumbnail/160x120/video/x7tgad0_the-new-dailymotion',
+    'video',
+    {
+      scheme: 'https',
+      host: 'www.dailymotion.com',
+      size: '160x120',
+      id: 'x7tgad0',
+      slug: 'the-new-dailymotion',
+    },
+  ],
 ]
 
 const refusedThumbnailValues: Array<string> = [
@@ -32,6 +48,10 @@ const thumbnailMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://www.dailymotion.com/thumbnail/160x120/video/x7tgad0',
+    'https://www.dailymotion.com/thumbnail/video/x7tgad0',
+  ],
+  [
+    'https://www.dailymotion.com/thumbnail/video/x7tgad0_the-new-dailymotion',
     'https://www.dailymotion.com/thumbnail/video/x7tgad0',
   ],
   [
