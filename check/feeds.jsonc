@@ -2280,7 +2280,10 @@
     ]
   },
   "weebly": {
-    "weebly:blog": ["https://ukiyaseed.weebly.com/1/feed", "https://ukiyaseed.weebly.com/blog/feed"]
+    "weebly:blog": [
+      "https://burnsidechurch.weebly.com/blog/feed",
+      "https://ukiyaseed.weebly.com/1/feed"
+    ]
   },
   "wikidot": {
     "wikidot:forum-category-posts": "https://0-eetstoornissen-0.wikidot.com/feed/forum/cp-126694.xml",
