@@ -28,13 +28,14 @@ const checks = {
 // names the video and a hash two segments further down, and the player ignores a hash on a public
 // video.
 const embeds = embedRows([
-  // Vimeo's oEmbed writes a showcase's frame as `/embed2`. The retired showcase player
-  // `player.vimeo.com/hubnut/album/{id}` answers 404 while the same id plays on `/embed`.
+  // Vimeo's oEmbed writes a showcase's frame as `/embed2`, and `/embed` plays the same showcase.
+  // The retired showcase player `player.vimeo.com/hubnut/album/{id}` answers 404 while the same id
+  // plays on `/embed2`.
   {
     key: 'showcase',
-    main: 'https://vimeo.com/showcase/{showcaseId}/embed',
+    main: 'https://vimeo.com/showcase/{showcaseId}/embed2',
     aliases: [
-      'https://vimeo.com/showcase/{showcaseId}/embed2',
+      'https://vimeo.com/showcase/{showcaseId}/embed',
       'https://vimeo.com/album/{showcaseId}/embed',
       'https://vimeo.com/album/{showcaseId}',
       'https://player.vimeo.com/hubnut/album/{showcaseId}',
