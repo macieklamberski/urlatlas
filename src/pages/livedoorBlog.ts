@@ -2,10 +2,13 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 
 export const hosts = {
+  exact: ['blog.livedoor.jp'],
   tenant: ['blog.jp', 'doorblog.jp', 'ldblog.jp', 'livedoor.biz', 'livedoor.blog'],
 }
 
+// A blog on the shared host names itself in the path, as `blog.livedoor.jp/alice/`.
 const pages = urlRows([
+  { key: 'blog', main: 'http://blog.livedoor.jp/{blog}{/tail*}' },
   {
     key: 'category',
     main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html',

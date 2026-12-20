@@ -1148,6 +1148,8 @@
       "https://strong99.livedoor.biz/archives/cat_10027036.xml"
     ],
     "livedoor-blog:posts": [
+      "http://blog.livedoor.jp/kuma_road51/index.rdf",
+      "http://blog.livedoor.jp/kuma_road51/atom.xml",
       "https://2chopmt.blog.jp/index.rdf",
       "https://2chopmt.blog.jp/atom.xml",
       "https://chikakb.ldblog.jp/index.rdf",
