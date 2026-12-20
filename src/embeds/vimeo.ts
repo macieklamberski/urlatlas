@@ -147,6 +147,7 @@ const embeds = embedRows([
       'https://vimeo.com/{id}?t={queryT}{&loop}#t={+t}',
       'https://vimeo.com/{id}{?loop}#t={+t}',
       'https://vimeo.com/{id}{?loop}#t={+t}&{+glued}',
+      'https://vimeo.com/m/{id}{?loop}#t={+t}',
       'https://player2.vimeo.com/video/{id}{?loop}#t={+t}',
       'https://vimeo.com/channels/{channel}/{id}{?loop}#t={+t}',
       'https://vimeo.com/groups/{group}/videos/{id}{?loop}#t={+t}',
@@ -197,6 +198,8 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFragmentKept: false,
+  // A URL a row's checks refuse reads on, so the hash row's `vimeo.com/{id}/{h}`, which refuses
+  // the `m` of the old mobile page `/m/{id}`, hands it to the video rows.
   isFallThrough: true,
   lenient: { hostWww: true, trailingSlash: true },
 }
