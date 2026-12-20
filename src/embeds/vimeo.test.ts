@@ -99,6 +99,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ['https://player.vimeo.com/video/76979871/', 'video', { id: '76979871' }],
   ['https://vimeo.com/showcase/5371408/', 'showcase', { showcaseId: '5371408' }],
   ['https://vimeo.com/event/4250496/embed/', 'event', { eventId: '4250496' }],
+  ['https://player.vimeo.com/VIDEO/76979871', 'video', { id: '76979871' }],
   [
     'http://www.vimeo.com/moogaloop.swf?clip_id=8944133&server=www.vimeo.com',
     'video',
@@ -433,6 +434,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.vimeo.com/76979871', 'https://player.vimeo.com/video/76979871'],
   ['https://vimeo.com/76979871/', 'https://player.vimeo.com/video/76979871'],
+  ['https://player.vimeo.com/VIDEO/76979871', 'https://player.vimeo.com/video/76979871'],
   [
     'http://www.vimeo.com/moogaloop.swf?clip_id=8944133&server=www.vimeo.com',
     'https://player.vimeo.com/video/8944133',

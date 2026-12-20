@@ -201,7 +201,7 @@ const embedOptions = {
   // A URL a row's checks refuse reads on, so the hash row's `vimeo.com/{id}/{h}`, which refuses
   // the `m` of the old mobile page `/m/{id}`, hands it to the video rows.
   isFallThrough: true,
-  lenient: { hostWww: true, trailingSlash: true },
+  lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const vimeo = defineEmbedUrls(embeds, embedOptions)
