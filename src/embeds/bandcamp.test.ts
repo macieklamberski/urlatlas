@@ -190,6 +190,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
   ],
   [
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=small/bgcol=ffffff/track=2747530839/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
     'https://bandcamp.com/EmbeddedPlayer/v=2/track=2747530839/album=2568747696/',
     'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
   ],
