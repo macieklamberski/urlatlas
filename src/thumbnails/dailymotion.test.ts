@@ -17,7 +17,12 @@ const thumbnailCases: Array<ThumbnailCase> = [
   [
     'https://www.dailymotion.com/thumbnail/160x120/video/x7tgad0',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.com', size: '160x120', id: 'x7tgad0' },
+    { scheme: 'https', size: '160x120', id: 'x7tgad0' },
+  ],
+  [
+    'https://dailymotion.com/thumbnail/160x120/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', size: '160x120', id: 'x7tgad0' },
   ],
   [
     'https://www.dailymotion.com/thumbnail/video/x7tgad0_the-new-dailymotion',
@@ -47,8 +52,8 @@ const thumbnailMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.dailymotion.com/thumbnail/video/x7tgad0',
   ],
   [
+    'https://www.dailymotion.com/thumbnail/160x120/video/x7tgad0_the-new-dailymotion',
     'https://www.dailymotion.com/thumbnail/160x120/video/x7tgad0',
-    'https://www.dailymotion.com/thumbnail/video/x7tgad0',
   ],
   [
     'https://www.dailymotion.com/thumbnail/video/x7tgad0_the-new-dailymotion',
@@ -56,7 +61,7 @@ const thumbnailMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://dailymotion.com/thumbnail/320x240/video/xdnlh',
-    'https://www.dailymotion.com/thumbnail/video/xdnlh',
+    'https://www.dailymotion.com/thumbnail/320x240/video/xdnlh',
   ],
 ]
 
@@ -76,6 +81,16 @@ describe('dailymotion', () => {
   it('should build the thumbnail of a video', () => {
     const values = { id: 'x7tgad0' }
     const expected = 'https://www.dailymotion.com/thumbnail/video/x7tgad0'
+
+    expect(dailymotion.buildUrl('video', values)).toBe(expected)
+  })
+
+  it('should build the thumbnail of a video at a size', () => {
+    const values = {
+      id: 'x7tgad0',
+      size: '160x120',
+    }
+    const expected = 'https://www.dailymotion.com/thumbnail/160x120/video/x7tgad0'
 
     expect(dailymotion.buildUrl('video', values)).toBe(expected)
   })
