@@ -1,6 +1,9 @@
-import { checks, hosts } from '../pages/livedoorBlog.js'
+import { hosts } from '../pages/livedoorBlog.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+const checks = { category: digitsRegex }
 
 const feeds = feedRows([
   {
