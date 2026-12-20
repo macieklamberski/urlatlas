@@ -177,6 +177,8 @@ const embeds = embedRows([
       'https://player2.vimeo.com/video/{id}{?loop}',
       'https://vimeo.com/{id}{?loop}',
       'https://vimeo.com/m/{id}', // The old mobile page, which redirects to `/{id}`
+      // The owner's settings page, which sends anyone else to `/{id}`.
+      'https://vimeo.com/manage/videos/{id}',
       'https://vimeo.com/channels/{channel}/{id}{?loop}',
       'https://vimeo.com/groups/{group}/videos/{id}{?loop}',
       'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}',
