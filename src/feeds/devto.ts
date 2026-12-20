@@ -3,10 +3,14 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
 // `/feed/latest` reads before `/feed/{owner}`, so a user named latest reads as the latest feed.
-// `/rss` serves the same channel as `/feed`, which the page links, so its row only claims.
-// `/feed.rss` serves other items than `/feed`, so only the deeper feeds take a `.rss` alias.
+// `/rss` and `/feed.rss` serve the same channel as `/feed`, which the page links, each from its
+// own cache entry, so their items lag `/feed` by the cache's age.
 const feeds = feedRows([
-  { key: 'community', main: '{scheme}://dev.to/feed', aliases: ['{scheme}://dev.to/rss'] },
+  {
+    key: 'community',
+    main: '{scheme}://dev.to/feed',
+    aliases: ['{scheme}://dev.to/rss', '{scheme}://dev.to/feed.rss'],
+  },
   {
     key: 'latest',
     main: '{scheme}://dev.to/feed/latest',

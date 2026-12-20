@@ -14,7 +14,7 @@ const pages = urlRows([
   {
     key: 'home',
     main: '{scheme}://dev.to',
-    aliases: ['{scheme}://dev.to/feed', '{scheme}://dev.to/rss'],
+    aliases: ['{scheme}://dev.to/feed', '{scheme}://dev.to/rss', '{scheme}://dev.to/feed.rss'],
   },
   {
     key: 'latest',

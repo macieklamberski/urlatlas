@@ -9,6 +9,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dev.to/feed', { key: 'devto:community' }],
   ['http://dev.to/feed', { key: 'devto:community' }],
   ['https://dev.to/rss', { key: 'devto:community' }],
+  ['https://dev.to/feed.rss', { key: 'devto:community' }],
   ['https://dev.to/feed/latest', { key: 'devto:latest' }],
   ['https://dev.to/feed/latest.rss', { key: 'devto:latest' }],
   ['https://dev.to/feed/tag/log4j2', { key: 'devto:tag' }],
@@ -29,6 +30,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dev.to/rss', 'https://dev.to/feed'],
+  ['https://dev.to/feed.rss', 'https://dev.to/feed'],
   ['https://dev.to/feed/latest.rss', 'https://dev.to/feed/latest'],
   ['https://dev.to/feed/tag/log4j2.rss', 'https://dev.to/feed/tag/log4j2'],
   ['https://dev.to/feed/carol.rss', 'https://dev.to/feed/carol'],
@@ -55,6 +57,7 @@ const pageCases: Array<PageCase> = [
   ['https://dev.to/tag/javascript', 'tag', { tag: 'javascript' }],
   ['https://dev.to/feed', 'home', {}],
   ['https://dev.to/rss', 'home', {}],
+  ['https://dev.to/feed.rss', 'home', {}],
   ['https://dev.to/feed/latest', 'latest', {}],
   ['https://dev.to/feed/latest.rss', 'latest', {}],
   ['https://dev.to/feed/tag/javascript', 'tag', { tag: 'javascript' }],
@@ -190,9 +193,9 @@ describe('devto', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the community feed at /feed and at /rss', () => {
+    it('should return the community feed at /feed, /rss and /feed.rss', () => {
       const expected: FeedSpellings = {
-        uri: ['https://dev.to/feed', 'https://dev.to/rss'],
+        uri: ['https://dev.to/feed', 'https://dev.to/rss', 'https://dev.to/feed.rss'],
         hint: { key: 'devto:community' },
       }
 
