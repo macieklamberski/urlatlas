@@ -10,8 +10,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://dev.to/feed', { key: 'devto:community' }],
   ['https://dev.to/rss', { key: 'devto:community' }],
   ['https://dev.to/feed/latest', { key: 'devto:latest' }],
+  ['https://dev.to/feed/latest.rss', { key: 'devto:latest' }],
   ['https://dev.to/feed/tag/log4j2', { key: 'devto:tag' }],
+  ['https://dev.to/feed/tag/log4j2.rss', { key: 'devto:tag' }],
   ['https://dev.to/feed/carol', { key: 'devto:posts' }],
+  ['https://dev.to/feed/carol.rss', { key: 'devto:posts' }],
   ['http://dev.to/feed/carol', { key: 'devto:posts' }],
 ]
 
@@ -26,6 +29,9 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dev.to/rss', 'https://dev.to/feed'],
+  ['https://dev.to/feed/latest.rss', 'https://dev.to/feed/latest'],
+  ['https://dev.to/feed/tag/log4j2.rss', 'https://dev.to/feed/tag/log4j2'],
+  ['https://dev.to/feed/carol.rss', 'https://dev.to/feed/carol'],
   ['http://dev.to/feed', 'http://dev.to/feed'],
   ['http://dev.to/feed/carol', 'http://dev.to/feed/carol'],
 ]
@@ -46,6 +52,15 @@ const pageCases: Array<PageCase> = [
   ['https://dev.to/', 'home', {}],
   ['https://dev.to/thepracticaldev', 'profile', { owner: 'thepracticaldev' }],
   ['https://dev.to/latest', 'latest', {}],
+  ['https://dev.to/tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://dev.to/feed', 'home', {}],
+  ['https://dev.to/rss', 'home', {}],
+  ['https://dev.to/feed/latest', 'latest', {}],
+  ['https://dev.to/feed/latest.rss', 'latest', {}],
+  ['https://dev.to/feed/tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://dev.to/feed/tag/javascript.rss', 'tag', { tag: 'javascript' }],
+  ['https://dev.to/feed/carol', 'profile', { owner: 'carol' }],
+  ['https://dev.to/feed/carol.rss', 'profile', { owner: 'carol' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -184,10 +199,10 @@ describe('devto', () => {
       expect(devto.feeds.getFeedSpellings('community')).toEqual(expected)
     })
 
-    it('should return the posts feed of an owner in its one spelling', () => {
+    it('should return the posts feed of an owner with and without .rss', () => {
       const value = { owner: 'carol' }
-      const expected: FeedEntry = {
-        uri: 'https://dev.to/feed/carol',
+      const expected: FeedSpellings = {
+        uri: ['https://dev.to/feed/carol', 'https://dev.to/feed/carol.rss'],
         hint: { key: 'devto:posts' },
       }
 
