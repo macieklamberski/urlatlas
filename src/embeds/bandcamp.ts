@@ -78,7 +78,7 @@ const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,
   isFallThrough: true,
-  lenient: { textCase: true, trailingSlash: true },
+  lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const bandcamp = defineEmbedUrls(embeds, embedOptions)

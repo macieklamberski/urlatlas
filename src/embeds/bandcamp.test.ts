@@ -181,9 +181,61 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://bandcamp.com/VideoEmbed?track=1959185434&bgcol=ffffff',
     'https://bandcamp.com/VideoEmbed?track=1959185434',
   ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/track=2747530839/transparent=true/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/track=2747530839/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/v=2/track=2747530839/album=2568747696/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/album=2182110545/size=large/bgcol=333333/artwork=small/t=38/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2182110545/size=large/tracklist=false/artwork=small/t=38/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/album=2182110545/t=38/transparent=true/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2182110545/size=large/tracklist=false/artwork=small/t=38/',
+  ],
+  [
+    'http://bandcamp.com/EmbeddedPlayer.swf/album=72642761/',
+    'https://bandcamp.com/EmbeddedPlayer/album=72642761/size=large/tracklist=false/artwork=small/',
+  ],
+  [
+    'http://bandcamp.com/EmbeddedPlayer.swf/size=venti/album=2116810143/bgcol=FFFFFF/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2116810143/size=large/tracklist=false/artwork=small/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/track=1637967854/',
+    'https://bandcamp.com/EmbeddedPlayer/track=1637967854/size=large/tracklist=false/artwork=small/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/?track=1637967854',
+    'https://bandcamp.com/EmbeddedPlayer/track=1637967854/size=large/tracklist=false/artwork=small/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer/size=large/bgcol=ffffff/artwork=small/track=1637967854/',
+    'https://bandcamp.com/EmbeddedPlayer/track=1637967854/size=large/tracklist=false/artwork=small/',
+  ],
+  [
+    'http://bandcamp.com/EmbeddedPlayer.swf/track=3674563552/',
+    'https://bandcamp.com/EmbeddedPlayer/track=3674563552/size=large/tracklist=false/artwork=small/',
+  ],
+  [
+    'http://bandcamp.com/EmbeddedPlayer.swf/size=short/track=3674563552/bgcol=FFFFFF/',
+    'https://bandcamp.com/EmbeddedPlayer/track=3674563552/size=large/tracklist=false/artwork=small/',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.bandcamp.com/EmbeddedPlayer/album=1196866932/size=large/tracklist=false/artwork=small/',
+    'https://bandcamp.com/EmbeddedPlayer/album=1196866932/size=large/tracklist=false/artwork=small/',
+  ],
   [
     'http://bandcamp.com/EmbeddedPlayer.swf/size=venti/track=3670904861',
     'https://bandcamp.com/EmbeddedPlayer/track=3670904861/size=large/tracklist=false/artwork=small/',
