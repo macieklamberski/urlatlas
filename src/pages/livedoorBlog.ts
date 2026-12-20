@@ -6,7 +6,11 @@ export const hosts = {
 }
 
 const pages = urlRows([
-  { key: 'category', main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html' },
+  {
+    key: 'category',
+    main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html',
+    aliases: ['{scheme}://{blog}.{domain}/archives/cat_{category}.xml'],
+  },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
