@@ -28,10 +28,17 @@ const checks = {
 // names the video and a hash two segments further down, and the player ignores a hash on a public
 // video.
 const embeds = embedRows([
+  // Vimeo's oEmbed writes a showcase's frame as `/embed2`. The retired showcase player
+  // `player.vimeo.com/hubnut/album/{id}` answers 404 while the same id plays on `/embed`.
   {
     key: 'showcase',
     main: 'https://vimeo.com/showcase/{showcaseId}/embed',
-    aliases: ['https://vimeo.com/album/{showcaseId}/embed', 'https://vimeo.com/album/{showcaseId}'],
+    aliases: [
+      'https://vimeo.com/showcase/{showcaseId}/embed2',
+      'https://vimeo.com/album/{showcaseId}/embed',
+      'https://vimeo.com/album/{showcaseId}',
+      'https://player.vimeo.com/hubnut/album/{showcaseId}',
+    ],
     page: { main: 'https://vimeo.com/showcase/{showcaseId}' },
   },
   // A build writes a public event unless it selects the `unlisted` variant, which keeps the hash.
@@ -167,6 +174,7 @@ const embeds = embedRows([
     aliases: [
       'https://player2.vimeo.com/video/{id}{?loop}',
       'https://vimeo.com/{id}{?loop}',
+      'https://vimeo.com/m/{id}', // The old mobile page, which redirects to `/{id}`
       'https://vimeo.com/channels/{channel}/{id}{?loop}',
       'https://vimeo.com/groups/{group}/videos/{id}{?loop}',
       'https://vimeo.com/showcase/{showcaseId}/video/{id}{?loop}',
@@ -189,6 +197,7 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFragmentKept: false,
+  isFallThrough: true,
   lenient: { hostWww: true, trailingSlash: true },
 }
 
