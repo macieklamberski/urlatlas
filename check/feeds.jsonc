@@ -1142,15 +1142,20 @@
   "livedoorBlog": {
     "livedoor-blog:category": [
       "https://anicobin.ldblog.jp/archives/cat_1080833.xml",
+      "https://ganma1123.livedoor.blog/archives/cat_1018969.xml",
       "https://kabuka-yosou.blog.jp/archives/cat_115857.xml",
       "https://pachwalker.doorblog.jp/archives/cat_841987.xml",
       "https://strong99.livedoor.biz/archives/cat_10027036.xml"
     ],
     "livedoor-blog:posts": [
+      "http://blog.livedoor.jp/kuma_road51/index.rdf",
+      "http://blog.livedoor.jp/kuma_road51/atom.xml",
       "https://2chopmt.blog.jp/index.rdf",
       "https://2chopmt.blog.jp/atom.xml",
       "https://chikakb.ldblog.jp/index.rdf",
       "https://chikakb.ldblog.jp/atom.xml",
+      "https://ganma1123.livedoor.blog/index.rdf",
+      "https://ganma1123.livedoor.blog/atom.xml",
       "https://news4vip.livedoor.biz/index.rdf",
       "https://news4vip.livedoor.biz/atom.xml",
       "https://pachwalker.doorblog.jp/index.rdf",
@@ -1210,9 +1215,15 @@
   },
   "medium": {
     "medium:posts": "https://medium.com/@ev/feed",
-    "medium:publication": "https://medium.com/feed/towards-data-science",
+    "medium:publication": [
+      "https://index.medium.com/feed",
+      "https://medium.com/feed/towards-data-science"
+    ],
     "medium:tag": "https://medium.com/feed/tag/programming",
-    "medium:tagged": "https://medium.com/feed/towards-data-science/tagged/python"
+    "medium:tagged": [
+      "https://index.medium.com/feed/tagged/work",
+      "https://medium.com/feed/towards-data-science/tagged/python"
+    ]
   },
   "megaphone": {
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
@@ -2280,7 +2291,10 @@
     ]
   },
   "weebly": {
-    "weebly:blog": ["https://ukiyaseed.weebly.com/1/feed", "https://ukiyaseed.weebly.com/blog/feed"]
+    "weebly:blog": [
+      "https://burnsidechurch.weebly.com/blog/feed",
+      "https://ukiyaseed.weebly.com/1/feed"
+    ]
   },
   "wikidot": {
     "wikidot:forum-category-posts": "https://0-eetstoornissen-0.wikidot.com/feed/forum/cp-126694.xml",

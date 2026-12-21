@@ -68,6 +68,7 @@ const unembeddedKeys: Record<string, Array<string>> = {
 
 // Values a row only reads, as a Flickr video's quality, which no embed carries.
 const readOnlyNames: Record<string, Array<string>> = {
+  'dailymotion thumbnails': ['size'],
   'flickr videos': ['quality'],
 }
 

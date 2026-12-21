@@ -139,6 +139,19 @@ const pageCases: Array<PageCase> = [
     { subdomain: 'alice', domain: 'medium.com', scheme: 'http' },
   ],
   ['https://medium.com/tag/caf%C3%A9', 'tag', { tag: 'café' }],
+  ['https://medium.com/feed/@bob', 'user', { username: 'bob' }],
+  ['https://medium.com/feed/tag/javascript', 'tag', { tag: 'javascript' }],
+  [
+    'https://medium.com/feed/towards-data-science',
+    'publication',
+    { publication: 'towards-data-science' },
+  ],
+  [
+    'https://medium.com/feed/towards-data-science/tagged/machine-learning',
+    'publication',
+    { publication: 'towards-data-science', tag: 'machine-learning' },
+  ],
+  ['https://medium.com/@', 'publication', { publication: '@' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

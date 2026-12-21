@@ -1,10 +1,27 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-// An organization's discussions page names the organization `org`.
+// Older avatars name a numbered avatar host, as `avatars3.githubusercontent.com`.
+const avatarLabelRegex = /^avatars\d*$/
+
+const checks = { label: avatarLabelRegex }
+
+// An organization's discussions page names the organization `org`. By name, the avatar host serves
+// a generic image for most organizations, so a name builds on `github.com`.
 const icons = iconRows([
-  { key: 'user', main: '{scheme}://github.com/{owner}.png' },
+  {
+    key: 'user',
+    main: '{scheme}://avatars.githubusercontent.com/u/{id}',
+    aliases: ['{scheme}://{label}.githubusercontent.com/u/{id}'],
+    variant: 'id',
+  },
+  {
+    key: 'user',
+    main: '{scheme}://github.com/{owner}.png',
+    aliases: ['{scheme}://avatars.githubusercontent.com/{owner}'],
+    variant: 'name',
+  },
   { key: 'discussions', main: '{scheme}://github.com/{org}.png', isBuildOnly: true },
 ])
 
-export const github = defineIconUrls(icons)
+export const github = defineIconUrls(icons, { checks })

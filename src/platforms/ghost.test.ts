@@ -14,6 +14,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
   ['http://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
   ['https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/', { key: 'ghost:private' }],
+  ['https://alice.ghost.io/feed/', { key: 'ghost:blog' }],
+  ['https://alice.ghost.io/tag/getting-started/feed/', { key: 'ghost:tag' }],
+  ['https://alice.ghost.io/author/jane/feed/', { key: 'ghost:author' }],
+  ['https://alice.ghost.io/archive/feed/', { key: 'ghost:collection' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -25,7 +29,16 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrls = ['http://alice.ghost.io/rss/']
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = []
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.ghost.io/feed/', 'https://alice.ghost.io/rss/'],
+  ['http://alice.ghost.io/feed/', 'http://alice.ghost.io/rss/'],
+  [
+    'https://alice.ghost.io/tag/getting-started/feed/',
+    'https://alice.ghost.io/tag/getting-started/rss/',
+  ],
+  ['https://alice.ghost.io/author/jane/feed/', 'https://alice.ghost.io/author/jane/rss/'],
+  ['https://alice.ghost.io/archive/feed/', 'https://alice.ghost.io/archive/rss/'],
+]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.ghost.io/rss', 'https://alice.ghost.io/rss/'],

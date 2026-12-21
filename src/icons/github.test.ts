@@ -9,6 +9,13 @@ describe('github', () => {
     expect(github.buildUrl('user', value)).toBe(expected)
   })
 
+  it('should build the avatar of an account id', () => {
+    const value = { id: '583231' }
+    const expected = 'https://avatars.githubusercontent.com/u/583231'
+
+    expect(github.buildUrl('user', value)).toBe(expected)
+  })
+
   it('should build the avatar of the organization a discussions page names', () => {
     const value = { org: 'community' }
     const expected = 'https://github.com/community.png'
@@ -20,5 +27,62 @@ describe('github', () => {
     const value = 'http://github.com/octocat.png'
 
     expect(github.getMainUrl(value)).toBe(value)
+  })
+
+  it('should read an avatar by name on the avatar host as the owner', () => {
+    const value = 'https://avatars.githubusercontent.com/octocat'
+    const expected = {
+      owner: 'octocat',
+      scheme: 'https',
+    }
+
+    const read = github.readUrl(value)
+
+    expect(read?.values).toEqual(expected)
+  })
+
+  it('should write an avatar by name on the avatar host as its main URL', () => {
+    const value = 'https://avatars.githubusercontent.com/octocat'
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should read an avatar by id as the account id', () => {
+    const value = 'https://avatars.githubusercontent.com/u/583231?v=4'
+    const expected = {
+      id: '583231',
+      scheme: 'https',
+    }
+
+    const read = github.readUrl(value)
+
+    expect(read?.values).toEqual(expected)
+  })
+
+  it('should read an avatar by id on a numbered avatar host as the account id', () => {
+    const value = 'https://avatars0.githubusercontent.com/u/583231'
+    const expected = {
+      label: 'avatars0',
+      id: '583231',
+      scheme: 'https',
+    }
+
+    const read = github.readUrl(value)
+
+    expect(read?.values).toEqual(expected)
+  })
+
+  it('should write an avatar by id on a numbered avatar host as its main URL', () => {
+    const value = 'https://avatars3.githubusercontent.com/u/583231?v=4'
+    const expected = 'https://avatars.githubusercontent.com/u/583231'
+
+    expect(github.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should return undefined for an id path on another githubusercontent.com host', () => {
+    const value = 'https://camo.githubusercontent.com/u/583231'
+
+    expect(github.readUrl(value)).toBeUndefined()
   })
 })
