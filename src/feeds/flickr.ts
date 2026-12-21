@@ -82,7 +82,6 @@ const feeds = feedRows([
   // Past here the table only claims, but for an album and a photostream narrowed to a tag: the
   // photos of a member's contacts, a group pool narrowed to a tag, and the photos that carry a
   // location by member, by tag, or by member or group pool narrowed to a tag.
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'photos-tag',
     main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?id={id}&tags={tags}',
@@ -92,7 +91,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/photos_public.gne?id={id}&tags={tags}&format={atomFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'photos-tag',
     main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?id={id}&tags={tags}&format=rss_200',
@@ -156,7 +154,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/photos_friends.gne?user_id={id}&format={rssFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'group-photos-tag',
     main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?g={id}&tags={tags}',
@@ -166,7 +163,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/photos_public.gne?g={id}&tags={tags}&format={atomFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'group-photos-tag',
     main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?g={id}&tags={tags}&format=rss_200',
@@ -176,7 +172,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/photos_public.gne?g={id}&tags={tags}&format={rssFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'tag',
     main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?tags={tags}',
@@ -186,7 +181,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/photos_public.gne?tags={tags}&format={atomFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'tag',
     main: '{scheme}://www.flickr.com/services/feeds/photos_public.gne?tags={tags}&format=rss_200',
@@ -233,7 +227,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/photos_public.gne?format={rssFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'photos-tag-geo',
     main: '{scheme}://www.flickr.com/services/feeds/geo?id={id}&tags={tags}',
@@ -243,7 +236,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/geo?id={id}&tags={tags}&format={atomFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'photos-tag-geo',
     main: '{scheme}://www.flickr.com/services/feeds/geo?id={id}&tags={tags}&format=rss_200',
@@ -271,7 +263,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/geo?id={id}&format={rssFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'group-tag-geo',
     main: '{scheme}://www.flickr.com/services/feeds/geo/?g={id}&tags={tags}',
@@ -281,7 +272,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/geo/?g={id}&tags={tags}&format={atomFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'group-tag-geo',
     main: '{scheme}://www.flickr.com/services/feeds/geo/?g={id}&tags={tags}&format=rss_200',
@@ -310,7 +300,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/geo/?g={id}&format={rssFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'tag-geo',
     main: '{scheme}://www.flickr.com/services/feeds/geo?tags={tags}',
@@ -320,7 +309,6 @@ const feeds = feedRows([
       '{scheme}://{host}/services/feeds/geo?tags={tags}&format={atomFormat}',
     ],
   },
-  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'tag-geo',
     main: '{scheme}://www.flickr.com/services/feeds/geo?tags={tags}&format=rss_200',

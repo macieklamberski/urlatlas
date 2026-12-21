@@ -7,7 +7,6 @@ import { feedRows } from '../utils/rows.js'
 // whose `{id}` would read its suffixed id. The feed path and its parameter names are served in any
 // letter case: `/RSS?C=` serves the bytes of `/rss?c=`.
 const feeds = feedRows([
-  // Removal candidate: a feed of one setting the reader picks.
   { key: 'topic', main: '{scheme}://{host}/rss?c={id}&t={topic}' },
   { key: 'news-alerts', main: '{scheme}://{host}/rss?c={id},nofriends' },
   { key: 'library', main: '{scheme}://{host}/rss?c={id}' },
