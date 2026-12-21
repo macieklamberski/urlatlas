@@ -143,6 +143,7 @@ const embeds = embedRows([
       'https://vimeo.com/{id}?t={queryT}{&loop}#t={+t}',
       'https://vimeo.com/{id}{?loop}#t={+t}',
       'https://vimeo.com/{id}{?loop}#t={+t}&{+glued}',
+      'https://vimeo.com/m/{id}?t={queryT}{&loop}#t={+t}',
       'https://vimeo.com/m/{id}{?loop}#t={+t}',
       'https://vimeo.com/m/{id}{?loop}#t={+t}&{+glued}',
       'https://player2.vimeo.com/video/{id}{?loop}#t={+t}',

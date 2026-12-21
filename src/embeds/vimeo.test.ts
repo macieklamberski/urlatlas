@@ -313,6 +313,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://vimeo.com/manage/videos/76979871', 'https://player.vimeo.com/video/76979871'],
   ['https://vimeo.com/m/76979871#t=30', 'https://player.vimeo.com/video/76979871#t=30'],
   ['https://vimeo.com/m/76979871?t=30', 'https://player.vimeo.com/video/76979871#t=30'],
+  ['https://vimeo.com/m/76979871?t=30#t=1m2s', 'https://player.vimeo.com/video/76979871#t=1m2s'],
   [
     'https://vimeo.com/m/76979871?h=a52724358e',
     'https://player.vimeo.com/video/76979871?h=a52724358e',
