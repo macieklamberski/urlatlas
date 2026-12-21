@@ -36,6 +36,10 @@ const embeds = embedRows([
       `${player}/album={album}/{+options}/tracks={track}/{+rest}`,
       `${player}/v=2/track={track}/album={album}/{+rest}`,
       `${player}/v=2/track={track}/album={album}/`,
+      `${player}.swf/v=2/track={track}/album={album}/{+rest}`,
+      `${player}.swf/v=2/track={track}/album={album}/`,
+      `${player}.html/v=2/track={track}/album={album}/{+rest}`,
+      `${player}.html/v=2/track={track}/album={album}/`,
     ],
   },
   {

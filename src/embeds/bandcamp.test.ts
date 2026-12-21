@@ -329,6 +329,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://bandcamp.com/EmbeddedPlayer.html/album=2568747696/t=2/',
     'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/t=2/',
   ],
+  [
+    'http://bandcamp.com/EmbeddedPlayer.swf/v=2/track=2747530839/album=2568747696/size=large/bgcol=ffffff/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
+    'http://bandcamp.com/EmbeddedPlayer.swf/v=2/track=2747530839/album=2568747696/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer.html/v=2/track=2747530839/album=2568747696/size=large/bgcol=ffffff/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
+  [
+    'https://bandcamp.com/EmbeddedPlayer.html/v=2/track=2747530839/album=2568747696/',
+    'https://bandcamp.com/EmbeddedPlayer/album=2568747696/size=large/tracklist=false/artwork=small/track=2747530839/',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
