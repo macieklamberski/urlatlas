@@ -1142,15 +1142,20 @@
   "livedoorBlog": {
     "livedoor-blog:category": [
       "https://anicobin.ldblog.jp/archives/cat_1080833.xml",
+      "https://ganma1123.livedoor.blog/archives/cat_1018969.xml",
       "https://kabuka-yosou.blog.jp/archives/cat_115857.xml",
       "https://pachwalker.doorblog.jp/archives/cat_841987.xml",
       "https://strong99.livedoor.biz/archives/cat_10027036.xml"
     ],
     "livedoor-blog:posts": [
+      "http://blog.livedoor.jp/kuma_road51/index.rdf",
+      "http://blog.livedoor.jp/kuma_road51/atom.xml",
       "https://2chopmt.blog.jp/index.rdf",
       "https://2chopmt.blog.jp/atom.xml",
       "https://chikakb.ldblog.jp/index.rdf",
       "https://chikakb.ldblog.jp/atom.xml",
+      "https://ganma1123.livedoor.blog/index.rdf",
+      "https://ganma1123.livedoor.blog/atom.xml",
       "https://news4vip.livedoor.biz/index.rdf",
       "https://news4vip.livedoor.biz/atom.xml",
       "https://pachwalker.doorblog.jp/index.rdf",
