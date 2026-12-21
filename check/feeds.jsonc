@@ -1210,9 +1210,15 @@
   },
   "medium": {
     "medium:posts": "https://medium.com/@ev/feed",
-    "medium:publication": "https://medium.com/feed/towards-data-science",
+    "medium:publication": [
+      "https://index.medium.com/feed",
+      "https://medium.com/feed/towards-data-science"
+    ],
     "medium:tag": "https://medium.com/feed/tag/programming",
-    "medium:tagged": "https://medium.com/feed/towards-data-science/tagged/python"
+    "medium:tagged": [
+      "https://index.medium.com/feed/tagged/work",
+      "https://medium.com/feed/towards-data-science/tagged/python"
+    ]
   },
   "megaphone": {
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
