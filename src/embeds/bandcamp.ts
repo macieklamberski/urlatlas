@@ -1,4 +1,4 @@
-import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -81,27 +81,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-const embedTable = defineEmbedUrls(embeds, embedOptions)
-
-// The `options` and `rest` segments hold the player's layout, which names no part of the release.
-const openTailNames = ['options', 'rest']
-
-const readEmbedUrl: typeof embedTable.readUrl = (url, options) => {
-  const read = embedTable.readUrl(url, options)
-
-  if (!read) {
-    return
-  }
-
-  for (const name of openTailNames) {
-    Reflect.deleteProperty(read.values, name)
-
-    if (read.rawValues) {
-      Reflect.deleteProperty(read.rawValues, name)
-    }
-  }
-
-  return read
-}
-
-export const bandcamp = withEmbedMethods(embedTable, { readUrl: readEmbedUrl })
+export const bandcamp = defineEmbedUrls(embeds, embedOptions)
