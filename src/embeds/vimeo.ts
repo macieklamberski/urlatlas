@@ -61,9 +61,6 @@ const embeds = embedRows([
       'https://player.vimeo.com/video/{id}?t={queryT}&h={h}{&loop}#t={+t}&end={+end}',
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}?{+glued}',
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}&{+glued}',
-      'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}&end={+end}',
-      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&end={+end}',
-      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&end={+end}&{+glued}',
       'https://player2.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}#t={+t}&end={+end}',
     ],
@@ -95,8 +92,6 @@ const embeds = embedRows([
     aliases: [
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#end={+end}?{+glued}',
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#end={+end}&{+glued}',
-      'https://vimeo.com/{id}/{h}{?loop}#end={+end}',
-      'https://vimeo.com/{id}/{h}{?loop}#end={+end}&{+glued}',
       'https://player2.vimeo.com/video/{id}?h={h}{&loop}#end={+end}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}#end={+end}',
     ],
@@ -131,13 +126,9 @@ const embeds = embedRows([
       'https://player.vimeo.com/video/{id}?t={queryT}&h={h}{&loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}?{+glued}',
       'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&{+glued}',
-      'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}',
-      'https://vimeo.com/{id}/{h}{?loop}#t={+t}',
-      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&{+glued}',
       'https://player2.vimeo.com/video/{id}?h={h}{&loop}#t={+t}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}#t={+t}',
       'https://player.vimeo.com/video/{id}?t={t}&h={h}{&loop}',
-      'https://vimeo.com/{id}/{h}?t={t}{&loop}',
       'https://vimeo.com/{id}?t={t}&h={h}{&loop}',
     ],
     page: { main: 'https://vimeo.com/{id}/{h}' },
@@ -169,7 +160,6 @@ const embeds = embedRows([
     main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}',
     aliases: [
       'https://player2.vimeo.com/video/{id}?h={h}{&loop}',
-      'https://vimeo.com/{id}/{h}{?loop}',
       'https://vimeo.com/{user}/review/{id}/{h}{?loop}',
       'https://vimeo.com/{id}?h={h}{&loop}',
     ],
@@ -193,6 +183,44 @@ const embeds = embedRows([
     ],
     page: { main: 'https://vimeo.com/{id}' },
   },
+  // An unlisted video's page names its hash after the id. Its rows sit below the public rows,
+  // whose `vimeo.com/m/{id}` reads the old mobile page that `vimeo.com/{id}/{h}` would refuse.
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}&end={+end}',
+    aliases: [
+      'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&end={+end}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&end={+end}&{+glued}',
+    ],
+    page: { main: 'https://vimeo.com/{id}/{h}' },
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#end={+end}',
+    aliases: [
+      'https://vimeo.com/{id}/{h}{?loop}#end={+end}',
+      'https://vimeo.com/{id}/{h}{?loop}#end={+end}&{+glued}',
+    ],
+    page: { main: 'https://vimeo.com/{id}/{h}' },
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#t={+t}',
+    aliases: [
+      'https://vimeo.com/{id}/{h}?t={queryT}{&loop}#t={+t}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}',
+      'https://vimeo.com/{id}/{h}{?loop}#t={+t}&{+glued}',
+      'https://vimeo.com/{id}/{h}?t={t}{&loop}',
+    ],
+    page: { main: 'https://vimeo.com/{id}/{h}' },
+  },
+  {
+    key: 'video',
+    main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}',
+    aliases: ['https://vimeo.com/{id}/{h}{?loop}'],
+    page: { main: 'https://vimeo.com/{id}/{h}' },
+  },
   {
     key: 'event',
     variant: 'unlisted',
@@ -206,9 +234,6 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFragmentKept: false,
-  // A URL a row's checks refuse reads on, so the hash row's `vimeo.com/{id}/{h}`, which refuses
-  // the `m` of the old mobile page `/m/{id}`, hands it to the video rows.
-  isFallThrough: true,
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
