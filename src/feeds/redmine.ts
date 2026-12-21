@@ -55,6 +55,7 @@ const getFeedHint: typeof table.getFeedHint = (url, options) => {
     return hint
   }
 
+  // Removal candidate: a feed of one setting the reader picks.
   if (hint.key === 'redmine:project-issues') {
     return { key: 'redmine:project-filtered-issues' }
   }

@@ -9,6 +9,7 @@ const feeds = feedRows([
     main: '{scheme}://bearblog.dev/discover/feed/?type=rss',
     format: 'rss',
   },
+  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'tag',
     main: '{scheme}://{host}/feed/?q={tag}',
@@ -21,6 +22,7 @@ const feeds = feedRows([
       '{scheme}://{host}/index.xml?q={tag}',
     ],
   },
+  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'tag',
     main: '{scheme}://{host}/feed/?type=rss&q={tag}',
