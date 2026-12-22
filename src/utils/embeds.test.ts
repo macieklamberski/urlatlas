@@ -259,6 +259,38 @@ describe('defineEmbedUrls', () => {
     expect(table.readPageUrl('https://player.example.com/video/abc')).toBeUndefined()
   })
 
+  describe('a player whose route word a page template takes as a value', () => {
+    const value = embedRows([
+      {
+        key: 'video',
+        main: 'https://example.com/v/{id}/embed',
+        page: {
+          main: 'https://example.com/v/{id}/',
+          aliases: ['https://example.com/v/{id}/{slug}/'],
+        },
+      },
+    ])
+    const routeTable = defineEmbedUrls(value, { lenient: { textCase: true } })
+
+    it('should read no page from the player', () => {
+      expect(routeTable.readPageUrl('https://example.com/v/abc/embed')).toBeUndefined()
+    })
+
+    it('should read no page from the player in capitals', () => {
+      expect(routeTable.readPageUrl('https://example.com/v/abc/EMBED')).toBeUndefined()
+    })
+
+    it('should read the page with its slug', () => {
+      const read = routeTable.readPageUrl('https://example.com/v/abc/my-video/')
+      const expected = {
+        id: 'abc',
+        slug: 'my-video',
+      }
+
+      expect(read?.values).toMatchObject(expected)
+    })
+  })
+
   it('should read no page for a table whose rows name none', () => {
     const value = embedRows([{ key: 'live', main: 'https://player.example.com/live/{channel}' }])
 

@@ -135,6 +135,8 @@ const embedPageReadCases: Array<[string, Record<string, string>]> = [
 const refusedPageValues: Array<string> = [
   'https://prezi.com/p/edit/4xfp2m59f3oo/',
   'https://prezi.com/p/auth/login/',
+  'https://prezi.com/p/n3rtkeyhvckt/embed',
+  'https://prezi.com/P/n3rtkeyhvckt/EMBED/',
 ]
 
 describe('prezi', () => {

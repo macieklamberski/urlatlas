@@ -138,6 +138,12 @@ describe('podigee', () => {
     expect(podigee.getPageUrl(value)).toBe(expected)
   })
 
+  it('should read no page from the player of a show', () => {
+    const value = 'https://cloudonaut.podigee.io/embed?context=external'
+
+    expect(podigee.readPageUrl(value)).toBeUndefined()
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(podigee, [value, key, params], true)
