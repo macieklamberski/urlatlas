@@ -1,7 +1,7 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-const defaultPortraitRegex = /^defaults-[\w-]+(?:\.(?:jpg|png|webp))?$/
+const defaultPortraitRegex = /^defaults-[\w-]+(?:\.[a-z]+)?$/
 
 const icons = iconRows([
   // A user without a portrait gets a generic one, as defaults-blue-v2_300x300.
