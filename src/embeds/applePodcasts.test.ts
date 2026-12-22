@@ -41,6 +41,16 @@ const embedCases: Array<EmbedCase> = [
     'episode',
     { locale: 'us', name: 'undertone', id: '1693303954', episodeId: '1000664459889' },
   ],
+  [
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+    'podcast',
+    { locale: 'us', id: '1200361736', l: 'es-MX' },
+  ],
+  [
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+    'episode',
+    { locale: 'us', episodeId: '1000664459889', l: 'es-MX' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -78,6 +88,78 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://podcasts.apple.com/podcast/id1693303954?i=1000664459889',
     'https://embed.podcasts.apple.com/us/episode/1000664459889',
   ],
+  [
+    'https://embed.podcasts.apple.com/mx/podcast/undertone/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/mx/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/us/podcast/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/us/podcast/undertone/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/us/podcast/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/undertone/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/podcast/undertone/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/podcast/id1693303954?i=1000664459889&l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/us/podcast/the-daily/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/us/podcast/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/us/podcast/the-daily/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/us/podcast/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/the-daily/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/podcast/the-daily/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/podcast/id1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+  ],
+  [
+    'https://podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -88,6 +170,22 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.podcasts.apple.com/us/podcast/1200361736?l=es-MX',
+    'https://podcasts.apple.com/us/podcast/id1200361736?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/the-daily/id1200361736?l=es-MX',
+    'https://podcasts.apple.com/podcast/id1200361736?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+    'https://podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
+  [
+    'https://embed.podcasts.apple.com/podcast/undertone/id1693303954?i=1000664459889&l=es-MX',
+    'https://podcasts.apple.com/us/episode/1000664459889?l=es-MX',
+  ],
   [
     'https://embed.podcasts.apple.com/us/podcast/1200361736',
     'https://podcasts.apple.com/us/podcast/id1200361736',

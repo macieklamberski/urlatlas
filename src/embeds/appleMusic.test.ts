@@ -21,6 +21,11 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://music.apple.com/album/111492', 'music', { kind: 'album', itemId: '111492' }],
   [
+    'https://embed.music.apple.com/us/album/thriller/1440857781?l=es-MX',
+    'music',
+    { locale: 'us', kind: 'album', name: 'thriller', itemId: '1440857781', l: 'es-MX' },
+  ],
+  [
     'https://tools.applemusic.com/embed/v1/song/1216306100?country=jp',
     'music',
     { locale: 'jp', kind: 'song', itemId: '1216306100' },
@@ -39,6 +44,22 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://music.apple.com/us/album/thriller/1440857781?i=1440857786&l=es-MX',
+    'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857786&l=es-MX',
+  ],
+  [
+    'https://music.apple.com/us/album/1440857781?l=es-MX',
+    'https://embed.music.apple.com/us/album/1440857781?l=es-MX',
+  ],
+  [
+    'https://music.apple.com/album/thriller/1440857781?l=es-MX',
+    'https://embed.music.apple.com/album/thriller/1440857781?l=es-MX',
+  ],
+  [
+    'https://music.apple.com/album/1440857781?l=es-MX',
+    'https://embed.music.apple.com/album/1440857781?l=es-MX',
+  ],
+  [
     'https://music.apple.com/us/album/thriller/1440857781?i=1440857785&utm_source=feed',
     'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
   ],
@@ -53,6 +74,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857786&l=es-MX',
+    'https://music.apple.com/us/album/thriller/1440857781?i=1440857786&l=es-MX',
+  ],
+  [
+    'https://embed.music.apple.com/us/album/1440857781?l=es-MX',
+    'https://music.apple.com/us/album/1440857781?l=es-MX',
+  ],
+  [
+    'https://embed.music.apple.com/album/thriller/1440857781?l=es-MX',
+    'https://music.apple.com/album/thriller/1440857781?l=es-MX',
+  ],
+  [
+    'https://embed.music.apple.com/album/1440857781?l=es-MX',
+    'https://music.apple.com/album/1440857781?l=es-MX',
+  ],
   [
     'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
     'https://music.apple.com/us/album/thriller/1440857781?i=1440857785',

@@ -8,29 +8,30 @@ const kindRegex = /^(?:album|artist|music-video|playlist|song|station)$/i
 const checks = { kind: kindRegex }
 
 // The retired music tool names a music item and its locale as `country`. The music player answers
-// the same page for any path, so its main URL keeps the path as written.
+// the same page for any path, so its main URL keeps the path as written. `l` sets the language of
+// the player and the page.
 const embeds = embedRows([
   {
     key: 'music',
-    main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
-    page: { main: 'https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}' },
+    main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i,l}',
+    page: { main: 'https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i,l}' },
   },
   {
     key: 'music',
-    main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i}',
+    main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i,l}',
     aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}'],
-    page: { main: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i}' },
+    page: { main: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i,l}' },
   },
   {
     key: 'music',
-    main: 'https://embed.music.apple.com/{kind}/{name}/{itemId}{?i}',
-    page: { main: 'https://music.apple.com/{kind}/{name}/{itemId}{?i}' },
+    main: 'https://embed.music.apple.com/{kind}/{name}/{itemId}{?i,l}',
+    page: { main: 'https://music.apple.com/{kind}/{name}/{itemId}{?i,l}' },
   },
   {
     key: 'music',
-    main: 'https://embed.music.apple.com/{kind}/{itemId}{?i}',
+    main: 'https://embed.music.apple.com/{kind}/{itemId}{?i,l}',
     aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}'],
-    page: { main: 'https://music.apple.com/{kind}/{itemId}{?i}' },
+    page: { main: 'https://music.apple.com/{kind}/{itemId}{?i,l}' },
   },
 ])
 

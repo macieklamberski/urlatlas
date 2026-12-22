@@ -13,6 +13,7 @@ const embeds = embedRows([
 
 export const captivate = defineEmbedUrls(embeds, {
   checks,
+  isQueryKept: false,
   isFragmentKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 })
