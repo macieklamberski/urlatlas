@@ -3,7 +3,7 @@ import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const checks = { nsid: isFlickrNsid, number: digitsRegex }
+const checks = { nsid: isFlickrNsid, userId: isFlickrNsid, id: isFlickrNsid, number: digitsRegex }
 
 // A member without a buddyicon is redirected to a stock `buddyicon.gif` or one of the numbered
 // `bbuddyicon` images on combo.staticflickr.com.
@@ -29,6 +29,35 @@ const icons = iconRows([
       '{scheme}://{host}/{server}/buddyicons/{nsid}_s.jpg',
       '{scheme}://{host}/{server}/buddyicons/{nsid}.jpg',
     ],
+  },
+  // A page names a member or a group by its NSID, and www.flickr.com redirects its buddyicon to
+  // the image. A path alias in place of the NSID answers 404.
+  { key: 'profile', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  {
+    key: 'photostream',
+    main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
+    isBuildOnly: true,
+  },
+  {
+    key: 'favorites',
+    main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'albums', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  { key: 'album', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  { key: 'userTag', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  {
+    key: 'galleries',
+    main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'subpage', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  { key: 'group', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  { key: 'group-pool', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  {
+    key: 'group-discuss',
+    main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg',
+    isBuildOnly: true,
   },
 ])
 
