@@ -208,6 +208,13 @@ describe('rubygems', () => {
       expect(rubygems.pages.readUrl(value)).toBeUndefined()
     })
 
+    it('should drop the account key from the main URL of a page', () => {
+      const value = 'https://rubygems.org/gems/rails?api_key=0123456789abcdef'
+      const expected = 'https://rubygems.org/gems/rails'
+
+      expect(rubygems.pages.getMainUrl(value)).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://rubygems.org/Gems/RedCloth'
       const page = rubygems.pages.readUrl(value)

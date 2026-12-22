@@ -17,6 +17,11 @@ const reservedNameRegex = /\{\+(\w+)\}/g
 const ampersandEntityRegex = /^(?:amp;)+/i
 // The rest of an entity behind its `#`, as `038;key` of `&#038;key` or `x3D;` of `&#x3D;`.
 const entityRestRegex = /^#(?:\d+|x[\da-f]+);/i
+// A `=` and a `_` written as an HTML entity.
+const equalsEntityRegex = /&(?:amp;)*(?:equals|#0*61|#x0*3d);/gi
+const underscoreEntityRegex = /&(?:amp;)*(?:lowbar|underbar|#0*95|#x0*5f);/gi
+// The separators a parameter follows, as written or escaped any number of times.
+const separatorRegex = /[&;?#]|%(?:25)*(?:26|3b|3f|23)/i
 // An ASCII character escaped any number of times, as `%26` or `%2526`.
 const asciiEscapeRegex = /%(?:25)*([0-7][\da-f])/gi
 
@@ -60,15 +65,17 @@ const decodeAsciiEscapes = (text: string): string => {
   })
 }
 
+const decodeEntities = (text: string): string => {
+  return text.replace(equalsEntityRegex, '=').replace(underscoreEntityRegex, '_')
+}
+
 // Matches a parameter of these names at the start of a text or behind any separator, so one
-// written with `;`, behind a second `?` or inside a nested URL is found too.
+// written with `;`, behind a second `?` or inside a nested URL is found too. A name with no `=`
+// carries no token: `#key` is an anchor and `q=%23key` a search.
 const composeParamRegex = (names: Array<string>): RegExp => {
   const name = names.map(escapeRegex).join('|')
 
-  return new RegExp(
-    `(?:^|[&;?#])[\\s+]*(?:${name})[\\s+]*(?:\\[[^\\]]*\\][\\s+]*)?(?:[=&;#]|$)`,
-    'i',
-  )
+  return new RegExp(`(?:^|[&;?#])[\\s+]*(?:${name})[\\s+]*(?:\\[[^\\]]*\\][\\s+]*)?=`, 'i')
 }
 
 // One table of a platform's page URLs. A row that refuses a URL, by a check or by a parameter
@@ -95,7 +102,22 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
   const tokenRegex = tokenParams.length > 0 ? composeParamRegex(tokenParams) : undefined
 
   const holdsToken = (text: string): boolean => {
-    return tokenRegex?.test(decodeAsciiEscapes(text)) ?? false
+    return tokenRegex?.test(decodeEntities(decodeAsciiEscapes(text))) ?? false
+  }
+
+  // A path with an escaped `?`, or with `&` and no `?`, carries the query of the feed. It ends
+  // before the segment's first separator.
+  const cutTokenPath = (path: string): string => {
+    const segments = path.split('/')
+    const index = segments.findIndex(holdsToken)
+
+    if (index === -1) {
+      return path
+    }
+
+    const [segment] = segments[index].split(separatorRegex)
+
+    return [...segments.slice(0, index), holdsToken(segment) ? '' : segment].join('/')
   }
 
   const isPageParam = (name: string): boolean => {
@@ -108,6 +130,11 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
 
     if (!parsedUrl) {
       return mainUrl
+    }
+
+    if (tokenRegex) {
+      parsedUrl.pathname = cutTokenPath(parsedUrl.pathname)
+      parsedUrl.search = decodeEntities(parsedUrl.search)
     }
 
     const pairs = filterQuery(parsedUrl, isPageParam).slice(1).split('&')

@@ -458,6 +458,13 @@ describe('blogHu', () => {
       expect(blogHu.pages.readUrl(value)).toBeUndefined()
     })
 
+    it('should drop the reader token from the main URL of a page', () => {
+      const value = 'https://blog.hu/user/12345?token=abc123'
+      const expected = 'https://blog.hu/user/12345'
+
+      expect(blogHu.pages.getMainUrl(value)).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.blog.hu/Tags/example%20tag'
       const page = blogHu.pages.readUrl(value)

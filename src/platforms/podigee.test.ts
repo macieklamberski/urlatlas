@@ -195,5 +195,12 @@ describe('podigee', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podigee.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should drop the subscriber key from the main URL of a page', () => {
+      const value = 'https://alice.podigee.io/?auth=abc123'
+      const expected = 'https://alice.podigee.io/'
+
+      expect(podigee.pages.getMainUrl(value)).toBe(expected)
+    })
   })
 })

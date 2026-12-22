@@ -15,4 +15,8 @@ const pages = urlRows([
   { key: 'home', main: '{scheme}://rubygems.org{/tail*}' },
 ])
 
-export const rubygems = definePageUrls(pages, { lenient: { textCase: true } })
+export const rubygems = definePageUrls(pages, {
+  // The key of the account whose dashboard feed it opens.
+  tokenParams: ['api_key'],
+  lenient: { textCase: true },
+})
