@@ -26,6 +26,7 @@ const pageCases: Array<PageCase> = [
   ['https://art19.com/shows/my-show', 'show', { slug: 'my-show' }],
   ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://art19.com/shows/example-show/episodes/abc123', 'show', { slug: 'example-show' }],
+  ['https://rss.art19.com/my-show', 'show', { slug: 'my-show' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

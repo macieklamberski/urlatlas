@@ -45,6 +45,16 @@ const pageCases: Array<PageCase> = [
     'playlist',
     { scheme: 'https', host: 'audioboom.com', playlistId: '12345', slug: 'best-of' },
   ],
+  [
+    'https://audioboom.com/channels/5016155.rss',
+    'channel',
+    { channelId: '5016155', scheme: 'https', host: 'audioboom.com' },
+  ],
+  [
+    'https://audioboom.com/playlists/12345.rss',
+    'playlist',
+    { playlistId: '12345', scheme: 'https', host: 'audioboom.com' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

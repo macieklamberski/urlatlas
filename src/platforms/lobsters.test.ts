@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { lobsters } from './lobsters.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -74,13 +74,39 @@ const pageCases: Array<PageCase> = [
   ['https://lobste.rs/s/abc123/some_story', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/~bob', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
   ['https://lobste.rs/top/3d', 'top', { host: 'lobste.rs', period: '3d', scheme: 'https' }],
-  ['https://lobste.rs/top/3d.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/top/3d.rss', 'top', { host: 'lobste.rs', period: '3d', scheme: 'https' }],
   ['https://lobste.rs/top/1w', 'top', { host: 'lobste.rs', period: '1w', scheme: 'https' }],
-  ['https://lobste.rs/top/1w.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/top/1w.rss', 'top', { host: 'lobste.rs', period: '1w', scheme: 'https' }],
   ['https://lobste.rs/top/1m', 'top', { host: 'lobste.rs', period: '1m', scheme: 'https' }],
-  ['https://lobste.rs/top/1m.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/top/1m.rss', 'top', { host: 'lobste.rs', period: '1m', scheme: 'https' }],
   ['https://lobste.rs/top/1y', 'top', { host: 'lobste.rs', period: '1y', scheme: 'https' }],
-  ['https://lobste.rs/top/1y.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/top/1y.rss', 'top', { host: 'lobste.rs', period: '1y', scheme: 'https' }],
+  [
+    'https://lobste.rs/t/programming.rss',
+    'tag',
+    { tags: 'programming', scheme: 'https', host: 'lobste.rs' },
+  ],
+  [
+    'https://lobste.rs/t/programming,security.rss',
+    'tag',
+    { tags: 'programming,security', scheme: 'https', host: 'lobste.rs' },
+  ],
+  [
+    'https://lobste.rs/domains/example.com.rss',
+    'domain',
+    { domain: 'example.com', scheme: 'https', host: 'lobste.rs' },
+  ],
+  [
+    'https://lobste.rs/~alice/stories.rss',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'lobste.rs' },
+  ],
+  ['https://lobste.rs/top/3d/rss', 'top', { period: '3d', scheme: 'https', host: 'lobste.rs' }],
+  ['https://lobste.rs/top/rss', 'top', { scheme: 'https', host: 'lobste.rs' }],
+  ['https://lobste.rs/top.rss', 'top', { scheme: 'https', host: 'lobste.rs' }],
+  ['https://lobste.rs/newest.rss', 'newest', { scheme: 'https', host: 'lobste.rs' }],
+  ['https://lobste.rs/comments.rss', 'comments', { scheme: 'https', host: 'lobste.rs' }],
+  ['https://lobste.rs/rss', 'home', { scheme: 'https', host: 'lobste.rs' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -104,6 +130,13 @@ const refusedPageValues: Array<string> = [
   'https://example.com/~user',
   'https://example.com/lobsters',
   'https://example.com/',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://lobste.rs/top/1y.rss', 'https://lobste.rs/top/1y'],
+  ['https://lobste.rs/top/1y/rss', 'https://lobste.rs/top/1y'],
+  ['https://lobste.rs/top.rss', 'https://lobste.rs/top'],
+  ['https://lobste.rs/top/rss', 'https://lobste.rs/top'],
 ]
 
 describe('lobsters', () => {
@@ -270,6 +303,10 @@ describe('lobsters', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(lobsters.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(lobsters.pages, [value, key, params], false)
     })

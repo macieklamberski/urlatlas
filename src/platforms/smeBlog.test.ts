@@ -37,6 +37,8 @@ const pageCases: Array<PageCase> = [
   ['https://blog.sme.sk/', 'home', {}],
   ['http://blog.sme.sk/', 'home', {}],
   ['http://blog.sme.sk/alice', 'blog', { username: 'alice' }],
+  ['https://blog.sme.sk/rss', 'home', {}],
+  ['https://blog.sme.sk/alice/rss', 'blog', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [
