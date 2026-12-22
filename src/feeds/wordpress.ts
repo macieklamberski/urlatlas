@@ -76,9 +76,9 @@ const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   ]
 }
 
-// The feeds of an archive and of its later pages. WordPress answers /page/2/feed/ with a redirect to
-// the archive's own feed, or with 404, so it is an alias of that feed. /page/2/?feed=rss2 serves
-// the posts of the second page at /feed/?paged=2, another feed under the same key.
+// The feeds of an archive and of its later pages. WordPress answers /page/2/feed/ with a redirect
+// to the archive's own feed, or with 404, so it is an alias of that feed. /page/2/?feed=rss2
+// serves the posts of the second page at /feed/?paged=2, another feed under the same key.
 const getArchiveRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
   page: string,

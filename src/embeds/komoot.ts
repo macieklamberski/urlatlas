@@ -1,4 +1,4 @@
-import { isAnyOf, isLocaleOrRegion } from 'trousse'
+import { isLocaleOrRegion } from 'trousse'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
@@ -6,13 +6,8 @@ import { embedRows } from '../utils/rows.js'
 // apex onto www.
 const embedHosts = { subdomain: ['komoot.com', 'komoot.de'] }
 
-// The locale tells a localized route from a bare one, as `de-de` in `/de-de/tour/{tourId}`. `embed`
-// is no slug: the page alias of a collection row with a slug reads first, and would read
-// `/collection/{id}/embed` as the page of a collection with the slug `embed`.
-const checks = {
-  locale: isLocaleOrRegion,
-  slug: (value: string) => !isAnyOf(value, 'embed'),
-}
+// The locale tells a localized route from a bare one, as `de-de` in `/de-de/tour/{tourId}`.
+const checks = { locale: isLocaleOrRegion }
 
 // The tour map is `/tour/{tourId}/embed`, and the collection map writes its slug in front of
 // `/embed` and plays without it too. A locale in front sets the map's language and units, and the
@@ -52,6 +47,28 @@ const embeds = embedRows([
     aliases: ['{scheme}://{host}/tour/{tourId}/embed', '{scheme}://{host}/tour/{tourId}'],
     page: { main: 'https://www.komoot.com/tour/{tourId}' },
   },
+  // A build takes the first row its values fill, so the slug rows come first for it.
+  {
+    key: 'collection',
+    main: 'https://www.komoot.com/{locale}/collection/{collectionId}/{slug}/embed',
+    isBuildOnly: true,
+  },
+  {
+    key: 'collection',
+    main: 'https://www.komoot.com/collection/{collectionId}/{slug}/embed',
+    isBuildOnly: true,
+  },
+  // A read takes the first row that fits, and a slug row would read `embed` as its slug.
+  {
+    key: 'collection',
+    main: 'https://www.komoot.com/{locale}/collection/{collectionId}/embed',
+    aliases: ['{scheme}://{host}/{locale}/collection/{collectionId}/embed'],
+  },
+  {
+    key: 'collection',
+    main: 'https://www.komoot.com/collection/{collectionId}/embed',
+    aliases: ['{scheme}://{host}/collection/{collectionId}/embed'],
+  },
   {
     key: 'collection',
     main: 'https://www.komoot.com/{locale}/collection/{collectionId}/{slug}/embed',
@@ -69,16 +86,6 @@ const embeds = embedRows([
       '{scheme}://{host}/collection/{collectionId}/{slug}',
     ],
     page: { main: 'https://www.komoot.com/collection/{collectionId}/{slug}' },
-  },
-  {
-    key: 'collection',
-    main: 'https://www.komoot.com/{locale}/collection/{collectionId}/embed',
-    aliases: ['{scheme}://{host}/{locale}/collection/{collectionId}/embed'],
-  },
-  {
-    key: 'collection',
-    main: 'https://www.komoot.com/collection/{collectionId}/embed',
-    aliases: ['{scheme}://{host}/collection/{collectionId}/embed'],
   },
 ])
 

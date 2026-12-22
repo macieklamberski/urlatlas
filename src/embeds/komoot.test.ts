@@ -171,10 +171,15 @@ describe('komoot', () => {
     expect(komoot.getPageUrl(value)).toBeUndefined()
   })
 
-  it('should read no page from the player of a collection with no slug', () => {
-    const value = 'https://www.komoot.com/collection/3965053/EMBED'
+  it('should build the collection player with its slug', () => {
+    const values = {
+      collectionId: '3965053',
+      slug: 'best-of-national-cycling-routes-of-estonian-islands',
+    }
+    const expected =
+      'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed'
 
-    expect(komoot.readPageUrl(value)).toBeUndefined()
+    expect(komoot.buildUrl('collection', values)).toBe(expected)
   })
 
   describe('edge spellings', () => {
