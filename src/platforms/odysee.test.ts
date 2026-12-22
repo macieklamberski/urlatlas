@@ -88,6 +88,8 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://open.lbry.com/@alice', 'https://odysee.com/@alice'],
 ]
 
+const pageHosts: Array<string> = ['odysee.com', 'lbry.tv', 'open.lbry.com']
+
 describe('odysee', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -208,6 +210,21 @@ describe('odysee', () => {
   })
 
   describe('getFeedSpellings', () => {
+    it.each(pageHosts)('should list the odysee.com spellings alone on a page of %s', (host) => {
+      const value = `https://${host}/@alice:f`
+      const params = {
+        name: 'alice',
+        claimId: 'f',
+      }
+      const expected: FeedSpellings = {
+        uri: ['https://odysee.com/$/rss/@alice:f', 'https://odysee.com/$/rss/@alice/f'],
+        hint: { key: 'odysee:videos' },
+      }
+      const pageFeeds = odysee.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('videos', { values: params })).toEqual(expected)
+    })
+
     it('should list the spelling with the claim ID as its own path segment', () => {
       const value = odysee.feeds.getFeedSpellings('videos', {
         values: { name: 'alice', claimId: 'f' },

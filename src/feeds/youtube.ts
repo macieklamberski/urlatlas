@@ -6,10 +6,8 @@ import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const feedUrl = '{scheme}://www.youtube.com/feeds/videos.xml'
 const playlistUrl = `${feedUrl}?playlist_id={playlistId}`
-// The mobile host redirects to the same feed on www.
-const feedHosts = { exact: ['www.youtube.com', 'm.youtube.com'] }
-const hostFeedUrl = '{scheme}://{host}/feeds/videos.xml'
-const hostPlaylistUrl = `${hostFeedUrl}?playlist_id={playlistId}`
+const mobileFeedUrl = '{scheme}://m.youtube.com/feeds/videos.xml'
+const mobilePlaylistUrl = `${mobileFeedUrl}?playlist_id={playlistId}`
 
 // The playlists YouTube derives from a channel, the UC of its ID replaced by the prefix. The bare
 // UU list is the channel's uploads, the second spelling of the channel feed.
@@ -40,81 +38,22 @@ const feedChecks = {
 // YouTube's own autodiscovery always uses `channel_id`, read as the whole channel ID. The playlists
 // derived from a channel are built from the part of its ID after the UC.
 const feeds = feedRows([
-  {
-    key: 'all',
-    main: `${feedUrl}?channel_id={channelId}`,
-    aliases: [`${hostFeedUrl}?channel_id={channelId}`],
-  },
+  { key: 'all', main: `${feedUrl}?channel_id={channelId}` },
   // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
   // Atom content as `?channel_id=`. A username names no channel ID, so it is a row of its own.
-  { key: 'all', main: `${feedUrl}?user={user}`, aliases: [`${hostFeedUrl}?user={user}`] },
+  { key: 'all', main: `${feedUrl}?user={user}` },
   // The channel ID cannot be read from its uploads list by a row, so the list has its own main URL.
-  {
-    key: 'all',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: channelUploadsRegex },
-  },
-  {
-    key: 'playlist',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: isPlainPlaylistId },
-  },
-  {
-    key: 'videos',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UULF') },
-  },
-  {
-    key: 'shorts',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UUSH') },
-  },
-  {
-    key: 'live',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UULV') },
-  },
-  {
-    key: 'popular-videos',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UULP') },
-  },
-  {
-    key: 'popular-shorts',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UUPS') },
-  },
-  {
-    key: 'popular-live',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UUPV') },
-  },
-  {
-    key: 'member-videos',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UUMO') },
-  },
-  {
-    key: 'member-shorts',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UUMS') },
-  },
-  {
-    key: 'member-live',
-    main: playlistUrl,
-    aliases: [hostPlaylistUrl],
-    checks: { playlistId: toUploadsListRegex('UUMV') },
-  },
+  { key: 'all', main: playlistUrl, checks: { playlistId: channelUploadsRegex } },
+  { key: 'playlist', main: playlistUrl, checks: { playlistId: isPlainPlaylistId } },
+  { key: 'videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UULF') } },
+  { key: 'shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUSH') } },
+  { key: 'live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UULV') } },
+  { key: 'popular-videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UULP') } },
+  { key: 'popular-shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUPS') } },
+  { key: 'popular-live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUPV') } },
+  { key: 'member-videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMO') } },
+  { key: 'member-shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMS') } },
+  { key: 'member-live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMV') } },
   { key: 'all', main: `${feedUrl}?playlist_id=UU{channel}`, isBuildOnly: true },
   { key: 'videos', main: `${feedUrl}?playlist_id=UULF{channel}`, isBuildOnly: true },
   { key: 'shorts', main: `${feedUrl}?playlist_id=UUSH{channel}`, isBuildOnly: true },
@@ -125,9 +64,80 @@ const feeds = feedRows([
   { key: 'member-videos', main: `${feedUrl}?playlist_id=UUMO{channel}`, isBuildOnly: true },
   { key: 'member-shorts', main: `${feedUrl}?playlist_id=UUMS{channel}`, isBuildOnly: true },
   { key: 'member-live', main: `${feedUrl}?playlist_id=UUMV{channel}`, isBuildOnly: true },
+  // The mobile host redirects to the same feed on www. A build stops at the rows above, so these
+  // only read.
+  {
+    key: 'all',
+    main: `${feedUrl}?channel_id={channelId}`,
+    aliases: [`${mobileFeedUrl}?channel_id={channelId}`],
+  },
+  { key: 'all', main: `${feedUrl}?user={user}`, aliases: [`${mobileFeedUrl}?user={user}`] },
+  {
+    key: 'all',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: channelUploadsRegex },
+  },
+  {
+    key: 'playlist',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: isPlainPlaylistId },
+  },
+  {
+    key: 'videos',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UULF') },
+  },
+  {
+    key: 'shorts',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUSH') },
+  },
+  {
+    key: 'live',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UULV') },
+  },
+  {
+    key: 'popular-videos',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UULP') },
+  },
+  {
+    key: 'popular-shorts',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUPS') },
+  },
+  {
+    key: 'popular-live',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUPV') },
+  },
+  {
+    key: 'member-videos',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUMO') },
+  },
+  {
+    key: 'member-shorts',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUMS') },
+  },
+  {
+    key: 'member-live',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUMV') },
+  },
 ])
 
-export const youtube = defineFeedUrls('youtube', feeds, {
-  hosts: feedHosts,
-  checks: feedChecks,
-})
+export const youtube = defineFeedUrls('youtube', feeds, { checks: feedChecks })

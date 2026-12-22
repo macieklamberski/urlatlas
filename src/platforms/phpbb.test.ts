@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -174,6 +174,14 @@ describe('phpbb', () => {
 
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
       expect(phpbb.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('readUrl', () => {
+    it('should return undefined for a feed path under another script', () => {
+      const value = 'https://example.com/forum/index.php/feed/topic/42'
+
+      expect(phpbb.feeds.readUrl(value, { isAnyHost: true })).toBeUndefined()
     })
   })
 
@@ -353,6 +361,34 @@ describe('phpbb', () => {
       const pageFeeds = phpbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', { values: params })).toBe(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the feed.php spelling of the site feed alone', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
+      }
+      const expected: FeedSpellings = {
+        uri: 'https://example.com/forum/feed.php',
+        hint: { key: 'phpbb:site' },
+      }
+
+      expect(phpbb.feeds.getFeedSpellings('site', { values: value })).toEqual(expected)
+    })
+
+    it('should return the feed.php spelling of a topic feed alone on a page', () => {
+      const value = 'https://example.com/viewtopic.php?t=42'
+      const params = { topicId: '42' }
+      const expected: FeedSpellings = {
+        uri: 'https://example.com/feed.php?t=42',
+        hint: { key: 'phpbb:topic' },
+      }
+      const pageFeeds = phpbb.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('topic', { values: params })).toEqual(expected)
     })
   })
 
