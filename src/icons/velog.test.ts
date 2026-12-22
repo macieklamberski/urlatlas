@@ -12,7 +12,7 @@ describe('velog', () => {
   it('should escape a quote and a backslash in the name of a user', () => {
     const value = { username: 'al"i\\ce' }
     const expected =
-      'https://v2.velog.io/graphql?query={user(username:%22al\\%22i\\\\ce%22){profile{thumbnail}}}'
+      'https://v3.velog.io/graphql?query={user(input:{username:%22al\\%22i\\\\ce%22}){profile{thumbnail}}}'
 
     expect(velog.buildUrl('user', value)).toEqual(expected)
   })
@@ -60,7 +60,7 @@ describe('velog', () => {
   it('should build the GraphQL URL of a user with raw braces and its pointer', () => {
     const value = { username: 'alice' }
     const expected =
-      'https://v2.velog.io/graphql?query={user(username:%22alice%22){profile{thumbnail}}}'
+      'https://v3.velog.io/graphql?query={user(input:{username:%22alice%22}){profile{thumbnail}}}'
 
     expect(velog.buildUrl('user', value)).toEqual(expected)
   })

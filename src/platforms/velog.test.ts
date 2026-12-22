@@ -6,6 +6,9 @@ import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { velog } from './velog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://v3.velog.io/rss/@alice_dev', { key: 'velog:posts' }],
+  ['https://v3.velog.io/rss/alice_dev', { key: 'velog:posts' }],
+  ['https://v3.velog.io/rss', { key: 'velog:trending' }],
   ['https://v2.velog.io/rss/alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss/@alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss/%EA%B9%80', { key: 'velog:posts' }],
@@ -16,14 +19,19 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://api.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
-  ['https://api.velog.io/rss/@alice_dev', 'https://v2.velog.io/rss/@alice_dev'],
-  ['https://api.velog.io/rss', 'https://v2.velog.io/rss'],
-  ['http://v2.velog.io/rss/alice_dev', 'http://v2.velog.io/rss/alice_dev'],
-  ['http://v2.velog.io/rss', 'http://v2.velog.io/rss'],
+  ['https://v3.velog.io/rss/alice_dev', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://v3.velog.io/rss/@alice_dev', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://v2.velog.io/rss/alice_dev', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://v2.velog.io/rss/@alice_dev', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://api.velog.io/rss/alice_dev', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://api.velog.io/rss/@alice_dev', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://v2.velog.io/rss', 'https://v3.velog.io/rss'],
+  ['https://api.velog.io/rss', 'https://v3.velog.io/rss'],
+  ['http://v2.velog.io/rss/alice_dev', 'http://v3.velog.io/rss/@alice_dev'],
+  ['http://v2.velog.io/rss', 'http://v3.velog.io/rss'],
 ]
 
-const feedLeftAloneUrls = ['https://v2.velog.io/rss/alice_dev/', 'https://v2.velog.io/rss/']
+const feedLeftAloneUrls = ['https://v3.velog.io/rss/@alice_dev/', 'https://v3.velog.io/rss/']
 
 const pageCases: Array<PageCase> = [
   ['https://velog.io/@alice', 'user', { username: 'alice' }],
@@ -68,13 +76,13 @@ describe('velog', () => {
     })
 
     it('should return undefined for a path below a user feed', () => {
-      const value = 'https://v2.velog.io/rss/alice_dev/posts'
+      const value = 'https://v3.velog.io/rss/@alice_dev/posts'
 
       expect(velog.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for a user path outside /rss', () => {
-      const value = 'https://v2.velog.io/atom/alice_dev'
+      const value = 'https://v3.velog.io/atom/@alice_dev'
 
       expect(velog.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -86,7 +94,7 @@ describe('velog', () => {
     })
 
     it('should return undefined for a posts feed with its route in another letter case', () => {
-      const value = 'https://v2.velog.io/RSS/alice_dev'
+      const value = 'https://v3.velog.io/RSS/@alice_dev'
 
       expect(velog.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -94,33 +102,40 @@ describe('velog', () => {
 
   describe('getFeedUrl', () => {
     it('should build the trending feed', () => {
-      const expected = 'https://v2.velog.io/rss'
+      const expected = 'https://v3.velog.io/rss'
 
       expect(velog.feeds.getFeedUrl('trending')).toBe(expected)
     })
 
     it('should build the posts feed of a user', () => {
       const value = { username: 'alice_dev' }
-      const expected = 'https://v2.velog.io/rss/alice_dev'
+      const expected = 'https://v3.velog.io/rss/@alice_dev'
 
       expect(velog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the trending feed on v2.velog.io and on api.velog.io', () => {
+    it('should return the trending feed on every host, the current one first', () => {
       const expected: FeedSpellings = {
-        uri: ['https://v2.velog.io/rss', 'https://api.velog.io/rss'],
+        uri: ['https://v3.velog.io/rss', 'https://v2.velog.io/rss', 'https://api.velog.io/rss'],
         hint: { key: 'velog:trending' },
       }
 
       expect(velog.feeds.getFeedSpellings('trending')).toEqual(expected)
     })
 
-    it('should return the posts feed on v2.velog.io and on api.velog.io', () => {
+    it('should return the posts feed in every spelling, the current one first', () => {
       const value = { username: 'alice_dev' }
       const expected: FeedSpellings = {
-        uri: ['https://v2.velog.io/rss/alice_dev', 'https://api.velog.io/rss/alice_dev'],
+        uri: [
+          'https://v3.velog.io/rss/@alice_dev',
+          'https://v3.velog.io/rss/alice_dev',
+          'https://v2.velog.io/rss/@alice_dev',
+          'https://v2.velog.io/rss/alice_dev',
+          'https://api.velog.io/rss/@alice_dev',
+          'https://api.velog.io/rss/alice_dev',
+        ],
         hint: { key: 'velog:posts' },
       }
 
