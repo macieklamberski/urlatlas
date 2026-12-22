@@ -3,7 +3,8 @@ import { feedRows } from '../utils/rows.js'
 
 // An instance is known only by its headers, so its feeds are built on the page's origin and
 // claimed on no host. A video feed takes its format as the file extension or in `format`, and the
-// podcast feed is RSS alone.
+// podcast feed is RSS alone. A channel and an account each have a feed by name and by ID, and the
+// build prefers the name.
 const feeds = feedRows([
   {
     key: 'channel',
@@ -14,6 +15,7 @@ const feeds = feedRows([
       '{scheme}://{host}/feeds/videos.rss2?videoChannelName={name}',
       '{scheme}://{host}/feeds/videos.xml?videoChannelName={name}&format=rss',
       '{scheme}://{host}/feeds/videos.xml?videoChannelName={name}&format=rss2',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelName={name}&format=xml',
     ],
   },
   {
@@ -37,6 +39,38 @@ const feeds = feedRows([
     ],
   },
   {
+    key: 'channel',
+    main: '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}',
+    format: 'rss',
+    aliases: [
+      '{scheme}://{host}/feeds/videos.rss?videoChannelId={channelId}',
+      '{scheme}://{host}/feeds/videos.rss2?videoChannelId={channelId}',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=rss',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=rss2',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=xml',
+    ],
+  },
+  {
+    key: 'channel',
+    main: '{scheme}://{host}/feeds/videos.atom?videoChannelId={channelId}',
+    format: 'atom',
+    aliases: [
+      '{scheme}://{host}/feeds/videos.atom1?videoChannelId={channelId}',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=atom',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=atom1',
+    ],
+  },
+  {
+    key: 'channel',
+    main: '{scheme}://{host}/feeds/videos.json?videoChannelId={channelId}',
+    format: 'json',
+    aliases: [
+      '{scheme}://{host}/feeds/videos.json1?videoChannelId={channelId}',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=json',
+      '{scheme}://{host}/feeds/videos.xml?videoChannelId={channelId}&format=json1',
+    ],
+  },
+  {
     key: 'channel-podcast',
     main: '{scheme}://{host}/feeds/podcast/videos.xml?videoChannelId={channelId}',
   },
@@ -49,6 +83,7 @@ const feeds = feedRows([
       '{scheme}://{host}/feeds/videos.rss2?accountName={name}',
       '{scheme}://{host}/feeds/videos.xml?accountName={name}&format=rss',
       '{scheme}://{host}/feeds/videos.xml?accountName={name}&format=rss2',
+      '{scheme}://{host}/feeds/videos.xml?accountName={name}&format=xml',
     ],
   },
   {
@@ -72,6 +107,38 @@ const feeds = feedRows([
     ],
   },
   {
+    key: 'account',
+    main: '{scheme}://{host}/feeds/videos.xml?accountId={accountId}',
+    format: 'rss',
+    aliases: [
+      '{scheme}://{host}/feeds/videos.rss?accountId={accountId}',
+      '{scheme}://{host}/feeds/videos.rss2?accountId={accountId}',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=rss',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=rss2',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=xml',
+    ],
+  },
+  {
+    key: 'account',
+    main: '{scheme}://{host}/feeds/videos.atom?accountId={accountId}',
+    format: 'atom',
+    aliases: [
+      '{scheme}://{host}/feeds/videos.atom1?accountId={accountId}',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=atom',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=atom1',
+    ],
+  },
+  {
+    key: 'account',
+    main: '{scheme}://{host}/feeds/videos.json?accountId={accountId}',
+    format: 'json',
+    aliases: [
+      '{scheme}://{host}/feeds/videos.json1?accountId={accountId}',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=json',
+      '{scheme}://{host}/feeds/videos.xml?accountId={accountId}&format=json1',
+    ],
+  },
+  {
     key: 'instance',
     main: '{scheme}://{host}/feeds/videos.xml',
     format: 'rss',
@@ -80,6 +147,7 @@ const feeds = feedRows([
       '{scheme}://{host}/feeds/videos.rss2',
       '{scheme}://{host}/feeds/videos.xml?format=rss',
       '{scheme}://{host}/feeds/videos.xml?format=rss2',
+      '{scheme}://{host}/feeds/videos.xml?format=xml',
     ],
   },
   {
