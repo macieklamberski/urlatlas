@@ -95,6 +95,79 @@ describe('definePageUrls', () => {
     })
   })
 
+  describe('tokenParams', () => {
+    const tokenPages = definePageUrls(
+      [
+        {
+          key: 'issues',
+          main: 'https://example.com/issues',
+          aliases: ['https://example.com/issues.atom'],
+        },
+      ],
+      { tokenParams: ['feed_token', 'key'] },
+    )
+
+    // Every spelling a link can carry a token in, each beside a filter the page keeps.
+    const filteredTokenUrls: Array<string> = [
+      'https://example.com/issues.atom?state=opened&feed_token=abc123',
+      'https://example.com/issues.atom?feed_token=abc123&state=opened',
+      'https://example.com/issues.atom?state=opened&FEED_TOKEN=abc123',
+      'https://example.com/issues.atom?state=opened&feed%5Ftoken=abc123',
+      'https://example.com/issues.atom?state=opened&feed%255Ftoken=abc123',
+      'https://example.com/issues.atom?state=opened&feed_token%3Dabc123',
+      'https://example.com/issues.atom?state=opened&feed_token[]=abc123',
+      'https://example.com/issues.atom?state=opened&%20feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&+feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&feed_token=abc123&feed_token=def456',
+      'https://example.com/issues.atom?state=opened&feed_token=abc123&key=def456',
+      'https://example.com/issues.atom?state=opened&&feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&amp;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&amp;amp;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&amp%3Bfeed_token=abc123',
+      'https://example.com/issues.atom?state=opened&#38;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&#038;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&#x26;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&feed_token&#x3D;abc123',
+      'https://example.com/issues.atom?state=opened&feed_token&#61;abc123',
+      'https://example.com/issues.atom?state=opened&return_to=%2Fissues%3Ffeed_token%3Dabc123',
+      'https://example.com/issues.atom?state=opened&return_to=%252Fissues%253Ffeed_token%253Dabc123',
+      'https://example.com/issues.atom?state=opened&note=%ZZ;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened#feed_token=abc123',
+      'https://example.com/issues.atom?state=opened#?feed_token=abc123',
+      'https://example.com/issues.atom?state=opened#top&feed_token=abc123',
+      'https://example.com/issues.atom?state=opened#feed%5Ftoken=abc123',
+    ]
+
+    it.each(filteredTokenUrls)('should drop the token of %s and keep the filter', (value) => {
+      const expected = 'https://example.com/issues?state=opened'
+
+      expect(tokenPages.getMainUrl(value)).toBe(expected)
+    })
+
+    // A token written into the value of a filter drops the whole filter with it.
+    const joinedTokenUrls: Array<string> = [
+      'https://example.com/issues.atom?state=opened;feed_token=abc123',
+      'https://example.com/issues.atom?state=opened?feed_token=abc123',
+    ]
+
+    it.each(joinedTokenUrls)('should drop the filter that holds the token in %s', (value) => {
+      const expected = 'https://example.com/issues'
+
+      expect(tokenPages.getMainUrl(value)).toBe(expected)
+    })
+
+    const keptCases: Array<[string, string]> = [
+      ['https://example.com/issues.atom?monkey=1', 'https://example.com/issues?monkey=1'],
+      ['https://example.com/issues.atom?q=key%3Dvalue', 'https://example.com/issues?q=key%3Dvalue'],
+      ['https://example.com/issues.atom?sort=key', 'https://example.com/issues?sort=key'],
+      ['https://example.com/issues#note_12', 'https://example.com/issues#note_12'],
+    ]
+
+    it.each(keptCases)('should write %s as %s', (value, expected) => {
+      expect(tokenPages.getMainUrl(value)).toBe(expected)
+    })
+  })
+
   it('should read no URL of a field no row type names', () => {
     const pages = definePageUrls([
       {

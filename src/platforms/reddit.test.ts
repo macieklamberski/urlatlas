@@ -642,6 +642,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.reddit.com/r/examplesub.rss?feed=abc123&user=alice&limit=5',
     'https://www.reddit.com/r/examplesub?limit=5',
   ],
+  ['https://www.reddit.com/.rss?user=alice&#038;feed=abc123', 'https://www.reddit.com/'],
 ]
 
 describe('reddit', () => {

@@ -103,6 +103,6 @@ export const gitlab = definePageUrls(pages, {
   hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
   checks,
   // The private tokens of an account. GitLab named the feed token `rss_token` before.
-  feedParams: ['feed_token', 'rss_token', 'private_token'],
+  tokenParams: ['feed_token', 'rss_token', 'private_token', 'access_token', 'job_token'],
   lenient: { textCase: true, trailingSlash: true },
 })

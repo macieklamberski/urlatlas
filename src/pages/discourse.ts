@@ -68,5 +68,7 @@ const pages = urlRows([
 export const discourse = definePageUrls(pages, {
   hosts,
   checks: pageChecks,
+  // An API key and the account it acts as, which a feed of a private category takes.
+  tokenParams: ['api_key', 'api_username', 'user_api_key'],
   lenient: { valueCase: ['period'], trailingSlash: true, textCase: true },
 })

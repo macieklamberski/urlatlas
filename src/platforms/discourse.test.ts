@@ -280,6 +280,14 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://example.discourse.group/tag/news/11',
   ],
   ['https://example.discourse.group/tag/news.rss', 'https://example.discourse.group/tag/news'],
+  [
+    'https://example.discourse.group/c/staff/1.rss?api_key=abc123&api_username=alice',
+    'https://example.discourse.group/c/staff/1',
+  ],
+  [
+    'https://example.discourse.group/top.rss?period=weekly&user_api_key=abc123',
+    'https://example.discourse.group/top?period=weekly',
+  ],
 ]
 
 describe('discourse', () => {

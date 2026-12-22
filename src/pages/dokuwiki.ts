@@ -12,4 +12,7 @@ const pages = urlRows([
   },
 ])
 
-export const dokuwiki = definePageUrls(pages)
+export const dokuwiki = definePageUrls(pages, {
+  // DokuWiki takes a login in the query of any script, `u` the name and `p` the password.
+  tokenParams: ['u', 'p'],
+})

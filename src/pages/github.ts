@@ -66,6 +66,6 @@ const pages = urlRows([
 export const github = definePageUrls(pages, {
   checks,
   // The private token of an account's own feed.
-  feedParams: ['token'],
+  tokenParams: ['token'],
   lenient: { trailingSlash: true, textCase: true },
 })

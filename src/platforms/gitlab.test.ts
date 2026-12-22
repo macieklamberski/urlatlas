@@ -618,6 +618,12 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://gitlab.com/alice/project/-/issues.atom?state=opened&feed_token=abc123',
     'https://gitlab.com/alice/project/-/issues?state=opened',
   ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?state=opened&#038;feed_token=abc123',
+    'https://gitlab.com/alice/project/-/issues?state=opened',
+  ],
+  ['https://gitlab.com/alice/project.atom?access_token=abc123', 'https://gitlab.com/alice/project'],
+  ['https://gitlab.com/alice/project.atom?job_token=abc123', 'https://gitlab.com/alice/project'],
 ]
 
 describe('gitlab', () => {

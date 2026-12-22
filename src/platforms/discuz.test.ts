@@ -196,6 +196,20 @@ describe('discuz', () => {
       expectRead(discuz.pages, [value, key, params], false, { isAnyHost: true })
     })
 
+    it('should drop the signed key of a feed from its page', () => {
+      const value = 'https://example.com/forum.php?mod=rss&fid=22&auth=abc123'
+      const expected = 'https://example.com/forum.php?fid=22&mod=rss'
+
+      expect(discuz.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should drop the signed key of a feed from its page on an older version', () => {
+      const value = 'https://example.com/rss.php?fid=22&auth=abc123'
+      const expected = 'https://example.com/rss.php?fid=22'
+
+      expect(discuzLegacy.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should return undefined for a page without any host', () => {
       const value = 'https://example.com/forum-22-1.html'
 

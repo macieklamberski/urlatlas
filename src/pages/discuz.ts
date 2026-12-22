@@ -22,6 +22,13 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/' },
 ])
 
-export const discuz = definePageUrls(pages, { checks, lenient: { textCase: true } })
+// The signed key of an account, which opens the feed of a private board.
+const tokenParams = ['auth']
 
-export const discuzLegacy = definePageUrls(pages, { checks, lenient: { textCase: true } })
+export const discuz = definePageUrls(pages, { checks, tokenParams, lenient: { textCase: true } })
+
+export const discuzLegacy = definePageUrls(pages, {
+  checks,
+  tokenParams,
+  lenient: { textCase: true },
+})
