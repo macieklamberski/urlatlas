@@ -202,5 +202,12 @@ describe('podigee', () => {
 
       expect(podigee.pages.getMainUrl(value)).toBe(expected)
     })
+
+    it('should drop the token of a private show from the main URL of a page', () => {
+      const value = 'https://alice.podigee.io/?token=abc123'
+      const expected = 'https://alice.podigee.io/'
+
+      expect(podigee.pages.getMainUrl(value)).toBe(expected)
+    })
   })
 })

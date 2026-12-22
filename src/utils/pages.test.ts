@@ -176,6 +176,8 @@ describe('definePageUrls', () => {
       'https://example.com/files/issues.atom&amp;amp;feed_token=abc123',
       'https://example.com/files/issues.atom;feed_token=abc/123',
       'https://example.com/files/issues.atom%3Fstate=opened&feed_token=abc123',
+      'https://example.com/files/issues.atom&state=opened&feed_token=abc123',
+      'https://example.com/files/issues.atom&amp;state=opened&amp;feed_token=abc123',
       'https://example.com/files/issues.atom&feed_token&equals;abc123',
     ]
 
@@ -215,6 +217,12 @@ describe('definePageUrls', () => {
       ['https://example.com/files/key', 'https://example.com/files/key'],
       ['https://example.com/files/key=1/a.csv', 'https://example.com/files/key=1/a.csv'],
       ['https://example.com/files/Q&A.atom&key=abc123', 'https://example.com/files/Q&A.atom'],
+      [
+        'https://example.com/files/Why%3F/issues.atom&key=abc123',
+        'https://example.com/files/Why%3F/issues.atom',
+      ],
+      ['https://example.com/issues.atom?key&open', 'https://example.com/issues?open'],
+      ['https://example.com/issues.atom?key=abc123#note_12', 'https://example.com/issues#note_12'],
       ['https://example.com/files/r%26b%3Fkey%3Dabc123', 'https://example.com/files/r&b'],
       [
         'https://example.com/issues?path=/key=1/a.csv',

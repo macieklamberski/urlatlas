@@ -27,6 +27,9 @@ const hexEntityRegex = /&(?:amp;)*#x0*([2-7][\da-f]);?/gi
 // The separators of a query written into a path.
 const pathSeparatorRegex = /([&;]|%(?:25)*(?:26|3b|3f))/i
 const questionMarkRegex = /^%(?:25)*3f$/i
+// The text behind a separator: a parameter with its value, or the rest of a folder name.
+const pathPairRegex = /^[^/=]*=[^/]*$/
+const pathFolderRegex = /^[^=]*\//
 
 // The names a row reads with `{+name}`, which urlmason returns as written, escapes included.
 const getReservedNames = (row: UrlRow): Array<string> => {
@@ -91,8 +94,9 @@ const composeParamRegex = (names: Array<string>): RegExp => {
 
 type CutTokenPath = (path: string, holdsToken: (text: string) => boolean) => string
 
-// A path with an escaped `?`, or with `&` and no `?`, carries the query of the feed. It ends at
-// that `?`, or at the separator before the token. A folder named `key=1` follows no separator.
+// A path with an escaped `?`, or with `&` and no `?`, carries the query of the feed. It ends where
+// that query starts. A folder named `key=1` follows no separator, and one named `Why%3F` or `R&D`
+// starts no query.
 const cutTokenPath: CutTokenPath = (path, holdsToken) => {
   const parts = decodeNamedEntities(path).split(pathSeparatorRegex)
   const tokenIndex = parts.findIndex((part, index) => index > 0 && holdsToken(part))
@@ -101,9 +105,18 @@ const cutTokenPath: CutTokenPath = (path, holdsToken) => {
     return path
   }
 
-  const queryIndex = parts.findIndex((part) => questionMarkRegex.test(part))
-  const isQueryFirst = queryIndex !== -1 && queryIndex < tokenIndex
-  let end = isQueryFirst ? queryIndex : tokenIndex - 1
+  const queryIndex = parts.findIndex((part, index) => {
+    const isSeparator = index % 2 === 1
+
+    if (!isSeparator || index >= tokenIndex) {
+      return false
+    }
+
+    const next = normalizeText(parts[index + 1])
+
+    return questionMarkRegex.test(part) ? !pathFolderRegex.test(next) : pathPairRegex.test(next)
+  })
+  let end = queryIndex === -1 ? tokenIndex - 1 : queryIndex
 
   // The `amp` of an entity, `&amp;` once or escaped again, sits between two separators.
   while (end > 1 && isAnyOf(parts[end - 1], 'amp')) {
@@ -163,11 +176,6 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
     return !isAnyOf(name.replace(ampersandEntityRegex, ''), droppedParams)
   }
 
-  // Whether a pair is a token's name alone, whose value then sits in what follows it.
-  const isBareToken = (pair: string | undefined): boolean => {
-    return pair !== undefined && !holdsToken(pair) && holdsToken(`${pair}=`)
-  }
-
   const getMainUrl: typeof table.getMainUrl = (url, mainOptions) => {
     const mainUrl = table.getMainUrl(cutTokenUrl(url), mainOptions)
     const parsedUrl = droppedParams.length > 0 ? parseUrl(mainUrl) : undefined
@@ -184,22 +192,16 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
 
     const { hash } = parsedUrl
     const pairs = decodeNamedEntities(parsedUrl.search).slice(1).split('&')
-    const keptPairs = pairs.filter((pair, index) => {
-      const isTokenRest = isBareToken(pairs[index - 1]) && !pair.includes('=')
-
-      return !holdsToken(pair) && !isTokenRest
-    })
+    const keptPairs = pairs.filter((pair) => !holdsToken(pair))
+    const lastPair = pairs.at(-1) ?? ''
+    const isTokenSplit = !holdsToken(lastPair) && holdsToken(`${lastPair}&${hash}`)
 
     parsedUrl.search = keptPairs.join('&')
     parsedUrl.search = filterQuery(parsedUrl, isPageParam)
 
     // An `&` or a `=` copied from markup as a numeric entity turns the rest of the query into the
     // fragment.
-    if (
-      entityRestRegex.test(hash) ||
-      holdsToken(hash.slice(1)) ||
-      holdsToken(`${pairs.at(-1)}&${hash}`)
-    ) {
+    if (entityRestRegex.test(hash) || holdsToken(hash.slice(1)) || isTokenSplit) {
       parsedUrl.hash = ''
     }
 
