@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 import { artstation } from './artstation.js'
 
+const defaultAvatarUrls = [
+  'https://www.artstation.com/assets/default_avatar.jpg',
+  'https://i1.wp.com/www.artstation.com/assets/default_avatar.jpg',
+  'https://i2.wp.com/www.artstation.com/assets/default_avatar.jpg',
+  'https://i3.wp.com/www.artstation.com/assets/default_avatar.jpg',
+]
+
 describe('artstation', () => {
   it('should build the API URL of a profile', () => {
     const value = { username: 'rossdraws' }
@@ -19,6 +26,12 @@ describe('artstation', () => {
 
   it('should read the default avatar through the Gravatar proxy as a placeholder', () => {
     const value = 'https://i0.wp.com/www.artstation.com/assets/default_avatar.jpg?ssl=1'
+    const isPlaceholder = artstation.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it.each(defaultAvatarUrls)('should read %s as a placeholder', (value) => {
     const isPlaceholder = artstation.readUrl(value)?.row.isPlaceholder
 
     expect(isPlaceholder).toBe(true)
