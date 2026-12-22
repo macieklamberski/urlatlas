@@ -49,6 +49,8 @@ const refusedPageValues: Array<string> = [
   'https://alice.podcloud.fr/podcast/alice',
 ]
 
+const siteHosts: Array<string> = ['podcloud.fr', 'www.podcloud.fr']
+
 describe('podcloud', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -128,6 +130,13 @@ describe('podcloud', () => {
       expect(pageFeeds?.getFeedUrl('podcast')).toBeUndefined()
     })
 
+    it('should return undefined on the www host of podcloud.fr', () => {
+      const value = 'https://www.podcloud.fr/podcast/alice'
+      const pageFeeds = podcloud.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBeUndefined()
+    })
+
     it('should keep the scheme of an http show', () => {
       const value = 'http://alice-podcast.lepodcast.fr/'
       const expected = 'http://alice-podcast.lepodcast.fr/rss'
@@ -194,6 +203,12 @@ describe('podcloud', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podcloud.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(siteHosts)('should not read %s as the host of a show on any host', (host) => {
+      const value = `https://${host}/about`
+
+      expect(podcloud.pages.readUrl(value, { isAnyHost: true })).toBeUndefined()
     })
   })
 })
