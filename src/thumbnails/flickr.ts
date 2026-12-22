@@ -29,4 +29,10 @@ const thumbnails = urlRows([
   },
 ])
 
-export const flickr = defineTable(thumbnails, { hosts: imageHosts })
+// A query changes nothing in the picture, as the `?v=0` of old posts.
+const options = {
+  hosts: imageHosts,
+  isQueryKept: false,
+}
+
+export const flickr = defineTable(thumbnails, options)

@@ -122,6 +122,13 @@ describe('flickr', () => {
     expect(flickr.buildUrl('photo', values)).toBe(expected)
   })
 
+  it('should drop the query from the main thumbnail', () => {
+    const value = 'http://farm2.static.flickr.com/1331/544635637_3e8364314a.jpg?v=0'
+    const expected = 'http://live.staticflickr.com/0/544635637_3e8364314a_b.jpg'
+
+    expect(flickr.getMainUrl(value)).toBe(expected)
+  })
+
   it('should build the main thumbnail from a photo read behind its farm', () => {
     const value = 'https://c2.staticflickr.com/2/1728/41828692835_02163bd116_z.jpg'
     const expected = 'https://live.staticflickr.com/0/41828692835_02163bd116_b.jpg'
