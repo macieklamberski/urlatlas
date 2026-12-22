@@ -563,6 +563,13 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://codeberg.org/alice/project/rss/branch/main',
     'https://codeberg.org/alice/project/src/branch/main',
   ],
+  ['https://codeberg.org/alice.rss?token=abc123', 'https://codeberg.org/alice'],
+  ['https://codeberg.org/alice.rss?access_token=abc123', 'https://codeberg.org/alice'],
+  ['https://codeberg.org/alice/project.atom?token=abc123', 'https://codeberg.org/alice/project'],
+  [
+    'https://codeberg.org/alice/project.atom?access_token=abc123',
+    'https://codeberg.org/alice/project',
+  ],
 ]
 
 describe('gitea', () => {

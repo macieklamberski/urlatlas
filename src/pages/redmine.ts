@@ -77,5 +77,7 @@ const pages = urlRows([
 export const redmine = definePageUrls(pages, {
   hosts,
   checks,
+  // The private key of an account, in the feeds it links.
+  feedParams: ['key'],
   lenient: { textCase: true, trailingSlash: true },
 })

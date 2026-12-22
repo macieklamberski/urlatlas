@@ -18,4 +18,8 @@ const pages = urlRows([
   { key: 'show', main: '{scheme}://omny.fm/shows/{show}{/tail*}' },
 ])
 
-export const omnystudio = definePageUrls(pages, { lenient: { textCase: true } })
+export const omnystudio = definePageUrls(pages, {
+  // The private token of a feed for subscribers.
+  feedParams: ['accessToken'],
+  lenient: { textCase: true },
+})

@@ -592,6 +592,32 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://gitlab.com/alice/project.atom', 'https://gitlab.com/alice/project'],
   ['https://gitlab.com/alice.atom', 'https://gitlab.com/alice'],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?feed_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?rss_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?private_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  ['https://gitlab.com/alice/project.atom?feed_token=abc123', 'https://gitlab.com/alice/project'],
+  ['https://gitlab.com/alice.atom?feed_token=abc123', 'https://gitlab.com/alice'],
+  [
+    'https://gitlab.com/groups/example/-/issues.atom?feed_token=abc123',
+    'https://gitlab.com/groups/example/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/tags?format=atom&feed_token=abc123',
+    'https://gitlab.com/alice/project/-/tags',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?state=opened&feed_token=abc123',
+    'https://gitlab.com/alice/project/-/issues?state=opened',
+  ],
 ]
 
 describe('gitlab', () => {

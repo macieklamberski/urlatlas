@@ -61,6 +61,40 @@ describe('definePageUrls', () => {
     expect(sitePages.buildUrl('site', value)).toBe(expected)
   })
 
+  describe('feedParams', () => {
+    const feedPages = definePageUrls(
+      [
+        {
+          key: 'issues',
+          main: 'https://example.com/issues',
+          aliases: ['https://example.com/issues.atom'],
+        },
+      ],
+      { feedParams: ['key'] },
+    )
+
+    const mainUrlCases: Array<[string, string]> = [
+      ['https://example.com/issues.atom?key=abc123', 'https://example.com/issues'],
+      ['https://example.com/issues.atom?KEY=abc123', 'https://example.com/issues'],
+      ['https://example.com/issues.atom?key', 'https://example.com/issues'],
+      ['https://example.com/issues.atom?key=abc&key=def', 'https://example.com/issues'],
+      ['https://example.com/issues.atom?a=1&key=abc123&b=2', 'https://example.com/issues?a=1&b=2'],
+      ['https://example.com/issues.atom?a=1&amp;key=abc123', 'https://example.com/issues?a=1'],
+      ['https://example.com/issues?key=abc123', 'https://example.com/issues'],
+      ['https://example.com/issues.atom?monkey=1', 'https://example.com/issues?monkey=1'],
+    ]
+
+    it.each(mainUrlCases)('should write %s as %s', (value, expected) => {
+      expect(feedPages.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a URL no row reads', () => {
+      const value = 'https://example.com/bugs?key=abc123'
+
+      expect(feedPages.getMainUrl(value)).toBeUndefined()
+    })
+  })
+
   it('should read no URL of a field no row type names', () => {
     const pages = definePageUrls([
       {

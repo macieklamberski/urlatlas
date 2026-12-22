@@ -227,6 +227,35 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.plan.io/issues.atom', 'https://example.plan.io/issues'],
   ['https://example.plan.io/news.atom', 'https://example.plan.io/news'],
   ['https://example.plan.io/activity.atom', 'https://example.plan.io/activity'],
+  ['https://example.plan.io/issues.atom?key=abc123', 'https://example.plan.io/issues'],
+  ['https://example.plan.io/news.atom?key=abc123', 'https://example.plan.io/news'],
+  ['https://example.plan.io/activity.atom?key=abc123', 'https://example.plan.io/activity'],
+  ['https://example.plan.io/projects.atom?key=abc123', 'https://example.plan.io/projects'],
+  ['https://example.plan.io/issues/12.atom?key=abc123', 'https://example.plan.io/issues/12'],
+  [
+    'https://example.plan.io/projects/example/issues.atom?key=abc123',
+    'https://example.plan.io/projects/example/issues',
+  ],
+  [
+    'https://example.plan.io/projects/example/news.atom?key=abc123',
+    'https://example.plan.io/projects/example/news',
+  ],
+  [
+    'https://example.plan.io/projects/example/activity.atom?key=abc123',
+    'https://example.plan.io/projects/example/activity',
+  ],
+  [
+    'https://example.plan.io/projects/example/boards/3.atom?key=abc123',
+    'https://example.plan.io/projects/example/boards/3',
+  ],
+  [
+    'https://example.plan.io/issues.atom?status_id=open&key=abc123',
+    'https://example.plan.io/issues?status_id=open',
+  ],
+  [
+    'https://example.plan.io/issues.atom?status_id=open&amp;key=abc123',
+    'https://example.plan.io/issues?status_id=open',
+  ],
 ]
 
 describe('redmine', () => {

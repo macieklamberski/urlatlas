@@ -104,6 +104,14 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://omny.fm/shows/example-show/playlists/highlights.rss',
     'https://omny.fm/shows/example-show/playlists/highlights',
   ],
+  [
+    'https://omny.fm/shows/example-show/playlists/podcast.rss?accessToken=example',
+    'https://omny.fm/shows/example-show/playlists/podcast',
+  ],
+  [
+    'https://omny.fm/shows/example-show/playlists/highlights.rss?accessToken=example',
+    'https://omny.fm/shows/example-show/playlists/highlights',
+  ],
 ]
 
 describe('omnystudio', () => {

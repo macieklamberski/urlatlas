@@ -142,7 +142,6 @@ const feedPageCases: Array<PageCase> = [
     'user',
     {
       owner: 'alice',
-      token: 'ABC12345',
       scheme: 'https',
     },
   ],
@@ -239,6 +238,11 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://github.com/alice/project/commits/main/src/index.ts.atom',
     'https://github.com/alice/project/blob/main/src/index.ts',
+  ],
+  ['https://github.com/alice.atom?token=ABC12345', 'https://github.com/alice'],
+  [
+    'https://github.com/alice/project/commits/main.atom?token=ABC12345',
+    'https://github.com/alice/project/tree/main',
   ],
 ]
 

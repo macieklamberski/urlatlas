@@ -23,11 +23,7 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://github.com/{owner}',
-    aliases: [
-      '{scheme}://github.com/{owner}.atom',
-      '{scheme}://github.com/{owner}.private.atom',
-      '{scheme}://github.com/{owner}.private.atom?token={token}',
-    ],
+    aliases: ['{scheme}://github.com/{owner}.atom', '{scheme}://github.com/{owner}.private.atom'],
   },
   { key: 'user', main: '{scheme}://github.com/orgs/{owner}{/tail*}' },
   { key: 'user', main: '{scheme}://github.com/{owner}.gpg' },
@@ -69,5 +65,7 @@ const pages = urlRows([
 
 export const github = definePageUrls(pages, {
   checks,
+  // The private token of an account's own feed.
+  feedParams: ['token'],
   lenient: { trailingSlash: true, textCase: true },
 })
