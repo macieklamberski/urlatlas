@@ -129,6 +129,16 @@ const embedCases: Array<EmbedCase> = [
     'post',
     { scheme: 'https', host: 'twittpr.com', handle: 'user', id: '123456789012345' },
   ],
+  [
+    'https://twitter.com/#!/hostilefork/status/1232808203286667264',
+    'post',
+    { scheme: 'https', host: 'twitter.com', handle: 'hostilefork', id: '1232808203286667264' },
+  ],
+  [
+    'https://twitter.com/#!/Gulira_KG/statuses/197624664485404673',
+    'post',
+    { scheme: 'https', host: 'twitter.com', handle: 'Gulira_KG', id: '197624664485404673' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -165,6 +175,8 @@ const refusedEmbedValues: Array<string> = [
   'https://nitter.net/user',
   'https://nitter.net/pic/media%2FABC.jpg',
   'https://twitter.com.evil.test/mattarderne/status/1593251129147920386',
+  'https://twitter.com/#!/hostilefork',
+  'https://twitter.com/#!/search/feeds',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -203,6 +215,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://fxtwitter.com/user/status/123456789012345',
     'https://platform.twitter.com/embed/Tweet.html?id=123456789012345',
+  ],
+  [
+    'http://twitter.com/#!/hostilefork/status/1232808203286667264',
+    'https://platform.twitter.com/embed/Tweet.html?id=1232808203286667264',
+  ],
+  [
+    'http://twitter.com/#%21/Poconggg/status/84635961253822464',
+    'https://platform.twitter.com/embed/Tweet.html?id=84635961253822464',
   ],
 ]
 

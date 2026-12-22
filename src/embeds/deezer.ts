@@ -11,7 +11,8 @@ const checks = { id: digitsRegex, language: isLocaleOrRegion }
 // `episodes` and a show as `podcast` too. A language or country in front of its route answers 302
 // onto the plugin player. The Flash players answer 404 today, and old posts still carry them: three
 // name a track through `idSong`, and two a playlist through `path` or `pid`. An artist's widget
-// shows nothing, so no row names one.
+// shows nothing, so no row names one. An item's page answers 301 onto the page in the reader's
+// language, which names the same item.
 const embeds = embedRows([
   {
     key: 'track',
@@ -26,7 +27,10 @@ const embeds = embedRows([
       'https://www.deezer.com/embedded/small-widget.swf?idSong={id}',
       'https://www.deezer.com/swf/singlePlayer.swf?idSong={id}',
     ],
-    page: { main: 'https://www.deezer.com/track/{id}' },
+    page: {
+      main: 'https://www.deezer.com/track/{id}',
+      aliases: ['https://www.deezer.com/{language}/track/{id}'],
+    },
   },
   {
     key: 'album',
@@ -36,7 +40,10 @@ const embeds = embedRows([
       'https://www.deezer.com/plugins/player?type=album&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=album&id={id}',
     ],
-    page: { main: 'https://www.deezer.com/album/{id}' },
+    page: {
+      main: 'https://www.deezer.com/album/{id}',
+      aliases: ['https://www.deezer.com/{language}/album/{id}'],
+    },
   },
   {
     key: 'playlist',
@@ -48,7 +55,10 @@ const embeds = embedRows([
       'https://www.deezer.com/embedded/widget.swf?path={id}',
       'https://www.deezer.com/embed/player?pid={id}',
     ],
-    page: { main: 'https://www.deezer.com/playlist/{id}' },
+    page: {
+      main: 'https://www.deezer.com/playlist/{id}',
+      aliases: ['https://www.deezer.com/{language}/playlist/{id}'],
+    },
   },
   {
     key: 'episode',
@@ -60,7 +70,10 @@ const embeds = embedRows([
       'https://www.deezer.com/plugins/player?type=episodes&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=episodes&id={id}',
     ],
-    page: { main: 'https://www.deezer.com/episode/{id}' },
+    page: {
+      main: 'https://www.deezer.com/episode/{id}',
+      aliases: ['https://www.deezer.com/{language}/episode/{id}'],
+    },
   },
   {
     key: 'show',
@@ -72,7 +85,10 @@ const embeds = embedRows([
       'https://www.deezer.com/plugins/player?type=podcast&id={id}',
       'https://www.deezer.com/{language}/plugins/player?type=podcast&id={id}',
     ],
-    page: { main: 'https://www.deezer.com/show/{id}' },
+    page: {
+      main: 'https://www.deezer.com/show/{id}',
+      aliases: ['https://www.deezer.com/{language}/show/{id}'],
+    },
   },
 ])
 

@@ -10,9 +10,9 @@ const embedHosts = { exact: ['ganjingworld.com', 'ganjing.com'] }
 // route words that share its slot, as `live`.
 const checks = { locale: isLocaleOrRegion, id: wordRegex }
 
-// The player answers 301 from a locale the site serves in front of its route to the bare route,
-// and 308 from a trailing slash. The video page names the same video. The route words are
-// lowercase only.
+// The player and the video page answer 301 from a locale the site serves in front of their route
+// to the bare route, and the player 308 from a trailing slash. The video page names the same video.
+// The route words are lowercase only.
 const embeds = embedRows([
   {
     key: 'video',
@@ -21,6 +21,7 @@ const embeds = embedRows([
       '{scheme}://{host}/embed/{id}',
       '{scheme}://{host}/{locale}/embed/{id}',
       '{scheme}://{host}/video/{id}',
+      '{scheme}://{host}/{locale}/video/{id}',
     ],
     page: { main: 'https://www.ganjingworld.com/video/{id}' },
   },

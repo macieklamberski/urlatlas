@@ -31,7 +31,8 @@ const checks = { id: digitsRegex, handle: wordRegex, version: versionRegex }
 // handle, or under none, names the same post, and the 2015 to 2017 video and card frames do too:
 // they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
 // a photo or video view behind it, as `/photo/1`, to the post.
-// The page takes `i` for the handle, which x.com answers 307 onto the post under its handle.
+// The 2010 site kept the path in the fragment, behind `#!`. The page takes `i` for the handle,
+// which x.com answers 307 onto the post under its handle.
 const embeds = embedRows([
   {
     key: 'post',
@@ -43,6 +44,8 @@ const embeds = embedRows([
       '{scheme}://{host}/{handle}/status/{id}',
       '{scheme}://{host}/{handle}/statuses/{id}',
       '{scheme}://{host}/{handle}/status/{id}{/tail*}',
+      '{scheme}://{host}/#!/{handle}/status/{id}',
+      '{scheme}://{host}/#!/{handle}/statuses/{id}',
       '{scheme}://{host}/status/{id}',
       '{scheme}://{host}/statuses/{id}',
       '{scheme}://{host}/i/web/status/{id}',

@@ -48,6 +48,16 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'video',
     { id: '1fv8993v57oI3UiHioRJzFV1L1cq1c' },
   ],
+  [
+    'https://www.ganjingworld.com/zh-CN/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
+    'video',
+    {
+      scheme: 'https',
+      host: 'www.ganjingworld.com',
+      locale: 'zh-CN',
+      id: '1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -62,6 +72,7 @@ const refusedEmbedValues: Array<string> = [
   'https://www.ganjingworld.com/EMBED/1fv8993v57oI3UiHioRJzFV1L1cq1c',
   'https://evil.test/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
   'https://ganjingworld.com.evil.test/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+  'https://www.ganjingworld.com/live/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -76,6 +87,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c?autoplay=1',
     'https://www.ganjingworld.com/embed/1fv8993v57oI3UiHioRJzFV1L1cq1c',
+  ],
+  [
+    'https://ganjing.com/vi-VN/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
+    'https://www.ganjingworld.com/embed/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
   ],
 ]
 

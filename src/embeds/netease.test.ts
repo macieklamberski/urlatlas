@@ -33,6 +33,56 @@ const embedCases: Array<EmbedCase> = [
   ['https://music.163.com/program?id=2066770638', 'program', { id: '2066770638' }],
   ['https://music.163.com/djradio?id=792544462', 'djradio', { id: '792544462' }],
   ['https://music.163.com/#/djradio?id=792544462', 'djradio', { id: '792544462' }],
+  [
+    'https://music.163.com/m/song?id=1392990601',
+    'song',
+    { scheme: 'https', host: 'music.163.com', id: '1392990601' },
+  ],
+  [
+    'https://music.163.com/m/playlist?id=2105474477',
+    'playlist',
+    { scheme: 'https', host: 'music.163.com', id: '2105474477' },
+  ],
+  [
+    'https://music.163.com/m/album?id=34751981',
+    'album',
+    { scheme: 'https', host: 'music.163.com', id: '34751981' },
+  ],
+  [
+    'https://music.163.com/m/program?id=2066770638',
+    'program',
+    { scheme: 'https', host: 'music.163.com', id: '2066770638' },
+  ],
+  [
+    'https://music.163.com/m/djradio?id=792544462',
+    'djradio',
+    { scheme: 'https', host: 'music.163.com', id: '792544462' },
+  ],
+  [
+    'https://y.music.163.com/m/song?id=1392990601',
+    'song',
+    { scheme: 'https', host: 'y.music.163.com', id: '1392990601' },
+  ],
+  [
+    'https://y.music.163.com/m/playlist?id=2105474477',
+    'playlist',
+    { scheme: 'https', host: 'y.music.163.com', id: '2105474477' },
+  ],
+  [
+    'https://y.music.163.com/m/album?id=34751981',
+    'album',
+    { scheme: 'https', host: 'y.music.163.com', id: '34751981' },
+  ],
+  [
+    'https://y.music.163.com/m/program?id=2066770638',
+    'program',
+    { scheme: 'https', host: 'y.music.163.com', id: '2066770638' },
+  ],
+  [
+    'https://y.music.163.com/m/djradio?id=792544462',
+    'djradio',
+    { scheme: 'https', host: 'y.music.163.com', id: '792544462' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -83,6 +133,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://music.163.com/djradio?id=792544462',
     'https://music.163.com/outchain/player?type=4&id=792544462',
   ],
+  [
+    'https://y.music.163.com/m/song?id=1392990601&userid=1',
+    'https://music.163.com/outchain/player?type=2&id=1392990601',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -117,6 +171,7 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://music.163.com/outchain/player?type=4&id=792544462',
     'https://music.163.com/djradio?id=792544462',
   ],
+  ['https://y.music.163.com/m/song?id=1392990601', 'https://music.163.com/song?id=1392990601'],
 ]
 
 describe('netease', () => {

@@ -97,6 +97,33 @@ const embedCases: Array<EmbedCase> = [
     'poll',
     { pollId: '279233795_821d0bb875ce1e1ece', app: '6265444' },
   ],
+  [
+    'https://vk.com/video?z=video-42258342_456239658',
+    'video',
+    { scheme: 'https', host: 'vk.com', oid: '-42258342', id: '456239658' },
+  ],
+  [
+    'https://vk.com/video?z=video293521921_456239044%2Fpl_cat_updates',
+    'video',
+    { scheme: 'https', host: 'vk.com', oid: '293521921', id: '456239044', list: 'pl_cat_updates' },
+  ],
+  [
+    'https://vk.com/videos-42258342?z=video-42258342_456239658',
+    'video',
+    { scheme: 'https', host: 'vk.com', owner: '-42258342', oid: '-42258342', id: '456239658' },
+  ],
+  [
+    'https://vk.com/videos-110140898?z=video-110140898_456239078%2Fclub110140898%2Fpl_-110140898_-2',
+    'video',
+    {
+      scheme: 'https',
+      host: 'vk.com',
+      owner: '-110140898',
+      oid: '-110140898',
+      id: '456239078',
+      list: 'club110140898/pl_-110140898_-2',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -126,6 +153,7 @@ const refusedEmbedValues: Array<string> = [
   'https://vk.com/al_video.php?oid=1&id=2',
   'https://vkvideo.ru/video..%2F1_2',
   'https://evil.test/video_ext.php?oid=-42258342&id=456239658',
+  'https://vk.com/video?z=photo-42258342_456239658',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -157,6 +185,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://vk.com/clip_ext.php?oid=-29605110&id=456249286',
     'https://vk.ru/clip_ext.php?oid=-29605110&id=456249286',
   ],
+  [
+    'https://vk.com/video?z=video-42258342_456239658',
+    'https://vk.ru/video_ext.php?oid=-42258342&id=456239658',
+  ],
+  [
+    'https://vk.com/videos-110140898?z=video-110140898_456239078%2Fclub110140898%2Fpl_-110140898_-2',
+    'https://vk.ru/video_ext.php?oid=-110140898&id=456239078',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -178,6 +214,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://vk.ru/widget_post.php?owner_id=-1&post_id=340364&hash=abc123',
     'https://vk.ru/wall-1_340364',
+  ],
+  [
+    'https://vk.com/video?z=video-42258342_456239658',
+    'https://vkvideo.ru/video-42258342_456239658',
   ],
 ]
 

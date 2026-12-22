@@ -40,6 +40,11 @@ const embedCases: Array<EmbedCase> = [
     'design',
     { id: '9rZzVvgrtTrThSwtXks2' },
   ],
+  [
+    'https://prezi.com/p/4xfp2m59f3oo/homocystinuria/',
+    'presentation',
+    { id: '4xfp2m59f3oo', slug: 'homocystinuria' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -92,6 +97,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://prezi-nocookies.com/i/embed/9rZzVvgrtTrThSwtXks2?parent_url=https%3A%2F%2Fexample.com%2Fpost',
     'https://prezi.com/i/embed/9rZzVvgrtTrThSwtXks2',
   ],
+  ['https://prezi.com/p/4xfp2m59f3oo/homocystinuria/', 'https://prezi.com/p/4xfp2m59f3oo/embed'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -120,6 +126,7 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://prezi.com/n3rtkeyhvckt/gateau-fondant-au-chocolat-sans-beurre/',
     'https://prezi.com/p/n3rtkeyhvckt/',
   ],
+  ['https://prezi.com/p/4xfp2m59f3oo/homocystinuria/', 'https://prezi.com/p/4xfp2m59f3oo/'],
 ]
 
 describe('prezi', () => {
