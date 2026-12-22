@@ -7,8 +7,11 @@ export const hosts = { tenant: ['discourse.group', 'trydiscourse.com'] }
 // The periods a top list serves. Any other word builds a feed that answers 400.
 export const periods = ['daily', 'weekly', 'monthly', 'quarterly', 'yearly', 'all'] as const
 
+// The format suffixes of a page. A `.rss` one is its feed, and any other dot belongs to the slug.
+const pageFormatRegex = /^(?:json|html|md)$/i
+
 // A top list page names its period as a word, read in any letter case.
-const pageChecks = { topicId: digitsRegex, period: wordRegex }
+const pageChecks = { topicId: digitsRegex, period: wordRegex, format: pageFormatRegex }
 
 // A page reads from the forum's root, which a platform subdomain serves from and an install on its
 // own domain names in its setup markup as the base. A topic and a tag also answer with a format
@@ -18,7 +21,11 @@ const pageChecks = { topicId: digitsRegex, period: wordRegex }
 // URL reads as the page of what it follows.
 const pages = urlRows([
   { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}.{format}{/tail*}' },
-  { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}{/tail*}' },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}{/tail*}',
+    aliases: ['{scheme}://{host}{/base*}/t/{slug}/{topicId}.rss'],
+  },
   { key: 'user', main: '{scheme}://{host}{/base*}/u/{username}{/tail*}' },
   { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}/none/l/{filter}' },
   { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}/all/l/{filter}' },
@@ -33,9 +40,17 @@ const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/{id}/l/{filter}' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/l/{filter}' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/{id}.{format}' },
-  { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/{id}' },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/tag/{slug}/{id}',
+    aliases: ['{scheme}://{host}{/base*}/tag/{slug}/{id}.rss'],
+  },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}.{format}' },
-  { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}' },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/tag/{slug}',
+    aliases: ['{scheme}://{host}{/base*}/tag/{slug}.rss'],
+  },
   { key: 'top', main: '{scheme}://{host}{/base*}/top/{period}' },
   {
     key: 'top',

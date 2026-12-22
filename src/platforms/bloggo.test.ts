@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggo } from './bloggo.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dave.bloggo.nu/feed/', { key: 'bloggo:posts' }],
@@ -62,6 +62,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://bobchess.bloggo.nu/feed', 'http://bobchess.bloggo.nu/feed/'],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://dave.bloggo.nu/feed/', 'https://dave.bloggo.nu/'],
+  ['https://dave.bloggo.nu/about/feed/', 'https://dave.bloggo.nu/'],
 ]
 
 describe('bloggo', () => {
@@ -176,6 +181,10 @@ describe('bloggo', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(bloggo.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://alice.bloggo.nu/About'
       const page = bloggo.pages.readUrl(value)

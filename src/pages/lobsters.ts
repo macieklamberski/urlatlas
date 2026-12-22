@@ -30,15 +30,14 @@ const pages = urlRows([
   },
   {
     key: 'top',
-    main: '{scheme}://{host}/top',
-    aliases: [
-      '{scheme}://{host}/top/{period}',
-      '{scheme}://{host}/top/{period}.rss',
-      '{scheme}://{host}/top/{period}/rss',
-      '{scheme}://{host}/top/rss',
-      '{scheme}://{host}/top.rss',
-    ],
+    main: '{scheme}://{host}/top/{period}',
+    aliases: ['{scheme}://{host}/top/{period}.rss', '{scheme}://{host}/top/{period}/rss'],
     checks: { period: periodRegex },
+  },
+  {
+    key: 'top',
+    main: '{scheme}://{host}/top',
+    aliases: ['{scheme}://{host}/top/rss', '{scheme}://{host}/top.rss'],
   },
   {
     key: 'newest',

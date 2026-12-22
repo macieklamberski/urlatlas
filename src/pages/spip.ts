@@ -41,11 +41,11 @@ const pages = urlRows([
   { key: 'section', main: '{scheme}://{host}{/base*}/rubrique{id}.html' },
   { key: 'keyword', main: '{scheme}://{host}{/base*}/mot{id}.html' },
   { key: 'author', main: '{scheme}://{host}{/base*}/auteur{id}.html' },
-  { key: 'home', main: '{scheme}://{host}{/base*}/spip.php' },
   // A `page=backend` written out here would refuse every other `page` on the home rows below.
   {
     key: 'home',
-    main: '{scheme}://{host}{/base*}/spip.php?page={feed}',
+    main: '{scheme}://{host}{/base*}/spip.php',
+    aliases: ['{scheme}://{host}{/base*}/spip.php?page={feed}'],
     checks: { feed: siteFeedRegex },
   },
   { key: 'home', main: '{scheme}://{host}{/base*}/{slug}' },

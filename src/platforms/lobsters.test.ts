@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { lobsters } from './lobsters.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -130,6 +130,13 @@ const refusedPageValues: Array<string> = [
   'https://example.com/~user',
   'https://example.com/lobsters',
   'https://example.com/',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://lobste.rs/top/1y.rss', 'https://lobste.rs/top/1y'],
+  ['https://lobste.rs/top/1y/rss', 'https://lobste.rs/top/1y'],
+  ['https://lobste.rs/top.rss', 'https://lobste.rs/top'],
+  ['https://lobste.rs/top/rss', 'https://lobste.rs/top'],
 ]
 
 describe('lobsters', () => {
@@ -296,6 +303,10 @@ describe('lobsters', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(lobsters.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(lobsters.pages, [value, key, params], false)
     })

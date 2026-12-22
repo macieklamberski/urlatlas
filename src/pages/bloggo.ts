@@ -5,9 +5,14 @@ export const hosts = { tenant: ['bloggo.nu'] }
 
 // A post sits one segment deep. Each feed URL reads as the page of what it follows.
 const pages = urlRows([
+  {
+    key: 'blog',
+    main: '{scheme}://{host}',
+    // The feed of the about page is the blog's own.
+    aliases: ['{scheme}://{host}/feed/', '{scheme}://{host}/about/feed/'],
+  },
   // The about page belongs to the blog, not to a post.
   { key: 'blog', main: '{scheme}://{host}/about' },
-  { key: 'blog', main: '{scheme}://{host}/feed/' },
   {
     key: 'post',
     main: '{scheme}://{host}/{slug}',
