@@ -53,6 +53,52 @@ const embeds = embedRows([
     ],
     page: { main: 'https://podcasts.apple.com/podcast/id{id}{?l}' },
   },
+  // The same rows without `l`, for a link that names two different ones. The player drops both with
+  // 301.
+  {
+    key: 'episode',
+    main: 'https://embed.podcasts.apple.com/{locale}/episode/{episodeId}',
+    aliases: [
+      'https://embed.podcasts.apple.com/{locale}/podcast/{name}/id{id}?i={episodeId}',
+      'https://embed.podcasts.apple.com/{locale}/podcast/id{id}?i={episodeId}',
+      'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}?i={episodeId}',
+      'https://podcasts.apple.com/{locale}/podcast/id{id}?i={episodeId}',
+    ],
+    page: { main: 'https://podcasts.apple.com/{locale}/episode/{episodeId}' },
+  },
+  {
+    key: 'episode',
+    main: 'https://embed.podcasts.apple.com/us/episode/{episodeId}',
+    aliases: [
+      'https://embed.podcasts.apple.com/podcast/{name}/id{id}?i={episodeId}',
+      'https://embed.podcasts.apple.com/podcast/id{id}?i={episodeId}',
+      'https://podcasts.apple.com/podcast/{name}/id{id}?i={episodeId}',
+      'https://podcasts.apple.com/podcast/id{id}?i={episodeId}',
+    ],
+    page: { main: 'https://podcasts.apple.com/us/episode/{episodeId}' },
+  },
+  {
+    key: 'podcast',
+    main: 'https://embed.podcasts.apple.com/{locale}/podcast/{id}',
+    aliases: [
+      'https://embed.podcasts.apple.com/{locale}/podcast/{name}/id{id}',
+      'https://embed.podcasts.apple.com/{locale}/podcast/id{id}',
+      'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}',
+      'https://podcasts.apple.com/{locale}/podcast/{id}',
+    ],
+    page: { main: 'https://podcasts.apple.com/{locale}/podcast/id{id}' },
+  },
+  {
+    key: 'podcast',
+    main: 'https://embed.podcasts.apple.com/us/podcast/{id}',
+    aliases: [
+      'https://embed.podcasts.apple.com/podcast/{name}/id{id}',
+      'https://embed.podcasts.apple.com/podcast/id{id}',
+      'https://podcasts.apple.com/podcast/{name}/id{id}',
+      'https://podcasts.apple.com/podcast/id{id}',
+    ],
+    page: { main: 'https://podcasts.apple.com/podcast/id{id}' },
+  },
 ])
 
 const embedOptions = {

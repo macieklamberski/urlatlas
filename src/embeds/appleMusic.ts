@@ -33,6 +33,29 @@ const embeds = embedRows([
     aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}{?l}'],
     page: { main: 'https://music.apple.com/{kind}/{itemId}{?i,l}' },
   },
+  // The same rows without `l`, for a link that names two different ones.
+  {
+    key: 'music',
+    main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
+    page: { main: 'https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}' },
+  },
+  {
+    key: 'music',
+    main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i}',
+    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}'],
+    page: { main: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i}' },
+  },
+  {
+    key: 'music',
+    main: 'https://embed.music.apple.com/{kind}/{name}/{itemId}{?i}',
+    page: { main: 'https://music.apple.com/{kind}/{name}/{itemId}{?i}' },
+  },
+  {
+    key: 'music',
+    main: 'https://embed.music.apple.com/{kind}/{itemId}{?i}',
+    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}'],
+    page: { main: 'https://music.apple.com/{kind}/{itemId}{?i}' },
+  },
 ])
 
 const embedOptions = {

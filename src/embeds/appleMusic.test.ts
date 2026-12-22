@@ -52,6 +52,49 @@ const refusedEmbedValues: Array<string> = [
   'https://embed.podcasts.apple.com/us/podcast/1200361736',
 ]
 
+const doubledLanguageCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://music.apple.com/hu/album/all-too-well-10-minute-version-taylors-version-from/1590368448?i=1590368894&l=hu%20https://music.apple.com/hu/album/all-too-well-10-minute-version-taylors-version-from/1590368448?i=1590368894&l=hu',
+    'https://embed.music.apple.com/hu/album/all-too-well-10-minute-version-taylors-version-from/1590368448?i=1590368894',
+  ],
+  [
+    'https://music.apple.com/us/album/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/us/album/1440857781',
+  ],
+  [
+    'https://music.apple.com/album/thriller/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/album/thriller/1440857781',
+  ],
+  [
+    'https://music.apple.com/album/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/album/1440857781',
+  ],
+  [
+    'https://embed.music.apple.com/us/album/thriller/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/us/album/thriller/1440857781',
+  ],
+  [
+    'https://embed.music.apple.com/us/album/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/us/album/1440857781',
+  ],
+  [
+    'https://embed.music.apple.com/album/thriller/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/album/thriller/1440857781',
+  ],
+  [
+    'https://embed.music.apple.com/album/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/album/1440857781',
+  ],
+  [
+    'https://tools.applemusic.com/embed/v1/album/1440857781?country=us&l=es-MX&l=en-US',
+    'https://embed.music.apple.com/us/album/1440857781',
+  ],
+  [
+    'https://tools.applemusic.com/embed/v1/album/1440857781?l=es-MX&l=en-US',
+    'https://embed.music.apple.com/album/1440857781',
+  ],
+]
+
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://music.apple.com/us/album/thriller/1440857781?i=1440857786&l=es-MX',
@@ -134,6 +177,10 @@ describe('appleMusic', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(appleMusic, [value, expected], false)
+  })
+
+  it.each(doubledLanguageCases)('should drop two languages of %s', (value, expected) => {
+    expect(appleMusic.getMainUrl(value)).toBe(expected)
   })
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
