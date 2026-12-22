@@ -28,4 +28,26 @@ describe('gitea', () => {
 
     expect(key).toBe(expected)
   })
+
+  it('should build the API URL of a repository', () => {
+    const value = {
+      owner: 'gitea',
+      repo: 'tea',
+    }
+    const expected = 'https://gitea.com/api/v1/repos/gitea/tea'
+    const site = gitea.forSite('https://gitea.com/gitea/tea')
+
+    expect(site?.buildUrl('repo', value)).toBe(expected)
+  })
+
+  it('should point at the avatar of a repository before its owner', () => {
+    const value = {
+      owner: 'gitea',
+      repo: 'tea',
+    }
+    const expected = ['/avatar_url', '/owner/avatar_url']
+    const entry = gitea.forSite('https://gitea.com/gitea/tea')?.getIconEntry('repo', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
 })

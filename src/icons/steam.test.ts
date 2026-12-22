@@ -46,4 +46,13 @@ describe('steam', () => {
 
     expect(key).toBe(expected)
   })
+
+  it('should write an icon on the akamai host as the fastly one', () => {
+    const value =
+      'https://shared.akamai.steamstatic.com/community_assets/images/apps/620/25a5a16b2423bf7487ac5340b5b0948cef48c5f8.jpg'
+    const expected =
+      'https://shared.fastly.steamstatic.com/community_assets/images/apps/620/25a5a16b2423bf7487ac5340b5b0948cef48c5f8.jpg'
+
+    expect(steam.getMainUrl(value)).toBe(expected)
+  })
 })

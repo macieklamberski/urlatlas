@@ -40,4 +40,11 @@ describe('ameblo', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should return undefined for a profile header image', () => {
+    const value =
+      'https://stat.profile.ameba.jp/profile_images/20261219/14/1b/be/j/o11520864h_1797659444897_icwjw.jpg?cpc=1120'
+
+    expect(ameblo.readUrl(value)).toBeUndefined()
+  })
 })
