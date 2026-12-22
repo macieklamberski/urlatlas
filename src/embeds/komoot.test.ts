@@ -79,6 +79,7 @@ const embedCases: Array<EmbedCase> = [
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.komoot.com/TOUR/727321743/EMBED', 'tour', { tourId: '727321743' }],
   ['https://www.komoot.com/tour/727321743/embed/', 'tour', { tourId: '727321743' }],
+  ['https://www.komoot.com/collection/3965053/EMBED', 'collection', { collectionId: '3965053' }],
 ]
 
 const refusedEmbedValues: Array<string> = [

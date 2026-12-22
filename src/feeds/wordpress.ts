@@ -1,4 +1,4 @@
-import type { UrlHosts, UrlRowCheck } from 'urlmason'
+import type { UrlHosts, UrlRow, UrlRowCheck } from 'urlmason'
 import {
   dateArchiveChecks,
   hosts,
@@ -9,6 +9,7 @@ import {
 import type { FeedFormat, FeedUrlRow, FeedUrlTable } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
@@ -61,6 +62,49 @@ const getFeedRows = /* #__NO_SIDE_EFFECTS__ */ (
     })
 }
 
+// The feed of a later page of an archive. WordPress answers /page/2/feed/ with a redirect to the
+// archive's own feed, or with 404, so it reads as that feed. /page/2/?feed=rss2 serves the posts of
+// the second page at /feed/?paged=2, another feed under the same key.
+const getPagedRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  page: string,
+  checks: UrlRow['checks'] = {},
+): Array<FeedUrlRow> => {
+  const archive = `${tenant}${page}`
+  const paged = `${archive}/page/{paged}`
+  const feedRssRow: FeedUrlRow = {
+    key,
+    main: `${archive}/feed/`,
+    format: 'rss',
+    aliases: [`${paged}/feed/`, `${paged}/feed/rss2/`, `${paged}/feed/rss/`],
+    checks: { ...checks, ...feedRssChecks },
+  }
+  const rows = feedSpellings.flatMap(([format, spellings]) => {
+    const [main] = spellings
+    const paths = spellings.filter((spelling) => !spelling.includes('?'))
+    const queries = spellings.filter((spelling) => spelling.includes('?'))
+
+    return [
+      {
+        key,
+        main: `${archive}${main}`,
+        format,
+        aliases: paths.map((path) => `${paged}${path}`),
+        checks,
+      },
+      {
+        key,
+        main: `${archive}${main}?paged={paged}`,
+        format,
+        aliases: queries.map((query) => `${paged}${query}`),
+        checks,
+      },
+    ]
+  })
+
+  return [feedRssRow, ...rows]
+}
+
 // The /feed/rss/ row comes first, so a host its check refuses builds and reads the plain row.
 const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
@@ -102,6 +146,7 @@ const feedChecks = {
   author: archiveSlugRegex,
   date: dateArchiveRegex,
   post: isPostPath,
+  paged: digitsRegex,
 }
 
 const feedRssChecks = { host: isFeedRssHost }
@@ -133,6 +178,10 @@ const feeds = feedRows([
     aliases: [`${tenant}/?feed=comments-atom`],
   },
   ...getTenantRows('posts', '', postsFormats),
+  ...getPagedRows('category', '/category{/category*}'),
+  ...getPagedRows('tag', '/tag{/tag*}'),
+  ...getPagedRows('author', '/author{/author*}'),
+  ...getPagedRows('date-archive', '{/date*}', dateArchiveChecks),
   // A slug can carry a parent category or a page number behind it.
   ...getTenantRows('category', '/category{/category*}', postsFormats),
   ...getTenantRows('tag', '/tag{/tag*}', postsFormats),
@@ -172,6 +221,8 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
     hosts: tenantHosts,
     checks: feedChecks,
     lenient: { textCase: true, trailingSlash: true },
+    // A path the archive rows refuse can be a post's.
+    isFallThrough: true,
   })
 }
 

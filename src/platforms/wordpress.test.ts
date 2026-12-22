@@ -344,6 +344,62 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+// Fetched on wordpress.com and four more services on 2026-12-23: the path form answers 301 to the
+// archive's own feed, and the query form serves the posts of that page.
+const pagedArchiveCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/rss2/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/rss/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/page/12/feed/atom/',
+    'https://example.wordpress.com/category/news/local/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/feed/rdf/',
+    'https://example.wordpress.com/tag/travel/feed/rdf/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/page/2/feed/',
+    'https://example.wordpress.com/author/alice/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/page/2/feed/',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
+  [
+    'https://example.hypotheses.org/category/news/page/2/feed/',
+    'https://example.hypotheses.org/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/?feed=rss2',
+    'https://example.wordpress.com/category/news/feed/?paged=2',
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/?feed=atom',
+    'https://example.wordpress.com/tag/travel/feed/atom/?paged=3',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/page/2/?feed=rss',
+    'https://example.wordpress.com/2024/06/feed/?paged=2',
+  ],
+]
+
+// A path the paged rows refuse keeps the read of the rows behind them.
+const unpagedArchiveUrls: Array<string> = [
+  'https://example.wordpress.com/category/page/2/feed/',
+  'https://example.wordpress.com/category/news/page/two/feed/',
+  'https://example.wordpress.com/topics/travel/page/2/feed/',
+]
+
 const feedRssPathCases: Array<FeedMainUrlCase> = [
   ['https://example.wordpress.com/feed/rss/', 'https://example.wordpress.com/feed/'],
   [
@@ -1418,6 +1474,17 @@ describe('wordpress', () => {
         expectMainFeedUrl(wordpress, [value, expected], false)
       },
     )
+
+    it.each(pagedArchiveCases)(
+      'should rewrite the feed of a later archive page %s to %s',
+      (value, expected) => {
+        expectMainFeedUrl(wordpress, [value, expected], false)
+      },
+    )
+
+    it.each(unpagedArchiveUrls)('should keep %s, no later page of an archive', (value) => {
+      expectMainFeedUrl(wordpress, [value, value], false)
+    })
 
     it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
       expectMainFeedUrl(wordpress, [value, value], false)
