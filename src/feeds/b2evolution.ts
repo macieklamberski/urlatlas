@@ -11,7 +11,8 @@ const checks = { postId: digitsRegex }
 // but not claimed, and these rows only build. A feed is the blog's feed link with another skin:
 // the base holds the folder of the link, the script its file when the link names one, and the
 // query the pairs that name the blog, as `blog=2`. A post's comments feed narrows the blog's by
-// the post's `p`, on the post's link or on the blog's.
+// the post's `p`, on the post's link or on the blog's. On a posts feed `p` leaves that one post, so
+// it stays in the query.
 const feeds = feedRows([
   {
     key: 'post-comments',
@@ -23,6 +24,18 @@ const feeds = feedRows([
     key: 'post-comments',
     main: '{scheme}://{host}{/base*}/?tempskin=_rss2&disp=comments&p={postId}{&query*}',
     format: 'rss',
+    isBuildOnly: true,
+  },
+  {
+    key: 'post-comments',
+    main: '{scheme}://{host}{/base*}/{script}?tempskin=_atom&disp=comments&p={postId}{&query*}',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  {
+    key: 'post-comments',
+    main: '{scheme}://{host}{/base*}/?tempskin=_atom&disp=comments&p={postId}{&query*}',
+    format: 'atom',
     isBuildOnly: true,
   },
   {
@@ -125,7 +138,8 @@ const readFeedUrl = (
       candidate.main.includes('{script}') === isScript
     )
   })
-  const { tempskin, disp: _disp, p, ...rest } = query
+  const { tempskin, disp: _disp, p, ...others } = query
+  const rest = key === 'posts' && p !== undefined ? { ...others, p } : others
 
   if (!row) {
     return

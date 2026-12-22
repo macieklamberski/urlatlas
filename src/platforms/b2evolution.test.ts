@@ -29,6 +29,14 @@ const anyHostHintCases: Array<FeedClaimCase> = [
     'https://example.com/index.php?tempskin=_rss2&disp=comments&p=914',
     { key: 'b2evolution:post-comments', format: 'rss' },
   ],
+  [
+    'https://example.com/index.php?tempskin=_atom&disp=comments&p=914',
+    { key: 'b2evolution:post-comments', format: 'atom' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_rss2&p=914',
+    { key: 'b2evolution:posts', format: 'rss' },
+  ],
 ]
 
 const anyHostMainUrlCases: Array<FeedMainUrlCase> = [
@@ -43,6 +51,19 @@ const anyHostMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.com/index.php?p=914&disp=comments&tempskin=_rss2',
     'https://example.com/index.php?tempskin=_rss2&disp=comments&p=914',
+  ],
+  [
+    'https://example.com/index.php?p=914&disp=comments&tempskin=_atom',
+    'https://example.com/index.php?tempskin=_atom&disp=comments&p=914',
+  ],
+  [
+    'https://example.com/blog/?p=914&disp=comments&tempskin=_atom',
+    'https://example.com/blog/?tempskin=_atom&disp=comments&p=914',
+  ],
+  ['https://example.com/?p=914&tempskin=_rss2', 'https://example.com/?tempskin=_rss2&p=914'],
+  [
+    'https://example.com/index.php?blog=2&p=914&tempskin=_rss2',
+    'https://example.com/index.php?tempskin=_rss2&blog=2&p=914',
   ],
 ]
 
@@ -298,6 +319,20 @@ describe('b2evolution', () => {
       const feed = b2evolution.feeds.readUrl(value, { isAnyHost: true })
 
       expect(feed?.key).toBe('comments')
+    })
+
+    it('should keep the post of a posts feed narrowed to one post in the query', () => {
+      const value = 'https://example.com/index.php?tempskin=_rss2&p=914'
+      const feed = b2evolution.feeds.readUrl(value, { isAnyHost: true })
+      const expected = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        query: { p: '914' },
+      }
+
+      expect(feed?.key).toBe('posts')
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should return undefined for a link whose last skin is no feed', () => {
