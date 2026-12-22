@@ -345,8 +345,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 // Fetched on wordpress.com and four more services on 2026-12-23: the path form answers 301 to the
-// archive's own feed, and the query form serves the posts of that page.
-const pagedArchiveCases: Array<FeedMainUrlCase> = [
+// listing's own feed, and the query form serves the posts of that page.
+const pagedFeedCases: Array<FeedMainUrlCase> = [
+  ['https://example.wordpress.com/page/2/feed/', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/page/2/feed/atom/', 'https://example.wordpress.com/feed/atom/'],
+  ['https://example.wordpress.com/page/2/feed/rss/', 'https://example.wordpress.com/feed/'],
+  [
+    'https://example.wordpress.com/page/2/?feed=rss2',
+    'https://example.wordpress.com/feed/?paged=2',
+  ],
   [
     'https://example.wordpress.com/category/news/page/2/feed/',
     'https://example.wordpress.com/category/news/feed/',
@@ -984,12 +991,6 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed path under a page number of the home', () => {
-      const value = 'https://example.wordpress.com/page/2/feed/'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a feed path under the feed path', () => {
       const value = 'https://example.wordpress.com/feed/feed/'
 
@@ -1520,8 +1521,8 @@ describe('wordpress', () => {
       },
     )
 
-    it.each(pagedArchiveCases)(
-      'should rewrite the feed of a later archive page %s to %s',
+    it.each(pagedFeedCases)(
+      'should rewrite the feed of a later page %s to %s',
       (value, expected) => {
         expectMainFeedUrl(wordpress, [value, expected], false)
       },
