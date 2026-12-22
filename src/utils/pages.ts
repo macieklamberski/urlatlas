@@ -109,15 +109,16 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
   // before the segment's first separator.
   const cutTokenPath = (path: string): string => {
     const segments = path.split('/')
-    const index = segments.findIndex(holdsToken)
 
-    if (index === -1) {
-      return path
+    for (const [index, segment] of segments.entries()) {
+      if (holdsToken(segment)) {
+        const [kept] = segment.split(separatorRegex)
+
+        return [...segments.slice(0, index), holdsToken(kept) ? '' : kept].join('/')
+      }
     }
 
-    const [segment] = segments[index].split(separatorRegex)
-
-    return [...segments.slice(0, index), holdsToken(segment) ? '' : segment].join('/')
+    return path
   }
 
   const isPageParam = (name: string): boolean => {
