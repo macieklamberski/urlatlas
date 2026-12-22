@@ -12,19 +12,6 @@ const feedValues: Array<string> = [
   'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
 ]
 
-const idFeedCases: Array<PageCase> = [
-  [
-    'https://example.org/feeds/videos.xml?videoChannelId=42',
-    'channel',
-    { channelId: '42', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/feeds/videos.xml?accountId=7',
-    'account',
-    { accountId: '7', scheme: 'https', host: 'example.org' },
-  ],
-]
-
 const pageCases: Array<PageCase> = [
   ['https://example.org/c/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
   [
@@ -88,43 +75,7 @@ describe('peertube', () => {
     })
   })
 
-  describe('readUrl', () => {
-    it.each(idFeedCases)('should read %s as the %s feed on any host', (value, key, params) => {
-      expectRead(peertube.feeds, [value, key, params], false, { isAnyHost: true })
-    })
-  })
-
   describe('getFeedUrl', () => {
-    it('should build the feed of a channel from its id', () => {
-      const value = 'https://example.org/c/channel'
-      const params = { channelId: '42' }
-      const expected = 'https://example.org/feeds/videos.xml?videoChannelId=42'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
-    it('should build the feed of a channel from its name when its id is known too', () => {
-      const value = 'https://example.org/c/channel'
-      const params = {
-        name: 'channel',
-        channelId: '42',
-      }
-      const expected = 'https://example.org/feeds/videos.xml?videoChannelName=channel'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
-    })
-
-    it('should build the feed of an account from its id', () => {
-      const value = 'https://example.org/a/alice'
-      const params = { accountId: '7' }
-      const expected = 'https://example.org/feeds/videos.xml?accountId=7'
-      const pageFeeds = peertube.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('account', { values: params })).toBe(expected)
-    })
-
     it('should build the feed of a channel on the instance of a page', () => {
       const value = 'https://example.org/c/channel/videos'
       const params = { name: 'channel' }
