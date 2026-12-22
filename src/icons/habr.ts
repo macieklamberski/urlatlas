@@ -28,6 +28,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/imageUrl'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'hub-posts',
+    main: '{scheme}://habr.com/kek/v2/hubs/{hub}/profile',
+    isBuildOnly: true,
+    pointers: ['/imageUrl'],
+  },
 ])
 
 export const habr = defineIconUrls(icons)

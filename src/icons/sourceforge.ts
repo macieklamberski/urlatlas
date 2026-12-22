@@ -24,6 +24,18 @@ const icons = iconRows([
     main: '{scheme}://a.fsdn.com/allura/p/{project}/icon',
     isBuildOnly: true,
   },
+  // The owner's feeds show the owner's image.
+  { key: 'activity', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  { key: 'project-feed', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  { key: 'files-folder', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  { key: 'news', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  { key: 'discussion', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  { key: 'bugs', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  {
+    key: 'discussion-forum',
+    main: '{scheme}://a.fsdn.com/allura/p/{project}/icon',
+    isBuildOnly: true,
+  },
 ])
 
 export const sourceforge = defineIconUrls(icons)

@@ -33,6 +33,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/api/v1/accounts/lookup?acct={username}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
 ])
 
 export const mastodon = defineIconUrls(icons)

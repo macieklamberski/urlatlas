@@ -34,6 +34,19 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar_url'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'group-issues',
+    main: '{scheme}://{host}/api/v4/groups/{group}',
+    isBuildOnly: true,
+    pointers: ['/avatar_url'],
+  },
+  {
+    key: 'group-merge-requests',
+    main: '{scheme}://{host}/api/v4/groups/{group}',
+    isBuildOnly: true,
+    pointers: ['/avatar_url'],
+  },
 ])
 
 export const gitlab = defineIconUrls(icons, { hosts, checks: { group: slashlessRegex } })

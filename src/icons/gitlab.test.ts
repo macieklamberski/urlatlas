@@ -50,4 +50,20 @@ describe('gitlab', () => {
 
     expect(site?.buildUrl('group', value)).toBeUndefined()
   })
+
+  it('should build the image of the owner of a group-issues feed', () => {
+    const value = { group: 'gitlab-org' }
+    const expected = 'https://gitlab.com/api/v4/groups/gitlab-org'
+    const site = gitlab.forSite('https://gitlab.com/gitlab-org')
+
+    expect(site?.buildUrl('group-issues', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a group-merge-requests feed', () => {
+    const value = { group: 'gitlab-org' }
+    const expected = 'https://gitlab.com/api/v4/groups/gitlab-org'
+    const site = gitlab.forSite('https://gitlab.com/gitlab-org')
+
+    expect(site?.buildUrl('group-merge-requests', value)).toBe(expected)
+  })
 })

@@ -15,4 +15,53 @@ describe('sourceforge', () => {
 
     expect(sourceforge.buildUrl('files', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of an activity feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('activity', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a project-feed feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('project-feed', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a files-folder feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('files-folder', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a news feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('news', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a discussion feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('discussion', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a bugs feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('bugs', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a discussion-forum feed', () => {
+    const value = { project: 'sevenzip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('discussion-forum', value)).toBe(expected)
+  })
 })

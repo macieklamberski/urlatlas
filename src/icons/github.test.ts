@@ -105,4 +105,67 @@ describe('github', () => {
 
     expect(github.buildUrl('repo-discussions', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a private-activity feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('private-activity', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of an activity feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('activity', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a releases feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('releases', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a commits feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('commits', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a tags feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('tags', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a wiki feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('wiki', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a discussion-category feed', () => {
+    const value = { org: 'community' }
+    const expected = 'https://github.com/community.png'
+
+    expect(github.buildUrl('discussion-category', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a branch-commits feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('branch-commits', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a file-history feed', () => {
+    const value = { owner: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('file-history', value)).toBe(expected)
+  })
 })

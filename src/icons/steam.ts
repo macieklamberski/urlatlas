@@ -29,6 +29,18 @@ const icons = iconRows([
     pointers: ['/response/apps/0/icon'],
     value: 'icon',
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'news',
+    main: '{scheme}://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
+  },
+  {
+    key: 'news',
+    main: '{scheme}://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]={appId}',
+    isBuildOnly: true,
+    pointers: ['/response/apps/0/icon'],
+    value: 'icon',
+  },
 ])
 
 export const steam = defineIconUrls(icons)

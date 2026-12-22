@@ -14,6 +14,8 @@ const icons = iconRows([
     main: '{scheme}://github.com/{username}.png',
     isBuildOnly: true,
   },
+  // The owner's feeds show the owner's image.
+  { key: 'gists', main: '{scheme}://github.com/{username}.png', isBuildOnly: true },
 ])
 
 export const githubGist = defineIconUrls(icons, {

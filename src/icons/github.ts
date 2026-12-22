@@ -38,6 +38,48 @@ const icons = iconRows([
     main: '{scheme}://github.com/{owner}.png',
     isBuildOnly: true,
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'private-activity',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'activity',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'releases',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'commits',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'tags',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'wiki',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  { key: 'discussion-category', main: '{scheme}://github.com/{org}.png', isBuildOnly: true },
+  {
+    key: 'branch-commits',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'file-history',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
 ])
 
 export const github = defineIconUrls(icons, { checks })
