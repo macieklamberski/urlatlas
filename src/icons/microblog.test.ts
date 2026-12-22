@@ -29,4 +29,11 @@ describe('microblog', () => {
 
     expect(microblog.buildUrl('blog', value)).toBe(expected)
   })
+
+  it('should build the avatar of the blog of a photos page', () => {
+    const value = { username: 'vincent' }
+    const expected = 'https://micro.blog/vincent/avatar.jpg'
+
+    expect(microblog.buildUrl('photos', value)).toBe(expected)
+  })
 })

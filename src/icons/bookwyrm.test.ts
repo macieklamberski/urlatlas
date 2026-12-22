@@ -23,4 +23,15 @@ describe('bookwyrm', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the profile API URL of the owner of a shelf', () => {
+    const value = {
+      username: 'mouse',
+      shelf: 'to-read',
+    }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse/books/to-read')
+
+    expect(site?.buildUrl('shelf', value)).toBe(expected)
+  })
 })

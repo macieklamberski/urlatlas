@@ -21,4 +21,14 @@ describe('tumblr', () => {
 
     expect(tumblr.readUrl(value)).toBeUndefined()
   })
+
+  it('should build the avatar of the blog of a tag page', () => {
+    const value = {
+      blog: 'staff',
+      tag: 'art',
+    }
+    const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+    expect(tumblr.buildUrl('tag', value)).toBe(expected)
+  })
 })

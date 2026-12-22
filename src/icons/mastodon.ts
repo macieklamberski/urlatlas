@@ -14,6 +14,25 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar'],
   },
+  // An account's replies, media and tagged posts show the account's avatar.
+  {
+    key: 'replies',
+    main: '{scheme}://{host}/api/v1/accounts/lookup?acct={username}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
+  {
+    key: 'media',
+    main: '{scheme}://{host}/api/v1/accounts/lookup?acct={username}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
+  {
+    key: 'tagged',
+    main: '{scheme}://{host}/api/v1/accounts/lookup?acct={username}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
 ])
 
 export const mastodon = defineIconUrls(icons)

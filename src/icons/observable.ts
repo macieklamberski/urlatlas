@@ -8,6 +8,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar_url'],
   },
+  // A user's collection shows the user's avatar.
+  {
+    key: 'collection',
+    main: '{scheme}://api.observablehq.com/user/@{owner}',
+    isBuildOnly: true,
+    pointers: ['/avatar_url'],
+  },
 ])
 
 export const observable = defineIconUrls(icons)

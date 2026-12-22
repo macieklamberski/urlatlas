@@ -15,6 +15,22 @@ const icons = iconRows([
     isPlaceholder: true,
   },
   { key: 'blog', main: '{scheme}://micro.blog/{username}/avatar.jpg' },
+  // A blog's archive, photos and category pages show the blog's avatar.
+  {
+    key: 'archive',
+    main: '{scheme}://micro.blog/{username}/avatar.jpg',
+    isBuildOnly: true,
+  },
+  {
+    key: 'photos',
+    main: '{scheme}://micro.blog/{username}/avatar.jpg',
+    isBuildOnly: true,
+  },
+  {
+    key: 'category',
+    main: '{scheme}://micro.blog/{username}/avatar.jpg',
+    isBuildOnly: true,
+  },
 ])
 
 export const microblog = defineIconUrls(icons)

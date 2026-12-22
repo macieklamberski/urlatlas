@@ -22,6 +22,22 @@ const icons = iconRows([
     variant: 'name',
   },
   { key: 'discussions', main: '{scheme}://github.com/{org}.png', isBuildOnly: true },
+  // A repository's pages show its owner's avatar.
+  {
+    key: 'repo',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'repo-wiki',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
+  {
+    key: 'repo-discussions',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+  },
 ])
 
 export const github = defineIconUrls(icons, { checks })

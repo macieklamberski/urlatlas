@@ -39,4 +39,14 @@ describe('note', () => {
 
     expect(note.readUrl(value)).toBeUndefined()
   })
+
+  it('should build the creators API URL of the owner of a magazine', () => {
+    const value = {
+      username: 'info',
+      magazine: 'm1a2b3c4d5e6',
+    }
+    const expected = 'https://note.com/api/v2/creators/info'
+
+    expect(note.buildUrl('magazine', value)).toBe(expected)
+  })
 })

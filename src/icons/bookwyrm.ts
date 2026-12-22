@@ -17,6 +17,19 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/icon/url'],
   },
+  // A shelf and a user's other pages show the profile's avatar.
+  {
+    key: 'shelf',
+    main: '{scheme}://{host}{/base*}/user/{username}.json',
+    isBuildOnly: true,
+    pointers: ['/icon/url'],
+  },
+  {
+    key: 'user',
+    main: '{scheme}://{host}{/base*}/user/{username}.json',
+    isBuildOnly: true,
+    pointers: ['/icon/url'],
+  },
 ])
 
 export const bookwyrm = defineIconUrls(icons, {

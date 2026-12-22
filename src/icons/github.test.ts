@@ -85,4 +85,24 @@ describe('github', () => {
 
     expect(github.readUrl(value)).toBeUndefined()
   })
+
+  it('should build the avatar of the owner of a repository', () => {
+    const value = {
+      owner: 'torvalds',
+      repo: 'linux',
+    }
+    const expected = 'https://github.com/torvalds.png'
+
+    expect(github.buildUrl('repo', value)).toBe(expected)
+  })
+
+  it('should build the avatar of the owner of repository discussions', () => {
+    const value = {
+      owner: 'vercel',
+      repo: 'next.js',
+    }
+    const expected = 'https://github.com/vercel.png'
+
+    expect(github.buildUrl('repo-discussions', value)).toBe(expected)
+  })
 })
