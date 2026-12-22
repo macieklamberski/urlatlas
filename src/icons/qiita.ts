@@ -8,6 +8,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/profile_image_url'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'posts',
+    main: '{scheme}://qiita.com/api/v2/users/{username}',
+    isBuildOnly: true,
+    pointers: ['/profile_image_url'],
+  },
 ])
 
 export const qiita = defineIconUrls(icons)

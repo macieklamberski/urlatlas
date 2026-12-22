@@ -18,6 +18,19 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar/large'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'collections',
+    main: '{scheme}://api.bgm.tv/v0/users/{username}',
+    isBuildOnly: true,
+    pointers: ['/avatar/large'],
+  },
+  {
+    key: 'timeline',
+    main: '{scheme}://api.bgm.tv/v0/users/{username}',
+    isBuildOnly: true,
+    pointers: ['/avatar/large'],
+  },
 ])
 
 export const bangumi = defineIconUrls(icons)

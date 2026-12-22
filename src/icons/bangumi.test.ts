@@ -36,4 +36,18 @@ describe('bangumi', () => {
 
     expect(bangumi.readUrl(value)).toBeUndefined()
   })
+
+  it('should build the image of the owner of a collections feed', () => {
+    const value = { username: 'sai' }
+    const expected = 'https://api.bgm.tv/v0/users/sai'
+
+    expect(bangumi.buildUrl('collections', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a timeline feed', () => {
+    const value = { username: 'sai' }
+    const expected = 'https://api.bgm.tv/v0/users/sai'
+
+    expect(bangumi.buildUrl('timeline', value)).toBe(expected)
+  })
 })

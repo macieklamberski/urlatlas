@@ -16,4 +16,11 @@ describe('qiita', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { username: 'Qiita' }
+    const expected = 'https://qiita.com/api/v2/users/Qiita'
+
+    expect(qiita.buildUrl('posts', value)).toBe(expected)
+  })
 })
