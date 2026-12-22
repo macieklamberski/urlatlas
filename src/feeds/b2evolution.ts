@@ -147,4 +147,30 @@ const readFeedUrl = (
   return feed
 }
 
-export const b2evolution = { ...table, readUrl: readFeedUrl } as const
+// The hint and the main URL follow the sorted read, since the table's own rows read any URL.
+const getFeedHint: typeof table.getFeedHint = (url, options) => {
+  const match = readFeedUrl(url, options)
+
+  if (!match) {
+    return
+  }
+
+  return { key: `${table.platform}:${match.key}`, format: match.row.format }
+}
+
+const getMainFeedUrl: typeof table.getMainFeedUrl = (url, options) => {
+  const match = readFeedUrl(url, options)
+
+  if (!match) {
+    return
+  }
+
+  return table.getFeedUrl(match.key, { values: match.values, format: match.row.format })
+}
+
+export const b2evolution = {
+  ...table,
+  getFeedHint,
+  getMainFeedUrl,
+  readUrl: readFeedUrl,
+} as const

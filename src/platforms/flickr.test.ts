@@ -715,6 +715,13 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.flickr.com/people/nasahqphoto/', 'profile', { userId: 'nasahqphoto' }],
   ['https://www.flickr.com/people/35067687@N04/', 'profile', { userId: '35067687@N04' }],
   ['https://www.flickr.com/groups/42097308@N00/', 'group', { id: '42097308@N00' }],
+  ['https://www.flickr.com/groups/flickrcentral/', 'group', { id: 'flickrcentral' }],
+  ['https://www.flickr.com/groups/flickrcentral/pool/', 'group-pool', { id: 'flickrcentral' }],
+  [
+    'https://www.flickr.com/groups/flickrcentral/discuss/',
+    'group-discuss',
+    { id: 'flickrcentral' },
+  ],
   ['https://www.flickr.com/Groups/42097308@N00/members', 'group', { id: '42097308@N00' }],
   ['https://www.flickr.com/groups/42097308@N00/pool/', 'group-pool', { id: '42097308@N00' }],
   ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group-discuss', { id: '42097308@N00' }],
@@ -725,8 +732,6 @@ const refusedPageValues: Array<string> = [
   'https://www.flickr.com/explore',
   'https://www.flickr.com/help/forums',
   'https://www.flickr.com/people/nasahqphoto/contacts/',
-  'https://www.flickr.com/groups/mygroup',
-  'https://www.flickr.com/groups/42097308@n00/pool',
   'https://api.flickr.com/photos/alice',
   'https://flickr.com.example.com/photos/alice',
 ]

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { b2evolution } from './b2evolution.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 
 const feedValues: Array<string> = [
   'https://example.com/index.php?blog=2&tempskin=_rss2',
@@ -10,10 +11,69 @@ const feedValues: Array<string> = [
   'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments&p=914',
 ]
 
+const anyHostHintCases: Array<FeedClaimCase> = [
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rss2',
+    { key: 'b2evolution:posts', format: 'rss' },
+  ],
+  ['https://example.com/blog/?tempskin=_atom', { key: 'b2evolution:posts', format: 'atom' }],
+  [
+    'https://example.com/index.php?tempskin=_rss2&disp=comments',
+    { key: 'b2evolution:comments', format: 'rss' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_atom&disp=comments',
+    { key: 'b2evolution:comments', format: 'atom' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_rss2&disp=comments&p=914',
+    { key: 'b2evolution:post-comments', format: 'rss' },
+  ],
+]
+
+const anyHostMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.com/index.php?blog=2&tempskin=x&tempskin=_rss2',
+    'https://example.com/index.php?tempskin=_rss2&blog=2',
+  ],
+  [
+    'https://example.com/blog/?disp=comments&tempskin=_atom',
+    'https://example.com/blog/?tempskin=_atom&disp=comments',
+  ],
+  [
+    'https://example.com/index.php?p=914&disp=comments&tempskin=_rss2',
+    'https://example.com/index.php?tempskin=_rss2&disp=comments&p=914',
+  ],
+]
+
+const nonFeedValues: Array<string> = [
+  'https://example.com/',
+  'https://example.com/a-page',
+  'https://example.com/index.php?blog=2',
+]
+
 describe('b2evolution', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
       expect(b2evolution.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('on any host', () => {
+    it.each(anyHostHintCases)('should return the hint of %s', (value, expected) => {
+      expect(b2evolution.feeds.getFeedHint(value, { isAnyHost: true })).toEqual(expected)
+    })
+
+    it.each(anyHostMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(b2evolution.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(nonFeedValues)('should return no hint for %s', (value) => {
+      expect(b2evolution.feeds.getFeedHint(value, { isAnyHost: true })).toBeUndefined()
+    })
+
+    it.each(nonFeedValues)('should return no main URL for %s', (value) => {
+      expect(b2evolution.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBeUndefined()
     })
   })
 
