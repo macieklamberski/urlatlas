@@ -113,6 +113,16 @@ describe('github', () => {
     expect(github.buildUrl('private-activity', value)).toBe(expected)
   })
 
+  it('should leave the token of a private-activity feed out of the image', () => {
+    const value = {
+      owner: 'octocat',
+      token: 'AAAB3NzaC1yc2EAAAADAQABAAABAQ',
+    }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(github.buildUrl('private-activity', value)).toBe(expected)
+  })
+
   it('should build the image of the owner of an activity feed', () => {
     const value = { owner: 'octocat' }
     const expected = 'https://github.com/octocat.png'
@@ -153,6 +163,27 @@ describe('github', () => {
     const expected = 'https://github.com/community.png'
 
     expect(github.buildUrl('discussion-category', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a repository discussion-category feed', () => {
+    const value = {
+      owner: 'community',
+      repo: 'community',
+      category: 'announcements',
+    }
+    const expected = 'https://github.com/community.png'
+
+    expect(github.buildUrl('discussion-category', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a repository discussions feed', () => {
+    const value = {
+      owner: 'community',
+      repo: 'community',
+    }
+    const expected = 'https://github.com/community.png'
+
+    expect(github.buildUrl('discussions', value)).toBe(expected)
   })
 
   it('should build the image of the owner of a branch-commits feed', () => {

@@ -21,7 +21,19 @@ const icons = iconRows([
     aliases: ['{scheme}://avatars.githubusercontent.com/{owner}'],
     variant: 'name',
   },
-  { key: 'discussions', main: '{scheme}://github.com/{org}.png', isBuildOnly: true },
+  {
+    key: 'discussions',
+    main: '{scheme}://github.com/{org}.png',
+    isBuildOnly: true,
+    variant: 'org',
+  },
+  // A repository's discussions show its owner's avatar.
+  {
+    key: 'discussions',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+    variant: 'repo',
+  },
   // A repository's pages show its owner's avatar.
   {
     key: 'repo',
@@ -69,7 +81,18 @@ const icons = iconRows([
     main: '{scheme}://github.com/{owner}.png',
     isBuildOnly: true,
   },
-  { key: 'discussion-category', main: '{scheme}://github.com/{org}.png', isBuildOnly: true },
+  {
+    key: 'discussion-category',
+    main: '{scheme}://github.com/{org}.png',
+    isBuildOnly: true,
+    variant: 'org',
+  },
+  {
+    key: 'discussion-category',
+    main: '{scheme}://github.com/{owner}.png',
+    isBuildOnly: true,
+    variant: 'repo',
+  },
   {
     key: 'branch-commits',
     main: '{scheme}://github.com/{owner}.png',
