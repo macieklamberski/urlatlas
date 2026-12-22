@@ -53,7 +53,13 @@ const embeds = embedRows([
       '{scheme}://{host}/i/videos/{id}',
       '{scheme}://{host}/i/cards/tfw/{version}/{id}',
     ],
-    page: { main: 'https://x.com/i/status/{id}' },
+    page: {
+      main: 'https://x.com/i/status/{id}',
+      aliases: [
+        '{scheme}://{host}/#!/{handle}/status/{id}',
+        '{scheme}://{host}/#!/{handle}/statuses/{id}',
+      ],
+    },
   },
 ])
 

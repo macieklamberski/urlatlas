@@ -100,29 +100,22 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://vk.com/video?z=video-42258342_456239658',
     'video',
-    { scheme: 'https', host: 'vk.com', oid: '-42258342', id: '456239658' },
+    { oid: '-42258342', id: '456239658' },
   ],
   [
     'https://vk.com/video?z=video293521921_456239044%2Fpl_cat_updates',
     'video',
-    { scheme: 'https', host: 'vk.com', oid: '293521921', id: '456239044', list: 'pl_cat_updates' },
+    { oid: '293521921', id: '456239044' },
   ],
   [
     'https://vk.com/videos-42258342?z=video-42258342_456239658',
     'video',
-    { scheme: 'https', host: 'vk.com', owner: '-42258342', oid: '-42258342', id: '456239658' },
+    { oid: '-42258342', id: '456239658' },
   ],
   [
     'https://vk.com/videos-110140898?z=video-110140898_456239078%2Fclub110140898%2Fpl_-110140898_-2',
     'video',
-    {
-      scheme: 'https',
-      host: 'vk.com',
-      owner: '-110140898',
-      oid: '-110140898',
-      id: '456239078',
-      list: 'club110140898/pl_-110140898_-2',
-    },
+    { oid: '-110140898', id: '456239078' },
   ],
 ]
 
@@ -221,6 +214,22 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  ['https://vk.com/video?z=video-42258342_456239658', { oid: '-42258342', id: '456239658' }],
+  [
+    'https://vk.com/video?z=video293521921_456239044%2Fpl_cat_updates',
+    { oid: '293521921', id: '456239044' },
+  ],
+  [
+    'https://vk.com/videos-42258342?z=video-42258342_456239658',
+    { oid: '-42258342', id: '456239658' },
+  ],
+  [
+    'https://vk.com/videos-110140898?z=video-110140898_456239078%2Fclub110140898%2Fpl_-110140898_-2',
+    { oid: '-110140898', id: '456239078' },
+  ],
+]
+
 describe('vk', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(vk, [value, key, params], false)
@@ -236,6 +245,12 @@ describe('vk', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(vk.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = vk.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 
   describe('edge spellings', () => {

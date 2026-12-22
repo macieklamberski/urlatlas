@@ -252,6 +252,17 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  [
+    'https://twitter.com/#!/hostilefork/status/1232808203286667264',
+    { handle: 'hostilefork', id: '1232808203286667264' },
+  ],
+  [
+    'https://twitter.com/#!/Gulira_KG/statuses/197624664485404673',
+    { handle: 'Gulira_KG', id: '197624664485404673' },
+  ],
+]
+
 describe('x', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(x, [value, key, params], false)
@@ -267,6 +278,12 @@ describe('x', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(x.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = x.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 
   describe('edge spellings', () => {

@@ -23,12 +23,16 @@ const embeds = embedRows([
       '{scheme}://{host}/video_ext.php?oid={oid}&id={id}{&hash,t}',
       '{scheme}://{host}/video_embed?oid={oid}&id={id}{&hash,t}',
       '{scheme}://{host}/video{oid}_{id}{?t}',
-      '{scheme}://{host}/video?z=video{oid}_{id}',
-      '{scheme}://{host}/video?z=video{oid}_{id}%2F{list}',
-      '{scheme}://{host}/videos{owner}?z=video{oid}_{id}',
-      '{scheme}://{host}/videos{owner}?z=video{oid}_{id}%2F{list}',
     ],
-    page: { main: 'https://vkvideo.ru/video{oid}_{id}' },
+    page: {
+      main: 'https://vkvideo.ru/video{oid}_{id}',
+      aliases: [
+        '{scheme}://{host}/video?z=video{oid}_{id}',
+        '{scheme}://{host}/video?z=video{oid}_{id}%2F{list}',
+        '{scheme}://{host}/videos{owner}?z=video{oid}_{id}',
+        '{scheme}://{host}/videos{owner}?z=video{oid}_{id}%2F{list}',
+      ],
+    },
   },
   {
     key: 'clip',

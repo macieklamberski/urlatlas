@@ -21,9 +21,11 @@ const embeds = embedRows([
       '{scheme}://{host}/embed/{id}',
       '{scheme}://{host}/{locale}/embed/{id}',
       '{scheme}://{host}/video/{id}',
-      '{scheme}://{host}/{locale}/video/{id}',
     ],
-    page: { main: 'https://www.ganjingworld.com/video/{id}' },
+    page: {
+      main: 'https://www.ganjingworld.com/video/{id}',
+      aliases: ['{scheme}://{host}/{locale}/video/{id}'],
+    },
   },
 ])
 

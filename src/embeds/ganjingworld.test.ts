@@ -51,12 +51,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://www.ganjingworld.com/zh-CN/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
     'video',
-    {
-      scheme: 'https',
-      host: 'www.ganjingworld.com',
-      locale: 'zh-CN',
-      id: '1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
-    },
+    { id: '1fsgbpm9oun2BkUb1UnIp8fuS1ll1c' },
   ],
 ]
 
@@ -112,6 +107,13 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  [
+    'https://www.ganjingworld.com/zh-CN/video/1fsgbpm9oun2BkUb1UnIp8fuS1ll1c',
+    { id: '1fsgbpm9oun2BkUb1UnIp8fuS1ll1c' },
+  ],
+]
+
 describe('ganjingworld', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(ganjingworld, [value, key, params], false)
@@ -127,6 +129,12 @@ describe('ganjingworld', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(ganjingworld.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = ganjingworld.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 
   describe('edge spellings', () => {

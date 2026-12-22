@@ -184,6 +184,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_1.html',
     'https://www.ivoox.com/player_es_podcast_921985_zp_1.html',
   ],
+  [
+    'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_2.html',
+    'https://www.ivoox.com/player_es_podcast_921985_zp_2.html',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
@@ -195,6 +199,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://ar.ivoox.com/es/podcast-sector-gaming_sq_f1921985_1.html',
     'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_1.html',
   ],
+]
+
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  ['https://ar.ivoox.com/es/vanessa-kaisser_rf_121431715_1.html', { episodeId: '121431715' }],
+  ['https://ar.ivoox.com/es/podcast-sector-gaming_sq_f1921985_1.html', { podcastId: '921985' }],
 ]
 
 describe('ivoox', () => {
@@ -212,5 +221,11 @@ describe('ivoox', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(ivoox.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = ivoox.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 })

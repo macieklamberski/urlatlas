@@ -17,11 +17,12 @@ const checks = {
 }
 
 // `player_ej_` is the current episode player and `player_ek_` the mini one, with or without a
-// skin. The show player, `player_es_podcast_`, names the podcast and the episode its playlist
-// opens on. The three legacy generations, `playerivoox_ee_`, `_ep_` and `_em_`, answer iVoox's
-// not-found page today, and old posts still carry them, once as `playeriVoox`: the current
-// player plays each legacy id. An episode's page names the player's episode id, and a show's page
-// the podcast id behind a `1`. The server answers 404 for an unknown id and ignores the slug.
+// skin. The show player, `player_es_podcast_`, names the podcast and a page of its episode list,
+// and plays the first episode on that page. The three legacy generations, `playerivoox_ee_`,
+// `_ep_` and `_em_`, answer iVoox's not-found page today, and old posts still carry them, once as
+// `playeriVoox`: the current player plays each legacy id. An episode's page names the player's
+// episode id, and a show's page the podcast id behind a `1` and the same page of the list. The
+// server answers 404 for an unknown id and ignores the slug.
 const embeds = embedRows([
   {
     key: 'episode',
@@ -42,7 +43,10 @@ const embeds = embedRows([
       '{scheme}://{host}/{slug}_rf_{episodeId}_{page}.html',
       '{scheme}://{host}/{language}/{slug}_rf_{episodeId}_{page}.html',
     ],
-    page: { main: 'https://www.ivoox.com/{slug}_rf_{episodeId}_{page}.html' },
+    page: {
+      main: 'https://www.ivoox.com/{slug}_rf_{episodeId}_{page}.html',
+      aliases: ['{scheme}://{host}/{language}/{slug}_rf_{episodeId}_{page}.html'],
+    },
   },
   {
     key: 'podcast',
@@ -55,7 +59,10 @@ const embeds = embedRows([
       '{scheme}://{host}/{slug}_sq_f1{podcastId}_{page}.html',
       '{scheme}://{host}/{language}/{slug}_sq_f1{podcastId}_{page}.html',
     ],
-    page: { main: 'https://www.ivoox.com/{slug}_sq_f1{podcastId}_{page}.html' },
+    page: {
+      main: 'https://www.ivoox.com/{slug}_sq_f1{podcastId}_{page}.html',
+      aliases: ['{scheme}://{host}/{language}/{slug}_sq_f1{podcastId}_{page}.html'],
+    },
   },
 ])
 

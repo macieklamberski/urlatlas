@@ -33,56 +33,16 @@ const embedCases: Array<EmbedCase> = [
   ['https://music.163.com/program?id=2066770638', 'program', { id: '2066770638' }],
   ['https://music.163.com/djradio?id=792544462', 'djradio', { id: '792544462' }],
   ['https://music.163.com/#/djradio?id=792544462', 'djradio', { id: '792544462' }],
-  [
-    'https://music.163.com/m/song?id=1392990601',
-    'song',
-    { scheme: 'https', host: 'music.163.com', id: '1392990601' },
-  ],
-  [
-    'https://music.163.com/m/playlist?id=2105474477',
-    'playlist',
-    { scheme: 'https', host: 'music.163.com', id: '2105474477' },
-  ],
-  [
-    'https://music.163.com/m/album?id=34751981',
-    'album',
-    { scheme: 'https', host: 'music.163.com', id: '34751981' },
-  ],
-  [
-    'https://music.163.com/m/program?id=2066770638',
-    'program',
-    { scheme: 'https', host: 'music.163.com', id: '2066770638' },
-  ],
-  [
-    'https://music.163.com/m/djradio?id=792544462',
-    'djradio',
-    { scheme: 'https', host: 'music.163.com', id: '792544462' },
-  ],
-  [
-    'https://y.music.163.com/m/song?id=1392990601',
-    'song',
-    { scheme: 'https', host: 'y.music.163.com', id: '1392990601' },
-  ],
-  [
-    'https://y.music.163.com/m/playlist?id=2105474477',
-    'playlist',
-    { scheme: 'https', host: 'y.music.163.com', id: '2105474477' },
-  ],
-  [
-    'https://y.music.163.com/m/album?id=34751981',
-    'album',
-    { scheme: 'https', host: 'y.music.163.com', id: '34751981' },
-  ],
-  [
-    'https://y.music.163.com/m/program?id=2066770638',
-    'program',
-    { scheme: 'https', host: 'y.music.163.com', id: '2066770638' },
-  ],
-  [
-    'https://y.music.163.com/m/djradio?id=792544462',
-    'djradio',
-    { scheme: 'https', host: 'y.music.163.com', id: '792544462' },
-  ],
+  ['https://music.163.com/m/song?id=1392990601', 'song', { id: '1392990601' }],
+  ['https://music.163.com/m/playlist?id=2105474477', 'playlist', { id: '2105474477' }],
+  ['https://music.163.com/m/album?id=34751981', 'album', { id: '34751981' }],
+  ['https://music.163.com/m/program?id=2066770638', 'program', { id: '2066770638' }],
+  ['https://music.163.com/m/djradio?id=792544462', 'djradio', { id: '792544462' }],
+  ['https://y.music.163.com/m/song?id=1392990601', 'song', { id: '1392990601' }],
+  ['https://y.music.163.com/m/playlist?id=2105474477', 'playlist', { id: '2105474477' }],
+  ['https://y.music.163.com/m/album?id=34751981', 'album', { id: '34751981' }],
+  ['https://y.music.163.com/m/program?id=2066770638', 'program', { id: '2066770638' }],
+  ['https://y.music.163.com/m/djradio?id=792544462', 'djradio', { id: '792544462' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -174,6 +134,19 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://y.music.163.com/m/song?id=1392990601', 'https://music.163.com/song?id=1392990601'],
 ]
 
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  ['https://music.163.com/m/song?id=1392990601', { id: '1392990601' }],
+  ['https://music.163.com/m/playlist?id=2105474477', { id: '2105474477' }],
+  ['https://music.163.com/m/album?id=34751981', { id: '34751981' }],
+  ['https://music.163.com/m/program?id=2066770638', { id: '2066770638' }],
+  ['https://music.163.com/m/djradio?id=792544462', { id: '792544462' }],
+  ['https://y.music.163.com/m/song?id=1392990601', { id: '1392990601' }],
+  ['https://y.music.163.com/m/playlist?id=2105474477', { id: '2105474477' }],
+  ['https://y.music.163.com/m/album?id=34751981', { id: '34751981' }],
+  ['https://y.music.163.com/m/program?id=2066770638', { id: '2066770638' }],
+  ['https://y.music.163.com/m/djradio?id=792544462', { id: '792544462' }],
+]
+
 describe('netease', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(netease, [value, key, params], false)
@@ -189,6 +162,12 @@ describe('netease', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(netease.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = netease.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 
   describe('edge spellings', () => {
