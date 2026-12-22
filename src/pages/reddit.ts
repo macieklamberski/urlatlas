@@ -1,7 +1,7 @@
 import { isAnyOf } from 'trousse'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { alphanumericRegex, dotlessRegex } from '../utils/urls.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['reddit.com', 'www.reddit.com', 'old.reddit.com', 'new.reddit.com'] }
 
@@ -24,7 +24,7 @@ const isTimeframe = (value: string, params: Record<string, string | undefined>):
 }
 
 // A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
-// A post id is written in base 36, so `/comments/.rss` names no post.
+// A post id holds none either, so `/comments/.rss` names no post.
 const pages = urlRows([
   {
     key: 'home',
@@ -89,7 +89,8 @@ const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{host}/r/{subreddit}/comments/{postId}{/tail*}',
-    checks: { subreddit: dotlessRegex, postId: alphanumericRegex },
+    aliases: ['{scheme}://{host}/r/{subreddit}/comments/{postId}.{extension}{/tail*}'],
+    checks: { subreddit: dotlessRegex, postId: dotlessRegex },
   },
   {
     key: 'subreddit',
@@ -130,8 +131,12 @@ const pages = urlRows([
   {
     key: 'user-post',
     main: '{scheme}://{host}/user/{username}/comments/{postId}{/tail*}',
-    aliases: ['{scheme}://{host}/u/{username}/comments/{postId}{/tail*}'],
-    checks: { username: dotlessRegex, postId: alphanumericRegex },
+    aliases: [
+      '{scheme}://{host}/user/{username}/comments/{postId}.{extension}{/tail*}',
+      '{scheme}://{host}/u/{username}/comments/{postId}{/tail*}',
+      '{scheme}://{host}/u/{username}/comments/{postId}.{extension}{/tail*}',
+    ],
+    checks: { username: dotlessRegex, postId: dotlessRegex },
   },
   {
     key: 'comments',
@@ -154,5 +159,7 @@ const pages = urlRows([
 /** @deprecated Reddit retired its feeds, every subreddit feed answers 404. */
 export const reddit = definePageUrls(pages, {
   hosts,
+  // A private feed carries its token in `feed` and the account's name in `user`.
+  feedParams: ['feed', 'user'],
   lenient: { textCase: true, trailingSlash: true },
 })

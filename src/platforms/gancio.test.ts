@@ -83,6 +83,9 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/feed/rss/tag/music', 'https://example.com/tag/music'],
   ['https://example.com/feed/rss/place/12', 'https://example.com/place/12'],
   ['https://example.com/feed/rss/collection/Concerts', 'https://example.com/collection/Concerts'],
+  ['https://example.com/feed/rss/tag/music/', 'https://example.com/tag/music'],
+  ['https://example.com/feed/rss/place/12/', 'https://example.com/place/12'],
+  ['https://example.com/feed/rss/collection/Concerts/', 'https://example.com/collection/Concerts'],
 ]
 
 describe('gancio', () => {

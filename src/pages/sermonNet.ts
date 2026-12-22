@@ -16,6 +16,7 @@ const pages = urlRows([
       '{scheme}://{host}/rss/{channel}/audio_pdf',
       '{scheme}://{host}/rss/{channel}/video',
     ],
+    lenient: { trailingSlash: true },
   },
   { key: 'channel', main: '{scheme}://{host}/{mediaCentre}/{channel}{/tail*}' },
   { key: 'church', main: '{scheme}://{host}{/tail*}' },

@@ -10,14 +10,21 @@ const pages = urlRows([
   {
     key: 'files',
     main: '{scheme}://{host}/projects/{project}/files/{+path}/',
-    aliases: ['{scheme}://{host}/projects/{project}/rss?path=/{path}'],
+    aliases: [
+      '{scheme}://{host}/projects/{project}/rss?path=/{path}',
+      '{scheme}://{host}/projects/{project}/rss?path=/{path}/',
+      '{scheme}://{host}/projects/{project}/rss?path=/{path}&limit={limit}',
+      '{scheme}://{host}/projects/{project}/rss?path=/{path}/&limit={limit}',
+    ],
   },
   {
     key: 'project',
     main: '{scheme}://{host}/projects/{project}{/tail*}',
     aliases: [
       '{scheme}://{host}/projects/{project}/rss',
-      '{scheme}://{host}/projects/{project}/rss?path=/',
+      '{scheme}://{host}/projects/{project}/rss?path={path}',
+      '{scheme}://{host}/projects/{project}/rss?limit={limit}',
+      '{scheme}://{host}/projects/{project}/rss?path={path}&limit={limit}',
     ],
   },
   {
@@ -36,6 +43,9 @@ const pages = urlRows([
       '{scheme}://{host}/p/{project}/{tool}/feed',
       '{scheme}://{host}/p/{project}/{tool}/feed.rss',
       '{scheme}://{host}/p/{project}/{tool}/feed.atom',
+      '{scheme}://{host}/p/{project}/{tool}/feed/',
+      '{scheme}://{host}/p/{project}/{tool}/feed.rss/',
+      '{scheme}://{host}/p/{project}/{tool}/feed.atom/',
     ],
     lenient: { trailingSlash: false },
   },
@@ -69,7 +79,24 @@ const pages = urlRows([
   { key: 'tool', main: '{scheme}://{host}/p/{project}/{tool}{/tail*}' },
 ])
 
-export const sourceforge = definePageUrls(pages, {
+const table = definePageUrls(pages, {
   hosts,
+  // The folder of a files feed, which the files page writes in its path.
+  feedParams: ['path'],
   lenient: { trailingSlash: true, textCase: true },
 })
+
+// The folder feed names a nested folder in one query value, which a rewrite does not split into
+// the segments of the files page, so its main URL is built from the values.
+const getMainUrl: typeof table.getMainUrl = (url, options) => {
+  const mainUrl = table.getMainUrl(url, options)
+  const match = mainUrl ? undefined : table.readUrl(url, options)
+
+  if (match?.key !== 'files') {
+    return mainUrl
+  }
+
+  return table.buildUrl('files', match.values)
+}
+
+export const sourceforge = { ...table, getMainUrl } as const

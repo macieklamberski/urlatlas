@@ -39,7 +39,7 @@ const pages = urlRows([
   {
     key: 'blog',
     main: '{scheme}://{host}{/base*}/{blog}/',
-    aliases: ['{scheme}://{host}{/base*}/{blog}/feed/'],
+    aliases: ['{scheme}://{host}{/base*}/{blog}/feed/', '{scheme}://{host}{/base*}/{blog}/feed'],
     variant: 'root',
     lenient: { trailingSlash: false },
   },

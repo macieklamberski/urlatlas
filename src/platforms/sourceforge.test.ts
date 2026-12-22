@@ -378,6 +378,7 @@ const feedPageCases: Array<PageCase> = [
     {
       host: 'sourceforge.net',
       project: 'example',
+      path: '/',
       scheme: 'https',
     },
   ],
@@ -544,6 +545,85 @@ const feedPageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'releases/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0/',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'releases/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=%2Freleases%2F1.0',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'releases/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/old%20files/1.0',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'old files/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'bugs',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed.rss/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'bugs',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed.atom/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'bugs',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -598,6 +678,47 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://sourceforge.net/p/example/wiki/Home/feed.atom',
     'https://sourceforge.net/p/example/wiki/Home',
   ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0/',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/',
+    'https://sourceforge.net/projects/example/files/releases/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=%2Freleases%2F1.0',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/old%20files/1.0',
+    'https://sourceforge.net/projects/example/files/old%20files/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0&limit=20',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0/&limit=20',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?limit=20',
+    'https://sourceforge.net/projects/example',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/&limit=20',
+    'https://sourceforge.net/projects/example',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=',
+    'https://sourceforge.net/projects/example',
+  ],
+  ['https://sourceforge.net/p/example/bugs/feed/', 'https://sourceforge.net/p/example/bugs'],
 ]
 
 describe('sourceforge', () => {

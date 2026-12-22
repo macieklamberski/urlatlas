@@ -102,6 +102,15 @@ const feedPageCases: Array<PageCase> = [
       host: 'example.com',
     },
   ],
+  [
+    'https://example.com/alice/feed',
+    'blog',
+    {
+      blog: 'alice',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -110,6 +119,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/alice/feed/', 'https://example.com/alice/'],
   ['https://example.com/tag:music/feed/', 'https://example.com/tag:music'],
   ['https://example.com/alice/tag:music/feed/', 'https://example.com/alice/tag:music'],
+  ['https://example.com/alice/feed', 'https://example.com/alice/'],
 ]
 
 describe('writefreely', () => {

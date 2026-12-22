@@ -556,6 +556,72 @@ const feedPageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://www.reddit.com/r/examplesub/comments/abc123.rss',
+    'post',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'examplesub',
+      postId: 'abc123',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/abc123.rss',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/u/alice/comments/abc123.rss',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/r/examplesub/comments/abc123.json',
+    'post',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'examplesub',
+      postId: 'abc123',
+      extension: 'json',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/abc123.json',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'json',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/u/alice/comments/abc123.json',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'json',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -563,6 +629,19 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.reddit.com/top/.rss?t=week', 'https://www.reddit.com/top?t=week'],
   ['https://www.reddit.com/new/.rss', 'https://www.reddit.com/new'],
   ['https://www.reddit.com/search.rss?q=rust', 'https://www.reddit.com/search?q=rust'],
+  [
+    'https://www.reddit.com/r/examplesub/comments/abc123.rss',
+    'https://www.reddit.com/r/examplesub/comments/abc123',
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/abc123.rss',
+    'https://www.reddit.com/user/alice/comments/abc123',
+  ],
+  ['https://www.reddit.com/.rss?feed=abc123&user=alice', 'https://www.reddit.com/'],
+  [
+    'https://www.reddit.com/r/examplesub.rss?feed=abc123&user=alice&limit=5',
+    'https://www.reddit.com/r/examplesub?limit=5',
+  ],
 ]
 
 describe('reddit', () => {

@@ -140,6 +140,53 @@ const feedPageCases: Array<PageCase> = [
   ],
 ]
 
+const lenientFeedPageCases: Array<PageCase> = [
+  [
+    'https://example.sermon.net/rss/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/audio/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/audio_pdf/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/video/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+]
+
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.sermon.net/rss', 'https://example.sermon.net/'],
   ['https://example.sermon.net/rss/main', 'https://example.sermon.net/'],
@@ -293,6 +340,20 @@ describe('sermonNet', () => {
   describe('pages', () => {
     it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
       expectRead(sermonNet.pages, [value, key, params], false)
+    })
+
+    it.each(lenientFeedPageCases)(
+      'should read the feed %s as the %s page',
+      (value, key, params) => {
+        expectRead(sermonNet.pages, [value, key, params], true)
+      },
+    )
+
+    it('should write the slash spelling of a channel feed as the church page', () => {
+      const value = 'https://example.sermon.net/rss/main/'
+      const expected = 'https://example.sermon.net/'
+
+      expect(sermonNet.pages.getMainUrl(value)).toBe(expected)
     })
 
     it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {

@@ -111,6 +111,58 @@ const feedPageCases: Array<PageCase> = [
   ],
   ['https://example.com/rss', 'site', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/atom', 'site', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/rss/',
+    'site',
+    {
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/rss/?category=news',
+    'category',
+    {
+      category: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/rss/?section=news',
+    'section',
+    {
+      section: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/atom/',
+    'site',
+    {
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/atom/?category=news',
+    'category',
+    {
+      category: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/atom/?section=news',
+    'section',
+    {
+      section: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -120,6 +172,9 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/atom?section=articles', 'https://example.com/?s=articles'],
   ['https://example.com/rss', 'https://example.com/'],
   ['https://example.com/atom', 'https://example.com/'],
+  ['https://example.com/rss/', 'https://example.com/'],
+  ['https://example.com/rss/?category=news', 'https://example.com/?c=news'],
+  ['https://example.com/rss?limit=5&area=link', 'https://example.com/'],
 ]
 
 describe('textpattern', () => {

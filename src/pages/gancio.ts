@@ -9,17 +9,26 @@ const pages = urlRows([
   {
     key: 'tag',
     main: '{scheme}://{host}{/base*}/tag/{tag}{/tail*}',
-    aliases: ['{scheme}://{host}{/base*}/feed/rss/tag/{tag}{/tail*}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/feed/rss/tag/{tag}{/tail*}',
+      '{scheme}://{host}{/base*}/feed/rss/tag/{tag}/',
+    ],
   },
   {
     key: 'place',
     main: '{scheme}://{host}{/base*}/place/{place}{/tail*}',
-    aliases: ['{scheme}://{host}{/base*}/feed/rss/place/{place}{/tail*}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/feed/rss/place/{place}{/tail*}',
+      '{scheme}://{host}{/base*}/feed/rss/place/{place}/',
+    ],
   },
   {
     key: 'collection',
     main: '{scheme}://{host}{/base*}/collection/{collection}{/tail*}',
-    aliases: ['{scheme}://{host}{/base*}/feed/rss/collection/{collection}{/tail*}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/feed/rss/collection/{collection}{/tail*}',
+      '{scheme}://{host}{/base*}/feed/rss/collection/{collection}/',
+    ],
   },
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])

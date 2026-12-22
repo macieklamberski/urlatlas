@@ -93,6 +93,13 @@ const feedPageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://hearthis.at/new_tracks.rss/',
+    'home',
+    {
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -102,6 +109,8 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://hearthis.at/alice/rss/', 'https://hearthis.at/alice'],
   ['https://hearthis.at/set/12345-67890/podcast/', 'https://hearthis.at/set/12345-67890'],
   ['https://hearthis.at/set/12345-67890/podcast/feed/', 'https://hearthis.at/set/12345-67890'],
+  ['https://hearthis.at/new_tracks.rss/', 'https://hearthis.at/'],
+  ['https://hearthis.at/alice/podcast/?limit=500', 'https://hearthis.at/alice'],
 ]
 
 describe('hearthis', () => {

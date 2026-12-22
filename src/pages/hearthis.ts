@@ -9,7 +9,7 @@ const pages = urlRows([
   {
     key: 'home',
     main: '{scheme}://hearthis.at',
-    aliases: ['{scheme}://hearthis.at/new_tracks.rss'],
+    aliases: ['{scheme}://hearthis.at/new_tracks.rss', '{scheme}://hearthis.at/new_tracks.rss/'],
   },
   {
     key: 'set',
@@ -32,4 +32,4 @@ const pages = urlRows([
   },
 ])
 
-export const hearthis = definePageUrls(pages)
+export const hearthis = definePageUrls(pages, { feedParams: ['limit'] })

@@ -71,6 +71,22 @@ const feedPageCases: Array<PageCase> = [
   ['https://zenn.dev/alice/feed?all=1', 'user', { username: 'alice', scheme: 'https' }],
   ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react', scheme: 'https' }],
   ['https://zenn.dev/p/example/feed', 'publication', { publication: 'example', scheme: 'https' }],
+  [
+    'https://zenn.dev/alice/feed?all=0',
+    'user',
+    {
+      username: 'alice',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://zenn.dev/alice/feed?all=',
+    'user',
+    {
+      username: 'alice',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -79,6 +95,8 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://zenn.dev/alice/feed?all=1', 'https://zenn.dev/alice'],
   ['https://zenn.dev/topics/react/feed', 'https://zenn.dev/topics/react'],
   ['https://zenn.dev/p/example/feed', 'https://zenn.dev/p/example'],
+  ['https://zenn.dev/alice/feed?all=0', 'https://zenn.dev/alice'],
+  ['https://zenn.dev/alice/feed?all=', 'https://zenn.dev/alice'],
 ]
 
 describe('zenn', () => {

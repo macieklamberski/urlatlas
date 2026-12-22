@@ -26,9 +26,13 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://zenn.dev/{username}',
-    aliases: ['{scheme}://zenn.dev/{username}/feed', '{scheme}://zenn.dev/{username}/feed?all=1'],
+    aliases: ['{scheme}://zenn.dev/{username}/feed'],
   },
   { key: 'post', main: '{scheme}://zenn.dev/{username}{/tail*}' },
 ])
 
-export const zenn = definePageUrls(pages, { lenient: { textCase: true, trailingSlash: true } })
+export const zenn = definePageUrls(pages, {
+  // A user's feed takes `all` for every kind of post, and no page reads it.
+  feedParams: ['all'],
+  lenient: { textCase: true, trailingSlash: true },
+})

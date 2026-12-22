@@ -12,6 +12,8 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/base*}/rss?category={category}',
       '{scheme}://{host}{/base*}/atom?category={category}',
+      '{scheme}://{host}{/base*}/rss/?category={category}',
+      '{scheme}://{host}{/base*}/atom/?category={category}',
     ],
   },
   {
@@ -20,12 +22,19 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/base*}/rss?section={section}',
       '{scheme}://{host}{/base*}/atom?section={section}',
+      '{scheme}://{host}{/base*}/rss/?section={section}',
+      '{scheme}://{host}{/base*}/atom/?section={section}',
     ],
   },
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}',
-    aliases: ['{scheme}://{host}{/base*}/rss', '{scheme}://{host}{/base*}/atom'],
+    aliases: [
+      '{scheme}://{host}{/base*}/rss',
+      '{scheme}://{host}{/base*}/atom',
+      '{scheme}://{host}{/base*}/rss/',
+      '{scheme}://{host}{/base*}/atom/',
+    ],
   },
   { key: 'category', main: '{scheme}://{host}{/base*}/category/{category}{/tail*}' },
   { key: 'author', main: '{scheme}://{host}{/base*}/author/{author}{/tail*}' },
@@ -38,4 +47,8 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const textpattern = definePageUrls(pages, { lenient: { textCase: true } })
+export const textpattern = definePageUrls(pages, {
+  // A feed takes a number of entries and an area, posts or links, and no page reads either.
+  feedParams: ['limit', 'area'],
+  lenient: { textCase: true },
+})
