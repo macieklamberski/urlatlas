@@ -74,6 +74,13 @@ const refusedEmbedValues: Array<string> = [
   'https://player.blubrry.com.evil.test/id/153989314/',
   'https://podcast.show/3924797/episode/episode-title/',
   'https://podcast.show/3924797/',
+  'https://player.blubrry.com/id/my-title/',
+]
+
+const refusedPageValues: Array<string> = [
+  'https://podcast.show/my-show/episode/my-title/',
+  'https://podcast.show/3924797/episode/my-title/',
+  'https://podcast.show/my-show/episode/153989314/',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -128,6 +135,23 @@ describe('blubrry', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(blubrry.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should build the page of a player from the show it is passed', () => {
+    const value = 'https://player.blubrry.com/id/153989314/'
+    const expected = 'https://podcast.show/3924797/episode/153989314/'
+
+    expect(blubrry.getPageUrl(value, { values: { showId: '3924797' } })).toBe(expected)
+  })
+
+  it('should read the ids an episode page names', () => {
+    const read = blubrry.readPageUrl('https://podcast.show/3924797/episode/153989314/')
+
+    expect(read?.values).toMatchObject({ showId: '3924797', episodeId: '153989314' })
+  })
+
+  it.each(refusedPageValues)('should read no page from %s', (value) => {
+    expect(blubrry.readPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {

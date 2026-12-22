@@ -16,12 +16,8 @@ const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://player.blubrry.com/id/{episodeId}/',
-    aliases: ['https://player.blubrry.com/?podcast_id={episodeId}'],
-  },
-  {
-    key: 'episode',
-    main: 'https://player.blubrry.com/id/{episodeId}/',
     aliases: [
+      'https://player.blubrry.com/?podcast_id={episodeId}',
       'https://blubrry.com/{showId}/{episodeId}/',
       'https://podcast.show/{showId}/episode/{episodeId}/',
     ],
