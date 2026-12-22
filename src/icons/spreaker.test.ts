@@ -39,4 +39,19 @@ describe('spreaker', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should read the stock microphone image under a CDN transform as a placeholder', () => {
+    const value =
+      'https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/nuvolari-assets/green_square_mic.jpg'
+    const isPlaceholder = spreaker.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should build the show API URL of a show feed', () => {
+    const value = { showId: '1433865' }
+    const expected = 'https://api.spreaker.com/v2/shows/1433865'
+
+    expect(spreaker.buildUrl('podcast', value)).toBe(expected)
+  })
 })

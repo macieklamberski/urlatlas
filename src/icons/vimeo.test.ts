@@ -31,4 +31,18 @@ describe('vimeo', () => {
 
     expect(isPlaceholder).toBeUndefined()
   })
+
+  it('should read the default portrait with an extension as a placeholder', () => {
+    const value = 'https://i.vimeocdn.com/portrait/defaults-blue_300x300.png'
+    const isPlaceholder = vimeo.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should build the API URL of a likes page', () => {
+    const value = { username: 'staff' }
+    const expected = 'https://vimeo.com/api/v2/staff/info.json'
+
+    expect(vimeo.buildUrl('likes', value)).toBe(expected)
+  })
 })
