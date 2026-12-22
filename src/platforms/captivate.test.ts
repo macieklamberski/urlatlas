@@ -223,6 +223,13 @@ describe('captivate', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a show on its own host', () => {
+      const value = { slug: 'alice-podcast' }
+      const expected = 'https://alice-podcast.captivate.fm'
+
+      expect(captivate.pages.buildUrl('show', value)).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(captivate.pages, [value, key, params], false)
     })

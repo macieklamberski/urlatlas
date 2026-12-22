@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
+import { htmlFileRegex, isInstallFolder, phpFileRegex } from '../utils/urls.js'
 
 // Shaarli 0.12 and later print the mount path in the page. An older install routes every page
 // through one `index.php`, so the directory of a script is the mount path. The routes of 0.12, as
@@ -23,4 +23,4 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
 ])
 
-export const shaarli = definePageUrls(pages)
+export const shaarli = definePageUrls(pages, { checks: { base: isInstallFolder } })

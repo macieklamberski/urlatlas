@@ -61,6 +61,16 @@ const anyHostPageCases: Array<PageCase> = [
     'site',
     { base: ['links'], scheme: 'https', host: 'example.org' },
   ],
+  [
+    'https://example.org/links/index.php/feed/atom',
+    'site',
+    { script: 'index.php', scheme: 'https', host: 'example.org', base: ['links'] },
+  ],
+  [
+    'https://example.org/index.php/daily',
+    'site',
+    { script: 'index.php', scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 describe('shaarli', () => {
@@ -203,6 +213,14 @@ describe('shaarli', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of an install from a feed URL routed through its script', () => {
+      const value = 'https://example.org/links/index.php/feed/atom'
+      const values = shaarli.pages.readUrl(value, { isAnyHost: true })?.values
+      const expected = 'https://example.org/links'
+
+      expect(shaarli.pages.buildUrl('site', values)).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(shaarli.pages, [value, key, params], false, { isAnyHost: true })
     })

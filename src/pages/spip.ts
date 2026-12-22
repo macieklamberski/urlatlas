@@ -1,11 +1,9 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex, phpFileRegex } from '../utils/urls.js'
+import { digitsRegex, isInstallFolder } from '../utils/urls.js'
 
-// A script such as `spip.php` is a file in the install folder, never a folder of its own.
-const isInstallFolder = (base: string): boolean => {
-  return !base.split('/').some((segment) => phpFileRegex.test(segment))
-}
+// The template of the site's feed.
+const siteFeedRegex = /^backend$/i
 
 const checks = { id: digitsRegex, base: isInstallFolder }
 
@@ -43,10 +41,12 @@ const pages = urlRows([
   { key: 'section', main: '{scheme}://{host}{/base*}/rubrique{id}.html' },
   { key: 'keyword', main: '{scheme}://{host}{/base*}/mot{id}.html' },
   { key: 'author', main: '{scheme}://{host}{/base*}/auteur{id}.html' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/spip.php' },
+  // A `page=backend` written out here would refuse every other `page` on the home rows below.
   {
     key: 'home',
-    main: '{scheme}://{host}{/base*}/spip.php',
-    aliases: ['{scheme}://{host}{/base*}/spip.php?page=backend'],
+    main: '{scheme}://{host}{/base*}/spip.php?page={feed}',
+    checks: { feed: siteFeedRegex },
   },
   { key: 'home', main: '{scheme}://{host}{/base*}/{slug}' },
   { key: 'home', main: '{scheme}://{host}{/base*}' },

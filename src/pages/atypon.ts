@@ -50,9 +50,9 @@ const pages = urlRows([
       '{scheme}://{host}/home/{code}{/tail*}',
       '{scheme}://{host}/action/showFeed?jc={code}',
       '{scheme}://{host}/action/showFeed/feed?jc={code}',
+      '{scheme}://{host}/feed/rss/{code}',
     ],
   },
-  { key: 'journal', main: '{scheme}://www.tandfonline.com/feed/rss/{code}' },
 ])
 
 export const atypon = definePageUrls(pages, { hosts, checks, lenient: { textCase: true } })

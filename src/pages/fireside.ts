@@ -5,13 +5,16 @@ export const hosts = { tenant: ['fireside.fm'] }
 
 // The feed host names the show in its path. A tag page has a feed of the episodes with that tag.
 const pages = urlRows([
-  { key: 'podcast', main: '{scheme}://feeds.fireside.fm/{slug}{/tail*}' },
   {
     key: 'podcast',
     main: '{scheme}://{slug}.{domain}/tags/{tag}',
     aliases: ['{scheme}://{slug}.{domain}/tags/{tag}/rss'],
   },
-  { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}' },
+  {
+    key: 'podcast',
+    main: '{scheme}://{slug}.{domain}{/tail*}',
+    aliases: ['{scheme}://feeds.{domain}/{slug}{/tail*}'],
+  },
 ])
 
 export const fireside = definePageUrls(pages, {

@@ -103,7 +103,14 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/journal/spip.php?page=backend',
     'home',
-    { base: ['journal'], scheme: 'https', host: 'example.org' },
+    { feed: 'backend', base: ['journal'], scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/?page=backend', 'home', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/?page=plan', 'home', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/Some-Title?page=backend',
+    'home',
+    { slug: 'Some-Title', scheme: 'https', host: 'example.org' },
   ],
 ]
 

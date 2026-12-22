@@ -207,7 +207,11 @@ const pageCases: Array<PageCase> = [
     'journal',
     { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
   ],
-  ['https://www.tandfonline.com/feed/rss/rjhr20', 'journal', { code: 'rjhr20', scheme: 'https' }],
+  [
+    'https://www.tandfonline.com/feed/rss/rjhr20',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'rjhr20', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
