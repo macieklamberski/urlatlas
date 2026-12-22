@@ -218,6 +218,7 @@ const refusedEmbedValues: Array<string> = [
   'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/pubhtml',
   'https://evil.test/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml',
   'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?output=csv',
+  'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?gid=1&amp;single=true&amp;output=csv',
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub?gid=0&single=true&output=csv',
 ]
 
@@ -361,5 +362,14 @@ describe('googlesheets', () => {
   it.todo('should read a published sheet whose path doubles the slash before its id', () => {
     // `/spreadsheets/d/e//2PACX-…/pubhtml` answers 404, and real frames carry it. Reading it needs
     // the `slashRun` mark, which rests on a fetch the spelling serves the same sheet.
+  })
+
+  it('should write a link whose ampersands are entities as its main URL', () => {
+    const value =
+      'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?gid=1&amp;single=true&amp;output=html'
+    const expected =
+      'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml?gid=1&single=true'
+
+    expect(googlesheets.getMainUrl(value)).toBe(expected)
   })
 })

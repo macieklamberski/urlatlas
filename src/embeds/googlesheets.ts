@@ -145,6 +145,7 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFragmentKept: false,
+  lenient: { ampersandEntity: true },
 }
 
 export const googlesheets = defineEmbedUrls(embeds, embedOptions)
