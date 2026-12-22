@@ -8,11 +8,13 @@ const embedCases: Array<EmbedCase> = [
   ['https://datawrapper.dwcdn.net/8sk4Y/', 'chart', { id: '8sk4Y' }],
   ['https://datawrapper.dwcdn.net/5AYa4/embed.js', 'chart', { id: '5AYa4' }],
   ['https://datawrapper.dwcdn.net/8sk4Y/full.png', 'chart', { id: '8sk4Y' }],
+  ['https://www.datawrapper.de/_/8sk4Y/', 'chart', { id: '8sk4Y' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://datawrapper.dwcdn.net/8sk4Y', 'chart', { id: '8sk4Y' }],
   ['https://datawrapper.dwcdn.net/b0fHe/1', 'chart', { id: 'b0fHe', version: '1' }],
+  ['https://datawrapper.de/_/8sk4Y', 'chart', { id: '8sk4Y' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -20,6 +22,7 @@ const refusedEmbedValues: Array<string> = [
   'https://datawrapper.dwcdn.net/8sk4Y/latest/',
   'https://datawrapper.dwcdn.net/8sk4Y/3/full.png',
   'https://evil.test/8sk4Y/3/',
+  'https://www.datawrapper.de/charts/8sk4Y/',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -30,6 +33,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://datawrapper.dwcdn.net/AbCdE/2/#?secret=tok3n',
     'https://datawrapper.dwcdn.net/AbCdE/2/#?secret=tok3n',
   ],
+  ['https://www.datawrapper.de/_/8sk4Y/', 'https://datawrapper.dwcdn.net/8sk4Y/'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -38,6 +42,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const variantMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://datawrapper.dwcdn.net/8sk4Y/3/', 'https://datawrapper.dwcdn.net/8sk4Y/3/'],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://datawrapper.dwcdn.net/8sk4Y/', 'https://www.datawrapper.de/_/8sk4Y/'],
+  ['https://datawrapper.dwcdn.net/8sk4Y/3/', 'https://www.datawrapper.de/_/8sk4Y/'],
 ]
 
 describe('datawrapper', () => {
@@ -64,6 +73,10 @@ describe('datawrapper', () => {
     expect(datawrapper.buildUrl('chart', { id: '8sk4Y', version: '3' })).toBe(
       'https://datawrapper.dwcdn.net/8sk4Y/',
     )
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(datawrapper.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

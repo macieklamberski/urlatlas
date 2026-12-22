@@ -37,6 +37,11 @@ const embedCases: Array<EmbedCase> = [
     'playlist',
     { showId: '3739323', selectedId: '132994802' },
   ],
+  [
+    'https://podcast.show/3924797/episode/153989314/',
+    'episode',
+    { showId: '3924797', episodeId: '153989314' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -46,6 +51,11 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ['https://player.blubrry.com/3954807/LATEST/', 'show', { showId: '3954807' }],
   [
     'https://blubrry.com/3924797/153989314',
+    'episode',
+    { showId: '3924797', episodeId: '153989314' },
+  ],
+  [
+    'https://podcast.show/3924797/episode/153989314',
     'episode',
     { showId: '3924797', episodeId: '153989314' },
   ],
@@ -62,6 +72,8 @@ const refusedEmbedValues: Array<string> = [
   'https://blubrry.com/conservadores/153989314/',
   'https://example.com/?powerpress_embed=3443-podcast',
   'https://player.blubrry.com.evil.test/id/153989314/',
+  'https://podcast.show/3924797/episode/episode-title/',
+  'https://podcast.show/3924797/',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -83,6 +95,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://player.blubrry.com/3954807/latest/?selectedId=132994802',
     'https://player.blubrry.com/3954807/latest/',
   ],
+  ['https://podcast.show/3924797/episode/153989314/', 'https://player.blubrry.com/id/153989314/'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -90,6 +103,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://player.blubrry.com/ID/153989314/', 'https://player.blubrry.com/id/153989314/'],
   ['https://player.blubrry.com/3954807/Latest/', 'https://player.blubrry.com/3954807/latest/'],
   ['https://blubrry.com/3924797/153989314', 'https://player.blubrry.com/id/153989314/'],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://blubrry.com/3924797/153989314/', 'https://podcast.show/3924797/episode/153989314/'],
+  [
+    'https://podcast.show/3924797/episode/153989314/',
+    'https://podcast.show/3924797/episode/153989314/',
+  ],
 ]
 
 describe('blubrry', () => {
@@ -103,6 +124,10 @@ describe('blubrry', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(blubrry, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(blubrry.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

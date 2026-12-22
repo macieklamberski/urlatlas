@@ -267,6 +267,11 @@ const feedPageUrls: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://np.reddit.com/r/programming/',
+    'subreddit',
+    { host: 'np.reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
   ['https://reddit.com/', 'home', { host: 'reddit.com', scheme: 'https' }],
   [
     'https://www.reddit.com/new',

@@ -37,6 +37,11 @@ const embedCases: Array<EmbedCase> = [
     'survey',
     { account: 'davidthobbs', slug: 'new-survey' },
   ],
+  [
+    'https://15866845.crowdsignal.net/policies-on-updating-wikipedia-articles',
+    'survey',
+    { account: '15866845', slug: 'policies-on-updating-wikipedia-articles' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -78,6 +83,7 @@ const refusedEmbedValues: Array<string> = [
   'https://survey.fm/policies-on-updating-wikipedia-articles',
   'https://15866845.survey.fm.evil.test/policies-on-updating-wikipedia-articles',
   'https://evil.test/p/13332507.js',
+  'https://crowdsignal.net/policies-on-updating-wikipedia-articles',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -88,6 +94,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://polldaddy.com/poll/1804433/', 'https://poll.fm/1804433/embed'],
   [
     'https://15866845.survey.fm/policies-on-updating-wikipedia-articles',
+    'https://15866845.survey.fm/policies-on-updating-wikipedia-articles?iframe=1',
+  ],
+  [
+    'https://15866845.crowdsignal.net/policies-on-updating-wikipedia-articles',
     'https://15866845.survey.fm/policies-on-updating-wikipedia-articles?iframe=1',
   ],
 ]

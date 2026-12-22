@@ -29,6 +29,7 @@ const embedCases: Array<EmbedCase> = [
     'post',
     {
       scheme: 'https',
+      host: 'www.linkedin.com',
       slug: 'justinbibb_a-warning-to-seattle-dont-become-the-next',
       activityId: '7427377738166071296',
       token: 'AVup',
@@ -37,7 +38,33 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.linkedin.com/feed/update/urn:li:share:7382521851400372224',
     'post',
-    { scheme: 'https', urn: 'urn:li:share:7382521851400372224' },
+    { scheme: 'https', host: 'www.linkedin.com', urn: 'urn:li:share:7382521851400372224' },
+  ],
+  [
+    'https://fr.linkedin.com/posts/justinbibb_a-warning-to-seattle-dont-become-the-next-activity-7427377738166071296-AVup',
+    'post',
+    {
+      scheme: 'https',
+      host: 'fr.linkedin.com',
+      slug: 'justinbibb_a-warning-to-seattle-dont-become-the-next',
+      activityId: '7427377738166071296',
+      token: 'AVup',
+    },
+  ],
+  [
+    'https://uk.linkedin.com/feed/update/urn:li:share:7382521851400372224',
+    'post',
+    { scheme: 'https', host: 'uk.linkedin.com', urn: 'urn:li:share:7382521851400372224' },
+  ],
+  [
+    'https://fr.linkedin.com/embed/feed/update/urn:li:activity:7427377738166071296',
+    'post',
+    { scheme: 'https', host: 'fr.linkedin.com', activityId: '7427377738166071296' },
+  ],
+  [
+    'https://fr.linkedin.com/embed/feed/update/urn:li:share:6626097641602281472',
+    'post',
+    { scheme: 'https', host: 'fr.linkedin.com', urn: 'urn:li:share:6626097641602281472' },
   ],
 ]
 
@@ -62,6 +89,7 @@ const refusedEmbedValues: Array<string> = [
   'https://www.linkedin.com/embeds/publishingEmbed.html?articleId=787445654',
   'https://www.linkedin.com/in/gokhangerdan',
   'https://evil.test/embed/feed/update/urn:li:share:6626097641602281472',
+  'https://business.linkedin.com/posts/justinbibb_a-warning-to-seattle-dont-become-the-next-activity-7427377738166071296-AVup',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -92,6 +120,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.linkedin.com/embed/feed/update/urn:li:share:123%2F..%2Fx',
     'https://www.linkedin.com/embed/feed/update/urn:li:share:123%2F..%2Fx',
+  ],
+  [
+    'https://uk.linkedin.com/posts/justinbibb_a-warning-to-seattle-dont-become-the-next-activity-7427377738166071296-AVup',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7427377738166071296',
+  ],
+  [
+    'https://fr.linkedin.com/feed/update/urn:li:activity:7427377738166071296',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7427377738166071296',
   ],
 ]
 

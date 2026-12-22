@@ -29,6 +29,14 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', host: 'live.nicovideo.jp', programId: 'lv346883570' },
   ],
   ['https://embed.nicovideo.jp/watch/lv346883570', 'program', { programId: 'lv346883570' }],
+  ['https://nico.ms/sm9', 'video', { scheme: 'https', videoId: 'sm9' }],
+  [
+    'https://nico.ms/so38016254?from=30',
+    'video',
+    { scheme: 'https', videoId: 'so38016254', from: '30' },
+  ],
+  ['https://nico.ms/1576909203', 'video', { scheme: 'https', videoId: '1576909203' }],
+  ['https://nico.ms/lv346883570', 'program', { scheme: 'https', programId: 'lv346883570' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -50,6 +58,7 @@ const refusedEmbedValues: Array<string> = [
   'https://www.nicovideo.jp/ranking',
   'https://www.nicovideo.jp/api/watch/v3_guest/sm9',
   'https://evil.test/thumb/sm12692698',
+  'https://nico.ms/im4572423',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -60,6 +69,8 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://ext.nicovideo.jp/thumb_watch/sm9?w=490&h=307', 'https://embed.nicovideo.jp/watch/sm9'],
   ['https://live.nicovideo.jp/watch/lv346883570', 'https://live.nicovideo.jp/embed/lv346883570'],
+  ['https://nico.ms/sm9?from=30', 'https://embed.nicovideo.jp/watch/sm9?from=30'],
+  ['https://nico.ms/lv346883570', 'https://live.nicovideo.jp/embed/lv346883570'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -70,6 +81,7 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://live.nicovideo.jp/embed/lv346883570', 'https://live.nicovideo.jp/watch/lv346883570'],
   ['https://embed.nicovideo.jp/watch/sm9?from=30', 'https://www.nicovideo.jp/watch/sm9'],
+  ['https://nico.ms/sm9', 'https://www.nicovideo.jp/watch/sm9'],
 ]
 
 describe('niconico', () => {
