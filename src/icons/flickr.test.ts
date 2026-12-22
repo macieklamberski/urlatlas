@@ -84,6 +84,13 @@ describe('flickr', () => {
     expect(isPlaceholder).toBe(true)
   })
 
+  it('should read the stock buddyicon on www.flickr.com as a placeholder', () => {
+    const value = 'https://www.flickr.com/images/buddyicon.gif'
+    const isPlaceholder = flickr.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
   it('should read the JPEG stock buddyicon as a placeholder', () => {
     const value = 'https://combo.staticflickr.com/pw/images/buddyicon.jpg'
     const isPlaceholder = flickr.readUrl(value)?.row.isPlaceholder
