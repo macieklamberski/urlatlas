@@ -16,12 +16,14 @@ const checks = {
 
 // A member without a buddyicon is redirected to a stock `buddyicon.gif` or one of the numbered
 // `bbuddyicon` images on combo.staticflickr.com, each of which it also serves in four sizes.
+// www.flickr.com serves the same `buddyicon.gif`.
 const icons = iconRows([
   {
     key: 'profile',
     main: '{scheme}://combo.staticflickr.com/pw/images/buddyicon.gif',
     aliases: [
       '{scheme}://combo.staticflickr.com/pw/images/buddyicon.jpg',
+      '{scheme}://www.flickr.com/images/buddyicon.gif',
       '{scheme}://combo.staticflickr.com/pw/images/bbuddyicon{number}_{size}.png',
       '{scheme}://combo.staticflickr.com/pw/images/bbuddyicon{number}.png',
       '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}_{size}.png',
