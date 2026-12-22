@@ -13,11 +13,19 @@ const pages = urlRows([
   // A page with a trailing slash is the page, not the folder of an install: its feed is
   // `/blog.rss`, never `/blog/.rss`.
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}/' },
-  { key: 'home', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'home',
+    main: '{scheme}://{host}{/base*}',
+    aliases: ['{scheme}://{host}{/base*}/.rss', '{scheme}://{host}{/base*}/.atom'],
+  },
   { key: 'home', main: '{scheme}://{host}{/base*}/page:{n}', checks: { n: digitsRegex } },
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}/page:{n}', checks: { n: digitsRegex } },
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}.html' },
-  { key: 'page', main: '{scheme}://{host}{/base*}{/path*}' },
+  {
+    key: 'page',
+    main: '{scheme}://{host}{/base*}{/path*}',
+    aliases: ['{scheme}://{host}{/base*}{/path*}.rss', '{scheme}://{host}{/base*}{/path*}.atom'],
+  },
 ])
 
 export const grav = definePageUrls(pages, { lenient: { textCase: true } })

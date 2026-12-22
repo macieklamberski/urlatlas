@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { omnystudio } from './omnystudio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -70,6 +76,34 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://omny.fm/',
   'https://example.com/shows/example-show',
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://omny.fm/shows/example-show/playlists/podcast.rss',
+    'show',
+    { show: 'example-show', scheme: 'https' },
+  ],
+  [
+    'https://omny.fm/shows/example-show/playlists/highlights.rss',
+    'playlist',
+    {
+      show: 'example-show',
+      playlist: 'highlights',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://omny.fm/shows/example-show/playlists/podcast.rss',
+    'https://omny.fm/shows/example-show/playlists/podcast',
+  ],
+  [
+    'https://omny.fm/shows/example-show/playlists/highlights.rss',
+    'https://omny.fm/shows/example-show/playlists/highlights',
+  ],
 ]
 
 describe('omnystudio', () => {
@@ -198,6 +232,14 @@ describe('omnystudio', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(omnystudio.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(omnystudio.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://omny.fm/Shows/example-show'
       const expected = 'show'

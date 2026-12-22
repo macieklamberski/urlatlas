@@ -18,10 +18,21 @@ export const checks = { discussion: discussionRegex }
 // when the page does.
 const pages = urlRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
-  { key: 'discussion', main: '{scheme}://{host}{/base*}/discussions/{category}/{discussion}' },
+  {
+    key: 'discussion',
+    main: '{scheme}://{host}{/base*}/discussions/{category}/{discussion}',
+    aliases: [
+      '{scheme}://{host}{/base*}/discussions/{category}/{discussion}.atom',
+      '{scheme}://{host}{/base*}/discussions/{category}/{discussion}.atom?discussion_id={discussion}',
+    ],
+  },
   {
     key: 'discussion',
     main: '{scheme}://{host}{/base*}/help/discussions/{category}/{discussion}',
+    aliases: [
+      '{scheme}://{host}{/base*}/help/discussions/{category}/{discussion}.atom',
+      '{scheme}://{host}{/base*}/help/discussions/{category}/{discussion}.atom?discussion_id={discussion}',
+    ],
   },
   { key: 'help', main: '{scheme}://{host}/help{/tail*}' },
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },

@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { plurk } from './plurk.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -51,6 +57,18 @@ const refusedPageValues: Array<string> = [
   'https://www.plurk.com/',
   'https://www.plurk.com/robots.txt',
   'https://example.com/alice',
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://plurk.com/p/3j6p8yayds.xml', 'post', { postId: '3j6p8yayds', scheme: 'https' }],
+  ['https://plurk.com/alice.xml', 'user', { username: 'alice', scheme: 'https' }],
+  ['https://plurk.com/user/alice.xml', 'user', { username: 'alice', scheme: 'https' }],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://plurk.com/p/3j6p8yayds.xml', 'https://plurk.com/p/3j6p8yayds'],
+  ['https://plurk.com/alice.xml', 'https://plurk.com/alice'],
+  ['https://plurk.com/user/alice.xml', 'https://plurk.com/u/alice'],
 ]
 
 describe('plurk', () => {
@@ -160,6 +178,14 @@ describe('plurk', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(plurk.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(plurk.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(plurk.pages, [value, key, params], false)
     })

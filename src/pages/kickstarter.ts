@@ -5,7 +5,11 @@ export const hosts = { exact: ['kickstarter.com', 'www.kickstarter.com'] }
 
 const pages = urlRows([
   { key: 'project', main: '{scheme}://www.kickstarter.com/projects/{creator}/{project}{/tail*}' },
-  { key: 'page', main: '{scheme}://www.kickstarter.com/pages/{name}{/tail*}' },
+  {
+    key: 'page',
+    main: '{scheme}://www.kickstarter.com/pages/{name}{/tail*}',
+    aliases: ['{scheme}://www.kickstarter.com/pages/{name}.atom'],
+  },
   { key: 'home', main: '{scheme}://www.kickstarter.com{/tail*}' },
 ])
 

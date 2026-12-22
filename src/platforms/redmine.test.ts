@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { redmine } from './redmine.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -121,6 +121,112 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://acme.plan.io/issues/latest',
   'https://acme.plan.io/users/7/edit',
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://example.plan.io/projects/acme/issues.atom',
+    'project-issues',
+    {
+      host: 'example.plan.io',
+      project: 'acme',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/projects/acme/news.atom',
+    'project-news',
+    {
+      host: 'example.plan.io',
+      project: 'acme',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/projects/acme/activity.atom',
+    'project-activity',
+    {
+      host: 'example.plan.io',
+      project: 'acme',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/projects/acme/activity.atom?user_id=42',
+    'project-activity',
+    {
+      host: 'example.plan.io',
+      project: 'acme',
+      userId: '42',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/projects/acme/boards/3.atom',
+    'board',
+    {
+      host: 'example.plan.io',
+      project: 'acme',
+      boardId: '3',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/issues/12.atom',
+    'issue',
+    {
+      host: 'example.plan.io',
+      issueId: '12',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/activity.atom?user_id=42',
+    'user',
+    {
+      host: 'example.plan.io',
+      userId: '42',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.plan.io/projects.atom',
+    'projects',
+    { host: 'example.plan.io', scheme: 'https' },
+  ],
+  ['https://example.plan.io/issues.atom', 'issues', { host: 'example.plan.io', scheme: 'https' }],
+  ['https://example.plan.io/news.atom', 'news', { host: 'example.plan.io', scheme: 'https' }],
+  [
+    'https://example.plan.io/activity.atom',
+    'activity',
+    { host: 'example.plan.io', scheme: 'https' },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://example.plan.io/projects/acme/issues.atom',
+    'https://example.plan.io/projects/acme/issues',
+  ],
+  ['https://example.plan.io/projects/acme/news.atom', 'https://example.plan.io/projects/acme/news'],
+  [
+    'https://example.plan.io/projects/acme/activity.atom',
+    'https://example.plan.io/projects/acme/activity',
+  ],
+  [
+    'https://example.plan.io/projects/acme/activity.atom?user_id=42',
+    'https://example.plan.io/projects/acme/activity',
+  ],
+  [
+    'https://example.plan.io/projects/acme/boards/3.atom',
+    'https://example.plan.io/projects/acme/boards/3',
+  ],
+  ['https://example.plan.io/issues/12.atom', 'https://example.plan.io/issues/12'],
+  ['https://example.plan.io/activity.atom?user_id=42', 'https://example.plan.io/users/42'],
+  ['https://example.plan.io/projects.atom', 'https://example.plan.io/projects'],
+  ['https://example.plan.io/issues.atom', 'https://example.plan.io/issues'],
+  ['https://example.plan.io/news.atom', 'https://example.plan.io/news'],
+  ['https://example.plan.io/activity.atom', 'https://example.plan.io/activity'],
 ]
 
 describe('redmine', () => {
@@ -502,6 +608,14 @@ describe('redmine', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(redmine.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(redmine.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(redmine.pages, [value, key, params], false)
     })

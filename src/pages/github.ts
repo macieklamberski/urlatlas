@@ -13,29 +13,56 @@ const pages = urlRows([
   {
     key: 'discussions',
     main: '{scheme}://github.com/orgs/{org}/discussions/categories/{category}{/tail*}',
+    aliases: ['{scheme}://github.com/orgs/{org}/discussions/categories/{category}.atom'],
   },
-  { key: 'discussions', main: '{scheme}://github.com/orgs/{org}/discussions{/tail*}' },
+  {
+    key: 'discussions',
+    main: '{scheme}://github.com/orgs/{org}/discussions{/tail*}',
+    aliases: ['{scheme}://github.com/orgs/{org}/discussions.atom'],
+  },
+  {
+    key: 'user',
+    main: '{scheme}://github.com/{owner}',
+    aliases: [
+      '{scheme}://github.com/{owner}.atom',
+      '{scheme}://github.com/{owner}.private.atom',
+      '{scheme}://github.com/{owner}.private.atom?token={token}',
+    ],
+  },
   { key: 'user', main: '{scheme}://github.com/orgs/{owner}{/tail*}' },
-  { key: 'user', main: '{scheme}://github.com/{owner}' },
-  { key: 'user', main: '{scheme}://github.com/{owner}.atom' },
   { key: 'user', main: '{scheme}://github.com/{owner}.gpg' },
   { key: 'user', main: '{scheme}://github.com/{owner}.keys' },
   { key: 'user', main: '{scheme}://github.com/{owner}.png' },
-  { key: 'repo-wiki', main: '{scheme}://github.com/{owner}/{repo}/wiki{/tail*}' },
+  {
+    key: 'repo-wiki',
+    main: '{scheme}://github.com/{owner}/{repo}/wiki{/tail*}',
+    aliases: ['{scheme}://github.com/{owner}/{repo}/wiki.atom'],
+  },
   {
     key: 'repo-discussions',
     main: '{scheme}://github.com/{owner}/{repo}/discussions/categories/{category}{/tail*}',
+    aliases: ['{scheme}://github.com/{owner}/{repo}/discussions/categories/{category}.atom'],
   },
-  { key: 'repo-discussions', main: '{scheme}://github.com/{owner}/{repo}/discussions{/tail*}' },
+  {
+    key: 'repo-discussions',
+    main: '{scheme}://github.com/{owner}/{repo}/discussions{/tail*}',
+    aliases: ['{scheme}://github.com/{owner}/{repo}/discussions.atom'],
+  },
   {
     key: 'repo',
     main: '{scheme}://github.com/{owner}/{repo}/tree/{branch}',
-    aliases: ['{scheme}://github.com/{owner}/{repo}/commits/{branch}'],
+    aliases: [
+      '{scheme}://github.com/{owner}/{repo}/commits/{branch}',
+      '{scheme}://github.com/{owner}/{repo}/commits/{branch}.atom',
+    ],
   },
   {
     key: 'repo',
     main: '{scheme}://github.com/{owner}/{repo}/blob/{branch}{/path*}',
-    aliases: ['{scheme}://github.com/{owner}/{repo}/commits/{branch}{/path*}'],
+    aliases: [
+      '{scheme}://github.com/{owner}/{repo}/commits/{branch}{/path*}',
+      '{scheme}://github.com/{owner}/{repo}/commits/{branch}{/path*}.atom',
+    ],
   },
   { key: 'repo', main: '{scheme}://github.com/{owner}/{repo}{/tail*}' },
 ])

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { transistor } from './transistor.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -33,6 +33,22 @@ const refusedPageValues: Array<string> = [
   'https://www.transistor.fm/',
   'https://a.b.transistor.fm/',
   'https://example.com/',
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://feeds.transistor.fm/example-show',
+    'show',
+    {
+      domain: 'transistor.fm',
+      slug: 'example-show',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://feeds.transistor.fm/example-show', 'https://example-show.transistor.fm/'],
 ]
 
 describe('transistor', () => {
@@ -122,6 +138,14 @@ describe('transistor', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(transistor.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(transistor.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(transistor.pages, [value, key, params], false)
     })

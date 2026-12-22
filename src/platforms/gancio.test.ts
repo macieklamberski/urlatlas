@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { gancio } from './gancio.js'
 
@@ -46,6 +46,43 @@ const anyHostPageCases: Array<PageCase> = [
 const edgeAnyHostPageCases: Array<PageCase> = [
   ['https://example.org/Custom_CSS', 'stylesheet', { scheme: 'https', host: 'example.org' }],
   ['https://example.org//custom_css', 'stylesheet', { scheme: 'https', host: 'example.org' }],
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://example.com/feed/rss/tag/music',
+    'tag',
+    {
+      tag: 'music',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/rss/place/12',
+    'place',
+    {
+      place: '12',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/rss/collection/Concerts',
+    'collection',
+    {
+      collection: 'Concerts',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  ['https://example.com/feed/rss', 'site', { scheme: 'https', host: 'example.com' }],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/feed/rss/tag/music', 'https://example.com/tag/music'],
+  ['https://example.com/feed/rss/place/12', 'https://example.com/place/12'],
+  ['https://example.com/feed/rss/collection/Concerts', 'https://example.com/collection/Concerts'],
 ]
 
 describe('gancio', () => {
@@ -178,6 +215,14 @@ describe('gancio', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(gancio.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(gancio.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(gancio.pages, [value, key, params], false, { isAnyHost: true })
     })

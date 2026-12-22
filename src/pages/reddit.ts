@@ -1,7 +1,7 @@
 import { isAnyOf } from 'trousse'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
+import { alphanumericRegex, dotlessRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['reddit.com', 'www.reddit.com', 'old.reddit.com', 'new.reddit.com'] }
 
@@ -24,15 +24,30 @@ const isTimeframe = (value: string, params: Record<string, string | undefined>):
 }
 
 // A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
+// A post id is written in base 36, so `/comments/.rss` names no post.
 const pages = urlRows([
-  { key: 'home', main: '{scheme}://{host}' },
+  {
+    key: 'home',
+    main: '{scheme}://{host}',
+    aliases: ['{scheme}://{host}/.rss'],
+  },
   {
     key: 'site-sort',
     main: '{scheme}://{host}/{sort}?t={timeframe}',
+    aliases: ['{scheme}://{host}/{sort}/.rss?t={timeframe}'],
     checks: { sort: isSort, timeframe: isTimeframe },
   },
-  { key: 'site-sort', main: '{scheme}://{host}/{sort}', checks: { sort: isSort } },
-  { key: 'site-search', main: '{scheme}://{host}/search{/tail*}?q={query}' },
+  {
+    key: 'site-sort',
+    main: '{scheme}://{host}/{sort}',
+    aliases: ['{scheme}://{host}/{sort}/.rss'],
+    checks: { sort: isSort },
+  },
+  {
+    key: 'site-search',
+    main: '{scheme}://{host}/search{/tail*}?q={query}',
+    aliases: ['{scheme}://{host}/search.rss?q={query}'],
+  },
   {
     key: 'subreddits',
     main: '{scheme}://{host}/subreddits/{sort}{/tail*}',
@@ -74,7 +89,7 @@ const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{host}/r/{subreddit}/comments/{postId}{/tail*}',
-    checks: { subreddit: dotlessRegex },
+    checks: { subreddit: dotlessRegex, postId: alphanumericRegex },
   },
   {
     key: 'subreddit',
@@ -116,7 +131,7 @@ const pages = urlRows([
     key: 'user-post',
     main: '{scheme}://{host}/user/{username}/comments/{postId}{/tail*}',
     aliases: ['{scheme}://{host}/u/{username}/comments/{postId}{/tail*}'],
-    checks: { username: dotlessRegex },
+    checks: { username: dotlessRegex, postId: alphanumericRegex },
   },
   {
     key: 'comments',

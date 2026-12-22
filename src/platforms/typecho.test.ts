@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { typecho } from './typecho.js'
 
@@ -71,6 +71,186 @@ const edgeRootPageCases: Array<PageCase> = [
     'https://example.com/archives//13/',
     'page',
     { directory: ['archives', '13'], scheme: 'https', host: 'example.com' },
+  ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://example.com/feed/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/feed/rss/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/feed/atom/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/feed/comments/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/feed/rss/comments/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/feed/atom/comments/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/index.php/feed/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/index.php/feed/rss/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/index.php/feed/atom/', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/index.php/feed/comments/',
+    'home',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php/feed/rss/comments/',
+    'home',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php/feed/atom/comments/',
+    'home',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/feed/category/news/',
+    'page',
+    {
+      directory: ['category', 'news'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/rss/category/news/',
+    'page',
+    {
+      directory: ['category', 'news'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/atom/category/news/',
+    'page',
+    {
+      directory: ['category', 'news'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/index.php/feed/category/news/',
+    'page',
+    {
+      directory: ['category', 'news'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/index.php/feed/rss/category/news/',
+    'page',
+    {
+      directory: ['category', 'news'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/index.php/feed/atom/category/news/',
+    'page',
+    {
+      directory: ['category', 'news'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/archives/13.html',
+    'page',
+    {
+      path: ['archives', '13.html'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/rss/archives/13.html',
+    'page',
+    {
+      path: ['archives', '13.html'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/feed/atom/archives/13.html',
+    'page',
+    {
+      path: ['archives', '13.html'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/index.php/feed/archives/13.html',
+    'page',
+    {
+      path: ['archives', '13.html'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/index.php/feed/rss/archives/13.html',
+    'page',
+    {
+      path: ['archives', '13.html'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/index.php/feed/atom/archives/13.html',
+    'page',
+    {
+      path: ['archives', '13.html'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/feed/', 'https://example.com/'],
+  ['https://example.com/feed/rss/', 'https://example.com/'],
+  ['https://example.com/feed/atom/', 'https://example.com/'],
+  ['https://example.com/feed/comments/', 'https://example.com/'],
+  ['https://example.com/feed/rss/comments/', 'https://example.com/'],
+  ['https://example.com/feed/atom/comments/', 'https://example.com/'],
+  ['https://example.com/index.php/feed/', 'https://example.com/index.php'],
+  ['https://example.com/index.php/feed/rss/', 'https://example.com/index.php'],
+  ['https://example.com/index.php/feed/atom/', 'https://example.com/index.php'],
+  ['https://example.com/index.php/feed/comments/', 'https://example.com/index.php'],
+  ['https://example.com/index.php/feed/rss/comments/', 'https://example.com/index.php'],
+  ['https://example.com/index.php/feed/atom/comments/', 'https://example.com/index.php'],
+  ['https://example.com/feed/category/news/', 'https://example.com/category/news/'],
+  ['https://example.com/feed/rss/category/news/', 'https://example.com/category/news/'],
+  ['https://example.com/feed/atom/category/news/', 'https://example.com/category/news/'],
+  [
+    'https://example.com/index.php/feed/category/news/',
+    'https://example.com/index.php/category/news/',
+  ],
+  [
+    'https://example.com/index.php/feed/rss/category/news/',
+    'https://example.com/index.php/category/news/',
+  ],
+  [
+    'https://example.com/index.php/feed/atom/category/news/',
+    'https://example.com/index.php/category/news/',
+  ],
+  ['https://example.com/feed/archives/13.html', 'https://example.com/archives/13.html'],
+  ['https://example.com/feed/rss/archives/13.html', 'https://example.com/archives/13.html'],
+  ['https://example.com/feed/atom/archives/13.html', 'https://example.com/archives/13.html'],
+  [
+    'https://example.com/index.php/feed/archives/13.html',
+    'https://example.com/index.php/archives/13.html',
+  ],
+  [
+    'https://example.com/index.php/feed/rss/archives/13.html',
+    'https://example.com/index.php/archives/13.html',
+  ],
+  [
+    'https://example.com/index.php/feed/atom/archives/13.html',
+    'https://example.com/index.php/archives/13.html',
   ],
 ]
 
@@ -313,6 +493,14 @@ describe('typecho', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(typecho.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(typecho.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(typecho.pages, [value, key, params], false, { isAnyHost: true })
     })

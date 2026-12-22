@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { plone } from './plone.js'
 
@@ -47,6 +47,41 @@ const edgePageCases: Array<PageCase> = [
     'https://example.com/plone/@@Search',
     'search',
     { scheme: 'https', host: 'example.com', base: ['plone'] },
+  ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://example.com/RSS', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/rss.xml', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/atom.xml', 'site', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/news/RSS',
+    'site',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      base: ['news'],
+    },
+  ],
+  [
+    'https://example.com/search_rss?SearchableText=bread',
+    'search',
+    {
+      query: { SearchableText: 'bread' },
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/RSS', 'https://example.com/'],
+  ['https://example.com/rss.xml', 'https://example.com/'],
+  ['https://example.com/atom.xml', 'https://example.com/'],
+  ['https://example.com/news/RSS', 'https://example.com/news/'],
+  [
+    'https://example.com/search_rss?SearchableText=bread',
+    'https://example.com/search?SearchableText=bread',
   ],
 ]
 
@@ -228,6 +263,14 @@ describe('plone', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(plone.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(plone.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(plone.pages, [value, key, params], false, { isAnyHost: true })
     })

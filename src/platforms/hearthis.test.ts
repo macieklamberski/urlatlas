@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { hearthis } from './hearthis.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -55,6 +61,8 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 const feedLeftAloneUrls = ['https://hearthis.at/alice/', 'https://example.com/alice/podcast/']
 
 const pageCases: Array<PageCase> = [
+  ['https://hearthis.at/', 'home', { scheme: 'https' }],
+  ['https://hearthis.at/set/12345-67890/', 'set', { setId: '12345-67890', scheme: 'https' }],
   ['https://hearthis.at/djname/', 'profile', { username: 'djname' }],
   ['https://hearthis.at/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://hearthis.at/alice-smith/some-track', 'profile', { username: 'alice-smith' }],
@@ -64,11 +72,36 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.hearthis.at/user', 'profile', { username: 'user' }],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://hearthis.at/',
-  'https://example.com/',
-  'https://hearthis.at',
-  'https://example.com',
+const refusedPageValues: Array<string> = ['https://example.com/', 'https://example.com']
+
+const feedPageCases: Array<PageCase> = [
+  ['https://hearthis.at/new_tracks.rss', 'home', { scheme: 'https' }],
+  ['https://hearthis.at/alice/podcast/', 'profile', { username: 'alice', scheme: 'https' }],
+  ['https://hearthis.at/alice/podcast.xml', 'profile', { username: 'alice', scheme: 'https' }],
+  ['https://hearthis.at/alice/rss/', 'profile', { username: 'alice', scheme: 'https' }],
+  [
+    'https://hearthis.at/set/12345-67890/podcast/',
+    'set',
+    { setId: '12345-67890', scheme: 'https' },
+  ],
+  [
+    'https://hearthis.at/set/12345-67890/podcast/feed/',
+    'set',
+    {
+      setId: '12345-67890',
+      spelling: 'feed',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://hearthis.at/new_tracks.rss', 'https://hearthis.at/'],
+  ['https://hearthis.at/alice/podcast/', 'https://hearthis.at/alice'],
+  ['https://hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice'],
+  ['https://hearthis.at/alice/rss/', 'https://hearthis.at/alice'],
+  ['https://hearthis.at/set/12345-67890/podcast/', 'https://hearthis.at/set/12345-67890'],
+  ['https://hearthis.at/set/12345-67890/podcast/feed/', 'https://hearthis.at/set/12345-67890'],
 ]
 
 describe('hearthis', () => {
@@ -182,6 +215,14 @@ describe('hearthis', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(hearthis.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(hearthis.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(hearthis.pages, [value, key, params], false)
     })

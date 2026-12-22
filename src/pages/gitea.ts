@@ -11,15 +11,34 @@ const checks = { owner: noLeadingDotRegex }
 // A branch name can contain a slash, as in v11.0/forgejo, and only Gitea knows where it ends, so
 // the branch and the file path behind it are read as one value.
 const pages = urlRows([
-  { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}/src/branch{/branchPath*}' },
+  {
+    key: 'repo',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}/src/branch{/branchPath*}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{owner}/{repo}/atom/branch{/branchPath*}',
+      '{scheme}://{host}{/base*}/{owner}/{repo}/rss/branch{/branchPath*}',
+    ],
+  },
   { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}/commits/branch{/branchPath*}' },
-  { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.atom' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.gpg' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.keys' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.png' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.rss' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}' },
+  {
+    key: 'repo',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}{/tail*}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{owner}/{repo}.atom',
+      '{scheme}://{host}{/base*}/{owner}/{repo}.rss',
+    ],
+  },
+  {
+    key: 'user',
+    main: '{scheme}://{host}{/base*}/{owner}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{owner}.atom',
+      '{scheme}://{host}{/base*}/{owner}.rss',
+      '{scheme}://{host}{/base*}/{owner}.gpg',
+      '{scheme}://{host}{/base*}/{owner}.keys',
+      '{scheme}://{host}{/base*}/{owner}.png',
+    ],
+  },
 ])
 
 export const gitea = definePageUrls(pages, {
