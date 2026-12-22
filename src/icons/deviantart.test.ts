@@ -32,4 +32,11 @@ describe('deviantart', () => {
 
     expect(deviantart.getMainUrl(value)).toBe(expected)
   })
+
+  it('should write the main URL of an avatar named in another letter case in lowercase', () => {
+    const value = 'https://a.deviantart.net/avatars-big/Y/u/Yuumei.jpg'
+    const expected = 'https://a.deviantart.net/avatars-big/y/u/yuumei.jpg'
+
+    expect(deviantart.getMainUrl(value)).toBe(expected)
+  })
 })

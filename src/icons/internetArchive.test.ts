@@ -50,4 +50,11 @@ describe('internetArchive', () => {
 
     expect(internetArchive.buildUrl('account', value)).toBe(expected)
   })
+
+  it('should write the main URL of an account named in another letter case in lowercase', () => {
+    const value = 'https://archive.org/services/img/@Jason_Scott'
+    const expected = 'https://archive.org/services/img/@jason_scott'
+
+    expect(internetArchive.getMainUrl(value)).toBe(expected)
+  })
 })

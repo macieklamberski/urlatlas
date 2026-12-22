@@ -92,4 +92,25 @@ describe('launchpad', () => {
 
     expect(launchpad.buildUrl('project', value)).toBe(expected)
   })
+
+  it('should build the mugshot of a person read on Code', () => {
+    const value = { username: 'cjwatson' }
+    const expected = 'https://api.launchpad.net/devel/~cjwatson/mugshot'
+
+    expect(launchpad.buildUrl('codePerson', value)).toBe(expected)
+  })
+
+  it('should build the logo of a project read on Bugs', () => {
+    const value = { project: 'launchpad' }
+    const expected = 'https://api.launchpad.net/devel/launchpad/logo'
+
+    expect(launchpad.buildUrl('bugsProject', value)).toBe(expected)
+  })
+
+  it('should write the main URL of a mugshot named in another letter case in lowercase', () => {
+    const value = 'https://api.launchpad.net/devel/~Sabdfl/mugshot'
+    const expected = 'https://api.launchpad.net/devel/~sabdfl/mugshot'
+
+    expect(launchpad.getMainUrl(value)).toBe(expected)
+  })
 })
