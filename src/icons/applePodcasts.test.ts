@@ -26,4 +26,34 @@ describe('applePodcasts', () => {
 
     expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
   })
+
+  it('should build the lookup URL in the British storefront of a gb page', () => {
+    const value = {
+      id: '354668519',
+      locale: 'gb',
+    }
+    const expected = 'https://itunes.apple.com/lookup?id=354668519&country=gb'
+
+    expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
+  })
+
+  it('should build the lookup URL in the gb storefront of a uk page', () => {
+    const value = {
+      id: '354668519',
+      locale: 'uk',
+    }
+    const expected = 'https://itunes.apple.com/lookup?id=354668519&country=gb'
+
+    expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
+  })
+
+  it('should build the lookup URL with no storefront for a language locale', () => {
+    const value = {
+      id: '354668519',
+      locale: 'en',
+    }
+    const expected = 'https://itunes.apple.com/lookup?id=354668519'
+
+    expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
+  })
 })
