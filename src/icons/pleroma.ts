@@ -12,6 +12,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/api/v1/accounts/{username}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
 ])
 
 export const pleroma = defineIconUrls(icons)

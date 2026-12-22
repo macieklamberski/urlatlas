@@ -32,4 +32,12 @@ describe('pleroma', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { username: 'lain' }
+    const expected = 'https://stereophonic.space/api/v1/accounts/lain'
+    const site = pleroma.forSite('https://stereophonic.space/users/lain')
+
+    expect(site?.buildUrl('posts', value)).toBe(expected)
+  })
 })

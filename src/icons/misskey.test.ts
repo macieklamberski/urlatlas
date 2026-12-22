@@ -44,4 +44,12 @@ describe('misskey', () => {
 
     expect(misskey.readUrl(value, { isAnyHost: true })).toBeUndefined()
   })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { username: 'syuilo' }
+    const expected = 'https://misskey.io/avatar/@syuilo'
+    const site = misskey.forSite('https://misskey.io/@syuilo')
+
+    expect(site?.buildUrl('posts', value)).toBe(expected)
+  })
 })

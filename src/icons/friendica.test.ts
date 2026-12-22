@@ -16,4 +16,42 @@ describe('friendica', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { username: 'clacke' }
+    const expected = 'https://libranet.de/photo/profile/clacke'
+    const site = friendica.forSite('https://libranet.de/profile/clacke')
+
+    expect(site?.buildUrl('posts', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a comments feed', () => {
+    const value = { username: 'clacke' }
+    const expected = 'https://libranet.de/photo/profile/clacke'
+    const site = friendica.forSite('https://libranet.de/profile/clacke')
+
+    expect(site?.buildUrl('comments', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a replies feed', () => {
+    const value = { username: 'clacke' }
+    const expected = 'https://libranet.de/photo/profile/clacke'
+    const site = friendica.forSite('https://libranet.de/profile/clacke')
+
+    expect(site?.buildUrl('replies', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of an activity feed', () => {
+    const value = { username: 'clacke' }
+    const expected = 'https://libranet.de/photo/profile/clacke'
+    const site = friendica.forSite('https://libranet.de/profile/clacke')
+
+    expect(site?.buildUrl('activity', value)).toBe(expected)
+  })
+
+  it('should not read an image named after another word as a placeholder', () => {
+    const value = 'https://example.org/images/person-jane.jpg'
+
+    expect(friendica.readUrl(value, { isAnyHost: true })).toBeUndefined()
+  })
 })
