@@ -10,6 +10,9 @@ const checks = { slug: dotlessRegex }
 // each answers 404 for the other.
 const shareTokenRegex = /^[\da-z]{20}$/i
 
+// The shape a classic id has, for the route that a site page, as `/p/edit/{id}/`, shares with it.
+const classicIdRegex = /^[\da-z_-]{12}$/
+
 // A Prezi Video plays on `/v/embed/{id}/`, and its page is `/v/view/{id}/`. A presentation id is a
 // classic id or a share token, and `/p/{id}/embed` and `/view/{id}/embed` play either with the
 // same bytes. The retired `/embed/{id}/` frame plays it too, and `/p/embed/{id}/` asks for a login.
@@ -42,11 +45,16 @@ const embeds = embedRows([
       'https://prezi.com/p/embed/{id}/',
       'https://prezi.com/embed/{id}/',
       'https://prezi.com/p/{id}/',
-      'https://prezi.com/p/{id}/{slug}/',
       'https://prezi.com/view/{id}/',
       'https://prezi.com/{id}/{slug}/',
     ],
     page: { main: 'https://prezi.com/p/{id}/' },
+  },
+  {
+    key: 'presentation',
+    main: 'https://prezi.com/p/{id}/embed',
+    checks: { id: classicIdRegex },
+    page: { main: 'https://prezi.com/p/{id}/', aliases: ['https://prezi.com/p/{id}/{slug}/'] },
   },
   {
     key: 'design',
