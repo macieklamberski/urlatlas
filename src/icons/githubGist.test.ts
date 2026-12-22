@@ -15,4 +15,11 @@ describe('githubGist', () => {
 
     expect(githubGist.buildUrl('starred', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a gists feed', () => {
+    const value = { username: 'octocat' }
+    const expected = 'https://github.com/octocat.png'
+
+    expect(githubGist.buildUrl('gists', value)).toBe(expected)
+  })
 })

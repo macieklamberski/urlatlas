@@ -15,6 +15,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar_url'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'notebooks',
+    main: '{scheme}://api.observablehq.com/user/@{owner}',
+    isBuildOnly: true,
+    pointers: ['/avatar_url'],
+  },
 ])
 
 export const observable = defineIconUrls(icons)

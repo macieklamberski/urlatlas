@@ -37,4 +37,11 @@ describe('habr', () => {
 
     expect(habr.buildUrl('hub', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a hub-posts feed', () => {
+    const value = { hub: 'python' }
+    const expected = 'https://habr.com/kek/v2/hubs/python/profile'
+
+    expect(habr.buildUrl('hub-posts', value)).toBe(expected)
+  })
 })

@@ -49,4 +49,11 @@ describe('note', () => {
 
     expect(note.buildUrl('magazine', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a blog feed', () => {
+    const value = { username: 'info' }
+    const expected = 'https://note.com/api/v2/creators/info'
+
+    expect(note.buildUrl('blog', value)).toBe(expected)
+  })
 })

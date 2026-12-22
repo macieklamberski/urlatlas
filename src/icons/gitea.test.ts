@@ -28,4 +28,44 @@ describe('gitea', () => {
 
     expect(key).toBe(expected)
   })
+
+  it('should build the image of the owner of an activity feed', () => {
+    const value = { owner: 'forgejo' }
+    const expected = 'https://codeberg.org/user/avatar/forgejo/512'
+    const site = gitea.forSite('https://codeberg.org/forgejo')
+
+    expect(site?.buildUrl('activity', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a releases feed', () => {
+    const value = { owner: 'forgejo' }
+    const expected = 'https://codeberg.org/user/avatar/forgejo/512'
+    const site = gitea.forSite('https://codeberg.org/forgejo')
+
+    expect(site?.buildUrl('releases', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a tags feed', () => {
+    const value = { owner: 'forgejo' }
+    const expected = 'https://codeberg.org/user/avatar/forgejo/512'
+    const site = gitea.forSite('https://codeberg.org/forgejo')
+
+    expect(site?.buildUrl('tags', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a branch-commits feed', () => {
+    const value = { owner: 'forgejo' }
+    const expected = 'https://codeberg.org/user/avatar/forgejo/512'
+    const site = gitea.forSite('https://codeberg.org/forgejo')
+
+    expect(site?.buildUrl('branch-commits', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a file-history feed', () => {
+    const value = { owner: 'forgejo' }
+    const expected = 'https://codeberg.org/user/avatar/forgejo/512'
+    const site = gitea.forSite('https://codeberg.org/forgejo')
+
+    expect(site?.buildUrl('file-history', value)).toBe(expected)
+  })
 })

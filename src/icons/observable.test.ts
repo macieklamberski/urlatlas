@@ -18,4 +18,11 @@ describe('observable', () => {
 
     expect(observable.buildUrl('collection', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a notebooks feed', () => {
+    const value = { owner: 'mbostock' }
+    const expected = 'https://api.observablehq.com/user/@mbostock'
+
+    expect(observable.buildUrl('notebooks', value)).toBe(expected)
+  })
 })
