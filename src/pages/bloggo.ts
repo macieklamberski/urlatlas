@@ -3,11 +3,16 @@ import { urlRows } from '../utils/rows.js'
 
 export const hosts = { tenant: ['bloggo.nu'] }
 
-// A post sits one segment deep.
+// A post sits one segment deep. Each feed URL reads as the page of what it follows.
 const pages = urlRows([
   // The about page belongs to the blog, not to a post.
   { key: 'blog', main: '{scheme}://{host}/about' },
-  { key: 'post', main: '{scheme}://{host}/{slug}' },
+  { key: 'blog', main: '{scheme}://{host}/feed/' },
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{slug}',
+    aliases: ['{scheme}://{host}/{slug}/feed/'],
+  },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 

@@ -42,34 +42,33 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://www.bitchute.com/channel/example/',
-    'channel',
-    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
-  ],
-  [
-    'https://bitchute.com/channel/example',
-    'channel',
-    { host: 'bitchute.com', channel: 'example', scheme: 'https' },
-  ],
-  [
-    'https://old.bitchute.com/channel/example/',
-    'channel',
-    { host: 'old.bitchute.com', channel: 'example', scheme: 'https' },
-  ],
+  ['https://www.bitchute.com/channel/example/', 'channel', { channel: 'example', scheme: 'https' }],
+  ['https://old.bitchute.com/channel/example/', 'channel', { channel: 'example', scheme: 'https' }],
   [
     'https://www.bitchute.com/channel/example/videos/',
     'channel',
-    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
+    { channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://api.bitchute.com/feeds/rss/channel/example/',
+    'channel',
+    { channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://www.bitchute.com/feeds/rss/channel/example/',
+    'channel',
+    { channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://old.bitchute.com/feeds/rss/channel/example/',
+    'channel',
+    { channel: 'example', scheme: 'https' },
   ],
 ]
 
 const edgePageCases: Array<PageCase> = [
-  [
-    'https://www.bitchute.com/Channel/example/',
-    'channel',
-    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
-  ],
+  ['https://bitchute.com/channel/example', 'channel', { channel: 'example', scheme: 'https' }],
+  ['https://www.bitchute.com/Channel/example/', 'channel', { channel: 'example', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

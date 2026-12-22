@@ -45,6 +45,22 @@ const anyHostPageCases: Array<PageCase> = [
     { script: 'index.PHP', scheme: 'https', host: 'example.org', base: ['links'] },
   ],
   ['https://example.org/links', 'site', { scheme: 'https', host: 'example.org', base: ['links'] }],
+  ['https://example.org/feed/rss', 'site', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/links/feed/atom',
+    'site',
+    { base: ['links'], scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/links/daily-rss',
+    'site',
+    { base: ['links'], scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/links/?do=rss',
+    'site',
+    { base: ['links'], scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 describe('shaarli', () => {

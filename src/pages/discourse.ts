@@ -14,7 +14,8 @@ const pageChecks = { topicId: digitsRegex, period: wordRegex }
 // own domain names in its setup markup as the base. A topic and a tag also answer with a format
 // suffix, as `.json`. A category takes a `/none` or `/all` subcategory tail and an `/l/{filter}`
 // list tail, and a tag the list tail, which its feed leaves out. A top list takes its period in the
-// path or the query, and any page the rows above do not name reads as the latest topics.
+// path or the query, and any page the rows above do not name reads as the latest topics. Each feed
+// URL reads as the page of what it follows.
 const pages = urlRows([
   { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}.{format}{/tail*}' },
   { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}{/tail*}' },
@@ -24,7 +25,11 @@ const pages = urlRows([
   { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}/l/{filter}' },
   { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}/none' },
   { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}/all' },
-  { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}' },
+  {
+    key: 'category',
+    main: '{scheme}://{host}{/base*}/c{/category*}',
+    aliases: ['{scheme}://{host}{/base*}/c{/category*}.rss'],
+  },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/{id}/l/{filter}' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/l/{filter}' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/{id}.{format}' },
@@ -32,8 +37,16 @@ const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}.{format}' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}' },
   { key: 'top', main: '{scheme}://{host}{/base*}/top/{period}' },
-  { key: 'top', main: '{scheme}://{host}{/base*}/top{?period}' },
-  { key: 'top', main: '{scheme}://{host}{/base*}/top' },
+  {
+    key: 'top',
+    main: '{scheme}://{host}{/base*}/top{?period}',
+    aliases: ['{scheme}://{host}{/base*}/top.rss{?period}'],
+  },
+  {
+    key: 'top',
+    main: '{scheme}://{host}{/base*}/top',
+    aliases: ['{scheme}://{host}{/base*}/top.rss'],
+  },
   { key: 'latest', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

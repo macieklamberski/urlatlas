@@ -45,6 +45,9 @@ const pageCases: Array<PageCase> = [
   ['https://alice.artstation.com/albums/all', 'profile', { username: 'alice' }],
   ['https://artstation.com/user', 'profile', { username: 'user' }],
   ['https://artstation.com', 'artwork', {}],
+  ['https://www.artstation.com/artwork.rss', 'artwork', {}],
+  ['https://www.artstation.com/artwork.rss?sorting=latest', 'artwork', {}],
+  ['https://www.artstation.com/alice.rss', 'profile', { username: 'alice' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

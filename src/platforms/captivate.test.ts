@@ -44,6 +44,10 @@ const pageCases: Array<PageCase> = [
   ['http://alice-podcast.captivate.fm/', 'show', { slug: 'alice-podcast' }],
   ['https://alice-podcast.captivate.fm/listen', 'show', { slug: 'alice-podcast' }],
   ['https://alice-podcast.captivate.fm/episodes', 'show', { slug: 'alice-podcast' }],
+  ['https://feeds.captivate.fm/alice-podcast/', 'show', { slug: 'alice-podcast' }],
+  ['https://feeds.captivate.fm/alice-podcast/latest/', 'show', { slug: 'alice-podcast' }],
+  ['https://feeds.captivate.fm/alice-podcast/bonus/', 'show', { slug: 'alice-podcast' }],
+  ['https://feeds.captivate.fm/n/example-network/', 'network', { network: 'example-network' }],
 ]
 
 const refusedPageValues: Array<string> = [

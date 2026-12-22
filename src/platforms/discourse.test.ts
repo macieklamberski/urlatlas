@@ -167,6 +167,41 @@ const pageCases: Array<PageCase> = [
     'latest',
     { scheme: 'https', host: 'example.discourse.group' },
   ],
+  [
+    'https://example.discourse.group/c/support.rss',
+    'category',
+    { category: ['support'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/c/support/plugins/12.rss',
+    'category',
+    { category: ['support', 'plugins', '12'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top.rss',
+    'top',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top.rss?period=weekly',
+    'top',
+    { period: 'weekly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/u/alice/activity.rss',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/latest.rss',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/posts.rss',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

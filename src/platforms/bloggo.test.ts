@@ -33,6 +33,12 @@ const pageCases: Array<PageCase> = [
   ['https://alice.bloggo.nu/category/resa/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['https://alice.bloggo.nu/2024/01/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
+  ['https://alice.bloggo.nu/feed/', 'blog', { scheme: 'https', host: 'alice.bloggo.nu' }],
+  [
+    'https://alice.bloggo.nu/min-forsta-resa/feed/',
+    'post',
+    { slug: 'min-forsta-resa', scheme: 'https', host: 'alice.bloggo.nu' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

@@ -3,9 +3,14 @@ import { urlRows } from '../utils/rows.js'
 
 export const hosts = { tenant: ['fireside.fm'] }
 
-// A tag page has a feed of the episodes with that tag.
+// The feed host names the show in its path. A tag page has a feed of the episodes with that tag.
 const pages = urlRows([
-  { key: 'podcast', main: '{scheme}://{slug}.{domain}/tags/{tag}' },
+  { key: 'podcast', main: '{scheme}://feeds.fireside.fm/{slug}{/tail*}' },
+  {
+    key: 'podcast',
+    main: '{scheme}://{slug}.{domain}/tags/{tag}',
+    aliases: ['{scheme}://{slug}.{domain}/tags/{tag}/rss'],
+  },
   { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}' },
 ])
 

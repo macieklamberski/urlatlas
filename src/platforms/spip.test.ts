@@ -80,6 +80,31 @@ const anyHostPageCases: Array<PageCase> = [
     'home',
     { scheme: 'https', host: 'example.org', base: ['journal'] },
   ],
+  [
+    'https://example.org/spip.php?page=comments-rss&id_article=12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=backend&id_rubrique=3',
+    'section',
+    { id: '3', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=backend&id_mot=7',
+    'keyword',
+    { id: '7', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=backend&id_auteur=4',
+    'author',
+    { id: '4', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/journal/spip.php?page=backend',
+    'home',
+    { base: ['journal'], scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [

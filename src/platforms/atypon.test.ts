@@ -167,6 +167,47 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'http' },
   ],
+  [
+    'https://onlinelibrary.wiley.com/feed/15214095/most-recent',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/feed/15214095/most-cited',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=15214095',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=15214095',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=15214095',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=tog',
+    'journal',
+    { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed?type=axatoc&feed=rss&jc=tog',
+    'journal',
+    { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed/feed?type=etoc&jc=tog',
+    'journal',
+    { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
+  ],
+  ['https://www.tandfonline.com/feed/rss/rjhr20', 'journal', { code: 'rjhr20', scheme: 'https' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

@@ -52,6 +52,12 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { slug: 'alice', domain: 'fireside.fm', scheme: 'https' },
   ],
+  ['https://feeds.fireside.fm/alice/rss', 'podcast', { slug: 'alice', scheme: 'https' }],
+  [
+    'https://alice.fireside.fm/tags/interview/rss',
+    'podcast',
+    { slug: 'alice', domain: 'fireside.fm', tag: 'interview', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
