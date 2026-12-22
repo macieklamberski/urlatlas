@@ -112,16 +112,20 @@ const pageCases: Array<PageCase> = [
     'newsletter',
     { host: 'example.substack.com', scheme: 'https' },
   ],
+  ['https://open.substack.com/pub/alice', 'newsletter', { username: 'alice', scheme: 'https' }],
+  [
+    'https://open.substack.com/pub/alice/p/post-slug',
+    'newsletter',
+    { username: 'alice', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://substack.com/@carol.old',
   'https://substack.com/home',
-  'https://open.substack.com/pub/myname/p/post-slug',
   'https://api.substack.com/feed/podcast/12345.rss',
   'https://example.com/@example',
   'https://newsletter.example.com',
-  'https://open.substack.com/pub/alice',
   'https://example.com/@alice',
   'https://blog.example.substack.com',
   'https://substack.com',
@@ -132,6 +136,8 @@ const refusedPageValues: Array<string> = [
   'https://open.substack.com/feed',
   'http://api.substack.com/feed/podcast/12345.rss',
   'not-a-url',
+  'https://open.substack.com/pub/',
+  'https://open.substack.com/users/1-alice',
 ]
 
 // A whole-host value that is no hostname, or ends in a dot.
@@ -366,6 +372,13 @@ describe('substack', () => {
       }
 
       expect(substack.feeds.getFeedUrl('newsletter-section', { values: value })).toBeUndefined()
+    })
+
+    it('should return undefined for the newsletter feed on the site of a shared link', () => {
+      const value = 'https://open.substack.com/pub/alice'
+      const pageFeeds = substack.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('newsletter')).toBeUndefined()
     })
 
     it('should build the feed of a newsletter section', () => {
@@ -607,6 +620,24 @@ describe('substack', () => {
   })
 
   describe('pages', () => {
+    it('should build the newsletter feed of a shared link', () => {
+      const value = 'https://open.substack.com/pub/alice/p/post-slug'
+      const values = substack.pages.readUrl(value)?.values
+      const expected = 'https://alice.substack.com/feed'
+
+      expect(substack.feeds.getFeedUrl('newsletter', { values })).toBe(expected)
+    })
+
+    it('should build the page of a newsletter on its own host', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.substack.com',
+      }
+      const expected = 'https://alice.substack.com'
+
+      expect(substack.pages.buildUrl('newsletter', value)).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(substack.pages, [value, key, params], false)
     })

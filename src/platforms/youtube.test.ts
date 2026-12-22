@@ -62,6 +62,59 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://www.youtube.com/feeds/videos.xml?playlist_id=UUMVaBcDeFgHiJkLmNoPqRsTuV',
     { key: 'youtube:member-live' },
   ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:all' },
+  ],
+  ['https://m.youtube.com/feeds/videos.xml?user=alice', { key: 'youtube:all' }],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=OLAK5uy_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456',
+    { key: 'youtube:playlist' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
+    { key: 'youtube:playlist' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:all' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:videos' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUSHaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:shorts' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UULVaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:live' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UULPaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:popular-videos' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUPSaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:popular-shorts' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUPVaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:popular-live' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUMOaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:member-videos' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUMSaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:member-shorts' },
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=UUMVaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:member-live' },
+  ],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -120,6 +173,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
     'http://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?user=alice',
+    'https://www.youtube.com/feeds/videos.xml?user=alice',
+  ],
+  [
+    'https://m.youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
   ],
 ]
 
@@ -376,12 +441,6 @@ describe('youtube', () => {
 
     it('should return undefined for a channel page', () => {
       const value = 'https://www.youtube.com/channel/UCaBcDeFgHiJkLmNoPqRsTuV'
-
-      expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the mobile host', () => {
-      const value = 'https://m.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
 
       expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
     })

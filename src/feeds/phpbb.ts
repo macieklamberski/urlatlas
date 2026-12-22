@@ -4,15 +4,43 @@ import { feedRows } from '../utils/rows.js'
 
 // A board is known only by its markup and cookies, so its feeds are built in the board's folder and
 // claimed on no host. Each board-wide feed is an administrator toggle, so a board serves any subset
-// of them.
+// of them. A phpBB 3.2 or later board redirects `feed.php` to the same feed under `app.php/feed`.
 const feeds = feedRows([
-  { key: 'topic', main: '{scheme}://{host}{/base*}/feed.php?t={topicId}' },
-  { key: 'forum', main: '{scheme}://{host}{/base*}/feed.php?f={forumId}' },
-  { key: 'site', main: '{scheme}://{host}{/base*}/feed.php' },
-  { key: 'news', main: '{scheme}://{host}{/base*}/feed.php?mode=news' },
-  { key: 'new-topics', main: '{scheme}://{host}{/base*}/feed.php?mode=topics' },
-  { key: 'active-topics', main: '{scheme}://{host}{/base*}/feed.php?mode=topics_active' },
-  { key: 'forums', main: '{scheme}://{host}{/base*}/feed.php?mode=forums' },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}{/base*}/feed.php?t={topicId}',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed/topic/{topicId}'],
+  },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/feed.php?f={forumId}',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed/forum/{forumId}'],
+  },
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/feed.php',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed'],
+  },
+  {
+    key: 'news',
+    main: '{scheme}://{host}{/base*}/feed.php?mode=news',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed/news'],
+  },
+  {
+    key: 'new-topics',
+    main: '{scheme}://{host}{/base*}/feed.php?mode=topics',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed/topics'],
+  },
+  {
+    key: 'active-topics',
+    main: '{scheme}://{host}{/base*}/feed.php?mode=topics_active',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed/topics_active'],
+  },
+  {
+    key: 'forums',
+    main: '{scheme}://{host}{/base*}/feed.php?mode=forums',
+    aliases: ['{scheme}://{host}{/base*}/app.php/feed/forums'],
+  },
 ])
 
 export const phpbb = defineFeedUrls('phpbb', feeds, { checks })

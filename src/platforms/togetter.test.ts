@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { togetter } from './togetter.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -45,6 +45,10 @@ const pageCases: Array<PageCase> = [
   ['https://togetter.com/recent', 'recent', {}],
   ['https://togetter.com/li/123456', 'home', {}],
   ['https://togetter.com/', 'home', {}],
+  ['https://posfie.com/@example', 'user', { username: 'example' }],
+  ['https://posfie.com/@example?page=2', 'user', { username: 'example' }],
+  ['https://posfie.com/@example/rss', 'user', { username: 'example' }],
+  ['https://togetter.com/rss/id/example', 'user', { username: 'example' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -52,7 +56,18 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/id/example', 'https://example.com/']
+const refusedPageValues: Array<string> = [
+  'https://example.com/id/example',
+  'https://example.com/',
+  'https://posfie.com/',
+  'https://posfie.com/@example/other',
+]
+
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://posfie.com/@example/rss', 'https://posfie.com/@example'],
+  ['https://togetter.com/rss/id/example', 'https://posfie.com/@example'],
+  ['https://togetter.com/id/example', 'https://togetter.com/id/example'],
+]
 
 describe('togetter', () => {
   describe('getFeedHint', () => {
@@ -171,6 +186,17 @@ describe('togetter', () => {
   })
 
   describe('pages', () => {
+    it.each(pageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(togetter.pages, [value, expected], false)
+    })
+
+    it('should build the togetter.com page of a user', () => {
+      const value = { username: 'example' }
+      const expected = 'https://togetter.com/id/example'
+
+      expect(togetter.pages.buildUrl('user', value)).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(togetter.pages, [value, key, params], false)
     })

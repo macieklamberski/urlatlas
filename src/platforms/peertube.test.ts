@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -62,10 +62,224 @@ const edgePageCases: Array<PageCase> = [
   ['https://example.org/C/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
 ]
 
+// A feed URL read on any host, its hint and its main URL.
+const anyHostFeedCases: Array<[url: string, hint: FeedHint, mainUrl: string]> = [
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'rss' },
+    'https://example.org/feeds/videos.xml?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.rss?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'rss' },
+    'https://example.org/feeds/videos.xml?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.rss2?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'rss' },
+    'https://example.org/feeds/videos.xml?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel&format=rss',
+    { key: 'peertube:channel', format: 'rss' },
+    'https://example.org/feeds/videos.xml?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel&format=rss2',
+    { key: 'peertube:channel', format: 'rss' },
+    'https://example.org/feeds/videos.xml?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.atom?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'atom' },
+    'https://example.org/feeds/videos.atom?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.atom1?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'atom' },
+    'https://example.org/feeds/videos.atom?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel&format=atom',
+    { key: 'peertube:channel', format: 'atom' },
+    'https://example.org/feeds/videos.atom?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel&format=atom1',
+    { key: 'peertube:channel', format: 'atom' },
+    'https://example.org/feeds/videos.atom?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.json?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'json' },
+    'https://example.org/feeds/videos.json?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.json1?videoChannelName=channel',
+    { key: 'peertube:channel', format: 'json' },
+    'https://example.org/feeds/videos.json?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel&format=json',
+    { key: 'peertube:channel', format: 'json' },
+    'https://example.org/feeds/videos.json?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?videoChannelName=channel&format=json1',
+    { key: 'peertube:channel', format: 'json' },
+    'https://example.org/feeds/videos.json?videoChannelName=channel',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice',
+    { key: 'peertube:account', format: 'rss' },
+    'https://example.org/feeds/videos.xml?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.rss?accountName=alice',
+    { key: 'peertube:account', format: 'rss' },
+    'https://example.org/feeds/videos.xml?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.rss2?accountName=alice',
+    { key: 'peertube:account', format: 'rss' },
+    'https://example.org/feeds/videos.xml?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice&format=rss',
+    { key: 'peertube:account', format: 'rss' },
+    'https://example.org/feeds/videos.xml?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice&format=rss2',
+    { key: 'peertube:account', format: 'rss' },
+    'https://example.org/feeds/videos.xml?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.atom?accountName=alice',
+    { key: 'peertube:account', format: 'atom' },
+    'https://example.org/feeds/videos.atom?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.atom1?accountName=alice',
+    { key: 'peertube:account', format: 'atom' },
+    'https://example.org/feeds/videos.atom?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice&format=atom',
+    { key: 'peertube:account', format: 'atom' },
+    'https://example.org/feeds/videos.atom?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice&format=atom1',
+    { key: 'peertube:account', format: 'atom' },
+    'https://example.org/feeds/videos.atom?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.json?accountName=alice',
+    { key: 'peertube:account', format: 'json' },
+    'https://example.org/feeds/videos.json?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.json1?accountName=alice',
+    { key: 'peertube:account', format: 'json' },
+    'https://example.org/feeds/videos.json?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice&format=json',
+    { key: 'peertube:account', format: 'json' },
+    'https://example.org/feeds/videos.json?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?accountName=alice&format=json1',
+    { key: 'peertube:account', format: 'json' },
+    'https://example.org/feeds/videos.json?accountName=alice',
+  ],
+  [
+    'https://example.org/feeds/videos.xml',
+    { key: 'peertube:instance', format: 'rss' },
+    'https://example.org/feeds/videos.xml',
+  ],
+  [
+    'https://example.org/feeds/videos.rss',
+    { key: 'peertube:instance', format: 'rss' },
+    'https://example.org/feeds/videos.xml',
+  ],
+  [
+    'https://example.org/feeds/videos.rss2',
+    { key: 'peertube:instance', format: 'rss' },
+    'https://example.org/feeds/videos.xml',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?format=rss',
+    { key: 'peertube:instance', format: 'rss' },
+    'https://example.org/feeds/videos.xml',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?format=rss2',
+    { key: 'peertube:instance', format: 'rss' },
+    'https://example.org/feeds/videos.xml',
+  ],
+  [
+    'https://example.org/feeds/videos.atom',
+    { key: 'peertube:instance', format: 'atom' },
+    'https://example.org/feeds/videos.atom',
+  ],
+  [
+    'https://example.org/feeds/videos.atom1',
+    { key: 'peertube:instance', format: 'atom' },
+    'https://example.org/feeds/videos.atom',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?format=atom',
+    { key: 'peertube:instance', format: 'atom' },
+    'https://example.org/feeds/videos.atom',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?format=atom1',
+    { key: 'peertube:instance', format: 'atom' },
+    'https://example.org/feeds/videos.atom',
+  ],
+  [
+    'https://example.org/feeds/videos.json',
+    { key: 'peertube:instance', format: 'json' },
+    'https://example.org/feeds/videos.json',
+  ],
+  [
+    'https://example.org/feeds/videos.json1',
+    { key: 'peertube:instance', format: 'json' },
+    'https://example.org/feeds/videos.json',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?format=json',
+    { key: 'peertube:instance', format: 'json' },
+    'https://example.org/feeds/videos.json',
+  ],
+  [
+    'https://example.org/feeds/videos.xml?format=json1',
+    { key: 'peertube:instance', format: 'json' },
+    'https://example.org/feeds/videos.json',
+  ],
+  [
+    'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
+    { key: 'peertube:channel-podcast' },
+    'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
+  ],
+]
+
 describe('peertube', () => {
   describe('getFeedHint', () => {
+    it.each(anyHostFeedCases)('should return the hint of %s on any host', (value, expected) => {
+      expect(peertube.feeds.getFeedHint(value, { isAnyHost: true })).toEqual(expected)
+    })
+
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
       expect(peertube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a format PeerTube does not serve', () => {
+      const value = 'https://example.org/feeds/videos.xml?accountName=alice&format=csv'
+
+      expect(peertube.feeds.getFeedHint(value, { isAnyHost: true })).toBeUndefined()
     })
 
     it('should return undefined for a channel page', () => {
@@ -76,6 +290,28 @@ describe('peertube', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the Atom feed of a channel', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        name: 'channel',
+      }
+      const expected = 'https://example.org/feeds/videos.atom?videoChannelName=channel'
+
+      expect(peertube.feeds.getFeedUrl('channel', { values: value, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the JSON feed of an account', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        name: 'alice',
+      }
+      const expected = 'https://example.org/feeds/videos.json?accountName=alice'
+
+      expect(peertube.feeds.getFeedUrl('account', { values: value, format: 'json' })).toBe(expected)
+    })
+
     it('should build the feed of a channel on the instance of a page', () => {
       const value = 'https://example.org/c/channel/videos'
       const params = { name: 'channel' }
@@ -158,6 +394,13 @@ describe('peertube', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(anyHostFeedCases)(
+      'should write the main URL of %s on any host',
+      (value, _hint, expected) => {
+        expect(peertube.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+      },
+    )
+
     it('should return undefined for a channel feed over http', () => {
       const value = 'http://example.org/feeds/videos.xml?videoChannelName=channel'
 

@@ -1,4 +1,10 @@
-import { checks, hosts, newsletterChecks } from '../pages/substack.js'
+import {
+  checks,
+  customDomainChecks,
+  hosts,
+  labelChecks,
+  newsletterChecks,
+} from '../pages/substack.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 import { dropMalformedHost } from '../utils/urls.js'
@@ -18,10 +24,21 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/feed.xml', '{scheme}://{host}/feed.rss'],
     checks: newsletterChecks,
   },
-  // A profile names its publication by the label of its host, which the row above reads.
-  { key: 'newsletter', main: '{scheme}://{username}.substack.com/feed', isBuildOnly: true },
+  // A profile and a shared link name a publication by the label of its host, which the row above
+  // reads.
+  {
+    key: 'newsletter',
+    main: '{scheme}://{username}.substack.com/feed',
+    isBuildOnly: true,
+    checks: labelChecks,
+  },
   // A profile names its custom domain only in the page.
-  { key: 'newsletter', main: '{scheme}://{customDomain}/feed', isBuildOnly: true },
+  {
+    key: 'newsletter',
+    main: '{scheme}://{customDomain}/feed',
+    isBuildOnly: true,
+    checks: customDomainChecks,
+  },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
   // no page URL gives. A private or Spotify feed adds a listener token.
   {
