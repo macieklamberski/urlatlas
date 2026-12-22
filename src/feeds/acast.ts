@@ -8,7 +8,7 @@ const feeds = feedRows([
     key: 'podcast',
     main: '{scheme}://feeds.acast.com/public/shows/{slug}',
     aliases: [
-      // The legacy feed host answers 301 to the show's feed on feeds.acast.com, by its id.
+      // The retired feed host answers 410 for every show. Its path holds the same slug.
       '{scheme}://rss.acast.com/{slug}',
     ],
   },
