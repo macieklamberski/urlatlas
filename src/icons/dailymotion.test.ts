@@ -28,4 +28,16 @@ describe('dailymotion', () => {
 
     expect(dailymotion.readUrl(value)).toBeUndefined()
   })
+
+  it('should return undefined for another image under /d/', () => {
+    const value = 'https://s1.dmcdn.net/d/photos/720x720'
+
+    expect(dailymotion.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a path under /d/ on another site', () => {
+    const value = 'https://cdn.example.org/d/photos/large.jpg'
+
+    expect(dailymotion.readUrl(value, { isAnyHost: true })).toBeUndefined()
+  })
 })

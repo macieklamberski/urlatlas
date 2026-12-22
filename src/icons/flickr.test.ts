@@ -55,4 +55,31 @@ describe('flickr', () => {
 
     expect(flickr.readUrl(value)).toBeUndefined()
   })
+
+  it('should read the stock buddyicon as a placeholder', () => {
+    const value = 'https://combo.staticflickr.com/pw/images/buddyicon.gif'
+    const isPlaceholder = flickr.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should read a numbered stock buddyicon as a placeholder', () => {
+    const value = 'https://combo.staticflickr.com/pw/images/bbuddyicon07.png'
+    const isPlaceholder = flickr.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should read a 300 pixel stock buddyicon as a placeholder', () => {
+    const value = 'https://combo.staticflickr.com/pw/images/buddyicon00_r.png'
+    const isPlaceholder = flickr.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should return undefined for another image on the stock host', () => {
+    const value = 'https://combo.staticflickr.com/pw/images/favicons/favicon-228.png'
+
+    expect(flickr.readUrl(value)).toBeUndefined()
+  })
 })

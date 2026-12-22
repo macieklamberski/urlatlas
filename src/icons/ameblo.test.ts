@@ -26,4 +26,18 @@ describe('ameblo', () => {
 
     expect(ameblo.getMainUrl(value)).toBe(expected)
   })
+
+  it('should read the current image of a blog without a profile image as a placeholder', () => {
+    const value = 'https://stat.profile.ameba.jp/profile_images/common/noimage_m.gif'
+    const isPlaceholder = ameblo.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should read the 40 pixel image of a blog without a profile image as a placeholder', () => {
+    const value = 'https://stat.profile.ameba.jp/profile_images/common/noimage_m_40.gif'
+    const isPlaceholder = ameblo.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
 })

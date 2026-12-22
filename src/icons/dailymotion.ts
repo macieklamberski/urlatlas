@@ -3,9 +3,9 @@ import { iconRows } from '../utils/rows.js'
 
 export const imageHosts = { exact: [/^s\d+\.dmcdn\.net$/] }
 
-// An account without an avatar gets the generic silhouette under /d/.
+// An account without an avatar gets the one generic silhouette, `/d/5000002HraHpp/`.
 const icons = iconRows([
-  { key: 'user', main: '{scheme}://{host}/d/{image}/{size}', isPlaceholder: true },
+  { key: 'user', main: '{scheme}://{host}/d/5000002HraHpp/{size}', isPlaceholder: true },
   {
     key: 'user',
     main: '{scheme}://api.dailymotion.com/user/{username}?fields=avatar_720_url',

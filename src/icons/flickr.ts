@@ -1,12 +1,24 @@
 import { imageHosts, isFlickrNsid } from '../pages/flickr.js'
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
-const checks = { nsid: isFlickrNsid }
+const checks = { nsid: isFlickrNsid, number: digitsRegex }
 
-// A member's buddyicon is 300 by 300 under `_r`, and 150, 100, 60 and 48 wide under `_l`, `_m`,
-// `_s` and no suffix.
+// A member without a buddyicon is redirected to a stock `buddyicon.gif` or one of the numbered
+// `bbuddyicon` images on combo.staticflickr.com.
 const icons = iconRows([
+  {
+    key: 'profile',
+    main: '{scheme}://combo.staticflickr.com/pw/images/buddyicon.gif',
+    aliases: [
+      '{scheme}://combo.staticflickr.com/pw/images/bbuddyicon{number}.png',
+      '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}_r.png',
+    ],
+    isPlaceholder: true,
+  },
+  // A member's buddyicon is 300 by 300 under `_r`, and 150, 100, 60 and 48 wide under `_l`, `_m`,
+  // `_s` and no suffix.
   {
     key: 'profile',
     main: '{scheme}://live.staticflickr.com/{server}/buddyicons/{nsid}_r.jpg',

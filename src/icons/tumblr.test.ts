@@ -8,4 +8,17 @@ describe('tumblr', () => {
 
     expect(tumblr.buildUrl('blog', value)).toBe(expected)
   })
+
+  it('should read a shape image of a blog without an avatar as a placeholder', () => {
+    const value = 'https://assets.tumblr.com/images/default_avatar/cube_closed_512.png'
+    const isPlaceholder = tumblr.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should return undefined for another asset image', () => {
+    const value = 'https://assets.tumblr.com/images/logo/logo.png'
+
+    expect(tumblr.readUrl(value)).toBeUndefined()
+  })
 })
