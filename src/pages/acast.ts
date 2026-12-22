@@ -10,6 +10,7 @@ export const slugRegex = /^[^$].*$/
 
 // play.acast.com answers 302 to shows.acast.com and keeps the slug behind /s/. player.acast.com
 // answers 302 to embed.acast.com, whose embed code writes `/$/{slug}/{episode}`, so `$` is no slug.
+// The two feed hosts name the show too, so a feed URL reads as its show.
 const pages = urlRows([
   {
     key: 'show',
@@ -30,6 +31,8 @@ const pages = urlRows([
     aliases: [
       '{scheme}://embed.acast.com/{slug}{/tail*}',
       '{scheme}://player.acast.com/{slug}{/tail*}',
+      '{scheme}://feeds.acast.com/public/shows/{slug}',
+      '{scheme}://rss.acast.com/{slug}',
     ],
     checks: { slug: slugRegex },
   },

@@ -50,6 +50,8 @@ const pageCases: Array<PageCase> = [
     'show',
     { slug: 'my-dad-wrote-a-porno' },
   ],
+  ['https://feeds.acast.com/public/shows/my-show', 'show', { slug: 'my-show' }],
+  ['https://rss.acast.com/my-show', 'show', { slug: 'my-show' }],
 ]
 
 const refusedPageValues: Array<string> = [

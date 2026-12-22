@@ -2,8 +2,14 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atypon } from './atypon.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   [
@@ -167,6 +173,51 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'http' },
   ],
+  [
+    'https://onlinelibrary.wiley.com/feed/15214095/most-recent',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/feed/15214095/most-cited',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=15214095',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=15214095',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=15214095',
+    'wiley-journal',
+    { code: '15214095' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=tog',
+    'journal',
+    { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed?type=axatoc&feed=rss&jc=tog',
+    'journal',
+    { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed/feed?type=etoc&jc=tog',
+    'journal',
+    { code: 'tog', scheme: 'https', host: 'dl.acm.org' },
+  ],
+  [
+    'https://www.tandfonline.com/feed/rss/rjhr20',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'rjhr20', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -187,6 +238,29 @@ const refusedPageValues: Array<string> = [
   'https://example.com/toc/tog/current',
   'https://example.com/',
   'https://dl.acm.org/doi/10.1145/3290605.3300233',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=15406261',
+    'https://onlinelibrary.wiley.com/toc/15406261',
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=15406261',
+    'https://onlinelibrary.wiley.com/toc/15406261',
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed?type=axatoc&feed=rss&jc=15406261',
+    'https://onlinelibrary.wiley.com/toc/15406261',
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?type=axatoc&jc=15406261',
+    'https://onlinelibrary.wiley.com/toc/15406261',
+  ],
+  ['https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=tog', 'https://dl.acm.org/toc/tog'],
+  ['https://dl.acm.org/action/showFeed/feed?type=etoc&jc=tog', 'https://dl.acm.org/toc/tog'],
+  ['https://dl.acm.org/action/showFeed?type=axatoc&feed=rss&jc=tog', 'https://dl.acm.org/toc/tog'],
+  ['https://dl.acm.org/action/showFeed/feed?type=axatoc&jc=tog', 'https://dl.acm.org/toc/tog'],
 ]
 
 describe('atypon', () => {
@@ -463,6 +537,10 @@ describe('atypon', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(atypon.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(atypon.pages, [value, key, params], false)
     })

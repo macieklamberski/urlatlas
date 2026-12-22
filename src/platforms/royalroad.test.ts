@@ -49,6 +49,8 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.royalroad.com/fiction/21220/mother-of-learning', 'fiction', { fictionId: '21220' }],
   ['https://www.royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
+  ['https://www.royalroad.com/syndication/21220', 'fiction', { fictionId: '21220' }],
+  ['https://www.royalroad.com/fiction/syndication/21220', 'fiction', { fictionId: '21220' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

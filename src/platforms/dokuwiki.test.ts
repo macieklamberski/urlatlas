@@ -19,6 +19,12 @@ const startPageCases: Array<PageCase> = [
     'start',
     { scheme: 'http', host: 'example.com', base: ['docs', 'wiki'] },
   ],
+  ['https://example.com/feed.php', 'start', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/wiki/feed.php?ns=manual',
+    'start',
+    { base: ['wiki'], scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 describe('dokuwiki', () => {

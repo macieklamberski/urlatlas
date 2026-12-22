@@ -54,6 +54,16 @@ const pageCases: Array<PageCase> = [
     { username: 'example', magazine: 'the-fight-against-racism-1hgl9qashpnbq7av' },
   ],
   ['https://flipboard.com/topic/technology', 'topic', { topic: 'technology' }],
+  ['https://flipboard.com/@example.rss', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/followers.rss', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/following.rss', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/magazines.rss', 'profile', { username: 'example' }],
+  [
+    'https://flipboard.com/@example/business-arsskhdiz.rss',
+    'magazine',
+    { username: 'example', magazine: 'business-arsskhdiz' },
+  ],
+  ['https://flipboard.com/topic/technology.rss', 'topic', { topic: 'technology' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

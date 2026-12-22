@@ -46,6 +46,7 @@ const pageCases: Array<PageCase> = [
     'show',
     { slug: 'alice-podcast', domain: 'castos.com', scheme: 'http' },
   ],
+  ['https://feeds.castos.com/abc12', 'feedHost', { scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

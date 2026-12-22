@@ -39,6 +39,11 @@ const pageCases: Array<PageCase> = [
     'campaign',
     { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
   ],
+  [
+    'https://us1.campaign-archive.com/feed?u=abc&id=def',
+    'archive',
+    { userId: 'abc', listId: 'def', scheme: 'https', host: 'us1.campaign-archive.com' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
