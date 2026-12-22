@@ -16,4 +16,14 @@ describe('applePodcasts', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should build the lookup URL in the storefront of the page locale', () => {
+    const value = {
+      id: '1482133926',
+      locale: 'ru',
+    }
+    const expected = 'https://itunes.apple.com/lookup?id=1482133926&country=ru'
+
+    expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
+  })
 })
