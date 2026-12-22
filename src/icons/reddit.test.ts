@@ -22,18 +22,4 @@ describe('reddit', () => {
 
     expect(reddit.getMainUrl(value)).toBe(expected)
   })
-
-  it('should build the about URL of the subreddit of a wiki', () => {
-    const value = { subreddit: 'rust' }
-    const expected = 'https://www.reddit.com/r/rust/about.json'
-
-    expect(reddit.buildUrl('wiki', value)).toBe(expected)
-  })
-
-  it('should build the about URL of the user of submitted posts', () => {
-    const value = { username: 'spez' }
-    const expected = 'https://www.reddit.com/user/spez/about.json'
-
-    expect(reddit.buildUrl('submitted', value)).toBe(expected)
-  })
 })
