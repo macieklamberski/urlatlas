@@ -12,11 +12,7 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://player.vimeo.com/video/76979871?loop=1', 'video', { id: '76979871', loop: '1' }],
   ['https://player.vimeo.com/video/39880751#t=64', 'video', { id: '39880751', t: '64' }],
-  [
-    'https://player.vimeo.com/video/39880751?t=10s#t=64',
-    'video',
-    { id: '39880751', queryT: '10s', t: '64' },
-  ],
+  ['https://player.vimeo.com/video/39880751?t=10s#t=64', 'video', { id: '39880751', t: '64' }],
   [
     'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
     'video',
@@ -25,7 +21,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://player.vimeo.com/video/1183093083#t=4m16s&title=0&byline=0',
     'video',
-    { id: '1183093083', t: '4m16s', glued: 'title=0&byline=0' },
+    { id: '1183093083', t: '4m16s' },
   ],
   [
     'https://player.vimeo.com/video/76979871#t=10s&end=15s',
@@ -35,7 +31,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://player.vimeo.com/video/76979871#t=10s&end=15s&title=0',
     'video',
-    { id: '76979871', t: '10s', end: '15s', glued: 'title=0' },
+    { id: '76979871', t: '10s', end: '15s' },
   ],
   ['https://player.vimeo.com/video/76979871#end=15s', 'video', { id: '76979871', end: '15s' }],
   ['https://player2.vimeo.com/video/242463839', 'video', { id: '242463839' }],
@@ -633,6 +629,7 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.vimeo.com/76979871', 'https://player.vimeo.com/video/76979871'],
   ['https://vimeo.com/76979871/', 'https://player.vimeo.com/video/76979871'],
   ['https://player.vimeo.com/VIDEO/76979871', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/76979871#?t=1m2s', 'https://player.vimeo.com/video/76979871#t=1m2s'],
   [
     'http://www.vimeo.com/moogaloop.swf?clip_id=8944133&server=www.vimeo.com',
     'https://player.vimeo.com/video/8944133',
@@ -641,6 +638,19 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 // Each spelling a video row reads, with a start, an end or a hash written in every position.
 const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://player.vimeo.com/video/76979871#title=0&t=1m2s',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/76979871#end=2m3s&title=0&t=1m2s',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  ['https://vimeo.com/76979871#&t=1m2s', 'https://player.vimeo.com/video/76979871#t=1m2s'],
+  [
+    'https://vimeo.com/76979871?t=30#title=0&t=1m2s',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
   ['https://player2.vimeo.com/video/76979871?t=30', 'https://player.vimeo.com/video/76979871#t=30'],
   [
     'https://player2.vimeo.com/video/76979871#t=1m2s&end=2m3s&title=0',
