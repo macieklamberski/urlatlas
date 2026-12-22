@@ -1,10 +1,17 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-// The API takes a program's numeric id, which only a legacy `?programid=` page gives.
+// The API takes a program's numeric id, which a legacy `?programid=` page and the
+// `api.sr.se/api/rss/program/` feed give.
 const icons = iconRows([
   {
     key: 'program',
+    main: '{scheme}://api.sr.se/api/v2/programs/{programId}?format=json',
+    isBuildOnly: true,
+    pointers: ['/program/programimage'],
+  },
+  {
+    key: 'legacy-program',
     main: '{scheme}://api.sr.se/api/v2/programs/{programId}?format=json',
     isBuildOnly: true,
     pointers: ['/program/programimage'],

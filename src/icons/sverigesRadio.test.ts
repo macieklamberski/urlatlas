@@ -16,4 +16,11 @@ describe('sverigesRadio', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should build the API URL of a program from a legacy page', () => {
+    const value = { programId: '406' }
+    const expected = 'https://api.sr.se/api/v2/programs/406?format=json'
+
+    expect(sverigesRadio.buildUrl('legacy-program', value)).toBe(expected)
+  })
 })
