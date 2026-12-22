@@ -21,14 +21,15 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'http://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12?uuid=12345', 'http://feeds.castos.com/abc12?uuid=12345'],
+  ['https://alice-podcast.castos.com/feed', 'https://alice-podcast.castos.com/feed'],
+  ['http://alice-podcast.castos.com/feed', 'http://alice-podcast.castos.com/feed'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12/', 'http://feeds.castos.com/abc12'],
+  ['https://alice-podcast.castos.com/feed/', 'https://alice-podcast.castos.com/feed'],
 ]
-
-const feedLeftAloneUrls = ['https://alice-podcast.castos.com/feed/']
 
 const pageCases: Array<PageCase> = [
   ['https://myshow.castos.com/', 'show', { slug: 'myshow', domain: 'castos.com', scheme: 'https' }],
@@ -171,11 +172,11 @@ describe('castos', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the podcast feed on feeds.castos.com and on the show site', () => {
+    it('should return the podcast feed of a feed id under its one spelling', () => {
       const value = 'https://my-show.castos.com/'
       const params = { feedId: 'x8k2p' }
       const expected: FeedSpellings = {
-        uri: ['https://feeds.castos.com/x8k2p', 'https://my-show.castos.com/feed'],
+        uri: 'https://feeds.castos.com/x8k2p',
         hint: { key: 'castos:podcast' },
       }
       const pageFeeds = castos.feeds.forSite(value)
@@ -185,24 +186,8 @@ describe('castos', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(castos, [value, expected], false)
-    })
-
-    it('should return undefined for a show site feed, which names no feed id', () => {
-      const value = 'https://alice-podcast.castos.com/feed'
-
-      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
-    })
-
-    it('should return undefined for a show site feed over http', () => {
-      const value = 'http://alice-podcast.castos.com/feed'
-
-      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
     })
 
     it('should return undefined for a show page', () => {

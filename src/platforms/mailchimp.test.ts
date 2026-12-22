@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { mailchimp } from './mailchimp.js'
 
 const feedClaimValues: Array<string> = [
@@ -11,6 +11,21 @@ const feedClaimValues: Array<string> = [
   'http://us17.campaign-archive.com/feed?u=abcdef0123456789abcdef012&id=abcdef0123',
   'https://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
   'https://us17.campaign-archive2.com/feed?u=0123456789abcdef012345678&id=0123456789',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
+  [
+    'https://us17.campaign-archive2.com/feed?u=0123456789abcdef012345678&id=0123456789',
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
+  [
+    'http://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
+    'http://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -208,6 +223,10 @@ describe('mailchimp', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(mailchimp, [value, expected], false)
+    })
+
     it('should keep an archive feed with the list id first', () => {
       const value =
         'https://us4.campaign-archive.com/feed?u=fedcba9876543210fedcba987&id=fedcba9876'

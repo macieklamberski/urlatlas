@@ -9,6 +9,7 @@ import {
 import type { FeedFormat, FeedUrlRow, FeedUrlTable } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
@@ -61,6 +62,17 @@ const getFeedRows = /* #__NO_SIDE_EFFECTS__ */ (
     })
 }
 
+// A later page of a listing serves the feed of the listing: /category/news/page/2/feed/ answers 301
+// to /category/news/feed/. Its query form serves the later page itself, so it stays apart.
+const withPagedAliases = (page: string, rows: Array<FeedUrlRow>): Array<FeedUrlRow> => {
+  return rows.map((row) => {
+    const urls = [row.main, ...(row.aliases ?? [])].filter((url) => !url.includes('?'))
+    const pagedUrls = urls.map((url) => `${page}/page/{page}${url.slice(page.length)}`)
+
+    return { ...row, aliases: [...(row.aliases ?? []), ...pagedUrls] }
+  })
+}
+
 // The /feed/rss/ row comes first, so a host its check refuses builds and reads the plain row.
 const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
@@ -73,6 +85,14 @@ const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
     }),
     ...getFeedRows(key, `${tenant}${page}`, formats),
   ]
+}
+
+const getListingRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  page: string,
+  formats: Array<FeedFormat>,
+): Array<FeedUrlRow> => {
+  return withPagedAliases(`${tenant}${page}`, getTenantRows(key, page, formats))
 }
 
 // A site on its own domain, where nothing in the URL names WordPress. On 46zoo.xii.jp on
@@ -102,6 +122,7 @@ const feedChecks = {
   author: archiveSlugRegex,
   date: dateArchiveRegex,
   post: isPostPath,
+  page: digitsRegex,
 }
 
 const feedRssChecks = { host: isFeedRssHost }
@@ -132,13 +153,13 @@ const feeds = feedRows([
     format: 'atom',
     aliases: [`${tenant}/?feed=comments-atom`],
   },
-  ...getTenantRows('posts', '', postsFormats),
+  ...getListingRows('posts', '', postsFormats),
   // A slug can carry a parent category or a page number behind it.
-  ...getTenantRows('category', '/category{/category*}', postsFormats),
-  ...getTenantRows('tag', '/tag{/tag*}', postsFormats),
-  ...getTenantRows('author', '/author{/author*}', postsFormats),
+  ...getListingRows('category', '/category{/category*}', postsFormats),
+  ...getListingRows('tag', '/tag{/tag*}', postsFormats),
+  ...getListingRows('author', '/author{/author*}', postsFormats),
   // The two open paths share a shape, so a path that is no date is read as a post's.
-  ...getTenantRows('date-archive', '{/date*}', postsFormats).map((row) => {
+  ...getListingRows('date-archive', '{/date*}', postsFormats).map((row) => {
     return { ...row, checks: { ...row.checks, ...dateArchiveChecks } }
   }),
   ...getTenantRows('post-comments', '{/post*}', commentsFormats),
@@ -171,6 +192,8 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
   return defineFeedUrls('wordpress', feeds, {
     hosts: tenantHosts,
     checks: feedChecks,
+    // A post on the shape of a paged date archive, as /my-post/page/2/feed/, reads as a post.
+    isFallThrough: true,
     lenient: { textCase: true, trailingSlash: true },
   })
 }

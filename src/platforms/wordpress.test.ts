@@ -15,6 +15,11 @@ const feedSiteValues: Array<string> = [
 ]
 
 const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.wordpress.com/page/2/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  [
+    'https://example.wordpress.com/my-post/page/2/feed/',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
   ['https://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['http://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/?feed=rss', { key: 'wordpress:posts', format: 'rss' }],
@@ -229,6 +234,31 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://example.wordpress.com/page/2/feed/', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/page/2/feed/rss2/', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/page/2/feed/rss/', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/page/2/feed/atom/', 'https://example.wordpress.com/feed/atom/'],
+  ['https://example.wordpress.com/page/2/feed/rdf/', 'https://example.wordpress.com/feed/rdf/'],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/page/2/feed/',
+    'https://example.wordpress.com/category/news/local/feed/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/page/2/feed/',
+    'https://example.wordpress.com/tag/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/page/2/feed/atom/',
+    'https://example.wordpress.com/author/alice/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/page/2/feed/',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
   ['https://example.wordpress.com/?feed=rss', 'https://example.wordpress.com/feed/'],
   ['https://example.wordpress.com/feed/rss2/', 'https://example.wordpress.com/feed/'],
   ['https://example.wordpress.com/?feed=rss2', 'https://example.wordpress.com/feed/'],
@@ -928,8 +958,8 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed path under a page number of the home', () => {
-      const value = 'https://example.wordpress.com/page/2/feed/'
+    it('should return undefined for a feed query under a page number of the home', () => {
+      const value = 'https://example.wordpress.com/page/2/?feed=rss'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -1408,6 +1438,12 @@ describe('wordpress', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should return undefined for a feed query under a page number, which serves that page', () => {
+      const value = 'https://example.wordpress.com/category/news/page/2/?feed=rss'
+
+      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
       expectMainFeedUrl(wordpress, [value, expected], false)
     })
