@@ -1,4 +1,4 @@
-import { filterQuery, isString, omit, parseUrl, t } from 'trousse'
+import { filterQuery, isString, omit, parseUrl, pick, t } from 'trousse'
 import type {
   UrlBuildOptions,
   UrlMainOptions,
@@ -45,6 +45,22 @@ const getHostAliases = (
   return [`{scheme}://{host}${template.slice(origin[0].length)}`]
 }
 
+const placeholderRegex = /\{[/?&+]?([^{}*]+)\*?\}/g
+
+// The checks of a row for the names its page or profile templates write. A check on a name no
+// template writes is an error in urlmason, and a player often reads more values than its page.
+const getLinkChecks = (checks: UrlRow['checks'], templates: Array<string>): UrlRow['checks'] => {
+  if (!checks) {
+    return
+  }
+
+  const names = templates.flatMap((template) => {
+    return [...template.matchAll(placeholderRegex)].flatMap((match) => match[1].split(','))
+  })
+
+  return pick(checks, names)
+}
+
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
 // its row only when no player template reads the URL, so a page never outranks a row's own
@@ -62,7 +78,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   }
 
   const toLinkRows = (
-    key: Row['key'],
+    { key, checks }: Row,
     link: EmbedLinkRow | undefined,
   ): Array<UrlRow<Row['key']>> => {
     if (!link) {
@@ -71,11 +87,13 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
 
     const aliases = [...(link.aliases ?? []), ...getHostAliases(link.main, isTableHost)]
 
-    return [{ key, main: link.main, aliases }]
+    return [
+      { key, main: link.main, aliases, checks: getLinkChecks(checks, [link.main, ...aliases]) },
+    ]
   }
 
-  const pageRows = rows.flatMap((row) => toLinkRows(row.key, row.page))
-  const profileRows = rows.flatMap((row) => toLinkRows(row.key, row.profile))
+  const pageRows = rows.flatMap((row) => toLinkRows(row, row.page))
+  const profileRows = rows.flatMap((row) => toLinkRows(row, row.profile))
 
   const table = defineTable<Row>(rows, options)
   const pages = defineTable(pageRows, options)
