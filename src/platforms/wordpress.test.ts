@@ -1404,6 +1404,22 @@ describe('wordpress', () => {
       expect(spellings).toEqual(expected)
     })
 
+    it('should list no spelling behind the page number of a date archive page', () => {
+      const value = 'https://example.wordpress.com/2024/05/page/2/'
+      const values = wordpress.pages.readUrl(value)?.values
+      const expected: FeedSpellings = {
+        uri: [
+          'https://example.wordpress.com/2024/05/feed/atom/',
+          'https://example.wordpress.com/2024/05/?feed=atom',
+        ],
+        hint: { key: 'wordpress:date-archive', format: 'atom' },
+      }
+
+      expect(wordpress.feeds.getFeedSpellings('date-archive', { values, format: 'atom' })).toEqual(
+        expected,
+      )
+    })
+
     it('should list every spelling of an archive feed on a tenant', () => {
       const values = {
         host: 'example.wordpress.com',

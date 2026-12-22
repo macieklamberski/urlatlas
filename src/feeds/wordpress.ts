@@ -97,7 +97,8 @@ const getArchiveRows = /* #__NO_SIDE_EFFECTS__ */ (
   const rows = getTenantRows(key, page, postsFormats).map((row) => {
     const spellings = [row.main, ...(row.aliases ?? [])]
     const paths = spellings.filter((spelling) => !spelling.includes('?'))
-    const pagePaths = paths.map((path) => path.replace(archive, `${archive}/page/{page}`))
+    // A page read gives no `feedPage`, so the spellings of a page's feed leave these paths out.
+    const pagePaths = paths.map((path) => path.replace(archive, `${archive}/page/{feedPage}`))
 
     return { ...row, aliases: [...(row.aliases ?? []), ...pagePaths] }
   })
@@ -132,7 +133,7 @@ const feedChecks = {
   author: archiveSlugRegex,
   date: dateArchiveRegex,
   post: isPostPath,
-  page: digitsRegex,
+  feedPage: digitsRegex,
   paged: digitsRegex,
 }
 
