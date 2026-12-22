@@ -133,6 +133,13 @@ describe('definePageUrls', () => {
       'https://example.com/issues.atom?state=opened&feed_token&equals;abc123',
       'https://example.com/issues.atom?state=opened&feed_token%26equals%3Babc123',
       'https://example.com/issues.atom?state=opened&feed&lowbar;token=abc123',
+      'https://example.com/issues.atom?state=opened&feed&lowbar%3Btoken=abc123',
+      'https://example.com/issues.atom?state=opened&feed_token&equals%3Babc123',
+      'https://example.com/issues.atom?state=opened&feed_token&#61abc123',
+      'https://example.com/issues.atom?state=opened&#38feed_token=abc123',
+      'https://example.com/issues.atom?state=opened&ampfeed_token=abc123',
+      'https://example.com/issues.atom?state=opened&return_to=%2Fissues%3Ffeed_token%26%2361abc123',
+      'https://example.com/issues.atom?state=opened#feed_token&#61abc123',
       'https://example.com/issues.atom?state=opened&return_to=%2Fissues%3Ffeed_token%3Dabc123',
       'https://example.com/issues.atom?state=opened&return_to=%252Fissues%253Ffeed_token%253Dabc123',
       'https://example.com/issues.atom?state=opened&note=%ZZ;feed_token=abc123',
@@ -166,7 +173,10 @@ describe('definePageUrls', () => {
       'https://example.com/files/issues.atom%253Ffeed_token%253Dabc123',
       'https://example.com/files/issues.atom&feed_token=abc123',
       'https://example.com/files/issues.atom&amp;feed_token=abc123',
-      'https://example.com/files/issues.atom;state=opened;feed_token=abc/123',
+      'https://example.com/files/issues.atom&amp;amp;feed_token=abc123',
+      'https://example.com/files/issues.atom;feed_token=abc/123',
+      'https://example.com/files/issues.atom%3Fstate=opened&feed_token=abc123',
+      'https://example.com/files/issues.atom&feed_token&equals;abc123',
     ]
 
     it.each(pathTokenUrls)('should cut the path of %s before its token', (value) => {
@@ -175,9 +185,24 @@ describe('definePageUrls', () => {
       expect(tokenPages.getMainUrl(value)).toBe(expected)
     })
 
-    it('should cut a path segment that opens with the token', () => {
-      const value = 'https://example.com/files/feed_token=abc123'
-      const expected = 'https://example.com/files/'
+    it('should read the row of the path before the token', () => {
+      const value = 'https://example.com/issues.atom%3Ffeed_token%3Dabc123'
+      const expected = 'https://example.com/issues'
+
+      expect(tokenPages.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read no token into a value of the page', () => {
+      const value = 'https://example.com/files/issues.atom%3Ffeed_token%3Dabc123'
+      const expected = { path: ['issues.atom'] }
+      const page = tokenPages.readUrl(value)
+
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should cut a path of many separators', () => {
+      const value = `https://example.com/files/issues.atom%3F${'&key['.repeat(100_000)}&key=abc123`
+      const expected = 'https://example.com/files/issues.atom'
 
       expect(tokenPages.getMainUrl(value)).toBe(expected)
     })
@@ -188,6 +213,13 @@ describe('definePageUrls', () => {
       ['https://example.com/issues?q=%23key', 'https://example.com/issues?q=%23key'],
       ['https://example.com/issues?q=why%3F+key', 'https://example.com/issues?q=why%3F+key'],
       ['https://example.com/files/key', 'https://example.com/files/key'],
+      ['https://example.com/files/key=1/a.csv', 'https://example.com/files/key=1/a.csv'],
+      ['https://example.com/files/Q&A.atom&key=abc123', 'https://example.com/files/Q&A.atom'],
+      ['https://example.com/files/r%26b%3Fkey%3Dabc123', 'https://example.com/files/r&b'],
+      [
+        'https://example.com/issues?path=/key=1/a.csv',
+        'https://example.com/issues?path=/key=1/a.csv',
+      ],
       ['https://example.com/issues.atom?monkey=1', 'https://example.com/issues?monkey=1'],
       ['https://example.com/issues.atom?q=key%3Dvalue', 'https://example.com/issues?q=key%3Dvalue'],
       ['https://example.com/issues.atom?sort=key', 'https://example.com/issues?sort=key'],

@@ -49,4 +49,10 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const jira = definePageUrls(pages, { hosts, lenient: { textCase: true } })
+export const jira = definePageUrls(pages, {
+  hosts,
+  // Jira takes a login in the query of any URL.
+  // See: https://confluence.atlassian.com/jira062/receiving-search-results-as-an-rss-feed-588581779.html.
+  tokenParams: ['os_username', 'os_password'],
+  lenient: { textCase: true },
+})

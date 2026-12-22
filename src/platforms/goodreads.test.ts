@@ -267,6 +267,13 @@ describe('goodreads', () => {
   })
 
   describe('pages', () => {
+    it('should drop a private key from the main URL of a page', () => {
+      const value = 'https://www.goodreads.com/user/show/123?key=abc123'
+      const expected = 'https://www.goodreads.com/user/show/123'
+
+      expect(goodreads.pages.getMainUrl(value)).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(goodreads.pages, [value, key, params], false)
     })
