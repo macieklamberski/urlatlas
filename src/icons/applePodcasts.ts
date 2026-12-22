@@ -15,14 +15,10 @@ const icons = iconRows([
 ])
 
 // A page's locale names the storefront when it is a country. The lookup answers 400 for a language
-// such as `en` and for `uk`, since Apple names the United Kingdom's storefront `gb`.
+// such as `en` and for `uk`, and Apple's own `/uk/` page redirects to the US storefront.
 const getStorefrontValues = (values: UrlValues): UrlValues => {
-  if (!isString(values.locale) || !isRegion(values.locale)) {
+  if (!isString(values.locale) || !isRegion(values.locale) || isAnyOf(values.locale, 'uk')) {
     return values
-  }
-
-  if (isAnyOf(values.locale, 'uk')) {
-    return { ...values, country: 'gb' }
   }
 
   return { ...values, country: values.locale }

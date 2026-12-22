@@ -37,12 +37,12 @@ describe('applePodcasts', () => {
     expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
   })
 
-  it('should build the lookup URL in the gb storefront of a uk page', () => {
+  it('should build the lookup URL with no storefront for a uk page', () => {
     const value = {
       id: '354668519',
       locale: 'uk',
     }
-    const expected = 'https://itunes.apple.com/lookup?id=354668519&country=gb'
+    const expected = 'https://itunes.apple.com/lookup?id=354668519'
 
     expect(applePodcasts.buildUrl('podcast', value)).toBe(expected)
   })
