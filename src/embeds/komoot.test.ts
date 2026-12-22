@@ -171,6 +171,12 @@ describe('komoot', () => {
     expect(komoot.getPageUrl(value)).toBeUndefined()
   })
 
+  it('should read no page from the player of a collection with no slug', () => {
+    const value = 'https://www.komoot.com/collection/3965053/EMBED'
+
+    expect(komoot.readPageUrl(value)).toBeUndefined()
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(komoot, [value, key, params], true)

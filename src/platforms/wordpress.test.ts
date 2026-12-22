@@ -1290,6 +1290,14 @@ describe('wordpress', () => {
 
       expect(feedUrl).toBe(expected)
     })
+
+    it('should build the feed of a later archive page from the values its URL gives', () => {
+      const value = 'https://example.wordpress.com/category/news/page/2/?feed=rss2'
+      const expected = 'https://example.wordpress.com/category/news/feed/?paged=2'
+      const values = wordpress.feeds.readUrl(value)?.values
+
+      expect(wordpress.feeds.getFeedUrl('category', { values, format: 'rss' })).toBe(expected)
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -1395,6 +1403,27 @@ describe('wordpress', () => {
 
       expect(spellings).toEqual(expected)
     })
+
+    it('should list every spelling of an archive feed on a tenant', () => {
+      const values = {
+        host: 'example.wordpress.com',
+        category: ['news'],
+      }
+      const expected: FeedSpellings = {
+        uri: [
+          'https://example.wordpress.com/category/news/feed/',
+          'https://example.wordpress.com/category/news/?feed=rss',
+          'https://example.wordpress.com/category/news/feed/rss2/',
+          'https://example.wordpress.com/category/news/?feed=rss2',
+          'https://example.wordpress.com/category/news/feed/rss/',
+        ],
+        hint: { key: 'wordpress:category', format: 'rss' },
+      }
+
+      expect(wordpress.feeds.getFeedSpellings('category', { values, format: 'rss' })).toEqual(
+        expected,
+      )
+    })
   })
 
   describe('forSite', () => {
@@ -1481,6 +1510,13 @@ describe('wordpress', () => {
         expectMainFeedUrl(wordpress, [value, expected], false)
       },
     )
+
+    it('should rewrite an archive feed on a site of its own domain', () => {
+      const value = 'https://example.com/category/news/feed/rss2/'
+      const expected = 'https://example.com/category/news/feed/'
+
+      expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
 
     it.each(unpagedArchiveUrls)('should keep %s, no later page of an archive', (value) => {
       expectMainFeedUrl(wordpress, [value, value], false)

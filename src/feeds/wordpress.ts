@@ -1,4 +1,4 @@
-import type { UrlHosts, UrlRow, UrlRowCheck } from 'urlmason'
+import type { UrlHosts, UrlRowCheck } from 'urlmason'
 import {
   dateArchiveChecks,
   hosts,
@@ -62,49 +62,6 @@ const getFeedRows = /* #__NO_SIDE_EFFECTS__ */ (
     })
 }
 
-// The feed of a later page of an archive. WordPress answers /page/2/feed/ with a redirect to the
-// archive's own feed, or with 404, so it reads as that feed. /page/2/?feed=rss2 serves the posts of
-// the second page at /feed/?paged=2, another feed under the same key.
-const getPagedRows = /* #__NO_SIDE_EFFECTS__ */ (
-  key: string,
-  page: string,
-  checks: UrlRow['checks'] = {},
-): Array<FeedUrlRow> => {
-  const archive = `${tenant}${page}`
-  const paged = `${archive}/page/{paged}`
-  const feedRssRow: FeedUrlRow = {
-    key,
-    main: `${archive}/feed/`,
-    format: 'rss',
-    aliases: [`${paged}/feed/`, `${paged}/feed/rss2/`, `${paged}/feed/rss/`],
-    checks: { ...checks, ...feedRssChecks },
-  }
-  const rows = feedSpellings.flatMap(([format, spellings]) => {
-    const [main] = spellings
-    const paths = spellings.filter((spelling) => !spelling.includes('?'))
-    const queries = spellings.filter((spelling) => spelling.includes('?'))
-
-    return [
-      {
-        key,
-        main: `${archive}${main}`,
-        format,
-        aliases: paths.map((path) => `${paged}${path}`),
-        checks,
-      },
-      {
-        key,
-        main: `${archive}${main}?paged={paged}`,
-        format,
-        aliases: queries.map((query) => `${paged}${query}`),
-        checks,
-      },
-    ]
-  })
-
-  return [feedRssRow, ...rows]
-}
-
 // The /feed/rss/ row comes first, so a host its check refuses builds and reads the plain row.
 const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   key: string,
@@ -117,6 +74,35 @@ const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
     }),
     ...getFeedRows(key, `${tenant}${page}`, formats),
   ]
+}
+
+// The feeds of an archive and of its later pages. WordPress answers /page/2/feed/ with a redirect to
+// the archive's own feed, or with 404, so it is an alias of that feed. /page/2/?feed=rss2 serves
+// the posts of the second page at /feed/?paged=2, another feed under the same key.
+const getArchiveRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  page: string,
+): Array<FeedUrlRow> => {
+  const archive = `${tenant}${page}`
+  const pagedRows = feedSpellings.map(([format, [main, ...aliases]]): FeedUrlRow => {
+    const queries = aliases.filter((alias) => alias.includes('?'))
+
+    return {
+      key,
+      main: `${archive}${main}?paged={paged}`,
+      format,
+      aliases: queries.map((query) => `${archive}/page/{paged}${query}`),
+    }
+  })
+  const rows = getTenantRows(key, page, postsFormats).map((row) => {
+    const spellings = [row.main, ...(row.aliases ?? [])]
+    const paths = spellings.filter((spelling) => !spelling.includes('?'))
+    const pagePaths = paths.map((path) => path.replace(archive, `${archive}/page/{page}`))
+
+    return { ...row, aliases: [...(row.aliases ?? []), ...pagePaths] }
+  })
+
+  return [...pagedRows, ...rows]
 }
 
 // A site on its own domain, where nothing in the URL names WordPress. On 46zoo.xii.jp on
@@ -146,6 +132,7 @@ const feedChecks = {
   author: archiveSlugRegex,
   date: dateArchiveRegex,
   post: isPostPath,
+  page: digitsRegex,
   paged: digitsRegex,
 }
 
@@ -178,16 +165,12 @@ const feeds = feedRows([
     aliases: [`${tenant}/?feed=comments-atom`],
   },
   ...getTenantRows('posts', '', postsFormats),
-  ...getPagedRows('category', '/category{/category*}'),
-  ...getPagedRows('tag', '/tag{/tag*}'),
-  ...getPagedRows('author', '/author{/author*}'),
-  ...getPagedRows('date-archive', '{/date*}', dateArchiveChecks),
-  // A slug can carry a parent category or a page number behind it.
-  ...getTenantRows('category', '/category{/category*}', postsFormats),
-  ...getTenantRows('tag', '/tag{/tag*}', postsFormats),
-  ...getTenantRows('author', '/author{/author*}', postsFormats),
+  // A slug can carry a parent category behind it.
+  ...getArchiveRows('category', '/category{/category*}'),
+  ...getArchiveRows('tag', '/tag{/tag*}'),
+  ...getArchiveRows('author', '/author{/author*}'),
   // The two open paths share a shape, so a path that is no date is read as a post's.
-  ...getTenantRows('date-archive', '{/date*}', postsFormats).map((row) => {
+  ...getArchiveRows('date-archive', '{/date*}').map((row) => {
     return { ...row, checks: { ...row.checks, ...dateArchiveChecks } }
   }),
   ...getTenantRows('post-comments', '{/post*}', commentsFormats),
