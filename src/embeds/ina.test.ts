@@ -150,6 +150,8 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://www.ina.fr/video/2478477001020', 'https://player.ina.fr/embed/2478477001020'],
   ['https://www.ina.fr/video/i04224962', 'https://player.ina.fr/embed/I04224962'],
+  ['https://player.ina.fr/embed/i04224962#t=30', 'https://player.ina.fr/embed/I04224962#t=30'],
+  ['https://player.ina.fr/embed/s887587_001', 'https://player.ina.fr/embed/S887587_001'],
   [
     'https://www.ina.fr/ina-eclaire-actu/video/cpc82053053/rendons-hommage-a-victor-hugo-sans-bouger-les-oreilles',
     'https://player.ina.fr/embed/CPC82053053',
@@ -199,6 +201,31 @@ describe('ina', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ina, [value, expected], false)
+  })
+
+  it('should give the raw id of the current page in uppercase', () => {
+    const value = 'https://www.ina.fr/ina-eclaire-actu/video/i04224962'
+    const expected = { id: 'I04224962' }
+    const rawValues = ina.readUrl(value)?.rawValues
+
+    expect(rawValues).toEqual(expected)
+  })
+
+  it('should build the player of a lowercase id with an uppercase one', () => {
+    const value = { id: 'i04224962' }
+    const expected = 'https://player.ina.fr/embed/I04224962'
+
+    expect(ina.buildUrl('video', value)).toBe(expected)
+  })
+
+  it('should build every spelling of a lowercase id with an uppercase one', () => {
+    const value = {
+      id: 'i04224962',
+      scheme: 'https',
+    }
+    const expected = ['https://player.ina.fr/embed/I04224962', 'https://www.ina.fr/video/I04224962']
+
+    expect(ina.buildUrls('video', value)).toEqual(expected)
   })
 
   it('should read the current page with an uppercase id', () => {

@@ -1,7 +1,8 @@
 import { isString } from 'trousse'
-import type { UrlValues } from 'urlmason'
+import type { UrlRawValues, UrlValues } from 'urlmason'
 import { defineEmbedUrls, withEmbedMethods } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
+import { wordRegex } from '../utils/urls.js'
 
 // The player plays an item named by its id alone. The old player route answers 301 onto it with
 // a player id and key, under which it plays nothing. The retired Flash ticket and script loader
@@ -40,38 +41,50 @@ const embedOptions = {
 
 const embedTable = defineEmbedUrls(embeds, embedOptions)
 
-// An INA id is letters and digits, as `I04224962` or `CPC82053053`.
-const itemIdRegex = /^[a-z]+\d+$/i
+const mainUrlIdRegex = /(?<=\/embed\/)\w+(?=[?#]|$)/i
 
 // The current page writes the id in lowercase, as `i04224962`, and the player finds the video only
 // under the uppercase `I04224962`.
-const withUppercaseId = <Match extends { values: UrlValues; isExactMatch: boolean }>(
-  match: Match | undefined,
-): Match | undefined => {
-  const id = match?.values.id
-
-  if (!match || !isString(id) || !itemIdRegex.test(id) || id === id.toUpperCase()) {
-    return match
+const withUppercaseId = <Values extends UrlValues>(values: Values): Values => {
+  if (!isString(values.id) || !wordRegex.test(values.id)) {
+    return values
   }
 
-  return { ...match, values: { ...match.values, id: id.toUpperCase() }, isExactMatch: false }
+  return { ...values, id: values.id.toUpperCase() }
+}
+
+const withUppercaseMatch = <
+  Match extends { values: UrlValues; rawValues?: UrlRawValues; isExactMatch: boolean },
+>(
+  match: Match | undefined,
+): Match | undefined => {
+  if (!match) {
+    return
+  }
+
+  const values = withUppercaseId(match.values)
+
+  return {
+    ...match,
+    values,
+    rawValues: match.rawValues && withUppercaseId(match.rawValues),
+    isExactMatch: match.isExactMatch && values.id === match.values.id,
+  }
 }
 
 const getMainEmbedUrl: typeof embedTable.getMainUrl = (url, options) => {
-  const mainUrl = embedTable.getMainUrl(url, options)
-  const match = mainUrl ? embedTable.readUrl(mainUrl, options) : undefined
-  const id = withUppercaseId(match)?.values.id
-
-  if (!id || id === match?.values.id) {
-    return mainUrl
-  }
-
-  return embedTable.buildUrl('video', { id }, { encoding: options?.encoding })
+  return embedTable.getMainUrl(url, options)?.replace(mainUrlIdRegex, (id) => id.toUpperCase())
 }
 
 export const ina = withEmbedMethods(embedTable, {
-  readUrl: (url, options) => withUppercaseId(embedTable.readUrl(url, options)),
-  readPageUrl: (url, options) => withUppercaseId(embedTable.readPageUrl(url, options)),
+  readUrl: (url, options) => withUppercaseMatch(embedTable.readUrl(url, options)),
+  readPageUrl: (url, options) => withUppercaseMatch(embedTable.readPageUrl(url, options)),
+  buildUrl: (key, values, options) => {
+    return embedTable.buildUrl(key, values && withUppercaseId(values), options)
+  },
+  buildUrls: (key, values, options) => {
+    return embedTable.buildUrls(key, values && withUppercaseId(values), options)
+  },
   getMainUrl: getMainEmbedUrl,
   getPageUrl: (url, options) => embedTable.getPageUrl(getMainEmbedUrl(url) ?? url, options),
 })
