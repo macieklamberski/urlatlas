@@ -31,4 +31,11 @@ describe('audioboom', () => {
 
     expect(entry?.pointers).toEqual(expected)
   })
+
+  it('should build the image of the owner of a podcast feed', () => {
+    const value = { channelId: '5071123' }
+    const expected = 'https://api.audioboom.com/channels/5071123'
+
+    expect(audioboom.buildUrl('podcast', value)).toBe(expected)
+  })
 })

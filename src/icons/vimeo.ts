@@ -23,6 +23,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/portrait_huge'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'videos',
+    main: '{scheme}://vimeo.com/api/v2/{username}/info.json',
+    isBuildOnly: true,
+    pointers: ['/portrait_huge'],
+  },
 ])
 
 export const vimeo = defineIconUrls(icons)

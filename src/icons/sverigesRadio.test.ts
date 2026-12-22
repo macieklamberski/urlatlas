@@ -23,4 +23,11 @@ describe('sverigesRadio', () => {
 
     expect(sverigesRadio.buildUrl('legacy-program', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a program-format feed', () => {
+    const value = { programId: '406' }
+    const expected = 'https://api.sr.se/api/v2/programs/406?format=json'
+
+    expect(sverigesRadio.buildUrl('program-format', value)).toBe(expected)
+  })
 })

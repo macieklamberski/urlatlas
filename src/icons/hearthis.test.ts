@@ -24,4 +24,18 @@ describe('hearthis', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the image of the owner of a tracks feed', () => {
+    const value = { username: 'djsupermarkt' }
+    const expected = 'https://api-v2.hearthis.at/djsupermarkt/'
+
+    expect(hearthis.buildUrl('tracks', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a track-list feed', () => {
+    const value = { username: 'djsupermarkt' }
+    const expected = 'https://api-v2.hearthis.at/djsupermarkt/'
+
+    expect(hearthis.buildUrl('track-list', value)).toBe(expected)
+  })
 })

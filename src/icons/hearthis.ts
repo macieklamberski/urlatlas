@@ -14,6 +14,19 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/avatar_url'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'tracks',
+    main: '{scheme}://api-v2.hearthis.at/{username}/',
+    isBuildOnly: true,
+    pointers: ['/avatar_url'],
+  },
+  {
+    key: 'track-list',
+    main: '{scheme}://api-v2.hearthis.at/{username}/',
+    isBuildOnly: true,
+    pointers: ['/avatar_url'],
+  },
 ])
 
 export const hearthis = defineIconUrls(icons)

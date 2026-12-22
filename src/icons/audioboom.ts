@@ -14,6 +14,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/body/channel/urls/logo_image/original'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'podcast',
+    main: '{scheme}://api.audioboom.com/channels/{channelId}',
+    isBuildOnly: true,
+    pointers: ['/body/channel/urls/logo_image/original'],
+  },
 ])
 
 export const audioboom = defineIconUrls(icons)

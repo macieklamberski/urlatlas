@@ -45,4 +45,11 @@ describe('vimeo', () => {
 
     expect(vimeo.buildUrl('likes', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a videos feed', () => {
+    const value = { username: 'staff' }
+    const expected = 'https://vimeo.com/api/v2/staff/info.json'
+
+    expect(vimeo.buildUrl('videos', value)).toBe(expected)
+  })
 })

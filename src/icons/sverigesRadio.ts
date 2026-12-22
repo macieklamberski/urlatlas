@@ -16,6 +16,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/program/programimage'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'program-format',
+    main: '{scheme}://api.sr.se/api/v2/programs/{programId}?format=json',
+    isBuildOnly: true,
+    pointers: ['/program/programimage'],
+  },
 ])
 
 export const sverigesRadio = defineIconUrls(icons)
