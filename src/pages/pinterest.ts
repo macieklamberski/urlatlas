@@ -4,9 +4,10 @@ import { urlRows } from '../utils/rows.js'
 import { dotlessRegex, getRegionHostCheck } from '../utils/urls.js'
 
 // The country domains Pinterest redirects with the path kept, to the country's label on
-// pinterest.com or to www. An ending it does not run, as pinterest.ai, is another site.
+// pinterest.com or to www. The list is closed, as another ending can be another site, as
+// pinterest.ai is.
 const countryDomainRegex =
-  /^(?:www\.)?pinterest\.(?:at|be|ca|ch|cl|co|co\.in|co\.kr|co\.nz|co\.uk|com\.au|com\.mx|com\.pe|com\.uy|com\.vn|de|dk|es|fr|hu|id|ie|in|info|it|jp|nl|nz|ph|pt|ru|se)$/
+  /^(?:www\.)?pinterest\.(?:at|be|ca|ch|cl|co|co\.at|co\.in|co\.kr|co\.nz|co\.uk|com\.au|com\.bo|com\.ec|com\.mx|com\.pe|com\.py|com\.uy|com\.vn|de|dk|ec|es|fr|hu|id|ie|in|info|it|jp|kr|mx|nl|nz|pe|ph|pt|ru|se|th|tw|uk|vn)$/
 
 export const hosts = {
   exact: ['pinterest.com', 'www.pinterest.com', countryDomainRegex],
