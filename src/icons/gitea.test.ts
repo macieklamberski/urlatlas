@@ -68,4 +68,85 @@ describe('gitea', () => {
 
     expect(site?.buildUrl('file-history', value)).toBe(expected)
   })
+
+  it('should build the repository API URL of a repository activity feed', () => {
+    const value = {
+      owner: 'forgejo',
+      repo: 'forgejo',
+    }
+    const expected = 'https://codeberg.org/api/v1/repos/forgejo/forgejo'
+    const site = gitea.forSite('https://codeberg.org/forgejo/forgejo')
+
+    expect(site?.buildUrl('activity', value)).toBe(expected)
+  })
+
+  it('should point at the repository image, then the owner image, of a repository feed', () => {
+    const value = {
+      owner: 'forgejo',
+      repo: 'forgejo',
+    }
+    const expected = ['/avatar_url', '/owner/avatar_url']
+    const site = gitea.forSite('https://codeberg.org/forgejo/forgejo')
+    const entry = site?.getIconEntry('activity', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
+
+  it('should build the repository API URL of a releases feed', () => {
+    const value = {
+      owner: 'forgejo',
+      repo: 'forgejo',
+    }
+    const expected = 'https://codeberg.org/api/v1/repos/forgejo/forgejo'
+    const site = gitea.forSite('https://codeberg.org/forgejo/forgejo')
+
+    expect(site?.buildUrl('releases', value)).toBe(expected)
+  })
+
+  it('should build the repository API URL of a tags feed', () => {
+    const value = {
+      owner: 'forgejo',
+      repo: 'forgejo',
+    }
+    const expected = 'https://codeberg.org/api/v1/repos/forgejo/forgejo'
+    const site = gitea.forSite('https://codeberg.org/forgejo/forgejo')
+
+    expect(site?.buildUrl('tags', value)).toBe(expected)
+  })
+
+  it('should build the repository API URL of a branch-commits feed', () => {
+    const value = {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branch: 'forgejo',
+    }
+    const expected = 'https://codeberg.org/api/v1/repos/forgejo/forgejo'
+    const site = gitea.forSite('https://codeberg.org/forgejo/forgejo')
+
+    expect(site?.buildUrl('branch-commits', value)).toBe(expected)
+  })
+
+  it('should build the repository API URL of a file-history feed', () => {
+    const value = {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      path: ['forgejo', 'README.md'],
+    }
+    const expected = 'https://codeberg.org/api/v1/repos/forgejo/forgejo'
+    const site = gitea.forSite('https://codeberg.org/forgejo/forgejo')
+
+    expect(site?.buildUrl('file-history', value)).toBe(expected)
+  })
+
+  it('should build the repository API URL on an instance in a folder', () => {
+    const value = {
+      owner: 'alice',
+      repo: 'notes',
+      base: ['gitea'],
+    }
+    const expected = 'https://example.org/gitea/api/v1/repos/alice/notes'
+    const site = gitea.forSite('https://example.org/gitea/alice/notes')
+
+    expect(site?.buildUrl('releases', value)).toBe(expected)
+  })
 })

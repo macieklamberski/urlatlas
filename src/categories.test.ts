@@ -149,13 +149,20 @@ const markupNames: Record<string, Array<string>> = {
   producthunt: ['logoUuid'],
 }
 
+// Values a build hook writes from another value, as a micro.blog user from a blog's host.
+const hookNames: Record<string, Array<string>> = {
+  microblog: ['username'],
+}
+
 // The key of an image whose URL does not say which entity it pictures, as a Reddit image of a
 // subreddit or a user.
 const imageKey = 'image'
 
 const isRowFilled = (name: string, row: UrlRow, keyRows: Array<UrlRow>): boolean => {
   const names = getPlaceholderNames(row.main).filter((placeholder) => {
-    return !['scheme', 'host', 'base', ...(markupNames[name] ?? [])].includes(placeholder)
+    const otherNames = [...(markupNames[name] ?? []), ...(hookNames[name] ?? [])]
+
+    return !['scheme', 'host', 'base', ...otherNames].includes(placeholder)
   })
 
   return keyRows.some((keyRow) => {
