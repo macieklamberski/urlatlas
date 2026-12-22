@@ -1,4 +1,6 @@
-import { defineIconUrls } from '../utils/icons.js'
+import { isString } from 'trousse'
+import type { UrlValues } from 'urlmason'
+import { defineIconUrls, withIconBuildHooks } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
 // Each route redirects to the image on launchpadlibrarian.net, and answers 404 for an unknown
@@ -11,6 +13,54 @@ const icons = iconRows([
   { key: 'project', main: '{scheme}://api.launchpad.net/devel/{project}/logo' },
   { key: 'bugsProject', main: '{scheme}://api.launchpad.net/devel/{project}/logo' },
   { key: 'codeProject', main: '{scheme}://api.launchpad.net/devel/{project}/logo' },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'project-announcements',
+    main: '{scheme}://api.launchpad.net/devel/{project}/logo',
+    isBuildOnly: true,
+  },
+  {
+    key: 'person-bugs',
+    main: '{scheme}://api.launchpad.net/devel/~{username}/mugshot',
+    isBuildOnly: true,
+  },
+  {
+    key: 'project-bugs',
+    main: '{scheme}://api.launchpad.net/devel/{project}/logo',
+    isBuildOnly: true,
+  },
+  {
+    key: 'person-branches',
+    main: '{scheme}://api.launchpad.net/devel/~{username}/mugshot',
+    isBuildOnly: true,
+  },
+  {
+    key: 'project-branches',
+    main: '{scheme}://api.launchpad.net/devel/{project}/logo',
+    isBuildOnly: true,
+  },
+  {
+    key: 'person-revisions',
+    main: '{scheme}://api.launchpad.net/devel/~{username}/mugshot',
+    isBuildOnly: true,
+  },
+  {
+    key: 'project-revisions',
+    main: '{scheme}://api.launchpad.net/devel/{project}/logo',
+    isBuildOnly: true,
+  },
 ])
 
-export const launchpad = defineIconUrls(icons)
+// A person's name is lowercase in the API, which answers 404 to another letter case. A project
+// keeps its name as written.
+const getPersonValues = (values: UrlValues): UrlValues => {
+  if (!isString(values.username)) {
+    return values
+  }
+
+  return { ...values, username: values.username.toLowerCase() }
+}
+
+export const launchpad = withIconBuildHooks(defineIconUrls(icons), {
+  values: getPersonValues,
+})

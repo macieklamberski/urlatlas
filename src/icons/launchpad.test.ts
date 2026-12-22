@@ -29,4 +29,67 @@ describe('launchpad', () => {
 
     expect(launchpad.buildUrl('codeProject', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a project-announcements feed', () => {
+    const value = { project: 'ubuntu' }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('project-announcements', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a person-bugs feed', () => {
+    const value = { username: 'sabdfl' }
+    const expected = 'https://api.launchpad.net/devel/~sabdfl/mugshot'
+
+    expect(launchpad.buildUrl('person-bugs', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a project-bugs feed', () => {
+    const value = { project: 'ubuntu' }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('project-bugs', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a person-branches feed', () => {
+    const value = { username: 'sabdfl' }
+    const expected = 'https://api.launchpad.net/devel/~sabdfl/mugshot'
+
+    expect(launchpad.buildUrl('person-branches', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a project-branches feed', () => {
+    const value = { project: 'ubuntu' }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('project-branches', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a person-revisions feed', () => {
+    const value = { username: 'sabdfl' }
+    const expected = 'https://api.launchpad.net/devel/~sabdfl/mugshot'
+
+    expect(launchpad.buildUrl('person-revisions', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a project-revisions feed', () => {
+    const value = { project: 'ubuntu' }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('project-revisions', value)).toBe(expected)
+  })
+
+  it('should build the image of a person named in another letter case', () => {
+    const value = { username: 'Sabdfl' }
+    const expected = 'https://api.launchpad.net/devel/~sabdfl/mugshot'
+
+    expect(launchpad.buildUrl('person', value)).toBe(expected)
+  })
+
+  it('should keep the letter case of a project name', () => {
+    const value = { project: 'Ubuntu' }
+    const expected = 'https://api.launchpad.net/devel/Ubuntu/logo'
+
+    expect(launchpad.buildUrl('project', value)).toBe(expected)
+  })
 })

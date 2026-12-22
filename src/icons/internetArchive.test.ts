@@ -36,4 +36,18 @@ describe('internetArchive', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the image of the owner of a bookmarks feed', () => {
+    const value = { user: 'jason_scott' }
+    const expected = 'https://archive.org/services/img/@jason_scott'
+
+    expect(internetArchive.buildUrl('bookmarks', value)).toBe(expected)
+  })
+
+  it('should build the image of an account named in another letter case', () => {
+    const value = { user: 'Jason_Scott' }
+    const expected = 'https://archive.org/services/img/@jason_scott'
+
+    expect(internetArchive.buildUrl('account', value)).toBe(expected)
+  })
 })
