@@ -12,7 +12,13 @@ const icons = iconRows([
     isPlaceholder: true,
     checks: { size: sizeRegex },
   },
-  { key: 'profile', main: '{scheme}://{host}/photo/profile/{username}' },
+  // A feed's logo and the noscrape profile name the photo with its file ending, which the node
+  // ignores: `clacke.jpeg`, `clacke.png` and `clacke` serve the same bytes.
+  {
+    key: 'profile',
+    main: '{scheme}://{host}/photo/profile/{username}',
+    aliases: ['{scheme}://{host}/photo/profile/{username}.{extension}'],
+  },
   // The owner's feeds show the owner's image.
   { key: 'posts', main: '{scheme}://{host}/photo/profile/{username}', isBuildOnly: true },
   { key: 'comments', main: '{scheme}://{host}/photo/profile/{username}', isBuildOnly: true },

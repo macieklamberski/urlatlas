@@ -10,6 +10,26 @@ describe('friendica', () => {
     expect(site?.buildUrl('profile', value)).toBe(expected)
   })
 
+  it('should read the profile photo a feed logo names with its file ending', () => {
+    const value = 'https://libranet.de/photo/profile/clacke.jpeg?ts=1535518794'
+    const expected = {
+      username: 'clacke',
+      extension: 'jpeg',
+      scheme: 'https',
+      host: 'libranet.de',
+    }
+    const values = friendica.readUrl(value, { isAnyHost: true })?.values
+
+    expect(values).toEqual(expected)
+  })
+
+  it('should rewrite a profile photo with its file ending to the main URL', () => {
+    const value = 'https://pirati.ca/photo/profile/heluecht.png?ts=1634623361'
+    const expected = 'https://pirati.ca/photo/profile/heluecht'
+
+    expect(friendica.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
+
   it('should read the default photo on any node as a placeholder', () => {
     const value = 'https://libranet.de/images/person-300.jpg'
     const isPlaceholder = friendica.readUrl(value, { isAnyHost: true })?.row.isPlaceholder
