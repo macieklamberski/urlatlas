@@ -1,5 +1,6 @@
 import { isString } from 'trousse'
 import type { UrlValues } from 'urlmason'
+import { nameRegex } from '../pages/launchpad.js'
 import { defineIconUrls, withIconBuildHooks } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
@@ -30,7 +31,18 @@ const icons = iconRows([
     main: '{scheme}://api.launchpad.net/devel/{distribution}/logo',
     isBuildOnly: true,
   },
-  { key: 'branch', main: '{scheme}://api.launchpad.net/devel/{project}/logo', isBuildOnly: true },
+  {
+    key: 'branch',
+    main: '{scheme}://api.launchpad.net/devel/{project}/logo',
+    isBuildOnly: true,
+    checks: { project: nameRegex },
+  },
+  // A personal branch sits under `+junk` in place of a project, and shows its owner's image.
+  {
+    key: 'branch',
+    main: '{scheme}://api.launchpad.net/devel/~{owner}/mugshot',
+    isBuildOnly: true,
+  },
   // The owner's feeds show the owner's image.
   {
     key: 'project-announcements',

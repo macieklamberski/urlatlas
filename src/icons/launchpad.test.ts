@@ -157,4 +157,15 @@ describe('launchpad', () => {
 
     expect(launchpad.buildUrl('branch', value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a personal branch', () => {
+    const value = {
+      owner: 'mbp',
+      project: '+junk',
+      branch: 'bzrsite-draft',
+    }
+    const expected = 'https://api.launchpad.net/devel/~mbp/mugshot'
+
+    expect(launchpad.buildUrl('branch', value)).toBe(expected)
+  })
 })
