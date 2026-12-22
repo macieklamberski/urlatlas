@@ -22,6 +22,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/large_avatar_url'],
   },
+  // The portfolio feed carries no image of its own, and its channel links the profile.
+  {
+    key: 'portfolio',
+    main: '{scheme}://www.artstation.com/users/{username}.json',
+    isBuildOnly: true,
+    pointers: ['/large_avatar_url'],
+  },
 ])
 
 export const artstation = defineIconUrls(icons)

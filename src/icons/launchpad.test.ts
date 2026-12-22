@@ -113,4 +113,48 @@ describe('launchpad', () => {
 
     expect(launchpad.getMainUrl(value)).toBe(expected)
   })
+
+  it('should build the logo of the distribution of a source package', () => {
+    const value = {
+      distribution: 'ubuntu',
+      sourcePackage: 'bash',
+    }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('sourcePackage', value)).toBe(expected)
+  })
+
+  it('should build the logo of the distribution of a package-bugs feed', () => {
+    const value = {
+      distribution: 'ubuntu',
+      sourcePackage: 'bash',
+    }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('package-bugs', value)).toBe(expected)
+  })
+
+  it('should build the logo of the distribution of a package branch', () => {
+    const value = {
+      owner: 'ubuntu-branches',
+      distribution: 'ubuntu',
+      series: 'trusty',
+      sourcePackage: 'hello',
+      branch: 'trusty',
+    }
+    const expected = 'https://api.launchpad.net/devel/ubuntu/logo'
+
+    expect(launchpad.buildUrl('branch', value)).toBe(expected)
+  })
+
+  it('should build the logo of the project of a project branch', () => {
+    const value = {
+      owner: 'bzr-pqm',
+      project: 'bzr',
+      branch: 'bzr.dev',
+    }
+    const expected = 'https://api.launchpad.net/devel/bzr/logo'
+
+    expect(launchpad.buildUrl('branch', value)).toBe(expected)
+  })
 })

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { IconEntry } from '../types.js'
 import { artstation } from './artstation.js'
 
 const defaultAvatarUrls = [
@@ -35,5 +36,16 @@ describe('artstation', () => {
     const isPlaceholder = artstation.readUrl(value)?.row.isPlaceholder
 
     expect(isPlaceholder).toBe(true)
+  })
+
+  it('should give the avatar of the owner of a portfolio feed', () => {
+    const value = { username: 'rossdraws' }
+    const expected: IconEntry<'portfolio'> = {
+      uri: 'https://www.artstation.com/users/rossdraws.json',
+      key: 'portfolio',
+      pointers: ['/large_avatar_url'],
+    }
+
+    expect(artstation.getIconEntry('portfolio', value)).toEqual(expected)
   })
 })

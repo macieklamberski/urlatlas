@@ -13,6 +13,8 @@ const icons = iconRows([
   { key: 'collection', main: '{scheme}://archive.org/services/img/{collection}' },
   // The owner's feeds show the owner's image.
   { key: 'bookmarks', main: '{scheme}://archive.org/services/img/@{user}', isBuildOnly: true },
+  // A collection's forum is named by the collection identifier, and shows the collection's image.
+  { key: 'forum', main: '{scheme}://archive.org/services/img/{forum}', isBuildOnly: true },
 ])
 
 // An account's image answers to its lowercase name only, so a name in another letter case reads

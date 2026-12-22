@@ -13,6 +13,24 @@ const icons = iconRows([
   { key: 'project', main: '{scheme}://api.launchpad.net/devel/{project}/logo' },
   { key: 'bugsProject', main: '{scheme}://api.launchpad.net/devel/{project}/logo' },
   { key: 'codeProject', main: '{scheme}://api.launchpad.net/devel/{project}/logo' },
+  // A source package, its bugs and a branch show the logo of the distribution or project they
+  // belong to.
+  {
+    key: 'sourcePackage',
+    main: '{scheme}://api.launchpad.net/devel/{distribution}/logo',
+    isBuildOnly: true,
+  },
+  {
+    key: 'package-bugs',
+    main: '{scheme}://api.launchpad.net/devel/{distribution}/logo',
+    isBuildOnly: true,
+  },
+  {
+    key: 'branch',
+    main: '{scheme}://api.launchpad.net/devel/{distribution}/logo',
+    isBuildOnly: true,
+  },
+  { key: 'branch', main: '{scheme}://api.launchpad.net/devel/{project}/logo', isBuildOnly: true },
   // The owner's feeds show the owner's image.
   {
     key: 'project-announcements',

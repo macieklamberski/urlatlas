@@ -57,4 +57,11 @@ describe('internetArchive', () => {
 
     expect(internetArchive.getMainUrl(value)).toBe(expected)
   })
+
+  it('should build the image of the collection of a forum feed', () => {
+    const value = { forum: 'prelinger' }
+    const expected = 'https://archive.org/services/img/prelinger'
+
+    expect(internetArchive.buildUrl('forum', value)).toBe(expected)
+  })
 })
