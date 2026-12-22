@@ -19,7 +19,7 @@ const embeds = embedRows([
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i,l}',
-    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}'],
+    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}{&l}'],
     page: { main: 'https://music.apple.com/{locale}/{kind}/{itemId}{?i,l}' },
   },
   {
@@ -30,7 +30,7 @@ const embeds = embedRows([
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{kind}/{itemId}{?i,l}',
-    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}'],
+    aliases: ['https://tools.applemusic.com/embed/v1/{kind}/{itemId}{?l}'],
     page: { main: 'https://music.apple.com/{kind}/{itemId}{?i,l}' },
   },
 ])
