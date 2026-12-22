@@ -129,18 +129,28 @@ const feedTables: Record<string, RowTable | undefined> = Object.fromEntries(
   Object.entries(platforms).map(([name, platform]) => [name, platform.feeds]),
 )
 
+// An icon table one ID spans across several platforms, as a Hatena ID on Bookmark, Antenna,
+// Fotolife and Blog, keys its rows like any of their tables.
+const sharedPlatforms: Record<string, Array<string>> = {
+  hatena: ['hatenaAntenna', 'hatenaBookmark', 'hatenaFotolife', 'hatenablog'],
+}
+
 const getReferenceRows = (name: string): Array<UrlRow> => {
-  return [embedTables[name], pageTables[name], feedTables[name]].flatMap((table) => {
-    return table?.rows ?? []
+  return (sharedPlatforms[name] ?? [name]).flatMap((platform) => {
+    return [embedTables[platform], pageTables[platform], feedTables[platform]].flatMap((table) => {
+      return table?.rows ?? []
+    })
   })
 }
 
-const iconCases: Array<[name: string, table: RowTable]> = Object.entries(icons)
+// A deprecated name of a table, as `hatenaBookmark`, is checked under the table's own name.
+const iconCases: Array<[name: string, table: RowTable]> = Object.entries(icons).filter(
+  ([, table], index, entries) => entries.findIndex(([, other]) => other === table) === index,
+)
 
 // Keys of a platform with no pages table, as a Gravatar avatar, which no page row names.
 const unpagedKeys: Record<string, Array<string>> = {
   gravatar: ['user'],
-  hatena: ['user'],
   x: ['profile'],
 }
 
