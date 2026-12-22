@@ -3,17 +3,23 @@ import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const checks = { nsid: isFlickrNsid, number: digitsRegex }
+// The sizes a stock buddyicon is served in.
+const stockSizeRegex = /^[lmrs]$/
+
+const checks = { nsid: isFlickrNsid, number: digitsRegex, size: stockSizeRegex }
 
 // A member without a buddyicon is redirected to a stock `buddyicon.gif` or one of the numbered
-// `bbuddyicon` images on combo.staticflickr.com.
+// `bbuddyicon` images on combo.staticflickr.com, each of which it also serves in four sizes.
 const icons = iconRows([
   {
     key: 'profile',
     main: '{scheme}://combo.staticflickr.com/pw/images/buddyicon.gif',
     aliases: [
+      '{scheme}://combo.staticflickr.com/pw/images/buddyicon.jpg',
+      '{scheme}://combo.staticflickr.com/pw/images/bbuddyicon{number}_{size}.png',
       '{scheme}://combo.staticflickr.com/pw/images/bbuddyicon{number}.png',
-      '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}_r.png',
+      '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}_{size}.png',
+      '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}.png',
     ],
     isPlaceholder: true,
   },
