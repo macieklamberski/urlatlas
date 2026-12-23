@@ -15,8 +15,6 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/author/{author}/feed/'],
   },
   { key: 'blog', main: '{scheme}://{host}/rss/', aliases: ['{scheme}://{host}/feed/'] },
-  // No page gives the token, so this row only claims the feed.
-  { key: 'private', main: '{scheme}://{host}/{token}/rss/' },
   // A collection a site's routes define, as `/archive/`, which a page path cannot tell apart from
   // a post, so `resolve` never builds it.
   {

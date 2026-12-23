@@ -10,16 +10,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://rss.art19.com/alice-show', { key: 'art19:show' }],
   ['https://rss.art19.com/01234567-89ab-4cde-8f01-23456789abcd', { key: 'art19:show' }],
   ['https://rss.art19.com/Bob-Health-Show', { key: 'art19:show' }],
-  ['https://rss.art19.com/alternate_feeds/user/example-show/abc123', { key: 'art19:private' }],
-  ['http://rss.art19.com/alternate_feeds/user/example-show/abc123', { key: 'art19:private' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://rss.art19.com/alice-show', 'http://rss.art19.com/alice-show'],
-  [
-    'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
-    'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
-  ],
+  ['https://rss.art19.com/alice-show?access_token=abc123', 'https://rss.art19.com/alice-show'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -49,6 +44,12 @@ describe('art19', () => {
       expectFeedHint(art19, [value, expected], false)
     })
 
+    it('should return undefined for a private feed of a listener', () => {
+      const value = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
+
+      expect(art19.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the feed host root', () => {
       const value = 'https://rss.art19.com/'
 
@@ -73,18 +74,6 @@ describe('art19', () => {
       expect(art19.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a private feed without a token', () => {
-      const value = 'https://rss.art19.com/alternate_feeds/user/example-show'
-
-      expect(art19.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a path below a private feed', () => {
-      const value = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123/episodes'
-
-      expect(art19.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for another host', () => {
       const value = 'https://example.com/alice-show'
 
@@ -105,16 +94,6 @@ describe('art19', () => {
       const expected = 'https://rss.art19.com/01234567-89ab-4cde-8f01-23456789abcd'
 
       expect(art19.feeds.getFeedUrl('show', { values: value })).toBe(expected)
-    })
-
-    it('should build the private feed of a show', () => {
-      const value = {
-        slug: 'example-show',
-        token: 'abc123',
-      }
-      const expected = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
-
-      expect(art19.feeds.getFeedUrl('private', { values: value })).toBe(expected)
     })
   })
 

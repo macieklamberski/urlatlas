@@ -19,4 +19,12 @@ describe('gravatar', () => {
 
     expect(gravatar.getMainUrl(value)).toBe(expected)
   })
+
+  it('should write an avatar on a numbered host as the secure one', () => {
+    const value = 'https://0.gravatar.com/avatar/b7b59a60d69cdb2ff36f363fb953cdbc?s=96&d=mm'
+    const expected =
+      'https://secure.gravatar.com/avatar/b7b59a60d69cdb2ff36f363fb953cdbc?size=500&default=404'
+
+    expect(gravatar.getMainUrl(value)).toBe(expected)
+  })
 })

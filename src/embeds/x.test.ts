@@ -139,6 +139,21 @@ const embedCases: Array<EmbedCase> = [
     'post',
     { scheme: 'https', host: 'twitter.com', handle: 'Gulira_KG', id: '197624664485404673' },
   ],
+  [
+    'https://mobile.x.com/mattarderne/status/1593251129147920386',
+    'post',
+    { scheme: 'https', host: 'mobile.x.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
+  [
+    'https://m.twitter.com/mattarderne/status/1593251129147920386',
+    'post',
+    { scheme: 'https', host: 'm.twitter.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
+  [
+    'https://m.x.com/mattarderne/status/1593251129147920386',
+    'post',
+    { scheme: 'https', host: 'm.x.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -223,6 +238,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://twitter.com/#%21/Poconggg/status/84635961253822464',
     'https://platform.twitter.com/embed/Tweet.html?id=84635961253822464',
+  ],
+  [
+    'https://m.twitter.com/mattarderne/status/1593251129147920386',
+    'https://platform.twitter.com/embed/Tweet.html?id=1593251129147920386',
   ],
 ]
 

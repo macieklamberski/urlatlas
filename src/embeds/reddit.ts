@@ -1,17 +1,11 @@
+import { hosts as pageHosts } from '../pages/reddit.js'
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
 // The player serves on embed.reddit.com, and every other host answers 301 to the post page on
 // www.reddit.com or serves it, so a post page reads as the player of the post it names.
 const embedHosts = {
-  exact: [
-    'reddit.com',
-    'www.reddit.com',
-    'old.reddit.com',
-    'new.reddit.com',
-    'embed.reddit.com',
-    'www.redditmedia.com',
-  ],
+  exact: [...pageHosts.exact, 'embed.reddit.com', 'www.redditmedia.com'],
 }
 
 // The player takes the whole permalink, the subreddit or account in front of the post: the post id

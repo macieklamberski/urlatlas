@@ -5,24 +5,43 @@ import { imdb } from './imdb.js'
 
 const embedCases: Array<EmbedCase> = [
   ['https://www.imdb.com/video/embed/vi3012802841/', 'video', { id: 'vi3012802841' }],
-  ['https://www.imdb.com/videoembed/vi2742270233', 'video', { id: 'vi2742270233' }],
+  [
+    'https://www.imdb.com/videoembed/vi2742270233',
+    'video',
+    { scheme: 'https', host: 'www.imdb.com', id: 'vi2742270233' },
+  ],
   [
     'http://www.imdb.com/video/imdb/vi3012802841/imdb/embed?autoplay=false&width=480',
     'video',
-    { source: 'imdb', id: 'vi3012802841' },
+    { scheme: 'http', host: 'www.imdb.com', source: 'imdb', id: 'vi3012802841' },
   ],
   [
     'https://www.imdb.com/video/wab/vi3494577433/imdb/embed?autoplay=false',
     'video',
-    { source: 'wab', id: 'vi3494577433' },
+    { scheme: 'https', host: 'www.imdb.com', source: 'wab', id: 'vi3494577433' },
   ],
-  ['https://www.imdb.com/videoembed/VI22062873_x', 'video', { id: 'VI22062873_x' }],
+  [
+    'https://www.imdb.com/videoembed/VI22062873_x',
+    'video',
+    { scheme: 'https', host: 'www.imdb.com', id: 'VI22062873_x' },
+  ],
   ['https://www.imdb.com/video/vi3540238361/', 'video', { id: 'vi3540238361' }],
   [
     'https://www.imdb.com/video/screenplay/vi734511385/',
     'video',
-    { source: 'screenplay', id: 'vi734511385' },
+    { scheme: 'https', host: 'www.imdb.com', source: 'screenplay', id: 'vi734511385' },
   ],
+  [
+    'https://m.imdb.com/video/embed/vi276938009/',
+    'video',
+    { scheme: 'https', host: 'm.imdb.com', id: 'vi276938009' },
+  ],
+  [
+    'https://m.imdb.com/video/imdb/vi2485890841/',
+    'video',
+    { scheme: 'https', host: 'm.imdb.com', source: 'imdb', id: 'vi2485890841' },
+  ],
+  ['https://m.imdb.com/video/vi1029505561/', 'video', { id: 'vi1029505561' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -57,6 +76,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.imdb.com/video/imdb/vi1124838937/?ref_=tt_pv_vi_aiv_1',
     'https://www.imdb.com/video/embed/vi1124838937/',
   ],
+  ['https://m.imdb.com/video/vi1029505561/', 'https://www.imdb.com/video/embed/vi1029505561/'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

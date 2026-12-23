@@ -5,12 +5,8 @@ import { defineTable } from '../utils/tables.js'
 // indicator's slug, on the language hosts too. Every route serves the same chart for the same
 // query, whatever the slug.
 const hosts = {
-  exact: [
-    'tradingeconomics.com',
-    'cdn.tradingeconomics.com',
-    'it.tradingeconomics.com',
-    'd3fy651gv2fhd3.cloudfront.net',
-  ],
+  exact: ['d3fy651gv2fhd3.cloudfront.net'],
+  subdomain: ['tradingeconomics.com'],
 }
 
 // The chart frame's PNG, drawn from the frame's own query. A series that does not exist draws

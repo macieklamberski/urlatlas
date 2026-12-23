@@ -8,7 +8,8 @@ import { digitsRegex, hexRegex } from '../utils/urls.js'
 const sharedSecretSizeRegex = /^[sqtmnwzcb]$/
 
 // Any server segment serves the photo, so `/0/` stands in for the photo's own server. A wrong
-// secret answers 410.
+// secret answers 410. The farm segment in front of the server, as the `c2.` host writes it, changes
+// nothing.
 const thumbnails = urlRows([
   {
     key: 'photo',
@@ -16,13 +17,23 @@ const thumbnails = urlRows([
     aliases: [
       '{scheme}://{host}/{server}/{photoId}_{secret}_{size}.jpg',
       '{scheme}://{host}/{server}/{photoId}_{secret}.jpg',
+      '{scheme}://{host}/{farm}/{server}/{photoId}_{secret}_{size}.jpg',
+      '{scheme}://{host}/{farm}/{server}/{photoId}_{secret}.jpg',
     ],
     checks: {
+      farm: digitsRegex,
       server: digitsRegex,
+      photoId: digitsRegex,
       secret: hexRegex,
       size: sharedSecretSizeRegex,
     },
   },
 ])
 
-export const flickr = defineTable(thumbnails, { hosts: imageHosts })
+// A query changes nothing in the picture, as the `?v=0` of old posts.
+const options = {
+  hosts: imageHosts,
+  isQueryKept: false,
+}
+
+export const flickr = defineTable(thumbnails, options)

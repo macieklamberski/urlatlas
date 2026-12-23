@@ -16,4 +16,11 @@ describe('devto', () => {
 
     expect(devto.buildUrl('profile', value, { select })).toBe(expected)
   })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { owner: 'ben' }
+    const expected = 'https://dev.to/api/users/by_username?url=ben'
+
+    expect(devto.buildUrl('posts', value)).toBe(expected)
+  })
 })

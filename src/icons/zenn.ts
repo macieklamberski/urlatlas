@@ -1,10 +1,15 @@
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-// Zenn serves its own logo for a missing profile and a generic topic.png for a topic without an
-// image, both under /images/, and serves the logo under /Images/ too. Uploaded icons live under
-// /user-upload/.
+// A user without an avatar gets a letter image under `default-avatars`. A topic without an image
+// gets a generic topic.png under /images/, which older profiles took the Zenn logo from too, as
+// /Images/ in some feeds. Uploaded icons live under /user-upload/.
 const icons = iconRows([
+  {
+    key: 'image',
+    main: '{scheme}://zenn-dev.github.io/default-avatars/{theme}/{file}',
+    isPlaceholder: true,
+  },
   {
     key: 'image',
     main: '{scheme}://static.zenn.studio/images{/path*}',

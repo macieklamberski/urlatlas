@@ -15,4 +15,6 @@ const feeds = feedRows([
   { key: 'podcast', main: '{scheme}://www.spreaker.com/user/{userId}/episodes/feed' },
 ])
 
-export const spreaker = defineFeedUrls('spreaker', feeds, { checks })
+// A private show's feed carries its `key`, and Spreaker answers the same with any other parameter,
+// so a main URL keeps none.
+export const spreaker = defineFeedUrls('spreaker', feeds, { checks, isQueryKept: false })

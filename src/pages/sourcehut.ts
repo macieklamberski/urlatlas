@@ -1,7 +1,7 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 
-export const hosts = { exact: ['git.sr.ht'] }
+export const hosts = { exact: ['git.sr.ht', 'sr.ht', 'todo.sr.ht'] }
 
 const commitHashRegex = /^[0-9a-f]{40}$/i
 

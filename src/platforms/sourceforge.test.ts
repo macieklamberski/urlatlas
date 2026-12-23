@@ -466,6 +466,25 @@ describe('sourceforge', () => {
       )
     })
 
+    it('should build the RSS activity feed of a mirror repo', () => {
+      const value = { project: 'tor-browser' }
+      const expected = 'https://sourceforge.net/mirror/tor-browser/activity/feed'
+      const feedUrl = sourceforge.feeds.getFeedUrl('activity', {
+        values: value,
+        format: 'rss',
+        variant: 'mirror',
+      })
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should read a mirror activity feed as the mirror variant', () => {
+      const value = 'https://sourceforge.net/mirror/tor-browser/activity/feed'
+      const variant = sourceforge.feeds.readUrl(value)?.row.variant
+
+      expect(variant).toBe('mirror')
+    })
+
     it('should build the RSS project feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/feed'
