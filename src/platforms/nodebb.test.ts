@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -19,6 +19,14 @@ const privateFeedCases: Array<FeedMainUrlCase> = [
   [
     'https://example.com/recent.rss?uid=7&token=abc123&cid=3',
     'https://example.com/recent.rss?cid=3',
+  ],
+  [
+    'https://example.com/recent.rss?cid[]=3&uid=7&cid[]=4&token=abc123',
+    'https://example.com/recent.rss?cid[]=3&cid[]=4',
+  ],
+  [
+    'https://example.com/popular.rss?cid=3&uid=7&token=abc123&cid=4',
+    'https://example.com/popular.rss?cid=3&cid=4',
   ],
 ]
 
@@ -153,6 +161,20 @@ describe('nodebb', () => {
       }
 
       expect(nodebb.feeds.getFeedEntry('topic', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should write no token from the values of a private feed', () => {
+      const value = 'https://example.com/topic/42.rss?uid=7&token=abc123'
+      const feed = nodebb.feeds.readUrl(value, { isAnyHost: true })
+      const spellings = nodebb.feeds.getFeedSpellings('topic', { values: feed?.values })
+      const expected: FeedSpellings = {
+        uri: 'https://example.com/topic/42.rss',
+        hint: { key: 'nodebb:topic' },
+      }
+
+      expect(spellings).toEqual(expected)
     })
   })
 

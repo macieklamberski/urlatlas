@@ -97,7 +97,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://new.reddit.com/r/examplesub/top/.rss', 'https://www.reddit.com/r/examplesub/top/.rss'],
   [
     'https://old.reddit.com/r/examplesub/top/.rss?_=1782881925',
-    'https://www.reddit.com/r/examplesub/top/.rss?_=1782881925',
+    'https://www.reddit.com/r/examplesub/top/.rss',
   ],
   ['http://www.reddit.com/r/examplesub/top/.rss', 'http://www.reddit.com/r/examplesub/top/.rss'],
   [
@@ -236,7 +236,6 @@ const feedMainUrls: Array<string> = [
   'https://www.reddit.com/top/.rss?t=week',
   'https://www.reddit.com/r/examplesub/.rss?limit=5',
   'https://www.reddit.com/r/examplesub%2Bothersub/.rss',
-  'https://www.reddit.com/r/examplesub/top/.rss?_=1782881925',
   'https://www.reddit.com/r/examplesub/top/.rss?t=month',
   'https://www.reddit.com/r/examplesub/comments/.rss?limit=5',
   'https://www.reddit.com/r/examplesub/comments/abc123/.rss?limit=5',
@@ -506,6 +505,14 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
   'https://www.reddit.com/subredditsfoo',
+]
+
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  ['https://www.reddit.com/.rss?feed=0123abcd&user=alice', 'https://www.reddit.com/.rss'],
+  [
+    'https://www.reddit.com/r/examplesub/top/.rss?t=month&feed=0123abcd&user=alice&limit=5',
+    'https://www.reddit.com/r/examplesub/top/.rss?t=month&limit=5',
+  ],
 ]
 
 describe('reddit', () => {
@@ -793,6 +800,10 @@ describe('reddit', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
+      expect(reddit.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(reddit, [value, expected], false)
     })

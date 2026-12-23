@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { discourse } from './discourse.js'
 
@@ -280,6 +280,21 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://example.discourse.group/tag/news/11',
   ],
   ['https://example.discourse.group/tag/news.rss', 'https://example.discourse.group/tag/news'],
+]
+
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.discourse.group/latest.rss?api_key=abc123&api_username=alice',
+    'https://example.discourse.group/latest.rss',
+  ],
+  [
+    'https://example.discourse.group/top.rss?period=weekly&api_key=abc123',
+    'https://example.discourse.group/top.rss?period=weekly',
+  ],
+  [
+    'https://example.discourse.group/latest.rss?tags[]=news&api_key=abc123&order=created',
+    'https://example.discourse.group/latest.rss?tags[]=news&order=created',
+  ],
 ]
 
 describe('discourse', () => {
@@ -636,6 +651,10 @@ describe('discourse', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
+      expect(discourse.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
     it.each(feedLeftAloneUrls)('should keep %s', (value) => {
       expectMainFeedUrl(discourse, [value, value], false)
     })

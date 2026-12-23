@@ -38,4 +38,14 @@ const feeds = feedRows([
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
 ])
 
-export const gitlab = defineFeedUrls('gitlab', feeds, { hosts, checks })
+// The filters of the issue and merge request lists, their order and paging, the kind of events,
+// and the filters of a commit list. A name can hold a list or a map, as `label_name[]=` and
+// `not[author_username]=`. A private feed takes a `feed_token`, `rss_token` or `private_token`.
+const queryParamsRegex =
+  /^(?:scope|state|confidential|search|in|label_name|milestone_title|milestone_id|release_tag|my_reaction_emoji|subscribed|assignee_id|assignee_username|author_id|author_username|closed_by_id|crm_contact_id|crm_organization_id|due_date|weight|epic_id|include_subepics|iteration_id|iteration_title|custom_field|not|or|approved_by_ids|approved_by_usernames|approver_ids|approver_usernames|deployed_after|deployed_before|draft|wip|environment|merge_user_id|merge_user_username|merged_after|merged_before|reviewer_id|reviewer_username|review_state|source_branch|target_branch|format|sort|page|per_page|limit|offset|event_filter|ref_type|path|author|committed_after|committed_before)(?:\[.*)?$/
+
+export const gitlab = defineFeedUrls('gitlab', feeds, {
+  hosts,
+  checks,
+  queryParams: queryParamsRegex,
+})

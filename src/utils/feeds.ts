@@ -1,3 +1,4 @@
+import { decodeFormPart, parseUrl } from 'trousse'
 import type { UrlRawValues, UrlValues } from 'urlmason'
 import type {
   FeedBuildOptions,
@@ -18,12 +19,47 @@ type FeedPage<Key extends string> = Pick<
   'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'
 >
 
+// `queryParams` matches the name of every query parameter that changes a feed of the table, one a
+// row writes included. A main URL drops any other, since it can be a private token.
+export type FeedTableOptions = PlatformTableOptions & {
+  queryParams?: RegExp
+}
+
+// A `;` or an escaped `&` separates parameters too where a `name=` follows it, as in
+// `state=opened;feed_token=abc`. The `;` of an `&amp;` does not.
+const pairSeparatorRegex = /&|(?:(?<!&amp);|%(?:25)*26)(?=[^&;=]{1,64}?(?:=|%(?:25)*3d))/i
+// An `&` of a link's markup, which leaves `amp;` before the next name.
+const ampersandEntityRegex = /^(?:amp;)+/i
+
+const keepQueryParams = (url: string, queryParams: RegExp): string => {
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl?.search) {
+    return url
+  }
+
+  const pairs = parsedUrl.search.slice(1).split(pairSeparatorRegex)
+  const keptPairs = pairs.filter((pair) => {
+    const [name] = pair.split('=')
+
+    return queryParams.test(decodeFormPart(name).replace(ampersandEntityRegex, ''))
+  })
+
+  if (keptPairs.length === pairs.length) {
+    return url
+  }
+
+  parsedUrl.search = keptPairs.join('&')
+
+  return parsedUrl.href
+}
+
 // One table of a platform's feed URLs, each row keyed by its kind. A hint is keyed
 // `{platform}:{kind}`, as `dailymotion:playlist`.
 export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FeedUrlRow>(
   platform: string,
   rows: Array<ExactRow<Row, FeedUrlRow>>,
-  options: PlatformTableOptions = {},
+  { queryParams, ...options }: FeedTableOptions = {},
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
@@ -94,7 +130,11 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 
       return composeHint(match.key, match.row.format)
     },
-    getMainFeedUrl: urls.getMainUrl,
+    getMainFeedUrl: (url, mainOptions) => {
+      const mainUrl = urls.getMainUrl(url, mainOptions)
+
+      return mainUrl && queryParams ? keepQueryParams(mainUrl, queryParams) : mainUrl
+    },
     readUrl: urls.readUrl,
     isOwnHost: urls.isOwnHost,
     forSite: (url) => {

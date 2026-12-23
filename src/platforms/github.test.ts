@@ -128,6 +128,18 @@ const refusedPageValues: Array<string> = [
   'https://example.com/owner/repo',
 ]
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  ['https://github.com/alice.private.atom?token=ABC12345', 'https://github.com/alice.private.atom'],
+  [
+    'https://github.com/acme/app/commits/main.atom?token=ABC12345&author=alice',
+    'https://github.com/acme/app/commits/main.atom?author=alice',
+  ],
+  [
+    'https://github.com/acme/app/commits/main.atom?path[]=src&token=ABC12345',
+    'https://github.com/acme/app/commits/main.atom?path[]=src',
+  ],
+]
+
 describe('github', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -164,6 +176,10 @@ describe('github', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
+      expect(github.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [github])).toBeUndefined()
     })

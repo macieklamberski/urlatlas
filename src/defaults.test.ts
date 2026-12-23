@@ -102,6 +102,9 @@ const rowCases: Array<RowCase> = defaultPlatforms.flatMap((platform) => {
 
 const claimedRowCases = rowCases.filter(({ row }) => !row.isBuildOnly)
 const buildOnlyRowCases = rowCases.filter(({ row }) => row.isBuildOnly)
+// GitHub's private activity feed is built with its token, and its main URL leaves the token out.
+const privateRowMain = '{scheme}://github.com/{owner}.private.atom?token={token}'
+const publicRowCases = rowCases.filter(({ row }) => row.main !== privateRowMain)
 
 describe('defaultPlatforms', () => {
   it.each(claimedRowCases)('should build $row.main as a URL its table reads', (rowCase) => {
@@ -123,7 +126,7 @@ describe('defaultPlatforms', () => {
     expect(table.getMainUrl(value)).toBeUndefined()
   })
 
-  it.each(rowCases)(
+  it.each(publicRowCases)(
     'should build $row.main as a URL its platform rewrites to no other',
     (rowCase) => {
       const { value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
