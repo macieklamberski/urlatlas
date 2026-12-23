@@ -404,7 +404,7 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFragmentKept: false,
-  lenient: { fragmentPairs: true, hostWww: true, textCase: true, trailingSlash: true },
+  lenient: { queryLikeFragment: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const vimeo = defineEmbedUrls(embeds, embedOptions)
