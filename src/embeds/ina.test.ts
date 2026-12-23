@@ -211,6 +211,13 @@ describe('ina', () => {
     expect(rawValues).toEqual(expected)
   })
 
+  it('should not read a player with a lowercase id as an exact match', () => {
+    const value = 'https://player.ina.fr/embed/i04224962'
+    const read = ina.readUrl(value)
+
+    expect(read?.isExactMatch).toBe(false)
+  })
+
   it('should build the player of a lowercase id with an uppercase one', () => {
     const value = { id: 'i04224962' }
     const expected = 'https://player.ina.fr/embed/I04224962'
