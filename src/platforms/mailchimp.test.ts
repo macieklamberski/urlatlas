@@ -231,6 +231,21 @@ describe('mailchimp', () => {
       expectMainFeedUrl(mailchimp, [value, expected], false)
     })
 
+    it('should write a main URL for a feed on any host', () => {
+      const value =
+        'https://news.example.com/feed?u=0123456789abcdef012345678&id=0123456789&e=abcdef0123'
+      const expected = 'https://news.example.com/feed?u=0123456789abcdef012345678&id=0123456789'
+
+      expect(mailchimp.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should write a main URL for a feed under an empty base', () => {
+      const value =
+        'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
+
+      expect(mailchimp.feeds.getMainFeedUrl(value, { base: '' })).toBe(value)
+    })
+
     it('should keep an archive feed with the list id first', () => {
       const value =
         'https://us4.campaign-archive.com/feed?u=fedcba9876543210fedcba987&id=fedcba9876'
@@ -253,6 +268,16 @@ describe('mailchimp', () => {
   })
 
   describe('pages', () => {
+    it('should build the archive page from the values of its feed', () => {
+      const value =
+        'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
+      const expected =
+        'https://us17.campaign-archive.com/home?u=0123456789abcdef012345678&id=0123456789'
+      const feed = mailchimp.feeds.readUrl(value)
+
+      expect(mailchimp.pages.buildUrl('archive', feed?.values ?? {})).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(mailchimp.pages, [value, key, params], false)
     })
