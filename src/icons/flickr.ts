@@ -58,14 +58,12 @@ const icons = iconRows([
     isBuildOnly: true,
   },
   { key: 'albums', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
-  { key: 'album', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   { key: 'userTag', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   {
     key: 'galleries',
     main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
     isBuildOnly: true,
   },
-  { key: 'subpage', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   { key: 'group', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'group-pool', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   {
