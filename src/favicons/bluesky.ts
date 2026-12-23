@@ -10,5 +10,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `bluesky` table of `urlatlas/icons`. */
+/** @deprecated Use `bluesky` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const bluesky = defineFaviconUrls('bluesky', favicons)

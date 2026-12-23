@@ -8,5 +8,5 @@ const favicons = faviconRows([
   { key: 'placeholder', main: '{scheme}://cdn.myanimelist.net/images/questionmark_{size}.gif' },
 ])
 
-/** @deprecated Use the `myanimelist` table of `urlatlas/icons`. */
+/** @deprecated Use `myanimelist` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const myanimelist = defineFaviconUrls('myanimelist', favicons)

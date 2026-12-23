@@ -16,5 +16,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `lemmy` table of `urlatlas/icons`. */
+/** @deprecated Use `lemmy` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const lemmy = defineFaviconUrls('lemmy', favicons)

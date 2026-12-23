@@ -6,5 +6,5 @@ const favicons = faviconRows([
   { key: 'placeholder', main: '{scheme}://s.pinimg.com/images/user/default_{size}.png' },
 ])
 
-/** @deprecated Use the `pinterest` table of `urlatlas/icons`. */
+/** @deprecated Use `pinterest` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const pinterest = defineFaviconUrls('pinterest', favicons)

@@ -17,5 +17,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `producthunt` table of `urlatlas/icons`. */
+/** @deprecated Use `producthunt` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const producthunt = defineFaviconUrls('producthunt', favicons)

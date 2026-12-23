@@ -8,5 +8,5 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
 ])
 
-/** @deprecated Use the `naverBlog` table of `urlatlas/icons`. */
+/** @deprecated Use `naverBlog` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const naverBlog = defineFaviconUrls('naver-blog', favicons)

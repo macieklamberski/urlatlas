@@ -7,5 +7,5 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://github.com/{org}.png', isBuildOnly: true },
 ])
 
-/** @deprecated Use the `github` table of `urlatlas/icons`. */
+/** @deprecated Use `github` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const github = defineFaviconUrls('github', favicons)
