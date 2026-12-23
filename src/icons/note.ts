@@ -22,6 +22,20 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/data/profileImageUrl'],
   },
+  // A magazine shows its own cover.
+  {
+    key: 'magazine',
+    main: '{scheme}://note.com/api/v1/magazines/{magazine}',
+    isBuildOnly: true,
+    pointers: ['/data/cover'],
+  },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'blog',
+    main: '{scheme}://note.com/api/v2/creators/{username}',
+    isBuildOnly: true,
+    pointers: ['/data/profileImageUrl'],
+  },
 ])
 
 export const note = defineIconUrls(icons)

@@ -47,4 +47,11 @@ describe('dailymotion', () => {
 
     expect(dailymotion.readUrl(value, { isAnyHost: true })).toBeUndefined()
   })
+
+  it('should build the image of the owner of a videos feed', () => {
+    const value = { username: 'france24' }
+    const expected = 'https://api.dailymotion.com/user/france24?fields=avatar_720_url'
+
+    expect(dailymotion.buildUrl('videos', value)).toBe(expected)
+  })
 })

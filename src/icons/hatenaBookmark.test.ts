@@ -17,4 +17,18 @@ describe('hatenaBookmark', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the image of the owner of a user-tag feed', () => {
+    const value = { username: 'jkondo' }
+    const expected = 'https://cdn.profile-image.st-hatena.com/users/jkondo/profile_256x256.png'
+
+    expect(hatenaBookmark.buildUrl('user-tag', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a bookmarks feed', () => {
+    const value = { username: 'jkondo' }
+    const expected = 'https://cdn.profile-image.st-hatena.com/users/jkondo/profile_256x256.png'
+
+    expect(hatenaBookmark.buildUrl('bookmarks', value)).toBe(expected)
+  })
 })

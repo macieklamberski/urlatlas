@@ -9,6 +9,24 @@ const icons = iconRows([
     isPlaceholder: true,
   },
   { key: 'blog', main: '{scheme}://api.tumblr.com/v2/blog/{blog}/avatar/512' },
+  // A blog's tag pages show the blog's avatar.
+  {
+    key: 'tag',
+    main: '{scheme}://api.tumblr.com/v2/blog/{blog}/avatar/512',
+    isBuildOnly: true,
+  },
+  // The owner's feeds show the owner's image.
+  { key: 'posts', main: '{scheme}://api.tumblr.com/v2/blog/{blog}/avatar/512', isBuildOnly: true },
+  {
+    key: 'theme-posts',
+    main: '{scheme}://api.tumblr.com/v2/blog/{blog}/avatar/512',
+    isBuildOnly: true,
+  },
+  {
+    key: 'podcast',
+    main: '{scheme}://api.tumblr.com/v2/blog/{blog}/avatar/512',
+    isBuildOnly: true,
+  },
 ])
 
 export const tumblr = defineIconUrls(icons)

@@ -21,4 +21,35 @@ describe('tumblr', () => {
 
     expect(tumblr.readUrl(value)).toBeUndefined()
   })
+
+  it('should build the avatar of the blog of a tag page', () => {
+    const value = {
+      blog: 'staff',
+      tag: 'art',
+    }
+    const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+    expect(tumblr.buildUrl('tag', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { blog: 'staff' }
+    const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+    expect(tumblr.buildUrl('posts', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a theme-posts feed', () => {
+    const value = { blog: 'staff' }
+    const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+    expect(tumblr.buildUrl('theme-posts', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a podcast feed', () => {
+    const value = { blog: 'staff' }
+    const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+    expect(tumblr.buildUrl('podcast', value)).toBe(expected)
+  })
 })

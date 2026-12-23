@@ -151,4 +151,74 @@ describe('flickr', () => {
 
     expect(flickr.getMainUrl(value)).toBe(expected)
   })
+
+  it('should build the image of the owner of a faves feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('faves', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a photos-tag feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('photos-tag', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a photos feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('photos', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a contacts feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('contacts', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a group-photos-tag feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('group-photos-tag', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a group-photos feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('group-photos', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a photos-tag-geo feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('photos-tag-geo', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a photos-geo feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('photos-geo', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a group-tag-geo feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('group-tag-geo', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a group-geo feed', () => {
+    const value = { id: '35034348999@N01' }
+    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
+
+    expect(flickr.buildUrl('group-geo', value)).toBe(expected)
+  })
 })

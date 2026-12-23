@@ -33,6 +33,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/owner.avatar_720_url'],
   },
+  // The owner's feeds show the owner's image.
+  {
+    key: 'videos',
+    main: '{scheme}://api.dailymotion.com/user/{username}?fields=avatar_720_url',
+    isBuildOnly: true,
+    pointers: ['/avatar_720_url'],
+  },
 ])
 
 export const dailymotion = defineIconUrls(icons, {

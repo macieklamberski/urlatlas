@@ -71,6 +71,29 @@ const icons = iconRows([
     main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg',
     isBuildOnly: true,
   },
+  // The owner's feeds show the owner's image.
+  { key: 'faves', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  { key: 'photos-tag', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  { key: 'photos', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  { key: 'contacts', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  {
+    key: 'group-photos-tag',
+    main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'group-photos', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  {
+    key: 'photos-tag-geo',
+    main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'photos-geo', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  {
+    key: 'group-tag-geo',
+    main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'group-geo', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
 ])
 
 export const flickr = defineIconUrls(icons, { hosts: imageHosts, checks })

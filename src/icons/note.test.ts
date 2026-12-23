@@ -39,4 +39,32 @@ describe('note', () => {
 
     expect(note.readUrl(value)).toBeUndefined()
   })
+
+  it('should build the API URL of a magazine', () => {
+    const value = {
+      username: 'notemag',
+      magazine: 'm7244518f06ae',
+    }
+    const expected = 'https://note.com/api/v1/magazines/m7244518f06ae'
+
+    expect(note.buildUrl('magazine', value)).toBe(expected)
+  })
+
+  it('should give the cover pointer of a magazine', () => {
+    const value = {
+      username: 'notemag',
+      magazine: 'm7244518f06ae',
+    }
+    const expected = ['/data/cover']
+    const entry = note.getIconEntry('magazine', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
+
+  it('should build the image of the owner of a blog feed', () => {
+    const value = { username: 'info' }
+    const expected = 'https://note.com/api/v2/creators/info'
+
+    expect(note.buildUrl('blog', value)).toBe(expected)
+  })
 })

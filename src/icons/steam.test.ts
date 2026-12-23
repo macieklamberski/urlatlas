@@ -46,4 +46,11 @@ describe('steam', () => {
 
     expect(key).toBe(expected)
   })
+
+  it('should build the image of the owner of a news feed', () => {
+    const value = { appId: '440' }
+    const expected = 'https://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]=440'
+
+    expect(steam.buildUrl('news', value)).toBe(expected)
+  })
 })

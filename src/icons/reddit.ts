@@ -19,4 +19,5 @@ const icons = iconRows([
   { key: 'image', main: '{scheme}://styles.redditmedia.com{/path*}' },
 ])
 
+/** @deprecated Reddit answers 403 to an anonymous client of its about.json. */
 export const reddit = defineIconUrls(icons)
