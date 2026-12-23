@@ -19,6 +19,7 @@ import type {
 } from '../types.js'
 import type { ExactRow } from './rows.js'
 import { defineTable } from './tables.js'
+import { toCarriedRawValue } from './values.js'
 
 // A match of an item row. A read inside a wrapper returns the item's row too, never the wrapper's.
 const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
@@ -74,6 +75,41 @@ const getRouteWords = (row: UrlRow): Array<string> => {
   })
 }
 
+// A table whose builds keep the escapes of the URL a row names in `carriedUrl`.
+const defineCarrierTable = <const Row extends EmbedUrlRow>(
+  rows: Array<Row>,
+  options: UrlTableOptions,
+) => {
+  const table = defineTable<Row>(rows, options)
+
+  const withCarriedUrl = (
+    key: Row['key'],
+    values: UrlValues = {},
+    buildOptions?: UrlBuildOptions<Row>,
+  ): UrlBuildOptions<Row> | undefined => {
+    const name = rows.find((row) => row.key === key)?.carriedUrl
+    const value = name && values[name]
+
+    if (!name || !isString(value)) {
+      return buildOptions
+    }
+
+    const rawValues = { ...buildOptions?.rawValues, [name]: toCarriedRawValue(value) }
+
+    return { ...buildOptions, rawValues }
+  }
+
+  const buildUrl: typeof table.buildUrl = (key, values, buildOptions) => {
+    return table.buildUrl(key, values, withCarriedUrl(key, values, buildOptions))
+  }
+
+  const buildUrls: typeof table.buildUrls = (key, values, buildOptions) => {
+    return table.buildUrls(key, values, withCarriedUrl(key, values, buildOptions))
+  }
+
+  return { ...table, buildUrl, buildUrls }
+}
+
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
 // plays, and `getPageUrl` builds it from the values a player URL gives. The table reads a page as
 // its row only when no player template reads the URL, so a page never outranks a row's own
@@ -108,7 +144,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   const pageRows = rows.flatMap((row) => toLinkRows(row, row.page))
   const profileRows = rows.flatMap((row) => toLinkRows(row, row.profile))
 
-  const table = defineTable<Row>(rows, options)
+  const table = defineCarrierTable<Row>(rows, options)
   const pages = defineTable(pageRows, options)
   const profiles = defineTable(profileRows, options)
 
@@ -382,7 +418,10 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
       { ...values, [wrapper.unwrap]: itemUrl },
       {
         encoding: buildOptions?.encoding,
-        rawValues: buildOptions?.rawValues,
+        rawValues: {
+          ...buildOptions?.rawValues,
+          [wrapper.unwrap]: toCarriedRawValue(itemUrl),
+        },
         select: (row) => row.main === wrapper.main,
       },
     )

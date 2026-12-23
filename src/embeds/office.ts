@@ -15,6 +15,7 @@ const embeds = embedRows([
     key: 'document',
     main: 'https://view.officeapps.live.com/op/embed.aspx?src={src}',
     aliases: ['https://view.officeapps.live.com/op/view.aspx?src={src}'],
+    carriedUrl: 'src',
   },
 ])
 

@@ -35,6 +35,12 @@ export const readPlusAsSpace = <Match extends { values: UrlValues; rawValues?: U
   return isRespelled ? { ...match, values } : match
 }
 
+// The raw value of a URL written into a query value, with its own escapes escaped, so `a%23b` is
+// written `a%2523b` and reads back as given. A query reads a raw `+` as a space.
+export const toCarriedRawValue = (url: string): string => {
+  return url.replaceAll('%', '%25').replaceAll('+', '%2B')
+}
+
 // The host label of a name that may hold `_`, which a host cannot: a journal named `alice_b` is
 // served at `alice-b.{domain}`.
 export const getHostLabel = (name: string): string => {

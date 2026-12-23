@@ -160,6 +160,14 @@ describe('blubrry', () => {
     expect(blubrry.readPageUrl(value)).toBeUndefined()
   })
 
+  it('should build a player that reads back the escapes of its file', () => {
+    const value = { mediaUrl: 'https://media.blubrry.com/show/a%23b.mp3' }
+    const expected =
+      'https://player.blubrry.com/?media_url=https://media.blubrry.com/show/a%2523b.mp3'
+
+    expect(blubrry.buildUrl('media', value)).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(blubrry, [value, key, params], true)
