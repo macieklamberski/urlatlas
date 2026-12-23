@@ -58,14 +58,12 @@ const icons = iconRows([
     isBuildOnly: true,
   },
   { key: 'albums', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
-  { key: 'album', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   { key: 'userTag', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   {
     key: 'galleries',
     main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
     isBuildOnly: true,
   },
-  { key: 'subpage', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   { key: 'group', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'group-pool', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   {
@@ -77,7 +75,6 @@ const icons = iconRows([
   { key: 'faves', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'photos-tag', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'photos', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
-  { key: 'photoset', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'contacts', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   {
     key: 'group-photos-tag',

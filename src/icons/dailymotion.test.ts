@@ -23,6 +23,13 @@ describe('dailymotion', () => {
     expect(isPlaceholder).toBe(true)
   })
 
+  it('should read the generic silhouette at a smaller size as a placeholder', () => {
+    const value = 'https://s1.dmcdn.net/d/5000002Oa8nfX/60x60'
+    const isPlaceholder = dailymotion.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
   it('should not read an uploaded avatar', () => {
     const value = 'https://s1.dmcdn.net/u/QIeO1h3O8dH9GPIR/720x720'
 

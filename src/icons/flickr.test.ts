@@ -173,13 +173,6 @@ describe('flickr', () => {
     expect(flickr.buildUrl('photos', value)).toBe(expected)
   })
 
-  it('should build the image of the owner of a photoset feed', () => {
-    const value = { id: '35034348999@N01' }
-    const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'
-
-    expect(flickr.buildUrl('photoset', value)).toBe(expected)
-  })
-
   it('should build the image of the owner of a contacts feed', () => {
     const value = { id: '35034348999@N01' }
     const expected = 'https://www.flickr.com/buddyicons/35034348999@N01.jpg'

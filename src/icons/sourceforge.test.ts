@@ -23,6 +23,16 @@ describe('sourceforge', () => {
     expect(sourceforge.buildUrl('activity', value)).toBe(expected)
   })
 
+  it('should build the icon of a mirror repo from its activity feed', () => {
+    const value = { project: 'tor-browser' }
+    const expected = 'https://a.fsdn.com/allura/mirror/tor-browser/icon'
+    const built = sourceforge.buildUrl('activity', value, {
+      select: (row) => row.variant === 'mirror',
+    })
+
+    expect(built).toBe(expected)
+  })
+
   it('should build the image of the owner of a project-feed feed', () => {
     const value = { project: 'sevenzip' }
     const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'

@@ -26,6 +26,13 @@ const icons = iconRows([
   },
   // The owner's feeds show the owner's image.
   { key: 'activity', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
+  // A mirror repo keeps its icon under /mirror/, and /p/ answers 404 for it.
+  {
+    key: 'activity',
+    variant: 'mirror',
+    main: '{scheme}://a.fsdn.com/allura/mirror/{project}/icon',
+    isBuildOnly: true,
+  },
   { key: 'project-feed', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
   { key: 'files-folder', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
   { key: 'news', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon', isBuildOnly: true },
