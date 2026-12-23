@@ -65,7 +65,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/app.php/help/faq',
     'board',
-    { scheme: 'https', host: 'example.com', base: ['community'], script: 'app.php' },
+    { scheme: 'https', host: 'example.com', base: ['community'] },
   ],
 ]
 
@@ -284,6 +284,14 @@ describe('phpbb', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(phpbb.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it('should build the board from the read of a feed under app.php', () => {
+      const value = 'https://example.com/app.php/feed'
+      const expected = 'https://example.com'
+      const values = phpbb.pages.readUrl(value, { isAnyHost: true })?.values ?? {}
+
+      expect(phpbb.pages.buildUrl('board', values)).toBe(expected)
     })
 
     it('should read a topic page under the base given', () => {

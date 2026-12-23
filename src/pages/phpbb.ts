@@ -45,6 +45,8 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/{script}?mode={mode}&u={userId}',
     checks: { script: /^memberlist\.php$/i, mode: /^viewprofile$/i },
   },
+  // `app.php` alone answers 404, so a build of a route under it writes the board.
+  { key: 'board', main: '{scheme}://{host}{/base*}/app.php{/tail*}' },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}/{script}{/tail*}',
