@@ -75,7 +75,6 @@ const icons = iconRows([
   { key: 'faves', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'photos-tag', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'photos', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
-  { key: 'photoset', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   { key: 'contacts', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
   {
     key: 'group-photos-tag',
