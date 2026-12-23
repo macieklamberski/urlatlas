@@ -1,11 +1,10 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
+import { noLeadingDotRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
 
 // A Gitea name never starts with a dot, so `/.rss` names no user.
-const noLeadingDotRegex = /^[^.].*$/
-
 const checks = { owner: noLeadingDotRegex }
 
 // A branch name can contain a slash, as in v11.0/forgejo, and only Gitea knows where it ends, so

@@ -895,6 +895,10 @@ const refusedPageValues: Array<string> = [
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://example.wordpress.com/category/news/amp/feed',
+    'https://example.wordpress.com/category/news',
+  ],
+  [
     'https://example.wordpress.com/category/news/feed',
     'https://example.wordpress.com/category/news',
   ],

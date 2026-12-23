@@ -106,6 +106,11 @@ const refusedPageValues: Array<string> = [
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://example.myshopify.com/blogs/news/tagged/v1.5.atom',
+    'https://example.myshopify.com/blogs/news/tagged/v1.5',
+  ],
+  ['https://example.myshopify.com/blogs/news.x.atom', 'https://example.myshopify.com/blogs/news.x'],
   ['https://example.myshopify.com/blogs/news.atom', 'https://example.myshopify.com/blogs/news'],
   [
     'https://example.myshopify.com/fr/blogs/news.atom',

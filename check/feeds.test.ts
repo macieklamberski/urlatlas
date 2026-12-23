@@ -78,7 +78,6 @@ const feedOnlyPages = [
   ...openQueryPages,
   // Koha shows its news on the catalog's front page, under another script.
   'https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl',
-  'https://gist.github.com/macieklamberski.atom',
   // A station has no page under its id, only its feed.
   'https://anchor.fm/s/133d445c/podcast/rss',
 ]

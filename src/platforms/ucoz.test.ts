@@ -343,6 +343,17 @@ describe('ucoz', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a forum topic', () => {
+      const values = {
+        host: 'example.org',
+        sectionId: '12',
+        topic: '5-1',
+      }
+      const expected = 'https://example.org/forum/12-5-1'
+
+      expect(ucoz.pages.buildUrl('forum-section', values)).toBe(expected)
+    })
+
     it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
       expect(ucoz.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
     })

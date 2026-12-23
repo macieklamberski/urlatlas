@@ -23,17 +23,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.org/public/alice.atom',
     'public',
-    { username: 'alice', format: 'atom', scheme: 'https', host: 'example.org' },
+    { username: 'alice', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/public/alice.atom.atom',
     'public',
-    { username: 'alice.atom', format: 'atom', scheme: 'https', host: 'example.org' },
+    { username: 'alice.atom', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/public/alice.123',
     'public',
-    { username: 'alice', format: '123', scheme: 'https', host: 'example.org' },
+    { username: 'alice.123', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/people/a6d160218ed02ee7',
@@ -59,6 +59,8 @@ const refusedPageValues: Array<string> = ['https://example.org/stream', 'https:/
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.org/public/alice.atom', 'https://example.org/public/alice'],
+  ['https://example.org/public/al.ice.atom', 'https://example.org/public/al.ice'],
+  ['https://example.org/public/al.ice', 'https://example.org/public/al.ice'],
   ['https://example.org/people/abc123.atom', 'https://example.org/people/abc123'],
 ]
 
