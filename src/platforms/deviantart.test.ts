@@ -82,6 +82,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:alice/12345',
   ],
   [
+    'https://backend.deviantart.com/rss.xml?q=tag:green',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:green',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=favby:alice',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=favby:alice',
+  ],
+  [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd',
     'https://backend.deviantart.com/rss.xml?q=special:dd',
   ],
@@ -252,16 +260,18 @@ describe('deviantart', () => {
       expect(deviantart.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a tag feed without the deviation type', () => {
+    it('should return the tag hint for a tag feed without the deviation type', () => {
       const value = 'https://backend.deviantart.com/rss.xml?q=tag:aliens'
+      const expected: FeedHint = { key: 'deviantart:tag' }
 
-      expect(deviantart.feeds.getFeedHint(value)).toBeUndefined()
+      expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return undefined for a favorites feed without the deviation type', () => {
+    it('should return the favorites hint for a favorites feed without the deviation type', () => {
       const value = 'https://backend.deviantart.com/rss.xml?q=favby:alice'
+      const expected: FeedHint = { key: 'deviantart:favorites' }
 
-      expect(deviantart.feeds.getFeedHint(value)).toBeUndefined()
+      expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a second type no row of the path lists', () => {

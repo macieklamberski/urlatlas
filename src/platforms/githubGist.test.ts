@@ -15,10 +15,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gist.github.com/alice.atom', { key: 'github-gist:gists' }],
   ['http://gist.github.com/alice.atom', { key: 'github-gist:gists' }],
   ['https://gist.github.com/alice/forks.atom', { key: 'github-gist:gists' }],
+  ['https://gist.github.com/alice/public.atom', { key: 'github-gist:gists' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice.atom'],
+  ['https://gist.github.com/alice/public.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/alice.atom', 'http://gist.github.com/alice.atom'],
   ['http://gist.github.com/discover.atom', 'http://gist.github.com/discover.atom'],
 ]
@@ -222,10 +224,14 @@ describe('githubGist', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the gists feed at /{username}.atom and at /forks.atom', () => {
+    it('should return the gists feed at /{username}.atom, /forks.atom and /public.atom', () => {
       const value = { username: 'alice' }
       const expected: FeedSpellings = {
-        uri: ['https://gist.github.com/alice.atom', 'https://gist.github.com/alice/forks.atom'],
+        uri: [
+          'https://gist.github.com/alice.atom',
+          'https://gist.github.com/alice/forks.atom',
+          'https://gist.github.com/alice/public.atom',
+        ],
         hint: { key: 'github-gist:gists' },
       }
 

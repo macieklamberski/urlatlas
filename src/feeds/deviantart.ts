@@ -25,10 +25,12 @@ const feeds = feedRows([
   {
     key: 'favorites',
     main: '{scheme}://backend.deviantart.com/rss.xml?type=deviation&q=favby:{username}',
+    aliases: ['{scheme}://backend.deviantart.com/rss.xml?q=favby:{username}'],
   },
   {
     key: 'tag',
     main: '{scheme}://backend.deviantart.com/rss.xml?type=deviation&q=tag:{tag}',
+    aliases: ['{scheme}://backend.deviantart.com/rss.xml?q=tag:{tag}'],
   },
   {
     key: 'journal',
