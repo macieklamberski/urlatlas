@@ -21,6 +21,10 @@ const privateKeyCases: Array<FeedMainUrlCase> = [
     'https://example.com/feed/podcast/',
   ],
   [
+    'https://example.com/feed/podcast/?%20feedkey=0123456789abcdef',
+    'https://example.com/feed/podcast/',
+  ],
+  [
     'https://example.com/feed/podcast/?paged=2&wpmfeedkey=1;0123456789abcdef&key=B',
     'https://example.com/feed/podcast/?paged=2&key=B',
   ],
