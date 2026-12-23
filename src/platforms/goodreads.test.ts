@@ -21,20 +21,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.goodreads.com/user/updates_rss/12345?v=as', { key: 'goodreads:updates' }],
   [
     'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read',
-    { key: 'goodreads:private-shelf' },
+    { key: 'goodreads:shelf' },
   ],
   [
     'https://www.goodreads.com/review/list_rss/12345?shelf=read&key=abc123',
-    { key: 'goodreads:private-shelf' },
+    { key: 'goodreads:shelf' },
   ],
-  [
-    'https://www.goodreads.com/review/list_rss/12345?key=abc123',
-    { key: 'goodreads:private-reviews' },
-  ],
-  [
-    'https://www.goodreads.com/user/updates_rss/12345?key=abc123',
-    { key: 'goodreads:private-updates' },
-  ],
+  ['https://www.goodreads.com/review/list_rss/12345?key=abc123', { key: 'goodreads:reviews' }],
+  ['https://www.goodreads.com/user/updates_rss/12345?key=abc123', { key: 'goodreads:updates' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -47,10 +41,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://www.goodreads.com/user/updates_rss/12345',
     'http://www.goodreads.com/user/updates_rss/12345',
   ],
-  [
-    'https://www.goodreads.com/review/list_rss/12345?shelf=read&key=abc123',
-    'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read',
-  ],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -61,12 +51,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedMainUrls = [
-  'https://www.goodreads.com/review/list_rss/12345?shelf=read',
-  'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read',
-  'https://www.goodreads.com/review/list_rss/12345?key=abc123',
-  'https://www.goodreads.com/user/updates_rss/12345?key=abc123',
-]
+const feedMainUrls = ['https://www.goodreads.com/review/list_rss/12345?shelf=read']
 
 const feedLeftAloneUrls = [
   'http://goodreads.com/review/list/1-alice-smith',
@@ -197,37 +182,6 @@ describe('goodreads', () => {
       const expected = 'https://www.goodreads.com/user/updates_rss/12345'
 
       expect(goodreads.feeds.getFeedUrl('updates', { values: value })).toBe(expected)
-    })
-
-    it('should build the private feed of a shelf', () => {
-      const value = {
-        userId: '12345',
-        key: 'abc123',
-        shelf: 'read',
-      }
-      const expected = 'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read'
-
-      expect(goodreads.feeds.getFeedUrl('private-shelf', { values: value })).toBe(expected)
-    })
-
-    it('should build the private reviews feed of a user', () => {
-      const value = {
-        userId: '12345',
-        key: 'abc123',
-      }
-      const expected = 'https://www.goodreads.com/review/list_rss/12345?key=abc123'
-
-      expect(goodreads.feeds.getFeedUrl('private-reviews', { values: value })).toBe(expected)
-    })
-
-    it('should build the private updates feed of a user', () => {
-      const value = {
-        userId: '12345',
-        key: 'abc123',
-      }
-      const expected = 'https://www.goodreads.com/user/updates_rss/12345?key=abc123'
-
-      expect(goodreads.feeds.getFeedUrl('private-updates', { values: value })).toBe(expected)
     })
   })
 

@@ -11,16 +11,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/alicegroup/software/alice-sdk.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/dave/dave.net.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alicegroup/project/tree.atom', { key: 'gitlab:activity' }],
-  ['https://gitlab.com/dashboard/projects.atom', { key: 'gitlab:dashboard' }],
-  ['https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345', { key: 'gitlab:dashboard' }],
-  [
-    'https://gitlab.com/dashboard/issues.atom?feed_token=glft-12345',
-    { key: 'gitlab:dashboard-issues' },
-  ],
-  [
-    'https://gitlab.com/dashboard/merge_requests.atom?feed_token=glft-12345',
-    { key: 'gitlab:dashboard-merge-requests' },
-  ],
   ['https://gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
   ['https://www.gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
   ['https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom', { key: 'gitlab:releases' }],
@@ -873,12 +863,6 @@ describe('gitlab', () => {
 
     it('should keep a releases feed already on its main URL', () => {
       const value = 'https://gitlab.com/alice/project/-/releases.atom'
-
-      expect(getMainFeedUrl(value, [gitlab])).toBe(value)
-    })
-
-    it('should keep a dashboard feed with a token', () => {
-      const value = 'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345'
 
       expect(getMainFeedUrl(value, [gitlab])).toBe(value)
     })

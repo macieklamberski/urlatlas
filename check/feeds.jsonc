@@ -45,7 +45,6 @@
     "arena:profile": "https://www.are.na/cab/feed/rss"
   },
   "art19": {
-    "art19:private": false, // The feed is private to its listener.
     "art19:show": "https://rss.art19.com/american-scandal"
   },
   "artstation": {
@@ -285,8 +284,7 @@
     "captivate:collection": "https://feeds.captivate.fm/theknurdproject/jcast/",
     "captivate:latest": "https://feeds.captivate.fm/theknurdproject/latest/",
     "captivate:network": "https://feeds.captivate.fm/n/iacast-network/",
-    "captivate:podcast": "https://feeds.captivate.fm/school-of-podcasting/",
-    "captivate:private": false // The feed is private to its listener.
+    "captivate:podcast": "https://feeds.captivate.fm/school-of-podcasting/"
   },
   "castopod": {
     "castopod:podcast": "https://castopod.it/@PlinPlon/feed.xml"
@@ -700,7 +698,6 @@
     "ghost:author": "https://demo.ghost.io/author/ghost/rss/",
     "ghost:blog": "https://demo.ghost.io/rss/",
     "ghost:collection": "https://unprecedented.ghost.io/archive/rss/",
-    "ghost:private": false, // The site is private to its members.
     "ghost:tag": "https://demo.ghost.io/tag/getting-started/rss/"
   },
   "gitea": {
@@ -740,7 +737,6 @@
       "https://github.com/orgs/community/discussions.atom"
     ],
     "github:file-history": "https://github.com/macieklamberski/feedscout/commits/main/package.json.atom",
-    "github:private-activity": false, // The feed is private to its owner.
     "github:releases": "https://github.com/macieklamberski/feedscout/releases.atom",
     "github:tags": "https://github.com/macieklamberski/feedscout/tags.atom",
     "github:wiki": "https://github.com/microsoft/vscode/wiki.atom"
@@ -758,9 +754,6 @@
       "https://gitlab.com/gitlab-org/gitlab.atom"
     ],
     "gitlab:branch-commits": "https://gitlab.com/gitlab-org/gitlab/-/commits/master?format=atom",
-    "gitlab:dashboard": false, // The feeds are private to their owner.
-    "gitlab:dashboard-issues": false, // The feeds are private to their owner.
-    "gitlab:dashboard-merge-requests": false, // The feeds are private to their owner.
     "gitlab:group-issues": "https://gitlab.com/groups/fdroid/-/issues.atom",
     "gitlab:group-merge-requests": "https://gitlab.com/groups/fdroid/-/merge_requests.atom",
     "gitlab:issues": "https://gitlab.com/gitlab-org/gitlab/-/issues.atom",
@@ -775,12 +768,6 @@
     ]
   },
   "goodreads": {
-    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
-    "goodreads:private-reviews": false,
-    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
-    "goodreads:private-shelf": false,
-    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
-    "goodreads:private-updates": false,
     "goodreads:reviews": false, // Goodreads removed RSS in October 2026, so every feed answers 404.
     "goodreads:shelf": false, // Goodreads removed RSS in October 2026, so every feed answers 404.
     "goodreads:updates": false // Goodreads removed RSS in October 2026, so every feed answers 404.
@@ -810,7 +797,6 @@
     "habr:hub-posts": "https://habr.com/en/rss/hubs/javascript/posts",
     "habr:news": "https://habr.com/ru/rss/news/",
     "habr:search": "https://habr.com/ru/rss/search/?order=date&q=%5BJabber%5D&target_type=posts",
-    "habr:subscriptions": false, // The feed is private to its owner.
     "habr:tag": "https://habr.com/ru/rss/tag/haskell/",
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
   },
@@ -1183,7 +1169,6 @@
     "lobsters:comments": "https://lobste.rs/comments.rss",
     "lobsters:domain": "https://lobste.rs/domains/github.com.rss",
     "lobsters:newest": "https://lobste.rs/newest.rss",
-    "lobsters:private": false, // The feed is private to its owner.
     "lobsters:stories": "https://lobste.rs/rss",
     "lobsters:tag": "https://lobste.rs/t/programming.rss",
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
@@ -1566,13 +1551,9 @@
   },
   "pinboard": {
     "pinboard:bookmarks": "https://feeds.pinboard.in/rss/u:pinboard/",
-    "pinboard:network": false, // The feed is private to its owner.
     "pinboard:popular": "https://feeds.pinboard.in/rss/popular/",
-    "pinboard:private-bookmarks": false, // The feeds are private to their owner.
-    "pinboard:private-tag": false, // The feeds are private to their owner.
     "pinboard:recent": "https://feeds.pinboard.in/rss/recent/",
     "pinboard:source": "https://feeds.pinboard.in/rss/u:friedelitis/from:twitter",
-    "pinboard:starred": false, // The feed is private to its owner.
     // Every site-wide tag feed, as https://feeds.pinboard.in/rss/t:llm/, answered 500 on 2026-09-26
     // and 2026-11-14 while Pinboard's search backend was down.
     "pinboard:tag": false,
@@ -1827,7 +1808,6 @@
     "rss-com:podcast": "https://media.rss.com/podcasting101/feed.xml"
   },
   "rubygems": {
-    "rubygems:dashboard": false, // The feed is private to its owner.
     "rubygems:latest-gems": "https://rubygems.org/gems.atom",
     "rubygems:versions": "https://rubygems.org/gems/rails/versions.atom"
   },
@@ -2070,9 +2050,7 @@
     ],
     "substack:newsletter-section": "https://biggersisterchannel.substack.com/feed?sectionId=194387",
     "substack:podcast": "https://api.substack.com/feed/podcast/1055993.rss",
-    "substack:podcast-section": "https://api.substack.com/feed/podcast/1047751/s/25347.rss",
-    "substack:private-podcast": false, // The feeds are private to their listener or to Spotify.
-    "substack:spotify-podcast": false // The feeds are private to their listener or to Spotify.
+    "substack:podcast-section": "https://api.substack.com/feed/podcast/1047751/s/25347.rss"
   },
   "svbtle": {
     "svbtle:posts": "https://dcurt.is/feed"

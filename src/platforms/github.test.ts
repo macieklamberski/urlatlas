@@ -12,8 +12,6 @@ import { github } from './github.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://github.com/alice.atom', { key: 'github:activity' }],
-  ['https://github.com/alice.private.atom?token=ABC12345', { key: 'github:private-activity' }],
-  ['https://github.com/alice.private.atom', { key: 'github:private-activity' }],
   ['https://github.com/acme/app/releases.atom', { key: 'github:releases' }],
   ['https://github.com/acme/app/commits.atom', { key: 'github:commits' }],
   ['https://github.com/acme/app/tags.atom', { key: 'github:tags' }],
@@ -256,6 +254,12 @@ describe('github', () => {
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a private activity feed', () => {
+      const value = 'https://github.com/alice.private.atom?token=ABC12345'
+
+      expect(github.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a dotted name in place of the owner', () => {
       const value = 'https://github.com/robots.txt.atom'
 
@@ -319,25 +323,6 @@ describe('github', () => {
     it('should build the activity feed of an owner', () => {
       const value = github.feeds.getFeedUrl('activity', { values: { owner: 'alice' } })
       const expected = 'https://github.com/alice.atom'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should build the private activity feed with its token', () => {
-      const value = github.feeds.getFeedUrl('private-activity', {
-        values: {
-          owner: 'alice',
-          token: 'ABC12345',
-        },
-      })
-      const expected = 'https://github.com/alice.private.atom?token=ABC12345'
-
-      expect(value).toBe(expected)
-    })
-
-    it('should build the private activity feed without a token', () => {
-      const value = github.feeds.getFeedUrl('private-activity', { values: { owner: 'alice' } })
-      const expected = 'https://github.com/alice.private.atom'
 
       expect(value).toBe(expected)
     })

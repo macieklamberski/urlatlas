@@ -15,15 +15,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://index.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://bundler.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
-  ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef', { key: 'rubygems:dashboard' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://www.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
 ]
-
-const feedMainUrls = ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef']
 
 const feedPageValues: Array<string> = [
   'https://rubygems.org/',
@@ -88,14 +85,8 @@ describe('rubygems', () => {
       expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for the dashboard feed without an API key', () => {
-      const value = 'https://rubygems.org/dashboard.atom'
-
-      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the dashboard feed on the index host', () => {
-      const value = 'https://index.rubygems.org/dashboard.atom?api_key=0123456789abcdef'
+    it('should return undefined for the dashboard feed of a signed-in user', () => {
+      const value = 'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef'
 
       expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -145,13 +136,6 @@ describe('rubygems', () => {
 
       expect(rubygems.feeds.getFeedUrl('latest-gems')).toBe(expected)
     })
-
-    it('should build the dashboard feed with an API key', () => {
-      const value = { apiKey: '0123456789abcdef' }
-      const expected = 'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef'
-
-      expect(rubygems.feeds.getFeedUrl('dashboard', { values: value })).toBe(expected)
-    })
   })
 
   describe('getFeedEntry', () => {
@@ -176,10 +160,6 @@ describe('rubygems', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expectMainFeedUrl(rubygems, [value, value], false)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [rubygems])).toBeUndefined()
     })

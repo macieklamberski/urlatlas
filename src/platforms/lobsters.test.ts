@@ -11,7 +11,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lobste.rs/domains/example.com.rss', { key: 'lobsters:domain' }],
   ['https://lobste.rs/~alice/stories.rss', { key: 'lobsters:user-stories' }],
   ['https://lobste.rs/rss', { key: 'lobsters:stories' }],
-  ['https://lobste.rs/rss?token=abc123', { key: 'lobsters:private' }],
+  ['https://lobste.rs/rss?token=abc123', { key: 'lobsters:stories' }],
   ['https://lobste.rs/top/1w.rss', { key: 'lobsters:top' }],
   ['https://lobste.rs/top/1w/rss', { key: 'lobsters:top' }],
   ['https://lobste.rs/top/rss', { key: 'lobsters:top' }],
@@ -22,7 +22,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.lobste.rs/t/kotlin.rss', { key: 'lobsters:tag' }],
-  ['http://www.lobste.rs/rss?token=abc123', { key: 'lobsters:private' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -33,7 +32,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.lobste.rs/t/kotlin.rss', 'https://lobste.rs/t/kotlin.rss'],
-  ['http://www.lobste.rs/rss?token=abc123', 'http://lobste.rs/rss?token=abc123'],
 ]
 
 const pageCases: Array<PageCase> = [
