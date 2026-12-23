@@ -11,13 +11,12 @@ const checks = {
   userId: isFlickrNsid,
   id: isFlickrNsid,
   number: digitsRegex,
-  farm: digitsRegex,
   size: stockSizeRegex,
 }
 
-// A member without a buddyicon is redirected to a stock `buddyicon.gif` or one of the numbered
-// `bbuddyicon` images on combo.staticflickr.com, each of which it also serves in four sizes.
-// www.flickr.com serves the same `buddyicon.gif`.
+// A member without a buddyicon gets a stock `buddyicon.gif` or a numbered `bbuddyicon` image, the
+// same files under `/pw/images/` and `/g/images/`. www.flickr.com redirects such a member to
+// `/g/imagesbuddyicon.gif`, which answers 404 with an image body.
 const icons = iconRows([
   {
     key: 'profile',
@@ -29,6 +28,13 @@ const icons = iconRows([
       '{scheme}://combo.staticflickr.com/pw/images/bbuddyicon{number}.png',
       '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}_{size}.png',
       '{scheme}://combo.staticflickr.com/pw/images/buddyicon{number}.png',
+      '{scheme}://combo.staticflickr.com/g/images/buddyicon.gif',
+      '{scheme}://combo.staticflickr.com/g/images/buddyicon.jpg',
+      '{scheme}://combo.staticflickr.com/g/images/bbuddyicon{number}_{size}.png',
+      '{scheme}://combo.staticflickr.com/g/images/bbuddyicon{number}.png',
+      '{scheme}://combo.staticflickr.com/g/images/buddyicon{number}_{size}.png',
+      '{scheme}://combo.staticflickr.com/g/images/buddyicon{number}.png',
+      '{scheme}://combo.staticflickr.com/g/imagesbuddyicon.gif',
     ],
     isPlaceholder: true,
   },
