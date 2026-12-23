@@ -54,8 +54,8 @@ const embeds = embedRows([
     page: { main: 'https://vimeo.com/event/{eventId}' },
   },
   // The player reads its fragment by name and in any order, beside settings such as `title=0`, and
-  // ignores a start in the query. A main URL moves a query start into the fragment unless the
-  // fragment names its own, and drops settings glued on with `?`, as `#t=4m16s?title=0`.
+  // ignores a start in the query. A main URL moves a query start there unless the fragment has a
+  // start or an empty `end=`, and drops settings glued on with `?`, as `#t=4m16s?title=0`.
   {
     key: 'video',
     main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}#{&t,end}',
@@ -158,7 +158,7 @@ const embeds = embedRows([
     ],
     page: { main: 'https://vimeo.com/{id}/{h}' },
   },
-  // A fragment the row above refuses, as an empty `#t=`, reads as the video alone.
+  // An empty or repeated start or end, as `#t=`, is refused above and reads as the video alone.
   {
     key: 'video',
     main: 'https://player.vimeo.com/video/{id}?h={h}{&loop}',
