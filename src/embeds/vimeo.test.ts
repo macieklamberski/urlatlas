@@ -12,11 +12,15 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://player.vimeo.com/video/76979871?loop=1', 'video', { id: '76979871', loop: '1' }],
   ['https://player.vimeo.com/video/39880751#t=64', 'video', { id: '39880751', t: '64' }],
-  ['https://player.vimeo.com/video/39880751?t=10s#t=64', 'video', { id: '39880751', t: '64' }],
+  [
+    'https://player.vimeo.com/video/39880751?t=10s#t=64',
+    'video',
+    { id: '39880751', queryT: '10s', t: '64' },
+  ],
   [
     'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
     'video',
-    { id: '1183093083', t: '4m16s', glued: 'title=0&byline=0' },
+    { id: '1183093083', t: '4m16s', glued: 'title=0' },
   ],
   [
     'https://player.vimeo.com/video/1183093083#t=4m16s&title=0&byline=0',
