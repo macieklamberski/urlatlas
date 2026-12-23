@@ -203,7 +203,8 @@ export type PlatformBase = {
   // check still reads any value of the right shape, so a value the platform adds later reads too.
   values?: Record<string, ReadonlyArray<string>>
   // The pages a feed of one user or project names as its site in place of the page it follows, as
-  // the platform's front page or its company's blog.
+  // the platform's front page or its company's blog. Each is listed once, so compare them without
+  // the scheme and `www`.
   genericSites?: ReadonlyArray<string>
 }
 
