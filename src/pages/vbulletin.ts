@@ -26,6 +26,14 @@ const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/clientscript/vbulletin-core.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup-{version}.js' },
+  // A build writes the page it is given. A read tries the feed of the site first.
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}?t={threadId}', isBuildOnly: true },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}?p={postId}', isBuildOnly: true },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}?u={userId}', isBuildOnly: true },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}?{id}-{title}', isBuildOnly: true },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}?{id}', isBuildOnly: true },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}', isBuildOnly: true },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{page}', isBuildOnly: true },
   {
     key: 'script',
     main: '{scheme}://{host}{/base*}/',

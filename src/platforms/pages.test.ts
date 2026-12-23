@@ -53,6 +53,10 @@ const selfHostedCases: Array<DeclaredPartCase> = [
   [platforms.discuz, 'https://example.com/home.php?mod=space&uid=3'],
   [platforms.discuz, 'https://example.com/portal.php?mod=list&catid=3'],
   [platforms.discuz, 'https://example.com/portal.php?mod=view&aid=3'],
+  [platforms.discuz, 'https://example.com/misc.php?mod=tag&id=7'],
+  [platforms.discuz, 'https://example.com/attachment.php?aid=12'],
+  [platforms.discuz, 'https://example.com/space.php?id=12'],
+  [platforms.discuz, 'https://example.com/plugin.php?id=sign:list&mod=month'],
   [platforms.dokuwiki, 'https://example.com/wiki/?id=manual:start'],
   [platforms.drupal, 'https://example.com/?q=node/12'],
   [platforms.fluxbb, 'https://example.com/viewtopic.php?pid=678'],
@@ -146,12 +150,24 @@ const pageLinkCases: Array<[platform: Pick<Platform, 'pages'>, url: string, page
   [platforms.discuz, 'https://example.com/portal.php?mod=rss', 'https://example.com/'],
   [platforms.discuzLegacy, 'https://example.com/bbs/rss.php?auth=0', 'https://example.com/bbs/'],
   [
+    platforms.discuz,
+    'https://example.com/member.php?mod=getpasswd&uid=5&id=aB3xYz',
+    'https://example.com/member.php?mod=getpasswd&uid=5',
+  ],
+  [
+    platforms.discuz,
+    'https://example.com/forum.php?mod=attachment&aid=MTJ8YWJjMTIzfDE2MDAwMDAwMDB8NQ',
+    'https://example.com/forum.php?mod=attachment',
+  ],
+  [
     platforms.drupal,
     'https://example.com/?q=taxonomy/term/3/feed',
     'https://example.com/?q=taxonomy/term/3',
   ],
   [platforms.drupal, 'https://example.com/?q=en/rss.xml', 'https://example.com/?q=en'],
   [platforms.drupal, 'https://example.com/?q=rss.xml', 'https://example.com/'],
+  [platforms.drupal, 'https://example.com/?q=', 'https://example.com/'],
+  [platforms.drupal, 'https://example.com/?q=node/12&q=node/13', 'https://example.com/'],
   [
     platforms.fluxbb,
     'https://example.com/extern.php?action=feed&fid=7&type=rss',
@@ -233,6 +249,34 @@ const pageLinkCases: Array<[platform: Pick<Platform, 'pages'>, url: string, page
   ],
 ]
 
+// Pages whose own values build them again.
+const builtCases: Array<DeclaredPartCase> = [
+  [platforms.discuz, 'https://example.com/bbs/'],
+  [platforms.discuz, 'https://example.com/index.php?mod=forumdisplay&fid=22'],
+  [platforms.discuz, 'https://example.com/viewthread.php?fid=22&tid=345'],
+  [platforms.discuz, 'https://example.com/forum.php?mod=viewthread&tid=345'],
+  [platforms.discuz, 'https://example.com/portal.php?mod=view&aid=3'],
+  [platforms.discuz, 'https://example.com/home.php?mod=space&uid=3'],
+  [platforms.discuz, 'https://example.com/thread-5-1-1.html'],
+  [platforms.drupal, 'https://example.com/?q=node/12'],
+  [platforms.fluxbb, 'https://example.com/viewtopic.php?pid=678'],
+  [platforms.fluxbb, 'https://example.com/profile.php?id=9'],
+  [platforms.fluxbb, 'https://example.com/index.php'],
+  [platforms.fluxbb, 'https://example.com/rules.html'],
+  [platforms.mybb, 'https://example.com/member.php?action=profile&uid=9'],
+  [platforms.mybb, 'https://example.com/portal.php'],
+  [platforms.phpbb, 'https://example.com/memberlist.php?mode=viewprofile&u=9'],
+  [platforms.phpbb, 'https://example.com/index.php'],
+  [platforms.textpattern, 'https://example.com/articles?id=12'],
+  [platforms.vbulletin, 'https://example.com/showthread.php?t=345'],
+  [platforms.vbulletin, 'https://example.com/showthread.php?p=678'],
+  [platforms.vbulletin, 'https://example.com/member.php?u=9'],
+  [platforms.vbulletin, 'https://example.com/showthread.php?345-spring-news'],
+  [platforms.vbulletin, 'https://example.com/showthread.php?345'],
+  [platforms.vbulletin, 'https://example.com/forum.php'],
+  [platforms.vbulletin, 'https://example.com/rules.html'],
+]
+
 describe('page tables', () => {
   it.each(hostedCases)('should write only the declared parts of %#', ({ pages }, url) => {
     const value = `${url}&made_up_token=abc123#made_up_token=abc123`
@@ -251,6 +295,20 @@ describe('page tables', () => {
 
   it.each(pageLinkCases)('should write the page a link opens %#', ({ pages }, value, expected) => {
     expect(pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
+
+  it.each(builtCases)('should build %# from the values of its own read', ({ pages }, value) => {
+    const { key, values } = pages.readUrl(value, { isAnyHost: true }) ?? {}
+
+    // The tables of several platforms share no key.
+    expect(pages.buildUrl(key as never, values)).toBe(value)
+  })
+
+  it('should read a Drupal page with an empty query path as the site', () => {
+    const value = 'https://example.com/data/feeds/custom.atom?sort=views&q=&tags=water'
+    const page = platforms.drupal.pages.readUrl(value, { isAnyHost: true })
+
+    expect(page?.key).toBe('site')
   })
 
   const commentUrls = [

@@ -16,6 +16,8 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/atom/?category={category}',
     ],
   },
+  // A build writes the article it is given. A read tries every other `id` row first.
+  { key: 'section', main: '{scheme}://{host}{/base*}/{section}?id={id}', isBuildOnly: true },
   {
     key: 'section',
     main: '{scheme}://{host}{/base*}{/tail*}?s={section}',

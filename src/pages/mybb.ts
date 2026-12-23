@@ -37,6 +37,13 @@ const pages = urlRows([
   { key: 'thread', main: '{scheme}://{host}{/base*}/showthread.php' },
   { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}.html' },
   { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}-{route}-{page}.html' },
+  // A build writes the page it is given. A read tries the feed of the site first.
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/{script}?action={action}&uid={userId}',
+    isBuildOnly: true,
+  },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}', isBuildOnly: true },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}',

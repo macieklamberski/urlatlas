@@ -16,6 +16,11 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}',
     aliases: ['{scheme}://{host}{/base*}/extern.php?tid={topicId}'],
   },
+  // A build writes the page it is given. A read tries the feed of the site first.
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}?pid={postId}', isBuildOnly: true },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}?id={userId}', isBuildOnly: true },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}', isBuildOnly: true },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{page}', isBuildOnly: true },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}',

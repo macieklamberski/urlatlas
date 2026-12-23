@@ -28,6 +28,13 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/viewforum.php?f={forumId}',
     aliases: ['{scheme}://{host}{/base*}/feed.php?f={forumId}'],
   },
+  // A build writes the page it is given. A read tries the feed of the site first.
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/{script}?mode={mode}&u={userId}',
+    isBuildOnly: true,
+  },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}', isBuildOnly: true },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}',
