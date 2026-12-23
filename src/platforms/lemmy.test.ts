@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { lemmy } from './lemmy.js'
 
@@ -75,6 +75,11 @@ const anyHostPageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/c/technology', 'not-a-url']
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/feeds/c/news.xml?sort=Hot', 'https://example.org/c/news?sort=Hot'],
+  ['https://example.org/feeds/u/alice.xml', 'https://example.org/u/alice'],
+]
 
 describe('lemmy', () => {
   describe('getFeedHint', () => {
@@ -432,6 +437,10 @@ describe('lemmy', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(lemmy.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.com/C/programming'
       const options = { base: [] }

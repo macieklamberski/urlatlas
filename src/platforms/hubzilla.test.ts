@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { hubzilla } from './hubzilla.js'
 
@@ -29,6 +29,11 @@ const rootPageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.org/']
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/feed/alice', 'https://example.org/channel/alice'],
+  ['https://example.org/hub/feed/alice', 'https://example.org/hub/channel/alice'],
+]
 
 describe('hubzilla', () => {
   describe('getFeedHint', () => {
@@ -106,6 +111,10 @@ describe('hubzilla', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(hubzilla.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.org/Channel/alice'
       const options = { base: [] }

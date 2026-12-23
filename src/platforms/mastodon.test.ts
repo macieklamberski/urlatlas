@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { mastodon } from './mastodon.js'
 
@@ -153,6 +153,13 @@ const refusedPageValues: Array<string> = [
   'https://example.com/blog/@user',
 ]
 
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/@alice.rss', 'https://example.org/@alice'],
+  ['https://example.org/users/alice.atom', 'https://example.org/users/alice'],
+  ['https://example.org/tags/news.rss', 'https://example.org/tags/news'],
+  ['https://example.org/@alice/tagged/news.json', 'https://example.org/@alice/tagged/news'],
+]
+
 describe('mastodon', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -271,6 +278,10 @@ describe('mastodon', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(mastodon.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.com/@user.RSS'
       const options = { base: [] }

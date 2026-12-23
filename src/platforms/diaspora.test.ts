@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { diaspora } from './diaspora.js'
 
@@ -57,6 +57,11 @@ const edgePageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = ['https://example.org/stream', 'https://example.org/']
 
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/public/alice.atom', 'https://example.org/public/alice'],
+  ['https://example.org/people/abc123.atom', 'https://example.org/people/abc123'],
+]
+
 describe('diaspora', () => {
   describe('getFeedHint', () => {
     it('should return undefined for a feed on a pod, which nothing in the URL names', () => {
@@ -110,6 +115,10 @@ describe('diaspora', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(diaspora.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(diaspora.pages, [value, key, params], false, { isAnyHost: true })
     })

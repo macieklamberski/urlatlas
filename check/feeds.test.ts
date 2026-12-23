@@ -30,11 +30,17 @@ const sampleReads = defaultPlatforms.flatMap(({ feeds, pages }) => {
     .flatMap(([, entry]) => entry)
     .filter(isString)
 
-  return samples.map((url) => ({
-    url,
-    page: pages?.readUrl(url),
-    isPageFeed: feeds.readUrl(pages?.getMainUrl(url) ?? '') !== undefined,
-  }))
+  return samples.map((url) => {
+    // A self-hosted platform's site is on a host no table names.
+    const options = { isAnyHost: feeds.readUrl(url) === undefined }
+    const mainUrl = pages?.getMainUrl(url, options)
+
+    return {
+      url,
+      page: pages?.readUrl(url, options),
+      isPageFeed: mainUrl !== undefined && feeds.readUrl(mainUrl, options) !== undefined,
+    }
+  })
 })
 
 type PageRead = (typeof sampleReads)[number]['page']
@@ -49,8 +55,18 @@ const getPageNames = (page: PageRead): Array<string> => {
     .flatMap(([, value]) => (isString(value) ? value : Object.values(value ?? {}).flat()))
 }
 
+// A search on Koha and Omeka keeps the whole query, its feed format included.
+const openQueryPages = [
+  'https://biblioteca.unach.edu.ec/cgi-bin/koha/opac-search.pl?q=agua&count=50&sort_by=acqdate_dsc&format=rss',
+  'https://digitalsc.lib.vt.edu/items/browse?collection=10&output=rss2',
+  'https://digitalsc.lib.vt.edu/items/browse?collection=10&output=atom',
+  'https://digitalsc.lib.vt.edu/items/browse?output=rss2',
+  'https://digitalsc.lib.vt.edu/items/browse?output=atom',
+]
+
 // Pages whose own name is a feed word.
 const feedWordPages = [
+  ...openQueryPages,
   'https://www.bing.com/news/search?q=rss&format=rss',
   'https://www.bing.com/search?q=rss&format=rss',
   'https://b.hatena.ne.jp/q/rss?mode=rss',
@@ -59,6 +75,9 @@ const feedWordPages = [
 ]
 
 const feedOnlyPages = [
+  ...openQueryPages,
+  // Koha shows its news on the catalog's front page, under another script.
+  'https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl',
   'https://gist.github.com/macieklamberski.atom',
   // A station has no page under its id, only its feed.
   'https://anchor.fm/s/133d445c/podcast/rss',

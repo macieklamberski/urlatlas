@@ -22,6 +22,11 @@ export const checks = { sectionId: positiveIntegerRegex }
 const pages = urlRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{domain}{/tail*}', checks: { domain: isOwnSiteHost } },
+  {
+    key: 'forum-section',
+    main: '{scheme}://{host}/forum/{sectionId}',
+    aliases: ['{scheme}://{host}/forum/{sectionId}-0-0-37'],
+  },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-{topic}{/tail*}' },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}/blog{/tail*}' },
