@@ -13,6 +13,7 @@ const embeds = embedRows([
     key: 'media',
     main: 'https://player.blubrry.com/?media_url={mediaUrl}',
     aliases: ['https://player.blubrry.com/?podcast_id={podcastId}&media_url={mediaUrl}'],
+    carriedUrl: 'mediaUrl',
   },
   {
     key: 'episode',

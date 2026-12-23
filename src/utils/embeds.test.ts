@@ -362,6 +362,65 @@ describe('defineEmbedUrls', () => {
   })
 })
 
+describe('defineEmbedUrls with a carried URL', () => {
+  const rows = embedRows([
+    {
+      key: 'file',
+      main: 'https://player.example.com/?file={file}{&title}',
+      aliases: ['https://player.example.com/play?file={file}{&title}'],
+      carriedUrl: 'file',
+    },
+  ])
+  const table = defineEmbedUrls(rows, { isQueryKept: false })
+
+  it('should build a URL that reads back the escapes of the carried URL', () => {
+    const value = { file: 'https://example.com/a%23b.mp3' }
+    const expected = 'https://player.example.com/?file=https://example.com/a%2523b.mp3'
+
+    expect(table.buildUrl('file', value)).toBe(expected)
+  })
+
+  it('should build a URL that reads back a plus sign of the carried URL', () => {
+    const value = { file: 'https://example.com/a+b.mp3' }
+    const expected = 'https://player.example.com/?file=https://example.com/a%2Bb.mp3'
+
+    expect(table.buildUrl('file', value)).toBe(expected)
+  })
+
+  it('should build nothing from a carried URL that holds half of an emoji', () => {
+    const value = { file: 'https://example.com/a\ud83d.mp3' }
+
+    expect(table.buildUrl('file', value)).toBeUndefined()
+  })
+
+  it('should build a carried URL with no escape as given', () => {
+    const value = { file: 'https://example.com/a.mp3' }
+    const expected = 'https://player.example.com/?file=https://example.com/a.mp3'
+
+    expect(table.buildUrl('file', value)).toBe(expected)
+  })
+
+  it('should build every spelling with the escapes of the carried URL', () => {
+    const value = { file: 'https://example.com/a%23b.mp3' }
+    const expected = [
+      'https://player.example.com/?file=https://example.com/a%2523b.mp3',
+      'https://player.example.com/play?file=https://example.com/a%2523b.mp3',
+    ]
+
+    expect(table.buildUrls('file', value)).toEqual(expected)
+  })
+
+  it('should keep the escapes of a value beside the carried URL', () => {
+    const value = {
+      file: 'https://example.com/a.mp3',
+      title: 'a%23b',
+    }
+    const expected = 'https://player.example.com/?file=https://example.com/a.mp3&title=a%23b'
+
+    expect(table.buildUrl('file', value)).toBe(expected)
+  })
+})
+
 describe('defineEmbedUrls with wrapper rows', () => {
   const rows = embedRows([
     { key: 'track', main: 'https://player.example.com/{?url,start}', unwrap: 'url' },
@@ -602,6 +661,16 @@ describe('defineEmbedUrls with wrapper rows', () => {
       start: '2',
     }
     const expected = 'https://player.example.com/?url=https://example.com/alice/song&start=2'
+
+    expect(table.buildUrl('track', value)).toBe(expected)
+  })
+
+  it('should build a wrapper that reads back an escaped # of the item', () => {
+    const value = {
+      user: 'alice',
+      track: 'song#2',
+    }
+    const expected = 'https://player.example.com/?url=https://example.com/alice/song%25232'
 
     expect(table.buildUrl('track', value)).toBe(expected)
   })

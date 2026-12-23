@@ -87,6 +87,14 @@ describe('office', () => {
     expectMainUrl(office, [value, expected], false)
   })
 
+  it('should build a player that reads back the escapes of its file', () => {
+    const value = { src: 'https://example.com/Q3%20report.xlsx' }
+    const expected =
+      'https://view.officeapps.live.com/op/embed.aspx?src=https://example.com/Q3%2520report.xlsx'
+
+    expect(office.buildUrl('document', value)).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(office, [value, key, params], true)
