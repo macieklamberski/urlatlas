@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { hatenaBookmark } from './hatenaBookmark.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -83,6 +83,12 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  ['https://b.hatena.ne.jp/hotentry.rss', 'hotentry', { scheme: 'https', host: 'b.hatena.ne.jp' }],
+  [
+    'https://b.hatena.ne.jp/entrylist/it.rss',
+    'entrylist',
+    { category: 'it', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
   ['https://b.hatena.ne.jp/hotentry', 'hotentry', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   ['https://b.hatena.ne.jp/hotentry/all', 'hotentry', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   [
@@ -257,6 +263,17 @@ const refusedPageValues: Array<string> = [
   'https://f.hatena.ne.jp/alice',
   'https://example.com/hotentry/it',
   'https://b.hatena.ne.jp.example.com/alice',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://b.hatena.ne.jp/alice.rss', 'https://b.hatena.ne.jp/alice'],
+  ['https://b.hatena.ne.jp/alice.rss?tag=travel', 'https://b.hatena.ne.jp/alice?tag=travel'],
+  ['https://b.hatena.ne.jp/hotentry.rss', 'https://b.hatena.ne.jp/hotentry'],
+  ['https://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry/all'],
+  ['https://b.hatena.ne.jp/hotentry/it.rss', 'https://b.hatena.ne.jp/hotentry/it'],
+  ['https://b.hatena.ne.jp/entrylist.rss', 'https://b.hatena.ne.jp/entrylist'],
+  ['https://b.hatena.ne.jp/entrylist/all.rss', 'https://b.hatena.ne.jp/entrylist/all'],
+  ['https://b.hatena.ne.jp/entrylist/it.rss', 'https://b.hatena.ne.jp/entrylist/it'],
 ]
 
 describe('hatenaBookmark', () => {
@@ -625,6 +642,10 @@ describe('hatenaBookmark', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(hatenaBookmark.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://b.hatena.ne.jp/Entrylist'
       const page = hatenaBookmark.pages.readUrl(value)

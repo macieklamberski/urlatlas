@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { snac } from './snac.js'
 
@@ -60,6 +60,11 @@ const edgeAnyHostPageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.org/', 'web+snac://example.org/alice']
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/alice.rss', 'https://example.org/alice'],
+  ['https://example.org/snac/alice.rss', 'https://example.org/snac/alice'],
+]
 
 describe('snac', () => {
   describe('getFeedHint', () => {
@@ -161,6 +166,10 @@ describe('snac', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(snac.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(snac.pages, [value, key, params], false, { isAnyHost: true })
     })

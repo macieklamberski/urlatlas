@@ -6,13 +6,13 @@ import { urlRows } from '../utils/rows.js'
 const pages = urlRows([
   {
     key: 'profile',
-    main: '{scheme}://{host}/@{username}.atom{/tail*}',
+    main: '{scheme}://{host}/@{username}{/tail*}',
     aliases: [
+      '{scheme}://{host}/@{username}.atom{/tail*}',
       '{scheme}://{host}/@{username}.rss{/tail*}',
       '{scheme}://{host}/@{username}.json{/tail*}',
     ],
   },
-  { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
 export const misskey = definePageUrls(pages, { lenient: { textCase: true } })

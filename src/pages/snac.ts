@@ -7,8 +7,11 @@ import { urlRows } from '../utils/rows.js'
 const pages = urlRows([
   { key: 'post', main: '{scheme}://{host}{/base*}/{user}/p/{postId}' },
   { key: 'history', main: '{scheme}://{host}{/base*}/{user}/h/{month}' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{user}.rss' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{user}' },
+  {
+    key: 'user',
+    main: '{scheme}://{host}{/base*}/{user}',
+    aliases: ['{scheme}://{host}{/base*}/{user}.rss'],
+  },
 ])
 
 export const snac = definePageUrls(pages, { lenient: { textCase: true, trailingSlash: true } })

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { hatenaFotolife } from './hatenaFotolife.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -90,6 +90,7 @@ const pageCases: Array<PageCase> = [
     'model',
     { username: 'alice_photos', model: 'DMC-GX7MK2' },
   ],
+  ['https://f.hatena.ne.jp/alice/anime/rss/', 'folder', { username: 'alice', folder: 'anime' }],
   ['https://f.hatena.ne.jp/alice_photos/', 'user', { username: 'alice_photos' }],
   [
     'https://f.hatena.ne.jp/alice/rss?model=iPhone+12+Pro+Max',
@@ -110,10 +111,6 @@ const pageCases: Array<PageCase> = [
   ['https://f.hatena.ne.jp/alice-/starfriends', 'star-friends', { username: 'alice-' }],
 ]
 
-const edgePageCases: Array<PageCase> = [
-  ['https://f.hatena.ne.jp/alice/anime/rss/', 'folder', { username: 'alice', folder: 'anime' }],
-]
-
 const refusedPageValues: Array<string> = [
   'https://f.hatena.ne.jp/123abc/',
   'https://f.hatena.ne.jp/',
@@ -121,6 +118,14 @@ const refusedPageValues: Array<string> = [
   'https://example.com/alice/',
   'not-a-url',
   'https://f.hatena.ne.jp/favicon.ico',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://f.hatena.ne.jp/alice/rss', 'https://f.hatena.ne.jp/alice/'],
+  ['https://f.hatena.ne.jp/alice/rss/', 'https://f.hatena.ne.jp/alice/'],
+  ['https://f.hatena.ne.jp/alice/anime/rss', 'https://f.hatena.ne.jp/alice/anime/'],
+  ['https://f.hatena.ne.jp/alice/rss?model=SC-04F', 'https://f.hatena.ne.jp/alice/?model=SC-04F'],
+  ['https://f.hatena.ne.jp/alice/rss/?model=SC-04F', 'https://f.hatena.ne.jp/alice/?model=SC-04F'],
 ]
 
 describe('hatenaFotolife', () => {
@@ -441,6 +446,10 @@ describe('hatenaFotolife', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(hatenaFotolife.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://f.hatena.ne.jp/alice/Favorite'
       const page = hatenaFotolife.pages.readUrl(value)
@@ -455,12 +464,6 @@ describe('hatenaFotolife', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hatenaFotolife.pages.readUrl(value)).toBeUndefined()
-    })
-
-    describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        expectSchemeRead(hatenaFotolife.pages, [value, key, params], true)
-      })
     })
   })
 })

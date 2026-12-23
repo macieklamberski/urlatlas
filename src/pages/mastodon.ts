@@ -7,22 +7,22 @@ import { urlRows } from '../utils/rows.js'
 const pages = urlRows([
   {
     key: 'tag',
-    main: '{scheme}://{host}/tags/{tag}.rss{/tail*}',
+    main: '{scheme}://{host}/tags/{tag}{/tail*}',
     aliases: [
+      '{scheme}://{host}/tags/{tag}.rss{/tail*}',
       '{scheme}://{host}/tags/{tag}.atom{/tail*}',
       '{scheme}://{host}/tags/{tag}.json{/tail*}',
     ],
   },
-  { key: 'tag', main: '{scheme}://{host}/tags/{tag}{/tail*}' },
   {
     key: 'profile',
-    main: '{scheme}://{host}/users/{username}.rss{/tail*}',
+    main: '{scheme}://{host}/users/{username}{/tail*}',
     aliases: [
+      '{scheme}://{host}/users/{username}.rss{/tail*}',
       '{scheme}://{host}/users/{username}.atom{/tail*}',
       '{scheme}://{host}/users/{username}.json{/tail*}',
     ],
   },
-  { key: 'profile', main: '{scheme}://{host}/users/{username}{/tail*}' },
   {
     key: 'replies',
     main: '{scheme}://{host}/@{username}/with_replies{/tail*}',
@@ -43,22 +43,22 @@ const pages = urlRows([
   },
   {
     key: 'tagged',
-    main: '{scheme}://{host}/@{username}/tagged/{tag}.rss{/tail*}',
+    main: '{scheme}://{host}/@{username}/tagged/{tag}{/tail*}',
     aliases: [
+      '{scheme}://{host}/@{username}/tagged/{tag}.rss{/tail*}',
       '{scheme}://{host}/@{username}/tagged/{tag}.atom{/tail*}',
       '{scheme}://{host}/@{username}/tagged/{tag}.json{/tail*}',
     ],
   },
-  { key: 'tagged', main: '{scheme}://{host}/@{username}/tagged/{tag}{/tail*}' },
   {
     key: 'profile',
-    main: '{scheme}://{host}/@{username}.rss{/tail*}',
+    main: '{scheme}://{host}/@{username}{/tail*}',
     aliases: [
+      '{scheme}://{host}/@{username}.rss{/tail*}',
       '{scheme}://{host}/@{username}.atom{/tail*}',
       '{scheme}://{host}/@{username}.json{/tail*}',
     ],
   },
-  { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
 export const mastodon = definePageUrls(pages, { lenient: { textCase: true } })

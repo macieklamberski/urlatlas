@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { misskey } from './misskey.js'
 
@@ -67,6 +67,12 @@ const refusedPageValues: Array<string> = [
   'https://misskey.io/',
   'https://misskey.io/@',
   'https://misskey.io/notes/@alice',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/@alice.atom', 'https://example.org/@alice'],
+  ['https://example.org/@alice.rss', 'https://example.org/@alice'],
+  ['https://example.org/@alice.json', 'https://example.org/@alice'],
 ]
 
 describe('misskey', () => {
@@ -197,6 +203,10 @@ describe('misskey', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(misskey.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       expectRead(misskey.pages, [value, key, params], false, { base: [] })
     })

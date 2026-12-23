@@ -17,12 +17,26 @@ const isOwnSiteHost = (host: string): boolean => {
 // A forum section id is a number from 1 up: section 0 is the forum index.
 export const checks = { sectionId: positiveIntegerRegex }
 
+// A section's feed holds `0-0-37` where a topic's address names the topic.
+const isTopic = (value: string): boolean => {
+  return value !== '0-0-37'
+}
+
 // The apex and `www` run uCoz itself. A site on its own domain is known only by its
 // cookie, so its path is read under its origin. Forum section 0 is the forum index.
 const pages = urlRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{domain}{/tail*}', checks: { domain: isOwnSiteHost } },
-  { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-{topic}{/tail*}' },
+  {
+    key: 'forum-section',
+    main: '{scheme}://{host}/forum/{sectionId}-{topic}{/tail*}',
+    checks: { topic: isTopic },
+  },
+  {
+    key: 'forum-section',
+    main: '{scheme}://{host}/forum/{sectionId}',
+    aliases: ['{scheme}://{host}/forum/{sectionId}-0-0-37'],
+  },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}/blog{/tail*}' },
   { key: 'board', main: '{scheme}://{host}/board{/tail*}' },

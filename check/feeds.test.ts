@@ -4,6 +4,9 @@ import { defaultPlatforms } from '../src/exports/index.js'
 import feeds from './feeds.jsonc'
 import { deprecationsKey } from './utils.js'
 
+const feedWordRegex = /^(?:rss2?|atom|feeds?|index)$|\.(?:rss|xml|atom|rdf)$/i
+const wordsRegex = /\w+/g
+
 const {
   [deprecationsKey]: deprecations,
   ...checkList
@@ -21,6 +24,64 @@ const isSample = (entry: unknown): boolean => {
   return urls.length > 0 && urls.every((url) => isString(url) && parseUrl(url) !== undefined)
 }
 
+const sampleReads = defaultPlatforms.flatMap(({ feeds, pages }) => {
+  const samples = entries
+    .filter(([key]) => key.startsWith(`${feeds.platform}:`))
+    .flatMap(([, entry]) => entry)
+    .filter(isString)
+
+  return samples.map((url) => {
+    // A self-hosted platform's site is on a host no table names.
+    const options = { isAnyHost: feeds.readUrl(url) === undefined }
+    const mainUrl = pages?.getMainUrl(url, options)
+
+    return {
+      url,
+      page: pages?.readUrl(url, options),
+      isPageFeed: mainUrl !== undefined && feeds.readUrl(mainUrl, options) !== undefined,
+    }
+  })
+})
+
+type PageRead = (typeof sampleReads)[number]['page']
+
+// The values that name the page. One that only an alias writes, as the `atom` of GitLab's
+// `?format=atom`, names the feed's format.
+const getPageNames = (page: PageRead): Array<string> => {
+  const written: Array<string> = page?.row.main.match(wordsRegex) ?? []
+
+  return Object.entries(page?.values ?? {})
+    .filter(([name]) => written.includes(name))
+    .flatMap(([, value]) => (isString(value) ? value : Object.values(value ?? {}).flat()))
+}
+
+// A search on Koha and Omeka keeps the whole query, its feed format included.
+const openQueryPages = [
+  'https://biblioteca.unach.edu.ec/cgi-bin/koha/opac-search.pl?q=agua&count=50&sort_by=acqdate_dsc&format=rss',
+  'https://digitalsc.lib.vt.edu/items/browse?collection=10&output=rss2',
+  'https://digitalsc.lib.vt.edu/items/browse?collection=10&output=atom',
+  'https://digitalsc.lib.vt.edu/items/browse?output=rss2',
+  'https://digitalsc.lib.vt.edu/items/browse?output=atom',
+]
+
+// Pages whose own name is a feed word.
+const feedWordPages = [
+  ...openQueryPages,
+  'https://www.bing.com/news/search?q=rss&format=rss',
+  'https://www.bing.com/search?q=rss&format=rss',
+  'https://b.hatena.ne.jp/q/rss?mode=rss',
+  'https://index.medium.com/feed',
+  'https://index.medium.com/feed/tagged/work',
+]
+
+const feedOnlyPages = [
+  ...openQueryPages,
+  // Koha shows its news on the catalog's front page, under another script.
+  'https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl',
+  // A station has no page under its id, only its feed.
+  'https://anchor.fm/s/133d445c/podcast/rss',
+]
+
 describe('feeds check list', () => {
   it('should hold a sample or a skip for every feed of every platform table', () => {
     const listed = entries.map(([key]) => key)
@@ -36,6 +97,26 @@ describe('feeds check list', () => {
     const value = entries
       .filter(([, entry]) => !isSkip(entry) && !isSample(entry))
       .map(([key]) => key)
+    const expected: Array<string> = []
+
+    expect(value).toEqual(expected)
+  })
+
+  it('should hold no sample that reads as a page named by its feed path', () => {
+    const value = sampleReads
+      .filter(({ page }) => getPageNames(page).some((name) => feedWordRegex.test(name)))
+      .map(({ url }) => url)
+      .filter((url) => !feedWordPages.includes(url))
+    const expected: Array<string> = []
+
+    expect(value).toEqual(expected)
+  })
+
+  it('should hold no sample whose page links a feed', () => {
+    const value = sampleReads
+      .filter(({ isPageFeed }) => isPageFeed)
+      .map(({ url }) => url)
+      .filter((url) => !feedOnlyPages.includes(url))
     const expected: Array<string> = []
 
     expect(value).toEqual(expected)

@@ -6,10 +6,16 @@ import { urlRows } from '../utils/rows.js'
 // page names the profile by guid.
 const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}/u/{username}{/tail*}' },
-  { key: 'public', main: '{scheme}://{host}/public/{username}.{format}{/tail*}' },
-  { key: 'public', main: '{scheme}://{host}/public/{username}{/tail*}' },
-  { key: 'people', main: '{scheme}://{host}/people/{username}.{format}{/tail*}' },
-  { key: 'people', main: '{scheme}://{host}/people/{username}{/tail*}' },
+  {
+    key: 'public',
+    main: '{scheme}://{host}/public/{username}{/tail*}',
+    aliases: ['{scheme}://{host}/public/{username}.{format}{/tail*}'],
+  },
+  {
+    key: 'people',
+    main: '{scheme}://{host}/people/{username}{/tail*}',
+    aliases: ['{scheme}://{host}/people/{username}.{format}{/tail*}'],
+  },
 ])
 
 export const diaspora = definePageUrls(pages, { lenient: { textCase: true } })

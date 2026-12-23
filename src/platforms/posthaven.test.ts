@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { posthaven } from './posthaven.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -66,6 +66,10 @@ const refusedPageValues: Array<string> = [
 ]
 
 const feedMainUrls = ['http://erin.posthaven.com/posts.atom']
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://alice.posthaven.com/tag/travel.atom', 'https://alice.posthaven.com/tag/travel'],
+]
 
 describe('posthaven', () => {
   describe('getFeedHint', () => {
@@ -181,6 +185,10 @@ describe('posthaven', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(posthaven.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://alice.posthaven.com/Tag/Feature%20Releases'
       const expected = 'tag'

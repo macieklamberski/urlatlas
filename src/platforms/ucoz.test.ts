@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
 import { ucoz } from './ucoz.js'
 
@@ -133,6 +133,10 @@ const rootPageCases: Array<PageCase> = [
 
 const edgeRootPageCases: Array<PageCase> = [
   ['https://example.ucoz.ru/Load/', 'load', { scheme: 'https', host: 'example.ucoz.ru' }],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/forum/12-0-0-37', 'https://example.org/forum/12'],
 ]
 
 describe('ucoz', () => {
@@ -339,6 +343,21 @@ describe('ucoz', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a forum topic', () => {
+      const values = {
+        host: 'example.org',
+        sectionId: '12',
+        topic: '5-1',
+      }
+      const expected = 'https://example.org/forum/12-5-1'
+
+      expect(ucoz.pages.buildUrl('forum-section', values)).toBe(expected)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(ucoz.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(ucoz.pages, [value, key, params], false)
     })

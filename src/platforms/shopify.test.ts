@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { shopify } from './shopify.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -103,6 +103,22 @@ const refusedPageValues: Array<string> = [
   'https://example.com/xx/blogs/news',
   'https://example.com/blogs/.atom',
   'https://example.com/blogs',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.myshopify.com/blogs/news.atom', 'https://example.myshopify.com/blogs/news'],
+  [
+    'https://example.myshopify.com/fr/blogs/news.atom',
+    'https://example.myshopify.com/fr/blogs/news',
+  ],
+  [
+    'https://example.myshopify.com/blogs/news/tagged/travel.atom',
+    'https://example.myshopify.com/blogs/news/tagged/travel',
+  ],
+  [
+    'https://example.myshopify.com/fr/blogs/news/tagged/travel.atom',
+    'https://example.myshopify.com/fr/blogs/news/tagged/travel',
+  ],
 ]
 
 describe('shopify', () => {
@@ -261,6 +277,10 @@ describe('shopify', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(shopify.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.myshopify.com/Blogs/news'
       const page = shopify.pages.readUrl(value)
