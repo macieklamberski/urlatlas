@@ -29,13 +29,6 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/response/show/image_original_url'],
   },
-  // A user's podcast feed carries the user id in place of a show id.
-  {
-    key: 'podcast',
-    main: '{scheme}://api.spreaker.com/v2/users/{userId}',
-    isBuildOnly: true,
-    pointers: ['/response/user/image_original_url'],
-  },
 ])
 
 export const spreaker = defineIconUrls(icons, { checks })
