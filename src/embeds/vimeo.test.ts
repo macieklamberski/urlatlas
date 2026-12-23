@@ -956,6 +956,19 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
+  [
+    'https://player.vimeo.com/video/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  ['https://player.vimeo.com/video/76979871?t=45#end=', 'https://player.vimeo.com/video/76979871'],
+  [
+    'https://vimeo.com/76979871?h=a52724358e&t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/76979871/a52724358e?t=45#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
