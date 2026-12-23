@@ -6,7 +6,13 @@ import { digitsRegex } from '../utils/urls.js'
 // The sizes a stock buddyicon is served in.
 const stockSizeRegex = /^[lmrs]$/
 
-const checks = { nsid: isFlickrNsid, number: digitsRegex, size: stockSizeRegex }
+const checks = {
+  nsid: isFlickrNsid,
+  userId: isFlickrNsid,
+  id: isFlickrNsid,
+  number: digitsRegex,
+  size: stockSizeRegex,
+}
 
 // A member without a buddyicon is redirected to a stock `buddyicon.gif` or one of the numbered
 // `bbuddyicon` images on combo.staticflickr.com, each of which it also serves in four sizes.
@@ -37,6 +43,33 @@ const icons = iconRows([
       '{scheme}://{host}/{server}/buddyicons/{nsid}_s.jpg',
       '{scheme}://{host}/{server}/buddyicons/{nsid}.jpg',
     ],
+  },
+  // www.flickr.com redirects the buddyicon of an NSID to the image. A member page may name a path
+  // alias in place of the NSID, which answers 404 here.
+  { key: 'profile', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  {
+    key: 'photostream',
+    main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
+    isBuildOnly: true,
+  },
+  {
+    key: 'favorites',
+    main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'albums', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  { key: 'userTag', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
+  {
+    key: 'galleries',
+    main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg',
+    isBuildOnly: true,
+  },
+  { key: 'group', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  { key: 'group-pool', main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg', isBuildOnly: true },
+  {
+    key: 'group-discuss',
+    main: '{scheme}://www.flickr.com/buddyicons/{id}.jpg',
+    isBuildOnly: true,
   },
 ])
 
