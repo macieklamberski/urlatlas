@@ -1,3 +1,4 @@
+import { filterQuery, parseUrl } from 'trousse'
 import {
   checks,
   customDomainChecks,
@@ -61,7 +62,29 @@ const feeds = feedRows([
   },
 ])
 
+// The parameters that narrow a newsletter's feed: a section by its id or its slug, and a tag.
+const queryParams = ['sectionId', 'section', 'tag']
+
+// A subscriber's link adds a private `token`, which a main URL leaves out.
+const dropPrivateParams = (url: string): string => {
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl?.search) {
+    return url
+  }
+
+  const query = filterQuery(parsedUrl, (name) => queryParams.includes(name))
+
+  if (query === parsedUrl.search) {
+    return url
+  }
+
+  parsedUrl.search = query
+
+  return parsedUrl.href
+}
+
 export const substack = withFeedBuildHooks(
   defineFeedUrls('substack', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  { values: dropMalformedHost('customDomain') },
+  { values: dropMalformedHost('customDomain'), url: dropPrivateParams },
 )

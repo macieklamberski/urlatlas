@@ -150,6 +150,19 @@ const malformedCustomDomains: Array<string> = [
   'social.example.com.',
 ]
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  ['https://alice.substack.com/feed?token=abc-123', 'https://alice.substack.com/feed'],
+  [
+    'https://alice.substack.com/feed?token=abc-123&sectionId=12345',
+    'https://alice.substack.com/feed?sectionId=12345',
+  ],
+  [
+    'https://alice.substack.com/feed?section=essays&token=abc-123&tag=science',
+    'https://alice.substack.com/feed?section=essays&tag=science',
+  ],
+  ['https://alice.substack.com/feed.xml?token=abc-123', 'https://alice.substack.com/feed'],
+]
+
 describe('substack', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -572,6 +585,16 @@ describe('substack', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
+      expect(substack.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should keep the spelling of a tag', () => {
+      const value = 'https://alice.substack.com/feed?tag=a+b%20c'
+
+      expect(substack.feeds.getMainFeedUrl(value)).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(substack, [value, expected], false)
     })
