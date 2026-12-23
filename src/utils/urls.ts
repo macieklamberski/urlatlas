@@ -15,8 +15,6 @@ export const signedDigitsRegex = /^-?\d+$/
 export const slashlessRegex = /^[^/]+$/
 // One or more characters, none of them a dot.
 export const dotlessRegex = /^[^.]+$/
-// One or more characters, the first of them not a dot.
-export const noLeadingDotRegex = /^[^.].*$/
 // One or more characters, none of them an ampersand.
 export const ampersandlessRegex = /^[^&]+$/
 // One or more characters, none of them a question mark.
