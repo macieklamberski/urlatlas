@@ -20,13 +20,16 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/forum.php?mod=forumdisplay&fid=22',
     'board',
-    { script: 'forum.php', boardId: '22', scheme: 'https', host: 'example.com' },
+    {
+      boardId: '22',
+      scheme: 'https',
+      host: 'example.com',
+    },
   ],
   [
     'https://example.com/bbs/forumdisplay.php?fid=22&page=2',
     'board',
     {
-      script: 'forumdisplay.php',
       boardId: '22',
       scheme: 'https',
       host: 'example.com',
@@ -67,7 +70,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/forum.php?fid=all',
     'site',
-    { script: 'forum.php', scheme: 'https', host: 'example.com' },
+    { script: 'forum.php', fid: 'all', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/thread-5-1-1.html',
@@ -194,6 +197,20 @@ describe('discuz', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(discuz.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it('should drop the signed key of a feed from its page', () => {
+      const value = 'https://example.com/forum.php?mod=rss&fid=22&auth=abc123'
+      const expected = 'https://example.com/forum.php?mod=forumdisplay&fid=22'
+
+      expect(discuz.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should drop the signed key of a feed from its page on an older version', () => {
+      const value = 'https://example.com/rss.php?fid=22&auth=abc123'
+      const expected = 'https://example.com/forumdisplay.php?fid=22'
+
+      expect(discuzLegacy.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
     })
 
     it('should return undefined for a page without any host', () => {

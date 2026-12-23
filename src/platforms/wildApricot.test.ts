@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { wildApricot } from './wildApricot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -47,6 +47,52 @@ const anyHostPageCases: Array<PageCase> = [
 
 const edgeAnyHostPageCases: Array<PageCase> = [
   ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://alice.wildapricot.org/RSS', 'home', { host: 'alice.wildapricot.org', scheme: 'https' }],
+  [
+    'https://alice.wildapricot.org/news/RSS',
+    'module',
+    {
+      host: 'alice.wildapricot.org',
+      path: ['news'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
+    'module',
+    {
+      host: 'alice.wildapricot.org',
+      path: ['page-12345'],
+      id: '67890',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
+    'module',
+    {
+      host: 'alice.wildapricot.org',
+      path: ['page-12345'],
+      id: '67890',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://alice.wildapricot.org/RSS', 'https://alice.wildapricot.org/'],
+  ['https://alice.wildapricot.org/news/RSS', 'https://alice.wildapricot.org/news'],
+  [
+    'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
+    'https://alice.wildapricot.org/page-12345',
+  ],
+  [
+    'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
+    'https://alice.wildapricot.org/page-12345',
+  ],
 ]
 
 describe('wildApricot', () => {
@@ -320,6 +366,14 @@ describe('wildApricot', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(wildApricot.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(wildApricot.pages, [value, expected], false)
+    })
+
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       expectRead(wildApricot.pages, [value, key, params], false, { isAnyHost: true })
     })

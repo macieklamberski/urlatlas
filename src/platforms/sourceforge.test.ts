@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { sourceforge } from './sourceforge.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -323,8 +323,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://sourceforge.net/p/example/bugs/feed',
-    'tool-page',
-    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: 'feed', scheme: 'https' },
+    'tool',
+    { host: 'sourceforge.net', project: 'example', tool: 'bugs', scheme: 'https' },
   ],
 ]
 
@@ -360,6 +360,365 @@ const refusedPageValues: Array<string> = [
   'https://sourceforge.net',
   'https://example.com',
   'https://sourceforge.net/mirror/example/activity/feed.atom',
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://sourceforge.net/projects/example/rss',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: '/',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/Win64',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'Win64',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/feed',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/feed.rss',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/feed.atom',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/news/feed',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'news',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/news/feed.rss',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'news',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/news/feed.atom',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'news',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/feed',
+    'forum',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: 'general',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/feed.rss',
+    'forum',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: 'general',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/feed.atom',
+    'forum',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: 'general',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3/feed',
+    'thread',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: 'general',
+      thread: 'a1b2c3',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3/feed.rss',
+    'thread',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: 'general',
+      thread: 'a1b2c3',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3/feed.atom',
+    'thread',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: 'general',
+      thread: 'a1b2c3',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed',
+    'tool-page',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'wiki',
+      page: 'Home',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed.rss',
+    'tool-page',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'wiki',
+      page: 'Home',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed.atom',
+    'tool-page',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'wiki',
+      page: 'Home',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'releases/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0/',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'releases/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=%2Freleases%2F1.0',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'releases/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/old%20files/1.0',
+    'files',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      path: 'old files/1.0',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=',
+    'project',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'bugs',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed.rss/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'bugs',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed.atom/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'bugs',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://sourceforge.net/projects/example/rss', 'https://sourceforge.net/projects/example'],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/',
+    'https://sourceforge.net/projects/example',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/Win64',
+    'https://sourceforge.net/projects/example/files/Win64/',
+  ],
+  ['https://sourceforge.net/p/example/feed', 'https://sourceforge.net/p/example'],
+  ['https://sourceforge.net/p/example/feed.rss', 'https://sourceforge.net/p/example'],
+  ['https://sourceforge.net/p/example/feed.atom', 'https://sourceforge.net/p/example'],
+  ['https://sourceforge.net/p/example/news/feed', 'https://sourceforge.net/p/example/news'],
+  ['https://sourceforge.net/p/example/news/feed.rss', 'https://sourceforge.net/p/example/news'],
+  ['https://sourceforge.net/p/example/news/feed.atom', 'https://sourceforge.net/p/example/news'],
+  [
+    'https://sourceforge.net/p/example/discussion/general/feed',
+    'https://sourceforge.net/p/example/discussion/general',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/feed.rss',
+    'https://sourceforge.net/p/example/discussion/general',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/feed.atom',
+    'https://sourceforge.net/p/example/discussion/general',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3/feed',
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3/feed.rss',
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3/feed.atom',
+    'https://sourceforge.net/p/example/discussion/general/thread/a1b2c3',
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed',
+    'https://sourceforge.net/p/example/wiki/Home',
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed.rss',
+    'https://sourceforge.net/p/example/wiki/Home',
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed.atom',
+    'https://sourceforge.net/p/example/wiki/Home',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0/',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/',
+    'https://sourceforge.net/projects/example/files/releases/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=%2Freleases%2F1.0',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/old%20files/1.0',
+    'https://sourceforge.net/projects/example/files/old%20files/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0&limit=20',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/releases/1.0/&limit=20',
+    'https://sourceforge.net/projects/example/files/releases/1.0/',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?limit=20',
+    'https://sourceforge.net/projects/example',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/&limit=20',
+    'https://sourceforge.net/projects/example',
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=',
+    'https://sourceforge.net/projects/example',
+  ],
+  ['https://sourceforge.net/p/example/bugs/feed/', 'https://sourceforge.net/p/example/bugs'],
 ]
 
 describe('sourceforge', () => {
@@ -835,6 +1194,14 @@ describe('sourceforge', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(sourceforge.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(sourceforge.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://sourceforge.net/P/nmap'
       const page = sourceforge.pages.readUrl(value)

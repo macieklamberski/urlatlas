@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { reddit } from './reddit.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -328,6 +328,7 @@ const pageCases: Array<PageCase> = [
       host: 'www.reddit.com',
       subreddit: 'programming',
       query: 'rust',
+      restrict: 'on',
       extension: 'rss',
       scheme: 'https',
     },
@@ -513,6 +514,143 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
   'https://www.reddit.com/subredditsfoo',
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://www.reddit.com/.rss', 'home', { host: 'www.reddit.com', scheme: 'https' }],
+  [
+    'https://www.reddit.com/top/.rss?t=week',
+    'site-sort',
+    {
+      host: 'www.reddit.com',
+      sort: 'top',
+      timeframe: 'week',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/new/.rss',
+    'site-sort',
+    {
+      host: 'www.reddit.com',
+      sort: 'new',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/search.rss?q=rust',
+    'site-search',
+    {
+      host: 'www.reddit.com',
+      query: 'rust',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/r/programming/comments/.rss',
+    'subreddit',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'programming',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/.rss',
+    'comments',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/r/examplesub/comments/abc123.rss',
+    'post',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'examplesub',
+      postId: 'abc123',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/abc123.rss',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/u/alice/comments/abc123.rss',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/r/examplesub/comments/abc123.json',
+    'post',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'examplesub',
+      postId: 'abc123',
+      extension: 'json',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/abc123.json',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'json',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/u/alice/comments/abc123.json',
+    'user-post',
+    {
+      host: 'www.reddit.com',
+      username: 'alice',
+      postId: 'abc123',
+      extension: 'json',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.reddit.com/.rss', 'https://www.reddit.com/'],
+  ['https://www.reddit.com/top/.rss?t=week', 'https://www.reddit.com/top?t=week'],
+  ['https://www.reddit.com/new/.rss', 'https://www.reddit.com/new'],
+  ['https://www.reddit.com/search.rss?q=rust', 'https://www.reddit.com/search?q=rust'],
+  [
+    'https://www.reddit.com/r/examplesub/comments/abc123.rss',
+    'https://www.reddit.com/r/examplesub/comments/abc123',
+  ],
+  [
+    'https://www.reddit.com/user/alice/comments/abc123.rss',
+    'https://www.reddit.com/user/alice/comments/abc123',
+  ],
+  ['https://www.reddit.com/.rss?feed=abc123&user=alice', 'https://www.reddit.com/'],
+  [
+    'https://www.reddit.com/r/examplesub.rss?feed=abc123&user=alice&limit=5',
+    'https://www.reddit.com/r/examplesub',
+  ],
+  ['https://www.reddit.com/.rss?user=alice&#038;feed=abc123', 'https://www.reddit.com/'],
 ]
 
 describe('reddit', () => {
@@ -848,6 +986,14 @@ describe('reddit', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(reddit.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(reddit.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://reddit.com/U/alice/Submitted'
       const page = reddit.pages.readUrl(value)

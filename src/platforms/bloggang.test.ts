@@ -26,7 +26,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.bloggang.com/viewblog.php?id=alice&date=25-11-2007&group=1&gblog=3',
     'post',
-    { username: 'alice' },
+    { username: 'alice', date: '25-11-2007', group: '1', post: '3' },
   ],
   ['https://www.bloggang.com/viewdiary.php?id=alice&group=1', 'diary', { username: 'alice' }],
   ['https://www.bloggang.com/mainblog.php?id=bob', 'blog', { username: 'bob' }],

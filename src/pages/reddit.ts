@@ -26,15 +26,30 @@ const isTimeframe = (value: string, params: Record<string, string | undefined>):
 }
 
 // A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
+// A post id holds none either, so `/comments/.rss` names no post.
 const pages = urlRows([
-  { key: 'home', main: '{scheme}://{host}' },
+  {
+    key: 'home',
+    main: '{scheme}://{host}',
+    aliases: ['{scheme}://{host}/.rss'],
+  },
   {
     key: 'site-sort',
     main: '{scheme}://{host}/{sort}?t={timeframe}',
+    aliases: ['{scheme}://{host}/{sort}/.rss?t={timeframe}'],
     checks: { sort: isSort, timeframe: isTimeframe },
   },
-  { key: 'site-sort', main: '{scheme}://{host}/{sort}', checks: { sort: isSort } },
-  { key: 'site-search', main: '{scheme}://{host}/search{/tail*}?q={query}' },
+  {
+    key: 'site-sort',
+    main: '{scheme}://{host}/{sort}',
+    aliases: ['{scheme}://{host}/{sort}/.rss'],
+    checks: { sort: isSort },
+  },
+  {
+    key: 'site-search',
+    main: '{scheme}://{host}/search{/tail*}?q={query}',
+    aliases: ['{scheme}://{host}/search.rss?q={query}'],
+  },
   {
     key: 'subreddits',
     main: '{scheme}://{host}/subreddits/{sort}{/tail*}',
@@ -55,6 +70,15 @@ const pages = urlRows([
     ],
   },
   { key: 'domain', main: '{scheme}://{host}/domain/{domain}{/tail*}' },
+  // A search stays in the subreddit only with `restrict_sr`.
+  {
+    key: 'search',
+    main: '{scheme}://{host}/r/{subreddit}/search{/tail*}?q={query}&restrict_sr={restrict}',
+    aliases: [
+      '{scheme}://{host}/r/{subreddit}/search.{extension}{/tail*}?q={query}&restrict_sr={restrict}',
+    ],
+    checks: { subreddit: dotlessRegex, restrict: /^(?:on|1|true)$/i },
+  },
   {
     key: 'search',
     main: '{scheme}://{host}/r/{subreddit}/search{/tail*}?q={query}',
@@ -76,7 +100,8 @@ const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{host}/r/{subreddit}/comments/{postId}{/tail*}',
-    checks: { subreddit: dotlessRegex },
+    aliases: ['{scheme}://{host}/r/{subreddit}/comments/{postId}.{extension}{/tail*}'],
+    checks: { subreddit: dotlessRegex, postId: dotlessRegex },
   },
   {
     key: 'subreddit',
@@ -117,8 +142,12 @@ const pages = urlRows([
   {
     key: 'user-post',
     main: '{scheme}://{host}/user/{username}/comments/{postId}{/tail*}',
-    aliases: ['{scheme}://{host}/u/{username}/comments/{postId}{/tail*}'],
-    checks: { username: dotlessRegex },
+    aliases: [
+      '{scheme}://{host}/user/{username}/comments/{postId}.{extension}{/tail*}',
+      '{scheme}://{host}/u/{username}/comments/{postId}{/tail*}',
+      '{scheme}://{host}/u/{username}/comments/{postId}.{extension}{/tail*}',
+    ],
+    checks: { username: dotlessRegex, postId: dotlessRegex },
   },
   {
     key: 'comments',

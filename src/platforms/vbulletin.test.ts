@@ -54,7 +54,13 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.com/forum/showthread.php?t=1',
     'script',
-    { script: 'showthread.php', scheme: 'https', host: 'example.com', base: ['forum'] },
+    {
+      script: 'showthread.php',
+      threadId: '1',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum'],
+    },
   ],
   [
     'https://example.com/forum/other-gps-systems.html',

@@ -47,7 +47,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/showthread.php?tid=345',
     'thread',
-    { scheme: 'https', host: 'example.com', base: ['community'] },
+    { threadId: '345', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/thread-345.html',

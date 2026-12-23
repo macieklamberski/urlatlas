@@ -98,7 +98,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?op=view&shelfnumber=12',
     'list',
-    { scheme: 'https', host: 'example.org', base: ['opac'], shelfNumber: '12' },
+    { scheme: 'https', host: 'example.org', base: ['opac'], op: 'view', shelfNumber: '12' },
   ],
   [
     'https://example.edu/cgi-bin/koha/opac-shelves.pl?shelfnumber=favourites',
@@ -113,7 +113,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'http://example.edu/cgi-bin/koha/opac-detail.pl?biblionumber=7',
     'opac',
-    { scheme: 'http', host: 'example.edu', script: 'detail' },
+    { scheme: 'http', host: 'example.edu', script: 'detail', recordId: '7' },
   ],
   [
     'https://example.edu/cgi-bin/koha/opac-shelves.pl?op=list&public=1',
@@ -415,6 +415,21 @@ describe('koha', () => {
 
       expect(page?.key).toBe('list')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    it('should read a search that names its order twice as a catalog page', () => {
+      const value =
+        'https://example.org/cgi-bin/koha/opac-search.pl?q=water&sort_by=relevance&sort_by=title_az'
+      const page = koha.pages.readUrl(value, { isAnyHost: true })
+
+      expect(page?.key).toBe('opac')
+    })
+
+    it('should keep the terms of a search that names its order twice in its main URL', () => {
+      const value =
+        'https://example.org/cgi-bin/koha/opac-search.pl?q=water&sort_by=relevance&sort_by=title_az'
+
+      expect(koha.pages.getMainUrl(value, { isAnyHost: true })).toBe(value)
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {

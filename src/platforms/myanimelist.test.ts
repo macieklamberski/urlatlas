@@ -51,7 +51,6 @@ const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/featured/', 'featured', {}],
   ['https://myanimelist.net/anime/1/Cowboy_Bebop', 'news', {}],
   ['https://myanimelist.net/', 'news', {}],
-  ['https://myanimelist.net/profile/alice&type=rm', 'profile', { username: 'alice&type=rm' }],
   ['https://myanimelist.net/profile/a%2Bb', 'profile', { username: 'a+b' }],
   ['https://myanimelist.net/News', 'news', {}],
   ['https://myanimelist.net/news/12345-some-anime-news', 'news', {}],

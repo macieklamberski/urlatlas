@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { zenn } from './zenn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -58,6 +64,40 @@ const edgePageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/alice99', 'https://example.com']
+
+const feedPageCases: Array<PageCase> = [
+  ['https://zenn.dev/feed', 'home', { scheme: 'https' }],
+  ['https://zenn.dev/alice/feed', 'user', { username: 'alice', scheme: 'https' }],
+  ['https://zenn.dev/alice/feed?all=1', 'user', { username: 'alice', scheme: 'https' }],
+  ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react', scheme: 'https' }],
+  ['https://zenn.dev/p/example/feed', 'publication', { publication: 'example', scheme: 'https' }],
+  [
+    'https://zenn.dev/alice/feed?all=0',
+    'user',
+    {
+      username: 'alice',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://zenn.dev/alice/feed?all=',
+    'user',
+    {
+      username: 'alice',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://zenn.dev/feed', 'https://zenn.dev/'],
+  ['https://zenn.dev/alice/feed', 'https://zenn.dev/alice'],
+  ['https://zenn.dev/alice/feed?all=1', 'https://zenn.dev/alice'],
+  ['https://zenn.dev/topics/react/feed', 'https://zenn.dev/topics/react'],
+  ['https://zenn.dev/p/example/feed', 'https://zenn.dev/p/example'],
+  ['https://zenn.dev/alice/feed?all=0', 'https://zenn.dev/alice'],
+  ['https://zenn.dev/alice/feed?all=', 'https://zenn.dev/alice'],
+]
 
 describe('zenn', () => {
   describe('getFeedHint', () => {
@@ -190,6 +230,14 @@ describe('zenn', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(zenn.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(zenn.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://zenn.dev/Topics/react'
       const expected = 'topic'

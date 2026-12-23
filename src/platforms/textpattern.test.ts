@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { textpattern } from './textpattern.js'
 
@@ -70,6 +70,111 @@ const edgePageCases: Array<PageCase> = [
     'category',
     { category: 'news', scheme: 'https', host: 'example.com' },
   ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://example.com/rss?category=advisories',
+    'category',
+    {
+      category: 'advisories',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/atom?category=advisories',
+    'category',
+    {
+      category: 'advisories',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/rss?section=articles',
+    'section',
+    {
+      section: 'articles',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/atom?section=articles',
+    'section',
+    {
+      section: 'articles',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  ['https://example.com/rss', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/atom', 'site', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/rss/',
+    'site',
+    {
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/rss/?category=news',
+    'category',
+    {
+      category: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/rss/?section=news',
+    'section',
+    {
+      section: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/atom/',
+    'site',
+    {
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/atom/?category=news',
+    'category',
+    {
+      category: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.com/atom/?section=news',
+    'section',
+    {
+      section: 'news',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/rss?category=advisories', 'https://example.com/?c=advisories'],
+  ['https://example.com/atom?category=advisories', 'https://example.com/?c=advisories'],
+  ['https://example.com/rss?section=articles', 'https://example.com/?s=articles'],
+  ['https://example.com/atom?section=articles', 'https://example.com/?s=articles'],
+  ['https://example.com/rss', 'https://example.com/'],
+  ['https://example.com/atom', 'https://example.com/'],
+  ['https://example.com/rss/', 'https://example.com/'],
+  ['https://example.com/rss/?category=news', 'https://example.com/?c=news'],
+  ['https://example.com/rss?limit=5&area=link', 'https://example.com/'],
 ]
 
 describe('textpattern', () => {
@@ -278,6 +383,14 @@ describe('textpattern', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(textpattern.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(textpattern.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       expectRead(textpattern.pages, [value, key, params], false, { base: [] })
     })

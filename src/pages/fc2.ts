@@ -23,6 +23,7 @@ const pages = urlRows([
     aliases: ['{scheme}://{host}/blog-category-{category}-{pageNumber}.html'],
   },
   { key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}?no={postId}', checks: { postId: digitsRegex } },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 

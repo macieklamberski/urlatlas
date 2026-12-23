@@ -5,8 +5,23 @@ export const hosts = { tenant: ['wildapricot.org'] }
 
 // A module page sits under its path, and a blog on the home page at the root.
 const pages = urlRows([
-  { key: 'module', main: '{scheme}://{host}{/path*}' },
-  { key: 'home', main: '{scheme}://{host}' },
+  {
+    key: 'home',
+    main: '{scheme}://{host}',
+    aliases: ['{scheme}://{host}/RSS'],
+  },
+  {
+    key: 'module',
+    main: '{scheme}://{host}{/path*}',
+    aliases: [
+      '{scheme}://{host}{/path*}/RSS',
+      '{scheme}://{host}{/path*}/BlogPost/{id}/RSS',
+      '{scheme}://{host}{/path*}/EventModule/{id}/RSS',
+    ],
+  },
 ])
 
-export const wildApricot = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+export const wildApricot = definePageUrls(pages, {
+  hosts,
+  lenient: { trailingSlash: true, textCase: true },
+})

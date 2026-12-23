@@ -161,6 +161,13 @@ describe('dokuwiki', () => {
       expectRead(dokuwiki.pages, [value, key, params], false, { isAnyHost: true })
     })
 
+    it('should drop the login of a feed from its page', () => {
+      const value = 'https://example.com/wiki/feed.php?ns=manual&u=alice&p=secret'
+      const expected = 'https://example.com/wiki/'
+
+      expect(dokuwiki.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should return undefined for a start link without any host', () => {
       const value = 'https://example.com/wiki/'
 

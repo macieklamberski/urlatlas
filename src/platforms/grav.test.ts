@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { grav } from './grav.js'
 
@@ -57,6 +57,36 @@ const assetPageCases: Array<PageCase> = [
     'asset',
     { scheme: 'http', host: 'example.org' },
   ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://example.com/blog.rss',
+    'page',
+    {
+      path: ['blog'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/blog.atom',
+    'page',
+    {
+      path: ['blog'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  ['https://example.com/.rss', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/.atom', 'home', { scheme: 'https', host: 'example.com' }],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/blog.rss', 'https://example.com/blog'],
+  ['https://example.com/blog.atom', 'https://example.com/blog'],
+  ['https://example.com/.rss', 'https://example.com/'],
+  ['https://example.com/.atom', 'https://example.com/'],
 ]
 
 describe('grav', () => {
@@ -181,6 +211,14 @@ describe('grav', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(grav.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(grav.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.com/blog/Page:2'
       const options = { base: [] }

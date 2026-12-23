@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { pixelfed } from './pixelfed.js'
 
@@ -44,6 +44,22 @@ const refusedPageValues: Array<string> = [
   'https://example.com/p/12345',
   'https://example.com/p/alice/123',
   'https://example.com/',
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://example.com/users/alice.atom',
+    'user',
+    {
+      username: 'alice',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/users/alice.atom', 'https://example.com/users/alice'],
 ]
 
 describe('pixelfed', () => {
@@ -99,6 +115,14 @@ describe('pixelfed', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(pixelfed.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(pixelfed.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.com/Users/alice'
       const options = { base: [] }

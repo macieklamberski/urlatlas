@@ -16,7 +16,7 @@ const pages = urlRows([
     key: 'league',
     main: '{scheme}://{host}/Export/Tischtennis/RSS.aspx?Typ=Wett&ID={league}',
   },
-  { key: 'association', main: '{scheme}://{host}{/tail*}' },
+  { key: 'association', main: '{scheme}://{host}{/tail*}{?L1,L2,L2P,L3,L3P,Gruppe}' },
 ])
 
 export const tischtennislive = definePageUrls(pages, { hosts, checks, lenient: { textCase: true } })

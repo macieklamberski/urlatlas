@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { sermonNet } from './sermonNet.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -98,6 +98,101 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = []
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.sermon.net/rss/', 'https://example.sermon.net/rss'],
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://example.sermon.net/rss', 'church', { host: 'example.sermon.net', scheme: 'https' }],
+  [
+    'https://example.sermon.net/rss/main',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/audio',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/audio_pdf',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/video',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+]
+
+const lenientFeedPageCases: Array<PageCase> = [
+  [
+    'https://example.sermon.net/rss/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/audio/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/audio_pdf/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.sermon.net/rss/main/video/',
+    'church',
+    {
+      host: 'example.sermon.net',
+      channel: 'main',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.sermon.net/rss', 'https://example.sermon.net/'],
+  ['https://example.sermon.net/rss/main', 'https://example.sermon.net/'],
+  ['https://example.sermon.net/rss/main/audio', 'https://example.sermon.net/'],
+  ['https://example.sermon.net/rss/main/audio_pdf', 'https://example.sermon.net/'],
+  ['https://example.sermon.net/rss/main/video', 'https://example.sermon.net/'],
 ]
 
 describe('sermonNet', () => {
@@ -243,6 +338,28 @@ describe('sermonNet', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(sermonNet.pages, [value, key, params], false)
+    })
+
+    it.each(lenientFeedPageCases)(
+      'should read the feed %s as the %s page',
+      (value, key, params) => {
+        expectRead(sermonNet.pages, [value, key, params], true)
+      },
+    )
+
+    it('should write the slash spelling of a channel feed as the church page', () => {
+      const value = 'https://example.sermon.net/rss/main/'
+      const expected = 'https://example.sermon.net/'
+
+      expect(sermonNet.pages.getMainUrl(value)).toBe(expected)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(sermonNet.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(sermonNet.pages, [value, key, params], false)
     })

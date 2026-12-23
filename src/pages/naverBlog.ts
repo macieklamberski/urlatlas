@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
+import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
 
@@ -12,10 +12,19 @@ export const checks = { blogId: dotlessRegex }
 const pages = urlRows([
   {
     key: 'post',
+    main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}&logNo={logNo}',
+    checks: { script: /^.*\..*$/, logNo: digitsRegex },
+  },
+  {
+    key: 'post',
     main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}',
     checks: { script: /^.*\..*$/ },
   },
-  { key: 'post', main: '{scheme}://{host}/{blogId}/{logNo}{/tail*}' },
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{blogId}/{logNo}{/tail*}',
+    aliases: ['{scheme}://{host}/{blogId}?logNo={logNo}'],
+  },
   // The desktop blog page is a frameset with no og:image, while the mobile one carries the
   // profile image.
   { key: 'mobile-blog', main: '{scheme}://m.blog.naver.com/{blogId}' },

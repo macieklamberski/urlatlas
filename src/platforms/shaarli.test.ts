@@ -37,7 +37,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/links/?searchtags=web',
     'site',
-    { scheme: 'https', host: 'example.org', base: ['links'] },
+    { searchtags: 'web', scheme: 'https', host: 'example.org', base: ['links'] },
   ],
   [
     'https://example.org/links/index.PHP?searchtags=web',

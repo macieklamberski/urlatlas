@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { github } from './github.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -124,6 +130,107 @@ const refusedPageValues: Array<string> = [
   'https://github.com/octo.cat/hello-world',
   'https://github.com',
   'https://example.com/owner/repo',
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://github.com/alice.atom', 'user', { owner: 'alice', scheme: 'https' }],
+  [
+    'https://github.com/orgs/example/discussions/categories/help.atom',
+    'discussions',
+    {
+      org: 'example',
+      category: 'help',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://github.com/orgs/example/discussions.atom',
+    'discussions',
+    { org: 'example', scheme: 'https' },
+  ],
+  [
+    'https://github.com/alice/project/discussions/categories/help.atom',
+    'repo-discussions',
+    {
+      owner: 'alice',
+      repo: 'project',
+      category: 'help',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://github.com/alice/project/discussions.atom',
+    'repo-discussions',
+    {
+      owner: 'alice',
+      repo: 'project',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://github.com/alice/project/wiki.atom',
+    'repo-wiki',
+    {
+      owner: 'alice',
+      repo: 'project',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://github.com/alice/project/commits/main.atom',
+    'repo',
+    {
+      owner: 'alice',
+      repo: 'project',
+      branch: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://github.com/alice/project/commits/main/src/index.ts.atom',
+    'repo',
+    {
+      owner: 'alice',
+      repo: 'project',
+      branch: 'main',
+      path: ['src', 'index.ts'],
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://github.com/alice.atom', 'https://github.com/alice'],
+  [
+    'https://github.com/orgs/example/discussions/categories/help.atom',
+    'https://github.com/orgs/example/discussions/categories/help',
+  ],
+  [
+    'https://github.com/orgs/example/discussions.atom',
+    'https://github.com/orgs/example/discussions',
+  ],
+  [
+    'https://github.com/alice/project/discussions/categories/help.atom',
+    'https://github.com/alice/project/discussions/categories/help',
+  ],
+  [
+    'https://github.com/alice/project/discussions.atom',
+    'https://github.com/alice/project/discussions',
+  ],
+  ['https://github.com/alice/project/wiki.atom', 'https://github.com/alice/project/wiki'],
+  [
+    'https://github.com/alice/project/commits/main.atom',
+    'https://github.com/alice/project/tree/main',
+  ],
+  [
+    'https://github.com/alice/project/commits/main/src/index.ts.atom',
+    'https://github.com/alice/project/blob/main/src/index.ts',
+  ],
+  ['https://github.com/alice.atom?token=ABC12345', 'https://github.com/alice'],
+  [
+    'https://github.com/alice/project/commits/main.atom?token=ABC12345',
+    'https://github.com/alice/project/tree/main',
+  ],
 ]
 
 describe('github', () => {
@@ -327,6 +434,24 @@ describe('github', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a user, not its feed', () => {
+      const values = {
+        owner: 'alice',
+        scheme: 'https',
+      }
+      const expected = 'https://github.com/alice'
+
+      expect(github.pages.buildUrl('user', values)).toBe(expected)
+    })
+
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(github.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(github.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(github.pages, [value, key, params], false)
     })

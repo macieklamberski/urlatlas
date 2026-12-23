@@ -10,9 +10,30 @@ export const projectKeyRegex = /^[a-z][a-z0-9_]*$/i
 // A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its top. Its pages
 // that fit no other row read as `cloud`. A Data Center install sits under a context path, so its
 // pages are read in any folder. An issue or a project sits up to three segments behind the folder,
-// as `/jira/software/c/projects/{key}`, and a Bitbucket project's `/repos` is no Jira page.
+// as `/jira/software/c/projects/{key}`, and a Bitbucket project's `/repos` is no Jira page. A link
+// to one comment names it in the fragment or in `focusedCommentId`.
 const pages = urlRows([
   { key: 'confluence', main: '{scheme}://{host}{/base*}/wiki{/tail*}' },
+  {
+    key: 'issue',
+    main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{a}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+    ],
+    checks: { key: projectKeyRegex, number: digitsRegex, commentId: digitsRegex },
+  },
+  {
+    key: 'issue',
+    main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{a}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+    ],
+    checks: { key: projectKeyRegex, number: digitsRegex, commentId: digitsRegex },
+  },
   {
     key: 'issue',
     main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}',
@@ -49,4 +70,7 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const jira = definePageUrls(pages, { hosts, lenient: { textCase: true } })
+export const jira = definePageUrls(pages, {
+  hosts,
+  lenient: { textCase: true },
+})

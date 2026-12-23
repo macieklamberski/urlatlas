@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { gitea } from './gitea.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -227,6 +227,9 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
     'repo',
@@ -234,12 +237,10 @@ const pageCases: Array<PageCase> = [
       host: 'gitea.com',
       owner: 'carol',
       repo: 'tea',
+      branchPath: ['print-issue-label'],
       scheme: 'https',
     },
   ],
-]
-
-const edgePageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
@@ -453,19 +454,20 @@ const rootPageCases: Array<PageCase> = [
     'repo',
     { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'www.codeberg.org' },
   ],
+]
+
+const edgeRootPageCases: Array<PageCase> = [
   [
     'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
     'repo',
     {
       owner: 'carol',
       repo: 'tea',
+      branchPath: ['print-issue-label'],
       scheme: 'https',
       host: 'gitea.com',
     },
   ],
-]
-
-const edgeRootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
@@ -483,6 +485,91 @@ const edgeRootPageCases: Array<PageCase> = [
     { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://codeberg.org/alice/project.atom',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'alice',
+      repo: 'project',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://codeberg.org/alice/project.rss',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'alice',
+      repo: 'project',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://codeberg.org/alice.atom',
+    'user',
+    {
+      host: 'codeberg.org',
+      owner: 'alice',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://codeberg.org/alice.rss',
+    'user',
+    {
+      host: 'codeberg.org',
+      owner: 'alice',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://codeberg.org/alice/project/atom/branch/v11.0/forgejo',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'alice',
+      repo: 'project',
+      branchPath: ['v11.0', 'forgejo'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://codeberg.org/alice/project/rss/branch/main',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'alice',
+      repo: 'project',
+      branchPath: ['main'],
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://codeberg.org/alice/project.atom', 'https://codeberg.org/alice/project'],
+  ['https://codeberg.org/alice/project.rss', 'https://codeberg.org/alice/project'],
+  ['https://codeberg.org/alice.atom', 'https://codeberg.org/alice'],
+  ['https://codeberg.org/alice.rss', 'https://codeberg.org/alice'],
+  [
+    'https://codeberg.org/alice/project/atom/branch/v11.0/forgejo',
+    'https://codeberg.org/alice/project/src/branch/v11.0/forgejo',
+  ],
+  [
+    'https://codeberg.org/alice/project/rss/branch/main',
+    'https://codeberg.org/alice/project/src/branch/main',
+  ],
+  ['https://codeberg.org/alice.rss?token=abc123', 'https://codeberg.org/alice'],
+  ['https://codeberg.org/alice.rss?access_token=abc123', 'https://codeberg.org/alice'],
+  ['https://codeberg.org/alice/project.atom?token=abc123', 'https://codeberg.org/alice/project'],
+  [
+    'https://codeberg.org/alice/project.atom?access_token=abc123',
+    'https://codeberg.org/alice/project',
+  ],
 ]
 
 describe('gitea', () => {
@@ -872,6 +959,25 @@ describe('gitea', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a user, not its feed', () => {
+      const values = {
+        owner: 'alice',
+        scheme: 'https',
+        host: 'codeberg.org',
+      }
+      const expected = 'https://codeberg.org/alice'
+
+      expect(gitea.pages.buildUrl('user', values)).toBe(expected)
+    })
+
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(gitea.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(gitea.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://codeberg.org/forgejo.RSS'
       const page = gitea.pages.readUrl(value)

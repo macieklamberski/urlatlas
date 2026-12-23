@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { kickstarter } from './kickstarter.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -85,6 +91,14 @@ const edgePageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/', 'https://example.com']
+
+const feedPageCases: Array<PageCase> = [
+  ['https://www.kickstarter.com/pages/tees.atom', 'page', { name: 'tees', scheme: 'https' }],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.kickstarter.com/pages/tees.atom', 'https://www.kickstarter.com/pages/tees'],
+]
 
 describe('kickstarter', () => {
   describe('getFeedHint', () => {
@@ -198,6 +212,14 @@ describe('kickstarter', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(kickstarter.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(kickstarter.pages, [value, expected], false)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://www.kickstarter.com/Projects/alicesplace/alices-place'
       const expected = 'project'

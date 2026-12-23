@@ -22,4 +22,8 @@ const pages = urlRows([
 ])
 
 /** @deprecated Goodreads retired its feeds, every list_rss url answers 404. */
-export const goodreads = definePageUrls(pages, { hosts, checks, lenient: { textCase: true } })
+export const goodreads = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { textCase: true },
+})

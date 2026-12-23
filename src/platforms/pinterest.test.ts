@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { pinterest } from './pinterest.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -191,6 +191,33 @@ const countryHosts: Array<string> = [
   'pinterest.co.uk',
 ]
 
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://www.pinterest.com/alice/feed.rss',
+    'user',
+    {
+      host: 'www.pinterest.com',
+      username: 'alice',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.pinterest.com/alice/recipes.rss',
+    'board',
+    {
+      host: 'www.pinterest.com',
+      username: 'alice',
+      board: 'recipes',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice'],
+  ['https://www.pinterest.com/alice/recipes.rss', 'https://www.pinterest.com/alice/recipes'],
+]
+
 describe('pinterest', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -304,6 +331,14 @@ describe('pinterest', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(pinterest.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(pinterest.pages, [value, expected], false)
+    })
+
     it.each(countryHosts)('should read a profile on %s', (host) => {
       const value = `https://${host}/nasa`
 

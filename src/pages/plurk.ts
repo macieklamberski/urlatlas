@@ -12,7 +12,7 @@ const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://plurk.com/p/{postId}{/tail*}',
-    aliases: ['{scheme}://plurk.com/m/p/{postId}{/tail*}'],
+    aliases: ['{scheme}://plurk.com/m/p/{postId}{/tail*}', '{scheme}://plurk.com/p/{postId}.xml'],
   },
   {
     key: 'user',
@@ -20,6 +20,7 @@ const pages = urlRows([
     aliases: [
       '{scheme}://plurk.com/m/u/{username}{/tail*}',
       '{scheme}://plurk.com/m/{username}{/tail*}',
+      '{scheme}://plurk.com/user/{username}.xml',
     ],
     checks: { username: dotlessRegex },
   },
@@ -29,6 +30,7 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://plurk.com/{username}{/tail*}',
+    aliases: ['{scheme}://plurk.com/{username}.xml'],
     checks: { username: dotlessRegex },
   },
 ])

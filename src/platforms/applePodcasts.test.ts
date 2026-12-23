@@ -28,7 +28,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://podcasts.apple.com/us/podcast/the-daily/id1200361736?i=1000000000',
     'podcast',
-    { locale: 'us', name: 'the-daily', id: '1200361736' },
+    { locale: 'us', name: 'the-daily', id: '1200361736', episodeId: '1000000000' },
   ],
 ]
 

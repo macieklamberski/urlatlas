@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { writefreely } from './writefreely.js'
 
@@ -69,6 +69,57 @@ const anyHostPageCases: Array<PageCase> = [
     'stylesheet',
     { scheme: 'https', host: 'example.org', base: ['blogs'] },
   ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  ['https://example.com/feed/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/read/feed/', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/alice/feed/',
+    'blog',
+    {
+      blog: 'alice',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/tag:music/feed/',
+    'tag',
+    {
+      tag: 'music',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/alice/tag:music/feed/',
+    'tag',
+    {
+      blog: 'alice',
+      tag: 'music',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/alice/feed',
+    'blog',
+    {
+      blog: 'alice',
+      host: 'example.com',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/feed/', 'https://example.com/'],
+  ['https://example.com/read/feed/', 'https://example.com/'],
+  ['https://example.com/alice/feed/', 'https://example.com/alice/'],
+  ['https://example.com/tag:music/feed/', 'https://example.com/tag:music'],
+  ['https://example.com/alice/tag:music/feed/', 'https://example.com/alice/tag:music'],
+  ['https://example.com/alice/feed', 'https://example.com/alice/'],
 ]
 
 describe('writefreely', () => {
@@ -224,6 +275,14 @@ describe('writefreely', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(writefreely.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(writefreely.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {

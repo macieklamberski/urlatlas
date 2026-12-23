@@ -35,6 +35,11 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
 ]
 
+const feedPageCases: Array<PageCase> = [
+  ['https://feeds.transistor.fm/example-show', 'feedHost', { scheme: 'https' }],
+  ['https://feeds.transistor.fm/example-show/', 'feedHost', { scheme: 'https' }],
+]
+
 describe('transistor', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -122,6 +127,16 @@ describe('transistor', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(transistor.pages, [value, key, params], false)
+    })
+
+    it('should write no page for a feed, whose slug is not always the subdomain of its site', () => {
+      const value = 'https://feeds.transistor.fm/example-show'
+
+      expect(transistor.pages.getMainUrl(value)).toBeUndefined()
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(transistor.pages, [value, key, params], false)
     })

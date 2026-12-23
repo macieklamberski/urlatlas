@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, viewActionRegex } from '../utils/urls.js'
 
 export const hosts = { tenant: ['kohacatalog.com'] }
 
@@ -14,7 +14,7 @@ const hasSearchTerms = (_host: string, values: Record<string, string | undefined
 }
 
 // A list is named by its shelf number, which is digits.
-export const checks = { shelfNumber: digitsRegex }
+export const checks = { shelfNumber: digitsRegex, recordId: digitsRegex }
 
 // Every OPAC page is a script under `/cgi-bin/koha/`, as `opac-main.pl` or `opac-detail.pl`. A
 // search page's paging, sort and format stay out of its query, as Koha's feed link drops them.
@@ -24,16 +24,41 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?count,format,offset,sort_by,query*}',
     checks: { host: hasSearchTerms },
   },
+  // A list opens by its `op`, and a URL without one lists every list.
+  {
+    key: 'list',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-shelves.pl?op={op}&shelfnumber={shelfNumber}',
+    checks: { op: viewActionRegex },
+  },
   {
     key: 'list',
     main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-shelves.pl?shelfnumber={shelfNumber}',
   },
   { key: 'comments', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-showreviews.pl' },
+  {
+    key: 'opac',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl?biblionumber={recordId}',
+  },
+  {
+    key: 'opac',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl?authid={recordId}',
+  },
+  // A search that names its order or its count twice keeps its terms, and builds no search feed.
+  {
+    key: 'opac',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl{?query*}',
+    checks: { host: hasSearchTerms },
+  },
   { key: 'opac', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl' },
 ])
+
+// The terms, the paging and the order of a search, and the record or the list of another page.
+const queryParamsRegex =
+  /^(?:q|idx|op|limit|tag|count|format|offset|sort_by|shelfnumber|biblionumber|authid)$/i
 
 export const koha = definePageUrls(pages, {
   hosts,
   checks,
+  queryParams: queryParamsRegex,
   lenient: { textCase: true, tenantWww: true },
 })

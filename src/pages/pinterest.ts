@@ -34,6 +34,7 @@ const pages = urlRows([
     key: 'user',
     main: '{scheme}://{host}/{username}',
     aliases: [
+      '{scheme}://{host}/{username}/feed.rss',
       '{scheme}://{host}/{username}/_saved{/tail*}',
       '{scheme}://{host}/{username}/_created{/tail*}',
       '{scheme}://{host}/{username}/pins{/tail*}',
@@ -46,6 +47,7 @@ const pages = urlRows([
   {
     key: 'board',
     main: '{scheme}://{host}/{username}/{board}{/tail*}',
+    aliases: ['{scheme}://{host}/{username}/{board}.rss'],
     checks: { username: dotlessRegex },
   },
 ])

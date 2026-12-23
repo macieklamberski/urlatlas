@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { tender } from './tender.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -108,6 +108,68 @@ const anyHostPageCases: Array<PageCase> = [
     'https://support.example.com/help/kb/a',
     'help',
     { scheme: 'https', host: 'support.example.com' },
+  ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://alice.tenderapp.com/discussions/questions/123-printing.atom',
+    'discussion',
+    {
+      host: 'alice.tenderapp.com',
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://alice.tenderapp.com/discussions/questions/123-printing.atom?discussion_id=123-printing',
+    'discussion',
+    {
+      host: 'alice.tenderapp.com',
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://alice.tenderapp.com/help/discussions/questions/123-printing.atom',
+    'discussion',
+    {
+      host: 'alice.tenderapp.com',
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://alice.tenderapp.com/help/discussions/questions/123-printing.atom?discussion_id=123-printing',
+    'discussion',
+    {
+      host: 'alice.tenderapp.com',
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://alice.tenderapp.com/discussions/questions/123-printing.atom',
+    'https://alice.tenderapp.com/discussions/questions/123-printing',
+  ],
+  [
+    'https://alice.tenderapp.com/discussions/questions/123-printing.atom?discussion_id=123-printing',
+    'https://alice.tenderapp.com/discussions/questions/123-printing',
+  ],
+  [
+    'https://alice.tenderapp.com/help/discussions/questions/123-printing.atom',
+    'https://alice.tenderapp.com/help/discussions/questions/123-printing',
+  ],
+  [
+    'https://alice.tenderapp.com/help/discussions/questions/123-printing.atom?discussion_id=123-printing',
+    'https://alice.tenderapp.com/help/discussions/questions/123-printing',
   ],
 ]
 
@@ -337,6 +399,14 @@ describe('tender', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(tender.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(tender.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(tender.pages, [value, key, params], false)
     })

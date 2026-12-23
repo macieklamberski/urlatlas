@@ -5,4 +5,6 @@ export const hosts = { tenant: ['podigee.io'] }
 
 const pages = urlRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
 
-export const podigee = definePageUrls(pages, { hosts })
+export const podigee = definePageUrls(pages, {
+  hosts,
+})

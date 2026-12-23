@@ -7,7 +7,11 @@ import { digitsRegex } from '../utils/urls.js'
 // instance root.
 const pages = urlRows([
   { key: 'stylesheet', main: '{scheme}://{host}{/base*}/css/write.css' },
-  { key: 'tag', main: '{scheme}://{host}{/base*}/tag:{tag}{/tail*}' },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/tag:{tag}{/tail*}',
+    aliases: ['{scheme}://{host}{/base*}/tag:{tag}/feed/'],
+  },
   { key: 'blog', main: '{scheme}://{host}{/base*}/lang:{lang}{/tail*}' },
   {
     key: 'blog',
@@ -20,12 +24,22 @@ const pages = urlRows([
     checks: { page: digitsRegex },
   },
   { key: 'blog', main: '{scheme}://{host}{/base*}/archive' },
-  { key: 'tag', main: '{scheme}://{host}{/base*}/{blog}/tag:{tag}{/tail*}' },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/{blog}/tag:{tag}{/tail*}',
+    aliases: ['{scheme}://{host}{/base*}/{blog}/tag:{tag}/feed/'],
+  },
+  {
+    key: 'home',
+    main: '{scheme}://{host}{/base*}',
+    aliases: ['{scheme}://{host}{/base*}/feed/', '{scheme}://{host}{/base*}/read/feed/'],
+  },
   // The root of a blog, which its title links, read apart from a post under it. A multi-user blog
   // root ends in a slash, and its spelling without one redirects to it.
   {
     key: 'blog',
     main: '{scheme}://{host}{/base*}/{blog}/',
+    aliases: ['{scheme}://{host}{/base*}/{blog}/feed/', '{scheme}://{host}{/base*}/{blog}/feed'],
     variant: 'root',
     lenient: { trailingSlash: false },
   },
@@ -33,7 +47,6 @@ const pages = urlRows([
   // apart, so the row names no blog.
   { key: 'post', main: '{scheme}://{host}{/base*}/{slug}' },
   { key: 'blog', main: '{scheme}://{host}{/base*}/{blog}{/tail*}' },
-  { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
 export const writefreely = definePageUrls(pages, {

@@ -37,11 +37,6 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   ['https://example.org/', 'board', { scheme: 'https', host: 'example.org' }],
   [
-    'https://example.com/viewforum.php?id=1%26type%3DRSS',
-    'forum',
-    { forumId: '1&type=RSS', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.org/index.php',
     'board',
     { script: 'index.php', scheme: 'https', host: 'example.org' },

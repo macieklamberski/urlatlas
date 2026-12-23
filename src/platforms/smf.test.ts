@@ -59,7 +59,13 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/forum/index.php?topic=5.0',
     'script',
-    { scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
+    {
+      topicId: '5',
+      start: '0',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum', 'index.php'],
+    },
   ],
   [
     'https://example.com/forum/index.php?board=general.0',

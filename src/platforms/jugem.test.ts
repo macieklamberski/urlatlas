@@ -41,10 +41,14 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.jugem.jp/?eid=123',
     'blog',
-    { blog: 'alice', domain: 'jugem.jp', scheme: 'https' },
+    { postId: '123', blog: 'alice', domain: 'jugem.jp', scheme: 'https' },
   ],
   ['https://alice.jugem.cc', 'blog', { blog: 'alice', domain: 'jugem.cc', scheme: 'https' }],
-  ['https://alice.jugem.jp/?cid=3', 'blog', { blog: 'alice', domain: 'jugem.jp', scheme: 'https' }],
+  [
+    'https://alice.jugem.jp/?cid=3',
+    'blog',
+    { categoryId: '3', blog: 'alice', domain: 'jugem.jp', scheme: 'https' },
+  ],
   ['https://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
   ['https://jugem.jp/', 'portal', { scheme: 'https' }],
   ['http://jugem.jp/theme/12/3456/', 'portal', { scheme: 'http' }],
@@ -71,7 +75,11 @@ const edgePageCases: Array<PageCase> = [
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.com', 'blog', { scheme: 'https', host: 'example.com' }],
   ['http://blog.example.com/', 'blog', { scheme: 'http', host: 'blog.example.com' }],
-  ['http://blog.example.com/?eid=1029', 'blog', { scheme: 'http', host: 'blog.example.com' }],
+  [
+    'http://blog.example.com/?eid=1029',
+    'blog',
+    { postId: '1029', scheme: 'http', host: 'blog.example.com' },
+  ],
   ['https://example.com/favicon.ico', 'blog', { scheme: 'https', host: 'example.com' }],
   [
     'https://blog.example.com/template/js/cookie.js',

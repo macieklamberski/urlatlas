@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { gitlab } from './gitlab.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -231,7 +231,13 @@ const edgePageCases: Array<PageCase> = [
   [
     'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
     'project',
-    { host: 'gitlab.com', project: ['bobgroup', 'bobapp'], feature: ['tags'], scheme: 'https' },
+    {
+      host: 'gitlab.com',
+      project: ['bobgroup', 'bobapp'],
+      feature: ['tags'],
+      format: 'atom',
+      scheme: 'https',
+    },
   ],
 ]
 
@@ -422,6 +428,192 @@ const edgeRootPageCases: Array<PageCase> = [
       host: 'gitlab.com',
     },
   ],
+]
+
+const feedPageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/groups/alicegroup/-/issues.atom',
+    'group',
+    {
+      host: 'gitlab.com',
+      group: ['alicegroup'],
+      feature: ['issues'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/groups/alicegroup/-/merge_requests.atom',
+    'group',
+    {
+      host: 'gitlab.com',
+      group: ['alicegroup'],
+      feature: ['merge_requests'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/groups/alicegroup.atom',
+    'group',
+    {
+      host: 'gitlab.com',
+      group: ['alicegroup'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/releases.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      feature: ['releases'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      feature: ['issues'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/merge_requests.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      feature: ['merge_requests'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/tags?format=atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      feature: ['tags'],
+      format: 'atom',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/main?format=atom',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      branch: 'main',
+      format: 'atom',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/main.atom',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      branch: 'main',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/main/src/index.ts?format=atom',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      branch: 'main',
+      file: ['src', 'index.ts'],
+      format: 'atom',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/project.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'project'],
+      scheme: 'https',
+    },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://gitlab.com/groups/alicegroup/-/issues.atom',
+    'https://gitlab.com/groups/alicegroup/-/issues',
+  ],
+  [
+    'https://gitlab.com/groups/alicegroup/-/merge_requests.atom',
+    'https://gitlab.com/groups/alicegroup/-/merge_requests',
+  ],
+  ['https://gitlab.com/groups/alicegroup.atom', 'https://gitlab.com/groups/alicegroup'],
+  [
+    'https://gitlab.com/alice/project/-/releases.atom',
+    'https://gitlab.com/alice/project/-/releases',
+  ],
+  ['https://gitlab.com/alice/project/-/issues.atom', 'https://gitlab.com/alice/project/-/issues'],
+  [
+    'https://gitlab.com/alice/project/-/merge_requests.atom',
+    'https://gitlab.com/alice/project/-/merge_requests',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/tags?format=atom',
+    'https://gitlab.com/alice/project/-/tags',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/main?format=atom',
+    'https://gitlab.com/alice/project/-/commits/main',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/main.atom',
+    'https://gitlab.com/alice/project/-/commits/main',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/main/src/index.ts?format=atom',
+    'https://gitlab.com/alice/project/-/commits/main/src/index.ts',
+  ],
+  ['https://gitlab.com/alice/project.atom', 'https://gitlab.com/alice/project'],
+  ['https://gitlab.com/alice.atom', 'https://gitlab.com/alice'],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?feed_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?rss_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?private_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  ['https://gitlab.com/alice/project.atom?feed_token=abc123', 'https://gitlab.com/alice/project'],
+  ['https://gitlab.com/alice.atom?feed_token=abc123', 'https://gitlab.com/alice'],
+  [
+    'https://gitlab.com/groups/example/-/issues.atom?feed_token=abc123',
+    'https://gitlab.com/groups/example/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/tags?format=atom&feed_token=abc123',
+    'https://gitlab.com/alice/project/-/tags',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?state=opened&feed_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?state=opened&#038;feed_token=abc123',
+    'https://gitlab.com/alice/project/-/issues',
+  ],
+  ['https://gitlab.com/alice/project.atom?access_token=abc123', 'https://gitlab.com/alice/project'],
+  ['https://gitlab.com/alice/project.atom?job_token=abc123', 'https://gitlab.com/alice/project'],
 ]
 
 describe('gitlab', () => {
@@ -695,6 +887,39 @@ describe('gitlab', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a namespace, not its feed', () => {
+      const values = {
+        namespace: 'alice',
+        scheme: 'https',
+        host: 'gitlab.com',
+      }
+      const expected = 'https://gitlab.com/alice'
+
+      expect(gitlab.pages.buildUrl('namespace', values)).toBe(expected)
+    })
+
+    it('should keep the suffix of a raw file named as a feed', () => {
+      const value = 'https://gitlab.com/alice/project/-/raw/main/feed.atom'
+      const expected = 'https://gitlab.com/alice/project/-/raw/main/feed.atom'
+
+      expect(gitlab.pages.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read a tags page in another format as the project page', () => {
+      const value = 'https://gitlab.com/alice/project/-/tags?format=json'
+      const page = gitlab.pages.readUrl(value)
+
+      expect(page?.key).toBe('project')
+    })
+
+    it.each(feedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+      expectRead(gitlab.pages, [value, key, params], false)
+    })
+
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(gitlab.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(gitlab.pages, [value, key, params], false)
     })

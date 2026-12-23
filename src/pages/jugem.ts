@@ -7,7 +7,13 @@ export const hosts = { tenant: ['jugem.cc', 'jugem.jp'] }
 // A theme category is `c` and digits, as `c1`.
 const themeCategoryRegex = /^c\d+$/
 
-export const checks = { category: themeCategoryRegex, theme: digitsRegex }
+export const checks = {
+  category: themeCategoryRegex,
+  theme: digitsRegex,
+  postId: digitsRegex,
+  categoryId: digitsRegex,
+  month: digitsRegex,
+}
 
 // A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
 // host under the domains is a blog's, and the apex and `www` are the portal's. A blog on a custom
@@ -19,8 +25,14 @@ const pages = urlRows([
   // A template loads the cookie script by the relative `./template/js/cookie.js`, which a blog
   // answers at its root with a redirect to imaging.jugem.jp, on a custom domain too.
   { key: 'asset', main: '{scheme}://{host}/template/js/cookie.js' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?eid={postId}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?cid={categoryId}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?month={month}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
   { key: 'portal', main: '{scheme}://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}?eid={postId}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}?cid={categoryId}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}?month={month}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 

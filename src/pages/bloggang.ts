@@ -1,7 +1,7 @@
 import { isAnyOf } from 'trousse'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { wordOrHyphenRegex } from '../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['bloggang.com', 'www.bloggang.com'], tenant: ['bloggang.com'] }
 // The mobile site is no blog: m.bloggang.com/rss redirects to www.bloggang.com/rss/.
@@ -21,6 +21,11 @@ export const checks = { host: isBlogHost, username: wordOrHyphenRegex }
 // On www a script names the blog in its `id` query: the blog itself, one post or one diary entry.
 const pages = urlRows([
   { key: 'blog', main: '{scheme}://www.bloggang.com/mainblog.php?id={username}' },
+  {
+    key: 'post',
+    main: '{scheme}://www.bloggang.com/viewblog.php?id={username}&date={date}&group={group}&gblog={post}',
+    checks: { date: /^[\d-]+$/, group: digitsRegex, post: digitsRegex },
+  },
   { key: 'post', main: '{scheme}://www.bloggang.com/viewblog.php?id={username}' },
   { key: 'diary', main: '{scheme}://www.bloggang.com/viewdiary.php?id={username}' },
   {

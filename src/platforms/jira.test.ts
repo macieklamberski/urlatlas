@@ -588,6 +588,21 @@ describe('jira', () => {
   })
 
   describe('pages', () => {
+    it('should drop an account login from the main URL of a page', () => {
+      const value = 'https://jira.example.org/browse/TST-1?os_username=alice&os_password=abc123'
+      const expected = 'https://jira.example.org/browse/TST-1'
+
+      expect(jira.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should keep the comment anchor behind an account login', () => {
+      const value =
+        'https://jira.example.org/browse/TST-1?os_username=alice&os_password=abc123#comment-12'
+      const expected = 'https://jira.example.org/browse/TST-1#comment-12'
+
+      expect(jira.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(jira.pages, [value, key, params], false)
     })
