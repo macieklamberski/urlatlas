@@ -33,6 +33,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?utm_source=newsletter',
     'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd',
   ],
+  [
+    'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f?t=60',
+    'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f?t=60',
+  ],
+  [
+    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?t=60',
+    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?t=60',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
