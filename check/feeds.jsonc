@@ -2231,8 +2231,8 @@
     ]
   },
   "velog": {
-    "velog:posts": "https://v2.velog.io/rss/velopert",
-    "velog:trending": "https://v2.velog.io/rss"
+    "velog:posts": "https://v3.velog.io/rss/@velopert",
+    "velog:trending": "https://v3.velog.io/rss"
   },
   "viabloga": {
     "viabloga:category": [
