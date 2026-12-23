@@ -30,4 +30,12 @@ describe('pixelfed', () => {
 
     expect(pixelfed.readUrl(value, { isAnyHost: true })).toBeUndefined()
   })
+
+  it('should build the image of the owner of a posts feed', () => {
+    const value = { username: 'dansup' }
+    const expected = 'https://pixelfed.social/api/v1/accounts/lookup?acct=dansup'
+    const site = pixelfed.forSite('https://pixelfed.social/dansup')
+
+    expect(site?.buildUrl('posts', value)).toBe(expected)
+  })
 })

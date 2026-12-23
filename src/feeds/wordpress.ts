@@ -1,3 +1,4 @@
+import { filterQuery, getQueryPairs, isAnyOf, parseUrl } from 'trousse'
 import type { UrlHosts, UrlRowCheck } from 'urlmason'
 import {
   dateArchiveChecks,
@@ -9,6 +10,7 @@ import {
 import type { FeedFormat, FeedUrlRow, FeedUrlTable } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
@@ -75,6 +77,56 @@ const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   ]
 }
 
+// The feeds of the later pages of one archive. A spelling with `paged` that only an unpaged row
+// reads gets no main URL on an any-host read, since that main URL reads as the paged row.
+const getPagedRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  archive: string,
+  spellings: Array<[FeedFormat, Array<string>]>,
+): Array<FeedUrlRow> => {
+  return spellings.map(([format, [main, ...aliases]]) => {
+    const queries = aliases.filter((alias) => alias.includes('?'))
+    const paths = aliases.filter((alias) => !alias.includes('?'))
+
+    return {
+      key,
+      main: `${archive}${main}?paged={paged}`,
+      format,
+      aliases: [
+        ...queries.map((query) => `${archive}/page/{paged}${query}`),
+        ...queries.map((query) => `${archive}${query}&paged={paged}`),
+        ...paths.map((path) => `${archive}${path}?paged={paged}`),
+      ],
+    }
+  })
+}
+
+// The feeds of the home or an archive and of its later pages. WordPress answers /page/2/feed/ with
+// a redirect to the listing's own feed, or with 404, so it is an alias of that feed.
+// /page/2/?feed=rss2 serves the posts of the second page at /feed/?paged=2, under the same key.
+const getArchiveRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  page: string,
+): Array<FeedUrlRow> => {
+  const archive = `${tenant}${page}`
+  const pagedRows = [
+    ...getPagedRows(key, archive, feedRssSpellings).map((row) => {
+      return { ...row, checks: feedRssChecks }
+    }),
+    ...getPagedRows(key, archive, feedSpellings),
+  ]
+  const rows = getTenantRows(key, page, postsFormats).map((row) => {
+    const spellings = [row.main, ...(row.aliases ?? [])]
+    const paths = spellings.filter((spelling) => !spelling.includes('?'))
+    // A page read gives no `feedPage`, so the spellings of a page's feed leave these paths out.
+    const pagePaths = paths.map((path) => path.replace(archive, `${archive}/page/{feedPage}`))
+
+    return { ...row, aliases: [...(row.aliases ?? []), ...pagePaths] }
+  })
+
+  return [...pagedRows, ...rows]
+}
+
 // A site on its own domain, where nothing in the URL names WordPress. On 46zoo.xii.jp on
 // 2026-12-07, /feed/rss/ served the posts of /feed/ in the RSS 0.92 template, the same body as
 // ?feed=rss. Its comment feeds take no /feed/rss/: /comments/feed/rss/ served the posts there.
@@ -102,6 +154,8 @@ const feedChecks = {
   author: archiveSlugRegex,
   date: dateArchiveRegex,
   post: isPostPath,
+  feedPage: digitsRegex,
+  paged: digitsRegex,
 }
 
 const feedRssChecks = { host: isFeedRssHost }
@@ -132,13 +186,13 @@ const feeds = feedRows([
     format: 'atom',
     aliases: [`${tenant}/?feed=comments-atom`],
   },
-  ...getTenantRows('posts', '', postsFormats),
-  // A slug can carry a parent category or a page number behind it.
-  ...getTenantRows('category', '/category{/category*}', postsFormats),
-  ...getTenantRows('tag', '/tag{/tag*}', postsFormats),
-  ...getTenantRows('author', '/author{/author*}', postsFormats),
+  ...getArchiveRows('posts', ''),
+  // A slug can carry a parent category behind it.
+  ...getArchiveRows('category', '/category{/category*}'),
+  ...getArchiveRows('tag', '/tag{/tag*}'),
+  ...getArchiveRows('author', '/author{/author*}'),
   // The two open paths share a shape, so a path that is no date is read as a post's.
-  ...getTenantRows('date-archive', '{/date*}', postsFormats).map((row) => {
+  ...getArchiveRows('date-archive', '{/date*}').map((row) => {
     return { ...row, checks: { ...row.checks, ...dateArchiveChecks } }
   }),
   ...getTenantRows('post-comments', '{/post*}', commentsFormats),
@@ -166,13 +220,47 @@ const feeds = feedRows([
   },
 ])
 
+// The key that opens a member's feed: `wpmfeedkey` of the WishList Member plugin and `feedkey` of
+// Simple:Press. Other parameters stay, since a site can filter its feed by any name, as
+// `/companies/feed/?key=B` does by a first letter.
+const privateKeys = ['wpmfeedkey', 'feedkey']
+// A link of raw markup leaves `amp;` in front of a name.
+const ampersandEntityRegex = /^(?:amp;)+/i
+
+const isPrivateKey = (name: string): boolean => {
+  return isAnyOf(name.replace(ampersandEntityRegex, ''), privateKeys)
+}
+
+const dropPrivateKeys = (url: string): string => {
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl || !getQueryPairs(parsedUrl).some(([name]) => isPrivateKey(name))) {
+    return url
+  }
+
+  parsedUrl.search = filterQuery(parsedUrl, (name) => !isPrivateKey(name))
+
+  return parsedUrl.href
+}
+
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
-  return defineFeedUrls('wordpress', feeds, {
+  const table = defineFeedUrls('wordpress', feeds, {
     hosts: tenantHosts,
     checks: feedChecks,
     lenient: { textCase: true, trailingSlash: true },
+    // A path the archive rows refuse can be a post's.
+    isFallThrough: true,
   })
+
+  return {
+    ...table,
+    getMainFeedUrl: (url, mainOptions) => {
+      const mainUrl = table.getMainFeedUrl(url, mainOptions)
+
+      return mainUrl && dropPrivateKeys(mainUrl)
+    },
+  }
 }
 
 export const wordpress = defineWordpressFeeds(hosts)

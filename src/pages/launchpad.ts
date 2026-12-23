@@ -9,7 +9,7 @@ export const checks = { bugId: digitsRegex }
 // A segment that opens with `+` is a route, and one that opens with `~` a person, so neither is
 // a project or a distribution.
 const pillarRegex = /^[^+~].*$/
-const nameRegex = /^[^+].*$/
+export const nameRegex = /^[^+].*$/
 
 // Launchpad serves its main site, Bugs and Code on separate hosts, and each answers with its own
 // feeds for the same person or project, so each host's pages take their own keys. A bug sits

@@ -19,5 +19,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `postype` table of `urlatlas/icons`. */
+/** @deprecated Use `postype` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const postype = defineFaviconUrls('postype', favicons)

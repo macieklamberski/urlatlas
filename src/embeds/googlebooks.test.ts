@@ -20,6 +20,22 @@ const embedCases: Array<EmbedCase> = [
     'volume',
     { scheme: 'https', host: 'books.google.com', id: 'WZdCAwAAQBAJ', pg: 'PA12' },
   ],
+  [
+    'https://www.google.com/books/edition/_/Fp1ct-bKYdcC?gbpv=1&pg=PA433',
+    'volume',
+    { id: 'Fp1ct-bKYdcC', pg: 'PA433' },
+  ],
+  ['https://www.google.de/books/edition/Lock_In/-u5uAwAAQBAJ', 'volume', { id: '-u5uAwAAQBAJ' }],
+  [
+    'https://books.google.com/books/about/Ernest_Bevin.html?id=LOHsDwAAQBAJ&pg=PA5',
+    'volume',
+    { id: 'LOHsDwAAQBAJ', pg: 'PA5' },
+  ],
+  [
+    'https://www.google.com/books?id=Fp1ct-bKYdcC&pg=PA433',
+    'volume',
+    { scheme: 'https', host: 'www.google.com', id: 'Fp1ct-bKYdcC', pg: 'PA433' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -34,6 +50,9 @@ const refusedEmbedValues: Array<string> = [
   'https://books.google.evil.test/books?id=Fp1ct-bKYdcC&output=embed',
   'https://play.google.com/books?id=Fp1ct-bKYdcC&output=embed',
   'https://evil.test/books?id=Fp1ct-bKYdcC&output=embed',
+  'https://www.google.com/books/edition/_/',
+  'https://www.google.com/search?id=Fp1ct-bKYdcC',
+  'https://www.google.evil.test/books/edition/_/Fp1ct-bKYdcC',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -49,6 +68,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://books.google.com/books?id=ELieXMxR1h4C&pg=PP1',
     'https://books.google.com/books?id=ELieXMxR1h4C&output=embed&pg=PP1',
   ],
+  [
+    'https://www.google.com/books/edition/_/Fp1ct-bKYdcC?gbpv=1&pg=PA433&printsec=frontcover',
+    'https://books.google.com/books?id=Fp1ct-bKYdcC&output=embed&pg=PA433',
+  ],
+  [
+    'https://books.google.de/books/about/Ernest_Bevin.html?id=LOHsDwAAQBAJ',
+    'https://books.google.com/books?id=LOHsDwAAQBAJ&output=embed',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -62,6 +89,17 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://books.google.com/books?id=Fp1ct-bKYdcC&pg=PA433&output=embed',
     'https://books.google.com/books?id=Fp1ct-bKYdcC&pg=PA433',
+  ],
+]
+
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  [
+    'https://www.google.com/books/edition/_/Fp1ct-bKYdcC?gbpv=1&pg=PA433',
+    { id: 'Fp1ct-bKYdcC', pg: 'PA433' },
+  ],
+  [
+    'https://books.google.com/books/about/Ernest_Bevin.html?id=LOHsDwAAQBAJ&pg=PA5',
+    { id: 'LOHsDwAAQBAJ', pg: 'PA5' },
   ],
 ]
 
@@ -80,6 +118,12 @@ describe('googlebooks', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(googlebooks.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = googlebooks.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 
   describe('edge spellings', () => {

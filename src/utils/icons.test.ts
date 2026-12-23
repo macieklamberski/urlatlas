@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import { isString } from 'trousse'
 import type { IconEntry } from '../types.js'
-import { defineIconUrls, withIconBuildHooks } from './icons.js'
+import { defineIconUrls, type IconBuildHooks, withIconBuildHooks } from './icons.js'
 import { iconRows } from './rows.js'
 
 const icons = iconRows([
@@ -191,5 +192,33 @@ describe('getIconEntry', () => {
     const site = table.forSite('https://mastodon.social/@alice')
 
     expect(site?.getIconEntry('profile', value)).toEqual(expected)
+  })
+})
+
+describe('withIconBuildHooks', () => {
+  const lowercaseHooks: IconBuildHooks = {
+    values: (values) => {
+      if (!isString(values.username)) {
+        return values
+      }
+
+      return { ...values, username: values.username.toLowerCase() }
+    },
+  }
+
+  it('should write a read value through the build hooks in its main URL', () => {
+    const value = 'https://example.com/avatars/Alice.png'
+    const expected = 'https://example.com/avatars/alice.png'
+    const table = withIconBuildHooks(defineIconUrls(icons), lowercaseHooks)
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should keep the main URL of a placeholder row', () => {
+    const value = 'https://example.com/avatars/default.png'
+    const expected = 'https://example.com/avatars/default.png'
+    const table = withIconBuildHooks(defineIconUrls(icons), lowercaseHooks)
+
+    expect(table.getMainUrl(value)).toBe(expected)
   })
 })

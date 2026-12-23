@@ -1,4 +1,4 @@
-import { filterQuery, isString, omit, parseUrl, t } from 'trousse'
+import { filterQuery, isAnyOf, isString, omit, parseUrl, pick, t } from 'trousse'
 import type {
   UrlBuildOptions,
   UrlMainOptions,
@@ -27,6 +27,7 @@ const isItemMatch = <Key extends string, Row extends EmbedUrlRow>(
   return !match.row.unwrap
 }
 
+const queryStartRegex = /[?#]/
 const fixedOriginRegex = /^https:\/\/([^/?#{]+)/
 
 // The alias a page or profile template reads on every host of its table: the template's path on
@@ -43,6 +44,34 @@ const getHostAliases = (
   }
 
   return [`{scheme}://{host}${template.slice(origin[0].length)}`]
+}
+
+const placeholderRegex = /\{[/?&+]?([^{}*]+)\*?\}/g
+
+// The checks of a row for the names its page or profile templates write. A check on a name no
+// template writes is an error in urlmason, and a player often reads more values than its page.
+const getLinkChecks = (checks: UrlRow['checks'], templates: Array<string>): UrlRow['checks'] => {
+  if (!checks) {
+    return
+  }
+
+  const names = templates.flatMap((template) => {
+    return [...template.matchAll(placeholderRegex)].flatMap((match) => match[1].split(','))
+  })
+
+  return pick(checks, names)
+}
+
+// The path segments a row's templates write out, as `p` and `embed` of `/p/{id}/embed`.
+const getRouteWords = (row: UrlRow): Array<string> => {
+  const templates = [row.main, ...(row.aliases ?? [])]
+
+  return templates.flatMap((template) => {
+    const [base] = template.split(queryStartRegex)
+    const [, , , ...segments] = base.split('/')
+
+    return segments.filter((segment) => segment && !segment.includes('{'))
+  })
 }
 
 // The embed URLs of a provider's items. A row's `page` names the page of the item its player
@@ -62,7 +91,7 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   }
 
   const toLinkRows = (
-    key: Row['key'],
+    { key, checks }: Row,
     link: EmbedLinkRow | undefined,
   ): Array<UrlRow<Row['key']>> => {
     if (!link) {
@@ -71,11 +100,13 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
 
     const aliases = [...(link.aliases ?? []), ...getHostAliases(link.main, isTableHost)]
 
-    return [{ key, main: link.main, aliases }]
+    return [
+      { key, main: link.main, aliases, checks: getLinkChecks(checks, [link.main, ...aliases]) },
+    ]
   }
 
-  const pageRows = rows.flatMap((row) => toLinkRows(row.key, row.page))
-  const profileRows = rows.flatMap((row) => toLinkRows(row.key, row.profile))
+  const pageRows = rows.flatMap((row) => toLinkRows(row, row.page))
+  const profileRows = rows.flatMap((row) => toLinkRows(row, row.profile))
 
   const table = defineTable<Row>(rows, options)
   const pages = defineTable(pageRows, options)
@@ -138,6 +169,29 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     )
   }
 
+  // A page template can take a route word of a player as a value, as `/p/{id}/{slug}/` takes the
+  // `embed` of `/p/{id}/embed`. Such a URL is the player and no page.
+  const readPageUrl: typeof pages.readUrl = (url, readOptions) => {
+    const page = pages.readUrl(url, readOptions)
+    const player = page && table.readUrl(url, readOptions)
+
+    if (!player) {
+      return page
+    }
+
+    const routeWords = getRouteWords(player.row)
+    const playerValues: UrlValues = player.values
+    const isPlayerRoute = Object.entries(page.values).some(([name, value]) => {
+      return isString(value) && value !== playerValues[name] && isAnyOf(value, routeWords)
+    })
+
+    if (isPlayerRoute) {
+      return
+    }
+
+    return page
+  }
+
   const getPageUrl = (url: string, pageOptions?: EmbedPageOptions): string | undefined => {
     const read = readUrl(url, pageOptions)
     const page = read?.row.page?.main
@@ -160,13 +214,12 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     readUrl,
     getMainUrl,
     getPageUrl,
-    readPageUrl: pages.readUrl,
+    readPageUrl,
     readProfileUrl: profiles.readUrl,
   }
 }
 
 const queryListRegex = /\{[?&]([^}]+)\}/g
-const queryStartRegex = /[?#]/
 
 // The names a template writes in its query.
 const getQueryNames = (template: string): Array<string> => {

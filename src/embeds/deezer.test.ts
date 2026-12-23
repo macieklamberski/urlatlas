@@ -25,6 +25,11 @@ const embedCases: Array<EmbedCase> = [
   ['https://www.deezer.com/swf/singlePlayer.swf?idSong=1113961', 'track', { id: '1113961' }],
   ['https://www.deezer.com/embedded/widget.swf?path=11969917', 'playlist', { id: '11969917' }],
   ['https://www.deezer.com/embed/player?pid=57888101', 'playlist', { id: '57888101' }],
+  ['https://www.deezer.com/fr/track/3135556', 'track', { id: '3135556' }],
+  ['https://www.deezer.com/fr/album/75337', 'album', { id: '75337' }],
+  ['https://www.deezer.com/fr/playlist/57888101', 'playlist', { id: '57888101' }],
+  ['https://www.deezer.com/fr/episode/494190077', 'episode', { id: '494190077' }],
+  ['https://www.deezer.com/fr/show/32049', 'show', { id: '32049' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -35,7 +40,8 @@ const edgeEmbedCases: Array<EmbedCase> = [
 
 const refusedEmbedValues: Array<string> = [
   'https://www.deezer.com/fr/the-beatles',
-  'https://www.deezer.com/fr/album/75337',
+  'https://www.deezer.com/fr/artist/27',
+  'https://www.deezer.com/the-beatles/album/75337',
   'https://link.deezer.com/s/33aBcDeF',
   'https://widget.deezer.com/widget/dark/artist/27',
   'https://widget.deezer.com/widget/dark/toString/3135556',
@@ -76,6 +82,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.deezer.com/embed/player?pid=57888101&ap=0&ln=fr&sl=1',
     'https://widget.deezer.com/widget/dark/playlist/57888101',
   ],
+  [
+    'https://www.deezer.com/us/playlist/57888101',
+    'https://widget.deezer.com/widget/dark/playlist/57888101',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -104,6 +114,7 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.deezer.com/plugins/player?type=podcast&id=32049',
     'https://www.deezer.com/show/32049',
   ],
+  ['https://www.deezer.com/fr/album/75337', 'https://www.deezer.com/album/75337'],
 ]
 
 describe('deezer', () => {

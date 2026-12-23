@@ -8,6 +8,7 @@ const embedCases: Array<EmbedCase> = [
   ['https://strawpoll.com/embed/polls/XOgONJpzrn3', 'poll', { pollId: 'XOgONJpzrn3' }],
   ['https://strawpoll.com/e7ZJaM1BPg3', 'poll', { pollId: 'e7ZJaM1BPg3' }],
   ['https://strawpoll.com/embed/zzzzzzzzzzz', 'poll', { pollId: 'zzzzzzzzzzz' }],
+  ['https://strawpoll.com/polls/kjn18aPvJyQ', 'poll', { pollId: 'kjn18aPvJyQ' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -22,6 +23,7 @@ const refusedEmbedValues: Array<string> = [
   'https://cdn.strawpoll.com/embed/e7ZJaM1BPg3',
   'https://evil.test/embed/e7ZJaM1BPg3',
   'https://strawpoll.com.evil.test/embed/e7ZJaM1BPg3',
+  'https://strawpoll.com/polls/kjn18aPvJyQ/results',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -31,6 +33,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://strawpoll.com/embed/e7ZJaM1BPg3?utm_source=feed',
     'https://strawpoll.com/embed/e7ZJaM1BPg3',
   ],
+  ['https://strawpoll.com/polls/kjn18aPvJyQ', 'https://strawpoll.com/embed/kjn18aPvJyQ'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

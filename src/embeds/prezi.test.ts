@@ -40,6 +40,7 @@ const embedCases: Array<EmbedCase> = [
     'design',
     { id: '9rZzVvgrtTrThSwtXks2' },
   ],
+  ['https://prezi.com/p/4xfp2m59f3oo/homocystinuria/', 'presentation', { id: '4xfp2m59f3oo' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -53,6 +54,9 @@ const edgeEmbedCases: Array<EmbedCase> = [
 
 const refusedEmbedValues: Array<string> = [
   'http://prezi.com/bin/preziloader.swf',
+  'https://prezi.com/p/edit/4xfp2m59f3oo/',
+  'https://prezi.com/p/auth/login/',
+  'https://prezi.com/p/AmsY8GrnVuyJbYDH8QXI/homocystinuria/',
   'https://prezi.com/v/watch/q88cqSPKvGcJH9t97Nmm/',
   'https://prezi.com/x/AmsY8GrnVuyJbYDH8QXI/embed',
   'https://prezi.com/x/embed/07fqanglwhcw/',
@@ -92,6 +96,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://prezi-nocookies.com/i/embed/9rZzVvgrtTrThSwtXks2?parent_url=https%3A%2F%2Fexample.com%2Fpost',
     'https://prezi.com/i/embed/9rZzVvgrtTrThSwtXks2',
   ],
+  ['https://prezi.com/p/4xfp2m59f3oo/homocystinuria/', 'https://prezi.com/p/4xfp2m59f3oo/embed'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -120,6 +125,18 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://prezi.com/n3rtkeyhvckt/gateau-fondant-au-chocolat-sans-beurre/',
     'https://prezi.com/p/n3rtkeyhvckt/',
   ],
+  ['https://prezi.com/p/4xfp2m59f3oo/homocystinuria/', 'https://prezi.com/p/4xfp2m59f3oo/'],
+]
+
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  ['https://prezi.com/p/4xfp2m59f3oo/homocystinuria/', { id: '4xfp2m59f3oo' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://prezi.com/p/edit/4xfp2m59f3oo/',
+  'https://prezi.com/p/auth/login/',
+  'https://prezi.com/p/n3rtkeyhvckt/embed',
+  'https://prezi.com/P/n3rtkeyhvckt/EMBED/',
 ]
 
 describe('prezi', () => {
@@ -137,6 +154,16 @@ describe('prezi', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(prezi.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = prezi.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
+  })
+
+  it.each(refusedPageValues)('should read no page from %s', (value) => {
+    expect(prezi.readPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {

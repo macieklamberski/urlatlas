@@ -81,6 +81,52 @@ const embedCases: Array<EmbedCase> = [
     'podcast',
     { host: 'ar.ivoox.com', language: 'es', podcastId: '1267769', page: '1', scheme: 'https' },
   ],
+  [
+    'https://www.ivoox.com/vanessa-kaisser-diciembre-20-2023-audios-mp3_rf_121431715_1.html',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'www.ivoox.com',
+      slug: 'vanessa-kaisser-diciembre-20-2023-audios-mp3',
+      episodeId: '121431715',
+      page: '1',
+    },
+  ],
+  [
+    'https://ar.ivoox.com/es/vanessa-kaisser-diciembre-20-2023-audios-mp3_rf_121431715_1.html',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'ar.ivoox.com',
+      language: 'es',
+      slug: 'vanessa-kaisser-diciembre-20-2023-audios-mp3',
+      episodeId: '121431715',
+      page: '1',
+    },
+  ],
+  [
+    'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_1.html',
+    'podcast',
+    {
+      scheme: 'https',
+      host: 'www.ivoox.com',
+      slug: 'podcast-sector-gaming',
+      podcastId: '921985',
+      page: '1',
+    },
+  ],
+  [
+    'https://ar.ivoox.com/es/podcast-sector-gaming_sq_f1921985_1.html',
+    'podcast',
+    {
+      scheme: 'https',
+      host: 'ar.ivoox.com',
+      language: 'es',
+      slug: 'podcast-sector-gaming',
+      podcastId: '921985',
+      page: '1',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -130,6 +176,34 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.ivoox.com/player_es_podcast_69122_zp_1.html?c1=98774e',
     'https://www.ivoox.com/player_es_podcast_69122_zp_1.html',
   ],
+  [
+    'https://www.ivoox.com/vanessa-kaisser-diciembre-20-2023-audios-mp3_rf_121431715_1.html',
+    'https://www.ivoox.com/player_ej_121431715_6_1.html',
+  ],
+  [
+    'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_1.html',
+    'https://www.ivoox.com/player_es_podcast_921985_zp_1.html',
+  ],
+  [
+    'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_2.html',
+    'https://www.ivoox.com/player_es_podcast_921985_zp_2.html',
+  ],
+]
+
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.ivoox.com/vanessa-kaisser-diciembre-20-2023-audios-mp3_rf_121431715_1.html',
+    'https://www.ivoox.com/vanessa-kaisser-diciembre-20-2023-audios-mp3_rf_121431715_1.html',
+  ],
+  [
+    'https://ar.ivoox.com/es/podcast-sector-gaming_sq_f1921985_1.html',
+    'https://www.ivoox.com/podcast-sector-gaming_sq_f1921985_1.html',
+  ],
+]
+
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  ['https://ar.ivoox.com/es/vanessa-kaisser_rf_121431715_1.html', { episodeId: '121431715' }],
+  ['https://ar.ivoox.com/es/podcast-sector-gaming_sq_f1921985_1.html', { podcastId: '921985' }],
 ]
 
 describe('ivoox', () => {
@@ -143,5 +217,15 @@ describe('ivoox', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ivoox, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(ivoox.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = ivoox.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 })

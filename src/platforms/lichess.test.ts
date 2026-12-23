@@ -23,6 +23,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://lichess.org/@/alice/blog.atom', 'http://lichess.org/@/alice/blog.atom'],
+  ['https://lichess.org/@/Lichess/blog.atom', 'https://lichess.org/@/Lichess/blog.atom'],
+  ['https://lichess.org/blog.atom', 'https://lichess.org/@/Lichess/blog.atom'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -154,6 +156,12 @@ describe('lichess', () => {
       )
     })
 
+    it('should build the official blog feed when no user is given', () => {
+      const expected = 'https://lichess.org/@/Lichess/blog.atom'
+
+      expect(lichess.feeds.getFeedUrl('blog')).toBe(expected)
+    })
+
     it('should keep the case of a username', () => {
       const value = { username: 'Al-I_Ce' }
       const expected = 'https://lichess.org/@/Al-I_Ce/blog.atom'
@@ -191,12 +199,6 @@ describe('lichess', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(lichess, [value, expected], false)
-    })
-
-    it('should return undefined for the official blog feed at its short path, which names no user', () => {
-      const value = 'https://lichess.org/blog.atom'
-
-      expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
     })
 
     it('should keep a language community feed already on its main URL', () => {

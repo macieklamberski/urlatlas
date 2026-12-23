@@ -30,7 +30,7 @@ const embeds = embedRows([
 
 const embedOptions = {
   isQueryKept: false,
-  lenient: { semicolonSeparator: true },
+  lenient: { hostWww: true, semicolonSeparator: true },
 }
 
 export const npr = defineEmbedUrls(embeds, embedOptions)

@@ -3,8 +3,14 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 
 export const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
-// The image hosts. The farm hosts serve the same files as live.staticflickr.com.
-export const imageHosts = { exact: ['live.staticflickr.com', /^farm\d+\.staticflickr\.com$/] }
+// The image hosts. They all serve the same files as live.staticflickr.com, photos and member icons.
+export const imageHosts = {
+  exact: [
+    'live.staticflickr.com',
+    /^(?:farm|c)\d+\.staticflickr\.com$/,
+    /^(?:farm\d+\.)?static\.flickr\.com$/,
+  ],
+}
 // The API host serves every feed the www host serves. Every feed is Atom by default and RSS 2.0
 // under `format=rss_200`.
 export const feedHosts = [...hosts.exact, 'api.flickr.com']
@@ -33,7 +39,7 @@ const isRssFormat = (value: string): boolean => {
 export const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: isFlickrNsid }
 
 // A member page names the member by NSID or by the path alias the account picked, which the feeds
-// do not take, so `userId` is unchecked. A group page names the group by NSID alone.
+// do not take, so `userId` is unchecked. A group page names the group the same two ways in `id`.
 const pages = urlRows([
   { key: 'forum', main: '{scheme}://flickr.com/help/forum{/tail*}' },
   { key: 'tag', main: '{scheme}://flickr.com/photos/tags/{tags}{/tail*}' },
@@ -59,6 +65,5 @@ const pages = urlRows([
 
 export const flickr = definePageUrls(pages, {
   hosts: { exact: feedHosts },
-  checks,
   lenient: { trailingSlash: true, textCase: true },
 })

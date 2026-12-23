@@ -3,17 +3,14 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
 const feeds = feedRows([
-  {
-    key: 'blog',
-    main: '{scheme}://lichess.org/@/{username}/blog.atom',
-    aliases: ['{scheme}://lichess.org/blog.atom'],
-  },
-  // The official blog is the blog of the user Lichess, built for a page that names no user.
+  { key: 'blog', main: '{scheme}://lichess.org/@/{username}/blog.atom' },
+  // The official blog is the blog of the user Lichess, built for a page that names no user. Its
+  // short path redirects there.
   {
     key: 'blog',
     main: '{scheme}://lichess.org/@/Lichess/blog.atom',
     variant: 'official',
-    isBuildOnly: true,
+    aliases: ['{scheme}://lichess.org/blog.atom'],
   },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'community', main: '{scheme}://lichess.org/blog/community.atom?lang={language}' },

@@ -24,6 +24,25 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ],
 ]
 
+const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f?utm_source=newsletter',
+    'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f',
+  ],
+  [
+    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?utm_source=newsletter',
+    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd',
+  ],
+  [
+    'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f?t=60',
+    'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f?t=60',
+  ],
+  [
+    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?t=60',
+    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?t=60',
+  ],
+]
+
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f/#?secret=nkygyFAPpV',
@@ -45,6 +64,10 @@ describe('captivate', () => {
 
   it.each(refusedEmbedValues)('should return undefined for %s', (value) => {
     expect(captivate.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(captivate, [value, expected], false)
   })
 
   describe('edge spellings', () => {

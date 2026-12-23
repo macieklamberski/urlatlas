@@ -14,5 +14,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `goodreads` table of `urlatlas/icons`. */
+/** @deprecated Use `goodreads` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const goodreads = defineFaviconUrls('goodreads', favicons)

@@ -24,4 +24,13 @@ describe('arena', () => {
 
     expect(arena.getMainUrl(value)).toBe(expected)
   })
+
+  it('should write a small avatar as the large one', () => {
+    const value =
+      'https://static.avatars.are.na/4094/small_f3db7f44de1bb70e00b733c71b6ac80e.jpg?1496713662'
+    const expected =
+      'https://static.avatars.are.na/4094/large_f3db7f44de1bb70e00b733c71b6ac80e.jpg?1496713662'
+
+    expect(arena.getMainUrl(value)).toBe(expected)
+  })
 })

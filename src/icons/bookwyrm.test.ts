@@ -23,4 +23,47 @@ describe('bookwyrm', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should build the profile API URL of the owner of a shelf', () => {
+    const value = {
+      username: 'mouse',
+      shelf: 'to-read',
+    }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse/books/to-read')
+
+    expect(site?.buildUrl('shelf', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of an activity feed', () => {
+    const value = { username: 'mouse' }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse')
+
+    expect(site?.buildUrl('activity', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a reviews feed', () => {
+    const value = { username: 'mouse' }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse')
+
+    expect(site?.buildUrl('reviews', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a quotes feed', () => {
+    const value = { username: 'mouse' }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse')
+
+    expect(site?.buildUrl('quotes', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a comments feed', () => {
+    const value = { username: 'mouse' }
+    const expected = 'https://bookwyrm.social/user/mouse.json'
+    const site = bookwyrm.forSite('https://bookwyrm.social/user/mouse')
+
+    expect(site?.buildUrl('comments', value)).toBe(expected)
+  })
 })

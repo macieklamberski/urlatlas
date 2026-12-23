@@ -30,13 +30,12 @@ const embedCases: Array<EmbedCase> = [
     {
       host: 'redfield.podigee.io',
       episode: '183-r-183',
-      token: 'j0d6cKXw8sAaSGMikUmG5A',
     },
   ],
   [
     'https://redfield.podigee.io/embed?token=j0d6cKXw8sAaSGMikUmG5A',
     'podcast',
-    { scheme: 'https', host: 'redfield.podigee.io', token: 'j0d6cKXw8sAaSGMikUmG5A' },
+    { scheme: 'https', host: 'redfield.podigee.io' },
   ],
   [
     'https://redfield.podigee.io/183-r-183-mit-michaela-schneider-ceo-von-allgaeu-concerts',
@@ -82,11 +81,15 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A&utm_source=x',
-    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
+    'https://redfield.podigee.io/183-r-183/embed?context=external',
   ],
   [
     'https://redfield.podigee.io/183-r-183/embed?token=j0d6cKXw8sAaSGMikUmG5A',
-    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
+    'https://redfield.podigee.io/183-r-183/embed?context=external',
+  ],
+  [
+    'https://redfield.podigee.io/embed?token=j0d6cKXw8sAaSGMikUmG5A',
+    'https://redfield.podigee.io/embed?context=external',
   ],
   ['https://cloudonaut.podigee.io/embed', 'https://cloudonaut.podigee.io/embed?context=external'],
   [
@@ -136,6 +139,12 @@ describe('podigee', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(podigee.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should read no page from the player of a show', () => {
+    const value = 'https://cloudonaut.podigee.io/embed?context=external'
+
+    expect(podigee.readPageUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {

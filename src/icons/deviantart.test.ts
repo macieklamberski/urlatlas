@@ -32,4 +32,25 @@ describe('deviantart', () => {
 
     expect(deviantart.getMainUrl(value)).toBe(expected)
   })
+
+  it('should write the main URL of an avatar named in another letter case in lowercase', () => {
+    const value = 'https://a.deviantart.net/avatars-big/Y/u/Yuumei.jpg'
+    const expected = 'https://a.deviantart.net/avatars-big/y/u/yuumei.jpg'
+
+    expect(deviantart.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should read the default avatar as a placeholder', () => {
+    const value = 'https://a.deviantart.net/avatars/default.gif'
+    const isPlaceholder = deviantart.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should write a 50 pixel avatar as the 100 pixel one', () => {
+    const value = 'https://a.deviantart.net/avatars/y/u/yuumei.jpg'
+    const expected = 'https://a.deviantart.net/avatars-big/y/u/yuumei.jpg'
+
+    expect(deviantart.getMainUrl(value)).toBe(expected)
+  })
 })

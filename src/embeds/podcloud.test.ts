@@ -61,6 +61,69 @@ const embedCases: Array<EmbedCase> = [
       options: ['fixed-size'],
     },
   ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/list:opened/guid:6404f24035f425550919c39b',
+    'episode',
+    { show: 'oxymut', options: ['list:opened'], guid: '6404f24035f425550919c39b' },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/list:opened/guid:6404f24035f425550919c39b',
+    'episode',
+    {
+      show: 'oxymut',
+      episode: 'oxymut-appel-au-casting',
+      options: ['list:opened'],
+      guid: '6404f24035f425550919c39b',
+    },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/fixed-size;guid:6404f24035f425550919c39b',
+    'episode',
+    {
+      show: 'oxymut',
+      episode: 'oxymut-appel-au-casting',
+      option: 'fixed-size',
+      guid: '6404f24035f425550919c39b',
+    },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/fixed-size/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    'playlist',
+    {
+      show: 'oxymut',
+      options: ['fixed-size'],
+      playlist: '5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    'playlist',
+    {
+      show: 'oxymut',
+      episode: 'oxymut-appel-au-casting',
+      playlist: '5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/fixed-size/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    'playlist',
+    {
+      show: 'oxymut',
+      episode: 'oxymut-appel-au-casting',
+      options: ['fixed-size'],
+      playlist: '5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/fixed-size;playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    'playlist',
+    {
+      show: 'oxymut',
+      episode: 'oxymut-appel-au-casting',
+      option: 'fixed-size',
+      playlist: '5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -68,10 +131,15 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ['https://podcloud.fr/podcast/oxymut/player/', 'podcast', { show: 'oxymut' }],
 ]
 
-// A display option beside one that picks what plays is no display-only player.
+// An item beside a playlist names two things to play, and the show's player drops a playlist behind
+// a `;`.
 const refusedEmbedValues: Array<string> = [
-  'https://podcloud.fr/podcast/oxymut/player/list:opened/guid:6404f24035f425550919c39b',
-  'https://podcloud.fr/podcast/oxymut/player/fixed-size/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+  'https://podcloud.fr/podcast/oxymut/player/guid:6404f24035f425550919c39b/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+  'https://podcloud.fr/podcast/oxymut/player/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788/guid:6404f24035f425550919c39b',
+  'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/guid:6404f24035f425550919c39b/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+  'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788/guid:6404f24035f425550919c39b',
+  'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/guid:6404f24035f425550919c39b;playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+  'https://podcloud.fr/podcast/oxymut/player/fixed-size;playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
   'https://podcloud.fr/podcast/oxymut/zzzword/oxymut-appel-au-casting/player',
   'https://podcloud.fr/zzzword/oxymut/player',
   'https://oec.podcloud.fr/podcast/oxymut/player',
@@ -97,6 +165,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://podcloud.fr/podcast/backseat/player/list:opened',
     'https://podcloud.fr/podcast/backseat/player',
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player/fixed-size;playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    'https://podcloud.fr/podcast/oxymut/player/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/fixed-size/list:opened/guid:6404f24035f425550919c39b',
+    'https://podcloud.fr/podcast/oxymut/player/guid:6404f24035f425550919c39b',
   ],
 ]
 

@@ -20,7 +20,7 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `dailymotion` table of `urlatlas/icons`. */
+/** @deprecated Use `dailymotion` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const dailymotion = defineFaviconUrls('dailymotion', favicons, {
   hosts: imageHosts,
 })

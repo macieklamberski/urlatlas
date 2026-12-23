@@ -23,5 +23,4 @@ export const bubblelife = definePageUrls(pages, {
   hosts,
   checks,
   lenient: { valueCase: ['community'], textCase: true, trailingSlash: true },
-  isWwwTenant: true,
 })

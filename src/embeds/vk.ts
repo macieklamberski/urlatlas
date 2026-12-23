@@ -11,9 +11,10 @@ const checks = { oid: signedDigitsRegex, id: digitsRegex }
 
 // The player keeps the hash that unlocks a privately shared video and the start position. The
 // retired `video_embed` refuses framing and serves no player, and a video's page plays on the
-// player with the same ids. The post, playlist, podcast and poll widgets are the frames
-// `openapi.js` fills a widget's div with. A post answers an error page without its hash, and a
-// poll made under an app without that app's id.
+// player with the same ids. A video opened over a list of videos is named in `z`, before the list
+// it came from. The post, playlist, podcast and poll widgets are the frames `openapi.js` fills a
+// widget's div with. A post answers an error page without its hash, and a poll made under an app
+// without that app's id.
 const embeds = embedRows([
   {
     key: 'video',
@@ -23,7 +24,15 @@ const embeds = embedRows([
       '{scheme}://{host}/video_embed?oid={oid}&id={id}{&hash,t}',
       '{scheme}://{host}/video{oid}_{id}{?t}',
     ],
-    page: { main: 'https://vkvideo.ru/video{oid}_{id}' },
+    page: {
+      main: 'https://vkvideo.ru/video{oid}_{id}',
+      aliases: [
+        '{scheme}://{host}/video?z=video{oid}_{id}',
+        '{scheme}://{host}/video?z=video{oid}_{id}%2F{list}',
+        '{scheme}://{host}/videos{owner}?z=video{oid}_{id}',
+        '{scheme}://{host}/videos{owner}?z=video{oid}_{id}%2F{list}',
+      ],
+    },
   },
   {
     key: 'clip',
