@@ -2,10 +2,19 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex, htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
-// A board sits in a directory, which a page names with or without a script in it.
+// A board sits in a directory, which a page names with or without a script in it. The feed of a
+// forum or a topic reads as that page.
 const pages = urlRows([
-  { key: 'forum', main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}' },
-  { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}' },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}',
+    aliases: ['{scheme}://{host}{/base*}/extern.php?fid={forumId}'],
+  },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}',
+    aliases: ['{scheme}://{host}{/base*}/extern.php?tid={topicId}'],
+  },
   { key: 'board', main: '{scheme}://{host}{/base*}' },
   {
     key: 'board',

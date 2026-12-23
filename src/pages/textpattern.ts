@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
+import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 // A page is read in the site folder its feed link names. A clean URL names the section first and
 // a category under `/category/`, and a messy one names them in `?s=` and `?c=` on any path. An
@@ -25,6 +25,11 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/rss/?section={section}',
       '{scheme}://{host}{/base*}/atom/?section={section}',
     ],
+  },
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}{/tail*}?id={articleId}',
+    checks: { articleId: digitsRegex },
   },
   {
     key: 'site',

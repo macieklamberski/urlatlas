@@ -2,7 +2,7 @@ import { isSubdomainOf } from 'trousse'
 import type { UrlRowCheck } from 'urlmason'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 export const hosts = {
   tenant: [
@@ -24,10 +24,30 @@ const pageNumberRegex = /^page\/\d+$/i
 const categoryPathRegex = /^[^/]+(?:\/(?!(?:feed|rdf|rss2?|atom|embed|page)(?:\/|$))[^/]+)*$/i
 // A year, month or day archive, under /date/ where the permalinks start with the post id.
 const datePathRegex = /^(?:date\/)?\d{4}(?:\/\d{2}){0,2}$/i
+// An id, with the path a link can add behind it, as `?attachment_id=12/feed/`, which WordPress
+// skips and a forum plugin reads.
+const idPathRegex = /^\d+(?:(?:\/|feed\/?$).*)?$/i
+// A year, a month or a day, as `2016`, `201610` or `20161025`.
+const monthRegex = /^\d{4}(?:\d{2}){0,2}$/
 
 // The rewrite endpoints a nested category path ends at. `amp` is the AMP view of the category,
 // which redirects to the category itself.
 const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page', 'amp']
+
+// The query of a page without pretty permalinks, on the site or on the folder it sits in, which
+// reads as a post.
+const plainPages = [
+  'p={postId}',
+  'page_id={pageId}',
+  'attachment_id={attachmentId}',
+  'cat={categoryId}',
+  'category_name={categoryName}',
+  'tag={tagName}',
+  'author={authorId}',
+  'm={month}',
+  's={search}',
+  'post_type={postType}',
+] as const
 
 export const tenant = '{scheme}://{host}'
 
@@ -55,10 +75,13 @@ const pageChecks = {
   date: datePathRegex,
   post: isPostPath,
   page: digitsRegex,
-  postId: digitsRegex,
-  pageId: digitsRegex,
-  attachmentId: digitsRegex,
+  postId: idPathRegex,
+  pageId: idPathRegex,
+  attachmentId: idPathRegex,
   categoryId: digitsRegex,
+  authorId: digitsRegex,
+  month: monthRegex,
+  postType: wordOrHyphenRegex,
 }
 
 // The pages of any WordPress site. A later page of a listing, `/page/2/`, and a post's AMP, embed,
@@ -83,17 +106,9 @@ export const wordpressSitePages = urlRows([
   { key: 'post', main: `${tenant}{/post*}/embed` },
   { key: 'post', main: `${tenant}{/post*}/trackback` },
   { key: 'post', main: `${tenant}{/post*}/comment-page-{page}` },
-  // Without pretty permalinks, a post, a page or a category is its id in the query of the site, and
-  // the site can sit in a folder, which reads as a post.
-  { key: 'post', main: `${tenant}{/post*}?p={postId}` },
-  { key: 'post', main: `${tenant}{/post*}?page_id={pageId}` },
-  { key: 'post', main: `${tenant}{/post*}?attachment_id={attachmentId}` },
-  { key: 'post', main: `${tenant}{/post*}?cat={categoryId}` },
+  ...plainPages.map((query) => ({ key: 'post' as const, main: `${tenant}{/post*}?${query}` })),
   { key: 'post', main: `${tenant}{/post*}` },
-  { key: 'site', main: `${tenant}{/tail*}?p={postId}` },
-  { key: 'site', main: `${tenant}{/tail*}?page_id={pageId}` },
-  { key: 'site', main: `${tenant}{/tail*}?attachment_id={attachmentId}` },
-  { key: 'site', main: `${tenant}{/tail*}?cat={categoryId}` },
+  ...plainPages.map((query) => ({ key: 'site' as const, main: `${tenant}{/tail*}?${query}` })),
   { key: 'site', main: `${tenant}{/tail*}` },
 ])
 

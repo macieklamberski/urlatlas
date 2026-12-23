@@ -68,6 +68,15 @@ const pages = urlRows([
     ],
   },
   { key: 'domain', main: '{scheme}://{host}/domain/{domain}{/tail*}' },
+  // A search stays in the subreddit only with `restrict_sr`.
+  {
+    key: 'search',
+    main: '{scheme}://{host}/r/{subreddit}/search{/tail*}?q={query}&restrict_sr={restrict}',
+    aliases: [
+      '{scheme}://{host}/r/{subreddit}/search.{extension}{/tail*}?q={query}&restrict_sr={restrict}',
+    ],
+    checks: { subreddit: dotlessRegex, restrict: /^(?:on|1|true)$/i },
+  },
   {
     key: 'search',
     main: '{scheme}://{host}/r/{subreddit}/search{/tail*}?q={query}',

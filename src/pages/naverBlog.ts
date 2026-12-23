@@ -20,7 +20,11 @@ const pages = urlRows([
     main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}',
     checks: { script: /^.*\..*$/ },
   },
-  { key: 'post', main: '{scheme}://{host}/{blogId}/{logNo}{/tail*}' },
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{blogId}/{logNo}{/tail*}',
+    aliases: ['{scheme}://{host}/{blogId}?logNo={logNo}'],
+  },
   // The desktop blog page is a frameset with no og:image, while the mobile one carries the
   // profile image.
   { key: 'mobile-blog', main: '{scheme}://m.blog.naver.com/{blogId}' },

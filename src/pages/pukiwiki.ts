@@ -25,6 +25,7 @@ const pages = urlRows([
   {
     key: 'script',
     main: '{scheme}://{host}{/base*}/{script}?{page}',
+    aliases: ['{scheme}://{host}{/base*}/{script}?page={page}'],
     checks: { script: phpFileRegex, page: pageNameRegex },
   },
   { key: 'script', main: '{scheme}://{host}{/base*}/{script}', checks: { script: phpFileRegex } },

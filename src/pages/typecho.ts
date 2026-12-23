@@ -2,7 +2,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const checks = { page: digitsRegex }
+const checks = { page: digitsRegex, contentId: digitsRegex }
 
 // A theme or plugin asset sits under the site root, as `/blog/usr/themes/default/style.css`, so its
 // URL gives the root every page is read under. The home page and its later pages serve the posts
@@ -10,6 +10,9 @@ const checks = { page: digitsRegex }
 const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/usr/themes{/tail*}' },
   { key: 'asset', main: '{scheme}://{host}{/base*}/usr/plugins{/tail*}' },
+  // Without permalinks, a post or a page is its id in the query of the home page.
+  { key: 'home', main: '{scheme}://{host}{/base*}/index.php?cid={contentId}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/?cid={contentId}' },
   {
     key: 'home',
     main: '{scheme}://{host}{/base*}/index.php',

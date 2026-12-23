@@ -21,6 +21,7 @@ const pages = urlRows([
     aliases: ['{scheme}://www.dreamwidth.org/~{username}{/tail*}'],
   },
   { key: 'journal', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
+  { key: 'journal', main: '{scheme}://{host}{/tail*}?tag={tag}' },
   { key: 'journal', main: '{scheme}://{host}{/tail*}' },
 ])
 

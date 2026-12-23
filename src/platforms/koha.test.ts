@@ -98,7 +98,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?op=view&shelfnumber=12',
     'list',
-    { scheme: 'https', host: 'example.org', base: ['opac'], shelfNumber: '12' },
+    { scheme: 'https', host: 'example.org', base: ['opac'], op: 'view', shelfNumber: '12' },
   ],
   [
     'https://example.edu/cgi-bin/koha/opac-shelves.pl?shelfnumber=favourites',

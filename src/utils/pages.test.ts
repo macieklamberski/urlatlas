@@ -112,7 +112,6 @@ describe('definePageUrls', () => {
     // A declared parameter that holds a query of its own drops whole.
     const innerQueryParamUrls: Array<string> = [
       'https://example.com/issues.atom?view=list;feed_token=abc123',
-      'https://example.com/issues.atom?view=list?feed_token=abc123',
       'https://example.com/issues.atom?view=list%26feed_token%3Dabc123',
       'https://example.com/issues.atom?view=list%2526feed_token%253Dabc123',
       'https://example.com/issues.atom?view=list%26feed_token%26equals%3Babc123',
@@ -129,6 +128,7 @@ describe('definePageUrls', () => {
       'https://example.com/files/issues.atom%3Ffeed_token%3Dabc123',
       'https://example.com/files/issues.atom%253Ffeed_token%253Dabc123',
       'https://example.com/files/issues.atom%EF%BC%9Ffeed_token%EF%BC%9Dabc123',
+      'https://example.com/files/issues.atom%3F/feed_token=abc123',
       'https://example.com/files/issues.atom&feed_token=abc123',
       'https://example.com/files/issues.atom&amp;feed_token=abc123',
       'https://example.com/files/issues.atom;feed_token=abc/123',
@@ -161,6 +161,9 @@ describe('definePageUrls', () => {
       ],
       ['https://example.com/files/Q&A.csv', 'https://example.com/files/Q&A.csv'],
       ['https://example.com/files/Why%3F/a.csv', 'https://example.com/files/Why%3F/a.csv'],
+      ['https://example.com/files/Q&A/key=1.txt', 'https://example.com/files/Q&A/key=1.txt'],
+      ['https://example.com/files/C%23/key=1.txt', 'https://example.com/files/C%23/key=1.txt'],
+      ['https://example.com/files/a;b/key=1.txt', 'https://example.com/files/a;b/key=1.txt'],
     ]
 
     it.each(mainUrlCases)('should write %s as %s', (value, expected) => {
@@ -169,6 +172,14 @@ describe('definePageUrls', () => {
 
     it('should read a path of many separators', () => {
       const value = `https://example.com/files/a=1${'&key['.repeat(200_000)}`
+      const expected = 'file'
+      const page = issuePages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+    })
+
+    it('should read a path of many escaped tabs', () => {
+      const value = `https://example.com/files/a&${'%09'.repeat(200_000)}`
       const expected = 'file'
       const page = issuePages.readUrl(value)
 

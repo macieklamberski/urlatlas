@@ -99,3 +99,5 @@ export const getRegionHostCheck = /* #__NO_SIDE_EFFECTS__ */ (domain: string): U
 
 // The action of a forum script that opens a member's page, as `?action=profile`.
 export const profileActionRegex = /^profile$/i
+// The action of a script that opens one of its entries, as `?op=view`.
+export const viewActionRegex = /^view$/i

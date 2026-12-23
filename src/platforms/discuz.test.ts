@@ -21,8 +21,6 @@ const pageCases: Array<PageCase> = [
     'https://example.com/forum.php?mod=forumdisplay&fid=22',
     'board',
     {
-      mod: 'forumdisplay',
-      script: 'forum.php',
       boardId: '22',
       scheme: 'https',
       host: 'example.com',
@@ -204,7 +202,7 @@ describe('discuz', () => {
 
     it('should drop the signed key of a feed from its page', () => {
       const value = 'https://example.com/forum.php?mod=rss&fid=22&auth=abc123'
-      const expected = 'https://example.com/forum.php?fid=22'
+      const expected = 'https://example.com/forum.php?mod=forumdisplay&fid=22'
 
       expect(discuz.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
     })

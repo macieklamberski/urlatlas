@@ -17,14 +17,22 @@ export const checks = {
   mode: /^cate$/i,
   categoryId: digitsRegex,
   subcategoryId: digitsRegex,
+  groupId: digitsRegex,
 }
 
-// Every page of a shop sits at its root, and the query names the product or the category.
+// Every page of a shop sits at its root, and the query names the product, the category or
+// the group.
 const pages = urlRows([
   { key: 'shop', main: '{scheme}://{host}{/tail*}?pid={productId}' },
   {
     key: 'shop',
     main: '{scheme}://{host}{/tail*}?mode={mode}&cbid={categoryId}&csid={subcategoryId}',
+  },
+  { key: 'shop', main: '{scheme}://{host}{/tail*}?mode={mode}&cbid={categoryId}' },
+  {
+    key: 'shop',
+    main: '{scheme}://{host}{/tail*}?mode={groupMode}&gid={groupId}',
+    checks: { groupMode: /^grp$/i },
   },
   { key: 'shop', main: '{scheme}://{host}{/tail*}' },
 ])

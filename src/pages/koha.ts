@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, viewActionRegex } from '../utils/urls.js'
 
 export const hosts = { tenant: ['kohacatalog.com'] }
 
@@ -23,6 +23,18 @@ const pages = urlRows([
     key: 'search',
     main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?count,format,offset,sort_by,query*}',
     checks: { host: hasSearchTerms },
+  },
+  // A search can name its order or its count more than once, which only an open query reads.
+  {
+    key: 'search',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?query*}',
+    checks: { host: hasSearchTerms },
+  },
+  // A list opens by its `op`, and a URL without one lists every list.
+  {
+    key: 'list',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-shelves.pl?op={op}&shelfnumber={shelfNumber}',
+    checks: { op: viewActionRegex },
   },
   {
     key: 'list',

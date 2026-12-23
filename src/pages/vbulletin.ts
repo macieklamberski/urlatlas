@@ -13,9 +13,14 @@ const checks = {
 
 // A friendly URL names a forum as `?{id}-{title}` or `?{id}`, a plain one as `?f={id}`. vBulletin 4
 // prints `clientscript/vbulletin-core.js` under the forum root, and vBulletin 5 and 6 print
-// `js/header-rollup.js` there. A page without either names the root by its directory.
+// `js/header-rollup.js` there. A page without either names the root by its directory. The feed of a
+// forum reads as the forum.
 const pages = urlRows([
-  { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?f={forumId}' },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/forumdisplay.php?f={forumId}',
+    aliases: ['{scheme}://{host}{/base*}/external.php?forumids={forumId}'],
+  },
   { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?{forumId}-{title}' },
   { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?{forumId}' },
   { key: 'asset', main: '{scheme}://{host}{/base*}/clientscript/vbulletin-core.js' },
@@ -25,6 +30,7 @@ const pages = urlRows([
   {
     key: 'script',
     main: '{scheme}://{host}{/base*}/{script}?t={threadId}',
+    aliases: ['{scheme}://{host}{/base*}/{script}?threadid={threadId}'],
     checks: { script: phpFileRegex },
   },
   {

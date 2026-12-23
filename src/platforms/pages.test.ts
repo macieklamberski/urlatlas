@@ -12,12 +12,22 @@ const hostedCases: Array<DeclaredPartCase> = [
   ],
   [platforms.colorMeShop, 'https://example.shop-pro.jp/?pid=193633107'],
   [platforms.colorMeShop, 'https://example.shop-pro.jp/?mode=cate&cbid=12&csid=3'],
+  [platforms.colorMeShop, 'https://example.shop-pro.jp/?mode=cate&cbid=12'],
+  [platforms.colorMeShop, 'https://example.shop-pro.jp/?mode=grp&gid=12'],
+  [
+    platforms.bloggang,
+    'https://www.bloggang.com/viewblog.php?id=alice&date=25-11-2007&group=1&gblog=3',
+  ],
+  [platforms.dreamwidth, 'https://alice.dreamwidth.org/?tag=books'],
+  [platforms.fc2, 'https://alice.blog.fc2.com/?no=12'],
   [platforms.jugem, 'https://alice.jugem.jp/?eid=123'],
   [platforms.jugem, 'https://alice.jugem.jp/?cid=3'],
+  [platforms.jugem, 'https://alice.jugem.jp/?month=202001'],
   [platforms.naverBlog, 'https://blog.naver.com/PostView.naver?blogId=alice&logNo=223000000000'],
   [platforms.publicInbox, 'https://lore.kernel.org/linux-pci/?q=cats'],
   [platforms.redmine, 'https://example.plan.io/issues?query_id=7'],
   [platforms.redmine, 'https://example.plan.io/projects/example/issues?query_id=7'],
+  [platforms.reddit, 'https://old.reddit.com/r/examplesub/search?q=rust&restrict_sr=on'],
   [
     platforms.tischtennislive,
     'https://example.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789',
@@ -33,7 +43,13 @@ const selfHostedCases: Array<DeclaredPartCase> = [
   [platforms.discuz, 'https://example.com/forum.php?mod=forumdisplay&fid=22'],
   [platforms.discuz, 'https://example.com/forum.php?mod=viewthread&tid=345'],
   [platforms.discuz, 'https://example.com/viewthread.php?tid=345'],
+  [platforms.discuz, 'https://example.com/forum.php?mod=guide&view=hot'],
+  [platforms.discuz, 'https://example.com/forum.php?mod=misc'],
+  [platforms.discuz, 'https://example.com/home.php?mod=space&uid=3'],
+  [platforms.discuz, 'https://example.com/portal.php?mod=list&catid=3'],
+  [platforms.discuz, 'https://example.com/portal.php?mod=view&aid=3'],
   [platforms.dokuwiki, 'https://example.com/wiki/?id=manual:start'],
+  [platforms.drupal, 'https://example.com/?q=node/12'],
   [platforms.fluxbb, 'https://example.com/viewtopic.php?pid=678'],
   [platforms.fluxbb, 'https://example.com/profile.php?id=9'],
   [platforms.gnuboard, 'https://example.org/bbs/board.php?bo_table=column&wr_id=465'],
@@ -41,11 +57,26 @@ const selfHostedCases: Array<DeclaredPartCase> = [
   [platforms.koha, 'https://example.edu/cgi-bin/koha/opac-detail.pl?biblionumber=7'],
   [platforms.koha, 'https://example.edu/cgi-bin/koha/opac-authoritiesdetail.pl?authid=7'],
   [platforms.koha, 'https://example.edu/cgi-bin/koha/opac-search.pl?q=cats&idx=kw'],
+  [platforms.koha, 'https://example.edu/cgi-bin/koha/opac-shelves.pl?op=view&shelfnumber=26'],
   [platforms.mybb, 'https://example.com/showthread.php?tid=345'],
+  [platforms.mybb, 'https://example.com/showthread.php?pid=678'],
   [platforms.mybb, 'https://example.com/member.php?action=profile&uid=9'],
   [platforms.omeka, 'https://example.org/items/browse?page=2&tags=map'],
   [platforms.opencartJournal, 'https://example.com/index.php?route=product/product&product_id=178'],
   [platforms.opencartJournal, 'https://example.com/index.php?route=product/category&path=20_27'],
+  [
+    platforms.opencartJournal,
+    'https://example.com/index.php?route=product/manufacturer/info&manufacturer_id=8',
+  ],
+  [platforms.opencartJournal, 'https://example.com/index.php?route=journal3/blog'],
+  [
+    platforms.opencartJournal,
+    'https://example.com/index.php?route=journal3/blog&journal_blog_category_id=3',
+  ],
+  [
+    platforms.opencartJournal,
+    'https://example.com/index.php?route=journal2/blog/post&journal_blog_post_id=8',
+  ],
   [
     platforms.opencartJournal,
     'https://example.com/index.php?route=information/information&information_id=4',
@@ -63,6 +94,10 @@ const selfHostedCases: Array<DeclaredPartCase> = [
   [platforms.shaarli, 'https://example.org/links/?AbC12_'],
   [platforms.smf, 'https://example.com/forum/?topic=5.0'],
   [platforms.smf, 'https://example.com/forum/?action=profile&u=9'],
+  [platforms.smf, 'https://example.com/forum/?action=gallery&sa=view&id=2654'],
+  [platforms.textpattern, 'https://example.com/?id=12'],
+  [platforms.typecho, 'https://example.com/?cid=12'],
+  [platforms.typecho, 'https://example.com/index.php?cid=12'],
   [platforms.vbulletin, 'https://example.com/showthread.php?t=345'],
   [platforms.vbulletin, 'https://example.com/showthread.php?p=678'],
   [platforms.vbulletin, 'https://example.com/member.php?u=9'],
@@ -71,8 +106,99 @@ const selfHostedCases: Array<DeclaredPartCase> = [
   [platforms.wordpress, 'https://example.com/?page_id=12'],
   [platforms.wordpress, 'https://example.com/?attachment_id=12'],
   [platforms.wordpress, 'https://example.com/?cat=3'],
+  [platforms.wordpress, 'https://example.com/?category_name=news'],
+  [platforms.wordpress, 'https://example.com/?tag=news'],
+  [platforms.wordpress, 'https://example.com/?author=3'],
+  [platforms.wordpress, 'https://example.com/?m=20161025'],
+  [platforms.wordpress, 'https://example.com/?s=cats'],
+  [platforms.wordpress, 'https://example.com/?post_type=podcast'],
   [platforms.wordpress, 'https://example.com/blog?p=12'],
   [platforms.yeswiki, 'https://example.org/?PagePrincipale'],
+]
+
+// A feed or an older link of a page, and the page it opens.
+const pageLinkCases: Array<[platform: Pick<Platform, 'pages'>, url: string, page: string]> = [
+  [
+    platforms.discuz,
+    'https://example.com/forum.php?mod=rss&fid=22&auth=0',
+    'https://example.com/forum.php?mod=forumdisplay&fid=22',
+  ],
+  [
+    platforms.discuz,
+    'https://example.com/home.php?mod=rss&uid=751777',
+    'https://example.com/home.php?mod=space&uid=751777',
+  ],
+  [
+    platforms.discuz,
+    'https://example.com/portal.php?mod=rss&catid=18',
+    'https://example.com/portal.php?mod=list&catid=18',
+  ],
+  [
+    platforms.fluxbb,
+    'https://example.com/extern.php?action=feed&fid=7&type=rss',
+    'https://example.com/viewforum.php?id=7',
+  ],
+  [
+    platforms.fluxbb,
+    'https://example.com/extern.php?action=feed&tid=11600&type=rss',
+    'https://example.com/viewtopic.php?id=11600',
+  ],
+  [
+    platforms.koha,
+    'https://example.edu/cgi-bin/koha/opac-search.pl?q=cats&sort_by=relevance&sort_by=date',
+    'https://example.edu/cgi-bin/koha/opac-search.pl?q=cats&sort_by=relevance&sort_by=date',
+  ],
+  [
+    platforms.mybb,
+    'https://example.com/syndication.php?fid=61',
+    'https://example.com/forumdisplay.php?fid=61',
+  ],
+  [
+    platforms.naverBlog,
+    'https://blog.naver.com/alice?Redirect=Log&logNo=123',
+    'https://blog.naver.com/alice/123',
+  ],
+  [
+    platforms.opencartJournal,
+    'https://example.com/index.php?route=journal3/blog/feed&journal_blog_feed_category_id=3',
+    'https://example.com/index.php?route=journal3/blog&journal_blog_category_id=3',
+  ],
+  [
+    platforms.opencartJournal,
+    'https://example.com/index.php?route=journal3/blog.feed',
+    'https://example.com/index.php?route=journal3/blog',
+  ],
+  [
+    platforms.phpbb,
+    'https://example.com/feed.php?f=226',
+    'https://example.com/viewforum.php?f=226',
+  ],
+  [platforms.phpbb, 'https://example.com/feed.php?t=42', 'https://example.com/viewtopic.php?t=42'],
+  [
+    platforms.pukiwiki,
+    'https://example.com/index.php?cmd=read&page=FrontPage',
+    'https://example.com/index.php?FrontPage',
+  ],
+  [
+    platforms.vbulletin,
+    'https://example.com/external.php?type=RSS2&forumids=58',
+    'https://example.com/forumdisplay.php?f=58',
+  ],
+  [
+    platforms.vbulletin,
+    'https://example.com/showthread.php?threadid=694192',
+    'https://example.com/showthread.php?t=694192',
+  ],
+  [
+    platforms.wordpress,
+    'https://example.com/?attachment_id=12/feed/',
+    'https://example.com/?attachment_id=12/feed/',
+  ],
+  [
+    platforms.yeswiki,
+    'https://example.org/?wiki=PagePrincipale',
+    'https://example.org/?PagePrincipale',
+  ],
 ]
 
 describe('page tables', () => {
@@ -90,6 +216,10 @@ describe('page tables', () => {
       expect(pages.getMainUrl(value, { isAnyHost: true })).toBe(url)
     },
   )
+
+  it.each(pageLinkCases)('should write the page a link opens %#', ({ pages }, value, expected) => {
+    expect(pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+  })
 
   const commentUrls = [
     'https://example.atlassian.net/browse/ABC-12?focusedCommentId=345',
@@ -110,7 +240,8 @@ describe('page tables', () => {
   it('should read a Joomla view past a parameter that holds the query of its feed', () => {
     const value =
       'https://example.com/index.php?option=com_kunena&view=category&catid=6&Itemid=814?format=feed'
-    const expected = 'https://example.com/index.php?option=com_kunena&view=category&catid=6'
+    const expected =
+      'https://example.com/index.php?option=com_kunena&view=category&catid=6&Itemid=814'
 
     expect(platforms.joomla.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
   })

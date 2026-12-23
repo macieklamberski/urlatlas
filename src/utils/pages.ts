@@ -13,7 +13,10 @@ const escapeRunRegex = /(?:%[\da-f]{2})+/gi
 const equalsEntityRegex = /&(?:amp;)*(?:equals|#0*61|#x0*3d);?/gi
 // A separator with a parameter right behind it. A search text can hold a `;` and a `=` apart from
 // each other, as `ccl=se:"Mathematics ;" and au:''`.
-const innerQueryRegex = /[?&;#]\s*[^ ?&;#=:"'(),]+ *=/
+// A name behind a `?` can hold a slash, and one behind another separator cannot, so the path
+// `Q&A/key=1.txt` holds no parameter.
+const innerQueryRegex =
+  /\?\s*[^\s?&;#=:"'(),][^ ?&;#=:"'(),]* *=|[&;#]\s*[^\s/?&;#=:"'(),][^ /?&;#=:"'(),]* *=/
 // An `&` of a link's markup, which leaves `amp;` before the next name.
 const ampersandEntityRegex = /^(?:amp;)+/i
 
@@ -99,8 +102,9 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
     return queryParams?.test(decodeFormPart(name)) ?? true
   }
 
-  // A parameter that holds a query of its own, as `Itemid=823?format=feed`, is read as absent, and
-  // so is one a table with an open query does not name.
+  // A parameter with a second query glued on, as `Itemid=8?format=feed`, is read up to its `?`. One
+  // that holds a query in another way, as `view=list%26a%3Db`, is read as absent, and so is one a
+  // table with an open query does not name.
   const cutQuery = (url: string): string => {
     const parsedUrl = parseUrl(url)
 
@@ -110,7 +114,9 @@ export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlR
 
     const query = parsedUrl.search.slice(1)
     const pairs = query.split('&').map((pair) => {
-      return queryParams ? pair.replace(ampersandEntityRegex, '') : pair
+      const [ownPair] = hasInnerQuery(pair) ? pair.split('?') : [pair]
+
+      return queryParams ? ownPair.replace(ampersandEntityRegex, '') : ownPair
     })
     const keptQuery = pairs.filter(isKeptPair).join('&')
 

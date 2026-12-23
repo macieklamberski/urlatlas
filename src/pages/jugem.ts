@@ -12,6 +12,7 @@ export const checks = {
   theme: digitsRegex,
   postId: digitsRegex,
   categoryId: digitsRegex,
+  month: digitsRegex,
 }
 
 // A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
@@ -26,10 +27,12 @@ const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}/template/js/cookie.js' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?eid={postId}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?cid={categoryId}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?month={month}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
   { key: 'portal', main: '{scheme}://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
   { key: 'blog', main: '{scheme}://{host}{/tail*}?eid={postId}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}?cid={categoryId}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}?month={month}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 

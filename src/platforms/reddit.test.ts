@@ -321,6 +321,7 @@ const pageCases: Array<PageCase> = [
       host: 'www.reddit.com',
       subreddit: 'programming',
       query: 'rust',
+      restrict: 'on',
       extension: 'rss',
       scheme: 'https',
     },
