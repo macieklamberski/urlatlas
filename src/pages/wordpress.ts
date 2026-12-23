@@ -21,7 +21,7 @@ const feedSegmentRegex = /(?:^|\/)feed(?:\/|$)/i
 const pageNumberRegex = /^page\/\d+$/i
 // A nested category holds every parent slug and ends at the first of WordPress's rewrite endpoints
 // after it: /category/news/page/2/ is the category news.
-const categoryPathRegex = /^[^/]+(?:\/(?!(?:feed|rdf|rss2?|atom|embed|page)(?:\/|$))[^/]+)*$/i
+const categoryPathRegex = /^[^/]+(?:\/(?!(?:feed|rdf|rss2?|atom|embed|page|amp)(?:\/|$))[^/]+)*$/i
 // A year, month or day archive, under /date/ where the permalinks start with the post id.
 const datePathRegex = /^(?:date\/)?\d{4}(?:\/\d{2}){0,2}$/i
 // An id, with the path a link can add behind it, as `?attachment_id=12/feed/`, which WordPress
