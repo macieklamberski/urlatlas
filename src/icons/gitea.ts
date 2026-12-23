@@ -2,10 +2,16 @@ import { hosts } from '../pages/gitea.js'
 import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
-// A repository's feeds show its own image, and a repository without one its owner's. The API gives
-// `avatar_url` as an empty string when the repository has none.
+// A repository and its feeds show its own image, and a repository without one its owner's. The API
+// gives `avatar_url` as an empty string when the repository has none.
 const icons = iconRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/user/avatar/{owner}/512' },
+  {
+    key: 'repo',
+    main: '{scheme}://{host}{/base*}/api/v1/repos/{owner}/{repo}',
+    isBuildOnly: true,
+    pointers: ['/avatar_url', '/owner/avatar_url'],
+  },
   {
     key: 'activity',
     main: '{scheme}://{host}{/base*}/api/v1/repos/{owner}/{repo}',

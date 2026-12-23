@@ -6,7 +6,8 @@ export const imageHosts = { exact: [/^i\d+\.sndcdn\.com$/] }
 export const sizeRegex = /^(?:mini|tiny|small|badge|t67x67|large|t300x300|crop)$/
 
 // An avatar comes in named sizes, `-large` at 100 pixels up to `-t500x500`, and so does an
-// `artworks-` cover. `-original` is the upload as it was, so it is read as written.
+// `artworks-` cover. The larger `-t1080x1080` and `-t3000x3000` pages and feeds give, and
+// `-original`, the upload as it was, are read as written.
 const icons = iconRows([
   // A user without an avatar gets the stock `default_avatar` image, in the same named sizes.
   {

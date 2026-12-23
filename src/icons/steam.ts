@@ -7,6 +7,9 @@ const icons = iconRows([
   {
     key: 'app',
     main: '{scheme}://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
+    aliases: [
+      '{scheme}://shared.akamai.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
+    ],
   },
   {
     key: 'app',
