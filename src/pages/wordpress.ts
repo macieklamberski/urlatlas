@@ -55,6 +55,10 @@ const pageChecks = {
   date: datePathRegex,
   post: isPostPath,
   page: digitsRegex,
+  postId: digitsRegex,
+  pageId: digitsRegex,
+  attachmentId: digitsRegex,
+  categoryId: digitsRegex,
 }
 
 // The pages of any WordPress site. A later page of a listing, `/page/2/`, and a post's AMP, embed,
@@ -79,7 +83,17 @@ export const wordpressSitePages = urlRows([
   { key: 'post', main: `${tenant}{/post*}/embed` },
   { key: 'post', main: `${tenant}{/post*}/trackback` },
   { key: 'post', main: `${tenant}{/post*}/comment-page-{page}` },
+  // Without pretty permalinks, a post, a page or a category is its id in the query of the site, and
+  // the site can sit in a folder, which reads as a post.
+  { key: 'post', main: `${tenant}{/post*}?p={postId}` },
+  { key: 'post', main: `${tenant}{/post*}?page_id={pageId}` },
+  { key: 'post', main: `${tenant}{/post*}?attachment_id={attachmentId}` },
+  { key: 'post', main: `${tenant}{/post*}?cat={categoryId}` },
   { key: 'post', main: `${tenant}{/post*}` },
+  { key: 'site', main: `${tenant}{/tail*}?p={postId}` },
+  { key: 'site', main: `${tenant}{/tail*}?page_id={pageId}` },
+  { key: 'site', main: `${tenant}{/tail*}?attachment_id={attachmentId}` },
+  { key: 'site', main: `${tenant}{/tail*}?cat={categoryId}` },
   { key: 'site', main: `${tenant}{/tail*}` },
 ])
 

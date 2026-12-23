@@ -250,15 +250,15 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://example.plan.io/issues.atom?status_id=open&key=abc123',
-    'https://example.plan.io/issues?status_id=open',
+    'https://example.plan.io/issues',
   ],
   [
     'https://example.plan.io/issues.atom?status_id=open&amp;key=abc123',
-    'https://example.plan.io/issues?status_id=open',
+    'https://example.plan.io/issues',
   ],
   [
     'https://example.plan.io/issues.atom?set_filter=1&#038;key=abc123',
-    'https://example.plan.io/issues?set_filter=1',
+    'https://example.plan.io/issues',
   ],
 ]
 

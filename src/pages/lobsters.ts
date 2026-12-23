@@ -54,7 +54,5 @@ const pages = urlRows([
 
 export const lobsters = definePageUrls(pages, {
   hosts,
-  // The private token of an account's own feeds.
-  tokenParams: ['token'],
   lenient: { trailingSlash: true, textCase: true },
 })

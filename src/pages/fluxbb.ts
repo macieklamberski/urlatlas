@@ -1,12 +1,22 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
+import { digitsRegex, htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 // A board sits in a directory, which a page names with or without a script in it.
 const pages = urlRows([
   { key: 'forum', main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}' },
   { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}' },
   { key: 'board', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/{script}?pid={postId}',
+    checks: { script: /^viewtopic\.php$/i, postId: digitsRegex },
+  },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/{script}?id={userId}',
+    checks: { script: /^profile\.php$/i, userId: digitsRegex },
+  },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}/{script}{/tail*}',

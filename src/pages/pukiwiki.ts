@@ -8,6 +8,10 @@ const isPageTail = (value: string): boolean => {
   return !phpFileRegex.test(value)
 }
 
+// A page is named alone in the query, by a WikiName, as `?FrontPage`, or by text that starts
+// outside ASCII.
+const pageNameRegex = /^(?:\p{Lu}\p{Ll}+(?:\p{Lu}\p{Ll}+)+|\P{ASCII}[^=＝]*)$/u
+
 // A wiki's script ends in `.php`, and its default stylesheet sits in a `skin/` directory under the
 // wiki's root. PukiWiki 1.4 serves the default stylesheet as `pukiwiki.css.php`, 1.5 as
 // `pukiwiki.css`, and a site that moves it out of `skin/` names no root with it. A script page
@@ -18,7 +22,13 @@ const pages = urlRows([
   { key: 'stylesheet', main: '{scheme}://{host}{/base*}/pukiwiki.css' },
   { key: 'stylesheet', main: '{scheme}://{host}{/base*}/pukiwiki.css.php' },
   { key: 'skin', main: '{scheme}://{host}{/base*}/skin{/tail*}' },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/{script}?{page}',
+    checks: { script: phpFileRegex, page: pageNameRegex },
+  },
   { key: 'script', main: '{scheme}://{host}{/base*}/{script}', checks: { script: phpFileRegex } },
+  { key: 'script', main: '{scheme}://{host}/?{page}', checks: { page: pageNameRegex } },
   { key: 'script', main: '{scheme}://{host}/' },
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}', checks: { tail: isPageTail } },
 ])

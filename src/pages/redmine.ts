@@ -7,11 +7,22 @@ import { digitsRegex } from '../utils/urls.js'
 export const hosts = { tenant: ['plan.io', 'planio.com'] }
 
 // An issue id, a user id and a forum id are digits.
-export const checks = { issueId: digitsRegex, userId: digitsRegex, boardId: digitsRegex }
+export const checks = {
+  issueId: digitsRegex,
+  userId: digitsRegex,
+  boardId: digitsRegex,
+  queryId: digitsRegex,
+}
 
 // The home link of the top menu names the install root, which can be a folder such as /redmine.
-// Every page sits under it. The activity feed of one user reads as that user's page.
+// Every page sits under it. The activity feed of one user reads as that user's page. A saved
+// query, `query_id`, is an issue list of its own.
 const pages = urlRows([
+  {
+    key: 'project-issues',
+    main: '{scheme}://{host}{/base*}/projects/{project}/issues?query_id={queryId}',
+    aliases: ['{scheme}://{host}{/base*}/projects/{project}/issues.atom?query_id={queryId}'],
+  },
   {
     key: 'project-issues',
     main: '{scheme}://{host}{/base*}/projects/{project}/issues',
@@ -54,6 +65,11 @@ const pages = urlRows([
   },
   {
     key: 'issues',
+    main: '{scheme}://{host}{/base*}/issues?query_id={queryId}',
+    aliases: ['{scheme}://{host}{/base*}/issues.atom?query_id={queryId}'],
+  },
+  {
+    key: 'issues',
     main: '{scheme}://{host}{/base*}/issues',
     aliases: ['{scheme}://{host}{/base*}/issues.atom'],
   },
@@ -77,7 +93,5 @@ const pages = urlRows([
 export const redmine = definePageUrls(pages, {
   hosts,
   checks,
-  // The private key of an account, in the feeds it links.
-  tokenParams: ['key'],
   lenient: { textCase: true, trailingSlash: true },
 })

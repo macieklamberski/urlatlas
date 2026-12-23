@@ -142,6 +142,7 @@ describe('yeswiki', () => {
         scheme: 'https',
         host: 'example.org',
         base: ['wiki'],
+        page: 'PagePrincipale',
       }
       const page: UrlMatch<string, UrlRow> | undefined = yeswiki.pages.readUrl(value, options)
 
@@ -155,6 +156,7 @@ describe('yeswiki', () => {
       const expected = {
         scheme: 'https',
         host: 'example.org',
+        page: 'BazaR',
       }
       const page = yeswiki.pages.readUrl(value, options)
 

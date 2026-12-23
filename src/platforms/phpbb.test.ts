@@ -45,12 +45,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/viewtopic.php?f=12&p=678',
     'topic',
-    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12', postId: '678' },
   ],
   [
     'https://example.com/community/viewtopic.php?p=678',
     'topic',
-    { scheme: 'https', host: 'example.com', base: ['community'] },
+    { postId: '678', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/viewtopic.php?t=345abc',

@@ -81,8 +81,6 @@ const pages = urlRows([
 
 const table = definePageUrls(pages, {
   hosts,
-  // The folder of a files feed, which the files page writes in its path.
-  feedParams: ['path'],
   lenient: { trailingSlash: true, textCase: true },
 })
 

@@ -44,7 +44,5 @@ const pages = urlRows([
 export const gitea = definePageUrls(pages, {
   hosts,
   checks,
-  // The private tokens of an account.
-  tokenParams: ['token', 'access_token'],
   lenient: { textCase: true, trailingSlash: true },
 })

@@ -32,4 +32,4 @@ const pages = urlRows([
   },
 ])
 
-export const hearthis = definePageUrls(pages, { feedParams: ['limit'] })
+export const hearthis = definePageUrls(pages)

@@ -72,12 +72,24 @@ const pageCases: Array<PageCase> = [
   [
     'https://blog.naver.com/PostView.naver?blogId=prologue&logNo=223000000000',
     'post',
-    { host: 'blog.naver.com', script: 'PostView.naver', blogId: 'prologue', scheme: 'https' },
+    {
+      host: 'blog.naver.com',
+      script: 'PostView.naver',
+      blogId: 'prologue',
+      logNo: '223000000000',
+      scheme: 'https',
+    },
   ],
   [
     'https://m.blog.naver.com/PostView.naver?blogId=prologue&logNo=223000000000',
     'post',
-    { host: 'm.blog.naver.com', script: 'PostView.naver', blogId: 'prologue', scheme: 'https' },
+    {
+      host: 'm.blog.naver.com',
+      script: 'PostView.naver',
+      blogId: 'prologue',
+      logNo: '223000000000',
+      scheme: 'https',
+    },
   ],
   [
     'https://blog.naver.com/prologue/223000000000',

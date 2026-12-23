@@ -113,7 +113,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'http://example.edu/cgi-bin/koha/opac-detail.pl?biblionumber=7',
     'opac',
-    { scheme: 'http', host: 'example.edu', script: 'detail' },
+    { scheme: 'http', host: 'example.edu', script: 'detail', recordId: '7' },
   ],
   [
     'https://example.edu/cgi-bin/koha/opac-shelves.pl?op=list&public=1',

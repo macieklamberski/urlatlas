@@ -27,7 +27,5 @@ const pages = urlRows([
 export const blogHu = definePageUrls(pages, {
   hosts: { tenant: hosts.tenant },
   checks,
-  // The signature of a user feed for one reader.
-  tokenParams: ['token'],
   lenient: { textCase: true, trailingSlash: true },
 })

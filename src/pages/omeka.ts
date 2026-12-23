@@ -46,8 +46,13 @@ const pages = urlRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+// The search form of Omeka's browse page, with its numbered advanced fields.
+const queryParamsRegex =
+  /^(?:search|advanced\[[\d-]+\]\[(?:joiner|element_id|type|terms)\]|range|collection|subcollections|type|user|tags?|public|featured|exhibit|sort_field|sort_dir|page|submit_search|output)$/i
+
 export const omeka = definePageUrls(pages, {
   hosts,
   checks,
+  queryParams: queryParamsRegex,
   lenient: { textCase: true, tenantWww: true },
 })

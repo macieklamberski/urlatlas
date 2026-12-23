@@ -48,7 +48,5 @@ const pages = urlRows([
 ])
 
 export const textpattern = definePageUrls(pages, {
-  // A feed takes a number of entries and an area, posts or links, and no page reads either.
-  feedParams: ['limit', 'area'],
   lenient: { textCase: true },
 })

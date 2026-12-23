@@ -163,7 +163,7 @@ describe('dokuwiki', () => {
 
     it('should drop the login of a feed from its page', () => {
       const value = 'https://example.com/wiki/feed.php?ns=manual&u=alice&p=secret'
-      const expected = 'https://example.com/wiki/?ns=manual'
+      const expected = 'https://example.com/wiki/'
 
       expect(dokuwiki.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
     })

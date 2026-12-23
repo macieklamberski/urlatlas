@@ -19,15 +19,15 @@ const checks = { inbox: isInbox, base: isInbox, messageId: messageIdRegex }
 
 // An inbox on lore.kernel.org is its first segment. Elsewhere an inbox can sit at any depth, and
 // the caller passes its path as the folder. Every page links the inbox's help page, which names
-// that folder. An inbox's root ends in a slash, and the spelling without it redirects there, so a
-// build writes the slash.
+// that folder. A search names its terms in `q`. An inbox's root ends in a slash,
+// and the spelling without it redirects there, so a build writes the slash.
 const pages = urlRows([
   { key: 'message', main: '{scheme}://lore.kernel.org/{inbox}/{messageId}{/tail*}' },
-  { key: 'inbox', main: '{scheme}://lore.kernel.org/{inbox}/' },
+  { key: 'inbox', main: '{scheme}://lore.kernel.org/{inbox}/{?q}' },
   { key: 'inbox', main: '{scheme}://lore.kernel.org/{inbox}{/tail*}' },
   { key: 'help', main: '{scheme}://{host}{/base*}/_/text/help{/tail*}' },
   { key: 'message', main: '{scheme}://{host}{/base*}/{messageId}{/tail*}' },
-  { key: 'inbox', main: '{scheme}://{host}{/base*}/' },
+  { key: 'inbox', main: '{scheme}://{host}{/base*}/{?q}' },
   { key: 'inbox', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

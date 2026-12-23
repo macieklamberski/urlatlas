@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
+import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
 
@@ -10,6 +10,11 @@ export const checks = { blogId: dotlessRegex }
 // A script page such as /PostView.naver names the blog in its `blogId` query and shows a post, as
 // /{blogId}/{logNo} does. /BlogList.naver names no blog.
 const pages = urlRows([
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}&logNo={logNo}',
+    checks: { script: /^.*\..*$/, logNo: digitsRegex },
+  },
   {
     key: 'post',
     main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}',

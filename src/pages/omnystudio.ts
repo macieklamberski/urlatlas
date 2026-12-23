@@ -19,7 +19,5 @@ const pages = urlRows([
 ])
 
 export const omnystudio = definePageUrls(pages, {
-  // The private token of a feed for subscribers.
-  tokenParams: ['accessToken'],
   lenient: { textCase: true },
 })

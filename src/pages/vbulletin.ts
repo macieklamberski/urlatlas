@@ -2,7 +2,14 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex, htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
-const checks = { forumId: digitsRegex, version: digitsRegex }
+const checks = {
+  forumId: digitsRegex,
+  threadId: digitsRegex,
+  postId: digitsRegex,
+  userId: digitsRegex,
+  id: digitsRegex,
+  version: digitsRegex,
+}
 
 // A friendly URL names a forum as `?{id}-{title}` or `?{id}`, a plain one as `?f={id}`. vBulletin 4
 // prints `clientscript/vbulletin-core.js` under the forum root, and vBulletin 5 and 6 print
@@ -14,6 +21,32 @@ const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/clientscript/vbulletin-core.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup-{version}.js' },
+  // A thread, a post or a member, whose friendly URL starts with its id too.
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/{script}?t={threadId}',
+    checks: { script: phpFileRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/{script}?p={postId}',
+    checks: { script: phpFileRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/{script}?u={userId}',
+    checks: { script: phpFileRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/{script}?{id}-{title}',
+    checks: { script: phpFileRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/{script}?{id}',
+    checks: { script: phpFileRegex },
+  },
   {
     key: 'script',
     main: '{scheme}://{host}{/base*}/{script}{/tail*}',

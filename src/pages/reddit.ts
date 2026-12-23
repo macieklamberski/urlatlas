@@ -159,8 +159,5 @@ const pages = urlRows([
 /** @deprecated Reddit retired its feeds, every subreddit feed answers 404. */
 export const reddit = definePageUrls(pages, {
   hosts,
-  // A private feed carries its token in `feed` and the account's name in `user`.
-  tokenParams: ['feed'],
-  feedParams: ['user'],
   lenient: { textCase: true, trailingSlash: true },
 })

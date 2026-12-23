@@ -1,6 +1,6 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, profileActionRegex } from '../utils/urls.js'
 
 // A board page names its board and the first topic it lists, as `?board=11.0`. The forum's script
 // url is its folder, and a guest without cookies gets it with a `PHPSESSID` query appended. SMF
@@ -11,6 +11,21 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}?board={board}.{start}',
     aliases: ['{scheme}://{host}{/base*}?board={board}'],
     checks: { board: digitsRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}?topic={topicId}.{start}',
+    checks: { topicId: digitsRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}?topic={topicId}',
+    checks: { topicId: digitsRegex },
+  },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}?action={action}&u={userId}',
+    checks: { action: profileActionRegex, userId: digitsRegex },
   },
   { key: 'script', main: '{scheme}://{host}{/base*}' },
 ])

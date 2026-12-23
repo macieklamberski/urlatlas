@@ -17,7 +17,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.shop-pro.jp/?pid=193633107',
     'shop',
-    { host: 'example.shop-pro.jp', scheme: 'https' },
+    { productId: '193633107', host: 'example.shop-pro.jp', scheme: 'https' },
   ],
   ['https://myimg2.shop-pro.jp/', 'shop', { host: 'myimg2.shop-pro.jp', scheme: 'https' }],
   ['https://img2shop.shop-pro.jp/', 'shop', { host: 'img2shop.shop-pro.jp', scheme: 'https' }],

@@ -69,22 +69,48 @@ const pageCases: Array<PageCase> = [
   [
     'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789',
     'association',
-    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+    {
+      L1: 'Ergebnisse',
+      L2: 'TTStaffeln',
+      L2P: '56789',
+      host: 'musterkreis.tischtennislive.de',
+      scheme: 'https',
+    },
   ],
   [
     'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L3=SpielUebersicht&Gruppe=1234',
     'association',
-    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+    {
+      L1: 'Ergebnisse',
+      L2: 'TTStaffeln',
+      L3: 'SpielUebersicht',
+      Gruppe: '1234',
+      host: 'musterkreis.tischtennislive.de',
+      scheme: 'https',
+    },
   ],
   [
     'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L3=SpielUebersicht&Gruppe=9999',
     'association',
-    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+    {
+      L1: 'Ergebnisse',
+      L2: 'TTStaffeln',
+      L3: 'SpielUebersicht',
+      Gruppe: '9999',
+      host: 'musterkreis.tischtennislive.de',
+      scheme: 'https',
+    },
   ],
   [
     'http://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789',
     'association',
-    { host: 'musterkreis.tischtennislive.de', scheme: 'http' },
+    {
+      L1: 'Ergebnisse',
+      L2: 'TTStaffeln',
+      L2P: '56789',
+      host: 'musterkreis.tischtennislive.de',
+      scheme: 'http',
+    },
   ],
   [
     'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=0',

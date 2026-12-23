@@ -23,4 +23,11 @@ const pages = urlRows([
   },
 ])
 
-export const plone = definePageUrls(pages, { lenient: { textCase: true, trailingSlash: true } })
+// The indexes of Plone's search form and its order. A name can carry its type, as `Subject:list`.
+const queryParamsRegex =
+  /^(?:SearchableText|Title|Description|Subject|Creator|Type|portal_type|review_state|path|created|modified|effective|sort_on|sort_order|sort_limit|b_start|b_size)(?::\w+)*$/i
+
+export const plone = definePageUrls(pages, {
+  queryParams: queryParamsRegex,
+  lenient: { textCase: true, trailingSlash: true },
+})

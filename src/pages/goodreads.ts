@@ -25,7 +25,5 @@ const pages = urlRows([
 export const goodreads = definePageUrls(pages, {
   hosts,
   checks,
-  // The private key of an account's own feeds.
-  tokenParams: ['key'],
   lenient: { textCase: true },
 })

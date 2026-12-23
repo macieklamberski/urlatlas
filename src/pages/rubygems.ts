@@ -16,7 +16,5 @@ const pages = urlRows([
 ])
 
 export const rubygems = definePageUrls(pages, {
-  // The key of the account whose dashboard feed it opens.
-  tokenParams: ['api_key'],
   lenient: { textCase: true },
 })

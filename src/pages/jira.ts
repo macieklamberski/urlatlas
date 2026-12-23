@@ -10,10 +10,31 @@ export const projectKeyRegex = /^[a-z][a-z0-9_]*$/i
 // A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its top. A Data
 // Center install sits under a context path, so its pages are read in any folder. An issue or a
 // project sits up to three segments behind the folder, as `/jira/software/c/projects/{key}`, and a
-// Bitbucket project's `/repos` is no Jira page.
+// Bitbucket project's `/repos` is no Jira page. A link to one comment names it in the fragment or
+// in `focusedCommentId`.
 const pages = urlRows([
   { key: 'cloud', main: '{scheme}://{tenant}.{domain}{/tail*}' },
   { key: 'confluence', main: '{scheme}://{host}{/base*}/wiki{/tail*}' },
+  {
+    key: 'issue',
+    main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{a}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/browse/{key}-{number}{/tail*}#comment-{commentId}',
+    ],
+    checks: { key: projectKeyRegex, number: digitsRegex, commentId: digitsRegex },
+  },
+  {
+    key: 'issue',
+    main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+    aliases: [
+      '{scheme}://{host}{/base*}/{a}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/browse/{key}-{number}{/tail*}?focusedCommentId={commentId}',
+    ],
+    checks: { key: projectKeyRegex, number: digitsRegex, commentId: digitsRegex },
+  },
   {
     key: 'issue',
     main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}',
@@ -51,8 +72,5 @@ const pages = urlRows([
 
 export const jira = definePageUrls(pages, {
   hosts,
-  // Jira takes a login in the query of any URL.
-  // See: https://confluence.atlassian.com/jira062/receiving-search-results-as-an-rss-feed-588581779.html.
-  tokenParams: ['os_username', 'os_password'],
   lenient: { textCase: true },
 })

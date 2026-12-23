@@ -32,7 +32,5 @@ const pages = urlRows([
 ])
 
 export const zenn = definePageUrls(pages, {
-  // A user's feed takes `all` for every kind of post, and no page reads it.
-  feedParams: ['all'],
   lenient: { textCase: true, trailingSlash: true },
 })
