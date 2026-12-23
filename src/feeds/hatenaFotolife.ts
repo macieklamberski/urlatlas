@@ -1,4 +1,4 @@
-import { decodeSegment, parseUrl, toPercentEscape } from 'trousse'
+import { decodePathSegment, parseUrl, toPercentEscape } from 'trousse'
 import { checks, hosts } from '../pages/hatenaFotolife.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
@@ -51,7 +51,7 @@ const escapeFeedUrl = (url: string, key: string): string => {
   const path = pathname
     .split('/')
     .map((segment) => {
-      const value = decodeSegment(segment)
+      const value = decodePathSegment(segment)
 
       return value === undefined ? segment : escapeSegment(value)
     })
