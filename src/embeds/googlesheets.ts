@@ -3,14 +3,15 @@ import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An account index, `/u/{account}/`, and a Workspace prefix, `/a/{workspace}/`, only pick the
-// sign-in and serve the same sheet.
-const checks = { account: digitsRegex }
+// sign-in and serve the same sheet. `/pub` serves a file under any `output` but `html`, and the
+// other routes ignore `output`.
+const checks = { account: digitsRegex, output: /^html$/ }
 
 // The parameters a sheet's frame keeps: the tab that shows, only that tab, and the cells that show.
 const sheetQuery = '{?gid,single,range}'
 
-// The same parameters behind the `output=html` a published sheet's link carries.
-const pubQuery = '{&gid,single,range}'
+// The same parameters beside the format a published sheet's link names.
+const pubQuery = '{?output,gid,single,range}'
 
 // The parameter a chart's frame keeps: the chart the sheet holds.
 const chartQuery = '{?oid}'
@@ -20,10 +21,10 @@ const chartQuery = '{?oid}'
 // file id, which frames on the publish routes once the sheet is published, and on `/preview` once
 // it is shared. `/edit` draws the editor's chrome, and a bare `/spreadsheets/d/{id}` redirects to
 // it, so both frame on `/preview`, where the tab a fragment names stays. `/pub` serves the document
-// `/pubhtml` does, and a file under any `output` but `html`. The Visualization API's
-// `gviz/chartiframe` frames a chart by its Drive file id as `pubchart` does. The route words answer
-// 404 in capitals and with a trailing slash. A build writes the first route its values fill unless
-// it selects a route's variant, as `preview` for a sheet that is shared and not published.
+// `/pubhtml` does. The Visualization API's `gviz/chartiframe` frames a chart by its Drive file id
+// as `pubchart` does. The route words answer 404 in capitals and with a trailing slash. A build
+// writes the first route its values fill unless it selects a route's variant, as `preview` for a
+// sheet that is shared and not published.
 const embeds = embedRows([
   {
     key: 'sheet',
@@ -42,12 +43,9 @@ const embeds = embedRows([
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
-      `https://docs.google.com/spreadsheets/d/e/{publishedId}/pub?output=html${pubQuery}`,
-      `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pub?output=html${pubQuery}`,
-      `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pub?output=html${pubQuery}`,
-      `https://docs.google.com/spreadsheets/d/e/{publishedId}/pub${sheetQuery}`,
-      `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pub${sheetQuery}`,
-      `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pub${sheetQuery}`,
+      `https://docs.google.com/spreadsheets/d/e/{publishedId}/pub${pubQuery}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pub${pubQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pub${pubQuery}`,
     ],
     page: { main: 'https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml' },
   },
@@ -68,12 +66,9 @@ const embeds = embedRows([
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`,
       `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
-      `https://docs.google.com/spreadsheets/d/{id}/pub?output=html${pubQuery}`,
-      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pub?output=html${pubQuery}`,
-      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pub?output=html${pubQuery}`,
-      `https://docs.google.com/spreadsheets/d/{id}/pub${sheetQuery}`,
-      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pub${sheetQuery}`,
-      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pub${sheetQuery}`,
+      `https://docs.google.com/spreadsheets/d/{id}/pub${pubQuery}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pub${pubQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pub${pubQuery}`,
     ],
     page: { main: 'https://docs.google.com/spreadsheets/d/{id}/pubhtml' },
   },
