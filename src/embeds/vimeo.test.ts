@@ -18,11 +18,6 @@ const embedCases: Array<EmbedCase> = [
     { id: '39880751', queryT: '10s', t: '64' },
   ],
   [
-    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
-    'video',
-    { id: '1183093083', t: '4m16s', glued: 'title=0' },
-  ],
-  [
     'https://player.vimeo.com/video/1183093083#t=4m16s&title=0&byline=0',
     'video',
     { id: '1183093083', t: '4m16s' },
@@ -95,6 +90,11 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
+  [
+    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
+    'video',
+    { id: '1183093083', t: '4m16s' },
+  ],
   ['https://www.vimeo.com/76979871', 'video', { id: '76979871' }],
   ['https://vimeo.com/76979871/', 'video', { id: '76979871' }],
   ['https://player.vimeo.com/video/76979871/', 'video', { id: '76979871' }],
@@ -154,14 +154,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=64',
   ],
   [
-    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
-    'https://player.vimeo.com/video/1183093083#t=4m16s',
-  ],
-  [
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m?title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m',
-  ],
-  [
     'https://player.vimeo.com/video/1183093083#t=4m16s&title=0&byline=0',
     'https://player.vimeo.com/video/1183093083#t=4m16s',
   ],
@@ -191,10 +183,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://player.vimeo.com/video/76979871#t=10s&end=15s&title=0',
-    'https://player.vimeo.com/video/76979871#t=10s&end=15s',
-  ],
-  [
-    'https://player.vimeo.com/video/76979871#t=10s&end=15s?title=0',
     'https://player.vimeo.com/video/76979871#t=10s&end=15s',
   ],
   [
@@ -323,19 +311,11 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/76979871#end=2m3s&t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
     'https://vimeo.com/76979871/a52724358e#end=2m3s&t=1m2s',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
   ],
   [
     'https://vimeo.com/76979871/a52724358e#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/76979871/a52724358e#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
   ],
   [
@@ -347,10 +327,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/m/76979871#end=2m3s&t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
     'https://vimeo.com/manage/videos/76979871#end=2m3s&t=1m2s',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
@@ -359,19 +335,11 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/manage/videos/76979871#end=2m3s&t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
     'https://player.vimeo.com/video/76979871#end=2m3s&t=1m2s',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
     'https://player.vimeo.com/video/76979871#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://player.vimeo.com/video/76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
@@ -391,10 +359,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
   ],
   [
-    'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s&t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
-  ],
-  [
     'https://player.vimeo.com/video/76979871?h=a52724358e&t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=2m3s',
   ],
@@ -406,7 +370,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://vimeo.com/76979871?t=30#end=2m3s&t=1m2s',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
-  ['https://vimeo.com/76979871#t=1m2s?title=0', 'https://player.vimeo.com/video/76979871#t=1m2s'],
   [
     'https://vimeo.com/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
@@ -424,10 +387,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s',
   ],
   [
-    'https://vimeo.com/76979871/a52724358e#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s',
-  ],
-  [
     'https://vimeo.com/76979871/a52724358e?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=2m3s',
   ],
@@ -435,17 +394,12 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://vimeo.com/76979871/a52724358e?t=30#t=1m2s&title=0',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s',
   ],
-  ['https://vimeo.com/m/76979871#t=1m2s?title=0', 'https://player.vimeo.com/video/76979871#t=1m2s'],
   [
     'https://vimeo.com/m/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
   [
     'https://vimeo.com/m/76979871?t=30#t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
-    'https://vimeo.com/manage/videos/76979871#t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s',
   ],
   [
@@ -513,10 +467,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
   ],
   [
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s?title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
-  ],
-  [
     'https://vimeo.com/76979871/a52724358e?t=30#t=1m2s&end=2m3s',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
   ],
@@ -541,10 +491,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s?title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s',
-  ],
-  [
     'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s&title=0',
     'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s',
   ],
@@ -559,10 +505,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://vimeo.com/user170863801/review/76979871/a52724358e#end=2m3s',
     'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s',
-  ],
-  [
-    'https://player.vimeo.com/video/76979871#end=2m3s?title=0',
-    'https://player.vimeo.com/video/76979871#end=2m3s',
   ],
   [
     'https://vimeo.com/76979871#end=2m3s&title=0',
@@ -661,10 +603,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://player2.vimeo.com/video/76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://player2.vimeo.com/video/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -681,20 +619,12 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://player2.vimeo.com/video/76979871#end=2m3s&t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
     'https://vimeo.com/user170863801/review/76979871/a52724358e?t=30',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=30',
   ],
   [
     'https://vimeo.com/user170863801/review/76979871/a52724358e#t=1m2s&end=2m3s&title=0',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/user170863801/review/76979871/a52724358e#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s',
   ],
   [
     'https://vimeo.com/user170863801/review/76979871/a52724358e?t=30#end=2m3s',
@@ -710,10 +640,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://vimeo.com/user170863801/review/76979871/a52724358e#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/user170863801/review/76979871/a52724358e#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
   ],
   [
@@ -733,10 +659,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/channels/staff/76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://vimeo.com/channels/staff/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -750,10 +672,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://vimeo.com/channels/staff/76979871#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/channels/staff/76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
@@ -773,10 +691,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/groups/motion/videos/76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://vimeo.com/groups/motion/videos/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -790,10 +704,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://vimeo.com/groups/motion/videos/76979871#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/groups/motion/videos/76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
@@ -813,10 +723,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/showcase/5371408/video/76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://vimeo.com/showcase/5371408/video/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -830,10 +736,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://vimeo.com/showcase/5371408/video/76979871#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/showcase/5371408/video/76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
@@ -853,10 +755,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/album/5371408/video/76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://vimeo.com/album/5371408/video/76979871?t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -870,10 +768,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://vimeo.com/album/5371408/video/76979871#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/album/5371408/video/76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
@@ -893,10 +787,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://vimeo.com/moogaloop.swf?clip_id=76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -910,10 +800,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://vimeo.com/moogaloop.swf?clip_id=76979871#end=2m3s&t=1m2s&title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
-    'https://vimeo.com/moogaloop.swf?clip_id=76979871#end=2m3s&t=1m2s?title=0',
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
@@ -933,10 +819,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871#t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s',
-  ],
-  [
     'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=30#end=2m3s',
     'https://player.vimeo.com/video/76979871#t=30&end=2m3s',
   ],
@@ -953,10 +835,6 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
   ],
   [
-    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871#end=2m3s&t=1m2s?title=0',
-    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
-  ],
-  [
     'https://player.vimeo.com/video/76979871?t=45#t=30&end=',
     'https://player.vimeo.com/video/76979871',
   ],
@@ -968,6 +846,460 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://vimeo.com/76979871/a52724358e?t=45#end=',
     'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+]
+
+// Each spelling whose fragment gives an empty start or end, or an end beside a query start.
+const emptyTimeMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://vimeo.com/76979871?loop=1#t=', 'https://player.vimeo.com/video/76979871?loop=1'],
+  [
+    'https://vimeo.com/76979871/a52724358e?loop=1#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e&loop=1',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871?t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/m/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871?h=a52724358e#end=60&t=30',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871?t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=30&h=a52724358e#end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/m/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/user6321441/review/76979871/a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&h=a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/m/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/m/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/user6321441/review/76979871/a52724358e?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/user6321441/review/76979871/a52724358e?t=30#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=45&h=a52724358e#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=30&h=a52724358e#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  ['https://player2.vimeo.com/video/76979871#t=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/76979871#t=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/m/76979871#t=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/manage/videos/76979871#t=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/channels/staffpicks/76979871#t=', 'https://player.vimeo.com/video/76979871'],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871#t=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871#t=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  ['https://vimeo.com/album/3253534/video/76979871#t=', 'https://player.vimeo.com/video/76979871'],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871#t=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871#t=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  ['https://player2.vimeo.com/video/76979871?t=30#end=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/76979871?t=45#t=30&end=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/76979871?t=30#end=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/m/76979871?t=45#t=30&end=', 'https://player.vimeo.com/video/76979871'],
+  ['https://vimeo.com/m/76979871?t=30#end=', 'https://player.vimeo.com/video/76979871'],
+  [
+    'https://vimeo.com/manage/videos/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  ['https://vimeo.com/manage/videos/76979871?t=30#end=', 'https://player.vimeo.com/video/76979871'],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/channels/staffpicks/76979871?t=30#end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/groups/shortfilms/videos/76979871?t=30#end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/showcase/3253534/video/76979871?t=30#end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/album/3253534/video/76979871?t=30#end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871&t=30#end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871&t=30#end=',
+    'https://player.vimeo.com/video/76979871',
+  ],
+  [
+    'https://vimeo.com/76979871/a52724358e#t=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+  [
+    'https://vimeo.com/76979871/a52724358e?t=45#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
+  ],
+]
+
+const gluedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://player.vimeo.com/video/1183093083#t=4m16s?title=0&byline=0',
+    'https://player.vimeo.com/video/1183093083#t=4m16s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871#t=10s&end=15s?title=0',
+    'https://player.vimeo.com/video/76979871#t=10s&end=15s',
+  ],
+  [
+    'https://vimeo.com/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/76979871/a52724358e#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/m/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/manage/videos/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  ['https://vimeo.com/76979871#t=1m2s?title=0', 'https://player.vimeo.com/video/76979871#t=1m2s'],
+  [
+    'https://vimeo.com/76979871/a52724358e#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s',
+  ],
+  ['https://vimeo.com/m/76979871#t=1m2s?title=0', 'https://player.vimeo.com/video/76979871#t=1m2s'],
+  [
+    'https://vimeo.com/manage/videos/76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871#end=2m3s?title=0',
+    'https://player.vimeo.com/video/76979871#end=2m3s',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://player2.vimeo.com/video/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/user170863801/review/76979871/a52724358e#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/user170863801/review/76979871/a52724358e#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/channels/staff/76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/channels/staff/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/groups/motion/videos/76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/groups/motion/videos/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/showcase/5371408/video/76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/showcase/5371408/video/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://vimeo.com/album/5371408/video/76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/album/5371408/video/76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s?title=0',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#end=2m3s',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://vimeo.com/moogaloop.swf?clip_id=76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871#t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s',
+  ],
+  [
+    'https://staging.vimeo.com/moogaloop.swf?clip_id=76979871#end=2m3s&t=1m2s?title=0',
+    'https://player.vimeo.com/video/76979871#t=1m2s&end=2m3s',
+  ],
+  [
+    'https://player.vimeo.com/video/1137797058?h=caea4b7989?autoplay=1',
+    'https://player.vimeo.com/video/1137797058?h=caea4b7989',
+  ],
+  [
+    'https://player.vimeo.com/video/549542132?discover=1?h=05587309f6&dnt=1',
+    'https://player.vimeo.com/video/549542132?h=05587309f6',
+  ],
+  [
+    'https://player.vimeo.com/video/791282495?loop=1?dnt=0',
+    'https://player.vimeo.com/video/791282495?loop=1',
+  ],
+  [
+    'https://vimeo.com/1110171132/1fff74ba45#t=0m2s&end=1m04s?share=copy',
+    'https://player.vimeo.com/video/1110171132?h=1fff74ba45#t=0m2s&end=1m04s',
+  ],
+  [
+    'https://player.vimeo.com/video/146124218#t=5s?autoplay=1?title=0',
+    'https://player.vimeo.com/video/146124218#t=5s',
   ],
 ]
 
@@ -1005,6 +1337,14 @@ describe('vimeo', () => {
 
   it.each(spellingMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(vimeo, [value, expected], false)
+  })
+
+  it.each(emptyTimeMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(vimeo, [value, expected], false)
+  })
+
+  it.each(gluedMainUrlCases)('should split %s at its second ?', (value, expected) => {
+    expectMainUrl(vimeo, [value, expected], true)
   })
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
