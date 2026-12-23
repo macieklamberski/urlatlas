@@ -12,6 +12,13 @@ const icons = iconRows([
     isBuildOnly: true,
     pointers: ['/user/avatar_image/display'],
   },
+  // The API gives an empty string for a user without an avatar.
+  {
+    key: 'profile',
+    main: '{scheme}://api.are.na/v2/users/{username}',
+    isBuildOnly: true,
+    pointers: ['/avatar_image/display'],
+  },
   {
     key: 'profile',
     main: '{scheme}://static.avatars.are.na/{id}/large_{+file}',
