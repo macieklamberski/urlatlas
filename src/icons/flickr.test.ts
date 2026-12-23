@@ -37,6 +37,20 @@ describe('flickr', () => {
     expect(flickr.getMainUrl(value)).toBe(expected)
   })
 
+  it('should write a buddyicon under a farm number on live.staticflickr.com', () => {
+    const value = 'https://c2.staticflickr.com/3/2852/buddyicons/35067687@N04_r.jpg'
+    const expected = 'https://live.staticflickr.com/2852/buddyicons/35067687@N04_r.jpg'
+
+    expect(flickr.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should write a 48 pixel buddyicon under a farm number as the 300 pixel one', () => {
+    const value = 'https://farm3.staticflickr.com/3/2852/buddyicons/35067687@N04.jpg'
+    const expected = 'https://live.staticflickr.com/2852/buddyicons/35067687@N04_r.jpg'
+
+    expect(flickr.getMainUrl(value)).toBe(expected)
+  })
+
   it('should drop the cache query a page puts on a buddyicon', () => {
     const value = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_s.jpg?1369138687'
     const expected = 'https://live.staticflickr.com/5333/buddyicons/12345678@N07_r.jpg'
