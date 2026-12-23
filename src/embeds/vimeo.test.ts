@@ -849,8 +849,25 @@ const spellingMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
-// Each spelling whose fragment gives an empty start or end, or an end beside a query start.
-const emptyTimeMainUrlCases: Array<EmbedMainUrlCase> = [
+// Each spelling with a start or an end in both parts, out of order or empty.
+const timeMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://vimeo.com/76979871?t=45&h=a52724358e#t=30&end=60',
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=30&end=60',
+  ],
+  [
+    'https://vimeo.com/76979871?t=45&loop=1#t=30&end=',
+    'https://player.vimeo.com/video/76979871?loop=1',
+  ],
+  ['https://vimeo.com/76979871?t=30&loop=1#end=', 'https://player.vimeo.com/video/76979871?loop=1'],
+  [
+    'https://vimeo.com/76979871/a52724358e?t=45&loop=1#t=30&end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e&loop=1',
+  ],
+  [
+    'https://vimeo.com/76979871/a52724358e?t=30&loop=1#end=',
+    'https://player.vimeo.com/video/76979871?h=a52724358e&loop=1',
+  ],
   ['https://vimeo.com/76979871?loop=1#t=', 'https://player.vimeo.com/video/76979871?loop=1'],
   [
     'https://vimeo.com/76979871/a52724358e?loop=1#t=',
@@ -1339,7 +1356,7 @@ describe('vimeo', () => {
     expectMainUrl(vimeo, [value, expected], false)
   })
 
-  it.each(emptyTimeMainUrlCases)('should write %s as its main URL', (value, expected) => {
+  it.each(timeMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(vimeo, [value, expected], false)
   })
 
