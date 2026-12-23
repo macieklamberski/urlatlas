@@ -61,6 +61,7 @@ const feeds = feedRows([
 ])
 
 export const huffduffer = defineFeedUrls('huffduffer', feeds, {
+  // `/BlueTyson/rss` and `/bluetyson/rss` serve the same feed.
   lenient: { valueCase: ['username'] },
   checks,
 })
