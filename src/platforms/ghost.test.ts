@@ -11,21 +11,30 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/tag/getting-started/rss/', { key: 'ghost:tag' }],
   ['https://alice.ghost.io/author/jane/rss/', { key: 'ghost:author' }],
   ['https://alice.ghost.io/archive/rss/', { key: 'ghost:collection' }],
-  ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
-  ['http://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
-  ['https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/', { key: 'ghost:private' }],
+  ['https://alice.ghost.io/feed/', { key: 'ghost:blog' }],
+  ['https://alice.ghost.io/tag/getting-started/feed/', { key: 'ghost:tag' }],
+  ['https://alice.ghost.io/author/jane/feed/', { key: 'ghost:author' }],
+  ['https://alice.ghost.io/archive/feed/', { key: 'ghost:collection' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/rss', { key: 'ghost:blog' }],
   ['https://alice.ghost.io/tag/getting-started/rss', { key: 'ghost:tag' }],
   ['http://alice.ghost.io/archive/rss', { key: 'ghost:collection' }],
-  ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss', { key: 'ghost:private' }],
 ]
 
 const feedMainUrls = ['http://alice.ghost.io/rss/']
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = []
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.ghost.io/feed/', 'https://alice.ghost.io/rss/'],
+  ['http://alice.ghost.io/feed/', 'http://alice.ghost.io/rss/'],
+  [
+    'https://alice.ghost.io/tag/getting-started/feed/',
+    'https://alice.ghost.io/tag/getting-started/rss/',
+  ],
+  ['https://alice.ghost.io/author/jane/feed/', 'https://alice.ghost.io/author/jane/rss/'],
+  ['https://alice.ghost.io/archive/feed/', 'https://alice.ghost.io/archive/rss/'],
+]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.ghost.io/rss', 'https://alice.ghost.io/rss/'],
@@ -34,10 +43,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.ghost.io/tag/getting-started/rss/',
   ],
   ['http://alice.ghost.io/archive/rss', 'http://alice.ghost.io/archive/rss/'],
-  [
-    'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss',
-    'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
-  ],
 ]
 
 const feedLeftAloneUrls = ['https://alice.ghost.io/some-post/', 'https://example.com/rss/']
@@ -128,20 +133,14 @@ describe('ghost', () => {
       expect(ghost.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return undefined for a private site feed on another host', () => {
-      const value = 'https://example.com/0123456789abcdef0123456789abcd/rss/'
+    it('should return undefined for a private site feed', () => {
+      const value = 'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/'
 
       expect(ghost.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a private site feed on a nested subdomain', () => {
-      const value = 'https://blog.example.ghost.io/0123456789abcdef0123456789abcd/rss/'
-
-      expect(ghost.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a private site feed path on www', () => {
-      const value = 'https://www.ghost.io/0123456789abcdef0123456789abcd/rss/'
+    it('should return undefined for a private site feed under its token in capitals', () => {
+      const value = 'https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/'
 
       expect(ghost.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -235,23 +234,6 @@ describe('ghost', () => {
       const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('collection', { values: params })).toBe(expected)
-    })
-
-    it('should build the private feed of a token', () => {
-      const value = 'https://alice.ghost.io/'
-      const params = { token: '0123456789abcdef0123456789abcd' }
-      const expected = 'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/'
-      const pageFeeds = ghost.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('private', { values: params })).toBe(expected)
-    })
-
-    it('should return undefined for the private feed of a collection name', () => {
-      const value = 'https://alice.ghost.io/'
-      const params = { token: 'archive' }
-      const pageFeeds = ghost.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('private', { values: params })).toBeUndefined()
     })
 
     it('should keep the scheme of an http site', () => {

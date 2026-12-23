@@ -186,6 +186,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://archive.org/details/gd1977-05-08', 'collection', { collection: 'gd1977-05-08' }],
   ['https://archive.org/details/GratefulDead', 'collection', { collection: 'GratefulDead' }],
+  ['https://archive.org/details/@', 'collection', { collection: '@' }],
   [
     'https://archive.org/search?query=creator%3A%22Elf+Eldridge+and+Aimee+Whitcroft%22',
     'search',

@@ -36,12 +36,16 @@ const rootPageCases: Array<PageCase> = [
     'template',
     { client: 'example', template: 'bip', scheme: 'https', host: 'example.com' },
   ],
+  [
+    'https://example.com/rss/2503/miasto-i-gmina.html',
+    'page',
+    { pageId: '2503', slug: 'miasto-i-gmina', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com/xml/2503/miasto-i-gmina.html',
-  'https://example.com/rss/2503/miasto-i-gmina.html',
   'https://example.com/cms/public/image/default/portal/logo.png',
 ]
 

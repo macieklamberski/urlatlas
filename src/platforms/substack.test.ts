@@ -17,22 +17,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.substack.com/feed/podcast/12345.rss', { key: 'substack:podcast' }],
   ['https://api.substack.com/feed/podcast/12345/s/678.rss', { key: 'substack:podcast-section' }],
   ['https://alice.substack.com/feed/podcast/12345/s/678.rss', { key: 'substack:podcast-section' }],
-  [
-    'https://api.substack.com/feed/podcast/12345/private/abc-123.rss',
-    { key: 'substack:private-podcast' },
-  ],
-  [
-    'https://alice.substack.com/feed/podcast/12345/private/abc-123.rss',
-    { key: 'substack:private-podcast' },
-  ],
-  [
-    'https://api.substack.com/feed/podcast/spotify/abc-123/12345.rss',
-    { key: 'substack:spotify-podcast' },
-  ],
-  [
-    'https://alice.substack.com/feed/podcast/spotify/abc-123/12345.rss',
-    { key: 'substack:spotify-podcast' },
-  ],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -264,14 +248,14 @@ describe('substack', () => {
       expect(substack.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a slug in place of the private podcast publication id', () => {
-      const value = 'https://alice.substack.com/feed/podcast/my-show/private/abc-123.rss'
+    it('should return undefined for a private podcast feed of a listener', () => {
+      const value = 'https://alice.substack.com/feed/podcast/12345/private/abc-123.rss'
 
       expect(substack.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a slug in place of the Spotify podcast publication id', () => {
-      const value = 'https://alice.substack.com/feed/podcast/spotify/abc-123/my-show.rss'
+    it('should return undefined for the podcast feed Spotify reads with a token', () => {
+      const value = 'https://alice.substack.com/feed/podcast/spotify/abc-123/12345.rss'
 
       expect(substack.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -394,30 +378,6 @@ describe('substack', () => {
       const expected = 'https://api.substack.com/feed/podcast/12345/s/678.rss'
 
       expect(substack.feeds.getFeedUrl('podcast-section', { values: value })).toBe(expected)
-    })
-
-    it('should build the private podcast feed of a listener', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.substack.com',
-        publication: '12345',
-        token: 'abc-123',
-      }
-      const expected = 'https://example.substack.com/feed/podcast/12345/private/abc-123.rss'
-
-      expect(substack.feeds.getFeedUrl('private-podcast', { values: value })).toBe(expected)
-    })
-
-    it('should build the Spotify podcast feed of a listener', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.substack.com',
-        publication: '12345',
-        token: 'abc-123',
-      }
-      const expected = 'https://example.substack.com/feed/podcast/spotify/abc-123/12345.rss'
-
-      expect(substack.feeds.getFeedUrl('spotify-podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a slug in place of the newsletter section id', () => {
@@ -577,12 +537,6 @@ describe('substack', () => {
 
     it('should keep a podcast feed already on the API host', () => {
       const value = 'https://api.substack.com/feed/podcast/12345.rss'
-
-      expect(getMainFeedUrl(value, [substack])).toBe(value)
-    })
-
-    it('should keep a private podcast feed on a publication host', () => {
-      const value = 'https://alice.substack.com/feed/podcast/12345/private/abc-123.rss'
 
       expect(getMainFeedUrl(value, [substack])).toBe(value)
     })

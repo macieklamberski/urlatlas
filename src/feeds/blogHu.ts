@@ -39,8 +39,10 @@ const feeds = feedRows([
   { key: 'user', main: '{scheme}://blog.hu/user/{userId}/rss' },
 ])
 
+// No feed of blog.hu changes with a parameter, so a main URL keeps none.
 export const blogHu = defineFeedUrls('blog-hu', feeds, {
   hosts: { tenant: hosts.tenant },
   checks,
+  isQueryKept: false,
   lenient: { tenantWww: true, trailingSlash: true },
 })

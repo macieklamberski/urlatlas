@@ -52,6 +52,16 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { slug: 'alice', domain: 'fireside.fm', scheme: 'https' },
   ],
+  [
+    'https://feeds.fireside.fm/alice/rss',
+    'podcast',
+    { slug: 'alice', domain: 'fireside.fm', scheme: 'https' },
+  ],
+  [
+    'https://alice.fireside.fm/tags/interview/rss',
+    'podcast',
+    { slug: 'alice', domain: 'fireside.fm', tag: 'interview', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -273,6 +283,17 @@ describe('fireside', () => {
   })
 
   describe('pages', () => {
+    it('should build the page of a tag on the host of its show', () => {
+      const value = {
+        slug: 'alice',
+        domain: 'fireside.fm',
+        tag: 'interview',
+      }
+      const expected = 'https://alice.fireside.fm/tags/interview'
+
+      expect(fireside.pages.buildUrl('podcast', value)).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(fireside.pages, [value, key, params], false)
     })

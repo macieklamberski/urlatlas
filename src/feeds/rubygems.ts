@@ -10,9 +10,6 @@ const feeds = feedRows([
   { key: 'latest-gems', main: '{scheme}://rubygems.org/gems.atom' },
   { key: 'latest-gems', main: '{scheme}://index.rubygems.org/gems.atom' },
   { key: 'latest-gems', main: '{scheme}://bundler.rubygems.org/gems.atom' },
-  // The dashboard feed of a signed-in user answers only with its `api_key`, so it is claimed and
-  // never built.
-  { key: 'dashboard', main: '{scheme}://rubygems.org/dashboard.atom?api_key={apiKey}' },
 ])
 
 export const rubygems = defineFeedUrls('rubygems', feeds)

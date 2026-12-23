@@ -9,11 +9,20 @@ const tagsRegex = /^[\w,-]+$/
 // A top period is a count and a unit, as 1d, 2w, 3m or 1y.
 const periodRegex = /^\d+[dwmy]$/i
 
-// A comma joins several tags, as /t/{tag1},{tag2}. A page the rows above refuse reads as the home
-// page.
+// A comma joins several tags, as /t/{tag1},{tag2}. Each feed URL reads as the page of what it
+// follows, and a page the rows above refuse reads as the home page.
 const pages = urlRows([
-  { key: 'tag', main: '{scheme}://{host}/t/{tags}{/tail*}', checks: { tags: tagsRegex } },
-  { key: 'domain', main: '{scheme}://{host}/domains/{domain}{/tail*}' },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}/t/{tags}{/tail*}',
+    aliases: ['{scheme}://{host}/t/{tags}.rss'],
+    checks: { tags: tagsRegex },
+  },
+  {
+    key: 'domain',
+    main: '{scheme}://{host}/domains/{domain}{/tail*}',
+    aliases: ['{scheme}://{host}/domains/{domain}.rss'],
+  },
   {
     key: 'user',
     main: '{scheme}://{host}/~{username}{/tail*}',
@@ -21,12 +30,25 @@ const pages = urlRows([
   },
   {
     key: 'top',
-    main: '{scheme}://{host}/top',
-    aliases: ['{scheme}://{host}/top/{period}'],
+    main: '{scheme}://{host}/top/{period}',
+    aliases: ['{scheme}://{host}/top/{period}.rss', '{scheme}://{host}/top/{period}/rss'],
     checks: { period: periodRegex },
   },
-  { key: 'newest', main: '{scheme}://{host}/newest' },
-  { key: 'comments', main: '{scheme}://{host}/comments' },
+  {
+    key: 'top',
+    main: '{scheme}://{host}/top',
+    aliases: ['{scheme}://{host}/top/rss', '{scheme}://{host}/top.rss'],
+  },
+  {
+    key: 'newest',
+    main: '{scheme}://{host}/newest',
+    aliases: ['{scheme}://{host}/newest.rss'],
+  },
+  {
+    key: 'comments',
+    main: '{scheme}://{host}/comments',
+    aliases: ['{scheme}://{host}/comments.rss'],
+  },
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 

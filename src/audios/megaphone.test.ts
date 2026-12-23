@@ -9,11 +9,17 @@ const audioCases: Array<AudioCase> = [
     'episode',
     { scheme: 'https', episodeId: 'APO8518326721' },
   ],
+  [
+    'https://dcs.megaphone.fm/ADL5229004335.mp3',
+    'episode',
+    { scheme: 'https', episodeId: 'ADL5229004335' },
+  ],
 ]
 
 const refusedAudioValues: Array<string> = [
   'https://traffic.megaphone.fm/APO8518326721',
   'https://player.megaphone.fm/APO8518326721',
+  'https://dcs.megaphone.fm/ADL5229004335',
 ]
 
 describe('megaphone', () => {
@@ -23,6 +29,13 @@ describe('megaphone', () => {
 
   it.each(refusedAudioValues)('should return undefined for %s', (value) => {
     expect(megaphone.readUrl(value)).toBeUndefined()
+  })
+
+  it('should write the traffic host as the main URL of the redirecting host', () => {
+    const value = 'https://dcs.megaphone.fm/ADL5229004335.mp3'
+    const expected = 'https://traffic.megaphone.fm/ADL5229004335.mp3'
+
+    expect(megaphone.getMainUrl(value)).toBe(expected)
   })
 
   it('should build the mp3 of an episode', () => {

@@ -49,6 +49,21 @@ const embedCases: Array<EmbedCase> = [
     'link',
     { linkId: 'b8c94010215e9f50b3809aa3171a89ced5a60318b6c73663eca74e7ffae86d81' },
   ],
+  [
+    'https://workdrive.zohoexternal.eu/embed/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9?loop=true',
+    'file',
+    { fileId: 'cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9', loop: 'true' },
+  ],
+  [
+    'https://workdrive.zohopublic.eu/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a',
+    'link',
+    { linkId: '0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a' },
+  ],
+  [
+    'https://workdrive.zohopublic.eu/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a/embed',
+    'link',
+    { linkId: '0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -90,6 +105,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81?utm_source=newsletter',
     'https://workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81',
   ],
+  [
+    'https://workdrive.zohoexternal.eu/embed/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9?toolbar=false',
+    'https://workdrive.zohopublic.eu/embed/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9',
+  ],
+  [
+    'https://workdrive.zohopublic.eu/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a/embed',
+    'https://workdrive.zohopublic.eu/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -104,6 +127,10 @@ const variantMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://workdrive.zohoexternal.in/external/abc/embed',
     'https://workdrive.zohoexternal.in/external/abc',
+  ],
+  [
+    'https://workdrive.zohopublic.eu/external/abc/embed',
+    'https://workdrive.zohopublic.eu/external/abc',
   ],
 ]
 

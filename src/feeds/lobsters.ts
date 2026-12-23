@@ -7,8 +7,6 @@ const feeds = feedRows([
   { key: 'tag', main: '{scheme}://lobste.rs/t/{tags}.rss' },
   { key: 'domain', main: '{scheme}://lobste.rs/domains/{domain}.rss' },
   { key: 'user-stories', main: '{scheme}://lobste.rs/~{username}/stories.rss' },
-  // A reader's private feed, filtered by their settings, is claimed and never built.
-  { key: 'private', main: '{scheme}://lobste.rs/rss?token={token}' },
   { key: 'stories', main: '{scheme}://lobste.rs/rss' },
   // A build of a period takes this copy of the period row, since the one-week row below builds
   // with no values and would win every build that names no variant.

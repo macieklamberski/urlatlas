@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { mailchimp } from './mailchimp.js'
 
 const feedClaimValues: Array<string> = [
@@ -11,6 +11,25 @@ const feedClaimValues: Array<string> = [
   'http://us17.campaign-archive.com/feed?u=abcdef0123456789abcdef012&id=abcdef0123',
   'https://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
   'https://us17.campaign-archive2.com/feed?u=0123456789abcdef012345678&id=0123456789',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
+  [
+    'https://us17.campaign-archive2.com/feed?u=0123456789abcdef012345678&id=0123456789',
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
+  [
+    'http://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
+    'http://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
+  [
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789&e=abcdef0123',
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -38,6 +57,11 @@ const pageCases: Array<PageCase> = [
     'https://us17.campaign-archive.com/?u=abc123&id=def456',
     'campaign',
     { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
+  ],
+  [
+    'https://us1.campaign-archive.com/feed?u=abc&id=def',
+    'archive',
+    { userId: 'abc', listId: 'def', scheme: 'https', host: 'us1.campaign-archive.com' },
   ],
 ]
 
@@ -203,6 +227,25 @@ describe('mailchimp', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(mailchimp, [value, expected], false)
+    })
+
+    it('should write a main URL for a feed on any host', () => {
+      const value =
+        'https://news.example.com/feed?u=0123456789abcdef012345678&id=0123456789&e=abcdef0123'
+      const expected = 'https://news.example.com/feed?u=0123456789abcdef012345678&id=0123456789'
+
+      expect(mailchimp.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should write a main URL for a feed under an empty base', () => {
+      const value =
+        'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
+
+      expect(mailchimp.feeds.getMainFeedUrl(value, { base: '' })).toBe(value)
+    })
+
     it('should keep an archive feed with the list id first', () => {
       const value =
         'https://us4.campaign-archive.com/feed?u=fedcba9876543210fedcba987&id=fedcba9876'
@@ -225,6 +268,16 @@ describe('mailchimp', () => {
   })
 
   describe('pages', () => {
+    it('should build the archive page from the values of its feed', () => {
+      const value =
+        'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
+      const expected =
+        'https://us17.campaign-archive.com/home?u=0123456789abcdef012345678&id=0123456789'
+      const feed = mailchimp.feeds.readUrl(value)
+
+      expect(mailchimp.pages.buildUrl('archive', feed?.values ?? {})).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(mailchimp.pages, [value, key, params], false)
     })

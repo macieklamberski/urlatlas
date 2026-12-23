@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { discourse } from './discourse.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -98,6 +98,26 @@ const pageCases: Array<PageCase> = [
     { slug: 'news', id: '11', scheme: 'https', host: 'example.discourse.group' },
   ],
   [
+    'https://example.discourse.group/tag/node.js',
+    'tag',
+    { slug: 'node.js', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/node.js.rss',
+    'tag',
+    { slug: 'node.js', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news.html',
+    'tag',
+    { slug: 'news', format: 'html', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news.md',
+    'tag',
+    { slug: 'news', format: 'md', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
     'https://example.discourse.group/tag/news.json',
     'tag',
     { slug: 'news', format: 'json', scheme: 'https', host: 'example.discourse.group' },
@@ -167,6 +187,41 @@ const pageCases: Array<PageCase> = [
     'latest',
     { scheme: 'https', host: 'example.discourse.group' },
   ],
+  [
+    'https://example.discourse.group/c/support.rss',
+    'category',
+    { category: ['support'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/c/support/plugins/12.rss',
+    'category',
+    { category: ['support', 'plugins', '12'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top.rss',
+    'top',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top.rss?period=weekly',
+    'top',
+    { period: 'weekly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/u/alice/activity.rss',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/latest.rss',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/posts.rss',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -213,6 +268,18 @@ const basePageCases: Array<PageCase> = [
     'latest',
     { scheme: 'https', host: 'example.org', base: ['forum'] },
   ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://example.discourse.group/t/hello-world/123.rss',
+    'https://example.discourse.group/t/hello-world/123',
+  ],
+  [
+    'https://example.discourse.group/tag/news/11.rss',
+    'https://example.discourse.group/tag/news/11',
+  ],
+  ['https://example.discourse.group/tag/news.rss', 'https://example.discourse.group/tag/news'],
 ]
 
 describe('discourse', () => {
@@ -593,6 +660,10 @@ describe('discourse', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(discourse.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(discourse.pages, [value, key, params], false)
     })

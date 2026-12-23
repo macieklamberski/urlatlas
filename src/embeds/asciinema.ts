@@ -26,7 +26,7 @@ const embeds = embedRows([
 const embedOptions = {
   checks,
   isQueryKept: false,
-  lenient: { textCase: true, trailingSlash: true },
+  lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const asciinema = defineEmbedUrls(embeds, embedOptions)

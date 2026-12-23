@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { spip } from './spip.js'
 
@@ -80,6 +80,38 @@ const anyHostPageCases: Array<PageCase> = [
     'home',
     { scheme: 'https', host: 'example.org', base: ['journal'] },
   ],
+  [
+    'https://example.org/spip.php?page=comments-rss&id_article=12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=backend&id_rubrique=3',
+    'section',
+    { id: '3', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=backend&id_mot=7',
+    'keyword',
+    { id: '7', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=backend&id_auteur=4',
+    'author',
+    { id: '4', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/journal/spip.php?page=backend',
+    'home',
+    { feed: 'backend', base: ['journal'], scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/?page=backend', 'home', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/?page=plan', 'home', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/Some-Title?page=backend',
+    'home',
+    { slug: 'Some-Title', scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [
@@ -93,6 +125,10 @@ const edgeAnyHostPageCases: Array<PageCase> = [
     'article',
     { id: '25', scheme: 'https', host: 'example.org' },
   ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/spip.php?page=backend', 'https://example.org/spip.php'],
 ]
 
 describe('spip', () => {
@@ -227,6 +263,10 @@ describe('spip', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(spip.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(spip.pages, [value, key, params], false, { isAnyHost: true })
     })

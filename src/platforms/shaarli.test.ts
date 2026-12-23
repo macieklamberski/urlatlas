@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { shaarli } from './shaarli.js'
 
@@ -45,6 +45,38 @@ const anyHostPageCases: Array<PageCase> = [
     { script: 'index.PHP', scheme: 'https', host: 'example.org', base: ['links'] },
   ],
   ['https://example.org/links', 'site', { scheme: 'https', host: 'example.org', base: ['links'] }],
+  ['https://example.org/feed/rss', 'site', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/links/feed/atom',
+    'site',
+    { base: ['links'], scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/links/daily-rss',
+    'site',
+    { base: ['links'], scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/links/?do=rss',
+    'site',
+    { base: ['links'], scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/links/index.php/feed/atom',
+    'site',
+    { script: 'index.php', scheme: 'https', host: 'example.org', base: ['links'] },
+  ],
+  [
+    'https://example.org/index.php/daily',
+    'site',
+    { script: 'index.php', scheme: 'https', host: 'example.org' },
+  ],
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.org/links/feed/rss', 'https://example.org/links/'],
+  ['https://example.org/links/feed/atom', 'https://example.org/links/'],
+  ['https://example.org/links/daily-rss', 'https://example.org/links/daily'],
 ]
 
 describe('shaarli', () => {
@@ -187,6 +219,18 @@ describe('shaarli', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(shaarli.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should build the page of an install from a feed URL routed through its script', () => {
+      const value = 'https://example.org/links/index.php/feed/atom'
+      const values = shaarli.pages.readUrl(value, { isAnyHost: true })?.values
+      const expected = 'https://example.org/links'
+
+      expect(shaarli.pages.buildUrl('site', values)).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(shaarli.pages, [value, key, params], false, { isAnyHost: true })
     })

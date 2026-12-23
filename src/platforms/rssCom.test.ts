@@ -24,6 +24,7 @@ const pageCases: Array<PageCase> = [
     { show: 'podcasting101' },
   ],
   ['https://rss.com/it/podcasts/podcasting101', 'podcast', { locale: 'it', show: 'podcasting101' }],
+  ['https://media.rss.com/podcasting101/feed.xml', 'podcast', { show: 'podcasting101' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

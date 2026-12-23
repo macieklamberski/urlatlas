@@ -68,6 +68,7 @@ const unembeddedKeys: Record<string, Array<string>> = {
 
 // Values a row only reads, as a Flickr video's quality, which no embed carries.
 const readOnlyNames: Record<string, Array<string>> = {
+  'dailymotion thumbnails': ['size'],
   'flickr videos': ['quality'],
 }
 
@@ -151,6 +152,7 @@ const markupNames: Record<string, Array<string>> = {
 // Values a build hook writes from another value, as an Apple storefront from a page's locale.
 const hookNames: Record<string, Array<string>> = {
   applePodcasts: ['country'],
+  microblog: ['username'],
 }
 
 // The key of an image whose URL does not say which entity it pictures, as a Reddit image of a

@@ -8,17 +8,23 @@ export const hosts = { exact: ['audioboom.com', 'www.audioboom.com'] }
 export const checks = { channelId: digitsRegex, playlistId: digitsRegex }
 
 // A page answers at /channels/{id} and at its canonical /channels/{id}-{slug}, and a playlist the
-// same way.
+// same way. A feed URL reads as the channel or the playlist it follows.
 const pages = urlRows([
   {
     key: 'playlist',
     main: '{scheme}://{host}/playlists/{playlistId}{/tail*}',
-    aliases: ['{scheme}://{host}/playlists/{playlistId}-{slug}{/tail*}'],
+    aliases: [
+      '{scheme}://{host}/playlists/{playlistId}-{slug}{/tail*}',
+      '{scheme}://{host}/playlists/{playlistId}.rss',
+    ],
   },
   {
     key: 'channel',
     main: '{scheme}://{host}/channels/{channelId}{/tail*}',
-    aliases: ['{scheme}://{host}/channels/{channelId}-{slug}{/tail*}'],
+    aliases: [
+      '{scheme}://{host}/channels/{channelId}-{slug}{/tail*}',
+      '{scheme}://{host}/channels/{channelId}.rss',
+    ],
   },
 ])
 

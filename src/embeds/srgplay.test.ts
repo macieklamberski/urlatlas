@@ -21,6 +21,34 @@ const embedCases: Array<EmbedCase> = [
     { rsiUrn: 'urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1' },
   ],
   [
+    'https://www.rts.ch/play/embed?urn=urn:rts:audio:9251ae9e-8d9f-3694-b965-f8d40ffee552',
+    'media',
+    { rtsUrn: 'urn:rts:audio:9251ae9e-8d9f-3694-b965-f8d40ffee552' },
+  ],
+  [
+    'https://tp.srgssr.ch/p/rts/embed?urn=urn:rts:audio:9251ae9e-8d9f-3694-b965-f8d40ffee552',
+    'media',
+    {
+      unit: 'rts',
+      route: 'embed',
+      rtsUrn: 'urn:rts:audio:9251ae9e-8d9f-3694-b965-f8d40ffee552',
+    },
+  ],
+  [
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:audio:347260e5-a3e7-3ba0-8367-8ce3f1a03efc',
+    'media',
+    { rtrUrn: 'urn:rtr:audio:347260e5-a3e7-3ba0-8367-8ce3f1a03efc' },
+  ],
+  [
+    'https://tp.srgssr.ch/p/rtr/embed?urn=urn:rtr:audio:347260e5-a3e7-3ba0-8367-8ce3f1a03efc',
+    'media',
+    {
+      unit: 'rtr',
+      route: 'embed',
+      rtrUrn: 'urn:rtr:audio:347260e5-a3e7-3ba0-8367-8ce3f1a03efc',
+    },
+  ],
+  [
     'https://www.rtr.ch/play/embed?urn=urn:rtr:video:4096750a-35ed-46e4-a367-007096fd0167',
     'video',
     { id: '4096750a-35ed-46e4-a367-007096fd0167' },
@@ -149,6 +177,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://tp.srgssr.ch/p/rsi/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
     'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+  ],
+  [
+    'https://tp.srgssr.ch/p/rts/embed?urn=urn:rts:audio:9251ae9e-8d9f-3694-b965-f8d40ffee552',
+    'https://www.rts.ch/play/embed?urn=urn:rts:audio:9251ae9e-8d9f-3694-b965-f8d40ffee552',
+  ],
+  [
+    'https://tp.srgssr.ch/p/rtr/embed?urn=urn:rtr:audio:347260e5-a3e7-3ba0-8367-8ce3f1a03efc',
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:audio:347260e5-a3e7-3ba0-8367-8ce3f1a03efc',
   ],
   [
     'https://www.rsi.ch/play/tv/-/video/-?urn=urn:rsi:video:3200892',

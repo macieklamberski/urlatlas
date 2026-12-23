@@ -11,7 +11,12 @@ const isPageSlug = (value: string): boolean => {
 }
 
 const pages = urlRows([
-  { key: 'show', main: '{scheme}://art19.com/shows/{slug}{/tail*}', checks: { slug: isPageSlug } },
+  {
+    key: 'show',
+    main: '{scheme}://art19.com/shows/{slug}{/tail*}',
+    aliases: ['{scheme}://rss.art19.com/{slug}'],
+    checks: { slug: isPageSlug },
+  },
 ])
 
 export const art19 = definePageUrls(pages, { lenient: { textCase: true } })

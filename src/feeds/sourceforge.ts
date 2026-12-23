@@ -83,14 +83,18 @@ const feeds = feedRows([
     main: '{scheme}://sourceforge.net/p/{project}/bugs/feed.atom',
     format: 'atom',
   },
+  // A mirror repo under /mirror/ names its project as a /p/ project does, so only the variant tells
+  // the two apart.
   {
     key: 'activity',
+    variant: 'mirror',
     main: '{scheme}://sourceforge.net/mirror/{project}/activity/feed',
     format: 'rss',
     aliases: ['{scheme}://sourceforge.net/mirror/{project}/activity/feed.rss'],
   },
   {
     key: 'activity',
+    variant: 'mirror',
     main: '{scheme}://sourceforge.net/mirror/{project}/activity/feed.atom',
     format: 'atom',
   },

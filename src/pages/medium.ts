@@ -1,15 +1,22 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { noLeadingAtRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['medium.com', 'www.medium.com'], tenant: ['medium.com'] }
 
 // A subdomain is a user's or a publication's own host. A tagged page narrows a publication or a
 // subdomain to one tag. The route words take any letter case: `/Tag/javascript` serves the tag
-// page, whose canonical URL is `/tag/javascript`.
+// page, whose canonical URL is `/tag/javascript`. Each feed URL reads as the page it follows.
 const pages = urlRows([
-  { key: 'user', main: '{scheme}://medium.com/@{username}{/tail*}' },
-  { key: 'tag', main: '{scheme}://medium.com/tag/{tag}{/tail*}' },
+  {
+    key: 'user',
+    main: '{scheme}://medium.com/@{username}{/tail*}',
+    aliases: ['{scheme}://medium.com/feed/@{username}'],
+  },
+  {
+    key: 'tag',
+    main: '{scheme}://medium.com/tag/{tag}{/tail*}',
+    aliases: ['{scheme}://medium.com/feed/tag/{tag}'],
+  },
   // `/p/{id}` is a post's short link and `/m/` holds Medium's own routes, as `/m/signin`, so
   // neither names a publication.
   { key: 'post', main: '{scheme}://medium.com/p/{id}{/tail*}' },
@@ -17,12 +24,12 @@ const pages = urlRows([
   {
     key: 'publication',
     main: '{scheme}://medium.com/{publication}/tagged/{tag}{/tail*}',
-    checks: { publication: noLeadingAtRegex },
+    aliases: ['{scheme}://medium.com/feed/{publication}/tagged/{tag}'],
   },
   {
     key: 'publication',
     main: '{scheme}://medium.com/{publication}{/tail*}',
-    checks: { publication: noLeadingAtRegex },
+    aliases: ['{scheme}://medium.com/feed/{publication}'],
   },
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/tagged/{tag}{/tail*}' },
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}{/tail*}' },

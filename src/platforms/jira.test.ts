@@ -47,41 +47,28 @@ const feedMainValues: Array<string> = [
 const pageCases: Array<PageCase> = [
   [
     'https://example.atlassian.net/browse/ABC-1',
-    'cloud',
-    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
+    'issue',
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC',
-    'cloud',
-    {
-      tenant: 'example',
-      domain: 'atlassian.net',
-      scheme: 'https',
-    },
+    'project',
+    { a: 'jira', b: 'software', key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/projects/ABC/repos',
+    'repos',
+    { key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/wiki/spaces/DOCS',
-    'cloud',
-    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
-  ],
-  [
-    'https://example.atlassian.net/Wiki/spaces/DOCS',
-    'cloud',
-    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
-  ],
-  [
-    'https://example.atlassian.net/Browse/ABC-1',
-    'cloud',
-    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
+    'confluence',
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
-    'cloud',
-    {
-      tenant: 'example',
-      domain: 'atlassian.net',
-      scheme: 'https',
-    },
+    'project',
+    { a: 'jira', b: 'software', key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/',
@@ -90,8 +77,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'http://example.atlassian.net/browse/ABC-1',
-    'cloud',
-    { tenant: 'example', domain: 'atlassian.net', scheme: 'http' },
+    'issue',
+    { key: 'ABC', number: '1', scheme: 'http', host: 'example.atlassian.net' },
   ],
   [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
@@ -101,6 +88,29 @@ const pageCases: Array<PageCase> = [
       domain: 'atlassian.net',
       scheme: 'https',
     },
+  ],
+  [
+    'https://example.atlassian.net/jira/your-work',
+    'app',
+    { scheme: 'https', host: 'example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/secure/Dashboard.jspa',
+    'app',
+    { scheme: 'https', host: 'example.atlassian.net' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.atlassian.net/Wiki/spaces/DOCS',
+    'confluence',
+    { scheme: 'https', host: 'example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/Browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
 ]
 
@@ -607,6 +617,10 @@ describe('jira', () => {
     })
 
     describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(jira.pages, [value, key, params], true)
+      })
+
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
         (value, key, params) => {

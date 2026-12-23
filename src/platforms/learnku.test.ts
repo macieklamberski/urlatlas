@@ -32,6 +32,8 @@ const feedLeftAloneUrls = ['https://learnku.com/feed/', 'https://learnku.com/exa
 const pageCases: Array<PageCase> = [
   ['https://learnku.com/laravel', 'community', { community: 'laravel' }],
   ['https://learnku.com/', 'home', {}],
+  ['https://learnku.com/feed', 'home', {}],
+  ['https://learnku.com/laravel/feed', 'community', { community: 'laravel' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

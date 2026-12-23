@@ -11,7 +11,8 @@ export const checks = { extension: extensionRegex }
 
 // A blog sits under its page slug, as /articles/feed, and the default one under /blog. A page
 // address ends in an extension, as /articles.html, which redirects to the bare slug. A site's own
-// page is one segment with an optional `.html`, and any other dot marks a file, as /favicon.ico.
+// page is one segment with an optional `.html`. Any other extension reads as a blog, a file such
+// as /favicon.ico included.
 const pages = urlRows([
   { key: 'home', main: '{scheme}://{host}' },
   {

@@ -51,6 +51,11 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { podcastId: '0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F' },
   ],
+  [
+    'https://feeds.soundon.fm/podcasts/2b3a8f6c-1234-4abc-9def-0123456789ab.xml',
+    'podcast',
+    { podcastId: '2b3a8f6c-1234-4abc-9def-0123456789ab' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
