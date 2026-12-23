@@ -163,7 +163,7 @@ export const withFaviconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends Fav
 }
 
 // The main URL of an image, from the first favicon table that reads the URL.
-/** @deprecated Use `getMainUrl` of a table in `urlatlas/icons`. */
+/** @deprecated Use `getMainUrl` of a table in `urlatlas/icons` instead. Removed in 2.0.0. */
 export const getMainFaviconUrl = (
   url: string,
   tables: Array<AnyFaviconUrlTable>,

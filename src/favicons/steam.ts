@@ -16,5 +16,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `steam` table of `urlatlas/icons`. */
+/** @deprecated Use `steam` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const steam = defineFaviconUrls('steam', favicons)

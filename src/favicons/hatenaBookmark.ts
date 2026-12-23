@@ -13,5 +13,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `hatena` table of `urlatlas/icons`. */
+/** @deprecated Use `hatena` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const hatenaBookmark = defineFaviconUrls('hatena-bookmark', favicons)

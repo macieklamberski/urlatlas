@@ -17,5 +17,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `ameblo` table of `urlatlas/icons`. */
+/** @deprecated Use `ameblo` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const ameblo = defineFaviconUrls('ameblo', favicons)

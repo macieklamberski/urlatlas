@@ -26,7 +26,7 @@ const getAvatarValues = (values: UrlValues): UrlValues => {
   return { ...values, username, first: username[0], second: username[1] }
 }
 
-/** @deprecated Use the `deviantart` table of `urlatlas/icons`. */
+/** @deprecated Use `deviantart` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const deviantart = withFaviconBuildHooks(defineFaviconUrls('deviantart', favicons), {
   values: getAvatarValues,
 })
