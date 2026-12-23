@@ -20,5 +20,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `gitlab` table of `urlatlas/icons`. */
+/** @deprecated Use `gitlab` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const gitlab = defineFaviconUrls('gitlab', favicons, { hosts })

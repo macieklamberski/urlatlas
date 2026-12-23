@@ -50,7 +50,7 @@ const getQueryValues = (values: UrlValues): UrlValues => {
   return { ...values, username: JSON.stringify(values.username).slice(1, -1) }
 }
 
-/** @deprecated Use the `velog` table of `urlatlas/icons`. */
+/** @deprecated Use `velog` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const velog = withFaviconBuildHooks(defineFaviconUrls('velog', favicons), {
   values: getQueryValues,
 })

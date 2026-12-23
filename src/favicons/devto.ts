@@ -19,5 +19,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `devto` table of `urlatlas/icons`. */
+/** @deprecated Use `devto` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const devto = defineFaviconUrls('devto', favicons)

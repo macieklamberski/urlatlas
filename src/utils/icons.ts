@@ -129,7 +129,10 @@ export type IconBuildHooks = {
 
 // A table whose builds run through hooks, on the table and on the table of each site, for a value
 // no row can say, as a letter taken from a name.
-export const withIconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string, Row>(
+export const withIconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <
+  Key extends string,
+  Row extends IconUrlRow,
+>(
   table: IconUrlTable<Key, Row>,
   hooks: IconBuildHooks,
 ): IconUrlTable<Key, Row> => {
@@ -147,9 +150,30 @@ export const withIconBuildHooks = /* #__NO_SIDE_EFFECTS__ */ <Key extends string
     }
   }
 
+  const builds = onPage(table)
+
   return {
     ...table,
-    ...onPage(table),
+    ...builds,
+    // A main URL writes a read value as a build does, so a name the hooks lowercase reads in any
+    // case and is written once. A placeholder row writes no value, and a build skips it.
+    getMainUrl: (url, options = {}) => {
+      const match = table.readUrl(url, options)
+
+      if (!match) {
+        return
+      }
+
+      if (match.row.isPlaceholder) {
+        return table.getMainUrl(url, options)
+      }
+
+      return builds.buildUrl(match.key as Key, match.values, {
+        encoding: options.encoding,
+        rawValues: match.rawValues,
+        select: (row) => row.main === match.row.main,
+      })
+    },
     forSite: (url) => {
       const page = table.forSite(url)
 

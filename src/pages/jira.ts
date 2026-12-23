@@ -7,13 +7,12 @@ export const hosts = { tenant: ['atlassian.net'] }
 // A project key opens with a letter, as ABC.
 export const projectKeyRegex = /^[a-z][a-z0-9_]*$/i
 
-// A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its top. A Data
-// Center install sits under a context path, so its pages are read in any folder. An issue or a
-// project sits up to three segments behind the folder, as `/jira/software/c/projects/{key}`, and a
-// Bitbucket project's `/repos` is no Jira page. A link to one comment names it in the fragment or
-// in `focusedCommentId`.
+// A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its top. Its pages
+// that fit no other row read as `cloud`. A Data Center install sits under a context path, so its
+// pages are read in any folder. An issue or a project sits up to three segments behind the folder,
+// as `/jira/software/c/projects/{key}`, and a Bitbucket project's `/repos` is no Jira page. A link
+// to one comment names it in the fragment or in `focusedCommentId`.
 const pages = urlRows([
-  { key: 'cloud', main: '{scheme}://{tenant}.{domain}{/tail*}' },
   { key: 'confluence', main: '{scheme}://{host}{/base*}/wiki{/tail*}' },
   {
     key: 'issue',
@@ -67,6 +66,7 @@ const pages = urlRows([
   { key: 'app', main: '{scheme}://{host}{/base*}/jira{/tail*}' },
   { key: 'app', main: '{scheme}://{host}{/base*}/secure{/tail*}' },
   { key: 'app', main: '{scheme}://{host}{/base*}/issues{/tail*}' },
+  { key: 'cloud', main: '{scheme}://{tenant}.{domain}{/tail*}' },
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

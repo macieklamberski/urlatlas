@@ -13,8 +13,8 @@ const checks = { pollId: digitsRegex }
 
 // The poll page names the same poll as its frame, and so does the loader script, which writes the
 // poll into the page. A poll the retired hosts named plays on the frame. A survey lives on its
-// account's `survey.fm` subdomain, and `survey.js` frames its page with `iframe=1`. The survey
-// answers 404 behind a trailing slash.
+// account's `survey.fm` subdomain, which `crowdsignal.net` answers 302 to, and `survey.js` frames
+// its page with `iframe=1`. The survey answers 404 behind a trailing slash.
 const embeds = embedRows([
   {
     key: 'poll',
@@ -25,7 +25,10 @@ const embeds = embedRows([
   {
     key: 'survey',
     main: 'https://{account}.survey.fm/{slug}?iframe=1',
-    page: { main: 'https://{account}.survey.fm/{slug}' },
+    page: {
+      main: 'https://{account}.survey.fm/{slug}',
+      aliases: ['https://{account}.crowdsignal.net/{slug}'],
+    },
   },
 ])
 

@@ -6,6 +6,8 @@ import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const feedUrl = '{scheme}://www.youtube.com/feeds/videos.xml'
 const playlistUrl = `${feedUrl}?playlist_id={playlistId}`
+const mobileFeedUrl = '{scheme}://m.youtube.com/feeds/videos.xml'
+const mobilePlaylistUrl = `${mobileFeedUrl}?playlist_id={playlistId}`
 
 // The playlists YouTube derives from a channel, the UC of its ID replaced by the prefix. The bare
 // UU list is the channel's uploads, the second spelling of the channel feed.
@@ -62,6 +64,80 @@ const feeds = feedRows([
   { key: 'member-videos', main: `${feedUrl}?playlist_id=UUMO{channel}`, isBuildOnly: true },
   { key: 'member-shorts', main: `${feedUrl}?playlist_id=UUMS{channel}`, isBuildOnly: true },
   { key: 'member-live', main: `${feedUrl}?playlist_id=UUMV{channel}`, isBuildOnly: true },
+  // The mobile host redirects to the same feed on www. A build stops at the rows above, so these
+  // only read.
+  {
+    key: 'all',
+    main: `${feedUrl}?channel_id={channelId}`,
+    aliases: [`${mobileFeedUrl}?channel_id={channelId}`],
+  },
+  { key: 'all', main: `${feedUrl}?user={user}`, aliases: [`${mobileFeedUrl}?user={user}`] },
+  {
+    key: 'all',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: channelUploadsRegex },
+  },
+  {
+    key: 'playlist',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: isPlainPlaylistId },
+  },
+  {
+    key: 'videos',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UULF') },
+  },
+  {
+    key: 'shorts',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUSH') },
+  },
+  {
+    key: 'live',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UULV') },
+  },
+  {
+    key: 'popular-videos',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UULP') },
+  },
+  {
+    key: 'popular-shorts',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUPS') },
+  },
+  {
+    key: 'popular-live',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUPV') },
+  },
+  {
+    key: 'member-videos',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUMO') },
+  },
+  {
+    key: 'member-shorts',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUMS') },
+  },
+  {
+    key: 'member-live',
+    main: playlistUrl,
+    aliases: [mobilePlaylistUrl],
+    checks: { playlistId: toUploadsListRegex('UUMV') },
+  },
 ])
 
 export const youtube = defineFeedUrls('youtube', feeds, { checks: feedChecks })

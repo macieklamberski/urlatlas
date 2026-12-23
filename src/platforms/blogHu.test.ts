@@ -417,10 +417,11 @@ describe('blogHu', () => {
       expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
-    it('should keep a user feed with a token', () => {
+    it('should drop the token of a user feed', () => {
       const value = 'https://blog.hu/user/12345/rss?token=0123456789abcdef'
+      const expected = 'https://blog.hu/user/12345/rss'
 
-      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
+      expect(getMainFeedUrl(value, [blogHu])).toBe(expected)
     })
 
     it('should return undefined for a feed path on the apex', () => {

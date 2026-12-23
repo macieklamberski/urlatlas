@@ -34,6 +34,8 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.lepodcast.fr', scheme: 'https' },
   ],
   ['http://alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'http' }],
+  ['https://podcloud.fr/podcast/alice', 'show', { show: 'alice', scheme: 'https' }],
+  ['https://podcloud.fr/podcast/alice/episodes', 'show', { show: 'alice', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -42,7 +44,12 @@ const refusedPageValues: Array<string> = [
   'https://www.lepodcast.fr/',
   'https://a.b.lepodcast.fr/',
   'https://example.com/',
+  'https://podcloud.fr/',
+  'https://podcloud.fr/podcast',
+  'https://alice.podcloud.fr/podcast/alice',
 ]
+
+const siteHosts: Array<string> = ['podcloud.fr', 'www.podcloud.fr']
 
 describe('podcloud', () => {
   describe('getFeedHint', () => {
@@ -100,12 +107,34 @@ describe('podcloud', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the podcast feed of a show page on podcloud.fr', () => {
+      const value = 'https://podcloud.fr/podcast/alice'
+      const values = podcloud.pages.readUrl(value)?.values
+      const expected = 'https://alice.lepodcast.fr/rss'
+
+      expect(podcloud.feeds.getFeedUrl('podcast', { values })).toBe(expected)
+    })
+
     it('should build the podcast feed of a show', () => {
       const value = 'https://alice-podcast.lepodcast.fr/first-episode'
       const expected = 'https://alice-podcast.lepodcast.fr/rss'
       const pageFeeds = podcloud.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
+    })
+
+    it('should return undefined on the site of podcloud.fr without a show', () => {
+      const value = 'https://podcloud.fr/podcast/alice'
+      const pageFeeds = podcloud.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBeUndefined()
+    })
+
+    it('should return undefined on the www host of podcloud.fr', () => {
+      const value = 'https://www.podcloud.fr/podcast/alice'
+      const pageFeeds = podcloud.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBeUndefined()
     })
 
     it('should keep the scheme of an http show', () => {
@@ -174,6 +203,12 @@ describe('podcloud', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podcloud.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(siteHosts)('should not read %s as the host of a show on any host', (host) => {
+      const value = `https://${host}/about`
+
+      expect(podcloud.pages.readUrl(value, { isAnyHost: true })).toBeUndefined()
     })
   })
 })

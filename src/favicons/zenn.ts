@@ -13,5 +13,5 @@ const favicons = faviconRows([
   { key: 'placeholder', main: '{scheme}://zenn.dev/images{/path*}' },
 ])
 
-/** @deprecated Use the `zenn` table of `urlatlas/icons`. */
+/** @deprecated Use `zenn` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const zenn = defineFaviconUrls('zenn', favicons)

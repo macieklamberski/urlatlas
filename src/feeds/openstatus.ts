@@ -9,7 +9,10 @@ const feeds = feedRows([
   { key: 'updates', main: '{scheme}://{host}/feed/atom', format: 'atom' },
 ])
 
+// The feed of a page behind a password takes it as `pw`, the one parameter OpenStatus reads, so a
+// main URL keeps none.
 export const openstatus = defineFeedUrls('openstatus', feeds, {
   hosts,
+  isQueryKept: false,
   lenient: { trailingSlash: true },
 })

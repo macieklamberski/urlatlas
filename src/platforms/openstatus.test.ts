@@ -12,13 +12,19 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
   ['https://example.stpg.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
+  [
+    'https://example.openstatus.dev/feed/rss?pw=abc123',
+    { key: 'openstatus:updates', format: 'rss' },
+  ],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = []
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://example.openstatus.dev/feed/rss?pw=abc123', 'https://example.openstatus.dev/feed/rss'],
+]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://example.openstatus.dev/feed/rss/', 'http://example.openstatus.dev/feed/rss'],

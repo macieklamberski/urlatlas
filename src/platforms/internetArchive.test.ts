@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { internetArchive } from './internetArchive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -198,6 +198,51 @@ const pageCases: Array<PageCase> = [
     { query: 'subject:Equalizing-X-Distort' },
   ],
   ['https://archive.org/search?query=apollo+11', 'search', { query: 'apollo 11' }],
+  [
+    'https://cors.archive.org/details/oldtimeradio',
+    'collection',
+    { host: 'cors.archive.org', collection: 'oldtimeradio' },
+  ],
+  [
+    'https://web1.archive.org/details/oldtimeradio',
+    'collection',
+    { host: 'web1.archive.org', collection: 'oldtimeradio' },
+  ],
+  [
+    'https://feeds.archive.org/details/oldtimeradio',
+    'collection',
+    { host: 'feeds.archive.org', collection: 'oldtimeradio' },
+  ],
+  [
+    'https://webdev.archive.org/details/oldtimeradio',
+    'collection',
+    { host: 'webdev.archive.org', collection: 'oldtimeradio' },
+  ],
+  [
+    'https://recall.archive.org/details/oldtimeradio',
+    'collection',
+    { host: 'recall.archive.org', collection: 'oldtimeradio' },
+  ],
+  [
+    'https://movie0.archive.org/details/oldtimeradio',
+    'collection',
+    { host: 'movie0.archive.org', collection: 'oldtimeradio' },
+  ],
+  [
+    'https://cors.archive.org/details/@alice/uploads',
+    'account',
+    { host: 'cors.archive.org', user: 'alice' },
+  ],
+  [
+    'https://cors.archive.org/search?query=apollo',
+    'search',
+    { host: 'cors.archive.org', query: 'apollo' },
+  ],
+  [
+    'https://cors.archive.org/search?query=apollo&sin=TXT',
+    'textSearch',
+    { host: 'cors.archive.org', query: 'apollo', sin: 'TXT' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -217,6 +262,11 @@ const refusedPageValues: Array<string> = [
   'https://archive.org/searchable?query=apollo',
   'https://cors.archive.org/services/collection-rss.php?collection=Film_Noir',
   'http://archive.org/services/collection-rss.php?mediatype=audio',
+]
+
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://cors.archive.org/details/oldtimeradio', 'https://archive.org/details/oldtimeradio'],
+  ['http://feeds.archive.org/details/@alice', 'http://archive.org/details/@alice'],
 ]
 
 describe('internetArchive', () => {
@@ -386,6 +436,10 @@ describe('internetArchive', () => {
   })
 
   describe('pages', () => {
+    it.each(pageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(internetArchive.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(internetArchive.pages, [value, key, params], false)
     })

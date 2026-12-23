@@ -14,5 +14,5 @@ const favicons = faviconRows([
   },
 ])
 
-/** @deprecated Use the `gravatar` table of `urlatlas/icons`. */
+/** @deprecated Use `gravatar` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const gravatar = defineFaviconUrls('gravatar', favicons)

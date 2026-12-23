@@ -112,6 +112,105 @@ const embedCases: Array<EmbedCase> = [
       oid: '819666174',
     },
   ],
+  [
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub?output=html',
+    'sheet',
+    {
+      publishedId:
+        '2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr',
+      output: 'html',
+    },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/u/2/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub?output=html',
+    'sheet',
+    {
+      account: '2',
+      publishedId:
+        '2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr',
+      output: 'html',
+    },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub?output=html',
+    'sheet',
+    {
+      workspace: 'example.com',
+      publishedId:
+        '2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr',
+      output: 'html',
+    },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?output=html',
+    'sheet',
+    { id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0', output: 'html' },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/u/2/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?output=html',
+    'sheet',
+    { account: '2', id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0', output: 'html' },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?output=html',
+    'sheet',
+    {
+      workspace: 'example.com',
+      id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0',
+      output: 'html',
+    },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub',
+    'sheet',
+    {
+      publishedId:
+        '2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr',
+    },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/u/2/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub',
+    'sheet',
+    {
+      account: '2',
+      publishedId:
+        '2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr',
+    },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub',
+    'sheet',
+    {
+      workspace: 'example.com',
+      publishedId:
+        '2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr',
+    },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub',
+    'sheet',
+    { id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0' },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/u/2/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub',
+    'sheet',
+    { account: '2', id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0' },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub',
+    'sheet',
+    { workspace: 'example.com', id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0' },
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?gid=573553659&single=true&output=html',
+    'sheet',
+    {
+      id: '1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0',
+      gid: '573553659',
+      single: 'true',
+      output: 'html',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -130,6 +229,9 @@ const refusedEmbedValues: Array<string> = [
   'https://docs.google.com/spreadsheets/u/x/d/1dK6ywx4Zv0G-C8YE8cpnzses0R5MJAWA36SYVl74Pi0/preview',
   'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/pubhtml',
   'https://evil.test/spreadsheets/d/e/2PACX-1vRGFJDoBb2POn_awnKgtowDGlMDAdue4UQCM9HlSxOwl0GtF8j0pv3UAkRW6GiLDf5G13atG4Pysk4x/pubhtml',
+  'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?output=csv',
+  'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?gid=1&amp;single=true&amp;output=csv',
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub?gid=0&single=true&output=csv',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -180,6 +282,34 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://docs.google.com/a/example.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
     'https://docs.google.com/spreadsheets/d/1CtPkK9IBPC6zoNezA2qO7TALen9wH-a2ZCpCO_VQcPc/gviz/chartiframe?oid=819666174',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?gid=573553659&single=true&output=html',
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml?gid=573553659&single=true',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pub?output=html',
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkvnj4-XYq1a5yilaz2lZ1huzi7tsxQXnjZUwhC1mqo5XFBwkJPwtjqJakL0uy2n8xptrmMEtJZQXr/pubhtml',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1E_-E_908mv7c4Yt34y7TNIfYhIy3vJzgo5Am0S9p12E?output=html&widget=true',
+    'https://docs.google.com/spreadsheets/d/1E_-E_908mv7c4Yt34y7TNIfYhIy3vJzgo5Am0S9p12E/preview',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/edit?output=html#gid=5',
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/preview#gid=5',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/preview?output=html&gid=5',
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/preview?gid=5',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml?gid=5&single=true&output=pdf',
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml?gid=5&single=true',
+  ],
+  [
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml/sheet?gid=5&output=html',
+    'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml/sheet?gid=5',
   ],
 ]
 
@@ -264,5 +394,14 @@ describe('googlesheets', () => {
   it.todo('should read a published sheet whose path doubles the slash before its id', () => {
     // `/spreadsheets/d/e//2PACX-…/pubhtml` answers 404, and real frames carry it. Reading it needs
     // the `slashRun` mark, which rests on a fetch the spelling serves the same sheet.
+  })
+
+  it('should write a link whose ampersands are entities as its main URL', () => {
+    const value =
+      'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pub?gid=1&amp;single=true&amp;output=html'
+    const expected =
+      'https://docs.google.com/spreadsheets/d/1U3GGl7tMh_RcurZevHcKkAmnLKy90MfNvid05MeWju0/pubhtml?gid=1&single=true'
+
+    expect(googlesheets.getMainUrl(value)).toBe(expected)
   })
 })

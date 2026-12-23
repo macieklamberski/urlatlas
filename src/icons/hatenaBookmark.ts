@@ -1,17 +1,4 @@
-import { defineIconUrls } from '../utils/icons.js'
-import { iconRows } from '../utils/rows.js'
+import { hatena } from './hatena.js'
 
-// The CDN redirects a user without an icon, or an unknown name, to a generic image.
-const icons = iconRows([
-  {
-    key: 'user',
-    main: '{scheme}://cdn.profile-image.st-hatena.com/default_profile_images/{file}',
-    isPlaceholder: true,
-  },
-  {
-    key: 'user',
-    main: '{scheme}://cdn.profile-image.st-hatena.com/users/{username}/profile_256x256.png',
-  },
-])
-
-export const hatenaBookmark = defineIconUrls(icons)
+/** @deprecated Use `hatena` from `urlatlas/icons` instead. Removed in 2.0.0. */
+export const hatenaBookmark = hatena

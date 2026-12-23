@@ -22,7 +22,7 @@ const favicons = faviconRows([
   { key: 'artwork', main: '{scheme}://{host}/artworks-{image}' },
 ])
 
-/** @deprecated Use the `soundcloud` table of `urlatlas/icons`. */
+/** @deprecated Use `soundcloud` from `urlatlas/icons` instead. Removed in 2.0.0. */
 export const soundcloud = defineFaviconUrls('soundcloud', favicons, {
   hosts: imageHosts,
 })

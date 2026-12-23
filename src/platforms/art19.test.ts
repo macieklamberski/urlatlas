@@ -14,6 +14,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://rss.art19.com/alice-show', 'http://rss.art19.com/alice-show'],
+  ['https://rss.art19.com/alice-show?access_token=abc123', 'https://rss.art19.com/alice-show'],
 ]
 
 const pageCases: Array<PageCase> = [

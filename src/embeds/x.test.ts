@@ -129,6 +129,31 @@ const embedCases: Array<EmbedCase> = [
     'post',
     { scheme: 'https', host: 'twittpr.com', handle: 'user', id: '123456789012345' },
   ],
+  [
+    'https://twitter.com/#!/hostilefork/status/1232808203286667264',
+    'post',
+    { scheme: 'https', host: 'twitter.com', handle: 'hostilefork', id: '1232808203286667264' },
+  ],
+  [
+    'https://twitter.com/#!/Gulira_KG/statuses/197624664485404673',
+    'post',
+    { scheme: 'https', host: 'twitter.com', handle: 'Gulira_KG', id: '197624664485404673' },
+  ],
+  [
+    'https://mobile.x.com/mattarderne/status/1593251129147920386',
+    'post',
+    { scheme: 'https', host: 'mobile.x.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
+  [
+    'https://m.twitter.com/mattarderne/status/1593251129147920386',
+    'post',
+    { scheme: 'https', host: 'm.twitter.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
+  [
+    'https://m.x.com/mattarderne/status/1593251129147920386',
+    'post',
+    { scheme: 'https', host: 'm.x.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -165,6 +190,8 @@ const refusedEmbedValues: Array<string> = [
   'https://nitter.net/user',
   'https://nitter.net/pic/media%2FABC.jpg',
   'https://twitter.com.evil.test/mattarderne/status/1593251129147920386',
+  'https://twitter.com/#!/hostilefork',
+  'https://twitter.com/#!/search/feeds',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -204,6 +231,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://fxtwitter.com/user/status/123456789012345',
     'https://platform.twitter.com/embed/Tweet.html?id=123456789012345',
   ],
+  [
+    'http://twitter.com/#!/hostilefork/status/1232808203286667264',
+    'https://platform.twitter.com/embed/Tweet.html?id=1232808203286667264',
+  ],
+  [
+    'http://twitter.com/#%21/Poconggg/status/84635961253822464',
+    'https://platform.twitter.com/embed/Tweet.html?id=84635961253822464',
+  ],
+  [
+    'https://m.twitter.com/mattarderne/status/1593251129147920386',
+    'https://platform.twitter.com/embed/Tweet.html?id=1593251129147920386',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -232,6 +271,17 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageReadCases: Array<[string, Record<string, string>]> = [
+  [
+    'https://twitter.com/#!/hostilefork/status/1232808203286667264',
+    { handle: 'hostilefork', id: '1232808203286667264' },
+  ],
+  [
+    'https://twitter.com/#!/Gulira_KG/statuses/197624664485404673',
+    { handle: 'Gulira_KG', id: '197624664485404673' },
+  ],
+]
+
 describe('x', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(x, [value, key, params], false)
@@ -247,6 +297,12 @@ describe('x', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(x.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageReadCases)('should read the page %s', (value, expected) => {
+    const read = x.readPageUrl(value)
+
+    expect(read?.values).toMatchObject(expected)
   })
 
   describe('edge spellings', () => {

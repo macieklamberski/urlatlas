@@ -4,7 +4,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 export const hosts = { exact: ['huffduffer.com', 'www.huffduffer.com'] }
 
-// A username reads in any letter case: `/BlueTyson/rss` and `/bluetyson/rss` serve the same feed.
 export const checks = { id: digitsRegex }
 
 const pages = urlRows([

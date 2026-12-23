@@ -45,4 +45,18 @@ describe('soundcloud', () => {
 
     expect(soundcloud.getMainUrl(value)).toBe(expected)
   })
+
+  it('should read the stock avatar as a placeholder', () => {
+    const value = 'https://a1.sndcdn.com/images/default_avatar_large.png'
+    const isPlaceholder = soundcloud.readUrl(value)?.row.isPlaceholder
+
+    expect(isPlaceholder).toBe(true)
+  })
+
+  it('should write a stock avatar of another size at 500 pixels', () => {
+    const value = 'https://a1.sndcdn.com/images/default_avatar_badge.png'
+    const expected = 'https://a1.sndcdn.com/images/default_avatar_t500x500.png'
+
+    expect(soundcloud.getMainUrl(value)).toBe(expected)
+  })
 })

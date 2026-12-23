@@ -61,4 +61,12 @@ describe('medium', () => {
 
     expect(isPlaceholder).toBe(true)
   })
+
+  it('should write a crop on the older host as the same crop on miro', () => {
+    const value =
+      'https://cdn-images-1.medium.com/v2/resize:fill:150:150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg'
+    const expected = 'https://miro.medium.com/v2/resize:fill:150:150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg'
+
+    expect(medium.getMainUrl(value)).toBe(expected)
+  })
 })

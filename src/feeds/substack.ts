@@ -1,4 +1,11 @@
-import { checks, hosts, newsletterChecks } from '../pages/substack.js'
+import { filterQuery, parseUrl } from 'trousse'
+import {
+  checks,
+  customDomainChecks,
+  hosts,
+  labelChecks,
+  newsletterChecks,
+} from '../pages/substack.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 import { dropMalformedHost } from '../utils/urls.js'
@@ -18,10 +25,21 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/feed.xml', '{scheme}://{host}/feed.rss'],
     checks: newsletterChecks,
   },
-  // A profile names its publication by the label of its host, which the row above reads.
-  { key: 'newsletter', main: '{scheme}://{username}.substack.com/feed', isBuildOnly: true },
+  // A profile and a shared link name a publication by the label of its host, which the row above
+  // reads.
+  {
+    key: 'newsletter',
+    main: '{scheme}://{username}.substack.com/feed',
+    isBuildOnly: true,
+    checks: labelChecks,
+  },
   // A profile names its custom domain only in the page.
-  { key: 'newsletter', main: '{scheme}://{customDomain}/feed', isBuildOnly: true },
+  {
+    key: 'newsletter',
+    main: '{scheme}://{customDomain}/feed',
+    isBuildOnly: true,
+    checks: customDomainChecks,
+  },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
   // no page URL gives.
   {
@@ -36,7 +54,30 @@ const feeds = feedRows([
   },
 ])
 
+// The parameters that narrow a newsletter's feed: a section by its id or its slug, a tag, and
+// the posts of one audience.
+const queryParams = ['sectionId', 'section', 'tag', 'audience']
+
+// A subscriber's link adds a private `token`, which a main URL leaves out.
+const dropPrivateParams = (url: string): string => {
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl?.search) {
+    return url
+  }
+
+  const query = filterQuery(parsedUrl, (name) => queryParams.includes(name))
+
+  if (query === parsedUrl.search) {
+    return url
+  }
+
+  parsedUrl.search = query
+
+  return parsedUrl.href
+}
+
 export const substack = withFeedBuildHooks(
   defineFeedUrls('substack', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  { values: dropMalformedHost('customDomain') },
+  { values: dropMalformedHost('customDomain'), url: dropPrivateParams },
 )

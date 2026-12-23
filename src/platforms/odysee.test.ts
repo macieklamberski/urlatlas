@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { odysee } from './odysee.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -18,6 +18,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://odysee.com/$/rss/@alice/3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
     { key: 'odysee:videos' },
   ],
+  ['https://lbry.tv/$/rss/@alice:5', { key: 'odysee:videos' }],
+  ['https://lbry.tv/$/rss/@alice/5', { key: 'odysee:videos' }],
+  ['https://open.lbry.com/$/rss/@alice:5', { key: 'odysee:videos' }],
+  ['https://open.lbry.com/$/rss/@alice/5', { key: 'odysee:videos' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -30,6 +34,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://odysee.com/$/rss/@alice:3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
   ],
   ['http://odysee.com/$/rss/@alice.example:5', 'http://odysee.com/$/rss/@alice.example:5'],
+  ['https://lbry.tv/$/rss/@alice:5', 'https://odysee.com/$/rss/@alice:5'],
+  ['https://lbry.tv/$/rss/@alice/5', 'https://odysee.com/$/rss/@alice:5'],
+  ['https://open.lbry.com/$/rss/@alice:5', 'https://odysee.com/$/rss/@alice:5'],
+  ['https://open.lbry.com/$/rss/@alice/5', 'https://odysee.com/$/rss/@alice:5'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -52,6 +60,14 @@ const pageCases: Array<PageCase> = [
     'channel',
     { name: 'lbry', claimId: '3fda836a92faaceedfe398225fb9b2ee2ed1f01a' },
   ],
+  ['https://lbry.tv/@alice:f', 'channel', { host: 'lbry.tv', name: 'alice', claimId: 'f' }],
+  ['https://lbry.tv/@alice', 'channel', { host: 'lbry.tv', name: 'alice' }],
+  [
+    'https://open.lbry.com/@alice:f',
+    'channel',
+    { host: 'open.lbry.com', name: 'alice', claimId: 'f' },
+  ],
+  ['https://open.lbry.com/@alice', 'channel', { host: 'open.lbry.com', name: 'alice' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -66,6 +82,13 @@ const refusedPageValues: Array<string> = [
   'https://example.com/@alice:f',
   'https://example.com',
 ]
+
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://lbry.tv/@alice:f', 'https://odysee.com/@alice:f'],
+  ['https://open.lbry.com/@alice', 'https://odysee.com/@alice'],
+]
+
+const pageHosts: Array<string> = ['odysee.com', 'lbry.tv', 'open.lbry.com']
 
 describe('odysee', () => {
   describe('getFeedHint', () => {
@@ -187,6 +210,21 @@ describe('odysee', () => {
   })
 
   describe('getFeedSpellings', () => {
+    it.each(pageHosts)('should list the odysee.com spellings alone on a page of %s', (host) => {
+      const value = `https://${host}/@alice:f`
+      const params = {
+        name: 'alice',
+        claimId: 'f',
+      }
+      const expected: FeedSpellings = {
+        uri: ['https://odysee.com/$/rss/@alice:f', 'https://odysee.com/$/rss/@alice/f'],
+        hint: { key: 'odysee:videos' },
+      }
+      const pageFeeds = odysee.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('videos', { values: params })).toEqual(expected)
+    })
+
     it('should list the spelling with the claim ID as its own path segment', () => {
       const value = odysee.feeds.getFeedSpellings('videos', {
         values: { name: 'alice', claimId: 'f' },
@@ -201,6 +239,10 @@ describe('odysee', () => {
   })
 
   describe('pages', () => {
+    it.each(pageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(odysee.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(odysee.pages, [value, key, params], false)
     })

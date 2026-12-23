@@ -53,6 +53,12 @@ const embedCases: Array<EmbedCase> = [
   ],
   ['https://www.ina.fr/video/I04224962', 'video', { scheme: 'https', id: 'I04224962' }],
   [
+    'https://www.ina.fr/ina-eclaire-actu/video/i04224962/serge-gainsbourg-le-poinconneur-des-lilas',
+    'video',
+    { id: 'I04224962' },
+  ],
+  ['https://www.ina.fr/ina-eclaire-actu/video/i04224962', 'video', { id: 'I04224962' }],
+  [
     'https://player.ina.fr/player/embed/00034548/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/560/315/0/148db8',
     'video',
     {
@@ -100,9 +106,12 @@ const embedCases: Array<EmbedCase> = [
 
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://player.ina.fr/embed/I04224962/', 'video', { id: 'I04224962' }],
+  ['https://www.ina.fr/ina-eclaire-actu/video/i04224962/', 'video', { id: 'I04224962' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
+  'https://www.ina.fr/ina-eclaire-actu/serge-gainsbourg-le-poinconneur-des-lilas',
+  'https://www.ina.fr/ina-eclaire-actu/audio/i04224962/serge-gainsbourg-le-poinconneur-des-lilas',
   'https://player.ina.fr/EMBED/I04224962',
   'https://player.ina.fr/player/embed/I04224962',
   'https://player.ina.fr/player/embed/I04224962/1',
@@ -140,6 +149,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.ina.fr/embed/I00017198',
   ],
   ['https://www.ina.fr/video/2478477001020', 'https://player.ina.fr/embed/2478477001020'],
+  ['https://www.ina.fr/video/i04224962', 'https://player.ina.fr/embed/I04224962'],
+  ['https://player.ina.fr/embed/i04224962#t=30', 'https://player.ina.fr/embed/I04224962#t=30'],
+  ['https://player.ina.fr/embed/s887587_001', 'https://player.ina.fr/embed/S887587_001'],
+  [
+    'https://www.ina.fr/ina-eclaire-actu/video/cpc82053053/rendons-hommage-a-victor-hugo-sans-bouger-les-oreilles',
+    'https://player.ina.fr/embed/CPC82053053',
+  ],
   [
     'https://player.ina.fr/player/embed/..%2Fother/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
     'https://player.ina.fr/embed/..%2Fother',
@@ -168,6 +184,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://player.ina.fr/embed/I04224962', 'https://www.ina.fr/video/I04224962'],
+  [
+    'https://www.ina.fr/ina-eclaire-actu/video/i04224962/serge-gainsbourg-le-poinconneur-des-lilas',
+    'https://www.ina.fr/video/I04224962',
+  ],
 ]
 
 describe('ina', () => {
@@ -181,6 +201,51 @@ describe('ina', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ina, [value, expected], false)
+  })
+
+  it('should give the raw id of the current page in uppercase', () => {
+    const value = 'https://www.ina.fr/ina-eclaire-actu/video/i04224962'
+    const expected = { id: 'I04224962' }
+    const rawValues = ina.readUrl(value)?.rawValues
+
+    expect(rawValues).toEqual(expected)
+  })
+
+  it('should not read a player with a lowercase id as an exact match', () => {
+    const value = 'https://player.ina.fr/embed/i04224962'
+    const read = ina.readUrl(value)
+
+    expect(read?.isExactMatch).toBe(false)
+  })
+
+  it('should build the player of a lowercase id with an uppercase one', () => {
+    const value = { id: 'i04224962' }
+    const expected = 'https://player.ina.fr/embed/I04224962'
+
+    expect(ina.buildUrl('video', value)).toBe(expected)
+  })
+
+  it('should build every spelling of a lowercase id with an uppercase one', () => {
+    const value = {
+      id: 'i04224962',
+      scheme: 'https',
+    }
+    const expected = ['https://player.ina.fr/embed/I04224962', 'https://www.ina.fr/video/I04224962']
+
+    expect(ina.buildUrls('video', value)).toEqual(expected)
+  })
+
+  it('should read the current page with an uppercase id', () => {
+    const value =
+      'https://www.ina.fr/ina-eclaire-actu/video/i04224962/serge-gainsbourg-le-poinconneur-des-lilas'
+    const expected = {
+      scheme: 'https',
+      id: 'I04224962',
+      slug: 'serge-gainsbourg-le-poinconneur-des-lilas',
+    }
+    const values = ina.readPageUrl(value)?.values
+
+    expect(values).toEqual(expected)
   })
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { defineEmbedUrls } from './embeds.js'
 import { embedRows } from './rows.js'
-import { wordOrHyphenRegex } from './urls.js'
+import { digitsRegex, wordOrHyphenRegex } from './urls.js'
 
 describe('defineEmbedUrls', () => {
   const rows = embedRows([
@@ -203,8 +203,111 @@ describe('defineEmbedUrls', () => {
     })
   })
 
+  describe('with row checks', () => {
+    const checkedRows = embedRows([
+      {
+        key: 'video',
+        main: 'https://player.example.com/{id}',
+        aliases: ['https://player.example.com/{user}/{id}/{skin}'],
+        checks: { id: digitsRegex, skin: digitsRegex, user: digitsRegex },
+        page: {
+          main: 'https://example.com/v/{id}',
+          aliases: ['https://example.com/{lang}/v/{id}{?t,skin}'],
+        },
+        profile: { main: 'https://example.com/u/{user}' },
+      },
+    ])
+    const checkedTable = defineEmbedUrls(checkedRows)
+
+    it('should read a page whose value the row check takes', () => {
+      const read = checkedTable.readPageUrl('https://example.com/v/123')
+
+      expect(read?.values).toEqual({ id: '123' })
+    })
+
+    it('should read no page whose value the row check refuses', () => {
+      expect(checkedTable.readPageUrl('https://example.com/v/abc')).toBeUndefined()
+    })
+
+    it('should read no page alias whose query value the row check refuses', () => {
+      expect(checkedTable.readPageUrl('https://example.com/en/v/123?skin=dark')).toBeUndefined()
+    })
+
+    it('should build no page from a passed value the row check refuses', () => {
+      const value = embedRows([
+        {
+          key: 'video',
+          main: 'https://player.example.com/{id}',
+          aliases: ['https://example.com/{show}/{id}'],
+          checks: { show: digitsRegex },
+          page: { main: 'https://example.com/{show}/{id}' },
+        },
+      ])
+      const table = defineEmbedUrls(value)
+      const url = 'https://player.example.com/123'
+
+      expect(table.getPageUrl(url, { values: { show: 'news' } })).toBeUndefined()
+      expect(table.getPageUrl(url, { values: { show: '7' } })).toBe('https://example.com/7/123')
+    })
+
+    it('should read no profile whose value the row check refuses', () => {
+      expect(checkedTable.readProfileUrl('https://example.com/u/alice')).toBeUndefined()
+    })
+  })
+
   it('should read no page from a player URL', () => {
     expect(table.readPageUrl('https://player.example.com/video/abc')).toBeUndefined()
+  })
+
+  describe('a player whose route word a page template takes as a value', () => {
+    const value = embedRows([
+      {
+        key: 'video',
+        main: 'https://example.com/v/{id}/embed',
+        page: {
+          main: 'https://example.com/v/{id}/',
+          aliases: ['https://example.com/v/{id}/{slug}/'],
+        },
+      },
+    ])
+    const routeTable = defineEmbedUrls(value, { lenient: { textCase: true } })
+
+    it('should read no page from the player', () => {
+      expect(routeTable.readPageUrl('https://example.com/v/abc/embed')).toBeUndefined()
+    })
+
+    it('should read no page from the player in capitals', () => {
+      expect(routeTable.readPageUrl('https://example.com/v/abc/EMBED')).toBeUndefined()
+    })
+
+    it('should read the page with its slug', () => {
+      const read = routeTable.readPageUrl('https://example.com/v/abc/my-video/')
+      const expected = {
+        id: 'abc',
+        slug: 'my-video',
+      }
+
+      expect(read?.values).toMatchObject(expected)
+    })
+  })
+
+  it('should read a page whose id is spelled as a route word of the player', () => {
+    const value = embedRows([
+      {
+        key: 'video',
+        main: 'https://example.com/embed/{id}',
+        aliases: ['https://example.com/v/{id}/{slug}'],
+        page: { main: 'https://example.com/v/{id}/{slug}' },
+      },
+    ])
+    const table = defineEmbedUrls(value)
+    const read = table.readPageUrl('https://example.com/v/embed/my-video')
+    const expected = {
+      id: 'embed',
+      slug: 'my-video',
+    }
+
+    expect(read?.values).toEqual(expected)
   })
 
   it('should read no page for a table whose rows name none', () => {
