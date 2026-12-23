@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { deviantart } from './deviantart.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -106,6 +106,11 @@ const pageCases: Array<PageCase> = [
   ['https://www.deviantart.com/x', 'profile', { username: 'x' }],
   ['https://www.deviantart.com/alice/gallery', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/alice/art/some-art-123', 'profile', { username: 'alice' }],
+  [
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
+    'profile',
+    { username: 'alice', terms: 'sort:time meta:all' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -141,6 +146,63 @@ const refusedPageValues: Array<string> = [
   'https://example.com/alice',
   'https://www.artstation.com/alice',
   'not-a-url',
+]
+
+const feedPageUrls: Array<EmbedMainUrlCase> = [
+  ['https://backend.deviantart.com/rss.xml?q=by:alice', 'https://www.deviantart.com/alice'],
+  [
+    'https://backend.deviantart.com/rss.xml?q=by%3Aalice+sort%3Atime+meta%3Aall',
+    'https://www.deviantart.com/alice',
+  ],
+  ['https://backend.deviantart.com/rss.xml?q=gallery:alice', 'https://www.deviantart.com/alice'],
+  [
+    'https://backend.deviantart.com/rss.xml?q=gallery:alice%20sort:time',
+    'https://www.deviantart.com/alice',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=gallery:alice/12345',
+    'https://www.deviantart.com/alice/gallery/12345',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=gallery%3Aalice%2F12345+sort%3Atime',
+    'https://www.deviantart.com/alice/gallery/12345',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=favby:alice',
+    'https://www.deviantart.com/alice/favourites',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=favby:alice%20sort:time',
+    'https://www.deviantart.com/alice/favourites',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=favby:alice/12345',
+    'https://www.deviantart.com/alice/favourites',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=favby:alice/12345%20sort:time',
+    'https://www.deviantart.com/alice/favourites',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice',
+    'https://www.deviantart.com/alice/journal',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice%20sort:time',
+    'https://www.deviantart.com/alice/journal',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=tag:landscape',
+    'https://www.deviantart.com/tag/landscape',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=tag:landscape%20sort:time',
+    'https://www.deviantart.com/tag/landscape',
+  ],
+  [
+    'https://backend.deviantart.com/rss.xml?q=special:dd',
+    'https://www.deviantart.com/daily-deviations',
+  ],
 ]
 
 describe('deviantart', () => {
@@ -370,6 +432,19 @@ describe('deviantart', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageUrls)(
+      'should write the feed %s as the page it follows, %s',
+      (value, expected) => {
+        expectMainUrl(deviantart.pages, [value, expected], false)
+      },
+    )
+
+    it('should return undefined for the journal query that serves the Popular feed', () => {
+      const value = 'https://backend.deviantart.com/rss.xml?q=journal:alice'
+
+      expect(deviantart.pages.readUrl(value)).toBeUndefined()
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://deviantart.com/Tag/photography'
       const page = deviantart.pages.readUrl(value)

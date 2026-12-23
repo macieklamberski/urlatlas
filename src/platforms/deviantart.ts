@@ -6,4 +6,5 @@ export const deviantart = definePlatform({
   hosts,
   feeds,
   pages,
+  genericSites: ['https://www.deviantart.com/'],
 })

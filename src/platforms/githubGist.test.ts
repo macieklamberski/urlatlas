@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { githubGist } from './githubGist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -101,6 +101,14 @@ const refusedPageValues: Array<string> = [
   'https://www.gist.github.com/octocat',
   'https://github.com/alice',
   'https://example.com/gist',
+]
+
+const feedPageUrls: Array<EmbedMainUrlCase> = [
+  ['https://gist.github.com/discover.atom', 'https://gist.github.com/discover'],
+  ['https://gist.github.com/alice.atom', 'https://gist.github.com/alice'],
+  ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice'],
+  ['https://gist.github.com/alice/starred.atom', 'https://gist.github.com/alice/starred'],
+  ['https://gist.github.com/alice/forked.atom', 'https://gist.github.com/alice/forks'],
 ]
 
 describe('githubGist', () => {
@@ -263,6 +271,13 @@ describe('githubGist', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageUrls)(
+      'should write the feed %s as the page it follows, %s',
+      (value, expected) => {
+        expectMainUrl(githubGist.pages, [value, expected], false)
+      },
+    )
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(githubGist.pages, [value, key, params], false)
     })

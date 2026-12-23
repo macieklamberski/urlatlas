@@ -14,14 +14,21 @@ const pages = urlRows([
     main: '{scheme}://{host}/discover',
     aliases: ['{scheme}://{host}/discover.atom'],
   },
-  { key: 'starred', main: '{scheme}://{host}/{username}/starred' },
+  {
+    key: 'starred',
+    main: '{scheme}://{host}/{username}/starred',
+    aliases: ['{scheme}://{host}/{username}/starred.atom'],
+  },
   {
     key: 'forks',
     main: '{scheme}://{host}/{username}/forks',
-    aliases: ['{scheme}://{host}/{username}/forked'],
+    aliases: ['{scheme}://{host}/{username}/forked', '{scheme}://{host}/{username}/forked.atom'],
   },
-  { key: 'user', main: '{scheme}://{host}/{username}.atom' },
-  { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
+  {
+    key: 'user',
+    main: '{scheme}://{host}/{username}{/tail*}',
+    aliases: ['{scheme}://{host}/{username}.atom', '{scheme}://{host}/{username}/forks.atom'],
+  },
 ])
 
 export const githubGist = definePageUrls(pages, {

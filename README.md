@@ -233,6 +233,17 @@ substack.isOwnHost('https://example.substack.com/p/hello') // true
 substack.isOwnHost('https://example.com/') // false
 ```
 
+### Find the page a feed follows
+
+Some feeds name a page of the whole platform as their site, not the page of the user or project they follow. `genericSites` lists those pages, and the page table gives the right one from the feed URL:
+
+```ts
+import { githubGist } from 'urlatlas'
+
+githubGist.genericSites // ['https://github.blog/']
+githubGist.pages.getMainUrl('https://gist.github.com/alice.atom') // 'https://gist.github.com/alice'
+```
+
 ## How it's built
 
 Every platform's URLs are [urlmason](https://github.com/macieklamberski/urlmason) tables, written as URI Templates, [RFC 6570](https://www.rfc-editor.org/rfc/rfc6570):
