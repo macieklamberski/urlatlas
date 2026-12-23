@@ -20,6 +20,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
     'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
   ],
+  [
+    'https://rss.art19.com/alternate_feeds/user/example-show/abc123?access_token=def456',
+    'https://rss.art19.com/alternate_feeds/user/example-show/abc123',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [

@@ -11,6 +11,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.castos.com/abc12?uuid=12345', { key: 'castos:podcast' }],
   ['https://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
   ['http://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
+  ['https://alice-podcast.castos.com/feed?uuid=12345', { key: 'castos:podcast' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -20,9 +21,10 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'http://feeds.castos.com/abc12'],
-  ['http://feeds.castos.com/abc12?uuid=12345', 'http://feeds.castos.com/abc12?uuid=12345'],
+  ['http://feeds.castos.com/abc12?uuid=12345', 'http://feeds.castos.com/abc12'],
   ['https://alice-podcast.castos.com/feed', 'https://alice-podcast.castos.com/feed'],
   ['http://alice-podcast.castos.com/feed', 'http://alice-podcast.castos.com/feed'],
+  ['https://alice-podcast.castos.com/feed?uuid=12345', 'https://alice-podcast.castos.com/feed'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
