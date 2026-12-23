@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedSpellings } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedMainUrlCase, PageCase } from './cases.js'
+import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { nodebb } from './nodebb.js'
 
@@ -10,24 +10,6 @@ const feedValues: Array<string> = [
   'https://example.com/popular.rss',
   'https://example.com/topic/42.rss',
   'https://example.com/forum/category/7.rss',
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://example.com/topic/42.rss?uid=7&token=abc123', 'https://example.com/topic/42.rss'],
-  ['https://example.com/category/7.rss?uid=7&token=abc123', 'https://example.com/category/7.rss'],
-  ['https://example.com/popular.rss?uid=7&token=abc123', 'https://example.com/popular.rss'],
-  [
-    'https://example.com/recent.rss?uid=7&token=abc123&cid=3',
-    'https://example.com/recent.rss?cid=3',
-  ],
-  [
-    'https://example.com/recent.rss?cid[]=3&uid=7&cid[]=4&token=abc123',
-    'https://example.com/recent.rss?cid[]=3&cid[]=4',
-  ],
-  [
-    'https://example.com/popular.rss?cid=3&uid=7&token=abc123&cid=4',
-    'https://example.com/popular.rss?cid=3&cid=4',
-  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -164,20 +146,6 @@ describe('nodebb', () => {
     })
   })
 
-  describe('getFeedSpellings', () => {
-    it('should write no token from the values of a private feed', () => {
-      const value = 'https://example.com/topic/42.rss?uid=7&token=abc123'
-      const feed = nodebb.feeds.readUrl(value, { isAnyHost: true })
-      const spellings = nodebb.feeds.getFeedSpellings('topic', { values: feed?.values })
-      const expected: FeedSpellings = {
-        uri: 'https://example.com/topic/42.rss',
-        hint: { key: 'nodebb:topic' },
-      }
-
-      expect(spellings).toEqual(expected)
-    })
-  })
-
   describe('forUrl', () => {
     it('should build the recent feed at the origin of a topic page', () => {
       const value = 'https://example.com/topic/42/welcome'
@@ -202,10 +170,6 @@ describe('nodebb', () => {
       const value = 'http://example.com/recent.rss'
 
       expect(getMainFeedUrl(value, [nodebb])).toBeUndefined()
-    })
-
-    it.each(privateFeedCases)('should write %s as its main URL', (value, expected) => {
-      expect(nodebb.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
     })
   })
 

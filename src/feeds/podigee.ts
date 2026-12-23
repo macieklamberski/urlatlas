@@ -17,11 +17,4 @@ const feeds = feedRows([
   { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/vorbis' },
 ])
 
-// A long feed is served in pages. A private one takes the subscriber's `auth` or `token`.
-const queryParamsRegex = /^page$/
-
-export const podigee = defineFeedUrls('podigee', feeds, {
-  hosts,
-  queryParams: queryParamsRegex,
-  lenient: { trailingSlash: true },
-})
+export const podigee = defineFeedUrls('podigee', feeds, { hosts, lenient: { trailingSlash: true } })

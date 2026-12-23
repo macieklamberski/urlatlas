@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
 import { gitea } from './gitea.js'
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://gitea.com/alice/blog.atom?token=abc123', 'https://gitea.com/alice/blog.atom'],
-  [
-    'https://gitea.com/alice.rss?access_token=abc123&date=2026-01-31',
-    'https://gitea.com/alice.rss?date=2026-01-31',
-  ],
-]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://codeberg.org/alice.atom', { key: 'gitea:activity', format: 'atom' }],
@@ -856,10 +848,6 @@ describe('gitea', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(gitea.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
     })

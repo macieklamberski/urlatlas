@@ -42,7 +42,4 @@ const feeds = feedRows([
   },
 ])
 
-// An activity feed reads the one day it lists. Any feed takes a `token` or `access_token`.
-const queryParamsRegex = /^date$/
-
-export const gitea = defineFeedUrls('gitea', feeds, { hosts, queryParams: queryParamsRegex })
+export const gitea = defineFeedUrls('gitea', feeds, { hosts })

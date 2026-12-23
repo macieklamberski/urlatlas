@@ -20,13 +20,4 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}{/base*}/posts.rss' },
 ])
 
-// The period of a top feed and the options of a topic list, which its feed reads too. A list
-// comes as `tags[]=`. `solved` and `assigned` are of two plugins.
-const queryParamsRegex =
-  /^(?:period|page|per_page|before|bumped_before|topic_ids|category|order|ascending|min_posts|max_posts|status|filter|state|search|q|f|subset|group_name|tags|match_all_tags|no_subcategories|no_tags|exclude_tag|solved|assigned)(?:\[\])?$/
-
-export const discourse = defineFeedUrls('discourse', feeds, {
-  hosts,
-  checks: feedChecks,
-  queryParams: queryParamsRegex,
-})
+export const discourse = defineFeedUrls('discourse', feeds, { hosts, checks: feedChecks })

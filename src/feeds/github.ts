@@ -30,7 +30,4 @@ const feeds = feedRows([
   },
 ])
 
-// The paging of a feed, the filters of a commits feed and the search of a discussions feed.
-const queryParamsRegex = /^(?:page|after|before|author|path(?:\[\])?|since|until|discussions_q)$/
-
-export const github = defineFeedUrls('github', feeds, { checks, queryParams: queryParamsRegex })
+export const github = defineFeedUrls('github', feeds, { checks })

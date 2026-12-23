@@ -25,9 +25,4 @@ const feeds = feedRows([
   },
 ])
 
-// The filters and the length of an activity stream, each named for the app it filters, and the
-// fields of an issue's XML view.
-const queryParamsRegex =
-  /^(?:key|streams|(?:issues|wiki|source|reviews|builds|thirdparty)(?:@.+)?|providers|maxResults|relativeLinks|title|field)$/
-
-export const jira = defineFeedUrls('jira', feeds, { hosts, queryParams: queryParamsRegex })
+export const jira = defineFeedUrls('jira', feeds, { hosts })

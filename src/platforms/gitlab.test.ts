@@ -1,32 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
 import { gitlab } from './gitlab.js'
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  [
-    'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345',
-    'https://gitlab.com/dashboard/projects.atom',
-  ],
-  [
-    'https://gitlab.com/alice/project/-/issues.atom?rss_token=abc123&state=opened',
-    'https://gitlab.com/alice/project/-/issues.atom?state=opened',
-  ],
-  [
-    'https://gitlab.com/alice/project/-/tags?format=atom&private_token=abc123',
-    'https://gitlab.com/alice/project/-/tags?format=atom',
-  ],
-  [
-    'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob&feed_token=glft-12345',
-    'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob',
-  ],
-  [
-    'https://gitlab.com/alicegroup.atom?topic=ruby&archived=only&feed_token=glft-12345',
-    'https://gitlab.com/alicegroup.atom?topic=ruby&archived=only',
-  ],
-]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/alice.atom', { key: 'gitlab:activity' }],
@@ -685,10 +662,6 @@ describe('gitlab', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(gitlab.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
     })
@@ -708,6 +681,12 @@ describe('gitlab', () => {
 
     it('should keep a releases feed already on its main URL', () => {
       const value = 'https://gitlab.com/alice/project/-/releases.atom'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBe(value)
+    })
+
+    it('should keep a dashboard feed with a token', () => {
+      const value = 'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345'
 
       expect(getMainFeedUrl(value, [gitlab])).toBe(value)
     })

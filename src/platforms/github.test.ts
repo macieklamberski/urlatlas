@@ -4,18 +4,6 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { github } from './github.js'
 
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://github.com/alice.private.atom?token=ABC12345', 'https://github.com/alice.private.atom'],
-  [
-    'https://github.com/acme/app/commits/main.atom?token=ABC12345&author=alice',
-    'https://github.com/acme/app/commits/main.atom?author=alice',
-  ],
-  [
-    'https://github.com/acme/app/commits/main.atom?path[]=src&token=ABC12345',
-    'https://github.com/acme/app/commits/main.atom?path[]=src',
-  ],
-]
-
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://github.com/alice.atom', { key: 'github:activity' }],
   ['https://github.com/alice.private.atom?token=ABC12345', { key: 'github:private-activity' }],
@@ -176,10 +164,6 @@ describe('github', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(github.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [github])).toBeUndefined()
     })

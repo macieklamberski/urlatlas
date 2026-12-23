@@ -13,7 +13,4 @@ const feeds = feedRows([
   { key: 'playlist', main: '{scheme}://omny.fm/shows/{show}/playlists/{playlist}.rss' },
 ])
 
-// The paging of a feed, read in any case. A private one takes the listener's `accessToken`.
-const queryParamsRegex = /^(?:page|pageSize)$/i
-
-export const omnystudio = defineFeedUrls('omnystudio', feeds, { queryParams: queryParamsRegex })
+export const omnystudio = defineFeedUrls('omnystudio', feeds)

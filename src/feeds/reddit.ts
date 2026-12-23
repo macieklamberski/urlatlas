@@ -114,10 +114,5 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://www.reddit.com/.rss', aliases: ['{scheme}://{host}/.rss'] },
 ])
 
-// The search, the order, the paging and the thread options of a listing. A reader's own feed adds
-// the private `feed` and `user`.
-const queryParamsRegex =
-  /^(?:q|restrict_sr|include_over_18|type|syntax|sort|t|limit|count|after|before|show|context|depth|comment|geo_filter|f)$/
-
 /** @deprecated Reddit retired its feeds, every subreddit feed answers 404. */
-export const reddit = defineFeedUrls('reddit', feeds, { hosts, queryParams: queryParamsRegex })
+export const reddit = defineFeedUrls('reddit', feeds, { hosts })

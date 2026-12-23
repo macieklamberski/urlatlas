@@ -1,21 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedMainUrlCase } from './cases.js'
 import { podlove } from './podlove.js'
-
-const privateKeyCases: Array<FeedMainUrlCase> = [
-  [
-    'https://example.com/feed/mp3/?wpmfeedkey=1;0123456789abcdef0123456789abcdef',
-    'https://example.com/feed/mp3/',
-  ],
-  ['https://example.com/feed/mp3/?feedkey=0123456789abcdef', 'https://example.com/feed/mp3/'],
-  ['https://example.com/feed/mp3/?+feedkey=0123456789abcdef', 'https://example.com/feed/mp3/'],
-  [
-    'https://example.com/feed/mp3/?paged=2&wpmfeedkey=1;0123456789abcdef&key=B',
-    'https://example.com/feed/mp3/?paged=2&key=B',
-  ],
-]
 
 describe('podlove', () => {
   describe('getFeedHint', () => {
@@ -109,10 +95,6 @@ describe('podlove', () => {
       const value = 'https://example.com/?feed=mp3'
 
       expect(getMainFeedUrl(value, [podlove])).toBeUndefined()
-    })
-
-    it.each(privateKeyCases)('should drop the private key of %s', (value, expected) => {
-      expect(podlove.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
     })
   })
 })

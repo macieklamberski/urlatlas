@@ -5,17 +5,6 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jira } from './jira.js'
 
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  [
-    'https://acme.atlassian.net/activity?key=ABC&os_username=alice&os_password=abc123',
-    'https://acme.atlassian.net/activity?key=ABC',
-  ],
-  [
-    'https://acme.atlassian.net/activity?maxResults=10&streams=key+IS+ABC&os_authType=basic',
-    'https://acme.atlassian.net/activity?maxResults=10&streams=key+IS+ABC',
-  ],
-]
-
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.atlassian.net/activity?key=ABC', { key: 'jira:project' }],
   ['https://acme.atlassian.net/plugins/servlet/streams?key=ABC', { key: 'jira:project' }],
@@ -404,10 +393,6 @@ describe('jira', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(jira.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jira])).toBeUndefined()
     })

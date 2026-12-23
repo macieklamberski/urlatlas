@@ -1,21 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
 import { redmine } from './redmine.js'
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://example.plan.io/issues.atom?key=0123abcd', 'https://example.plan.io/issues.atom'],
-  [
-    'https://example.plan.io/activity.atom?user_id=42&key=0123abcd',
-    'https://example.plan.io/activity.atom?user_id=42',
-  ],
-  [
-    'https://example.plan.io/issues.atom?set_filter=1&f%5B%5D=status_id&op%5Bstatus_id%5D=c&key=0123abcd&cf_12=x',
-    'https://example.plan.io/issues.atom?set_filter=1&f%5B%5D=status_id&op%5Bstatus_id%5D=c&cf_12=x',
-  ],
-]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.plan.io/news.atom', { key: 'redmine:news' }],
@@ -470,10 +458,6 @@ describe('redmine', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(redmine.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it('should keep an http feed on a site subdomain', () => {
       const value = 'http://example.plan.io/news.atom'
 

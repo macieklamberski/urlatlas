@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedMainUrlCase, PageCase } from './cases.js'
+import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { powerpress } from './powerpress.js'
 
@@ -9,25 +9,6 @@ const feedValues: Array<string> = [
   'https://example.com/feed/podcast/',
   'https://example.com/feed/podcast',
   'https://example.com/blog/feed/podcast/',
-]
-
-const privateKeyCases: Array<FeedMainUrlCase> = [
-  [
-    'https://example.com/feed/podcast/?wpmfeedkey=1;0123456789abcdef0123456789abcdef',
-    'https://example.com/feed/podcast/',
-  ],
-  [
-    'https://example.com/feed/podcast/?feedkey=0123456789abcdef',
-    'https://example.com/feed/podcast/',
-  ],
-  [
-    'https://example.com/feed/podcast/?%20feedkey=0123456789abcdef',
-    'https://example.com/feed/podcast/',
-  ],
-  [
-    'https://example.com/feed/podcast/?paged=2&wpmfeedkey=1;0123456789abcdef&key=B',
-    'https://example.com/feed/podcast/?paged=2&key=B',
-  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -125,10 +106,6 @@ describe('powerpress', () => {
       const value = 'http://example.com/feed/podcast/'
 
       expect(getMainFeedUrl(value, [powerpress])).toBeUndefined()
-    })
-
-    it.each(privateKeyCases)('should drop the private key of %s', (value, expected) => {
-      expect(powerpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
     })
   })
 

@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { podigee } from './podigee.js'
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://alice.podigee.io/feed/mp3?auth=abc123', 'https://alice.podigee.io/feed/mp3'],
-  [
-    'https://alice.podigee.io/feed/aac?token=abc123&page=2',
-    'https://alice.podigee.io/feed/aac?page=2',
-  ],
-]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
@@ -186,10 +178,6 @@ describe('podigee', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(podigee.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
       expectMainFeedUrl(podigee, [value, value], false)
     })

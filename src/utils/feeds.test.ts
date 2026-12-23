@@ -5,8 +5,6 @@ import type { FeedEntry, FeedHint, FeedSpellings, FeedUrlRow } from '../types.js
 import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
 import { definePlatform } from './platforms.js'
 
-const queryParamsRegex = /^(?:tag|page)(?:\[.*)?$/
-
 const feeds = defineFeedUrls(
   'example',
   [
@@ -706,95 +704,6 @@ describe('getMainFeedUrl', () => {
     const platform = definePlatform({ feeds: wwwPrefixFeeds, pages: defineTable([]) })
 
     expect(getMainFeedUrl(value, [platform])).toBe(expected)
-  })
-})
-
-describe('getMainFeedUrl with query parameters', () => {
-  const table = defineFeedUrls('example', [{ key: 'posts', main: 'https://example.com/feed' }], {
-    queryParams: queryParamsRegex,
-  })
-
-  it('should drop a parameter the table does not name', () => {
-    const value = 'https://example.com/feed?tag=news&token=abc123&page=2'
-    const expected = 'https://example.com/feed?tag=news&page=2'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should drop the question mark with the last parameter', () => {
-    const value = 'https://example.com/feed?token=abc123'
-    const expected = 'https://example.com/feed'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should keep the spelling of a URL with nothing to drop', () => {
-    const value = 'https://example.com/feed?tag=a+b%20c&tag=d&page=2'
-
-    expect(table.getMainFeedUrl(value)).toBe(value)
-  })
-
-  it('should keep every value of a repeated list', () => {
-    const value = 'https://example.com/feed?tag[]=a&tag%5B%5D=b&token=abc123'
-    const expected = 'https://example.com/feed?tag[]=a&tag%5B%5D=b'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should drop a parameter after a semicolon', () => {
-    const value = 'https://example.com/feed?tag=news;token=abc123'
-    const expected = 'https://example.com/feed?tag=news'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should keep a semicolon inside a value', () => {
-    const value = 'https://example.com/feed?tag=a;b&token=abc123'
-    const expected = 'https://example.com/feed?tag=a;b'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should drop a parameter after an escaped ampersand', () => {
-    const value = 'https://example.com/feed?tag=news%26token%3Dabc123'
-    const expected = 'https://example.com/feed?tag=news'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should drop a parameter after an ampersand entity', () => {
-    const value = 'https://example.com/feed?tag=news&amp;token=abc123'
-    const expected = 'https://example.com/feed?tag=news'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should drop a first parameter with the ampersand entity after it', () => {
-    const value = 'https://example.com/feed?token=abc123&amp;tag=news'
-    const expected = 'https://example.com/feed?tag=news'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should drop a parameter with an escaped name', () => {
-    const value = 'https://example.com/feed?tag=news&feed%5Ftoken=abc123'
-    const expected = 'https://example.com/feed?tag=news'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
-  })
-
-  it('should read a dropped parameter as before', () => {
-    const value = 'https://example.com/feed?token=abc123'
-    const expected: FeedHint = { key: 'example:posts' }
-
-    expect(table.getFeedHint(value)).toEqual(expected)
-  })
-
-  it('should keep a parameter after a long run of escaped ampersands', () => {
-    const value = `https://example.com/feed?token=${'%26'.repeat(200_000)};tag=news`
-    const expected = 'https://example.com/feed?tag=news'
-
-    expect(table.getMainFeedUrl(value)).toBe(expected)
   })
 })
 

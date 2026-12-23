@@ -5,17 +5,6 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { omnystudio } from './omnystudio.js'
 
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  [
-    'https://omny.fm/shows/example-show/playlists/podcast.rss?accessToken=example',
-    'https://omny.fm/shows/example-show/playlists/podcast.rss',
-  ],
-  [
-    'https://omny.fm/shows/example-show/playlists/podcast.rss?pagesize=50&page=2&accessToken=example',
-    'https://omny.fm/shows/example-show/playlists/podcast.rss?pagesize=50&page=2',
-  ],
-]
-
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   ['http://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
@@ -171,10 +160,6 @@ describe('omnystudio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(privateFeedCases)('should write %s without its private key', (value, expected) => {
-      expect(omnystudio.feeds.getMainFeedUrl(value)).toBe(expected)
-    })
-
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [omnystudio])).toBeUndefined()
     })

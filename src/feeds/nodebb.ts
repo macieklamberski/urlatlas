@@ -10,8 +10,4 @@ const feeds = feedRows([
   { key: 'popular', main: '{scheme}://{host}{/base*}/popular.rss' },
 ])
 
-// The categories and the tag that narrow the recent and popular feeds, each also a list, as
-// `cid[]=`. A member's link adds the `uid` and `token` that open the private categories.
-const queryParamsRegex = /^(?:cid|tag)(?:\[.*)?$/
-
-export const nodebb = defineFeedUrls('nodebb', feeds, { queryParams: queryParamsRegex })
+export const nodebb = defineFeedUrls('nodebb', feeds)

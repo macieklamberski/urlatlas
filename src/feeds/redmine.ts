@@ -31,13 +31,7 @@ const feeds = feedRows([
   { key: 'boards', main: '{scheme}://{host}{/base*}/projects/{project}/boards.atom' },
 ])
 
-// The filters of an issue list by name, the form that writes them as `f[]=` and `op[status_id]=`,
-// the layout and paging, the events of an activity list and a revision. A custom field is `cf_12`,
-// and one of a linked record `project.cf_3`. The reader's private `key` is left out.
-const queryParamsRegex =
-  /^(?:status_id|tracker_id|priority_id|author_id|author\.group|author\.role|assigned_to_id|assigned_to_role|member_of_group|fixed_version_id|fixed_version\.due_date|fixed_version\.status|category_id|subject|description|notes|created_on|updated_on|closed_on|start_date|due_date|estimated_hours|spent_time|done_ratio|is_private|attachment|attachment_description|watcher_id|updated_by|last_updated_by|project_id|project\.status|subproject_id|parent_id|child_id|issue_id|any_searchable|relates|duplicates|duplicated|blocks|blocked|precedes|follows|copied_to|copied_from|tags|(?:\w+\.)?cf_\d+(?:\.\w+)?|set_filter|query_id|f|op|v|fields|operators|values|query|c|t|sort|sort_key|sort_order|group_by|display_type|page|per_page|user_id|from|with_subprojects|show_\w+|rev|name|status|is_public|id)(?:\[.*)?$/
-
-const table = defineFeedUrls('redmine', feeds, { hosts, checks, queryParams: queryParamsRegex })
+const table = defineFeedUrls('redmine', feeds, { hosts, checks })
 
 // The issue list parameters that lay the list out or turn its filters on, so an issues feed with
 // only these holds the same issues. Any other one filters it, as `tracker_id` does in
