@@ -23,7 +23,7 @@ const feeds = feedRows([
   // A profile names its custom domain only in the page.
   { key: 'newsletter', main: '{scheme}://{customDomain}/feed', isBuildOnly: true },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
-  // no page URL gives. A private or Spotify feed adds a listener token.
+  // no page URL gives.
   {
     key: 'podcast',
     main: '{scheme}://api.substack.com/feed/podcast/{publication}.rss',
@@ -33,14 +33,6 @@ const feeds = feedRows([
     key: 'podcast-section',
     main: '{scheme}://api.substack.com/feed/podcast/{publication}/s/{section}.rss',
     aliases: ['{scheme}://{host}/feed/podcast/{publication}/s/{section}.rss'],
-  },
-  {
-    key: 'private-podcast',
-    main: '{scheme}://{host}/feed/podcast/{publication}/private/{token}.rss',
-  },
-  {
-    key: 'spotify-podcast',
-    main: '{scheme}://{host}/feed/podcast/spotify/{token}/{publication}.rss',
   },
 ])
 

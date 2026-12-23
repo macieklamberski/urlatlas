@@ -7,7 +7,6 @@ import { pinboard } from './pinboard.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
   ['http://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/', { key: 'pinboard:private-bookmarks' }],
   ['https://feeds.pinboard.in/rss/recent/', { key: 'pinboard:recent' }],
   ['https://feeds.pinboard.in/rss/popular/', { key: 'pinboard:popular' }],
   ['https://feeds.pinboard.in/rss/u:alice/from:twitter/', { key: 'pinboard:source' }],
@@ -23,31 +22,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://feeds.pinboard.in/rss/u:alice/t:via:shortcuts/', { key: 'pinboard:user-tag' }],
   ['https://feeds.pinboard.in/rss/u:alice/t:rust%252fasync/', { key: 'pinboard:user-tag' }],
-  [
-    'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming/t:rust/',
-    { key: 'pinboard:private-tag' },
-  ],
   ['https://feeds.pinboard.in/rss/t:programming/', { key: 'pinboard:tag' }],
   ['https://feeds.pinboard.in/rss/t:programming/t:rust/', { key: 'pinboard:tag' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network/', { key: 'pinboard:network' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred/', { key: 'pinboard:starred' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.pinboard.in/rss/u:alice', { key: 'pinboard:bookmarks' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice', { key: 'pinboard:private-bookmarks' }],
   ['https://feeds.pinboard.in/rss/popular', { key: 'pinboard:popular' }],
   ['https://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
   ['http://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
   ['https://feeds.pinboard.in/rss/u:alice/t:programming/from:twitter', { key: 'pinboard:source' }],
   ['https://feeds.pinboard.in/rss/u:alice/t:programming', { key: 'pinboard:user-tag' }],
   ['https://feeds.pinboard.in/rss/u:alice/t:programming?count=4', { key: 'pinboard:user-tag' }],
-  [
-    'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming',
-    { key: 'pinboard:private-tag' },
-  ],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network', { key: 'pinboard:network' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred', { key: 'pinboard:starred' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -121,8 +107,14 @@ describe('pinboard', () => {
       expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a private feed without a user', () => {
-      const value = 'https://feeds.pinboard.in/rss/secret:abc123/t:programming/'
+    it('should return undefined for the private bookmarks of a user', () => {
+      const value = 'https://feeds.pinboard.in/rss/secret:abc123/u:alice/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a private tag feed of a user', () => {
+      const value = 'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming/'
 
       expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
     })
