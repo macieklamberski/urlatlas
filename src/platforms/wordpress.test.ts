@@ -429,6 +429,39 @@ const pagedQueryCases: Array<FeedMainUrlCase> = [
   ['https://example.com/2024/06/feed/rss/?paged=2', 'https://example.com/2024/06/feed/?paged=2'],
 ]
 
+// A member's feed carries a key that opens it.
+const privateKeyCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.wordpress.com/feed/?wpmfeedkey=1;0123456789abcdef0123456789abcdef',
+    'https://example.wordpress.com/feed/',
+  ],
+  [
+    'https://example.wordpress.com/feed/?feedkey=0123456789abcdef',
+    'https://example.wordpress.com/feed/',
+  ],
+  [
+    'https://example.wordpress.com/feed/?WPMFEEDKEY=1;0123456789abcdef0123456789abcdef',
+    'https://example.wordpress.com/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=rss2&amp;wpmfeedkey=1;0123456789abcdef',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/feed/rss2/?paged=2&wpmfeedkey=1%3B0123456789abcdef&cat=3,-4&s=a+b',
+    'https://example.wordpress.com/feed/?paged=2&cat=3,-4&s=a+b',
+  ],
+]
+
+// The parameters that pick what a public feed lists.
+const publicQueryUrls: Array<string> = [
+  'https://example.wordpress.com/feed/?cat=3,-4&tag=a+b&s=caf%C3%A9&post_type[]=event',
+  'https://example.wordpress.com/feed/?author=2&withcomments=1&orderby=modified',
+  'https://example.wordpress.com/companies/feed/?key=B',
+  'https://example.wordpress.com/feed/?token=blue',
+  'https://example.wordpress.com/feed/?=x&cat=3',
+]
+
 // A path the paged rows refuse keeps the read of the rows behind them.
 const unpagedArchiveUrls: Array<string> = [
   'https://example.wordpress.com/category/page/2/feed/',
@@ -1566,6 +1599,21 @@ describe('wordpress', () => {
 
     it.each(pagedQueryCases)('should rewrite the paged feed %s to %s', (value, expected) => {
       expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(privateKeyCases)('should drop the private key of %s', (value, expected) => {
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should drop the private key of a feed on any host', () => {
+      const value = 'https://example.com/feed/?wpmfeedkey=1;0123456789abcdef0123456789abcdef'
+      const expected = 'https://example.com/feed/'
+
+      expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(publicQueryUrls)('should keep the parameters of %s', (value) => {
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBe(value)
     })
 
     it('should keep a page segment that is no number in the path of a query feed', () => {

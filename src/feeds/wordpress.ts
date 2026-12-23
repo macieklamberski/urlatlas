@@ -1,3 +1,4 @@
+import { filterQuery, getQueryPairs, isAnyOf, parseUrl } from 'trousse'
 import type { UrlHosts, UrlRowCheck } from 'urlmason'
 import {
   dateArchiveChecks,
@@ -219,15 +220,47 @@ const feeds = feedRows([
   },
 ])
 
+// The key that opens a member's feed: `wpmfeedkey` of the WishList Member plugin and `feedkey` of
+// Simple:Press. Other parameters stay, since a site can filter its feed by any name, as
+// `/companies/feed/?key=B` does by a first letter.
+const privateKeys = ['wpmfeedkey', 'feedkey']
+// A link of raw markup leaves `amp;` in front of a name.
+const ampersandEntityRegex = /^(?:amp;)+/i
+
+const isPrivateKey = (name: string): boolean => {
+  return isAnyOf(name.replace(ampersandEntityRegex, ''), privateKeys)
+}
+
+const dropPrivateKeys = (url: string): string => {
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl || !getQueryPairs(parsedUrl).some(([name]) => isPrivateKey(name))) {
+    return url
+  }
+
+  parsedUrl.search = filterQuery(parsedUrl, (name) => !isPrivateKey(name))
+
+  return parsedUrl.href
+}
+
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
-  return defineFeedUrls('wordpress', feeds, {
+  const table = defineFeedUrls('wordpress', feeds, {
     hosts: tenantHosts,
     checks: feedChecks,
     lenient: { textCase: true, trailingSlash: true },
     // A path the archive rows refuse can be a post's.
     isFallThrough: true,
   })
+
+  return {
+    ...table,
+    getMainFeedUrl: (url, mainOptions) => {
+      const mainUrl = table.getMainFeedUrl(url, mainOptions)
+
+      return mainUrl && dropPrivateKeys(mainUrl)
+    },
+  }
 }
 
 export const wordpress = defineWordpressFeeds(hosts)
