@@ -6,7 +6,11 @@ export const hosts = { tenant: ['ghost.io'] }
 // A private site serves its feed under a 30-character hex token in place of a collection name.
 const privateTokenRegex = /^[\da-f]{30}$/i
 
-export const checks = { token: privateTokenRegex }
+const isCollection = (value: string): boolean => {
+  return !privateTokenRegex.test(value)
+}
+
+export const checks = { collection: isCollection }
 
 // Every other page of a site, a post included, is a page of the blog.
 const pages = urlRows([
