@@ -291,6 +291,25 @@ describe('defineEmbedUrls', () => {
     })
   })
 
+  it('should read a page whose id is spelled as a route word of the player', () => {
+    const value = embedRows([
+      {
+        key: 'video',
+        main: 'https://example.com/embed/{id}',
+        aliases: ['https://example.com/v/{id}/{slug}'],
+        page: { main: 'https://example.com/v/{id}/{slug}' },
+      },
+    ])
+    const table = defineEmbedUrls(value)
+    const read = table.readPageUrl('https://example.com/v/embed/my-video')
+    const expected = {
+      id: 'embed',
+      slug: 'my-video',
+    }
+
+    expect(read?.values).toEqual(expected)
+  })
+
   it('should read no page for a table whose rows name none', () => {
     const value = embedRows([{ key: 'live', main: 'https://player.example.com/live/{channel}' }])
 
