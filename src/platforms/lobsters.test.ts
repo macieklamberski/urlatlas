@@ -134,6 +134,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://lobste.rs/top/1y.rss', 'https://lobste.rs/top/1y'],
   ['https://lobste.rs/top/1y/rss', 'https://lobste.rs/top/1y'],
   ['https://lobste.rs/top.rss', 'https://lobste.rs/top'],
+  ['https://lobste.rs/~alice/stories.rss', 'https://lobste.rs/~alice'],
   ['https://lobste.rs/top/rss', 'https://lobste.rs/top'],
   ['https://lobste.rs/comments.rss?token=abc123', 'https://lobste.rs/comments'],
   ['https://lobste.rs/t/web.rss?token=abc123', 'https://lobste.rs/t/web'],

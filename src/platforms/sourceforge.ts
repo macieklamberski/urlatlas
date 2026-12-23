@@ -6,4 +6,5 @@ export const sourceforge = definePlatform({
   hosts,
   feeds,
   pages,
+  placeholderSites: ['https://sourceforge.net/'],
 })

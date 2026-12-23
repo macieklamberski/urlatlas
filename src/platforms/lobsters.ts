@@ -6,4 +6,5 @@ export const lobsters = definePlatform({
   hosts,
   feeds,
   pages,
+  placeholderSites: ['https://lobste.rs/'],
 })

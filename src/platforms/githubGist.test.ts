@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { githubGist } from './githubGist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -15,10 +15,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gist.github.com/alice.atom', { key: 'github-gist:gists' }],
   ['http://gist.github.com/alice.atom', { key: 'github-gist:gists' }],
   ['https://gist.github.com/alice/forks.atom', { key: 'github-gist:gists' }],
+  ['https://gist.github.com/alice/public.atom', { key: 'github-gist:gists' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice.atom'],
+  ['https://gist.github.com/alice/public.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/alice.atom', 'http://gist.github.com/alice.atom'],
   ['http://gist.github.com/discover.atom', 'http://gist.github.com/discover.atom'],
 ]
@@ -101,6 +103,15 @@ const refusedPageValues: Array<string> = [
   'https://www.gist.github.com/octocat',
   'https://github.com/alice',
   'https://example.com/gist',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://gist.github.com/discover.atom', 'https://gist.github.com/discover'],
+  ['https://gist.github.com/alice.atom', 'https://gist.github.com/alice'],
+  ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice'],
+  ['https://gist.github.com/alice/public.atom', 'https://gist.github.com/alice'],
+  ['https://gist.github.com/alice/starred.atom', 'https://gist.github.com/alice/starred'],
+  ['https://gist.github.com/alice/forked.atom', 'https://gist.github.com/alice/forks'],
 ]
 
 describe('githubGist', () => {
@@ -213,10 +224,14 @@ describe('githubGist', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the gists feed at /{username}.atom and at /forks.atom', () => {
+    it('should return the gists feed at /{username}.atom, /forks.atom and /public.atom', () => {
       const value = { username: 'alice' }
       const expected: FeedSpellings = {
-        uri: ['https://gist.github.com/alice.atom', 'https://gist.github.com/alice/forks.atom'],
+        uri: [
+          'https://gist.github.com/alice.atom',
+          'https://gist.github.com/alice/forks.atom',
+          'https://gist.github.com/alice/public.atom',
+        ],
         hint: { key: 'github-gist:gists' },
       }
 
@@ -263,6 +278,13 @@ describe('githubGist', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)(
+      'should write the feed %s as the page it follows, %s',
+      (value, expected) => {
+        expectMainUrl(githubGist.pages, [value, expected], false)
+      },
+    )
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(githubGist.pages, [value, key, params], false)
     })

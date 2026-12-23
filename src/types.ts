@@ -202,6 +202,10 @@ export type PlatformBase = {
   // The closed sets of values the platform publishes, by placeholder name, as Lemmy's sorts. A
   // check still reads any value of the right shape, so a value the platform adds later reads too.
   values?: Record<string, ReadonlyArray<string>>
+  // The pages a feed of one user or project names as its site in place of the page it follows, as
+  // the platform's front page or its company's blog. Each is listed once, so compare them without
+  // the scheme and `www`.
+  placeholderSites?: ReadonlyArray<string>
 }
 
 // Any favicon table. A table takes only its own keys, so only a table of no keys stands for every

@@ -26,6 +26,7 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://{host}/~{username}{/tail*}',
+    aliases: ['{scheme}://{host}/~{username}/stories.rss'],
     checks: { username: wordOrHyphenRegex },
   },
   {
