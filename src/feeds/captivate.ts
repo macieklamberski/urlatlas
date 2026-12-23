@@ -18,8 +18,6 @@ const feeds = feedRows([
   { key: 'latest', main: '{scheme}://feeds.captivate.fm/{slug}/latest/' },
   { key: 'network', main: '{scheme}://feeds.captivate.fm/n/{network}/' },
   { key: 'collection', main: '{scheme}://feeds.captivate.fm/{slug}/{collection}/' },
-  // A private feed for one listener, under tokens no page gives, is claimed and never built.
-  { key: 'private', main: '{scheme}://private.captivate.fm/{show}/{listener}' },
 ])
 
 export const captivate = defineFeedUrls('captivate', feeds, {
