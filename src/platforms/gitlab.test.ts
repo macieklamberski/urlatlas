@@ -22,6 +22,10 @@ const privateFeedCases: Array<FeedMainUrlCase> = [
     'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob&feed_token=glft-12345',
     'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob',
   ],
+  [
+    'https://gitlab.com/alicegroup.atom?topic=ruby&archived=only&feed_token=glft-12345',
+    'https://gitlab.com/alicegroup.atom?topic=ruby&archived=only',
+  ],
 ]
 
 const feedClaimCases: Array<FeedClaimCase> = [
