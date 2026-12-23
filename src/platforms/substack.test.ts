@@ -160,6 +160,10 @@ const privateFeedCases: Array<FeedMainUrlCase> = [
     'https://alice.substack.com/feed?section=essays&token=abc-123&tag=science',
     'https://alice.substack.com/feed?section=essays&tag=science',
   ],
+  [
+    'https://alice.substack.com/feed?audience=only_paid&token=abc-123',
+    'https://alice.substack.com/feed?audience=only_paid',
+  ],
   ['https://alice.substack.com/feed.xml?token=abc-123', 'https://alice.substack.com/feed'],
 ]
 

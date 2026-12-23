@@ -62,8 +62,9 @@ const feeds = feedRows([
   },
 ])
 
-// The parameters that narrow a newsletter's feed: a section by its id or its slug, and a tag.
-const queryParams = ['sectionId', 'section', 'tag']
+// The parameters that narrow a newsletter's feed: a section by its id or its slug, a tag, and
+// the posts of one audience.
+const queryParams = ['sectionId', 'section', 'tag', 'audience']
 
 // A subscriber's link adds a private `token`, which a main URL leaves out.
 const dropPrivateParams = (url: string): string => {
