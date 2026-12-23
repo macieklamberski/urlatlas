@@ -44,8 +44,8 @@ const icons = iconRows([
       '{scheme}://{host}/{server}/buddyicons/{nsid}.jpg',
     ],
   },
-  // A page names a member or a group by its NSID, and www.flickr.com redirects its buddyicon to
-  // the image. A path alias in place of the NSID answers 404.
+  // www.flickr.com redirects the buddyicon of an NSID to the image. A member page may name a path
+  // alias in place of the NSID, which answers 404 here.
   { key: 'profile', main: '{scheme}://www.flickr.com/buddyicons/{userId}.jpg', isBuildOnly: true },
   {
     key: 'photostream',

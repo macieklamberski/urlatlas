@@ -37,4 +37,20 @@ describe('habr', () => {
 
     expect(habr.buildUrl('hub', value)).toBe(expected)
   })
+
+  it('should point at the image of a company', () => {
+    const value = { company: 'yandex' }
+    const expected = ['/imageUrl']
+    const entry = habr.getIconEntry('company', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
+
+  it('should point at the image of a hub', () => {
+    const value = { hub: 'python' }
+    const expected = ['/imageUrl']
+    const entry = habr.getIconEntry('hub', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
 })
