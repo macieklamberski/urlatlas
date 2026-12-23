@@ -79,11 +79,11 @@
     "build": "tsdown --entry.index src/exports/index.ts --entry.audios src/exports/audios.ts --entry.embeds src/exports/embeds.ts --entry.favicons src/exports/favicons.ts --entry.feeds src/exports/feeds.ts --entry.files src/exports/files.ts --entry.icons src/exports/icons.ts --entry.images src/exports/images.ts --entry.pages src/exports/pages.ts --entry.thumbnails src/exports/thumbnails.ts --entry.videos src/exports/videos.ts --format esm --dts --clean --unbundle --root src"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "feedsmith": "^3.0.1",
+    "@types/bun": "^1.5.0",
+    "feedsmith": "^3.1.0",
     "kvalita": "^1.54.1",
-    "trousse": "4.6.0",
-    "tsdown": "0.23.8"
+    "trousse": "5.2.1",
+    "tsdown": "0.23.11"
   },
   "workspaces": [
     "check"
