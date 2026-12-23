@@ -73,6 +73,14 @@ const refusedPageValues: Array<string> = [
 ]
 
 describe('sourcehut', () => {
+  describe('hosts', () => {
+    it('should list the git, main and tracker hosts', () => {
+      const expected = { exact: ['git.sr.ht', 'sr.ht', 'todo.sr.ht'] }
+
+      expect(sourcehut.hosts).toEqual(expected)
+    })
+  })
+
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expectFeedHint(sourcehut, [value, expected], false)
