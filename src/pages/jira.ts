@@ -8,10 +8,9 @@ export const hosts = { tenant: ['atlassian.net'] }
 export const projectKeyRegex = /^[a-z][a-z0-9_]*$/i
 
 // A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its top. Its pages
-// that name no issue, project or app read as `cloud`. A Data Center install sits under a context
-// path, so its pages are read in any folder. An issue or a project sits up to three segments
-// behind the folder, as `/jira/software/c/projects/{key}`, and a Bitbucket project's `/repos` is
-// no Jira page.
+// that fit no other row read as `cloud`. A Data Center install sits under a context path, so its
+// pages are read in any folder. An issue or a project sits up to three segments behind the folder,
+// as `/jira/software/c/projects/{key}`, and a Bitbucket project's `/repos` is no Jira page.
 const pages = urlRows([
   { key: 'confluence', main: '{scheme}://{host}{/base*}/wiki{/tail*}' },
   {

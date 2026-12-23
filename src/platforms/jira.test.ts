@@ -56,6 +56,11 @@ const pageCases: Array<PageCase> = [
     { a: 'jira', b: 'software', key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
+    'https://example.atlassian.net/projects/ABC/repos',
+    'repos',
+    { key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
+  ],
+  [
     'https://example.atlassian.net/wiki/spaces/DOCS',
     'confluence',
     { scheme: 'https', host: 'example.atlassian.net' },
