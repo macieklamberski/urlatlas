@@ -95,6 +95,10 @@ const thumbnailCases: Array<ThumbnailCase> = [
 ]
 
 const refusedThumbnailValues: Array<string> = [
+  'https://live.staticflickr.com/65535/54518210014_0483ce805f_z_d.jpg',
+  'https://live.staticflickr.com/65535/54518210014_0483ce805f_d.jpg',
+  'https://c2.staticflickr.com/4/3923/14153320789_7d2aba6cdb_z_d.jpg',
+  'http://farm1.static.flickr.com/128/369567678_83a23981ba_d.jpg',
   'https://live.staticflickr.com/65535/54518210014_0483ce805f_h.jpg',
   'https://live.staticflickr.com/65535/54518210014_0483ce805f_o.jpg',
   'https://live.staticflickr.com/photos/54518210014_0483ce805f_b.jpg', // Constructed.

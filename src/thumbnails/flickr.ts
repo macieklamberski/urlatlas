@@ -23,6 +23,7 @@ const thumbnails = urlRows([
     checks: {
       farm: digitsRegex,
       server: digitsRegex,
+      photoId: digitsRegex,
       secret: hexRegex,
       size: sharedSecretSizeRegex,
     },
