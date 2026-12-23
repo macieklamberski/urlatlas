@@ -23,7 +23,7 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://github.com/{owner}',
-    aliases: ['{scheme}://github.com/{owner}.atom', '{scheme}://github.com/{owner}.private.atom'],
+    aliases: ['{scheme}://github.com/{owner}.atom'],
   },
   { key: 'user', main: '{scheme}://github.com/orgs/{owner}{/tail*}' },
   { key: 'user', main: '{scheme}://github.com/{owner}.gpg' },

@@ -134,15 +134,6 @@ const refusedPageValues: Array<string> = [
 
 const feedPageCases: Array<PageCase> = [
   ['https://github.com/alice.atom', 'user', { owner: 'alice', scheme: 'https' }],
-  ['https://github.com/alice.private.atom', 'user', { owner: 'alice', scheme: 'https' }],
-  [
-    'https://github.com/alice.private.atom?token=ABC12345',
-    'user',
-    {
-      owner: 'alice',
-      scheme: 'https',
-    },
-  ],
   [
     'https://github.com/orgs/example/discussions/categories/help.atom',
     'discussions',
@@ -210,8 +201,6 @@ const feedPageCases: Array<PageCase> = [
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://github.com/alice.atom', 'https://github.com/alice'],
-  ['https://github.com/alice.private.atom', 'https://github.com/alice'],
-  ['https://github.com/alice.private.atom?token=ABC12345', 'https://github.com/alice'],
   [
     'https://github.com/orgs/example/discussions/categories/help.atom',
     'https://github.com/orgs/example/discussions/categories/help',
