@@ -32,12 +32,36 @@ export const checks = { category: wordRegex, username: usernameRegex }
 // text or a title search, and its `q` is the search's query. Any other first segment is a user,
 // and a page no row reads is the home page.
 const pages = urlRows([
-  { key: 'hotentry', main: '{scheme}://{host}/hotentry/all' },
-  { key: 'hotentry', main: '{scheme}://{host}/hotentry/{category}' },
-  { key: 'hotentry', main: '{scheme}://{host}/hotentry' },
-  { key: 'entrylist', main: '{scheme}://{host}/entrylist/all' },
-  { key: 'entrylist', main: '{scheme}://{host}/entrylist/{category}' },
-  { key: 'entrylist', main: '{scheme}://{host}/entrylist' },
+  {
+    key: 'hotentry',
+    main: '{scheme}://{host}/hotentry/all',
+    aliases: ['{scheme}://{host}/hotentry/all.rss'],
+  },
+  {
+    key: 'hotentry',
+    main: '{scheme}://{host}/hotentry/{category}',
+    aliases: ['{scheme}://{host}/hotentry/{category}.rss'],
+  },
+  {
+    key: 'hotentry',
+    main: '{scheme}://{host}/hotentry',
+    aliases: ['{scheme}://{host}/hotentry.rss'],
+  },
+  {
+    key: 'entrylist',
+    main: '{scheme}://{host}/entrylist/all',
+    aliases: ['{scheme}://{host}/entrylist/all.rss'],
+  },
+  {
+    key: 'entrylist',
+    main: '{scheme}://{host}/entrylist/{category}',
+    aliases: ['{scheme}://{host}/entrylist/{category}.rss'],
+  },
+  {
+    key: 'entrylist',
+    main: '{scheme}://{host}/entrylist',
+    aliases: ['{scheme}://{host}/entrylist.rss'],
+  },
   // A query can hold a slash, as `/q/rss/atom`, which searches `rss/atom`, so it is read as the
   // list of its segments.
   { key: 'search', main: '{scheme}://{host}/q{/query*}{?target,sort,users,date_range,safe}' },
@@ -49,8 +73,11 @@ const pages = urlRows([
     checks: { target: searchTargetRegex },
   },
   { key: 'site', main: '{scheme}://{host}/site{/site*}{?sort}' },
-  { key: 'user', main: '{scheme}://{host}/{username}.rss{?tag}' },
-  { key: 'user', main: '{scheme}://{host}/{username}{/tail*}{?tag}' },
+  {
+    key: 'user',
+    main: '{scheme}://{host}/{username}{/tail*}{?tag}',
+    aliases: ['{scheme}://{host}/{username}.rss{?tag}'],
+  },
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 

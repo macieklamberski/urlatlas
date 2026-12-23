@@ -16,8 +16,8 @@ const isFolder = (value: string): boolean => {
 
 export const checks = { username: usernameRegex, folder: isFolder }
 
-// A folder page ends in a slash, and `/{username}/{folder}` without it answers 404. A bare `/t`
-// and `/rss` are the user's.
+// A user or a folder page ends in a slash. Without it a folder answers 404, and a user redirects
+// and loses the `model`. A bare `/t` and `/rss` are the user's.
 const pages = urlRows([
   { key: 'userlist', main: '{scheme}://f.hatena.ne.jp/userlist{/tail*}' },
   { key: 'site-model', main: '{scheme}://f.hatena.ne.jp/model/{model}{/tail*}' },
@@ -27,15 +27,33 @@ const pages = urlRows([
   { key: 'user', main: '{scheme}://f.hatena.ne.jp/{username}/t{/tail*}' },
   { key: 'favorite', main: '{scheme}://f.hatena.ne.jp/{username}/favorite{/tail*}' },
   { key: 'star-friends', main: '{scheme}://f.hatena.ne.jp/{username}/starfriends{/tail*}' },
-  { key: 'model', main: '{scheme}://f.hatena.ne.jp/{username}/rss?model={model}' },
-  { key: 'user', main: '{scheme}://f.hatena.ne.jp/{username}/rss{/tail*}' },
-  // A folder page ends in a slash, and `/{username}/{folder}` without it answers 404.
+  {
+    key: 'model',
+    main: '{scheme}://f.hatena.ne.jp/{username}/?model={model}',
+    aliases: [
+      '{scheme}://f.hatena.ne.jp/{username}/rss?model={model}',
+      '{scheme}://f.hatena.ne.jp/{username}/rss/?model={model}',
+    ],
+    lenient: { trailingSlash: false },
+  },
+  {
+    key: 'user',
+    main: '{scheme}://f.hatena.ne.jp/{username}/',
+    aliases: [
+      '{scheme}://f.hatena.ne.jp/{username}/rss{/tail*}',
+      '{scheme}://f.hatena.ne.jp/{username}/rss/',
+    ],
+    lenient: { trailingSlash: false },
+  },
   {
     key: 'folder',
     main: '{scheme}://f.hatena.ne.jp/{username}/{folder}/',
+    aliases: [
+      '{scheme}://f.hatena.ne.jp/{username}/{folder}/rss',
+      '{scheme}://f.hatena.ne.jp/{username}/{folder}/rss/',
+    ],
     lenient: { trailingSlash: false },
   },
-  { key: 'folder', main: '{scheme}://f.hatena.ne.jp/{username}/{folder}/rss' },
   { key: 'model', main: '{scheme}://f.hatena.ne.jp/{username}{/tail*}?model={model}' },
   { key: 'user', main: '{scheme}://f.hatena.ne.jp/{username}{/tail*}' },
 ])

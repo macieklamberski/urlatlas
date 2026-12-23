@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectSchemeRead } from './cases.js'
 import { itchio } from './itchio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -179,6 +179,24 @@ const refusedPageValues: Array<string> = [
   'https://a.b.itch.io/',
   'https://example.com/',
   'https://example.com',
+]
+
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://itch.io/games.xml', 'https://itch.io/games'],
+  ['https://itch.io/devlogs.xml', 'https://itch.io/devlogs'],
+  ['https://itch.io/tools.xml', 'https://itch.io/tools'],
+  ['https://itch.io/games/newest.xml', 'https://itch.io/games/newest'],
+  ['https://itch.io/games/newest/tag-horror.xml', 'https://itch.io/games/newest/tag-horror'],
+  ['https://itch.io/games/newest/by-alice.xml', 'https://itch.io/games/newest/by-alice'],
+  [
+    'https://itch.io/games/tag-horror/tag-pixel-art.xml',
+    'https://itch.io/games/tag-horror/tag-pixel-art',
+  ],
+  ['https://itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice'],
+  ['https://itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror'],
+  ['https://itch.io/games/platform-web.xml', 'https://itch.io/games/platform-web'],
+  ['https://itch.io/games/genre-puzzle.xml', 'https://itch.io/games/genre-puzzle'],
+  ['https://itch.io/games/made-with-unity.xml', 'https://itch.io/games/made-with-unity'],
 ]
 
 describe('itchio', () => {
@@ -533,6 +551,10 @@ describe('itchio', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(itchio.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(itchio.pages, [value, key, params], false)
     })

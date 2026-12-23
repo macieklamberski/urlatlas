@@ -10,28 +10,28 @@ export const checks = { locale: isLocale }
 // A store on its own domain is read under its origin. A market serves its pages under a locale
 // folder, as `/en-us/blogs/news`. A handle or a tag holds no dot, so `.atom` is the feed's format.
 const pages = urlRows([
-  { key: 'blog-tag', main: '{scheme}://{host}/{locale}/blogs/{handle}/tagged/{tag}.atom' },
   {
     key: 'blog-tag',
     main: '{scheme}://{host}/{locale}/blogs/{handle}/tagged/{tag}{/tail*}',
+    aliases: ['{scheme}://{host}/{locale}/blogs/{handle}/tagged/{tag}.atom'],
     checks: { tag: dotlessRegex },
   },
-  { key: 'blog', main: '{scheme}://{host}/{locale}/blogs/{handle}.atom' },
   {
     key: 'blog',
     main: '{scheme}://{host}/{locale}/blogs/{handle}{/tail*}',
+    aliases: ['{scheme}://{host}/{locale}/blogs/{handle}.atom'],
     checks: { handle: dotlessRegex },
   },
-  { key: 'blog-tag', main: '{scheme}://{host}/blogs/{handle}/tagged/{tag}.atom' },
   {
     key: 'blog-tag',
     main: '{scheme}://{host}/blogs/{handle}/tagged/{tag}{/tail*}',
+    aliases: ['{scheme}://{host}/blogs/{handle}/tagged/{tag}.atom'],
     checks: { tag: dotlessRegex },
   },
-  { key: 'blog', main: '{scheme}://{host}/blogs/{handle}.atom' },
   {
     key: 'blog',
     main: '{scheme}://{host}/blogs/{handle}{/tail*}',
+    aliases: ['{scheme}://{host}/blogs/{handle}.atom'],
     checks: { handle: dotlessRegex },
   },
 ])

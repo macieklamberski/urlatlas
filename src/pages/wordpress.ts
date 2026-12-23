@@ -32,7 +32,7 @@ const monthRegex = /^\d{4}(?:\d{2}){0,2}$/
 
 // The rewrite endpoints a nested category path ends at. `amp` is the AMP view of the category,
 // which redirects to the category itself.
-const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page', 'amp']
+const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page', 'amp'] as const
 
 // The query of a page without pretty permalinks, on the site or on the folder it sits in, which
 // reads as a post. A type limits an archive or a search to it.
@@ -92,11 +92,14 @@ export const wordpressSitePages = urlRows([
   { key: 'site', main: `${tenant}/wp-content{/tail*}` },
   { key: 'site', main: `${tenant}/wp-includes{/tail*}` },
   { key: 'site', main: `${tenant}/wp-json{/tail*}` },
-  ...categoryEndpoints.flatMap((endpoint) => [
-    { key: 'category', main: `${tenant}/category{/category*}/${endpoint}{/rest*}` },
-    { key: 'category', main: `${tenant}/category{/category*}/${endpoint}` },
-  ]),
-  { key: 'category', main: `${tenant}/category{/category*}` },
+  {
+    key: 'category',
+    main: `${tenant}/category{/category*}`,
+    aliases: categoryEndpoints.flatMap((endpoint) => [
+      `${tenant}/category{/category*}/${endpoint}{/rest*}` as const,
+      `${tenant}/category{/category*}/${endpoint}` as const,
+    ]),
+  },
   { key: 'tag', main: `${tenant}/tag/{tag}{/tail*}` },
   { key: 'author', main: `${tenant}/author/{author}{/tail*}` },
   { key: 'date-archive', main: `${tenant}{/date*}/page/{page}`, checks: dateArchiveChecks },

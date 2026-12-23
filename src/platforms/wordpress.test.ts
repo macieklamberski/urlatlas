@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedFormat, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead, expectSchemeRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import {
+  expectFeedHint,
+  expectMainFeedUrl,
+  expectMainUrl,
+  expectRead,
+  expectSchemeRead,
+} from './cases.js'
 import { wordpress } from './wordpress.js'
 
 const feedSiteValues: Array<string> = [
@@ -887,6 +893,21 @@ const refusedPageValues: Array<string> = [
   'example://example.wordpress.com/',
 ]
 
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://example.wordpress.com/category/news/feed',
+    'https://example.wordpress.com/category/news',
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/feed/atom',
+    'https://example.wordpress.com/category/news/local',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2',
+    'https://example.wordpress.com/category/news',
+  ],
+]
+
 describe('wordpress', () => {
   describe('getFeedHint', () => {
     it.each(feedSiteValues)('should return undefined for %s, which names no platform', (value) => {
@@ -1673,6 +1694,10 @@ describe('wordpress', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(wordpress.pages, [value, expected], false)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(wordpress.pages, [value, key, params], false)
     })
