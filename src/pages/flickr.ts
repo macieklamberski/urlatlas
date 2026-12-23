@@ -39,7 +39,7 @@ const isRssFormat = (value: string): boolean => {
 export const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: isFlickrNsid }
 
 // A member page names the member by NSID or by the path alias the account picked, which the feeds
-// do not take, so `userId` is unchecked. A group page names the group by NSID alone.
+// do not take, so `userId` is unchecked. A group page names the group the same two ways in `id`.
 const pages = urlRows([
   { key: 'forum', main: '{scheme}://flickr.com/help/forum{/tail*}' },
   { key: 'tag', main: '{scheme}://flickr.com/photos/tags/{tags}{/tail*}' },
@@ -65,6 +65,5 @@ const pages = urlRows([
 
 export const flickr = definePageUrls(pages, {
   hosts: { exact: feedHosts },
-  checks,
   lenient: { trailingSlash: true, textCase: true },
 })

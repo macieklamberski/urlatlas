@@ -99,7 +99,8 @@
     ],
     "b2evolution:post-comments": [
       "https://www.foolforfood.de/index.php?tempskin=_rss2&disp=comments&p=914",
-      "https://loobynet.co.uk/?tempskin=_rss2&disp=comments&p=44"
+      "https://loobynet.co.uk/?tempskin=_rss2&disp=comments&p=44",
+      "https://www.foolforfood.de/index.php?tempskin=_atom&disp=comments&p=914"
     ],
     "b2evolution:posts": [
       "https://gold.kowsarblog.ir/?tempskin=_rss2",
