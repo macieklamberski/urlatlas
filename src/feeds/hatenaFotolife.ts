@@ -1,4 +1,4 @@
-import { decodeSegment, parseUrl } from 'trousse'
+import { decodeSegment, parseUrl, toPercentEscape } from 'trousse'
 import { checks, hosts } from '../pages/hatenaFotolife.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
@@ -37,9 +37,7 @@ const unreservedMarkRegex = /[-.!~*'()]/g
 const escapedKeys = ['photos', 'model', 'folder', 'tag']
 
 const escapeSegment = (value: string): string => {
-  return encodeURIComponent(value).replace(unreservedMarkRegex, (mark) => {
-    return `%${mark.charCodeAt(0).toString(16).toUpperCase()}`
-  })
+  return encodeURIComponent(value).replace(unreservedMarkRegex, toPercentEscape)
 }
 
 const escapeFeedUrl = (url: string, key: string): string => {
