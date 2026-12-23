@@ -182,6 +182,42 @@ describe('komoot', () => {
     expect(komoot.buildUrl('collection', values)).toBe(expected)
   })
 
+  it('should build the localized collection player with its slug', () => {
+    const values = {
+      locale: 'de-de',
+      collectionId: '3965053',
+      slug: 'best-of-national-cycling-routes-of-estonian-islands',
+    }
+    const expected =
+      'https://www.komoot.com/de-de/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed'
+
+    expect(komoot.buildUrl('collection', values)).toBe(expected)
+  })
+
+  it('should build the page of a collection beside its player', () => {
+    const value =
+      'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands'
+    const values = komoot.readUrl(value)?.values
+    const expected = [
+      'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed',
+      'https://www.komoot.com/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',
+    ]
+
+    expect(komoot.buildUrls('collection', values)).toEqual(expected)
+  })
+
+  it('should build the localized page of a collection beside its player', () => {
+    const value =
+      'https://www.komoot.com/de-de/collection/3965053/best-of-national-cycling-routes-of-estonian-islands'
+    const values = komoot.readUrl(value)?.values
+    const expected = [
+      'https://www.komoot.com/de-de/collection/3965053/best-of-national-cycling-routes-of-estonian-islands/embed',
+      'https://www.komoot.com/de-de/collection/3965053/best-of-national-cycling-routes-of-estonian-islands',
+    ]
+
+    expect(komoot.buildUrls('collection', values)).toEqual(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(komoot, [value, key, params], true)
