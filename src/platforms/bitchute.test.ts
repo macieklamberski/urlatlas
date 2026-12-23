@@ -13,7 +13,12 @@ const feedClaimUrls = [
   'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
 ]
 
-const edgeFeedClaimUrls = ['https://bitchute.com/feeds/rss/channel/alicechannel/']
+const edgeFeedClaimUrls = [
+  'https://bitchute.com/feeds/rss/channel/alicechannel/',
+  'https://api.bitchute.com/feeds/rss/channel/alicechannel',
+  'https://www.bitchute.com/feeds/rss/channel/alicechannel',
+  'https://old.bitchute.com/feeds/rss/channel/alicechannel',
+]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
@@ -38,6 +43,18 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://bitchute.com/feeds/rss/channel/alicechannel/',
     'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'https://www.bitchute.com/feeds/rss/channel/alicechannel',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'https://old.bitchute.com/feeds/rss/channel/alicechannel',
+    'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
 ]
 

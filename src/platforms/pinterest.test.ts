@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -28,6 +29,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://uk.pinterest.com/alice/garden-ideas.rss',
     'http://www.pinterest.com/alice/garden-ideas.rss',
+  ],
+  ['https://www.pinterest.co.uk/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
+  [
+    'https://pinterest.de/alice/garden-ideas.rss',
+    'https://www.pinterest.com/alice/garden-ideas.rss',
   ],
 ]
 
@@ -126,14 +132,63 @@ const edgePageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.pinterest.co.uk/nasa/',
-  'https://pinterest.de/nasa/',
   'https://pinterest.ai/nasa',
   'https://help.pinterest.com/nasa/',
   'https://www.pinterest.com/',
   'https://pin.it/abc123',
   'https://www.pinterest.com/robots.txt',
   'https://example.com/pinterest',
+  'https://uk.pinterest.de/nasa/',
+  'https://pinterest.co.uk.example.com/nasa/',
+]
+
+const countryHosts: Array<string> = [
+  'www.pinterest.at',
+  'www.pinterest.be',
+  'www.pinterest.ca',
+  'www.pinterest.ch',
+  'www.pinterest.cl',
+  'www.pinterest.co',
+  'www.pinterest.co.at',
+  'www.pinterest.co.in',
+  'www.pinterest.co.kr',
+  'www.pinterest.co.nz',
+  'www.pinterest.co.uk',
+  'www.pinterest.com.au',
+  'www.pinterest.com.bo',
+  'www.pinterest.com.ec',
+  'www.pinterest.com.mx',
+  'www.pinterest.com.pe',
+  'www.pinterest.com.py',
+  'www.pinterest.com.uy',
+  'www.pinterest.com.vn',
+  'www.pinterest.de',
+  'www.pinterest.dk',
+  'www.pinterest.ec',
+  'www.pinterest.es',
+  'www.pinterest.fr',
+  'www.pinterest.hu',
+  'www.pinterest.id',
+  'www.pinterest.ie',
+  'www.pinterest.in',
+  'www.pinterest.info',
+  'www.pinterest.it',
+  'www.pinterest.jp',
+  'www.pinterest.kr',
+  'www.pinterest.mx',
+  'www.pinterest.nl',
+  'www.pinterest.nz',
+  'www.pinterest.pe',
+  'www.pinterest.ph',
+  'www.pinterest.pt',
+  'www.pinterest.ru',
+  'www.pinterest.se',
+  'www.pinterest.th',
+  'www.pinterest.tw',
+  'www.pinterest.uk',
+  'www.pinterest.vn',
+  'pinterest.de',
+  'pinterest.co.uk',
 ]
 
 describe('pinterest', () => {
@@ -148,10 +203,18 @@ describe('pinterest', () => {
       expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed on a country domain', () => {
+    it('should return the pins hint of a feed on a country domain', () => {
       const value = 'https://www.pinterest.co.uk/alice/feed.rss'
+      const expected: FeedHint = { key: 'pinterest:pins' }
 
-      expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
+      expect(pinterest.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the board hint of a feed on a country domain', () => {
+      const value = 'https://pinterest.de/alice/garden-ideas.rss'
+      const expected: FeedHint = { key: 'pinterest:board' }
+
+      expect(pinterest.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a board page', () => {
@@ -241,6 +304,16 @@ describe('pinterest', () => {
   })
 
   describe('pages', () => {
+    it.each(countryHosts)('should read a profile on %s', (host) => {
+      const value = `https://${host}/nasa`
+
+      expectRead(
+        pinterest.pages,
+        [value, 'user', { host, username: 'nasa', scheme: 'https' }],
+        false,
+      )
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(pinterest.pages, [value, key, params], false)
     })

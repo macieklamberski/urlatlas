@@ -13,4 +13,4 @@ const feeds = feedRows([
   { key: 'channel', main: '{scheme}://old.bitchute.com/feeds/rss/channel/{channel}/' },
 ])
 
-export const bitchute = defineFeedUrls('bitchute', feeds)
+export const bitchute = defineFeedUrls('bitchute', feeds, { lenient: { trailingSlash: true } })

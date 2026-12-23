@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -87,10 +87,101 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
+// A feed URL read on any host, its hint and its main URL.
+const anyHostFeedCases: Array<[url: string, hint: FeedHint, mainUrl: string]> = [
+  [
+    'https://example.com/forum/feed.php?t=42',
+    { key: 'phpbb:topic' },
+    'https://example.com/forum/feed.php?t=42',
+  ],
+  [
+    'https://example.com/forum/app.php/feed/topic/42',
+    { key: 'phpbb:topic' },
+    'https://example.com/forum/feed.php?t=42',
+  ],
+  [
+    'https://example.com/forum/feed.php?f=7',
+    { key: 'phpbb:forum' },
+    'https://example.com/forum/feed.php?f=7',
+  ],
+  [
+    'https://example.com/forum/app.php/feed/forum/7',
+    { key: 'phpbb:forum' },
+    'https://example.com/forum/feed.php?f=7',
+  ],
+  [
+    'https://example.com/forum/feed.php',
+    { key: 'phpbb:site' },
+    'https://example.com/forum/feed.php',
+  ],
+  [
+    'https://example.com/forum/app.php/feed',
+    { key: 'phpbb:site' },
+    'https://example.com/forum/feed.php',
+  ],
+  [
+    'https://example.com/forum/feed.php?mode=news',
+    { key: 'phpbb:news' },
+    'https://example.com/forum/feed.php?mode=news',
+  ],
+  [
+    'https://example.com/forum/app.php/feed/news',
+    { key: 'phpbb:news' },
+    'https://example.com/forum/feed.php?mode=news',
+  ],
+  [
+    'https://example.com/forum/feed.php?mode=topics',
+    { key: 'phpbb:new-topics' },
+    'https://example.com/forum/feed.php?mode=topics',
+  ],
+  [
+    'https://example.com/forum/app.php/feed/topics',
+    { key: 'phpbb:new-topics' },
+    'https://example.com/forum/feed.php?mode=topics',
+  ],
+  [
+    'https://example.com/forum/feed.php?mode=topics_active',
+    { key: 'phpbb:active-topics' },
+    'https://example.com/forum/feed.php?mode=topics_active',
+  ],
+  [
+    'https://example.com/forum/app.php/feed/topics_active',
+    { key: 'phpbb:active-topics' },
+    'https://example.com/forum/feed.php?mode=topics_active',
+  ],
+  [
+    'https://example.com/forum/feed.php?mode=forums',
+    { key: 'phpbb:forums' },
+    'https://example.com/forum/feed.php?mode=forums',
+  ],
+  [
+    'https://example.com/forum/app.php/feed/forums',
+    { key: 'phpbb:forums' },
+    'https://example.com/forum/feed.php?mode=forums',
+  ],
+  [
+    'https://example.com/app.php/feed/topic/42',
+    { key: 'phpbb:topic' },
+    'https://example.com/feed.php?t=42',
+  ],
+]
+
 describe('phpbb', () => {
   describe('getFeedHint', () => {
+    it.each(anyHostFeedCases)('should return the hint of %s on any host', (value, expected) => {
+      expect(phpbb.feeds.getFeedHint(value, { isAnyHost: true })).toEqual(expected)
+    })
+
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
       expect(phpbb.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('readUrl', () => {
+    it('should return undefined for a feed path under another script', () => {
+      const value = 'https://example.com/forum/index.php/feed/topic/42'
+
+      expect(phpbb.feeds.readUrl(value, { isAnyHost: true })).toBeUndefined()
     })
   })
 
@@ -273,7 +364,42 @@ describe('phpbb', () => {
     })
   })
 
+  describe('getFeedSpellings', () => {
+    it('should return the feed.php spelling of the site feed alone', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
+      }
+      const expected: FeedSpellings = {
+        uri: 'https://example.com/forum/feed.php',
+        hint: { key: 'phpbb:site' },
+      }
+
+      expect(phpbb.feeds.getFeedSpellings('site', { values: value })).toEqual(expected)
+    })
+
+    it('should return the feed.php spelling of a topic feed alone on a page', () => {
+      const value = 'https://example.com/viewtopic.php?t=42'
+      const params = { topicId: '42' }
+      const expected: FeedSpellings = {
+        uri: 'https://example.com/feed.php?t=42',
+        hint: { key: 'phpbb:topic' },
+      }
+      const pageFeeds = phpbb.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('topic', { values: params })).toEqual(expected)
+    })
+  })
+
   describe('getMainFeedUrl', () => {
+    it.each(anyHostFeedCases)(
+      'should write the main URL of %s on any host',
+      (value, _hint, expected) => {
+        expect(phpbb.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+      },
+    )
+
     it('should return undefined for a site feed over http', () => {
       const value = 'http://example.com/feed.php'
 
