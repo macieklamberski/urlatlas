@@ -8,6 +8,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
   ['http://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
   ['https://audioboom.com/playlists/12345.rss', { key: 'audioboom:playlist' }],
+  ['https://audioboom.com/channels/5016155.rss?export_key=abc123', { key: 'audioboom:podcast' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -17,6 +18,18 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://audioboom.com/channels/5016155.rss', 'http://audioboom.com/channels/5016155.rss'],
+  [
+    'https://audioboom.com/channels/5016155.rss?export_key=abc123',
+    'https://audioboom.com/channels/5016155.rss',
+  ],
+  [
+    'https://audioboom.com/playlists/12345.rss?export_key=abc123',
+    'https://audioboom.com/playlists/12345.rss',
+  ],
+  [
+    'https://audioboom.com/channels/5016155.rss?page=2',
+    'https://audioboom.com/channels/5016155.rss?page=2',
+  ],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -44,6 +57,16 @@ const pageCases: Array<PageCase> = [
     'https://audioboom.com/playlists/12345-best-of',
     'playlist',
     { scheme: 'https', host: 'audioboom.com', playlistId: '12345', slug: 'best-of' },
+  ],
+  [
+    'https://audioboom.com/channels/5016155.rss',
+    'channel',
+    { channelId: '5016155', scheme: 'https', host: 'audioboom.com' },
+  ],
+  [
+    'https://audioboom.com/playlists/12345.rss',
+    'playlist',
+    { playlistId: '12345', scheme: 'https', host: 'audioboom.com' },
   ],
 ]
 

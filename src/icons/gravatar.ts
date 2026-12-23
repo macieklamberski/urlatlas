@@ -10,6 +10,9 @@ const icons = iconRows([
     aliases: [
       '{scheme}://secure.gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
       '{scheme}://gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
+      '{scheme}://0.gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
+      '{scheme}://1.gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
+      '{scheme}://2.gravatar.com/avatar/{hash}{?s,size,d,default,rating}',
     ],
   },
 ])

@@ -22,7 +22,8 @@ export const hosts = {
 // A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
 export const checks = { code: wordRegex }
 
-// Wiley serves a most cited feed beside the feeds of every host.
+// Wiley serves a most cited feed beside the feeds of every host. Every feed of a journal names its
+// code, so it reads as the journal, and a search feed names none.
 const pages = urlRows([
   {
     key: 'wiley-journal',
@@ -32,6 +33,13 @@ const pages = urlRows([
       '{scheme}://onlinelibrary.wiley.com/journals/{code}{/tail*}',
       '{scheme}://onlinelibrary.wiley.com/loi/{code}{/tail*}',
       '{scheme}://onlinelibrary.wiley.com/home/{code}{/tail*}',
+      '{scheme}://onlinelibrary.wiley.com/feed/{code}/most-recent',
+      '{scheme}://onlinelibrary.wiley.com/feed/{code}/most-cited',
+      '{scheme}://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showFeed?type=axatoc&feed=rss&jc={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showFeed/feed?type=axatoc&jc={code}',
+      '{scheme}://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode={code}',
     ],
   },
   {
@@ -42,6 +50,11 @@ const pages = urlRows([
       '{scheme}://{host}/journals/{code}{/tail*}',
       '{scheme}://{host}/loi/{code}{/tail*}',
       '{scheme}://{host}/home/{code}{/tail*}',
+      '{scheme}://{host}/action/showFeed?type=etoc&feed=rss&jc={code}',
+      '{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}',
+      '{scheme}://{host}/action/showFeed?type=axatoc&feed=rss&jc={code}',
+      '{scheme}://{host}/action/showFeed/feed?type=axatoc&jc={code}',
+      '{scheme}://{host}/feed/rss/{code}',
     ],
   },
 ])

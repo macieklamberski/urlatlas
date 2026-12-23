@@ -66,8 +66,6 @@ const feeds = feedRows([
       '{scheme}://habr.com/{language}/rss/post/{post}/',
     ],
   },
-  // A subscription feed carries the reader's private token, so the table only claims it.
-  { key: 'subscriptions', main: '{scheme}://habr.com/{language}/rss/feed/{token}/' },
   {
     key: 'hub',
     main: '{scheme}://habr.com/rss/hubs/{hub}/articles/',

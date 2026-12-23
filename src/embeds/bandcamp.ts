@@ -9,7 +9,8 @@ const checks = { album: digitsRegex, track: digitsRegex, start: digitsRegex }
 // and a track plays the track off the album, and `t` the track number an album opens on. A signed
 // `tracks` of one track names that track, and the retired `v=2/` path names the track first.
 // The layout may come ahead of the release, as `size=large/…/track={track}/`, and the player plays
-// the same release. The retired Flash player `EmbeddedPlayer.swf` takes the same segments.
+// the same release. The retired Flash player `EmbeddedPlayer.swf` and the `EmbeddedPlayer.html`
+// spelling take the same segments.
 const player = 'https://bandcamp.com/EmbeddedPlayer'
 const layout = 'size=large/tracklist=false/artwork=small/'
 
@@ -24,9 +25,21 @@ const embeds = embedRows([
       `${player}/album={album}/{+options}/track={track}/`,
       `${player}/album={album}/track={track}/{+rest}`,
       `${player}/album={album}/track={track}/`,
+      `${player}.swf/album={album}/{+options}/track={track}/{+rest}`,
+      `${player}.swf/album={album}/{+options}/track={track}/`,
+      `${player}.swf/album={album}/track={track}/{+rest}`,
+      `${player}.swf/album={album}/track={track}/`,
+      `${player}.html/album={album}/{+options}/track={track}/{+rest}`,
+      `${player}.html/album={album}/{+options}/track={track}/`,
+      `${player}.html/album={album}/track={track}/{+rest}`,
+      `${player}.html/album={album}/track={track}/`,
       `${player}/album={album}/{+options}/tracks={track}/{+rest}`,
       `${player}/v=2/track={track}/album={album}/{+rest}`,
       `${player}/v=2/track={track}/album={album}/`,
+      `${player}.swf/v=2/track={track}/album={album}/{+rest}`,
+      `${player}.swf/v=2/track={track}/album={album}/`,
+      `${player}.html/v=2/track={track}/album={album}/{+rest}`,
+      `${player}.html/v=2/track={track}/album={album}/`,
     ],
   },
   {
@@ -37,6 +50,14 @@ const embeds = embedRows([
       `${player}/album={album}/{+options}/t={start}/`,
       `${player}/album={album}/t={start}/{+rest}`,
       `${player}/album={album}/t={start}/`,
+      `${player}.swf/album={album}/{+options}/t={start}/{+rest}`,
+      `${player}.swf/album={album}/{+options}/t={start}/`,
+      `${player}.swf/album={album}/t={start}/{+rest}`,
+      `${player}.swf/album={album}/t={start}/`,
+      `${player}.html/album={album}/{+options}/t={start}/{+rest}`,
+      `${player}.html/album={album}/{+options}/t={start}/`,
+      `${player}.html/album={album}/t={start}/{+rest}`,
+      `${player}.html/album={album}/t={start}/`,
     ],
   },
   {
@@ -52,6 +73,10 @@ const embeds = embedRows([
       `${player}.swf/album={album}/`,
       `${player}.swf/{+options}/album={album}/{+rest}`,
       `${player}.swf/{+options}/album={album}/`,
+      `${player}.html/album={album}/{+rest}`,
+      `${player}.html/album={album}/`,
+      `${player}.html/{+options}/album={album}/{+rest}`,
+      `${player}.html/{+options}/album={album}/`,
       'https://bandcamp.com/VideoEmbed?album={album}',
     ],
   },
@@ -68,6 +93,10 @@ const embeds = embedRows([
       `${player}.swf/track={track}/`,
       `${player}.swf/{+options}/track={track}/{+rest}`,
       `${player}.swf/{+options}/track={track}/`,
+      `${player}.html/track={track}/{+rest}`,
+      `${player}.html/track={track}/`,
+      `${player}.html/{+options}/track={track}/{+rest}`,
+      `${player}.html/{+options}/track={track}/`,
     ],
   },
   { key: 'video', main: 'https://bandcamp.com/VideoEmbed?track={track}' },
@@ -78,7 +107,7 @@ const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,
   isFallThrough: true,
-  lenient: { textCase: true, trailingSlash: true },
+  lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const bandcamp = defineEmbedUrls(embeds, embedOptions)

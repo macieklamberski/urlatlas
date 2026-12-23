@@ -6,13 +6,17 @@ import { digitsRegex, versionRegex, wordRegex } from '../utils/urls.js'
 // never as a substring, which would claim theordinaryknitter.net.
 const nitterHostRegex = /^(?:.+\.)?nitter\..+$/
 
-// A post's status page also answers on the mobile host. The mirrors republish a post at the same
-// path under its id, and fxtwitter, fixupx, fixvx and twittpr send a browser to x.com themselves.
+// A post's status page also answers on the mobile hosts, which redirect to x.com. The mirrors
+// republish a post at the same path under its id, and fxtwitter, fixupx, fixvx and twittpr send a
+// browser to x.com themselves.
 const embedHosts = {
   exact: [
     'x.com',
     'twitter.com',
+    'mobile.x.com',
+    'm.x.com',
     'mobile.twitter.com',
+    'm.twitter.com',
     nitterHostRegex,
     'xcancel.com', // Nitter
     'fxtwitter.com',

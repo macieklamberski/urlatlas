@@ -158,6 +158,7 @@ const refusedPageValues: Array<string> = [
   'https://coppell.bubblelife.com/',
   'https://coppell.bubblelife.com/communitys/acme_law_pc_56',
   'https://bubblelife.com/community/superplotter',
+  'https://www.bubblelife.com/community/superplotter',
   'https://example.com/community/superplotter',
 ]
 

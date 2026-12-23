@@ -27,4 +27,43 @@ describe('gitlab', () => {
 
     expect(site?.buildUrl('namespace', value, { select })).toBe(expected)
   })
+
+  it('should build the users API URL of a user page', () => {
+    const value = { user: 'sytses' }
+    const expected = 'https://gitlab.com/api/v4/users?username=sytses'
+    const site = gitlab.forSite('https://gitlab.com/users/sytses/activity')
+
+    expect(site?.buildUrl('user', value)).toBe(expected)
+  })
+
+  it('should build the groups API URL of a top-level group', () => {
+    const value = { group: ['gitlab-org'] }
+    const expected = 'https://gitlab.com/api/v4/groups/gitlab-org'
+    const site = gitlab.forSite('https://gitlab.com/groups/gitlab-org')
+
+    expect(site?.buildUrl('group', value)).toBe(expected)
+  })
+
+  it('should build nothing for a nested group', () => {
+    const value = { group: ['gitlab-org', 'security-products'] }
+    const site = gitlab.forSite('https://gitlab.com/groups/gitlab-org/security-products')
+
+    expect(site?.buildUrl('group', value)).toBeUndefined()
+  })
+
+  it('should build the image of the owner of a group-issues feed', () => {
+    const value = { group: 'gitlab-org' }
+    const expected = 'https://gitlab.com/api/v4/groups/gitlab-org'
+    const site = gitlab.forSite('https://gitlab.com/gitlab-org')
+
+    expect(site?.buildUrl('group-issues', value)).toBe(expected)
+  })
+
+  it('should build the image of the owner of a group-merge-requests feed', () => {
+    const value = { group: 'gitlab-org' }
+    const expected = 'https://gitlab.com/api/v4/groups/gitlab-org'
+    const site = gitlab.forSite('https://gitlab.com/gitlab-org')
+
+    expect(site?.buildUrl('group-merge-requests', value)).toBe(expected)
+  })
 })

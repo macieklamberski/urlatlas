@@ -42,6 +42,22 @@ const audioMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.buzzsprout.com/1411126/15036559.mp3',
     'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
   ],
+  [
+    'https://www.buzzsprout.com/1411126/episodes/15036559-.mp3',
+    'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
+  ],
+  [
+    'https://www.buzzsprout.com/1411126/15036559-.mp3',
+    'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
+  ],
+  [
+    'https://www.buzzsprout.com/1873767/9397774-1-simple-way-to-effectively-manage-your-church-w-matt-morrison.mp3',
+    'https://www.buzzsprout.com/1873767/episodes/9397774.mp3',
+  ],
+  [
+    'https://buzzsprout.com/1411126/episodes/15036559.mp3',
+    'https://www.buzzsprout.com/1411126/episodes/15036559.mp3',
+  ],
 ]
 
 describe('buzzsprout', () => {

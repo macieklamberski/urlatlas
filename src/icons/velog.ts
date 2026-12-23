@@ -18,7 +18,7 @@ const icons = iconRows([
   // The GraphQL query writes its braces as fixed text, and a build writes them raw.
   {
     key: 'user',
-    main: '{scheme}://v2.velog.io/graphql?query=%7Buser(username:%22{username}%22)%7Bprofile%7Bthumbnail%7D%7D%7D',
+    main: '{scheme}://v3.velog.io/graphql?query=%7Buser(input:%7Busername:%22{username}%22%7D)%7Bprofile%7Bthumbnail%7D%7D%7D',
     isBuildOnly: true,
     pointers: ['/data/user/profile/thumbnail'],
   },

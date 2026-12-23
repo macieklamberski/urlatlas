@@ -62,6 +62,26 @@ const pageCases: Array<PageCase> = [
     'channel',
     { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
   ],
+  [
+    'https://api.bitchute.com/channel/example/',
+    'channel',
+    { host: 'api.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://api.bitchute.com/feeds/rss/channel/example/',
+    'channel',
+    { host: 'api.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://www.bitchute.com/feeds/rss/channel/example/',
+    'channel',
+    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://old.bitchute.com/feeds/rss/channel/example/',
+    'channel',
+    { host: 'old.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

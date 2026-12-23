@@ -3,8 +3,8 @@ import { iconRows } from '../utils/rows.js'
 
 // Pages link images on `miro.medium.com`, which crops to a square under
 // `/v2/resize:fill:{size}:{size}/`. The older `cdn-images-1.medium.com` serves the same images and
-// crops under `/fit/c/{size}/{size}/`. A publication without a logo carries Medium's 545 by 106
-// wordmark.
+// redirects its `/fit/c/{size}/{size}/` crop to that path. A publication without a logo carries
+// Medium's 545 by 106 wordmark.
 const icons = iconRows([
   {
     key: 'publication',
@@ -28,7 +28,11 @@ const icons = iconRows([
     isPlaceholder: true,
   },
   // An avatar and a publication logo share the crop, so the URL does not say whose image it is.
-  { key: 'image', main: '{scheme}://miro.medium.com/v2/resize:fill:{size}:{size}/{image}' },
+  {
+    key: 'image',
+    main: '{scheme}://miro.medium.com/v2/resize:fill:{size}:{size}/{image}',
+    aliases: ['{scheme}://cdn-images-1.medium.com/v2/resize:fill:{size}:{size}/{image}'],
+  },
   { key: 'image', main: '{scheme}://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
 ])
 

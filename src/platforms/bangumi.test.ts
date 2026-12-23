@@ -33,6 +33,17 @@ const pageCases: Array<PageCase> = [
   ['https://bgm.tv/user/', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://chii.in/user/sai', 'user', { host: 'chii.in', username: 'sai', scheme: 'https' }],
   ['https://bangumi.tv/', 'home', { host: 'bangumi.tv', scheme: 'https' }],
+  [
+    'https://bgm.tv/feed/user/sai/interests',
+    'user',
+    { username: 'sai', scheme: 'https', host: 'bgm.tv' },
+  ],
+  [
+    'https://bangumi.tv/feed/user/sai/timeline',
+    'user',
+    { username: 'sai', scheme: 'https', host: 'bangumi.tv' },
+  ],
+  ['https://bgm.tv/feed/blog/all', 'home', { scheme: 'https', host: 'bgm.tv' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

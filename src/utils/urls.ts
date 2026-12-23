@@ -33,10 +33,14 @@ export const alphanumericRegex = /^[a-z0-9]+$/i
 export const alphanumericOrHyphenRegex = /^[a-z0-9-]+$/i
 // Hex digits and hyphens.
 export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
-// One or more characters, the first of them no `@`.
-export const noLeadingAtRegex = /^[^@].*$/
 // A file name ending in `.php`.
 export const phpFileRegex = /^.*\.php$/i
+// A folder path with no script in it. A script such as `index.php` is a file in the install folder,
+// never a folder of its own.
+export const isInstallFolder = (base: string): boolean => {
+  return !base.split('/').some((segment) => phpFileRegex.test(segment))
+}
+
 // A file name with no slash or colon, ending in an extension it names `extension`.
 export const extensionFileNameRegex = /^[^/:]+\.(?<extension>\w+)$/
 // A file name ending in `.htm` or `.html`.

@@ -9,6 +9,7 @@ const feedClaimUrls = [
   'http://alice.weebly.com/5/feed',
   'https://example.weebly.com/wish-you-were-here/feed',
   'https://dave.weebly.com/blog/feed',
+  'https://example.weebly.com/news.html/feed',
 ]
 
 const feedMainUrls = ['http://alice.weebly.com/5/feed']
@@ -175,6 +176,13 @@ describe('weebly', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weebly])).toBeUndefined()
+    })
+
+    it('should drop .html from the page of a blog feed', () => {
+      const value = 'https://example.weebly.com/news.html/feed'
+      const expected = 'https://example.weebly.com/news/feed'
+
+      expect(getMainFeedUrl(value, [weebly])).toBe(expected)
     })
 
     it('should drop www in front of a site under http', () => {

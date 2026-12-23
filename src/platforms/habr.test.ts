@@ -31,10 +31,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://habr.com/en/rss/publications/12345/', { key: 'habr:comments' }],
   ['https://habr.com/ru/rss/post/123456/', { key: 'habr:comments' }],
   ['https://habr.com/ru/rss/post/123456/?fl=ru', { key: 'habr:comments' }],
-  [
-    'https://habr.com/ru/rss/feed/0123456789abcdef0123456789abcdef/?types%5B%5D=post',
-    { key: 'habr:subscriptions' },
-  ],
   ['https://habr.com/rss/hubs/python/articles/', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hubs/python/articles/', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hubs/python/articles/?fl=ru', { key: 'habr:hub' }],
@@ -156,6 +152,12 @@ describe('habr', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expectFeedHint(habr, [value, expected], false)
+    })
+
+    it('should return undefined for a subscription feed of a reader', () => {
+      const value = 'https://habr.com/ru/rss/feed/0123456789abcdef0123456789abcdef/'
+
+      expect(habr.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for the articles feed under a prefix that is no language', () => {

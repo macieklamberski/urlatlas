@@ -8,6 +8,7 @@ export const hosts = { exact: ['note.com', 'note.mu'] }
 export const checks = { username: dotlessRegex }
 
 // A hashtag page redirects to /tag/{tag}. A note sits under its author, as /{username}/n/{note}.
+// The feed of featured notes reads as the home page.
 const pages = urlRows([
   {
     key: 'hashtag',
@@ -16,7 +17,7 @@ const pages = urlRows([
   },
   { key: 'magazine', main: '{scheme}://{host}/{username}/m/{magazine}{/tail*}' },
   { key: 'note', main: '{scheme}://{host}/{username}/n/{note}{/tail*}' },
-  { key: 'home', main: '{scheme}://{host}' },
+  { key: 'home', main: '{scheme}://{host}', aliases: ['{scheme}://{host}/rss'] },
   { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 

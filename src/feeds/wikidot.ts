@@ -20,6 +20,7 @@ const feeds = feedRows([
   },
   { key: 'page-comments', main: '{scheme}://{host}/feed/page/comments-{pageId}.xml' },
   { key: 'front-forum', main: '{scheme}://{host}/feed/front/{page}/{feed}.xml' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'pages', main: '{scheme}://{host}/feed/pages{/arguments*}' },
 ])
 
