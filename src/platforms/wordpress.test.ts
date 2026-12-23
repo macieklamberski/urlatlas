@@ -344,6 +344,131 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+// Fetched on wordpress.com and four more services on 2026-12-23: the path form answers 301 to the
+// listing's own feed, and the query form serves the posts of that page.
+const pagedFeedCases: Array<FeedMainUrlCase> = [
+  ['https://example.wordpress.com/page/2/feed/', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/page/2/feed/atom/', 'https://example.wordpress.com/feed/atom/'],
+  ['https://example.wordpress.com/page/2/feed/rss/', 'https://example.wordpress.com/feed/'],
+  [
+    'https://example.wordpress.com/page/2/?feed=rss2',
+    'https://example.wordpress.com/feed/?paged=2',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/rss2/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/rss/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/page/12/feed/atom/',
+    'https://example.wordpress.com/category/news/local/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/feed/rdf/',
+    'https://example.wordpress.com/tag/travel/feed/rdf/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/page/2/feed/',
+    'https://example.wordpress.com/author/alice/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/page/2/feed/',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
+  [
+    'https://example.hypotheses.org/category/news/page/2/feed/',
+    'https://example.hypotheses.org/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/?feed=rss2',
+    'https://example.wordpress.com/category/news/feed/?paged=2',
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/?feed=atom',
+    'https://example.wordpress.com/tag/travel/feed/atom/?paged=3',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/page/2/?feed=rss',
+    'https://example.wordpress.com/2024/06/feed/?paged=2',
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/?feed=rdf',
+    'https://example.wordpress.com/tag/travel/feed/rdf/?paged=3',
+  ],
+]
+
+// The spellings of a later page's feed that carry `paged`, on a site of its own domain.
+const pagedQueryCases: Array<FeedMainUrlCase> = [
+  ['https://example.com/?feed=rss&paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/?feed=rss2&paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/?paged=2&feed=rss2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/feed/rss/?paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/feed/rss2/?paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/feed/rss2?paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/?feed=atom&paged=2', 'https://example.com/feed/atom/?paged=2'],
+  ['https://example.com/?feed=rdf&paged=2', 'https://example.com/feed/rdf/?paged=2'],
+  [
+    'https://example.com/category/news/?feed=rss2&paged=2',
+    'https://example.com/category/news/feed/?paged=2',
+  ],
+  [
+    'https://example.com/tag/travel/feed/rss2/?paged=2',
+    'https://example.com/tag/travel/feed/?paged=2',
+  ],
+  [
+    'https://example.com/author/alice/?feed=atom&paged=2',
+    'https://example.com/author/alice/feed/atom/?paged=2',
+  ],
+  ['https://example.com/2024/06/feed/rss/?paged=2', 'https://example.com/2024/06/feed/?paged=2'],
+]
+
+// A member's feed carries a key that opens it.
+const privateKeyCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.wordpress.com/feed/?wpmfeedkey=1;0123456789abcdef0123456789abcdef',
+    'https://example.wordpress.com/feed/',
+  ],
+  [
+    'https://example.wordpress.com/feed/?feedkey=0123456789abcdef',
+    'https://example.wordpress.com/feed/',
+  ],
+  [
+    'https://example.wordpress.com/feed/?WPMFEEDKEY=1;0123456789abcdef0123456789abcdef',
+    'https://example.wordpress.com/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=rss2&amp;wpmfeedkey=1;0123456789abcdef',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/feed/rss2/?paged=2&wpmfeedkey=1%3B0123456789abcdef&cat=3,-4&s=a+b',
+    'https://example.wordpress.com/feed/?paged=2&cat=3,-4&s=a+b',
+  ],
+]
+
+// The parameters that pick what a public feed lists.
+const publicQueryUrls: Array<string> = [
+  'https://example.wordpress.com/feed/?cat=3,-4&tag=a+b&s=caf%C3%A9&post_type[]=event',
+  'https://example.wordpress.com/feed/?author=2&withcomments=1&orderby=modified',
+  'https://example.wordpress.com/companies/feed/?key=B',
+  'https://example.wordpress.com/feed/?token=blue',
+  'https://example.wordpress.com/feed/?=x&cat=3',
+]
+
+// A path the paged rows refuse keeps the read of the rows behind them.
+const unpagedArchiveUrls: Array<string> = [
+  'https://example.wordpress.com/category/page/2/feed/',
+  'https://example.wordpress.com/category/news/page/two/feed/',
+  'https://example.wordpress.com/topics/travel/page/2/feed/',
+]
+
 const feedRssPathCases: Array<FeedMainUrlCase> = [
   ['https://example.wordpress.com/feed/rss/', 'https://example.wordpress.com/feed/'],
   [
@@ -928,12 +1053,6 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed path under a page number of the home', () => {
-      const value = 'https://example.wordpress.com/page/2/feed/'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a feed path under the feed path', () => {
       const value = 'https://example.wordpress.com/feed/feed/'
 
@@ -1234,6 +1353,14 @@ describe('wordpress', () => {
 
       expect(feedUrl).toBe(expected)
     })
+
+    it('should build the feed of a later archive page from the values its URL gives', () => {
+      const value = 'https://example.wordpress.com/category/news/page/2/?feed=rss2'
+      const expected = 'https://example.wordpress.com/category/news/feed/?paged=2'
+      const values = wordpress.feeds.readUrl(value)?.values
+
+      expect(wordpress.feeds.getFeedUrl('category', { values, format: 'rss' })).toBe(expected)
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -1339,6 +1466,43 @@ describe('wordpress', () => {
 
       expect(spellings).toEqual(expected)
     })
+
+    it('should list no spelling behind the page number of a date archive page', () => {
+      const value = 'https://example.wordpress.com/2024/05/page/2/'
+      const values = wordpress.pages.readUrl(value)?.values
+      const expected: FeedSpellings = {
+        uri: [
+          'https://example.wordpress.com/2024/05/feed/atom/',
+          'https://example.wordpress.com/2024/05/?feed=atom',
+        ],
+        hint: { key: 'wordpress:date-archive', format: 'atom' },
+      }
+
+      expect(wordpress.feeds.getFeedSpellings('date-archive', { values, format: 'atom' })).toEqual(
+        expected,
+      )
+    })
+
+    it('should list every spelling of an archive feed on a tenant', () => {
+      const values = {
+        host: 'example.wordpress.com',
+        category: ['news'],
+      }
+      const expected: FeedSpellings = {
+        uri: [
+          'https://example.wordpress.com/category/news/feed/',
+          'https://example.wordpress.com/category/news/?feed=rss',
+          'https://example.wordpress.com/category/news/feed/rss2/',
+          'https://example.wordpress.com/category/news/?feed=rss2',
+          'https://example.wordpress.com/category/news/feed/rss/',
+        ],
+        hint: { key: 'wordpress:category', format: 'rss' },
+      }
+
+      expect(wordpress.feeds.getFeedSpellings('category', { values, format: 'rss' })).toEqual(
+        expected,
+      )
+    })
   })
 
   describe('forSite', () => {
@@ -1418,6 +1582,56 @@ describe('wordpress', () => {
         expectMainFeedUrl(wordpress, [value, expected], false)
       },
     )
+
+    it.each(pagedFeedCases)(
+      'should rewrite the feed of a later page %s to %s',
+      (value, expected) => {
+        expectMainFeedUrl(wordpress, [value, expected], false)
+      },
+    )
+
+    it('should rewrite an archive feed on a site of its own domain', () => {
+      const value = 'https://example.com/category/news/feed/rss2/'
+      const expected = 'https://example.com/category/news/feed/'
+
+      expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(pagedQueryCases)('should rewrite the paged feed %s to %s', (value, expected) => {
+      expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(privateKeyCases)('should drop the private key of %s', (value, expected) => {
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should drop the private key of a feed on any host', () => {
+      const value = 'https://example.com/feed/?wpmfeedkey=1;0123456789abcdef0123456789abcdef'
+      const expected = 'https://example.com/feed/'
+
+      expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(publicQueryUrls)('should keep the parameters of %s', (value) => {
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should keep a page segment that is no number in the path of a query feed', () => {
+      const value = 'https://example.wordpress.com/category/news/page/two/?feed=rss2'
+      const expected = 'https://example.wordpress.com/category/news/page/two/feed/'
+
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should read no feed on hypotheses.org for a paged /feed/rss/ path', () => {
+      const value = 'https://example.hypotheses.org/category/news/feed/rss/?paged=2'
+
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it.each(unpagedArchiveUrls)('should keep %s, no later page of an archive', (value) => {
+      expectMainFeedUrl(wordpress, [value, value], false)
+    })
 
     it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
       expectMainFeedUrl(wordpress, [value, value], false)

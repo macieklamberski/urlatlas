@@ -218,6 +218,13 @@ describe('stackExchange', () => {
       expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
     })
 
+    it('should return the newest hint for the monthly feed of the network host', () => {
+      const value = 'https://stackexchange.com/feeds/month'
+      const expected: FeedHint = { key: 'stackexchange:newest' }
+
+      expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
     it('should return the tag set hint for the network host with www', () => {
       const value = 'https://www.stackexchange.com/feeds/tagsets/12345/example'
       const expected: FeedHint = { key: 'stackexchange:tagset' }
