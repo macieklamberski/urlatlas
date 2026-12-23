@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMainOptions } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { b2evolution } from './b2evolution.js'
@@ -37,6 +38,28 @@ const anyHostHintCases: Array<FeedClaimCase> = [
     'https://example.com/index.php?tempskin=_rss2&p=914',
     { key: 'b2evolution:posts', format: 'rss' },
   ],
+  ['https://example.com/index.php?tempskin=_rss', { key: 'b2evolution:posts', format: 'rss' }],
+  ['https://example.com/index.php?tempskin=_rdf', { key: 'b2evolution:posts', format: 'rdf' }],
+  [
+    'https://example.com/index.php?tempskin=_rss&disp=comments',
+    { key: 'b2evolution:comments', format: 'rss' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_rdf&disp=comments',
+    { key: 'b2evolution:comments', format: 'rdf' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_rss&disp=comments&p=914',
+    { key: 'b2evolution:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_rdf&disp=comments&p=914',
+    { key: 'b2evolution:post-comments', format: 'rdf' },
+  ],
+  [
+    'https://example.com/index.php?tempskin=_rss2&disp=single&p=914',
+    { key: 'b2evolution:posts', format: 'rss' },
+  ],
 ]
 
 const anyHostMainUrlCases: Array<FeedMainUrlCase> = [
@@ -64,6 +87,58 @@ const anyHostMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.com/index.php?blog=2&p=914&tempskin=_rss2',
     'https://example.com/index.php?tempskin=_rss2&blog=2&p=914',
+  ],
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rss',
+    'https://example.com/index.php?tempskin=_rss&blog=2',
+  ],
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rss&disp=comments',
+    'https://example.com/index.php?tempskin=_rss&disp=comments&blog=2',
+  ],
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rss&disp=comments&p=914',
+    'https://example.com/index.php?tempskin=_rss&disp=comments&p=914&blog=2',
+  ],
+  [
+    'https://example.com/blog/?blog=2&tempskin=_rss',
+    'https://example.com/blog/?tempskin=_rss&blog=2',
+  ],
+  [
+    'https://example.com/blog/?blog=2&tempskin=_rss&disp=comments',
+    'https://example.com/blog/?tempskin=_rss&disp=comments&blog=2',
+  ],
+  [
+    'https://example.com/blog/?blog=2&tempskin=_rss&disp=comments&p=914',
+    'https://example.com/blog/?tempskin=_rss&disp=comments&p=914&blog=2',
+  ],
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rdf',
+    'https://example.com/index.php?tempskin=_rdf&blog=2',
+  ],
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rdf&disp=comments',
+    'https://example.com/index.php?tempskin=_rdf&disp=comments&blog=2',
+  ],
+  [
+    'https://example.com/index.php?blog=2&tempskin=_rdf&disp=comments&p=914',
+    'https://example.com/index.php?tempskin=_rdf&disp=comments&p=914&blog=2',
+  ],
+  [
+    'https://example.com/blog/?blog=2&tempskin=_rdf',
+    'https://example.com/blog/?tempskin=_rdf&blog=2',
+  ],
+  [
+    'https://example.com/blog/?blog=2&tempskin=_rdf&disp=comments',
+    'https://example.com/blog/?tempskin=_rdf&disp=comments&blog=2',
+  ],
+  [
+    'https://example.com/blog/?blog=2&tempskin=_rdf&disp=comments&p=914',
+    'https://example.com/blog/?tempskin=_rdf&disp=comments&p=914&blog=2',
+  ],
+  [
+    'https://example.com/index.php?p=914&disp=single&tempskin=_rss2',
+    'https://example.com/index.php?tempskin=_rss2&p=914&disp=single',
   ],
 ]
 
@@ -95,6 +170,14 @@ describe('b2evolution', () => {
 
     it.each(nonFeedValues)('should return no main URL for %s', (value) => {
       expect(b2evolution.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBeUndefined()
+    })
+
+    it('should write the main URL in the strict encoding a caller asks for', () => {
+      const value =
+        'https://example.com/?tempskin=_rss2&redirect_to=https%3A%2F%2Fexample.org%2Findex.php%3Fblog%3D5%26c%3D1'
+      const options: UrlMainOptions = { isAnyHost: true, encoding: 'strict' }
+
+      expect(b2evolution.feeds.getMainFeedUrl(value, options)).toBe(value)
     })
   })
 
@@ -230,6 +313,23 @@ describe('b2evolution', () => {
       expect(b2evolution.feeds.getFeedUrl('post-comments', { values: value, format: 'rss' })).toBe(
         expected,
       )
+    })
+
+    it('should build the RSS 0.92 posts feed of a blog by its variant', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        query: { blog: '2' },
+      }
+      const expected = 'https://example.com/index.php?tempskin=_rss&blog=2'
+      const feedUrl = b2evolution.feeds.getFeedUrl('posts', {
+        values: value,
+        format: 'rss',
+        variant: 'rss092',
+      })
+
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the comments feed of a post whose link ends in a slash', () => {
