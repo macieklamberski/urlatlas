@@ -149,8 +149,9 @@ const markupNames: Record<string, Array<string>> = {
   producthunt: ['logoUuid'],
 }
 
-// Values a build hook writes from another value, as a micro.blog user from a blog's host.
+// Values a build hook writes from another value, as an Apple storefront from a page's locale.
 const hookNames: Record<string, Array<string>> = {
+  applePodcasts: ['country'],
   microblog: ['username'],
 }
 
