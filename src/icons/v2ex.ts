@@ -11,6 +11,13 @@ const icons = iconRows([
     isPlaceholder: true,
     checks: { file: nodeDefaultRegex },
   },
+  // A member without an upload gets a generated image from this Gravatar proxy, which answers 404
+  // for that member under `d=404`.
+  {
+    key: 'member',
+    main: '{scheme}://cdn.v2ex.com/gravatar/{hash}?s=500&d=404',
+    aliases: ['{scheme}://cdn.v2ex.com/gravatar/{hash}{?s,d}'],
+  },
   {
     key: 'member',
     main: '{scheme}://www.v2ex.com/api/members/show.json?username={username}',

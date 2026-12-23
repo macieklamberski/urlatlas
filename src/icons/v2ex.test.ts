@@ -32,6 +32,20 @@ describe('v2ex', () => {
     expect(entry?.pointers).toEqual(expected)
   })
 
+  it('should write a generated avatar of the Gravatar proxy as its 404 default', () => {
+    const value = 'https://cdn.v2ex.com/gravatar/3555fc8afbf37fd703c950709b750b81?s=73&d=retro'
+    const expected = 'https://cdn.v2ex.com/gravatar/3555fc8afbf37fd703c950709b750b81?s=500&d=404'
+
+    expect(v2ex.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should read an avatar of the Gravatar proxy as a member', () => {
+    const value = 'https://cdn.v2ex.com/gravatar/1dfec728e2e331dd38797954934f6e71?s=73&d=retro'
+    const key = v2ex.readUrl(value)?.key
+
+    expect(key).toBe('member')
+  })
+
   it('should read the default node image as a placeholder', () => {
     const value = 'https://www.v2ex.com/static/img/node_default_large.png'
     const isPlaceholder = v2ex.readUrl(value)?.row.isPlaceholder
