@@ -5,6 +5,14 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { podigee } from './podigee.js'
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  ['https://alice.podigee.io/feed/mp3?auth=abc123', 'https://alice.podigee.io/feed/mp3'],
+  [
+    'https://alice.podigee.io/feed/aac?token=abc123&page=2',
+    'https://alice.podigee.io/feed/aac?page=2',
+  ],
+]
+
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
   ['http://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
@@ -43,14 +51,6 @@ const refusedPageValues: Array<string> = [
   'https://www.podigee.io/',
   'https://a.b.podigee.io/',
   'https://example.com/',
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://alice.podigee.io/feed/mp3?auth=abc123', 'https://alice.podigee.io/feed/mp3'],
-  [
-    'https://alice.podigee.io/feed/aac?token=abc123&page=2',
-    'https://alice.podigee.io/feed/aac?page=2',
-  ],
 ]
 
 describe('podigee', () => {

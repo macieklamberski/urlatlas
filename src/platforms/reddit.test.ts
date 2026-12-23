@@ -5,6 +5,14 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { reddit } from './reddit.js'
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  ['https://www.reddit.com/.rss?feed=0123abcd&user=alice', 'https://www.reddit.com/.rss'],
+  [
+    'https://www.reddit.com/r/examplesub/top/.rss?t=month&feed=0123abcd&user=alice&limit=5',
+    'https://www.reddit.com/r/examplesub/top/.rss?t=month&limit=5',
+  ],
+]
+
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.reddit.com/.rss', { key: 'reddit:posts' }],
   ['http://www.reddit.com/.rss', { key: 'reddit:posts' }],
@@ -505,14 +513,6 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
   'https://www.reddit.com/subredditsfoo',
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://www.reddit.com/.rss?feed=0123abcd&user=alice', 'https://www.reddit.com/.rss'],
-  [
-    'https://www.reddit.com/r/examplesub/top/.rss?t=month&feed=0123abcd&user=alice&limit=5',
-    'https://www.reddit.com/r/examplesub/top/.rss?t=month&limit=5',
-  ],
 ]
 
 describe('reddit', () => {

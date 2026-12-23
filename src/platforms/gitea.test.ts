@@ -5,6 +5,14 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
 import { gitea } from './gitea.js'
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  ['https://gitea.com/alice/blog.atom?token=abc123', 'https://gitea.com/alice/blog.atom'],
+  [
+    'https://gitea.com/alice.rss?access_token=abc123&date=2026-01-31',
+    'https://gitea.com/alice.rss?date=2026-01-31',
+  ],
+]
+
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://codeberg.org/alice.atom', { key: 'gitea:activity', format: 'atom' }],
   ['https://codeberg.org/alice.rss', { key: 'gitea:activity', format: 'rss' }],
@@ -483,14 +491,6 @@ const edgeRootPageCases: Array<PageCase> = [
     { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  ['https://gitea.com/alice/blog.atom?token=abc123', 'https://gitea.com/alice/blog.atom'],
-  [
-    'https://gitea.com/alice.rss?access_token=abc123&date=2026-01-31',
-    'https://gitea.com/alice.rss?date=2026-01-31',
-  ],
 ]
 
 describe('gitea', () => {

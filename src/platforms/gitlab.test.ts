@@ -5,6 +5,25 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
 import { gitlab } from './gitlab.js'
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  [
+    'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345',
+    'https://gitlab.com/dashboard/projects.atom',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?rss_token=abc123&state=opened',
+    'https://gitlab.com/alice/project/-/issues.atom?state=opened',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/tags?format=atom&private_token=abc123',
+    'https://gitlab.com/alice/project/-/tags?format=atom',
+  ],
+  [
+    'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob&feed_token=glft-12345',
+    'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob',
+  ],
+]
+
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/alice.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alice/project.atom', { key: 'gitlab:activity' }],
@@ -431,25 +450,6 @@ const edgeRootPageCases: Array<PageCase> = [
       scheme: 'https',
       host: 'gitlab.com',
     },
-  ],
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  [
-    'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345',
-    'https://gitlab.com/dashboard/projects.atom',
-  ],
-  [
-    'https://gitlab.com/alice/project/-/issues.atom?rss_token=abc123&state=opened',
-    'https://gitlab.com/alice/project/-/issues.atom?state=opened',
-  ],
-  [
-    'https://gitlab.com/alice/project/-/tags?format=atom&private_token=abc123',
-    'https://gitlab.com/alice/project/-/tags?format=atom',
-  ],
-  [
-    'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob&feed_token=glft-12345',
-    'https://gitlab.com/alice/project/-/issues.atom?label_name[]=bug&not[author_username]=bob',
   ],
 ]
 

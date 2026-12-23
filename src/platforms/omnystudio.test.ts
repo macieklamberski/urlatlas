@@ -5,6 +5,17 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { omnystudio } from './omnystudio.js'
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  [
+    'https://omny.fm/shows/example-show/playlists/podcast.rss?accessToken=example',
+    'https://omny.fm/shows/example-show/playlists/podcast.rss',
+  ],
+  [
+    'https://omny.fm/shows/example-show/playlists/podcast.rss?pagesize=50&page=2&accessToken=example',
+    'https://omny.fm/shows/example-show/playlists/podcast.rss?pagesize=50&page=2',
+  ],
+]
+
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   ['http://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
@@ -70,17 +81,6 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://omny.fm/',
   'https://example.com/shows/example-show',
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  [
-    'https://omny.fm/shows/example-show/playlists/podcast.rss?accessToken=example',
-    'https://omny.fm/shows/example-show/playlists/podcast.rss',
-  ],
-  [
-    'https://omny.fm/shows/example-show/playlists/podcast.rss?pagesize=50&page=2&accessToken=example',
-    'https://omny.fm/shows/example-show/playlists/podcast.rss?pagesize=50&page=2',
-  ],
 ]
 
 describe('omnystudio', () => {

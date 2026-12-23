@@ -5,6 +5,17 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jira } from './jira.js'
 
+const privateFeedCases: Array<FeedMainUrlCase> = [
+  [
+    'https://acme.atlassian.net/activity?key=ABC&os_username=alice&os_password=abc123',
+    'https://acme.atlassian.net/activity?key=ABC',
+  ],
+  [
+    'https://acme.atlassian.net/activity?maxResults=10&streams=key+IS+ABC&os_authType=basic',
+    'https://acme.atlassian.net/activity?maxResults=10&streams=key+IS+ABC',
+  ],
+]
+
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.atlassian.net/activity?key=ABC', { key: 'jira:project' }],
   ['https://acme.atlassian.net/plugins/servlet/streams?key=ABC', { key: 'jira:project' }],
@@ -307,17 +318,6 @@ const edgeRootPageCases: Array<PageCase> = [
     'https://example.atlassian.net/Browse/ABC-1',
     'issue',
     { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
-  ],
-]
-
-const privateFeedCases: Array<FeedMainUrlCase> = [
-  [
-    'https://acme.atlassian.net/activity?key=ABC&os_username=alice&os_password=abc123',
-    'https://acme.atlassian.net/activity?key=ABC',
-  ],
-  [
-    'https://acme.atlassian.net/activity?maxResults=10&streams=key+IS+ABC&os_authType=basic',
-    'https://acme.atlassian.net/activity?maxResults=10&streams=key+IS+ABC',
   ],
 ]
 
