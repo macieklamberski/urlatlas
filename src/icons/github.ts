@@ -52,11 +52,6 @@ const icons = iconRows([
   },
   // The owner's feeds show the owner's image.
   {
-    key: 'private-activity',
-    main: '{scheme}://github.com/{owner}.png',
-    isBuildOnly: true,
-  },
-  {
     key: 'activity',
     main: '{scheme}://github.com/{owner}.png',
     isBuildOnly: true,
