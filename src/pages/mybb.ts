@@ -39,11 +39,15 @@ const pages = urlRows([
   { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}-{route}-{page}.html' },
   {
     key: 'board',
+    main: '{scheme}://{host}{/base*}',
+    aliases: ['{scheme}://{host}{/base*}/syndication.php'],
+  },
+  {
+    key: 'board',
     main: '{scheme}://{host}{/base*}/{script}?action={action}&uid={userId}',
     checks: { script: fileRegex, action: profileActionRegex },
   },
   { key: 'board', main: '{scheme}://{host}{/base*}/{script}', checks: { script: fileRegex } },
-  { key: 'board', main: '{scheme}://{host}{/base*}' },
 ])
 
 export const mybb = definePageUrls(pages, { checks, lenient: { textCase: true } })

@@ -35,17 +35,17 @@ const monthRegex = /^\d{4}(?:\d{2}){0,2}$/
 const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page', 'amp']
 
 // The query of a page without pretty permalinks, on the site or on the folder it sits in, which
-// reads as a post.
+// reads as a post. A type limits an archive or a search to it.
 const plainPages = [
   'p={postId}',
   'page_id={pageId}',
   'attachment_id={attachmentId}',
-  'cat={categoryId}',
-  'category_name={categoryName}',
-  'tag={tagName}',
-  'author={authorId}',
-  'm={month}',
-  's={search}',
+  'cat={categoryId}{&post_type}',
+  'category_name={categoryName}{&post_type}',
+  'tag={tagName}{&post_type}',
+  'author={authorId}{&post_type}',
+  'm={month}{&post_type}',
+  's={search}{&post_type}',
   'post_type={postType}',
 ] as const
 

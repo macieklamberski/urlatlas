@@ -28,7 +28,11 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/viewforum.php?f={forumId}',
     aliases: ['{scheme}://{host}{/base*}/feed.php?f={forumId}'],
   },
-  { key: 'board', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}',
+    aliases: ['{scheme}://{host}{/base*}/feed.php'],
+  },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}/{script}?mode={mode}&u={userId}',

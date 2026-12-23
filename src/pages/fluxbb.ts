@@ -9,13 +9,18 @@ const pages = urlRows([
     key: 'forum',
     main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}',
     aliases: ['{scheme}://{host}{/base*}/extern.php?fid={forumId}'],
+    checks: { forumId: digitsRegex },
   },
   {
     key: 'topic',
     main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}',
     aliases: ['{scheme}://{host}{/base*}/extern.php?tid={topicId}'],
   },
-  { key: 'board', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}',
+    aliases: ['{scheme}://{host}{/base*}/extern.php'],
+  },
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}/{script}?pid={postId}',

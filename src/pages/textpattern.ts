@@ -28,7 +28,12 @@ const pages = urlRows([
   },
   {
     key: 'site',
-    main: '{scheme}://{host}{/base*}{/tail*}?id={articleId}',
+    main: '{scheme}://{host}{/base*}/index.php?id={articleId}',
+    checks: { articleId: digitsRegex },
+  },
+  {
+    key: 'site',
+    main: '{scheme}://{host}/?id={articleId}',
     checks: { articleId: digitsRegex },
   },
   {
@@ -46,7 +51,7 @@ const pages = urlRows([
   { key: 'download', main: '{scheme}://{host}{/base*}/file_download/{id}{/tail*}' },
   {
     key: 'section',
-    main: '{scheme}://{host}{/base*}/{section}{/tail*}',
+    main: '{scheme}://{host}{/base*}/{section}{/tail*}{?id}',
     checks: { section: dotlessRegex },
   },
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },

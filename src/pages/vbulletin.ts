@@ -26,6 +26,11 @@ const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/clientscript/vbulletin-core.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup-{version}.js' },
+  {
+    key: 'script',
+    main: '{scheme}://{host}{/base*}/',
+    aliases: ['{scheme}://{host}{/base*}/external.php'],
+  },
   // A thread, a post or a member, whose friendly URL starts with its id too.
   {
     key: 'script',
@@ -59,7 +64,6 @@ const pages = urlRows([
     checks: { script: phpFileRegex },
   },
   { key: 'script', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
-  { key: 'script', main: '{scheme}://{host}{/base*}/' },
 ])
 
 export const vbulletin = definePageUrls(pages, { checks, lenient: { textCase: true } })
