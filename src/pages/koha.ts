@@ -24,12 +24,6 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?count,format,offset,sort_by,query*}',
     checks: { host: hasSearchTerms },
   },
-  // A search can name its order or its count more than once, which only an open query reads.
-  {
-    key: 'search',
-    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?query*}',
-    checks: { host: hasSearchTerms },
-  },
   // A list opens by its `op`, and a URL without one lists every list.
   {
     key: 'list',
@@ -48,6 +42,12 @@ const pages = urlRows([
   {
     key: 'opac',
     main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl?authid={recordId}',
+  },
+  // A search that names its order or its count twice keeps its terms, and builds no search feed.
+  {
+    key: 'opac',
+    main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl{?query*}',
+    checks: { host: hasSearchTerms },
   },
   { key: 'opac', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl' },
 ])

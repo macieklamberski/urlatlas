@@ -250,20 +250,6 @@ describe('koha', () => {
       expect(koha.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should build the search feed of a search page that names its order twice', () => {
-      const value =
-        'https://example.org/cgi-bin/koha/opac-search.pl?q=water&count=20&sort_by=relevance&sort_by=title_az'
-      const expected =
-        'https://example.org/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc&q=water'
-      const page = koha.pages.readUrl(value, { isAnyHost: true })
-      const options = {
-        values: page?.values,
-        rawValues: page?.rawValues,
-      }
-
-      expect(koha.feeds.getFeedUrl('search', options)).toBe(expected)
-    })
-
     it('should build the feed of a list', () => {
       const value = {
         scheme: 'https',
@@ -429,6 +415,21 @@ describe('koha', () => {
 
       expect(page?.key).toBe('list')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    it('should read a search that names its order twice as a catalog page', () => {
+      const value =
+        'https://example.org/cgi-bin/koha/opac-search.pl?q=water&sort_by=relevance&sort_by=title_az'
+      const page = koha.pages.readUrl(value, { isAnyHost: true })
+
+      expect(page?.key).toBe('opac')
+    })
+
+    it('should keep the terms of a search that names its order twice in its main URL', () => {
+      const value =
+        'https://example.org/cgi-bin/koha/opac-search.pl?q=water&sort_by=relevance&sort_by=title_az'
+
+      expect(koha.pages.getMainUrl(value, { isAnyHost: true })).toBe(value)
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {

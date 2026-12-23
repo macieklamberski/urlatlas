@@ -1,7 +1,5 @@
-import { isPlainObject, omit } from 'trousse'
-import type { UrlRawValues, UrlValues } from 'urlmason'
 import { checks, hosts } from '../pages/koha.js'
-import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
+import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
 // The feeds build under the install's host and the folder it sits in. A feed is claimed only on
@@ -36,25 +34,8 @@ const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-news-rss.pl' },
 ])
 
-// The format, order and paging of a search page. Its feed has its own, and a search page that names
-// one of them twice keeps it in its query.
-const feedParams = ['count', 'format', 'offset', 'sort_by']
-
-const dropFeedParams = <Values extends UrlValues | UrlRawValues>(values: Values): Values => {
-  const { query } = values
-
-  if (!isPlainObject(query)) {
-    return values
-  }
-
-  return { ...values, query: omit(query, feedParams) }
-}
-
-export const koha = withFeedBuildHooks(
-  defineFeedUrls('koha', feeds, {
-    hosts,
-    checks,
-    lenient: { tenantWww: true },
-  }),
-  { values: dropFeedParams, rawValues: dropFeedParams },
-)
+export const koha = defineFeedUrls('koha', feeds, {
+  hosts,
+  checks,
+  lenient: { tenantWww: true },
+})
