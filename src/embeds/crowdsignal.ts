@@ -25,8 +25,10 @@ const embeds = embedRows([
   {
     key: 'survey',
     main: 'https://{account}.survey.fm/{slug}?iframe=1',
-    aliases: ['https://{account}.crowdsignal.net/{slug}'],
-    page: { main: 'https://{account}.survey.fm/{slug}' },
+    page: {
+      main: 'https://{account}.survey.fm/{slug}',
+      aliases: ['https://{account}.crowdsignal.net/{slug}'],
+    },
   },
 ])
 

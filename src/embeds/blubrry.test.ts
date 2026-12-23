@@ -150,6 +150,12 @@ describe('blubrry', () => {
     expect(read?.values).toMatchObject({ showId: '3924797', episodeId: '153989314' })
   })
 
+  it('should read the ids the blubrry.com page of an episode names', () => {
+    const read = blubrry.readPageUrl('https://blubrry.com/3924797/153989314/')
+
+    expect(read?.values).toMatchObject({ showId: '3924797', episodeId: '153989314' })
+  })
+
   it.each(refusedPageValues)('should read no page from %s', (value) => {
     expect(blubrry.readPageUrl(value)).toBeUndefined()
   })

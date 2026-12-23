@@ -22,7 +22,6 @@ const embeds = embedRows([
       'https://anchor.fm/{show}/embed/episodes/{episode}',
       'https://anchor.fm/{show}/embed/episodes/{episode}/{audioId}',
       'https://anchor.fm/{show}/episodes/{episode}',
-      'https://anchor.fm/{show}/episodes/{episode}/{audioId}',
     ],
     page: {
       main: 'https://creators.spotify.com/pod/profile/{show}/episodes/{episode}',
@@ -34,6 +33,8 @@ const embeds = embedRows([
         'https://podcasters.spotify.com/pod/profile/{show}/episodes/{episode}/{audioId}',
         'https://podcasters.spotify.com/pod/show/{show}/episodes/{episode}',
         'https://podcasters.spotify.com/pod/show/{show}/episodes/{episode}/{audioId}',
+        'https://anchor.fm/{show}/episodes/{episode}',
+        'https://anchor.fm/{show}/episodes/{episode}/{audioId}',
       ],
     },
   },

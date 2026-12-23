@@ -92,7 +92,7 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://anchor.fm/angelo-irano/episodes/Il-bias-dellancoraggio-e26o3s7/a-aa3s36i',
     'episode',
-    { show: 'angelo-irano', episode: 'Il-bias-dellancoraggio-e26o3s7', audioId: 'a-aa3s36i' },
+    { show: 'angelo-irano', episode: 'Il-bias-dellancoraggio-e26o3s7' },
   ],
 ]
 
@@ -182,6 +182,19 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageCases: Array<EmbedCase> = [
+  [
+    'https://anchor.fm/axiomwellness/episodes/Setting-Intentions-e11vvkq',
+    'episode',
+    { show: 'axiomwellness', episode: 'Setting-Intentions-e11vvkq' },
+  ],
+  [
+    'https://anchor.fm/angelo-irano/episodes/Il-bias-dellancoraggio-e26o3s7/a-aa3s36i',
+    'episode',
+    { show: 'angelo-irano', episode: 'Il-bias-dellancoraggio-e26o3s7', audioId: 'a-aa3s36i' },
+  ],
+]
+
 describe('spotifyForCreators', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(spotifyForCreators, [value, key, params], false)
@@ -217,6 +230,10 @@ describe('spotifyForCreators', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(spotifyForCreators.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageCases)('should read %s as the page of the %s embed', (value, key, params) => {
+    expect(spotifyForCreators.readPageUrl(value)).toMatchObject({ key, values: params })
   })
 
   describe('edge spellings', () => {

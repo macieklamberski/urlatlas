@@ -119,6 +119,14 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageCases: Array<EmbedCase> = [
+  [
+    'https://15866845.crowdsignal.net/policies-on-updating-wikipedia-articles',
+    'survey',
+    { account: '15866845', slug: 'policies-on-updating-wikipedia-articles' },
+  ],
+]
+
 describe('crowdsignal', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(crowdsignal, [value, key, params], false)
@@ -134,6 +142,10 @@ describe('crowdsignal', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(crowdsignal.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageCases)('should read %s as the page of the %s embed', (value, key, params) => {
+    expect(crowdsignal.readPageUrl(value)).toMatchObject({ key, values: params })
   })
 
   describe('edge spellings', () => {

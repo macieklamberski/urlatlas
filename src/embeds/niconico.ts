@@ -30,9 +30,11 @@ const embeds = embedRows([
       '{scheme}://{host}/watch/{programId}',
       '{scheme}://{host}/thumb/{programId}',
       '{scheme}://{host}/thumb_watch/{programId}',
-      '{scheme}://nico.ms/{programId}',
     ],
-    page: { main: 'https://live.nicovideo.jp/watch/{programId}' },
+    page: {
+      main: 'https://live.nicovideo.jp/watch/{programId}',
+      aliases: ['{scheme}://nico.ms/{programId}'],
+    },
   },
   {
     key: 'video',
@@ -51,7 +53,10 @@ const embeds = embedRows([
     main: 'https://embed.nicovideo.jp/watch/{videoId}{?from}',
     aliases: ['{scheme}://nico.ms/{videoId}{?from}'],
     checks: { videoId: shortVideoIdRegex },
-    page: { main: 'https://www.nicovideo.jp/watch/{videoId}' },
+    page: {
+      main: 'https://www.nicovideo.jp/watch/{videoId}',
+      aliases: ['{scheme}://nico.ms/{videoId}'],
+    },
   },
 ])
 

@@ -36,7 +36,7 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', videoId: 'so38016254', from: '30' },
   ],
   ['https://nico.ms/1576909203', 'video', { scheme: 'https', videoId: '1576909203' }],
-  ['https://nico.ms/lv346883570', 'program', { scheme: 'https', programId: 'lv346883570' }],
+  ['https://nico.ms/lv346883570', 'program', { programId: 'lv346883570' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -84,6 +84,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://nico.ms/sm9', 'https://www.nicovideo.jp/watch/sm9'],
 ]
 
+const embedPageCases: Array<EmbedCase> = [
+  ['https://nico.ms/sm9', 'video', { videoId: 'sm9' }],
+  ['https://nico.ms/lv346883570', 'program', { programId: 'lv346883570' }],
+]
+
 describe('niconico', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(niconico, [value, key, params], false)
@@ -99,6 +104,10 @@ describe('niconico', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(niconico.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(embedPageCases)('should read %s as the page of the %s embed', (value, key, params) => {
+    expect(niconico.readPageUrl(value)).toMatchObject({ key, values: params })
   })
 
   it('should build the embed of a video', () => {
