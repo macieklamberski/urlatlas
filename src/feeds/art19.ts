@@ -4,4 +4,9 @@ import { feedRows } from '../utils/rows.js'
 // Stored feeds also name a show by its uuid, and the one segment placeholder claims both spellings.
 const feeds = feedRows([{ key: 'show', main: '{scheme}://rss.art19.com/{slug}' }])
 
-export const art19 = defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } })
+// A private feed can carry an `access_token`, and Art19 answers a show's feed the same with any
+// parameter, so a main URL keeps none.
+export const art19 = defineFeedUrls('art19', feeds, {
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+})

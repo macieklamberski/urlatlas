@@ -9,6 +9,7 @@ const feedClaimUrls = [
   'http://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
   'https://www.spreaker.com/user/7251878/episodes/feed',
+  'https://www.spreaker.com/show/12345/episodes/feed?key=abc123',
 ]
 
 const edgeFeedClaimUrls = [
@@ -25,6 +26,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.spreaker.com/user/8960064/episodes/feed',
     'http://www.spreaker.com/user/8960064/episodes/feed',
+  ],
+  [
+    'https://www.spreaker.com/show/12345/episodes/feed?key=abc123',
+    'https://www.spreaker.com/show/12345/episodes/feed',
   ],
 ]
 
