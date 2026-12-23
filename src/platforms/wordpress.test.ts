@@ -398,6 +398,35 @@ const pagedFeedCases: Array<FeedMainUrlCase> = [
     'https://example.wordpress.com/2024/06/page/2/?feed=rss',
     'https://example.wordpress.com/2024/06/feed/?paged=2',
   ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/?feed=rdf',
+    'https://example.wordpress.com/tag/travel/feed/rdf/?paged=3',
+  ],
+]
+
+// The spellings of a later page's feed that carry `paged`, on a site of its own domain.
+const pagedQueryCases: Array<FeedMainUrlCase> = [
+  ['https://example.com/?feed=rss&paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/?feed=rss2&paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/?paged=2&feed=rss2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/feed/rss/?paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/feed/rss2/?paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/feed/rss2?paged=2', 'https://example.com/feed/?paged=2'],
+  ['https://example.com/?feed=atom&paged=2', 'https://example.com/feed/atom/?paged=2'],
+  ['https://example.com/?feed=rdf&paged=2', 'https://example.com/feed/rdf/?paged=2'],
+  [
+    'https://example.com/category/news/?feed=rss2&paged=2',
+    'https://example.com/category/news/feed/?paged=2',
+  ],
+  [
+    'https://example.com/tag/travel/feed/rss2/?paged=2',
+    'https://example.com/tag/travel/feed/?paged=2',
+  ],
+  [
+    'https://example.com/author/alice/?feed=atom&paged=2',
+    'https://example.com/author/alice/feed/atom/?paged=2',
+  ],
+  ['https://example.com/2024/06/feed/rss/?paged=2', 'https://example.com/2024/06/feed/?paged=2'],
 ]
 
 // A path the paged rows refuse keeps the read of the rows behind them.
@@ -1533,6 +1562,23 @@ describe('wordpress', () => {
       const expected = 'https://example.com/category/news/feed/'
 
       expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it.each(pagedQueryCases)('should rewrite the paged feed %s to %s', (value, expected) => {
+      expect(wordpress.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
+    it('should keep a page segment that is no number in the path of a query feed', () => {
+      const value = 'https://example.wordpress.com/category/news/page/two/?feed=rss2'
+      const expected = 'https://example.wordpress.com/category/news/page/two/feed/'
+
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should read no feed on hypotheses.org for a paged /feed/rss/ path', () => {
+      const value = 'https://example.hypotheses.org/category/news/feed/rss/?paged=2'
+
+      expect(wordpress.feeds.getMainFeedUrl(value)).toBeUndefined()
     })
 
     it.each(unpagedArchiveUrls)('should keep %s, no later page of an archive', (value) => {

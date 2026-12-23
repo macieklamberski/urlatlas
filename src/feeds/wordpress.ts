@@ -76,6 +76,30 @@ const getTenantRows = /* #__NO_SIDE_EFFECTS__ */ (
   ]
 }
 
+// The feeds of the later pages of one archive. A spelling with `paged` that only an unpaged row
+// reads gets no main URL on an any-host read, since that main URL reads as the paged row.
+const getPagedRows = /* #__NO_SIDE_EFFECTS__ */ (
+  key: string,
+  archive: string,
+  spellings: Array<[FeedFormat, Array<string>]>,
+): Array<FeedUrlRow> => {
+  return spellings.map(([format, [main, ...aliases]]) => {
+    const queries = aliases.filter((alias) => alias.includes('?'))
+    const paths = aliases.filter((alias) => !alias.includes('?'))
+
+    return {
+      key,
+      main: `${archive}${main}?paged={paged}`,
+      format,
+      aliases: [
+        ...queries.map((query) => `${archive}/page/{paged}${query}`),
+        ...queries.map((query) => `${archive}${query}&paged={paged}`),
+        ...paths.map((path) => `${archive}${path}?paged={paged}`),
+      ],
+    }
+  })
+}
+
 // The feeds of the home or an archive and of its later pages. WordPress answers /page/2/feed/ with
 // a redirect to the listing's own feed, or with 404, so it is an alias of that feed.
 // /page/2/?feed=rss2 serves the posts of the second page at /feed/?paged=2, under the same key.
@@ -84,16 +108,12 @@ const getArchiveRows = /* #__NO_SIDE_EFFECTS__ */ (
   page: string,
 ): Array<FeedUrlRow> => {
   const archive = `${tenant}${page}`
-  const pagedRows = feedSpellings.map(([format, [main, ...aliases]]): FeedUrlRow => {
-    const queries = aliases.filter((alias) => alias.includes('?'))
-
-    return {
-      key,
-      main: `${archive}${main}?paged={paged}`,
-      format,
-      aliases: queries.map((query) => `${archive}/page/{paged}${query}`),
-    }
-  })
+  const pagedRows = [
+    ...getPagedRows(key, archive, feedRssSpellings).map((row) => {
+      return { ...row, checks: feedRssChecks }
+    }),
+    ...getPagedRows(key, archive, feedSpellings),
+  ]
   const rows = getTenantRows(key, page, postsFormats).map((row) => {
     const spellings = [row.main, ...(row.aliases ?? [])]
     const paths = spellings.filter((spelling) => !spelling.includes('?'))
