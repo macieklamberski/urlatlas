@@ -148,7 +148,7 @@ const refusedPageValues: Array<string> = [
   'not-a-url',
 ]
 
-const feedPageUrls: Array<EmbedMainUrlCase> = [
+const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://backend.deviantart.com/rss.xml?q=by:alice', 'https://www.deviantart.com/alice'],
   [
     'https://backend.deviantart.com/rss.xml?q=by%3Aalice+sort%3Atime+meta%3Aall',
@@ -432,7 +432,7 @@ describe('deviantart', () => {
   })
 
   describe('pages', () => {
-    it.each(feedPageUrls)(
+    it.each(feedPageMainUrlCases)(
       'should write the feed %s as the page it follows, %s',
       (value, expected) => {
         expectMainUrl(deviantart.pages, [value, expected], false)

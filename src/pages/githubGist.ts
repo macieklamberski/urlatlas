@@ -27,7 +27,11 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://{host}/{username}{/tail*}',
-    aliases: ['{scheme}://{host}/{username}.atom', '{scheme}://{host}/{username}/forks.atom'],
+    aliases: [
+      '{scheme}://{host}/{username}.atom',
+      '{scheme}://{host}/{username}/forks.atom',
+      '{scheme}://{host}/{username}/public.atom',
+    ],
   },
 ])
 
