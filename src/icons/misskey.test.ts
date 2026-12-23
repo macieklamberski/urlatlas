@@ -45,6 +45,14 @@ describe('misskey', () => {
     expect(misskey.readUrl(value, { isAnyHost: true })).toBeUndefined()
   })
 
+  it('should read an avatar URL of an account as its image', () => {
+    const value = 'https://misskey.io/avatar/@syuilo'
+    const match = misskey.readUrl(value, { isAnyHost: true })
+
+    expect(match?.key).toBe('profile')
+    expect(match?.row.isPlaceholder).toBeUndefined()
+  })
+
   it('should build the image of the owner of a posts feed', () => {
     const value = { username: 'syuilo' }
     const expected = 'https://misskey.io/avatar/@syuilo'

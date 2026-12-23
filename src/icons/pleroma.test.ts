@@ -26,6 +26,15 @@ describe('pleroma', () => {
     expect(entry?.pointers).toEqual(expected)
   })
 
+  it('should give the avatar pointer of the owner of a posts feed', () => {
+    const value = { username: 'captainepoch' }
+    const expected = ['/avatar']
+    const site = pleroma.forSite('https://stereophonic.space/users/captainepoch/feed.atom')
+    const entry = site?.getIconEntry('posts', value)
+
+    expect(entry?.pointers).toEqual(expected)
+  })
+
   it('should read the default avatar on any instance as a placeholder', () => {
     const value = 'https://stereophonic.space/images/avi.png'
     const isPlaceholder = pleroma.readUrl(value, { isAnyHost: true })?.row.isPlaceholder
