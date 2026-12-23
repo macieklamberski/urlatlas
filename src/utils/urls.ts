@@ -52,6 +52,9 @@ export const versionRegex = /^v\d+$/
 // `v`, digits and dots, as a version written `v2.5`.
 export const dottedVersionRegex = /^v[\d.]+$/
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+// Any parameter of a WordPress feed but the key that opens a member's: `wpmfeedkey` of the WishList
+// Member plugin and `feedkey` of Simple:Press. A site can filter its feed by any other name.
+export const wordpressQueryParamsRegex = /^(?!(?:wpmfeedkey|feedkey)$)/i
 
 // A value a row writes as the whole host of a URL. A trailing dot names the same host in DNS, but
 // the URL keeps it, so `social.example.com.` builds a feed URL no page links.
