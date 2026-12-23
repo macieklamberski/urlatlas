@@ -31,7 +31,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://v2.velog.io/rss', 'http://v3.velog.io/rss'],
 ]
 
-const feedLeftAloneUrls = ['https://v3.velog.io/rss/@alice_dev/', 'https://v3.velog.io/rss/']
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://v3.velog.io/rss/@alice_dev/', { key: 'velog:posts' }],
+  ['https://v3.velog.io/rss/', { key: 'velog:trending' }],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://v3.velog.io/rss/@alice_dev/', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://v2.velog.io/rss/alice_dev/', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://api.velog.io/rss/alice_dev/', 'https://v3.velog.io/rss/@alice_dev'],
+  ['https://v3.velog.io/rss/', 'https://v3.velog.io/rss'],
+  ['https://v2.velog.io/rss/', 'https://v3.velog.io/rss'],
+]
 
 const pageCases: Array<PageCase> = [
   ['https://velog.io/@alice', 'user', { username: 'alice' }],
@@ -61,6 +72,10 @@ describe('velog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expectFeedHint(velog, [value, expected], false)
+    })
+
+    it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(velog, [value, expected], true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -144,18 +159,12 @@ describe('velog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expectMainFeedUrl(velog, [value, expected], false)
     })
 
-    it('should return undefined for a posts feed with a trailing slash', () => {
-      const value = 'https://api.velog.io/rss/alice_dev/'
-
-      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+    it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(velog, [value, expected], true)
     })
 
     it('should return undefined for the feed path on the page host', () => {
