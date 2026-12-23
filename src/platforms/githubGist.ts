@@ -7,5 +7,5 @@ export const githubGist = definePlatform({
   feeds,
   pages,
   // Every Gist feed links the GitHub blog.
-  genericSites: ['https://github.blog/'],
+  placeholderSites: ['https://github.blog/'],
 })
