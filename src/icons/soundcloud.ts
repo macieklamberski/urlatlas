@@ -8,6 +8,14 @@ export const sizeRegex = /^(?:mini|tiny|small|badge|t67x67|large|t300x300|crop)$
 // An avatar comes in named sizes, `-large` at 100 pixels up to `-t500x500`, and so does an
 // `artworks-` cover. `-original` is the upload as it was, so it is read as written.
 const icons = iconRows([
+  // A user without an avatar gets the stock `default_avatar` image, in the same named sizes.
+  {
+    key: 'user',
+    main: '{scheme}://a1.sndcdn.com/images/default_avatar_t500x500.png',
+    aliases: ['{scheme}://a1.sndcdn.com/images/default_avatar_{size}.png'],
+    checks: { size: sizeRegex },
+    isPlaceholder: true,
+  },
   {
     key: 'user',
     main: '{scheme}://{host}/avatars-{image}-t500x500.{extension}',
