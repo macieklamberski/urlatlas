@@ -26,6 +26,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
     'http://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
   ],
+  [
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789&e=abcdef0123',
+    'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
