@@ -15,6 +15,7 @@ const embedCases: Array<EmbedCase> = [
 
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://asciinema.org/a/14/iframe/', 'recording', { id: '14' }],
+  ['https://www.asciinema.org/a/14/iframe', 'recording', { id: '14' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -43,6 +44,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://asciinema.org/A/14/IFRAME', 'https://asciinema.org/a/14/iframe'],
+  ['https://www.asciinema.org/a/14', 'https://asciinema.org/a/14/iframe'],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [

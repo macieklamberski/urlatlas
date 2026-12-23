@@ -6,7 +6,7 @@ import { embedRows } from '../utils/rows.js'
 // the same path on `podcasters.spotify.com`. A segment behind the episode, as its audio id, plays
 // the same episode. The player reads the show from the segment after any one word behind `/pod/`,
 // and an episode only behind `profile` or `show`: behind any other word it plays the show. An
-// episode's page on `anchor.fm` names the same episode as its player.
+// episode's page names the same episode as its player, on every host and with an audio id.
 const embeds = embedRows([
   {
     key: 'episode',
@@ -23,6 +23,20 @@ const embeds = embedRows([
       'https://anchor.fm/{show}/embed/episodes/{episode}/{audioId}',
       'https://anchor.fm/{show}/episodes/{episode}',
     ],
+    page: {
+      main: 'https://creators.spotify.com/pod/profile/{show}/episodes/{episode}',
+      aliases: [
+        'https://creators.spotify.com/pod/profile/{show}/episodes/{episode}/{audioId}',
+        'https://creators.spotify.com/pod/show/{show}/episodes/{episode}',
+        'https://creators.spotify.com/pod/show/{show}/episodes/{episode}/{audioId}',
+        'https://podcasters.spotify.com/pod/profile/{show}/episodes/{episode}',
+        'https://podcasters.spotify.com/pod/profile/{show}/episodes/{episode}/{audioId}',
+        'https://podcasters.spotify.com/pod/show/{show}/episodes/{episode}',
+        'https://podcasters.spotify.com/pod/show/{show}/episodes/{episode}/{audioId}',
+        'https://anchor.fm/{show}/episodes/{episode}',
+        'https://anchor.fm/{show}/episodes/{episode}/{audioId}',
+      ],
+    },
   },
   {
     key: 'show',

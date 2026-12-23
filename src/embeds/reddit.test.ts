@@ -88,6 +88,11 @@ const embedCases: Array<EmbedCase> = [
       slug: 'my_garden',
     },
   ],
+  [
+    'https://np.reddit.com/r/UFOs/comments/1ud4vfe/',
+    'post',
+    { scheme: 'https', host: 'np.reddit.com', subreddit: 'UFOs', postId: '1ud4vfe' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -128,6 +133,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://reddit.com/r/pics%2F..%2Fadmin/comments/dq4m1v/my_garden/',
     'https://embed.reddit.com/r/pics%2F..%2Fadmin/comments/dq4m1v/',
+  ],
+  [
+    'https://np.reddit.com/r/UFOs/comments/1ud4vfe/',
+    'https://embed.reddit.com/r/UFOs/comments/1ud4vfe/',
   ],
 ]
 

@@ -62,6 +62,11 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'video',
     { storyId: '131050832', mediaId: '131389645' },
   ],
+  [
+    'https://npr.org/player/embed/550179668/551339989',
+    'story',
+    { storyId: '550179668', mediaId: '551339989' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -109,6 +114,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://www.npr.org/v2/?i=365994454&m=365995120;t=audio',
     'https://www.npr.org/player/embed/365994454/365995120',
+  ],
+  [
+    'https://npr.org/embedded-video?storyId=g-s1-74060&mediaId=g-s1-74060-100',
+    'https://www.npr.org/embedded-video?storyId=g-s1-74060&mediaId=g-s1-74060-100',
   ],
 ]
 

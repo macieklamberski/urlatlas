@@ -11,10 +11,13 @@ const isFormHost = (host: string): boolean => {
   return startsWithAnyOf(host, 'form.') && brandDomainCheck(host.slice(host.indexOf('.') + 1))
 }
 
-// The page hosts only, since `files.jotform.com` and other subdomains serve uploads.
+// The page hosts only, since `files.jotform.com` and other subdomains serve uploads. The EU and
+// HIPAA hosts serve the forms of every account.
 const embedHosts = {
   exact: [
     isFormHost,
+    'eu.jotform.com',
+    'hipaa.jotform.com',
     'italian.jotform.com',
     'oembed.jotform.com',
     'pci.jotform.com',

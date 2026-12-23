@@ -4,7 +4,7 @@ import { hexRegex } from '../utils/urls.js'
 
 // The show pages moved from anchor.fm to podcasters.spotify.com and then to
 // creators.spotify.com, and each older host redirects a show's page to the next.
-export const hosts = { exact: ['creators.spotify.com', 'podcasters.spotify.com'] }
+export const hosts = { exact: ['creators.spotify.com', 'podcasters.spotify.com', 'anchor.fm'] }
 
 // A station id is hex, and a word in its place answers 404.
 export const checks = { stationId: hexRegex }

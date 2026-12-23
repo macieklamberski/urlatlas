@@ -3,7 +3,9 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-export const hosts = { exact: ['reddit.com', 'www.reddit.com', 'old.reddit.com', 'new.reddit.com'] }
+export const hosts = {
+  exact: ['reddit.com', 'www.reddit.com', 'old.reddit.com', 'new.reddit.com', 'np.reddit.com'],
+}
 
 const sorts = ['hot', 'new', 'rising', 'controversial', 'top', 'best']
 const subredditsSorts = ['new', 'popular']

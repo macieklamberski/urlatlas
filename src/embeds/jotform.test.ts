@@ -56,6 +56,16 @@ const embedCases: Array<EmbedCase> = [
     'form',
     { scheme: 'https', host: 'form.jotform.co.uk', id: '260493476454061' },
   ],
+  [
+    'https://eu.jotform.com/form/93085627230355',
+    'form',
+    { scheme: 'https', host: 'eu.jotform.com', id: '93085627230355' },
+  ],
+  [
+    'https://hipaa.jotform.com/260493476454061',
+    'form',
+    { scheme: 'https', host: 'hipaa.jotform.com', id: '260493476454061' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -99,6 +109,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://oembed.jotform.com/212921991643056#?secret=glKLMjyCzY',
     'https://form.jotform.com/212921991643056',
   ],
+  ['https://eu.jotform.com/form/93085627230355', 'https://form.jotform.com/93085627230355'],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
