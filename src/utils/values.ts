@@ -36,9 +36,9 @@ export const readPlusAsSpace = <Match extends { values: UrlValues; rawValues?: U
 }
 
 // The raw value of a URL written into a query value, with its own escapes escaped, so `a%23b` is
-// written `a%2523b` and reads back as given. A query reads a raw `+` as a space.
+// written `a%2523b` and reads back as given. The encoder throws on half of an emoji.
 export const toCarriedRawValue = (url: string): string => {
-  return url.replaceAll('%', '%25').replaceAll('+', '%2B')
+  return encodeURIComponent(url.toWellFormed())
 }
 
 // The host label of a name that may hold `_`, which a host cannot: a journal named `alice_b` is

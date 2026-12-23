@@ -387,6 +387,12 @@ describe('defineEmbedUrls with a carried URL', () => {
     expect(table.buildUrl('file', value)).toBe(expected)
   })
 
+  it('should build nothing from a carried URL that holds half of an emoji', () => {
+    const value = { file: 'https://example.com/a\ud83d.mp3' }
+
+    expect(table.buildUrl('file', value)).toBeUndefined()
+  })
+
   it('should build a carried URL with no escape as given', () => {
     const value = { file: 'https://example.com/a.mp3' }
     const expected = 'https://player.example.com/?file=https://example.com/a.mp3'
