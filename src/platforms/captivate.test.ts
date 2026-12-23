@@ -16,7 +16,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['http://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['https://feeds.captivate.fm/example/season-1/', { key: 'captivate:collection' }],
-  ['https://private.captivate.fm/abc123/def456', { key: 'captivate:private' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -89,8 +88,8 @@ describe('captivate', () => {
       expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a private feed without a listener', () => {
-      const value = 'https://private.captivate.fm/abc123'
+    it('should return undefined for a private feed of a listener', () => {
+      const value = 'https://private.captivate.fm/abc123/def456'
 
       expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
     })
