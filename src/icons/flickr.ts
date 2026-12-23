@@ -11,6 +11,7 @@ const checks = {
   userId: isFlickrNsid,
   id: isFlickrNsid,
   number: digitsRegex,
+  farm: digitsRegex,
   size: stockSizeRegex,
 }
 
@@ -32,7 +33,8 @@ const icons = iconRows([
     isPlaceholder: true,
   },
   // A member's buddyicon is 300 by 300 under `_r`, and 150, 100, 60 and 48 wide under `_l`, `_m`,
-  // `_s` and no suffix.
+  // `_s` and no suffix. An older path puts the farm number in front of the server, and any farm
+  // number serves the same file.
   {
     key: 'profile',
     main: '{scheme}://live.staticflickr.com/{server}/buddyicons/{nsid}_r.jpg',
@@ -42,6 +44,11 @@ const icons = iconRows([
       '{scheme}://{host}/{server}/buddyicons/{nsid}_m.jpg',
       '{scheme}://{host}/{server}/buddyicons/{nsid}_s.jpg',
       '{scheme}://{host}/{server}/buddyicons/{nsid}.jpg',
+      '{scheme}://{host}/{farm}/{server}/buddyicons/{nsid}_r.jpg',
+      '{scheme}://{host}/{farm}/{server}/buddyicons/{nsid}_l.jpg',
+      '{scheme}://{host}/{farm}/{server}/buddyicons/{nsid}_m.jpg',
+      '{scheme}://{host}/{farm}/{server}/buddyicons/{nsid}_s.jpg',
+      '{scheme}://{host}/{farm}/{server}/buddyicons/{nsid}.jpg',
     ],
   },
   // www.flickr.com redirects the buddyicon of an NSID to the image. A member page may name a path
