@@ -479,6 +479,17 @@ describe('omeka', () => {
       expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBe(expected)
     })
 
+    it('should escape an asterisk a browse query value holds', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        query: { search: 'map*' },
+      }
+      const expected = 'https://example.com/items/browse?search=map%2A&output=rss2'
+
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBe(expected)
+    })
+
     it('should build the items feed of the site a page is on', () => {
       const value = 'https://alice.omeka.net/items/show/123'
       const expected = 'https://alice.omeka.net/items/browse?output=rss2'

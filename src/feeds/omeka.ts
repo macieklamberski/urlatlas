@@ -108,15 +108,6 @@ const getFilteredValues = (values: UrlValues, key: string): UrlValues | undefine
   return values
 }
 
-const formReservedRegex = /[!'()*~]/g
-
-// PHP's `urlencode`, which Omeka's `http_build_query` applies to each name and value.
-const encodeFormPart = (value: string): string => {
-  return encodeURIComponent(value)
-    .replace(formReservedRegex, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)
-    .replaceAll('%20', '+')
-}
-
 // Omeka prints a browse feed link as the page's query in its order, form-encoded, then `output`:
 // a page on `?tags=art,design&search=old%20maps` prints
 // `?tags=art%2Cdesign&search=old+maps&output=rss2`.
@@ -129,12 +120,9 @@ const respellBrowseUrl = (url: string): string => {
   }
 
   parsedUrl.searchParams.delete('output')
-
-  const query = [...parsedUrl.searchParams, ['output', output]].map(([name, value]) => {
-    return `${encodeFormPart(name)}=${encodeFormPart(value)}`
-  })
-
-  parsedUrl.search = query.join('&')
+  parsedUrl.searchParams.append('output', output)
+  // PHP's `urlencode`, which Omeka prints with, escapes `*` and `URLSearchParams` does not.
+  parsedUrl.search = parsedUrl.searchParams.toString().replaceAll('*', '%2A')
 
   return parsedUrl.href
 }
