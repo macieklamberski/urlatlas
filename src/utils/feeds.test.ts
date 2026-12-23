@@ -769,6 +769,13 @@ describe('getMainFeedUrl with query parameters', () => {
     expect(table.getMainFeedUrl(value)).toBe(expected)
   })
 
+  it('should drop a first parameter with the ampersand entity after it', () => {
+    const value = 'https://example.com/feed?token=abc123&amp;tag=news'
+    const expected = 'https://example.com/feed?tag=news'
+
+    expect(table.getMainFeedUrl(value)).toBe(expected)
+  })
+
   it('should drop a parameter with an escaped name', () => {
     const value = 'https://example.com/feed?tag=news&feed%5Ftoken=abc123'
     const expected = 'https://example.com/feed?tag=news'

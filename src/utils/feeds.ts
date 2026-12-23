@@ -49,7 +49,7 @@ const keepQueryParams = (url: string, queryParams: RegExp): string => {
     return url
   }
 
-  parsedUrl.search = keptPairs.join('&')
+  parsedUrl.search = keptPairs.join('&').replace(ampersandEntityRegex, '')
 
   return parsedUrl.href
 }
