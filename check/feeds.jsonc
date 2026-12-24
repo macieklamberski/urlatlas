@@ -869,7 +869,8 @@
   },
   "homeland": {
     "homeland:node": "https://ruby-china.org/topics/node41/feed",
-    "homeland:topics": "https://ruby-china.org/topics/feed"
+    "homeland:topics": "https://ruby-china.org/topics/feed",
+    "homeland:user": "https://ruby-china.org/nine/feed"
   },
   "hubspot": {
     "hubspot:author": "https://weidert.com/blog/author/frank-isca/rss.xml",
