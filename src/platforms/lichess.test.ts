@@ -34,6 +34,8 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://lichess.org/@/alice/blog', 'blog', { username: 'alice' }],
   ['https://lichess.org/@/Alice/blog', 'blog', { username: 'Alice' }],
+  ['https://lichess.org/@/alice', 'blog', { username: 'alice' }],
+  ['https://lichess.org/@/Al-I_Ce', 'blog', { username: 'Al-I_Ce' }],
   ['https://lichess.org/@/alice/blog/how-to-report-a-bug/otcAwtvA', 'blog', { username: 'alice' }],
   ['https://lichess.org/blog/community', 'community', {}],
   ['https://lichess.org/blog/community?filter=best', 'community', {}],
@@ -49,13 +51,14 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
+  ['https://lichess.org/@/alice/', 'blog', { username: 'alice' }],
   ['https://lichess.org/blog/community/', 'community', {}],
   ['https://lichess.org/Blog/', 'officialBlog', {}],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://lichess.org/',
-  'https://lichess.org/@/alice',
+  'https://lichess.org/@/a.b',
   'https://lichess.org/@/a.b/blog',
   'https://lichess.org/abcd/blog/community',
   'https://lichess.org/blog/topic',

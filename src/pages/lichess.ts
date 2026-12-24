@@ -15,6 +15,12 @@ const pages = urlRows([
     main: '{scheme}://lichess.org/@/{username}/blog{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
+  // The profile of a user, whose one feed is the user's blog.
+  {
+    key: 'blog',
+    main: '{scheme}://lichess.org/@/{username}',
+    checks: { username: wordOrHyphenRegex },
+  },
   { key: 'community', main: '{scheme}://lichess.org/blog/community' },
   { key: 'community', main: '{scheme}://lichess.org/{language}/blog/community' },
   { key: 'topic', main: '{scheme}://lichess.org/blog/topic/{topic}{/tail*}' },
