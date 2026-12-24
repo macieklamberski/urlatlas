@@ -74,6 +74,7 @@ const pages = urlRows([
     main: '{scheme}://{host}{/tail*}?listType={uploads}&list={user}',
     checks: { uploads: userUploadsListTypeRegex },
   },
+  { key: 'post', main: '{scheme}://{host}/post/{postId}' },
   { key: 'other', main: '{scheme}://{host}{/tail*}' },
 ])
 
