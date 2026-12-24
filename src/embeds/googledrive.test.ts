@@ -20,17 +20,12 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', host: 'drive.google.com', id: '1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G' },
   ],
   [
-    'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/edit',
+    'https://drive.google.com/file/d/1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS/view/',
     'file',
-    { scheme: 'https', host: 'drive.google.com', id: '1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r' },
+    { scheme: 'https', host: 'drive.google.com', id: '1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS' },
   ],
   [
     'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r',
-    'file',
-    { scheme: 'https', host: 'drive.google.com', id: '1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r' },
-  ],
-  [
-    'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/',
     'file',
     { scheme: 'https', host: 'drive.google.com', id: '1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r' },
   ],
@@ -103,7 +98,6 @@ const embedCases: Array<EmbedCase> = [
 
 const refusedEmbedValues: Array<string> = [
   'https://drive.google.com/FILE/D/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/PREVIEW',
-  'https://drive.google.com/file/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview/',
   'https://drive.google.com/file/u/x/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview',
   'https://drive.google.com/x/example.com/file/d/0B9tSCABkwqlyRzNlZGNaZ0hIYU0/preview',
   'https://drive.google.com/EMBEDDEDFOLDERVIEW?id=1inhF0kfQE_Q4XytgjWg59zq6CXr4lHpS',

@@ -7,18 +7,15 @@ import { embedRows } from '../utils/rows.js'
 const embedHosts = { exact: ['scratch.mit.edu', 'alpha.scratch.mit.edu'] }
 
 // The player answers the same shell for any id, and the project API names the id. The legacy
-// `/projects/embed/{id}/` answers 301 onto the player. The project's page, its editor and its
-// fullscreen view name the same project, and refuse framing.
+// `/projects/embed/{id}/` answers 301 onto the player. The project's page and any page under it,
+// such as its editor, name the same project. The page and the editor refuse framing.
 const embeds = embedRows([
   {
     key: 'project',
     main: 'https://scratch.mit.edu/projects/{id}/embed',
     aliases: [
-      '{scheme}://{host}/projects/{id}/embed',
-      '{scheme}://{host}/projects/embed/{id}/',
-      '{scheme}://{host}/projects/{id}/editor',
-      '{scheme}://{host}/projects/{id}/fullscreen',
-      '{scheme}://{host}/projects/{id}/',
+      '{scheme}://{host}/projects/embed/{id}{/tail*}',
+      '{scheme}://{host}/projects/{id}{/tail*}',
     ],
     page: { main: 'https://scratch.mit.edu/projects/{id}/' },
   },
