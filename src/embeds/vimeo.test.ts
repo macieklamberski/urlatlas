@@ -151,6 +151,8 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.vimeo.com/video/76979871?h=a52724358e#t=',
     'https://player.vimeo.com/video/76979871?h=a52724358e',
   ],
+  ['https://player.vimeo.com/video/76979871#t=30&end=', 'https://player.vimeo.com/video/76979871'],
+  ['https://player.vimeo.com/video/76979871#t=30&t=40', 'https://player.vimeo.com/video/76979871'],
   ['https://player.vimeo.com/video/76979871#t=90', 'https://player.vimeo.com/video/76979871#t=90'],
   ['https://vimeo.com/76979871#t=30s', 'https://player.vimeo.com/video/76979871#t=30s'],
   [
@@ -386,7 +388,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://player.vimeo.com/video/76979871?loop=1', 'https://vimeo.com/76979871'],
   ['https://player.vimeo.com/video/76979871?h=a52724358e', 'https://vimeo.com/76979871/a52724358e'],
+  [
+    'https://player.vimeo.com/video/76979871?h=a52724358e#t=',
+    'https://vimeo.com/76979871/a52724358e',
+  ],
+  ['https://secure.vimeo.com/76979871', 'https://vimeo.com/76979871'],
   ['https://vimeo.com/76979871/a52724358e?t=30', 'https://vimeo.com/76979871/a52724358e'],
+  ['https://vimeo.com/76979871/a52724358e#t=', 'https://vimeo.com/76979871/a52724358e'],
   ['https://vimeo.com/showcase/5371408/embed', 'https://vimeo.com/showcase/5371408'],
   ['https://vimeo.com/event/4250496/embed', 'https://vimeo.com/event/4250496'],
   [
