@@ -13,8 +13,8 @@ const isHomepageDomain = (domain: string): boolean => {
   return isAnyOf(domain, homepageDomains)
 }
 
-// A shop or a homepage sits on a tenant host or on its own domain. Any other host of a tenant domain
-// is the platform's own.
+// A shop or a homepage sits on a tenant host or on its own domain. Any other host of a tenant
+// domain is the platform's own.
 const pages = urlRows([
   {
     key: 'homepage',
