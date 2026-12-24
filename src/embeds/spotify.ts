@@ -11,8 +11,8 @@ const checks = { id: itemIdRegex, language: isLocale }
 // item's page names the same item, and its `intl-{language}` spelling answers 302 to it. The
 // podcast player's `embed-podcast` route and a show's or an episode's `/video` player play the same
 // item. A playlist under its owner answers 301 to the playlist. The `uri` parameter names the item
-// as a Spotify URI, on the player route and on the retired `embed.spotify.com`, whose owner
-// spelling answers 404 today. The retired web player on `play.spotify.com` answers 301 to the
+// as a Spotify URI, on the player route and on the retired `embed.spotify.com`. Its owner spelling
+// answers 404 on both today. The retired web player on `play.spotify.com` answers 301 to the
 // item's page on `open.spotify.com`, the same path.
 const embeds = embedRows([
   {
@@ -54,6 +54,7 @@ const embeds = embedRows([
       'https://open.spotify.com/user/{user}/playlist/{id}{?t}',
       'https://play.spotify.com/user/{user}/playlist/{id}',
       'https://open.spotify.com/embed?uri=spotify:playlist:{id}',
+      'https://open.spotify.com/embed?uri=spotify:user:{user}:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:playlist:{id}',
       'https://embed.spotify.com/?uri=spotify:user:{user}:playlist:{id}',
     ],
