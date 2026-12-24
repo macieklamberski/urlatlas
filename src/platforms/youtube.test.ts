@@ -376,6 +376,27 @@ const pageCases: Array<PageCase> = [
     'other',
     { scheme: 'https', host: 'www.youtube.com' },
   ],
+  [
+    'https://www.youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB',
+    'post',
+    { scheme: 'https', host: 'www.youtube.com', postId: 'UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB' },
+  ],
+  [
+    'https://m.youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB?app=desktop',
+    'post',
+    { scheme: 'https', host: 'm.youtube.com', postId: 'UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB' },
+  ],
+  [
+    'https://www.youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA/community?lb=UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB',
+    'channel',
+    { scheme: 'https', host: 'www.youtube.com', channelId: 'UCX6OQ3DkcsbYNE6H8uQQuVA' },
+  ],
+  ['https://www.youtube.com/post', 'other', { scheme: 'https', host: 'www.youtube.com' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -406,6 +427,11 @@ const edgePageCases: Array<PageCase> = [
     { scheme: 'https', host: 'youtube.com', videoId: 'abc123', list: 'PL1' },
   ],
   ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB/',
+    'post',
+    { scheme: 'https', host: 'youtube.com', postId: 'UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel']
