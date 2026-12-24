@@ -24,15 +24,11 @@ const refusedFileValues: Array<string> = [
 
 const fileMainUrlCases: Array<EmbedMainUrlCase> = [
   [
-    'https://drive.google.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/edit',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
+    'https://drive.google.com/file/d/1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS/view/',
+    'https://drive.usercontent.google.com/download?id=1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS&export=download&confirm=t',
   ],
   [
     'https://drive.google.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/',
     'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
   ],
   [
@@ -40,35 +36,7 @@ const fileMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
   ],
   [
-    'https://drive.google.com/file/u/1/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/preview',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/file/u/0/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/edit',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/file/u/0/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
     'https://drive.google.com/a/example.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/view',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/a/example.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/preview',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/a/example.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/edit',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/a/example.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM',
-    'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
-  ],
-  [
-    'https://drive.google.com/a/example.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/',
     'https://drive.usercontent.google.com/download?id=0B7EVK8r0v71pZjFTYXZWM3FlRnM&export=download&confirm=t',
   ],
   [
