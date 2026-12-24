@@ -5,8 +5,8 @@ import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 
 const formHostPrefixes = ['form.', 'secure.']
 
-// The form host and its `secure.` twin on jotform.com, .ca, .co, .me and .us, and on the
-// regional and legacy jotformeu.com, jotformpro.com and jotformz.com, all serving the same form ids.
+// The form host and its `secure.` twin on jotform.com, .ca, .co, .me and .us, and on the regional
+// and legacy jotformeu.com, jotformpro.com and jotformz.com, all serving the same form ids.
 const brandDomainCheck = getBrandDomainCheck(['jotform', 'jotformeu', 'jotformpro', 'jotformz'])
 
 const isFormHost = (host: string): boolean => {
