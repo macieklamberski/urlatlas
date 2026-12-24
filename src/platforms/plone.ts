@@ -1,5 +1,5 @@
-import { plone as feeds } from '../feeds/plone.js'
-import { plone as pages } from '../pages/plone.js'
+import { plone as feeds } from '../tables/feeds/plone.js'
+import { plone as pages } from '../tables/pages/plone.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const plone = definePlatform({
