@@ -47,6 +47,12 @@ const pages = urlRows([
     aliases: ['{scheme}://{host}/groups{/group*}.atom'],
   },
   { key: 'user', main: '{scheme}://{host}/users/{user}{/tail*}' },
+  // The projects that carry a topic, above the project rows that would read the route as a project.
+  {
+    key: 'topic',
+    main: '{scheme}://{host}/explore/projects/topics/{topic}',
+    aliases: ['{scheme}://{host}/explore/projects/topics/{topic}.atom'],
+  },
   {
     key: 'branch',
     main: '{scheme}://{host}{/project*}/-/commits/{branch}{/file*}',
