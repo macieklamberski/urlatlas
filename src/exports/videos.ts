@@ -1,4 +1,4 @@
-export { flickr } from '../videos/flickr.js'
-export { giphy } from '../videos/giphy.js'
-export { imgur } from '../videos/imgur.js'
-export { substack } from '../videos/substack.js'
+export { flickr } from '../tables/videos/flickr.js'
+export { giphy } from '../tables/videos/giphy.js'
+export { imgur } from '../tables/videos/imgur.js'
+export { substack } from '../tables/videos/substack.js'

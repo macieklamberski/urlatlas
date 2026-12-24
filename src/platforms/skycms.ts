@@ -1,5 +1,5 @@
-import { skycms as feeds } from '../feeds/skycms.js'
-import { skycms as pages } from '../pages/skycms.js'
+import { skycms as feeds } from '../tables/feeds/skycms.js'
+import { skycms as pages } from '../tables/pages/skycms.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const skycms = definePlatform({

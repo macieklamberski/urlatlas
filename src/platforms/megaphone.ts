@@ -1,5 +1,5 @@
-import { megaphone as feeds } from '../feeds/megaphone.js'
-import { hosts, megaphone as pages } from '../pages/megaphone.js'
+import { megaphone as feeds } from '../tables/feeds/megaphone.js'
+import { hosts, megaphone as pages } from '../tables/pages/megaphone.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const megaphone = definePlatform({
