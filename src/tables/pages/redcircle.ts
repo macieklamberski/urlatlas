@@ -1,0 +1,16 @@
+import { definePageUrls } from '../../utils/pages.js'
+import { urlRows } from '../../utils/rows.js'
+import { uuidRegex } from '../../utils/urls.js'
+
+export const hosts = { exact: ['redcircle.com', 'www.redcircle.com'] }
+
+// A feed is named by its show's uuid, never by the slug of the show page.
+export const checks = { showUuid: uuidRegex }
+
+// A show page under its slug names the show uuid in its `og:url` alone.
+const pages = urlRows([
+  { key: 'show', main: '{scheme}://{host}/shows/{showUuid}{/tail*}' },
+  { key: 'slug', main: '{scheme}://{host}/shows/{slug}{/tail*}' },
+])
+
+export const redcircle = definePageUrls(pages, { hosts, checks, lenient: { textCase: true } })

@@ -1,5 +1,5 @@
-import { tildes as feeds } from '../feeds/tildes.js'
-import { hosts, tildes as pages } from '../pages/tildes.js'
+import { tildes as feeds } from '../tables/feeds/tildes.js'
+import { hosts, tildes as pages } from '../tables/pages/tildes.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const tildes = definePlatform({
