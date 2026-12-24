@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import { isYoutubeFeedPlaylistId } from '../pages/youtube.js'
+import { isYoutubeFeedPlaylistId } from '../tables/pages/youtube.js'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { youtube } from './youtube.js'
 
 const pageHosts: Array<string> = [
@@ -314,6 +314,96 @@ const pageCases: Array<PageCase> = [
   ['https://youtube.com/', 'other', { scheme: 'https', host: 'youtube.com' }],
   ['https://youtu.be/', 'other', { scheme: 'https', host: 'youtu.be' }],
   ['https://youtube.com/channel/abc', 'other', { scheme: 'https', host: 'youtube.com' }],
+  [
+    'https://www.youtube.com/watch/dQw4w9WgXcQ',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ' },
+  ],
+  [
+    'https://www.youtube.com/watch/dQw4w9WgXcQ?list=PL1',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/v/dQw4w9WgXcQ?version=3',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ' },
+  ],
+  [
+    'https://www.youtube.com/v/dQw4w9WgXcQ?list=PL1',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/e/dQw4w9WgXcQ',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ' },
+  ],
+  [
+    'https://www.youtube.com/e/dQw4w9WgXcQ?list=PL1',
+    'watch',
+    { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/watch/dQw4w9WgXcQ?v=9bZkp7q19f0',
+    'player',
+    { scheme: 'https', host: 'www.youtube.com', videoId: '9bZkp7q19f0' },
+  ],
+  [
+    'https://www.youtube.com/v/playlist?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/v/videoseries?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/watch/videoseries?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/e/videoseries?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/v/videoseries',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
+  [
+    'https://www.youtube.com/v/videoseries?list=WL',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
+  [
+    'https://www.youtube.com/v/videoseries?list=alice&listType=user_uploads',
+    'user-uploads',
+    { scheme: 'https', host: 'www.youtube.com', user: 'alice', uploads: 'user_uploads' },
+  ],
+  [
+    'https://www.youtube.com/e/playlist?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/watch/live_stream?v=9bZkp7q19f0',
+    'player',
+    { scheme: 'https', host: 'www.youtube.com', videoId: '9bZkp7q19f0' },
+  ],
+  [
+    'https://www.youtube.com/v/live_stream',
+    'live-stream',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
+  [
+    'https://www.youtube.com/v/live_stream?channel=UC1234567890123456789012',
+    'live-stream',
+    { scheme: 'https', host: 'www.youtube.com', channelId: 'UC1234567890123456789012' },
+  ],
   ['https://youtube.com/watch', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
     'https://music.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
@@ -376,6 +466,27 @@ const pageCases: Array<PageCase> = [
     'other',
     { scheme: 'https', host: 'www.youtube.com' },
   ],
+  [
+    'https://www.youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB',
+    'post',
+    { scheme: 'https', host: 'www.youtube.com', postId: 'UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB' },
+  ],
+  [
+    'https://m.youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB?app=desktop',
+    'post',
+    { scheme: 'https', host: 'm.youtube.com', postId: 'UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB' },
+  ],
+  [
+    'https://www.youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA/community?lb=UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB',
+    'channel',
+    { scheme: 'https', host: 'www.youtube.com', channelId: 'UCX6OQ3DkcsbYNE6H8uQQuVA' },
+  ],
+  ['https://www.youtube.com/post', 'other', { scheme: 'https', host: 'www.youtube.com' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -406,6 +517,18 @@ const edgePageCases: Array<PageCase> = [
     { scheme: 'https', host: 'youtube.com', videoId: 'abc123', list: 'PL1' },
   ],
   ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://youtube.com/post/UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB/',
+    'post',
+    { scheme: 'https', host: 'youtube.com', postId: 'UgkxeIP_G_VzwOLlITj4J7f-EbrODuxfeodB' },
+  ],
+]
+
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.youtube.com/watch/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+  ['https://www.youtube.com/v/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+  ['https://www.youtube.com/e/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+  ['https://www.youtube.com/v/videoseries?list=PL1', 'https://www.youtube.com/playlist?list=PL1'],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel']
@@ -757,6 +880,10 @@ describe('youtube', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(youtube.pages, [value, key, params], false)
+    })
+
+    it.each(pageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expectMainUrl(youtube.pages, [value, expected], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
