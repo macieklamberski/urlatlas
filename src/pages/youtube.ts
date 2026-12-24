@@ -1,7 +1,8 @@
+import { isAnyOf } from 'trousse'
 import { youtubeChannelIdRegex } from '../embeds/youtube.js'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { wordRegex } from '../utils/urls.js'
+import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 export const hosts = {
   exact: [
@@ -28,16 +29,20 @@ export const isYoutubeFeedPlaylistId = (value: string): boolean => {
 const playlistListTypeRegex = /^playlist$/i
 const userUploadsListTypeRegex = /^user_uploads$/i
 
-// `/v/videoseries` plays the playlist in `list` and `live_stream` a channel's stream, and both would
-// pass as a video ID of the same length.
-const videoIdRegex = /^(?!(?:videoseries|live_stream)$)[\w-]+$/i
+// `/v/videoseries` plays the playlist in `list` and `/v/live_stream` a channel's stream. Both names
+// would pass as a video ID of the same length.
+const playerRoutes = ['videoseries', 'live_stream']
+
+const isVideoId = (value: string): boolean => {
+  return wordOrHyphenRegex.test(value) && !isAnyOf(value, playerRoutes)
+}
 
 // A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
 // hyphens. A page of any kind may carry a playlist in `list`.
 const pageChecks = {
   channelId: youtubeChannelIdRegex,
   format: wordRegex,
-  videoId: videoIdRegex,
+  videoId: isVideoId,
   list: isYoutubeFeedPlaylistId,
   listType: playlistListTypeRegex,
 }
