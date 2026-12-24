@@ -1,7 +1,7 @@
 import { youtubeChannelIdRegex } from '../embeds/youtube.js'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
-import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { wordRegex } from '../utils/urls.js'
 
 export const hosts = {
   exact: [
@@ -28,12 +28,16 @@ export const isYoutubeFeedPlaylistId = (value: string): boolean => {
 const playlistListTypeRegex = /^playlist$/i
 const userUploadsListTypeRegex = /^user_uploads$/i
 
+// `/v/videoseries` plays the playlist in `list` and `live_stream` a channel's stream, and both would
+// pass as a video ID of the same length.
+const videoIdRegex = /^(?!(?:videoseries|live_stream)$)[\w-]+$/i
+
 // A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
 // hyphens. A page of any kind may carry a playlist in `list`.
 const pageChecks = {
   channelId: youtubeChannelIdRegex,
   format: wordRegex,
-  videoId: wordOrHyphenRegex,
+  videoId: videoIdRegex,
   list: isYoutubeFeedPlaylistId,
   listType: playlistListTypeRegex,
 }
@@ -58,8 +62,24 @@ const pages = urlRows([
   { key: 'handle', main: '{scheme}://{host}/user/{user}{/tail*}' },
   { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}{?list,listType}' },
   { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}' },
-  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}{&list,listType}' },
-  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}' },
+  {
+    key: 'watch',
+    main: '{scheme}://{host}/watch?v={videoId}{&list,listType}',
+    aliases: [
+      '{scheme}://{host}/watch/{videoId}{?list,listType}',
+      '{scheme}://{host}/v/{videoId}{?list,listType}',
+      '{scheme}://{host}/e/{videoId}{?list,listType}',
+    ],
+  },
+  {
+    key: 'watch',
+    main: '{scheme}://{host}/watch?v={videoId}',
+    aliases: [
+      '{scheme}://{host}/watch/{videoId}',
+      '{scheme}://{host}/v/{videoId}',
+      '{scheme}://{host}/e/{videoId}',
+    ],
+  },
   { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}{?list,listType}' },
   { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}' },
   { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}{?list,listType}' },
