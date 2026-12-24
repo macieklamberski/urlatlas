@@ -1,15 +1,28 @@
+import { isAnyOf } from 'trousse'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 
-export const hosts = { tenant: ['ocnk.net'] }
+// Ocnk runs shops on `ocnk.net` and sells its homepage builder on three domains of its own.
+const homepageDomains = ['ocnk.me', 'salon.tm', 'style.tm']
+
+export const hosts = { tenant: ['ocnk.net', ...homepageDomains] }
 
 const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
-// A shop sits on a tenant host or on its own domain. Any other host of ocnk.net is the platform's
-// own.
+const isHomepageDomain = (domain: string): boolean => {
+  return isAnyOf(domain, homepageDomains)
+}
+
+// A shop or a homepage sits on a tenant host or on its own domain. Any other host of a tenant domain
+// is the platform's own.
 const pages = urlRows([
+  {
+    key: 'homepage',
+    main: '{scheme}://{homepage}.{domain}{/tail*}',
+    checks: { domain: isHomepageDomain },
+  },
   { key: 'shop', main: '{scheme}://{shop}.{domain}{/tail*}' },
-  // Every shop template loads the cart script from its `/res/{template}/js/` folder, on its own
+  // Every template loads the cart script from its `/res/{template}/js/` folder, on its own
   // domain too: `ocnk.js` in the PC templates, `pack/ocnk-min.js` in the responsive ones.
   { key: 'asset', main: '{scheme}://{host}/res/{template}/js/ocnk.js' },
   { key: 'asset', main: '{scheme}://{host}/res/{template}/js/pack/ocnk-min.js' },
