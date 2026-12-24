@@ -2512,6 +2512,7 @@
     "writefreely:reader": "https://people.kernel.org/read/feed/",
     "writefreely:tag": "https://blog.kaisbettaieb.dev/tag:coolify/feed/"
   },
+  // The hosted boards on community.forum answer every script with a bot challenge.
   "xenforo": {
     "xenforo:forum": "https://voz.vn/f/diem-bao.33/index.rss",
     "xenforo:site": "https://voz.vn/f/-/index.rss"

@@ -1,9 +1,38 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { xenforo } from './xenforo.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.community.forum/forums/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.community.forum/f/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.community.forum/forums/general.17/index.rss', { key: 'xenforo:forum' }],
+  ['https://example.community.forum/f/general.17/index.rss', { key: 'xenforo:forum' }],
+]
+
+const feedUnclaimedTenantUrls = [
+  'https://community.forum/forums/-/index.rss',
+  'https://example.community.forum/',
+  'https://example.community.forum/forums/general.17/',
+  'https://example.community.forum/whats-new/latest-activity/index.rss',
+  'https://example.community.forum/resources/categories/tools.3/index.rss',
+  'https://community.forum.example.com/forums/-/index.rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.community.forum/',
+    'board',
+    { scheme: 'https', host: 'example.community.forum' },
+  ],
+  [
+    'https://example.community.forum/forums/general.17/',
+    'forum',
+    { scheme: 'https', host: 'example.community.forum', forumPath: 'general.17' },
+  ],
+]
 
 const feedUnclaimedUrls = [
   'https://example.com/forums/general.17/index.rss',
@@ -45,6 +74,14 @@ const refusedAnyHostPageValues: Array<string> = ['example://example.com/forums/n
 
 describe('xenforo', () => {
   describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(xenforo, [value, expected], false)
+    })
+
+    it.each(feedUnclaimedTenantUrls)('should return undefined for %s', (value) => {
+      expect(xenforo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it.each(feedUnclaimedUrls)(
       'should return undefined for %s, which names no platform',
       (value) => {
@@ -224,6 +261,12 @@ describe('xenforo', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should keep the board feed of a hosted board, already a main URL', () => {
+      const value = 'https://example.community.forum/forums/-/index.rss'
+
+      expect(getMainFeedUrl(value, [xenforo])).toBe(value)
+    })
+
     it('should return undefined for a site feed over http', () => {
       const value = 'http://example.com/f/-/index.rss'
 
@@ -232,6 +275,10 @@ describe('xenforo', () => {
   })
 
   describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(xenforo.pages, [value, key, params], false)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(xenforo.pages, [value, key, params], false, { isAnyHost: true })
     })
