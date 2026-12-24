@@ -1,6 +1,6 @@
 export { defaultPlatforms } from '../defaults.js'
-export { isFlickrNsid } from '../pages/flickr.js'
 export * from '../platforms.js'
+export { isFlickrNsid } from '../tables/pages/flickr.js'
 export type {
   EmbedPageOptions,
   EmbedUrlTable,
