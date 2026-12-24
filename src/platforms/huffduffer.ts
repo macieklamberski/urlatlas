@@ -1,5 +1,5 @@
-import { huffduffer as feeds } from '../feeds/huffduffer.js'
-import { hosts, huffduffer as pages } from '../pages/huffduffer.js'
+import { huffduffer as feeds } from '../tables/feeds/huffduffer.js'
+import { hosts, huffduffer as pages } from '../tables/pages/huffduffer.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const huffduffer = definePlatform({

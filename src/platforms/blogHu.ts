@@ -1,5 +1,5 @@
-import { blogHu as feeds } from '../feeds/blogHu.js'
-import { hosts, blogHu as pages } from '../pages/blogHu.js'
+import { blogHu as feeds } from '../tables/feeds/blogHu.js'
+import { hosts, blogHu as pages } from '../tables/pages/blogHu.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const blogHu = definePlatform({

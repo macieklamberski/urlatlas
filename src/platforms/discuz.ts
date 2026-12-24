@@ -1,5 +1,5 @@
-import { discuz as discuzFeeds, discuzLegacy as discuzLegacyFeeds } from '../feeds/discuz.js'
-import { discuzLegacy as discuzLegacyPages, discuz as discuzPages } from '../pages/discuz.js'
+import { discuz as discuzFeeds, discuzLegacy as discuzLegacyFeeds } from '../tables/feeds/discuz.js'
+import { discuzLegacy as discuzLegacyPages, discuz as discuzPages } from '../tables/pages/discuz.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const discuz = definePlatform({

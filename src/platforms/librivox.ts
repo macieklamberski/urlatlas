@@ -1,5 +1,5 @@
-import { librivox as feeds } from '../feeds/librivox.js'
-import { hosts, librivox as pages } from '../pages/librivox.js'
+import { librivox as feeds } from '../tables/feeds/librivox.js'
+import { hosts, librivox as pages } from '../tables/pages/librivox.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const librivox = definePlatform({
