@@ -27,6 +27,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.livedoor.blog/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
+  [
+    'http://blog.livedoor.jp/example/archives/cat_24573.xml',
+    { key: 'livedoor-blog:category', format: 'rdf' },
+  ],
 ]
 
 const feedMainUrls = [
@@ -34,11 +38,16 @@ const feedMainUrls = [
   'http://example.blog.jp/index.rdf',
   'http://blog.livedoor.jp/example/index.rdf',
   'http://blog.livedoor.jp/example/atom.xml',
+  'http://blog.livedoor.jp/example/archives/cat_24573.xml',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://blog.livedoor.jp/example/index.rdf', 'http://blog.livedoor.jp/example/index.rdf'],
   ['https://blog.livedoor.jp/example/atom.xml', 'http://blog.livedoor.jp/example/atom.xml'],
+  [
+    'https://blog.livedoor.jp/example/archives/cat_24573.xml',
+    'http://blog.livedoor.jp/example/archives/cat_24573.xml',
+  ],
 ]
 
 const feedLeftAloneUrls = [
@@ -88,6 +97,17 @@ const pageCases: Array<PageCase> = [
   ['http://blog.livedoor.jp/example/', 'blog', { blog: 'example' }],
   ['https://blog.livedoor.jp/example/', 'blog', { blog: 'example' }],
   ['http://blog.livedoor.jp/example/archives/12345678.html', 'blog', { blog: 'example' }],
+  ['http://blog.livedoor.jp/guide/', 'blog', { blog: 'guide' }],
+  [
+    'http://blog.livedoor.jp/example/archives/cat_24573.html',
+    'category',
+    { blog: 'example', category: '24573' },
+  ],
+  [
+    'http://blog.livedoor.jp/example/archives/cat_24573.xml',
+    'category',
+    { blog: 'example', category: '24573' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -95,6 +115,12 @@ const edgePageCases: Array<PageCase> = [
     'https://example.blog.jp/Archives/Cat_184845.html',
     'category',
     { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
+  ],
+  ['http://www.blog.livedoor.jp/example/', 'blog', { blog: 'example' }],
+  [
+    'http://www.blog.livedoor.jp/example/archives/cat_24573.html',
+    'category',
+    { blog: 'example', category: '24573' },
   ],
 ]
 
@@ -227,6 +253,27 @@ describe('livedoorBlog', () => {
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the feed of a category of a blog on the shared host', () => {
+      const value = 'http://blog.livedoor.jp/example/archives/cat_24573.html'
+      const params = {
+        blog: 'example',
+        category: '24573',
+      }
+      const expected = 'http://blog.livedoor.jp/example/archives/cat_24573.xml'
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBe(expected)
+    })
+
+    it('should build the posts feed of a www page on the bare shared host', () => {
+      const value = 'http://www.blog.livedoor.jp/example/'
+      const params = { blog: 'example' }
+      const expected = 'http://blog.livedoor.jp/example/index.rdf'
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the posts feed of a tenant blog from the values of its page', () => {

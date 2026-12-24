@@ -1,11 +1,13 @@
+import { stripWww } from 'trousse'
 import { hosts } from '../pages/livedoorBlog.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// The shared host serves its blogs by path, so it is no blog of its own.
+// The shared host serves its blogs by path, so it is no blog of its own. Old feeds write it behind
+// `www.`, which no longer resolves.
 const isBlogHost = (host: string): boolean => {
-  return host !== 'blog.livedoor.jp'
+  return stripWww(host) !== 'blog.livedoor.jp'
 }
 
 const checks = { category: digitsRegex, host: isBlogHost }
@@ -19,6 +21,11 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
   { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
   // The shared host answers https with a self-signed certificate.
+  {
+    key: 'category',
+    main: 'http://blog.livedoor.jp/{blog}/archives/cat_{category}.xml',
+    format: 'rdf',
+  },
   { key: 'posts', main: 'http://blog.livedoor.jp/{blog}/index.rdf', format: 'rdf' },
   { key: 'posts', main: 'http://blog.livedoor.jp/{blog}/atom.xml', format: 'atom' },
 ])
