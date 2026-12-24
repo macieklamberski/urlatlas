@@ -359,7 +359,32 @@ const pageCases: Array<PageCase> = [
     'playlist',
     { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
   ],
-  ['https://www.youtube.com/v/live_stream', 'other', { scheme: 'https', host: 'www.youtube.com' }],
+  [
+    'https://www.youtube.com/watch/videoseries?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/e/videoseries?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  ['https://www.youtube.com/v/videoseries', 'other', { scheme: 'https', host: 'www.youtube.com' }],
+  [
+    'https://www.youtube.com/v/videoseries?list=WL',
+    'other',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
+  [
+    'https://www.youtube.com/v/live_stream',
+    'live-stream',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
+  [
+    'https://www.youtube.com/v/live_stream?channel=UC1234567890123456789012',
+    'live-stream',
+    { scheme: 'https', host: 'www.youtube.com', channelId: 'UC1234567890123456789012' },
+  ],
   ['https://youtube.com/watch', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
     'https://music.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
@@ -484,6 +509,7 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.youtube.com/watch/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
   ['https://www.youtube.com/v/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
   ['https://www.youtube.com/e/dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+  ['https://www.youtube.com/v/videoseries?list=PL1', 'https://www.youtube.com/playlist?list=PL1'],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel']
