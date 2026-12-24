@@ -180,6 +180,7 @@
     "bitchute:channel": "https://api.bitchute.com/feeds/rss/channel/bcsupport/"
   },
   "blogHu": {
+    "blog-hu:blogtag": "https://blog.hu/rss/blogtags/gasztro",
     "blog-hu:comments": [
       "https://kertbuvolo.blog.hu/comments/rss2",
       "https://kertbuvolo.blog.hu/comments/atom"
