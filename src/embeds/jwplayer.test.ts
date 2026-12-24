@@ -79,6 +79,7 @@ const refusedEmbedValues: Array<string> = [
   'https://cdn.jwplayer.com/videos/H4mbSOk5-480.mp4',
   'https://www.jwplayer.com/products',
   'https://evil.test/players/H4GXr873-abc12345.html',
+  'https://www.rollingstone.com/players/23sPcUh4-necgKPaX.html',
   'https://www.thrashermagazine.com/Embed.php?ooyalaId=VwNTgxNTE6ZJf5TAzV66Br86xZ6DPyPZ&Remote=1&Width=610',
   'https://www.thrashermagazine.com/Embed.php?VideoId=2311&Remote=1&Width=610',
   'https://www.thrashermagazine.com/Embed.php?jwId=E7ottPy&Remote=1&Width=610', // Constructed.
@@ -86,6 +87,42 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://content.nerdist.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://medien.starseed.tv/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video-cdn.deadline.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video-cdn.hollywoodlife.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video-cdn.indiewire.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video-cdn.variety.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video.perception.es/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video.rollingstone.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
+  [
+    'http://video.thegrio.com/players/23sPcUh4-necgKPaX.html',
+    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+  ],
   [
     'http://content.jwplatform.com/players/pMReMeXT-U4CTA3JQ.html',
     'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html',

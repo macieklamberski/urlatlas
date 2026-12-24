@@ -28,11 +28,16 @@ const refusedEmbedValues: Array<string> = [
   'https://my.matterport.com/embed/show/?m=BcjnMUreh6A',
   'https://my.matterport.com/show/embed/?m=BcjnMUreh6A',
   'https://my.matterport.com/api/v2/player/models/BcjnMUreh6A/thumb/',
+  'https://mpembed.com/',
   'https://evil.test/show/?m=BcjnMUreh6A',
   'https://my.matterport.com.evil.test/show/?m=BcjnMUreh6A',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://mpembed.com/show/?m=qcVx8DGyohm&play=1&mpu=201&minimap=1',
+    'https://my.matterport.com/show/?m=qcVx8DGyohm',
+  ],
   [
     'https://my.matterport.com/show/?m=BcjnMUreh6A&play=1&qs=1&brand=0&ss=29&sr=-.05,1.5&utm_source=feed',
     'https://my.matterport.com/show/?m=BcjnMUreh6A&sr=-.05,1.5&ss=29',
