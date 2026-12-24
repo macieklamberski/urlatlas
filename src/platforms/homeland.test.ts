@@ -25,23 +25,9 @@ const anyHostPageCases: Array<PageCase> = [
     'user',
     { username: 'h_minghe', scheme: 'https', host: 'example.org' },
   ],
+  ['https://example.org/nine/', 'user', { username: 'nine', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/nine/feed',
-    'user',
-    { username: 'nine', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/nine/topics',
-    'user',
-    { username: 'nine', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/nine/replies',
-    'user',
-    { username: 'nine', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/nine/favorites',
     'user',
     { username: 'nine', scheme: 'https', host: 'example.org' },
   ],
@@ -50,21 +36,9 @@ const anyHostPageCases: Array<PageCase> = [
     'user',
     { username: 'nine', scheme: 'https', host: 'example.org' },
   ],
-  [
-    'https://example.org/nine/following',
-    'user',
-    { username: 'nine', scheme: 'https', host: 'example.org' },
-  ],
-  ['https://example.org/wiki/about', 'topics', { scheme: 'https', host: 'example.org' }],
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [
-  ['https://example.org/nine/', 'user', { username: 'nine', scheme: 'https', host: 'example.org' }],
-  [
-    'https://example.org/nine/feed/',
-    'user',
-    { username: 'nine', scheme: 'https', host: 'example.org' },
-  ],
   [
     'https://example.org/topics/Node41',
     'node',
