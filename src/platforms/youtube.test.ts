@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { isYoutubeFeedPlaylistId } from '../pages/youtube.js'
+import { isYoutubeFeedPlaylistId } from '../tables/pages/youtube.js'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
