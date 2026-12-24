@@ -12,8 +12,9 @@ const pages = urlRows([
     main: '{scheme}://medium.com/@{username}{/tail*}',
     aliases: ['{scheme}://medium.com/feed/@{username}'],
   },
-  // The one topic whose feed stays under /feed/topic/, where the others redirect to a tag's feed.
-  { key: 'app', main: '{scheme}://medium.com/topic/editors-picks' },
+  // Medium's own lists, whose feeds stay under /feed/topic/, where a topic's redirects to its tag's.
+  { key: 'app', main: '{scheme}://medium.com/topic/editors-picks{/tail*}' },
+  { key: 'app', main: '{scheme}://medium.com/topic/popular{/tail*}' },
   {
     key: 'tag',
     main: '{scheme}://medium.com/tag/{tag}{/tail*}',

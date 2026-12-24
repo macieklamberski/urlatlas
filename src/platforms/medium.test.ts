@@ -107,6 +107,8 @@ const pageCases: Array<PageCase> = [
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
   ['https://medium.com/topic/machine-learning', 'tag', { tag: 'machine-learning' }],
   ['https://medium.com/topic/editors-picks', 'app', {}],
+  ['https://medium.com/topic/editors-picks/', 'app', {}],
+  ['https://medium.com/topic/popular', 'app', {}],
   ['https://medium.com/m/signin', 'app', {}],
   ['https://medium.com/p/3f6a1b2c4d5e', 'post', { id: '3f6a1b2c4d5e' }],
   [
