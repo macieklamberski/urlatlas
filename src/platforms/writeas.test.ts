@@ -172,6 +172,13 @@ describe('writeas', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
+    it('should return the reader page as the main URL of its feed', () => {
+      const value = 'https://read.write.as/feed/'
+      const expected = 'https://read.write.as/'
+
+      expect(writeas.pages.getMainUrl(value)).toBe(expected)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(writeas.pages, [value, key, params], false)
     })
