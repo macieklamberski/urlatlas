@@ -369,11 +369,30 @@ const pageCases: Array<PageCase> = [
     'playlist',
     { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
   ],
-  ['https://www.youtube.com/v/videoseries', 'other', { scheme: 'https', host: 'www.youtube.com' }],
+  [
+    'https://www.youtube.com/v/videoseries',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com' },
+  ],
   [
     'https://www.youtube.com/v/videoseries?list=WL',
-    'other',
+    'playlist',
     { scheme: 'https', host: 'www.youtube.com' },
+  ],
+  [
+    'https://www.youtube.com/v/videoseries?list=alice&listType=user_uploads',
+    'user-uploads',
+    { scheme: 'https', host: 'www.youtube.com', user: 'alice', uploads: 'user_uploads' },
+  ],
+  [
+    'https://www.youtube.com/e/playlist?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
+    'https://www.youtube.com/watch/live_stream?v=9bZkp7q19f0',
+    'player',
+    { scheme: 'https', host: 'www.youtube.com', videoId: '9bZkp7q19f0' },
   ],
   [
     'https://www.youtube.com/v/live_stream',
