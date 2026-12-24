@@ -31,7 +31,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.officeblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['https://example.officialblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['https://example.weblog.to/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
-  ['https://example.xxxblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['https://example.youblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
@@ -90,11 +89,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'officialblog.jp', scheme: 'https' },
   ],
   ['https://example.weblog.to/', 'blog', { blog: 'example', domain: 'weblog.to', scheme: 'https' }],
-  [
-    'https://example.xxxblog.jp/',
-    'blog',
-    { blog: 'example', domain: 'xxxblog.jp', scheme: 'https' },
-  ],
   [
     'https://example.youblog.jp/',
     'blog',

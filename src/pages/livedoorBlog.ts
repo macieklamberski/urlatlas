@@ -15,7 +15,6 @@ export const hosts = {
     'officeblog.jp',
     'officialblog.jp',
     'weblog.to',
-    'xxxblog.jp',
     'youblog.jp',
   ],
 }
