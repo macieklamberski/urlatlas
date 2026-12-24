@@ -19,7 +19,11 @@ const embeds = embedRows([
       'http://static.video.qq.com/TPout.swf?vid={vid}',
       'http://imgcache.qq.com/tencentvideo_v1/playerv3/TPout.swf?vid={vid}',
     ],
-    page: { main: 'https://v.qq.com/x/page/{vid}.html' },
+    // A cover is a series. Its page names the video only in the segment after the cover ID.
+    page: {
+      main: 'https://v.qq.com/x/page/{vid}.html',
+      aliases: ['https://v.qq.com/x/cover/{cid}/{vid}.html'],
+    },
   },
 ])
 
