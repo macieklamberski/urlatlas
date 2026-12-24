@@ -39,7 +39,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/unknown', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/JohnDoe', 'profile', { username: 'JohnDoe' }],
   ['https://www.behance.net/search/projects?search=logo', 'home', { section: 'projects' }],
   ['https://www.behance.net/search/projects/logo', 'home', {}],
@@ -183,7 +183,7 @@ describe('behance', () => {
     })
 
     it('should write a page under a profile as the profile', () => {
-      const value = 'https://www.behance.net/johndoe/appreciated'
+      const value = 'https://www.behance.net/johndoe/unknown'
       const expected = 'https://www.behance.net/johndoe'
 
       expect(behance.pages.getMainUrl(value)).toBe(expected)
