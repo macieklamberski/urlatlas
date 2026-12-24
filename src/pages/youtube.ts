@@ -1,4 +1,3 @@
-import { isAnyOf } from 'trousse'
 import { youtubeChannelIdRegex } from '../embeds/youtube.js'
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
@@ -29,20 +28,16 @@ export const isYoutubeFeedPlaylistId = (value: string): boolean => {
 const playlistListTypeRegex = /^playlist$/i
 const userUploadsListTypeRegex = /^user_uploads$/i
 
-// `/v/videoseries` plays the playlist in `list` and `/v/live_stream` a channel's stream. Both names
-// would pass as a video ID of the same length.
-const playerRoutes = ['videoseries', 'live_stream']
-
-const isVideoId = (value: string): boolean => {
-  return wordOrHyphenRegex.test(value) && !isAnyOf(value, playerRoutes)
-}
+// A video ID in the path is 11 characters. `/v/videoseries` plays the playlist in `list` and
+// `/v/live_stream` a channel's stream, and both names have that length too.
+const pathVideoIdRegex = /^(?!videoseries$|live_stream$)[\w-]{11}$/i
 
 // A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
 // hyphens. A page of any kind may carry a playlist in `list`.
 const pageChecks = {
   channelId: youtubeChannelIdRegex,
   format: wordRegex,
-  videoId: isVideoId,
+  videoId: wordOrHyphenRegex,
   list: isYoutubeFeedPlaylistId,
   listType: playlistListTypeRegex,
 }
@@ -67,6 +62,17 @@ const pages = urlRows([
   { key: 'handle', main: '{scheme}://{host}/user/{user}{/tail*}' },
   { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}{?list,listType}' },
   { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}' },
+  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}{&list,listType}' },
+  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}' },
+  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}{?list,listType}' },
+  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}' },
+  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}{?list,listType}' },
+  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}' },
+  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}{?list,listType}' },
+  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}' },
+  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}{&list,listType}' },
+  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}' },
+  // Below the rows of `v`, since YouTube plays the video in `v` over the one in the path.
   {
     key: 'watch',
     main: '{scheme}://{host}/watch?v={videoId}{&list,listType}',
@@ -75,6 +81,7 @@ const pages = urlRows([
       '{scheme}://{host}/v/{videoId}{?list,listType}',
       '{scheme}://{host}/e/{videoId}{?list,listType}',
     ],
+    checks: { videoId: pathVideoIdRegex },
   },
   {
     key: 'watch',
@@ -84,15 +91,8 @@ const pages = urlRows([
       '{scheme}://{host}/v/{videoId}',
       '{scheme}://{host}/e/{videoId}',
     ],
+    checks: { videoId: pathVideoIdRegex },
   },
-  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}{?list,listType}' },
-  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}' },
-  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}{?list,listType}' },
-  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}' },
-  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}{?list,listType}' },
-  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}' },
-  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}{&list,listType}' },
-  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}' },
   { key: 'playlist', main: '{scheme}://{host}{/tail*}?list={list}{&listType}' },
   {
     key: 'user-uploads',

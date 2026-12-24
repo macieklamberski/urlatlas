@@ -345,6 +345,16 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', list: 'PL1' },
   ],
   [
+    'https://www.youtube.com/watch/dQw4w9WgXcQ?v=9bZkp7q19f0',
+    'player',
+    { scheme: 'https', host: 'www.youtube.com', videoId: '9bZkp7q19f0' },
+  ],
+  [
+    'https://www.youtube.com/v/playlist?list=PL1',
+    'playlist',
+    { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
+  ],
+  [
     'https://www.youtube.com/v/videoseries?list=PL1',
     'playlist',
     { scheme: 'https', host: 'www.youtube.com', list: 'PL1' },
