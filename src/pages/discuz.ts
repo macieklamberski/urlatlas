@@ -50,12 +50,14 @@ const pages = urlRows([
   { key: 'board', main: '{scheme}://{host}{/base*}/forum-{boardId}-{rest}{/tail*}' },
   { key: 'board', main: '{scheme}://{host}{/base*}/archiver/fid-{boardId}.html' },
   { key: 'board', main: '{scheme}://{host}{/base*}/archiver/?fid-{boardId}.html' },
-  // The feed of a member or of a portal category reads as that page.
+  // The home space of a member, whose blog has a feed that reads as the space.
   {
-    key: 'site',
+    key: 'blog',
     main: '{scheme}://{host}{/base*}/home.php?mod=space&uid={userId}',
     aliases: ['{scheme}://{host}{/base*}/home.php?mod=rss&uid={userId}'],
   },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/space-uid-{userId}.html' },
+  // The feed of a portal category reads as that page.
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}/portal.php?mod=list&catid={categoryId}',

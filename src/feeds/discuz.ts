@@ -8,6 +8,7 @@ import { feedRows } from '../utils/rows.js'
 const feeds = feedRows([
   { key: 'board', main: '{scheme}://{host}{/base*}/forum.php?mod=rss&fid={boardId}&auth=0' },
   { key: 'site', main: '{scheme}://{host}{/base*}/forum.php?mod=rss' },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/home.php?mod=rss&uid={userId}' },
 ])
 
 const legacyFeeds = feedRows([
