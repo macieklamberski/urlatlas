@@ -1,5 +1,5 @@
-import { svbtle as feeds } from '../feeds/svbtle.js'
-import { hosts, svbtle as pages } from '../pages/svbtle.js'
+import { svbtle as feeds } from '../tables/feeds/svbtle.js'
+import { hosts, svbtle as pages } from '../tables/pages/svbtle.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const svbtle = definePlatform({
