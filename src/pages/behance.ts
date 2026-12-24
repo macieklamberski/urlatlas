@@ -23,6 +23,7 @@ const pages = urlRows([
     aliases: ['{scheme}://www.behance.net/feeds/user?username={username}'],
     checks: { username: wordOrHyphenRegex },
   },
+  { key: 'home', main: '{scheme}://www.behance.net/galleries{/tail*}' },
   { key: 'home', main: '{scheme}://www.behance.net/search{/tail*}' },
   { key: 'home', main: '{scheme}://www.behance.net/feeds{/tail*}' },
   { key: 'home', main: '{scheme}://www.behance.net/gallery{/tail*}' },

@@ -49,6 +49,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.behance.net/', 'home', {}],
   ['https://www.behance.net/feeds', 'profile', { username: 'feeds' }],
   ['https://www.behance.net/galleries', 'home', {}],
+  ['https://www.behance.net/galleries/graphic-design', 'home', {}],
   ['https://www.behance.net/feeds/projects', 'home', {}],
   ['https://www.behance.net/feeds/user?username=johndoe', 'profile', { username: 'johndoe' }],
 ]
