@@ -34,6 +34,7 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://read.write.as/', 'reader', {}],
   ['https://read.write.as/feed/', 'reader', {}],
+  ['https://read.write.as/example', 'reader', {}],
   ['https://write.as/alice/tag:writing', 'tag', { username: 'alice', tag: 'writing' }],
   ['https://write.as/alice', 'blog', { username: 'alice' }],
   ['https://write.as/alice/some-post-slug', 'blog', { username: 'alice' }],

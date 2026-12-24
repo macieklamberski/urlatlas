@@ -181,6 +181,16 @@ describe('libsyn', () => {
       expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
+    it('should build the podcast feed of a named destination', () => {
+      const value = {
+        showId: '103520',
+        destination: 'playerfm',
+      }
+      const expected = 'https://feeds.libsyn.com/103520/playerfm'
+
+      expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
+    })
+
     it('should build the podcast feed on the host of a podcast page', () => {
       const value = 'https://alice.libsyn.com/website'
       const expected = 'https://alice.libsyn.com/rss'

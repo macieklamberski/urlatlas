@@ -11,7 +11,7 @@ export const checks = { username: dotlessRegex }
 const pages = urlRows([
   {
     key: 'reader',
-    main: '{scheme}://read.write.as/',
+    main: '{scheme}://read.write.as{/tail*}',
     aliases: ['{scheme}://read.write.as/feed/'],
   },
   { key: 'tag', main: '{scheme}://write.as/{username}/tag:{tag}{/tail*}' },

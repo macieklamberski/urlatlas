@@ -3,6 +3,12 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { feedRows } from '../utils/rows.js'
 
 const feeds = feedRows([
+  // A build given a destination takes this row, and a read takes the one below `/rss`.
+  {
+    key: 'podcast',
+    main: '{scheme}://feeds.libsyn.com/{showId}/{destination}',
+    isBuildOnly: true,
+  },
   {
     key: 'podcast',
     main: '{scheme}://feeds.libsyn.com/{showId}/rss',
