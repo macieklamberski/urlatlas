@@ -10,15 +10,15 @@ export const hosts = {
 const pages = urlRows([
   {
     key: 'category',
+    main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html',
+    aliases: ['{scheme}://{blog}.{domain}/archives/cat_{category}.xml'],
+  },
+  {
+    key: 'category',
     main: 'http://blog.livedoor.jp/{blog}/archives/cat_{category}.html',
     aliases: ['http://blog.livedoor.jp/{blog}/archives/cat_{category}.xml'],
   },
   { key: 'blog', main: 'http://blog.livedoor.jp/{blog}{/tail*}' },
-  {
-    key: 'category',
-    main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html',
-    aliases: ['{scheme}://{blog}.{domain}/archives/cat_{category}.xml'],
-  },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 

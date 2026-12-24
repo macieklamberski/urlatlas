@@ -328,6 +328,18 @@ describe('livedoorBlog', () => {
       expect(livedoorBlog.pages.readUrl(value)).toBeUndefined()
     })
 
+    it('should build the category page of a tenant blog from its values', () => {
+      const params = {
+        scheme: 'https',
+        blog: 'example',
+        domain: 'blog.jp',
+        category: '184845',
+      }
+      const expected = 'https://example.blog.jp/archives/cat_184845.html'
+
+      expect(livedoorBlog.pages.buildUrl('category', params)).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.blog.jp/Archives/cat_184845.html'
       const page = livedoorBlog.pages.readUrl(value)
