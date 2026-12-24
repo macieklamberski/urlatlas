@@ -106,12 +106,12 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.com/forum/blog.php?b=9456',
     'script',
-    { id: '9456', scheme: 'https', host: 'example.com', base: ['forum'] },
+    { entryId: '9456', scheme: 'https', host: 'example.com', base: ['forum'] },
   ],
   [
     'https://example.com/forum/blog.php?bt=77',
     'script',
-    { id: '77', scheme: 'https', host: 'example.com', base: ['forum'] },
+    { commentId: '77', scheme: 'https', host: 'example.com', base: ['forum'] },
   ],
   [
     'https://example.com/forum/blog.php',

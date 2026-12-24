@@ -7,6 +7,8 @@ const checks = {
   threadId: digitsRegex,
   postId: digitsRegex,
   userId: digitsRegex,
+  entryId: digitsRegex,
+  commentId: digitsRegex,
   id: digitsRegex,
   version: digitsRegex,
 }
@@ -46,8 +48,8 @@ const pages = urlRows([
   },
   { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php/{userId}' },
   // An entry of a blog or a comment on one, which names no member.
-  { key: 'script', main: '{scheme}://{host}{/base*}/blog.php?b={id}' },
-  { key: 'script', main: '{scheme}://{host}{/base*}/blog.php?bt={id}' },
+  { key: 'script', main: '{scheme}://{host}{/base*}/blog.php?b={entryId}' },
+  { key: 'script', main: '{scheme}://{host}{/base*}/blog.php?bt={commentId}' },
   {
     key: 'blogs',
     main: '{scheme}://{host}{/base*}/blog.php',
