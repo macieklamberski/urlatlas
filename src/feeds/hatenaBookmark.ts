@@ -23,7 +23,11 @@ const feeds = feedRows([
     key: 'search',
     main: '{scheme}://b.hatena.ne.jp/q/{query}?mode=rss{&target,sort,users,date_range,safe}',
   },
-  { key: 'user-tag', main: '{scheme}://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}' },
+  {
+    key: 'user-tag',
+    main: '{scheme}://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}',
+    aliases: ['{scheme}://b.hatena.ne.jp/{username}/rss?tag={tag}'],
+  },
   {
     key: 'bookmarks',
     main: '{scheme}://b.hatena.ne.jp/{username}/bookmark.rss',
