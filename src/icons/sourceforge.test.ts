@@ -16,6 +16,20 @@ describe('sourceforge', () => {
     expect(sourceforge.buildUrl('user', value)).toBe(expected)
   })
 
+  it('should build the icon of a user named in another letter case in lowercase', () => {
+    const value = { user: 'Boruch-Baum' }
+    const expected = 'https://a.fsdn.com/allura/u/boruch-baum/user_icon'
+
+    expect(sourceforge.buildUrl('user', value)).toBe(expected)
+  })
+
+  it('should build the icon of a project named in another letter case in lowercase', () => {
+    const value = { project: 'SevenZip' }
+    const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+    expect(sourceforge.buildUrl('project', value)).toBe(expected)
+  })
+
   it('should build the icon of the user of a tool page', () => {
     const value = { user: 'boruch-baum' }
     const expected = 'https://a.fsdn.com/allura/u/boruch-baum/user_icon'

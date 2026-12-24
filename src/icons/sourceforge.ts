@@ -1,4 +1,6 @@
-import { defineIconUrls } from '../utils/icons.js'
+import { isString } from 'trousse'
+import type { UrlValues } from 'urlmason'
+import { defineIconUrls, withIconBuildHooks } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
 const icons = iconRows([
@@ -57,4 +59,17 @@ const icons = iconRows([
   },
 ])
 
-export const sourceforge = defineIconUrls(icons)
+// The image host answers 404 to a user or project name in another letter case.
+const getOwnerValues = (values: UrlValues): UrlValues => {
+  const { project, user } = values
+
+  return {
+    ...values,
+    ...(isString(project) && { project: project.toLowerCase() }),
+    ...(isString(user) && { user: user.toLowerCase() }),
+  }
+}
+
+export const sourceforge = withIconBuildHooks(defineIconUrls(icons), {
+  values: getOwnerValues,
+})
