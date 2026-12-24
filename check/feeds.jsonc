@@ -2222,6 +2222,8 @@
     "v2ex:tab": "https://www.v2ex.com/feed/tab/tech.xml"
   },
   "vbulletin": {
+    "vbulletin:blog": "https://www.forumklassika.ru/blog_external.php?type=RSS2&bloguserid=13386",
+    "vbulletin:blogs": "https://ball-pythons.net/forums/blog_external.php?type=RSS2",
     "vbulletin:forum": [
       "https://rangeroverclub.com/external.php?type=RSS2&forumids=28",
       "https://megomuseum.com/community/external?type=rss2&nodeid=19"

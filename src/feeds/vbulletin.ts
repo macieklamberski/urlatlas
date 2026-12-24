@@ -12,6 +12,12 @@ const feeds = feedRows([
 const legacyFeeds = feedRows([
   { key: 'forum', main: '{scheme}://{host}{/base*}/external.php?type=RSS2&forumids={forumId}' },
   { key: 'site', main: '{scheme}://{host}{/base*}/external.php?type=RSS2' },
+  // The blog of one member, then the feed of every blog on the forum.
+  {
+    key: 'blog',
+    main: '{scheme}://{host}{/base*}/blog_external.php?type=RSS2&bloguserid={userId}',
+  },
+  { key: 'blogs', main: '{scheme}://{host}{/base*}/blog_external.php?type=RSS2' },
 ])
 
 export const vbulletin = defineFeedUrls('vbulletin', feeds)

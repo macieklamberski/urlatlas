@@ -14,7 +14,7 @@ const checks = {
 // A friendly URL names a forum as `?{id}-{title}` or `?{id}`, a plain one as `?f={id}`. vBulletin 4
 // prints `clientscript/vbulletin-core.js` under the forum root, and vBulletin 5 and 6 print
 // `js/header-rollup.js` there. A page without either names the root by its directory. The feed of a
-// forum reads as the forum.
+// forum or a blog reads as that page.
 const pages = urlRows([
   {
     key: 'forum',
@@ -23,6 +23,21 @@ const pages = urlRows([
   },
   { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?{forumId}-{title}' },
   { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?{forumId}' },
+  // The blog of a member, named by the member's id in the same spellings, or as path info.
+  {
+    key: 'blog',
+    main: '{scheme}://{host}{/base*}/blog.php?u={userId}',
+    aliases: ['{scheme}://{host}{/base*}/blog_external.php?bloguserid={userId}'],
+  },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php?{userId}-{title}' },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php?{userId}' },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php/{userId}-{title}' },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php/{userId}' },
+  {
+    key: 'blogs',
+    main: '{scheme}://{host}{/base*}/blog.php',
+    aliases: ['{scheme}://{host}{/base*}/blog_external.php'],
+  },
   { key: 'asset', main: '{scheme}://{host}{/base*}/clientscript/vbulletin-core.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup.js' },
   { key: 'rollup', main: '{scheme}://{host}{/base*}/js/header-rollup-{version}.js' },

@@ -12,6 +12,8 @@ const feedValues: Array<string> = [
   'https://example.com/external.php?type=RSS2',
   'https://example.com/forum/external.php?type=RSS2&forumids=12',
   'https://example.com/forum/external.php?type=RSS2&forumids=12',
+  'https://example.com/blog_external.php?type=RSS2',
+  'https://example.com/forum/blog_external.php?type=RSS2&bloguserid=23198',
   'https://example.com/forum/forumdisplay.php?f=12',
 ]
 
@@ -35,6 +37,52 @@ const anyHostPageCases: Array<PageCase> = [
     'https://example.com/forumdisplay.php?12&page=2',
     'forum',
     { forumId: '12', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/blog.php?u=13386',
+    'blog',
+    { userId: '13386', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog.php?23198-decensored',
+    'blog',
+    {
+      userId: '23198',
+      title: 'decensored',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum'],
+    },
+  ],
+  [
+    'https://example.com/blog.php?23198',
+    'blog',
+    { userId: '23198', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/blog.php/8938-UR4UBQ',
+    'blog',
+    { userId: '8938', title: 'UR4UBQ', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog.php/8938?blogcategoryid=-1',
+    'blog',
+    { userId: '8938', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog_external.php?type=RSS2&bloguserid=23198',
+    'blog',
+    { userId: '23198', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog.php',
+    'blogs',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog_external.php?type=RSS2',
+    'blogs',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
   ],
   [
     'https://example.com/forum/clientscript/vbulletin-core.js?v=420',
@@ -253,7 +301,44 @@ describe('vbulletinLegacy', () => {
     })
   })
 
+  describe('getFeedUrl for a blog', () => {
+    it('should build the feed of the blog a friendly URL names', () => {
+      const value = 'https://example.com/forum/blog.php?23198-decensored'
+      const page = vbulletinLegacy.pages.readUrl(value, { isAnyHost: true })
+      const expected = 'https://example.com/forum/blog_external.php?type=RSS2&bloguserid=23198'
+
+      expect(vbulletinLegacy.feeds.getFeedUrl('blog', { values: page?.values ?? {} })).toBe(
+        expected,
+      )
+    })
+
+    it('should build the feed of every blog on the forum', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
+      }
+      const expected = 'https://example.com/forum/blog_external.php?type=RSS2'
+
+      expect(vbulletinLegacy.feeds.getFeedUrl('blogs', { values: value })).toBe(expected)
+    })
+  })
+
   describe('getFeedEntry', () => {
+    it('should return the feed of a blog with the hint of the platform', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        userId: '23198',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/blog_external.php?type=RSS2&bloguserid=23198',
+        hint: { key: 'vbulletin:blog' },
+      }
+
+      expect(vbulletinLegacy.feeds.getFeedEntry('blog', { values: value })).toEqual(expected)
+    })
+
     it('should return the feed of a forum with the hint of the platform', () => {
       const value = {
         scheme: 'https',
