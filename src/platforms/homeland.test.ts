@@ -30,12 +30,6 @@ const anyHostPageCases: Array<PageCase> = [
     'user',
     { username: 'nine', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/nine/', 'user', { username: 'nine', scheme: 'https', host: 'example.org' }],
-  [
-    'https://example.org/nine/feed/',
-    'user',
-    { username: 'nine', scheme: 'https', host: 'example.org' },
-  ],
   [
     'https://example.org/nine/topics',
     'user',
@@ -65,6 +59,12 @@ const anyHostPageCases: Array<PageCase> = [
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [
+  ['https://example.org/nine/', 'user', { username: 'nine', scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/nine/feed/',
+    'user',
+    { username: 'nine', scheme: 'https', host: 'example.org' },
+  ],
   [
     'https://example.org/topics/Node41',
     'node',

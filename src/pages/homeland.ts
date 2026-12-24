@@ -2,8 +2,8 @@ import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// A node's topics sit under `/topics/node{node}` at any root, and a user at the root itself with the
-// tabs of the profile below. Every other page lists all topics.
+// A node's topics sit under `/topics/node{node}` at any root, and a user at the root itself, with
+// the tabs of the profile below it. Every other page lists all topics.
 const pages = urlRows([
   {
     key: 'node',
