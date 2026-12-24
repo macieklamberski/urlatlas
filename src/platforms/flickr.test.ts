@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlValues } from 'urlmason'
-import { isFlickrNsid } from '../pages/flickr.js'
+import { isFlickrNsid } from '../tables/pages/flickr.js'
 import type { FeedEntry, FeedFormat, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
