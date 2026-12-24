@@ -28,6 +28,7 @@ const refusedEmbedValues: Array<string> = [
   'https://v.qq.com/x/txp/iframe/player.html?vid=v03604lrvan',
   'https://v.qq.com/txp/iframe/player.html/extra?vid=v03604lrvan',
   'https://v.qq.com/x/cover/bcmtqgpddsbj75k.html',
+  'https://v.qq.com/x/cover/x/mzc00200q6eq64i.html',
   'http://static.video.qq.com/loader.swf?vid=u0015tdk4pp',
   'https://evil.test/TPout.swf?vid=u0015tdk4pp',
 ]
