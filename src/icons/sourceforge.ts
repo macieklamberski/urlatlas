@@ -2,6 +2,18 @@ import { defineIconUrls } from '../utils/icons.js'
 import { iconRows } from '../utils/rows.js'
 
 const icons = iconRows([
+  // A user without an avatar is redirected to the stock one.
+  {
+    key: 'image',
+    main: '{scheme}://a.fsdn.com/con/images/sandiego/icons/default-avatar.png',
+    isPlaceholder: true,
+  },
+  { key: 'user', main: '{scheme}://a.fsdn.com/allura/u/{user}/user_icon' },
+  {
+    key: 'user-tool',
+    main: '{scheme}://a.fsdn.com/allura/u/{user}/user_icon',
+    isBuildOnly: true,
+  },
   { key: 'project', main: '{scheme}://a.fsdn.com/allura/p/{project}/icon' },
   // A project's files, forums and tools show the project's icon.
   {
