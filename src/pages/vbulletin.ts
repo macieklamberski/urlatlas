@@ -23,16 +23,31 @@ const pages = urlRows([
   },
   { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?{forumId}-{title}' },
   { key: 'forum', main: '{scheme}://{host}{/base*}/forumdisplay.php?{forumId}' },
-  // The blog of a member, named by the member's id in the same spellings, or as path info.
+  // The blog of a member, named by the member's id in the same spellings, or as path info. A
+  // friendly URL carries the page of the list in a segment after the title.
   {
     key: 'blog',
     main: '{scheme}://{host}{/base*}/blog.php?u={userId}',
-    aliases: ['{scheme}://{host}{/base*}/blog_external.php?bloguserid={userId}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/blog.php?userid={userId}',
+      '{scheme}://{host}{/base*}/blog_external.php?bloguserid={userId}',
+    ],
   },
-  { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php?{userId}-{title}' },
+  {
+    key: 'blog',
+    main: '{scheme}://{host}{/base*}/blog.php?{userId}-{title}',
+    aliases: ['{scheme}://{host}{/base*}/blog.php?{userId}-{title}/{page}'],
+  },
   { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php?{userId}' },
-  { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php/{userId}-{title}' },
+  {
+    key: 'blog',
+    main: '{scheme}://{host}{/base*}/blog.php/{userId}-{title}',
+    aliases: ['{scheme}://{host}{/base*}/blog.php/{userId}-{title}/{page}'],
+  },
   { key: 'blog', main: '{scheme}://{host}{/base*}/blog.php/{userId}' },
+  // An entry of a blog or a comment on one, which names no member.
+  { key: 'script', main: '{scheme}://{host}{/base*}/blog.php?b={id}' },
+  { key: 'script', main: '{scheme}://{host}{/base*}/blog.php?bt={id}' },
   {
     key: 'blogs',
     main: '{scheme}://{host}{/base*}/blog.php',

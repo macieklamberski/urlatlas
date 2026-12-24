@@ -75,6 +75,45 @@ const anyHostPageCases: Array<PageCase> = [
     { userId: '23198', scheme: 'https', host: 'example.com', base: ['forum'] },
   ],
   [
+    'https://example.com/forum/blog.php?userid=10504',
+    'blog',
+    { userId: '10504', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog.php?10504-neal/page2',
+    'blog',
+    {
+      userId: '10504',
+      title: 'neal',
+      page: 'page2',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum'],
+    },
+  ],
+  [
+    'https://example.com/forum/blog.php/10504-neal/page2',
+    'blog',
+    {
+      userId: '10504',
+      title: 'neal',
+      page: 'page2',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['forum'],
+    },
+  ],
+  [
+    'https://example.com/forum/blog.php?b=9456',
+    'script',
+    { id: '9456', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/blog.php?bt=77',
+    'script',
+    { id: '77', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
     'https://example.com/forum/blog.php',
     'blogs',
     { scheme: 'https', host: 'example.com', base: ['forum'] },
