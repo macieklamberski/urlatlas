@@ -10,19 +10,11 @@ const feeds = feedRows([
     main: '{scheme}://{site}.jimdofree.com/rss/blog',
   },
   {
-    key: 'blog',
-    main: '{scheme}://{site}.jimdoweb.com/rss/blog',
-  },
-  {
     key: 'blog-tag',
     main: '{scheme}://{site}.jimdofree.com/rss/blog/{tag}',
   },
-  {
-    key: 'blog-tag',
-    main: '{scheme}://{site}.jimdoweb.com/rss/blog/{tag}',
-  },
-  { key: 'blog', main: '{scheme}://{host}/rss/blog', isBuildOnly: true },
-  { key: 'blog-tag', main: '{scheme}://{host}/rss/blog/{tag}', isBuildOnly: true },
+  { key: 'blog', main: '{scheme}://{host}/rss/blog' },
+  { key: 'blog-tag', main: '{scheme}://{host}/rss/blog/{tag}' },
 ])
 
 export const jimdo = defineFeedUrls('jimdo', feeds, { hosts })

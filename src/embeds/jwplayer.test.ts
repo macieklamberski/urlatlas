@@ -88,40 +88,48 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
-    'http://content.nerdist.com/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://jw.www.salon.com/players/lICIK5Fp-r6Pl0rxU.js',
+    'https://cdn.jwplayer.com/players/lICIK5Fp-r6Pl0rxU.html',
   ],
   [
-    'http://medien.starseed.tv/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://medien.starseed.tv/players/4CkamCsv-wkIFJi9C.js',
+    'https://cdn.jwplayer.com/players/4CkamCsv-wkIFJi9C.html',
   ],
   [
-    'http://video-cdn.deadline.com/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://player.tekvizyonpc.com/players/pheaCWEO-8UsRiRDp.html',
+    'https://cdn.jwplayer.com/players/pheaCWEO-8UsRiRDp.html',
   ],
   [
-    'http://video-cdn.hollywoodlife.com/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://video-cdn.deadline.com/players/uy4DPJCv-SkrL5Pe1.html',
+    'https://cdn.jwplayer.com/players/uy4DPJCv-SkrL5Pe1.html',
   ],
   [
-    'http://video-cdn.indiewire.com/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://video-cdn.hollywoodlife.com/players/p5NfjqPu-RiPpdJ98.html',
+    'https://cdn.jwplayer.com/players/p5NfjqPu-RiPpdJ98.html',
   ],
   [
-    'http://video-cdn.variety.com/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://video-cdn.indiewire.com/players/oplRpGoR-PbCxl3wn.html',
+    'https://cdn.jwplayer.com/players/oplRpGoR-PbCxl3wn.html',
   ],
   [
-    'http://video.perception.es/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://video-cdn.tvline.com/players/IcSFlGIT-BXMKjcHy.html',
+    'https://cdn.jwplayer.com/players/IcSFlGIT-BXMKjcHy.html',
+  ],
+  [
+    'http://video-cdn.variety.com/players/tX53eqqH-plsZnDJi.html',
+    'https://cdn.jwplayer.com/players/tX53eqqH-plsZnDJi.html',
+  ],
+  [
+    'http://video.firstam.tv/players/TTmjHtpi-Dtan3xss.html',
+    'https://cdn.jwplayer.com/players/TTmjHtpi-Dtan3xss.html',
   ],
   [
     'http://video.rollingstone.com/players/23sPcUh4-necgKPaX.html',
     'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
   ],
   [
-    'http://video.thegrio.com/players/23sPcUh4-necgKPaX.html',
-    'https://cdn.jwplayer.com/players/23sPcUh4-necgKPaX.html',
+    'http://video.thegrio.com/players/0vmV3Au0-FrYmRxjw.js',
+    'https://cdn.jwplayer.com/players/0vmV3Au0-FrYmRxjw.html',
   ],
   [
     'http://content.jwplatform.com/players/pMReMeXT-U4CTA3JQ.html',

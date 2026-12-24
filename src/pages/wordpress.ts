@@ -129,8 +129,8 @@ export const wordpressPageOptions = {
 // An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. The
 // other `.blog` domains do the same.
 const pages = urlRows([
-  { key: 'platform-feed', main: '{scheme}://food.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'platform-feed', main: '{scheme}://home.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://food.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'platform-feed', main: '{scheme}://news.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'platform-feed', main: '{scheme}://school.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'platform-feed', main: '{scheme}://tech.blog/feed/', lenient: { trailingSlash: false } },

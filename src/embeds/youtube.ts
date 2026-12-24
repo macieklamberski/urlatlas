@@ -30,8 +30,7 @@ const countryHostCheck = getRegionHostCheck('youtube.com')
 // The hosts that serve the embed routes: YouTube's own, its country hosts and its
 // privacy-enhanced host, and the Invidious and Piped instances, which serve YouTube's routes for
 // the same video IDs and read as YouTube's own player. `web1.nyc.youtube.com` no longer resolves,
-// and old feeds still carry its Flash player. `tube.rvere.com` serves its player only at
-// `/embed?v={id}`.
+// and old feeds still carry its Flash player.
 const embedHosts = {
   exact: [
     isBrandHost,
@@ -46,8 +45,6 @@ const embedHosts = {
     'yewtu.be', // Invidious
     'inv.nadeko.net', // Invidious
     'inv.riverside.rocks', // Invidious
-    'invidious-jp.kavin.rocks', // Invidious
-    'invidious-us.kavin.rocks', // Invidious
     'tube.rvere.com', // Fast Youtube
   ],
 }
@@ -168,6 +165,7 @@ const embeds = embedRows([
       `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/watch?vi={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
+      // Fast Youtube plays a video at this route alone.
       `https://tube.rvere.com/embed?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/shorts/{videoId}${playerQuery}`,
       `{scheme}://{host}/apiplayer?video_id={videoId}${playerAltQuery}`,

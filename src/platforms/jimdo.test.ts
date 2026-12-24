@@ -38,6 +38,13 @@ describe('jimdo', () => {
       expectFeedHint(jimdo, [value, expected], false)
     })
 
+    it('should build a feed back from its values on the domain it was read on', () => {
+      const value = 'https://example.jimdoweb.com/rss/blog/news'
+      const read = jimdo.feeds.readUrl(value)
+
+      expect(read && jimdo.feeds.getFeedUrl('blog-tag', { values: read.values })).toBe(value)
+    })
+
     it('should return undefined for a blog page on a site subdomain', () => {
       const value = 'https://example.jimdofree.com/blog/'
 

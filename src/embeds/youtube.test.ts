@@ -383,14 +383,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.youtube.be/embed/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['http://www.youtube.com.br/v/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://tube.rvere.com/embed?v=u6Ay3ZPIuXg', 'https://www.youtube.com/embed/u6Ay3ZPIuXg'],
-  [
-    'https://invidious-us.kavin.rocks/embed/OINa46HeWg8',
-    'https://www.youtube.com/embed/OINa46HeWg8',
-  ],
-  [
-    'https://invidious-jp.kavin.rocks/embed/OINa46HeWg8',
-    'https://www.youtube.com/embed/OINa46HeWg8',
-  ],
   ['https://www.youtube.com/e/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://www.youtube.com/video/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   ['https://www.youtube.com/w/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
