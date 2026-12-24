@@ -21,6 +21,16 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', host: 'scratch.mit.edu', id: '10107550' },
   ],
   [
+    'https://scratch.mit.edu/projects/andresmh/104',
+    'project',
+    { scheme: 'https', host: 'scratch.mit.edu', username: 'andresmh', id: '104' },
+  ],
+  [
+    'https://scratch.mit.edu/projects/embed/latest/', // Constructed.
+    'project',
+    { scheme: 'https', host: 'scratch.mit.edu', id: 'latest' },
+  ],
+  [
     'https://scratch.mit.edu/projects/1308798589/unknown', // Constructed.
     'project',
     { scheme: 'https', host: 'scratch.mit.edu', id: '1308798589' },
