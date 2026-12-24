@@ -28,6 +28,10 @@ export const isYoutubeFeedPlaylistId = (value: string): boolean => {
 const playlistListTypeRegex = /^playlist$/i
 const userUploadsListTypeRegex = /^user_uploads$/i
 
+// A video ID in the path is 11 characters. `/v/videoseries` plays the playlist in `list` and
+// `/v/live_stream` a channel's stream, and both names have that length too.
+const pathVideoIdRegex = /^(?!videoseries$|live_stream$)[\w-]{11}$/i
+
 // A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
 // hyphens. A page of any kind may carry a playlist in `list`.
 const pageChecks = {
@@ -68,6 +72,27 @@ const pages = urlRows([
   { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}' },
   { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}{&list,listType}' },
   { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}' },
+  // Below the rows of `v`, since YouTube plays the video in `v` over the one in the path.
+  {
+    key: 'watch',
+    main: '{scheme}://{host}/watch?v={videoId}{&list,listType}',
+    aliases: [
+      '{scheme}://{host}/watch/{videoId}{?list,listType}',
+      '{scheme}://{host}/v/{videoId}{?list,listType}',
+      '{scheme}://{host}/e/{videoId}{?list,listType}',
+    ],
+    checks: { videoId: pathVideoIdRegex },
+  },
+  {
+    key: 'watch',
+    main: '{scheme}://{host}/watch?v={videoId}',
+    aliases: [
+      '{scheme}://{host}/watch/{videoId}',
+      '{scheme}://{host}/v/{videoId}',
+      '{scheme}://{host}/e/{videoId}',
+    ],
+    checks: { videoId: pathVideoIdRegex },
+  },
   { key: 'playlist', main: '{scheme}://{host}{/tail*}?list={list}{&listType}' },
   {
     key: 'user-uploads',
