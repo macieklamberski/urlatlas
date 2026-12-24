@@ -8,6 +8,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['http://write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['https://write.as/carol/tag:mindset/feed/', { key: 'writeas:tag' }],
+  ['https://read.write.as/feed/', { key: 'writeas:reader' }],
   ['https://write.as/bob/tag:s%C3%B6dermalm/feed/', { key: 'writeas:tag' }],
 ]
 
@@ -31,6 +32,8 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
+  ['https://read.write.as/', 'reader', {}],
+  ['https://read.write.as/feed/', 'reader', {}],
   ['https://write.as/alice/tag:writing', 'tag', { username: 'alice', tag: 'writing' }],
   ['https://write.as/alice', 'blog', { username: 'alice' }],
   ['https://write.as/alice/some-post-slug', 'blog', { username: 'alice' }],
@@ -122,6 +125,12 @@ describe('writeas', () => {
       const expected = 'https://write.as/carol/tag:mindset/feed/'
 
       expect(writeas.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
+    })
+
+    it('should build the reader feed', () => {
+      const expected = 'https://read.write.as/feed/'
+
+      expect(writeas.feeds.getFeedUrl('reader')).toBe(expected)
     })
 
     it('should return undefined for the blog feed of a file in place of the username', () => {

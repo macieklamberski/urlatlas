@@ -10,6 +10,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
   ['https://feeds.libsyn.com/12345', { key: 'libsyn:podcast' }],
   ['https://feeds.libsyn.com/12345/last100', { key: 'libsyn:podcast' }],
+  ['https://feeds.libsyn.com/103520/playerfm', { key: 'libsyn:podcast' }],
   ['https://rss.libsyn.com/shows/12345/destinations/67890.xml', { key: 'libsyn:podcast' }],
   ['https://sites.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
   ['https://alice.libsyn.com/rss', { key: 'libsyn:podcast' }],
@@ -93,8 +94,8 @@ describe('libsyn', () => {
       expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for another path under a show on the feeds host', () => {
-      const value = 'https://feeds.libsyn.com/12345/example'
+    it('should return undefined for a path below a named destination', () => {
+      const value = 'https://feeds.libsyn.com/12345/playerfm/example'
 
       expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -281,6 +282,12 @@ describe('libsyn', () => {
 
     it('should keep a podcast feed on its own host over http', () => {
       const value = 'http://alice.libsyn.com/rss'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBe(value)
+    })
+
+    it('should keep the feed of a named destination', () => {
+      const value = 'https://feeds.libsyn.com/101961/droppingbombs'
 
       expect(getMainFeedUrl(value, [libsyn])).toBe(value)
     })

@@ -6,8 +6,9 @@ import { expectFeedHint, expectMainFeedUrl, expectSchemeRead } from './cases.js'
 import { v2ex } from './v2ex.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
-  ['https://www.v2ex.com/feed/markdown.xml', { key: 'v2ex:node' }],
-  ['https://www.v2ex.com/feed/designer.xml', { key: 'v2ex:node' }],
+  ['https://www.v2ex.com/feed/markdown.xml', { key: 'v2ex:node', format: 'atom' }],
+  ['https://www.v2ex.com/feed/designer.xml', { key: 'v2ex:node', format: 'atom' }],
+  ['https://www.v2ex.com/feed/programmer.json', { key: 'v2ex:node', format: 'json' }],
   ['https://www.v2ex.com/feed/member/bob1993.xml', { key: 'v2ex:member' }],
   ['https://www.v2ex.com/feed/member/alicelucky.xml', { key: 'v2ex:member' }],
   ['https://www.v2ex.com/feed/tab/qna.xml', { key: 'v2ex:tab' }],
@@ -17,7 +18,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
-  ['https://v2ex.com/feed/markdown.xml', { key: 'v2ex:node' }],
+  ['https://v2ex.com/feed/markdown.xml', { key: 'v2ex:node', format: 'atom' }],
   ['https://v2ex.com/feed/member/alicelucky.xml', { key: 'v2ex:member' }],
   ['https://v2ex.com/feed/tab/qna.xml', { key: 'v2ex:tab' }],
   ['https://v2ex.com/index.xml', { key: 'v2ex:index' }],
@@ -131,6 +132,13 @@ describe('v2ex', () => {
       const expected = 'https://www.v2ex.com/feed/markdown.xml'
 
       expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
+    })
+
+    it('should build the JSON feed of a node', () => {
+      const value = { node: 'programmer' }
+      const expected = 'https://www.v2ex.com/feed/programmer.json'
+
+      expect(v2ex.feeds.getFeedUrl('node', { values: value, format: 'json' })).toBe(expected)
     })
 
     it('should build the feed of a member', () => {

@@ -13,6 +13,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://promodj.com/dj.someartist/blog.xml', { key: 'promodj:blog' }],
   ['https://promodj.com/dj.someartist/bookmarks.xml', { key: 'promodj:favorites' }],
   ['https://promodj.com/dj.someartist/avisha.xml', { key: 'promodj:events' }],
+  [
+    'https://promodj.com/bobina/groups/66003/Russia_Goes_Clubbing_Weekly_Radioshow/rss.xml',
+    { key: 'promodj:group' },
+  ],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -141,6 +145,18 @@ describe('promodj', () => {
       const expected = 'https://promodj.com/dj.someartist/avisha.xml'
 
       expect(promodj.feeds.getFeedUrl('events', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a group', () => {
+      const value = {
+        username: 'bobina',
+        groupId: '66003',
+        slug: 'Russia_Goes_Clubbing_Weekly_Radioshow',
+      }
+      const expected =
+        'https://promodj.com/bobina/groups/66003/Russia_Goes_Clubbing_Weekly_Radioshow/rss.xml'
+
+      expect(promodj.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
   })
 
