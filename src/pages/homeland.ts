@@ -11,7 +11,11 @@ const pages = urlRows([
     checks: { node: digitsRegex },
   },
   { key: 'topics', main: '{scheme}://{host}/topics{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
+  {
+    key: 'user',
+    main: '{scheme}://{host}/{username}{/tail*}',
+    aliases: ['{scheme}://{host}/{username}/feed'],
+  },
   { key: 'topics', main: '{scheme}://{host}/' },
 ])
 

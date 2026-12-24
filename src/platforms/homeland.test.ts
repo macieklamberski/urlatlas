@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { homeland } from './homeland.js'
 
@@ -36,6 +36,10 @@ const anyHostPageCases: Array<PageCase> = [
     'user',
     { username: 'nine', scheme: 'https', host: 'example.org' },
   ],
+]
+
+const feedPageMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://example.org/nine/feed', 'https://example.org/nine'],
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [
@@ -116,6 +120,10 @@ describe('homeland', () => {
   })
 
   describe('pages', () => {
+    it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+      expect(homeland.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(homeland.pages, [value, key, params], false, { isAnyHost: true })
     })
