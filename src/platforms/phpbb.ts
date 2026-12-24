@@ -1,8 +1,13 @@
-import { phpbb as feeds } from '../feeds/phpbb.js'
-import { phpbb as pages } from '../pages/phpbb.js'
+import { phpbb as phpbbFeeds, phpbbLegacy as phpbbLegacyFeeds } from '../feeds/phpbb.js'
+import { phpbbLegacy as phpbbLegacyPages, phpbb as phpbbPages } from '../pages/phpbb.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const phpbb = definePlatform({
-  feeds,
-  pages,
+  feeds: phpbbFeeds,
+  pages: phpbbPages,
+})
+
+export const phpbbLegacy = definePlatform({
+  feeds: phpbbLegacyFeeds,
+  pages: phpbbLegacyPages,
 })
