@@ -1,5 +1,5 @@
-import { viabloga as feeds } from '../feeds/viabloga.js'
-import { hosts, viabloga as pages } from '../pages/viabloga.js'
+import { viabloga as feeds } from '../tables/feeds/viabloga.js'
+import { hosts, viabloga as pages } from '../tables/pages/viabloga.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const viabloga = definePlatform({

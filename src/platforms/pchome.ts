@@ -1,5 +1,5 @@
-import { pchome as feeds } from '../feeds/pchome.js'
-import { hosts, pchome as pages } from '../pages/pchome.js'
+import { pchome as feeds } from '../tables/feeds/pchome.js'
+import { hosts, pchome as pages } from '../tables/pages/pchome.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const pchome = definePlatform({
