@@ -166,6 +166,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'http://www.dailymotion.com/swf/video/x8kp7s_motherboard-goes-to-body-farm-part_tech',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x8kp7s',
+  ],
+  [
+    'http://www.dailymotion.com/swf/x3kv65_ut2004-ownage_videogames',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x3kv65',
+  ],
+  [
     'http://www.dailymotion.com/swf/x56g0s&v3=1&related=1',
     'https://geo.dailymotion.com/player/xpiw2.html?video=x56g0s',
   ],

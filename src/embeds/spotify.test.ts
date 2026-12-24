@@ -123,6 +123,10 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://open.spotify.com/embed?uri=spotify:user:crack_magazine:playlist:0tDzxdY5NpkSw94q0K8RJa&theme=white',
+    'https://open.spotify.com/embed/playlist/0tDzxdY5NpkSw94q0K8RJa',
+  ],
+  [
     'https://open.spotify.com/Track/4uLU6hMCjMI75M1A2tKUQC',
     'https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC',
   ],
