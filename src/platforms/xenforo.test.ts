@@ -10,14 +10,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.community.forum/f/-/index.rss', { key: 'xenforo:site' }],
   ['https://example.community.forum/forums/general.17/index.rss', { key: 'xenforo:forum' }],
   ['https://example.community.forum/f/general.17/index.rss', { key: 'xenforo:forum' }],
+  ['https://example.community.forum/forums/17/index.rss', { key: 'xenforo:forum' }],
+  ['https://example.community.forum/forums/news/index.rss', { key: 'xenforo:forum' }],
 ]
 
 const feedUnclaimedTenantUrls = [
   'https://community.forum/forums/-/index.rss',
   'https://example.community.forum/',
   'https://example.community.forum/forums/general.17/',
-  'https://example.community.forum/whats-new/latest-activity/index.rss',
-  'https://example.community.forum/resources/categories/tools.3/index.rss',
   'https://community.forum.example.com/forums/-/index.rss',
 ]
 

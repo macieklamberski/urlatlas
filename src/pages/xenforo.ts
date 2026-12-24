@@ -5,7 +5,7 @@ import { urlRows } from '../utils/rows.js'
 export const hosts = { tenant: ['community.forum'] }
 
 // A forum path is its slug and its numeric id, as `general.2`.
-export const forumPathRegex = /^.+\.\d+$/
+const forumPathRegex = /^.+\.\d+$/
 
 // XF2 serves a forum at `/f/{slug.id}` or, on the default route, `/forums/{slug.id}`, under the
 // path the board is mounted under, as `/community`. The route is the row's variant.
