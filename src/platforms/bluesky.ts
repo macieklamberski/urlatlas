@@ -1,5 +1,5 @@
-import { bluesky as feeds } from '../feeds/bluesky.js'
-import { hosts, bluesky as pages } from '../pages/bluesky.js'
+import { bluesky as feeds } from '../tables/feeds/bluesky.js'
+import { hosts, bluesky as pages } from '../tables/pages/bluesky.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const bluesky = definePlatform({
