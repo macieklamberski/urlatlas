@@ -25,6 +25,26 @@ const embedCases: Array<EmbedCase> = [
     'gif',
     { scheme: 'https', media: 'media4', cid: 'Y2lkPTc5MGI3NjExZ2Q', id: '3o7TKMt1VVNkHV2PaE' },
   ],
+  [
+    'https://i.giphy.com/media/6zwCn1vbgaYZDVnQt2/giphy.webp',
+    'gif',
+    { scheme: 'https', media: 'i', id: '6zwCn1vbgaYZDVnQt2' },
+  ],
+  [
+    'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2Q/3o7TKMt1VVNkHV2PaE/giphy.webp',
+    'gif',
+    { scheme: 'https', media: 'media4', cid: 'Y2lkPTc5MGI3NjExZ2Q', id: '3o7TKMt1VVNkHV2PaE' },
+  ],
+  [
+    'https://i.giphy.com/6zwCn1vbgaYZDVnQt2.gif',
+    'gif',
+    { scheme: 'https', id: '6zwCn1vbgaYZDVnQt2' },
+  ],
+  [
+    'https://i.giphy.com/6zwCn1vbgaYZDVnQt2.webp',
+    'gif',
+    { scheme: 'https', id: '6zwCn1vbgaYZDVnQt2' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -36,6 +56,9 @@ const refusedEmbedValues: Array<string> = [
   'https://giphy.com/x/embed/abc123',
   'https://giphy.com/gifs/abc_def.x',
   'https://media.giphy.com/media/abc_def.x/giphy.gif',
+  'https://i.giphy.com/abc_def.gif',
+  'https://i.giphy.com/6zwCn1vbgaYZDVnQt2.mp4',
+  'https://media.giphy.com/6zwCn1vbgaYZDVnQt2.gif',
   'https://evil.test/embed/abc123?giphy.com/',
 ]
 
@@ -56,6 +79,16 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2Q/3o7TKMt1VVNkHV2PaE/giphy.gif',
     'https://giphy.com/embed/3o7TKMt1VVNkHV2PaE',
   ],
+  [
+    'https://i.giphy.com/media/6zwCn1vbgaYZDVnQt2/giphy.webp',
+    'https://giphy.com/embed/6zwCn1vbgaYZDVnQt2',
+  ],
+  [
+    'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2Q/3o7TKMt1VVNkHV2PaE/giphy.webp',
+    'https://giphy.com/embed/3o7TKMt1VVNkHV2PaE',
+  ],
+  ['https://i.giphy.com/6zwCn1vbgaYZDVnQt2.gif', 'https://giphy.com/embed/6zwCn1vbgaYZDVnQt2'],
+  ['https://i.giphy.com/6zwCn1vbgaYZDVnQt2.webp', 'https://giphy.com/embed/6zwCn1vbgaYZDVnQt2'],
   [
     'http://giphy.com/embed/3o6vXH7qktAzV4fJss?html5=true',
     'https://giphy.com/embed/3o6vXH7qktAzV4fJss',
