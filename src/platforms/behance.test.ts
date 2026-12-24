@@ -39,24 +39,24 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/unknown', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/JohnDoe', 'profile', { username: 'JohnDoe' }],
-  ['https://www.behance.net/johndoe/projects', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/unknown', 'home', {}],
   ['https://www.behance.net/search/projects?search=logo', 'home', { section: 'projects' }],
+  ['https://www.behance.net/search/projects/logo', 'home', {}],
   ['https://www.behance.net/gallery/123456/Brand-Identity', 'home', {}],
+  ['https://www.behance.net/embed/project/123456', 'home', {}],
+  ['https://www.behance.net/feeds/jobs', 'home', {}],
   ['https://www.behance.net/', 'home', {}],
   ['https://www.behance.net/feeds', 'profile', { username: 'feeds' }],
   ['https://www.behance.net/galleries', 'home', {}],
+  ['https://www.behance.net/galleries/graphic-design', 'home', {}],
   ['https://www.behance.net/feeds/projects', 'home', {}],
   ['https://www.behance.net/feeds/user?username=johndoe', 'profile', { username: 'johndoe' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Appreciated', 'profile', { username: 'johndoe' }],
   ['https://behance.net/johndoe', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Moodboards/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/Galleries/', 'home', {}],
   ['https://www.behance.net/galleries/', 'home', {}],
 ]
@@ -181,6 +181,13 @@ describe('behance', () => {
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectSchemeRead(behance.pages, [value, key, params], false)
+    })
+
+    it('should write a page under a profile as the profile', () => {
+      const value = 'https://www.behance.net/johndoe/unknown'
+      const expected = 'https://www.behance.net/johndoe'
+
+      expect(behance.pages.getMainUrl(value)).toBe(expected)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
