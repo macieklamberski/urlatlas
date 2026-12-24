@@ -1,5 +1,5 @@
-import { ameblo as feeds } from '../feeds/ameblo.js'
-import { hosts, ameblo as pages } from '../pages/ameblo.js'
+import { ameblo as feeds } from '../tables/feeds/ameblo.js'
+import { hosts, ameblo as pages } from '../tables/pages/ameblo.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const ameblo = definePlatform({

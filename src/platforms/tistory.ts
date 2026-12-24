@@ -1,5 +1,5 @@
-import { tistory as feeds } from '../feeds/tistory.js'
-import { hosts, tistory as pages } from '../pages/tistory.js'
+import { tistory as feeds } from '../tables/feeds/tistory.js'
+import { hosts, tistory as pages } from '../tables/pages/tistory.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const tistory = definePlatform({

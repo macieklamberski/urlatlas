@@ -1,11 +1,11 @@
 import {
   vbulletin as vbulletinFeeds,
   vbulletinLegacy as vbulletinLegacyFeeds,
-} from '../feeds/vbulletin.js'
+} from '../tables/feeds/vbulletin.js'
 import {
   vbulletinLegacy as vbulletinLegacyPages,
   vbulletin as vbulletinPages,
-} from '../pages/vbulletin.js'
+} from '../tables/pages/vbulletin.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const vbulletin = definePlatform({

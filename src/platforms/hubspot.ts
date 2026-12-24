@@ -1,5 +1,5 @@
-import { hubspot as feeds } from '../feeds/hubspot.js'
-import { hosts, hubspot as pages } from '../pages/hubspot.js'
+import { hubspot as feeds } from '../tables/feeds/hubspot.js'
+import { hosts, hubspot as pages } from '../tables/pages/hubspot.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const hubspot = definePlatform({
