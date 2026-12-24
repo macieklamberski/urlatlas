@@ -11,15 +11,6 @@ const isProjectPath = (value: string): boolean => {
   return Boolean(project) && namespace !== '-' && project !== '-'
 }
 
-// GitLab redirects a project URL with no `/-/`, as `/{ns}/{project}/issues.atom`, to the one with
-// it. Under /groups/ or behind a separator the same ending names a subgroup or a file.
-export const isLegacyProjectPath = (value: string): boolean => {
-  const segments = value.split('/')
-  const [namespace, project] = segments
-
-  return Boolean(project) && namespace !== 'groups' && !segments.includes('-')
-}
-
 // The segments before the last are the groups a namespace or project sits in, and none is a `-`
 // separator.
 const isActivityPath = (value: string): boolean => {
@@ -101,32 +92,17 @@ const pages = urlRows([
   { key: 'project', main: '{scheme}://{host}{/project*}/tree' },
   {
     key: 'project',
-    main: '{scheme}://{host}{/project*}/-/issues',
+    main: '{scheme}://{host}{/project*}',
     aliases: [
+      '{scheme}://{host}{/project*}.atom',
+      // The feeds of a project with no separator.
       '{scheme}://{host}{/project*}/issues.atom',
       '{scheme}://{host}{/project*}/issues?format={format}',
-    ],
-    checks: { format: feedFormatRegex, project: isLegacyProjectPath },
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/merge_requests',
-    aliases: [
       '{scheme}://{host}{/project*}/merge_requests.atom',
       '{scheme}://{host}{/project*}/merge_requests?format={format}',
+      '{scheme}://{host}{/project*}/tags?format={format}',
     ],
-    checks: { format: feedFormatRegex, project: isLegacyProjectPath },
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/tags',
-    aliases: ['{scheme}://{host}{/project*}/tags?format={format}'],
-    checks: { format: feedFormatRegex, project: isLegacyProjectPath },
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}',
-    aliases: ['{scheme}://{host}{/project*}.atom'],
+    checks: { format: feedFormatRegex },
   },
   {
     key: 'namespace',

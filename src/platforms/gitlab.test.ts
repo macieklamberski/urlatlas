@@ -22,6 +22,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitlab.com/groups/alicegroup/subgroup/-/merge_requests.atom',
     { key: 'gitlab:group-merge-requests' },
   ],
+  ['https://gitlab.com/groups/fdroid/-/issues?format=atom', { key: 'gitlab:group-issues' }],
+  [
+    'https://gitlab.com/groups/fdroid/-/merge_requests?format=atom',
+    { key: 'gitlab:group-merge-requests' },
+  ],
   ['https://gitlab.com/groups/alicegroup.atom', { key: 'gitlab:activity' }],
   [
     'https://gitlab.com/alice/project/-/commits/master?format=atom',
@@ -75,6 +80,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://gitlab.com/groups/fdroid/-/issues?format=atom',
+    'https://gitlab.com/groups/fdroid/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/groups/fdroid/-/merge_requests?format=atom',
+    'https://gitlab.com/groups/fdroid/-/merge_requests.atom',
+  ],
   [
     'https://gitlab.com/inkscape/inkscape/issues.atom',
     'https://gitlab.com/inkscape/inkscape/-/issues.atom',
@@ -768,18 +781,12 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://gitlab.com/alice/project.atom?access_token=abc123', 'https://gitlab.com/alice/project'],
   ['https://gitlab.com/alice/project.atom?job_token=abc123', 'https://gitlab.com/alice/project'],
-  [
-    'https://gitlab.com/inkscape/inkscape/issues.atom',
-    'https://gitlab.com/inkscape/inkscape/-/issues',
-  ],
+  ['https://gitlab.com/inkscape/inkscape/issues.atom', 'https://gitlab.com/inkscape/inkscape'],
   [
     'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
-    'https://gitlab.com/inkscape/inkscape/-/merge_requests',
+    'https://gitlab.com/inkscape/inkscape',
   ],
-  [
-    'https://gitlab.com/inkscape/inkscape/tags?format=atom',
-    'https://gitlab.com/inkscape/inkscape/-/tags',
-  ],
+  ['https://gitlab.com/inkscape/inkscape/tags?format=atom', 'https://gitlab.com/inkscape/inkscape'],
   [
     'https://gitlab.com/inkscape/inkscape/commits/master.atom',
     'https://gitlab.com/inkscape/inkscape/commits/master',
@@ -838,13 +845,6 @@ describe('gitlab', () => {
       const value = 'https://gitlab.example.com/team/project/-/releases.atom'
 
       expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should read a feed with no separator on a self-hosted instance when asked', () => {
-      const value = 'https://gitlab.example.com/team/project/issues.atom'
-      const expected: FeedHint = { key: 'gitlab:issues' }
-
-      expect(gitlab.feeds.getFeedHint(value, { isAnyHost: true })).toEqual(expected)
     })
 
     it('should return undefined for a route after the separator that no row lists', () => {
@@ -1001,7 +1001,7 @@ describe('gitlab', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the commits feed of a branch as a format query and as a suffix', () => {
+    it('should return the commits feed of a branch in every spelling', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = {
         project: 'alice/project',
@@ -1011,6 +1011,8 @@ describe('gitlab', () => {
         uri: [
           'https://gitlab.com/alice/project/-/commits/main?format=atom',
           'https://gitlab.com/alice/project/-/commits/main.atom',
+          'https://gitlab.com/alice/project/commits/main?format=atom',
+          'https://gitlab.com/alice/project/commits/main.atom',
         ],
         hint: { key: 'gitlab:branch-commits' },
       }
@@ -1040,6 +1042,13 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice/project/-/commits/master?format=atom'
 
       expect(getMainFeedUrl(value, [gitlab])).toBe(value)
+    })
+
+    it('should write a feed with no separator as its main URL on a self-hosted instance', () => {
+      const value = 'https://gitlab.example.com/team/project/issues.atom'
+      const expected = 'https://gitlab.example.com/team/project/-/issues.atom'
+
+      expect(gitlab.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
     })
 
     it('should keep a releases feed already on its main URL', () => {
