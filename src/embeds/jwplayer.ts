@@ -1,25 +1,15 @@
 import { defineEmbedUrls } from '../utils/embeds.js'
 import { embedRows } from '../utils/rows.js'
 
-// Penske Media's sites name their JW Player host alike.
-const penskeHostRegex = /^video-cdn\.(?:deadline|hollywoodlife|indiewire|tvline|variety)\.com$/
-
 // Bits on the Run, JW Player's former name, served the same player routes on its own host, and
-// its media and player ids play on `cdn.jwplayer.com`. A publisher points a host of its own at
-// JW Player's by CNAME, and it answers the same ids, most over http only, since the certificate
-// names JW Player's hosts. Some no longer resolve, and their media still play.
+// its media and player ids play on `cdn.jwplayer.com`. Starseed TV points a host of its own at JW
+// Player's by CNAME, and it answers the same ids.
 const embedHosts = {
   exact: [
     'cdn.jwplayer.com',
     'content.jwplatform.com',
     'content.bitsontherun.com',
-    'jw.www.salon.com', // Salon
-    'medien.starseed.tv', // Starseed TV
-    penskeHostRegex,
-    'player.tekvizyonpc.com', // Tekvizyon PC
-    'video.firstam.tv', // Firstam
-    'video.rollingstone.com', // Rolling Stone
-    'video.thegrio.com', // TheGrio
+    'medien.starseed.tv',
   ],
 }
 
