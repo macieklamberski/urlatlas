@@ -18,6 +18,19 @@ const anyHostPageCases: Array<PageCase> = [
     { node: '41', scheme: 'https', host: 'example.org' },
   ],
   ['https://example.org/topics/node41x', 'topics', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/', 'topics', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/topics/feed', 'topics', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/h_minghe',
+    'user',
+    { username: 'h_minghe', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/nine/feed',
+    'user',
+    { username: 'nine', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/nine/topics', 'topics', { scheme: 'https', host: 'example.org' }],
 ]
 
 const edgeAnyHostPageCases: Array<PageCase> = [
@@ -70,6 +83,14 @@ describe('homeland', () => {
       const pageFeeds = homeland.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('node', { values: params })).toBe(expected)
+    })
+
+    it('should build the feed of the user a page names', () => {
+      const value = 'https://example.org/jelly-g'
+      const page = homeland.pages.readUrl(value, { isAnyHost: true })
+      const expected = 'https://example.org/jelly-g/feed'
+
+      expect(homeland.feeds.getFeedUrl('user', { values: page?.values ?? {} })).toBe(expected)
     })
 
     it('should keep the scheme of an http forum', () => {
