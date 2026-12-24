@@ -1,5 +1,5 @@
-import { paragraph as feeds } from '../feeds/paragraph.js'
-import { hosts, paragraph as pages } from '../pages/paragraph.js'
+import { paragraph as feeds } from '../tables/feeds/paragraph.js'
+import { hosts, paragraph as pages } from '../tables/pages/paragraph.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const paragraph = definePlatform({

@@ -1,5 +1,5 @@
-import { note as feeds } from '../feeds/note.js'
-import { hosts, note as pages } from '../pages/note.js'
+import { note as feeds } from '../tables/feeds/note.js'
+import { hosts, note as pages } from '../tables/pages/note.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const note = definePlatform({

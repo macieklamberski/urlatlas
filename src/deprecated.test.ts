@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import * as deprecated from './deprecated.js'
-import { hatena } from './icons/hatena.js'
+import { hatena } from './tables/icons/hatena.js'
 
 const newNames: Record<string, unknown> = {
   hatenaBookmark: hatena,

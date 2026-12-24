@@ -1,5 +1,5 @@
-import { simplecast as feeds } from '../feeds/simplecast.js'
-import { hosts, simplecast as pages } from '../pages/simplecast.js'
+import { simplecast as feeds } from '../tables/feeds/simplecast.js'
+import { hosts, simplecast as pages } from '../tables/pages/simplecast.js'
 import { definePlatform } from '../utils/platforms.js'
 
 export const simplecast = definePlatform({
