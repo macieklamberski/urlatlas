@@ -7,9 +7,14 @@ import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 export const hosts = {
   tenant: [
     'edublogs.org',
+    'food.blog',
     'home.blog',
     'hypotheses.org',
+    'news.blog',
+    'school.blog',
+    'tech.blog',
     'unblog.fr',
+    'video.blog',
     'wordpress.com',
     'wpcomstaging.com',
   ],
@@ -121,9 +126,15 @@ export const wordpressPageOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed.
+// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. The
+// other `.blog` domains do the same.
 const pages = urlRows([
+  { key: 'platform-feed', main: '{scheme}://food.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'platform-feed', main: '{scheme}://home.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://news.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://school.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://tech.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://video.blog/feed/', lenient: { trailingSlash: false } },
   ...wordpressSitePages,
 ])
 

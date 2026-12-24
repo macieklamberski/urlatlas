@@ -9,6 +9,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
+  ['https://alice.shonenblog.com/rss', { key: 'eklablog:posts' }],
+  ['https://alice.shonenblog.com/rss/comments', { key: 'eklablog:comments' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -44,8 +46,14 @@ const pageCases: Array<PageCase> = [
     },
   ],
   ['http://alice.eklablog.com/', 'blog', { blog: 'alice', domain: 'eklablog.com', scheme: 'http' }],
+  [
+    'https://alice.shonenblog.com/',
+    'blog',
+    { blog: 'alice', domain: 'shonenblog.com', scheme: 'https' },
+  ],
   ['https://eklablog.com/', 'platform', { host: 'eklablog.com', scheme: 'https' }],
   ['https://www.eklablog.com/', 'platform', { host: 'www.eklablog.com', scheme: 'https' }],
+  ['https://www.shonenblog.com/', 'platform', { host: 'www.shonenblog.com', scheme: 'https' }],
   ['https://connect.eklablog.com/fr/login', 'connect', { scheme: 'https' }],
   ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', { scheme: 'https' }],
 ]

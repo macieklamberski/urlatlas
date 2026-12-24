@@ -9,6 +9,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
   ['https://example.jimdofree.com/rss/blog/news', { key: 'jimdo:blog-tag' }],
   ['https://example.jimdofree.com/rss/blog/caf%C3%A9', { key: 'jimdo:blog-tag' }],
+  ['https://example.jimdoweb.com/rss/blog', { key: 'jimdo:blog' }],
+  ['https://example.jimdoweb.com/rss/blog/news', { key: 'jimdo:blog-tag' }],
 ]
 
 const feedLeftAloneUrls = [
@@ -88,6 +90,14 @@ describe('jimdo', () => {
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
 
+    it('should build the blog feed of a site on jimdoweb.com', () => {
+      const value = 'https://example.jimdoweb.com/blog/'
+      const expected = 'https://example.jimdoweb.com/rss/blog'
+      const pageFeeds = jimdo.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
     it('should keep the scheme of an http site', () => {
       const value = 'http://example.jimdofree.com/'
       const expected = 'http://example.jimdofree.com/rss/blog'
@@ -128,6 +138,13 @@ describe('jimdo', () => {
   })
 
   describe('pages', () => {
+    it('should read the tag page of a site on jimdoweb.com', () => {
+      const value = 'https://example.jimdoweb.com/?tag=travel'
+      const page = jimdo.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+    })
+
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(jimdo.pages, [value, key, params], false, { isAnyHost: true })
     })

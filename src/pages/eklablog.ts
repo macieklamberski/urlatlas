@@ -1,7 +1,7 @@
 import { definePageUrls } from '../utils/pages.js'
 import { urlRows } from '../utils/rows.js'
 
-export const hosts = { tenant: ['eklablog.com'] }
+export const hosts = { tenant: ['eklablog.com', 'shonenblog.com'] }
 
 // The apex, `www` and a nested host such as connect.eklablog.com run Eklablog itself.
 const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }

@@ -3,7 +3,21 @@ import { urlRows } from '../utils/rows.js'
 
 export const hosts = {
   exact: ['blog.livedoor.jp'],
-  tenant: ['blog.jp', 'doorblog.jp', 'ldblog.jp', 'livedoor.biz', 'livedoor.blog'],
+  tenant: [
+    'blog.jp',
+    'bloggeek.jp',
+    'blogto.jp',
+    'doorblog.jp',
+    'golog.jp',
+    'ldblog.jp',
+    'livedoor.biz',
+    'livedoor.blog',
+    'officeblog.jp',
+    'officialblog.jp',
+    'weblog.to',
+    'xxxblog.jp',
+    'youblog.jp',
+  ],
 }
 
 // A blog on the shared host names itself in the path, as `blog.livedoor.jp/alice/`.
