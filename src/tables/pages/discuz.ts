@@ -14,7 +14,7 @@ export const checks = {
 // A page sits in the install's folder, the base, beside its script, except the archiver, which
 // sits in an `archiver` folder inside it. A board page names the board in a `fid` parameter, in a
 // rewritten `forum-{id}-{page}` segment, or on the archiver in the path or in the name of a flag.
-// Every other page reads as the site.
+// A member's home space reads as the member's blog, and every other page as the site.
 const pages = urlRows([
   // A build writes the script it is given. A read tries the feeds below first.
   {
