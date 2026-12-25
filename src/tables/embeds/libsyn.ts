@@ -6,7 +6,9 @@ import { digitsRegex } from '../../utils/urls.js'
 // episodes today.
 const embedHosts = { exact: ['play.libsyn.com', 'html5-player.libsyn.com'] }
 
-const checks = { id: digitsRegex }
+// A start is `hh:mm:ss`. An empty one takes the next option's name, which the check refuses, and
+// the URL reads as the episode with no start.
+const checks = { id: digitsRegex, timeStart: /^[\d:]+$/ }
 
 // The player spells its options as path segments in any order, as `/height/90/theme/custom/`, and
 // keeps only where it starts, `time-start/{hh:mm:ss}`. A destination is a show's feed, under an id
@@ -44,6 +46,7 @@ const embedOptions = {
   hosts: embedHosts,
   checks,
   isQueryKept: false,
+  isFallThrough: true,
   lenient: { slashRun: true, trailingSlash: true },
 }
 

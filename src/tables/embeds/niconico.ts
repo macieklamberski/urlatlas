@@ -16,11 +16,10 @@ const checks = { programId: /^lv\d+$/ }
 const shortVideoIdRegex = /^(?:nm|sm|so)?\d+$/
 
 // Every player and card route names the item in the segment after its route word, and the oldest
-// card, `/thumb?v={id}`, which answers 404 today, in its query. The broadcast
-// row sits above the video row, and writes the video player's own host, so a broadcast id under a
-// video route is the broadcast. The video
-// player starts at `from`, in seconds. The script loader at `/thumb_watch/{id}` answers 302 to
-// `/watch/{id}/script` on the player host.
+// card, `/thumb?v={id}`, which answers 404 today, in its query. The broadcast row sits above the
+// video row, and writes the video player's own host, so a broadcast id under a video route is the
+// broadcast. The video player starts at `from`, in seconds. The script loader at
+// `/thumb_watch/{id}` answers 302 to `/watch/{id}/script` on the player host.
 const embeds = embedRows([
   {
     key: 'program',

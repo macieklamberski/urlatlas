@@ -8,14 +8,16 @@ const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] 
 // under it. A post and a reel share one shortcode space, and the embed keeps the route, as the
 // share dialog writes it. A post's or a reel's page names the same post, with or without its
 // account in front, and `/reels/` is the plural spelling of the reel. `tv` is the retired IGTV
-// route, and its videos play under `/p/`. The embed plays without the trailing slash, and its
-// route words are lowercase only. A second slash in front of `embed` answers 404 today. The account's page, `/{handle}/`, is the author's profile.
+// route, and its videos play under `/p/`. The embed plays without the trailing slash, and its route
+// words are lowercase only. A second slash in front of `embed` answers 404 today. The account's
+// page, `/{handle}/`, is the author's profile.
 const embeds = embedRows([
   {
     key: 'post',
     main: 'https://www.instagram.com/p/{shortcode}/embed/',
     aliases: [
       '{scheme}://{host}/p/{shortcode}/embed/',
+      '{scheme}://{host}/p/{shortcode}//embed/',
       '{scheme}://{host}/p/{shortcode}/',
       '{scheme}://{host}/{handle}/p/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/p/{shortcode}/',
@@ -45,6 +47,7 @@ const embeds = embedRows([
     main: 'https://www.instagram.com/reel/{shortcode}/embed/',
     aliases: [
       '{scheme}://{host}/reel/{shortcode}/embed/',
+      '{scheme}://{host}/reel/{shortcode}//embed/',
       '{scheme}://{host}/reel/{shortcode}/',
       '{scheme}://{host}/{handle}/reel/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/reel/{shortcode}/',
@@ -77,7 +80,7 @@ const embedOptions = {
   hosts: postHosts,
   isQueryKept: false,
   isFragmentKept: false,
-  lenient: { slashRun: true, textCase: true, trailingSlash: true },
+  lenient: { textCase: true, trailingSlash: true },
 }
 
 export const instagram = defineEmbedUrls(embeds, embedOptions)

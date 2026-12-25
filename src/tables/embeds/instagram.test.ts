@@ -78,6 +78,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
+  'https://www.instagram.com/p//embed/',
   'https://www.instagram.com/someuser/',
   'https://www.instagram.com/someuser/embed/',
   'https://www.instagram.com/reel/audio/123456789/',

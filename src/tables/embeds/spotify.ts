@@ -133,7 +133,7 @@ const embeds = embedRows([
   // A release not out yet, under an id of its own.
   {
     key: 'prerelease',
-    main: 'https://open.spotify.com/embed/prerelease/{id}',
+    main: 'https://open.spotify.com/embed/prerelease/{id}{?t}',
     page: { main: 'https://open.spotify.com/prerelease/{id}' },
   },
   // The player's `uri` also holds the item's page URL, of any kind of item, and so does the

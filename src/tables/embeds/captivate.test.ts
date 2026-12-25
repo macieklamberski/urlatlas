@@ -19,6 +19,11 @@ const embedCases: Array<EmbedCase> = [
     'collection',
     { id: '569fd388-919d-46a2-8288-6de8af265996' },
   ],
+  [
+    'https://player.captivate.fm/show/f9624de6-8b39-46cc-a055-1728d67a2734/latest',
+    'latest-episode',
+    { id: 'f9624de6-8b39-46cc-a055-1728d67a2734' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [

@@ -142,6 +142,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://html5-player.libsyn.com/embed/episode/id/33017422/height/100/theme/legacy/thumbnail/yes/menu//direction/forward/tdest_id/120098/',
     'https://play.libsyn.com/embed/episode/id/33017422/',
   ],
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/time-start//height/90/',
+    'https://play.libsyn.com/embed/episode/id/41557470/',
+  ],
 ]
 
 describe('libsyn', () => {
