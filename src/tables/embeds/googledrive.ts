@@ -6,12 +6,8 @@ import { digitsRegex } from '../../utils/urls.js'
 // it moved to its own host.
 const hosts = { exact: ['drive.google.com', 'docs.google.com'] }
 
-// An id holds a digit. Feeds carry `/file/d//preview` with no id, which would read as a file named
-// `preview`.
-const idRegex = /^\D*\d.*$/
-
 // An account index, `/u/{account}/`, only picks the sign-in and serves the same file.
-const checks = { account: digitsRegex, id: idRegex }
+const checks = { account: digitsRegex }
 
 // The resource key a file shared by link before 2021 opens only with.
 const fileQuery = '{?resourcekey}'

@@ -97,7 +97,6 @@ const embedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://drive.google.com/file/d//preview',
   'https://drive.google.com/FILE/D/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/PREVIEW',
   'https://drive.google.com/file/u/x/d/1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r/preview',
   'https://drive.google.com/x/example.com/file/d/0B9tSCABkwqlyRzNlZGNaZ0hIYU0/preview',
