@@ -29,7 +29,6 @@ const embedOptions = {
   hosts,
   checks,
   isQueryKept: false,
-  isFragmentKept: false,
   lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
