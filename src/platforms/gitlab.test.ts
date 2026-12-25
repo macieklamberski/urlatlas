@@ -136,6 +136,33 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://gitlab.com/alice/project/commits/master/src/commits/index.ts?format=atom',
     'https://gitlab.com/alice/project/-/commits/master/src/commits/index.ts?format=atom',
   ],
+  [
+    'https://gitlab.com/alicegroup/software/alice-sdk/issues.atom',
+    'https://gitlab.com/alicegroup/software/alice-sdk/-/issues.atom',
+  ],
+  // A group may take a name GitLab reserves for its projects.
+  [
+    'https://gitlab.com/alicegroup/commits/alice-sdk/issues.atom',
+    'https://gitlab.com/alicegroup/commits/alice-sdk/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
+    'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
+  ],
+  // The commits of the branch `feature/issues`, and a file.
+  [
+    'https://gitlab.com/alice/project/commits/feature/issues.atom',
+    'https://gitlab.com/alice/project/commits/feature/issues.atom',
+  ],
+  [
+    'https://gitlab.com/alice/project/raw/main/issues.atom',
+    'https://gitlab.com/alice/project/raw/main/issues.atom',
+  ],
+  [
+    'https://gitlab.com/alice/project/Raw/main/issues.atom',
+    'https://gitlab.com/alice/project/Raw/main/issues.atom',
+  ],
+  ['https://gitlab.com/alice/commits/issues.atom', 'https://gitlab.com/alice/commits/issues.atom'],
   ['https://gitlab.com/alice/issues.atom', 'https://gitlab.com/alice/issues.atom'],
   [
     'https://gitlab.com/groups/alicegroup/issues.atom',

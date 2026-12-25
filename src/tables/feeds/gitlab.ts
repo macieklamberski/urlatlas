@@ -1,3 +1,4 @@
+import { isAnyOf } from 'trousse'
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks, hosts } from '../pages/gitlab.js'
@@ -6,6 +7,20 @@ import { checks, hosts } from '../pages/gitlab.js'
 // has it. Under /groups/ the same ending names a subgroup, and behind a `/-/` a file.
 const isRedirectedProjectPath = (value: string): boolean => {
   return !value.startsWith('groups/') && !value.split('/').includes('-')
+}
+
+// Route words GitLab reserves, so no project is named one.
+// See: https://docs.gitlab.com/user/reserved_names/.
+const reservedProjectNames = ['blame', 'blob', 'commits', 'edit', 'new', 'raw', 'tree', 'wikis']
+
+// A path under a route of a project, as `/{ns}/{project}/raw/main/issues.atom`. A group may take a
+// reserved name, so one right after the namespace counts only where the project name goes.
+const isProjectRoutePath = (value: string): boolean => {
+  const parents = value.split('/').slice(0, -1)
+
+  return parents.some((segment, index) => {
+    return (index > 1 || index === parents.length - 1) && isAnyOf(segment, reservedProjectNames)
+  })
 }
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
@@ -44,6 +59,12 @@ const feeds = feedRows([
     key: 'group-merge-requests',
     main: '{scheme}://{host}/groups{/group*}/-/merge_requests.atom',
     aliases: ['{scheme}://{host}/groups{/group*}/-/merge_requests?format=atom'],
+  },
+  // A file or a branch named as a feed, above the rows that would read its folders as a project.
+  {
+    key: 'activity',
+    main: '{scheme}://{host}{/path*}.atom',
+    checks: { path: isProjectRoutePath },
   },
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
   {
