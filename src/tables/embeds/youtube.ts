@@ -45,7 +45,6 @@ const embedHosts = {
     'yewtu.be', // Invidious
     'inv.nadeko.net', // Invidious
     'inv.riverside.rocks', // Invidious
-    'tube.rvere.com', // Fast Youtube
   ],
 }
 
