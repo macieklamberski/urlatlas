@@ -1538,7 +1538,8 @@
     "phpbb:active-topics": "https://forum.mxlinux.org/feed.php?mode=topics_active",
     "phpbb:forum": [
       "https://forum.openmw.org/feed.php?f=2",
-      "https://honda-club.cz/forum/rss.php?f=59"
+      "https://honda-club.cz/forum/rss.php?f=59",
+      "https://freel2.com/forum/rss.php?atom&f=14&t=1"
     ],
     "phpbb:forums": "https://forum.mxlinux.org/feed.php?mode=forums",
     "phpbb:new-topics": "https://forums.gentoo.org/feed.php?mode=topics",

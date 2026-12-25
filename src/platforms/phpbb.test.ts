@@ -18,8 +18,15 @@ const feedValues: Array<string> = [
 const legacyFeedValues: Array<string> = [
   'https://example.com/rss.php',
   'https://example.com/forum/rss.php?f=7',
+  'https://example.com/forum/rss.php?f=7&t=1',
   'https://example.com/forum/rss.php?t=42',
   'https://example.com/forum/rss.php?p=678',
+]
+
+// The forum feeds of RSS Feed 2.2.4, whose `t=1` is a flag.
+const flaggedFeedValues: Array<string> = [
+  'https://example.com/forum/rss.php?f=7&t=1',
+  'https://example.com/forum/rss.php?atom&f=7&t=1',
 ]
 
 // A feed URL of phpBB 2 and the page it is the feed of.
@@ -38,6 +45,16 @@ const legacyFeedPageCases: Array<PageCase> = [
     'https://example.com/forum/rss.php?f=7',
     'forum',
     { scheme: 'https', host: 'example.com', base: ['forum'], forumId: '7' },
+  ],
+  [
+    'https://example.com/forum/rss.php?f=7&t=1',
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['forum'], forumId: '7', flag: '1' },
+  ],
+  [
+    'https://example.com/forum/rss.php?atom&t=1&f=7',
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['forum'], forumId: '7', flag: '1' },
   ],
   [
     'https://example.com/forum/rss.php',
@@ -65,6 +82,11 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/community/viewtopic.php?f=12&t=345',
+    'topic',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12', topicId: '345' },
+  ],
+  [
+    'https://example.com/community/feed.php?f=12&t=345',
     'topic',
     { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12', topicId: '345' },
   ],
@@ -503,6 +525,12 @@ describe('phpbbLegacy', () => {
         expect(phpbbLegacy.feeds.getFeedHint(value)).toBeUndefined()
       },
     )
+
+    it.each(flaggedFeedValues)('should read %s as the feed of a forum', (value) => {
+      const expected: FeedHint = { key: 'phpbb:forum' }
+
+      expect(phpbbLegacy.feeds.getFeedHint(value, { isAnyHost: true })).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -552,6 +580,18 @@ describe('phpbbLegacy', () => {
       expect(phpbbLegacy.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
+    it('should build the feed of a forum with its flag', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        forumId: '7',
+        flag: '1',
+      }
+      const expected = 'https://example.com/rss.php?f=7&t=1'
+
+      expect(phpbbLegacy.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
+    })
+
     it('should build the feed of a board over http', () => {
       const value = {
         scheme: 'http',
@@ -582,6 +622,13 @@ describe('phpbbLegacy', () => {
   describe('pages', () => {
     it.each(legacyFeedPageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(phpbbLegacy.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it('should write the forum page as the main URL of its flagged feed', () => {
+      const value = 'https://example.com/forum/rss.php?f=7&t=1'
+      const expected = 'https://example.com/forum/viewforum.php?f=7'
+
+      expect(phpbbLegacy.pages.getMainUrl(value, { isAnyHost: true })).toBe(expected)
     })
 
     it('should write the topic page as the main URL of its feed', () => {
