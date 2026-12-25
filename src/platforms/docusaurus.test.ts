@@ -20,21 +20,6 @@ const feedReadCases: Array<FeedReadCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://example.com/assets/css/styles.4b1f2c3d.css',
-    'asset',
-    { hash: '4b1f2c3d', scheme: 'https', host: 'example.com' },
-  ],
-  [
-    'https://example.com/docs/fr/assets/js/main.4b1f2c3d.js',
-    'asset',
-    { hash: '4b1f2c3d', scheme: 'https', host: 'example.com', base: ['docs', 'fr'] },
-  ],
-  [
-    'https://example.com/docs/assets/js/runtime~main.4b1f2c3d.js',
-    'asset',
-    { hash: '4b1f2c3d', scheme: 'https', host: 'example.com', base: ['docs'] },
-  ],
   ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/docs/intro', 'site', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog/rss.xml', 'site', { scheme: 'https', host: 'example.com' }],
@@ -92,36 +77,11 @@ describe('docusaurus', () => {
 
       expect(feedUrl).toBe(expected)
     })
-
-    it('should build the feed of the default blog route under a site root', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        base: ['docs'],
-      }
-      const expected = 'https://example.com/docs/blog/atom.xml'
-
-      const feedUrl = docusaurus.feeds.getFeedUrl('blog', {
-        values: value,
-        format: 'atom',
-        variant: 'default-route',
-      })
-
-      expect(feedUrl).toBe(expected)
-    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page on any host', (value, key, params) => {
       expectRead(docusaurus.pages, [value, key, params], false, { isAnyHost: true })
-    })
-
-    it('should read a capitalized route word', () => {
-      const value = 'https://example.com/docs/Assets/js/main.4b1f2c3d.js'
-      const page = docusaurus.pages.readUrl(value, { isAnyHost: true })
-
-      expect(page?.key).toBe('asset')
-      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

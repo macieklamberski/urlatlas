@@ -10,15 +10,6 @@ const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}{/base*}/feed.json', format: 'json' },
   // Docusaurus 1 writes its RSS feed under another name.
   { key: 'blog', main: '{scheme}://{host}{/base*}/feed.xml', format: 'rss', variant: 'v1' },
-  // A page that links no feed names no blog, so the base is the site root and the blog sits at the
-  // default route. Every version writes the Atom feed under this name.
-  {
-    key: 'blog',
-    main: '{scheme}://{host}{/base*}/blog/atom.xml',
-    format: 'atom',
-    variant: 'default-route',
-    isBuildOnly: true,
-  },
 ])
 
 export const docusaurus = defineFeedUrls('docusaurus', feeds)
