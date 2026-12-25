@@ -1,4 +1,3 @@
-import { stripWww } from 'trousse'
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 import { getBrandDomainCheck, positiveIntegerRegex } from '../../utils/urls.js'
@@ -10,9 +9,7 @@ const brandCheck = getBrandDomainCheck('ucoz')
 export const hosts = { exact: [brandCheck], tenant: [brandCheck] }
 
 // A read under any host takes the platform row only on uCoz's own site.
-const isOwnSiteHost = (host: string): boolean => {
-  return brandCheck(stripWww(host))
-}
+const ownSiteCheck = getBrandDomainCheck('ucoz', { subdomains: ['', 'www'] })
 
 // A forum section id is a number from 1 up: section 0 is the forum index.
 export const checks = { sectionId: positiveIntegerRegex }
@@ -26,7 +23,7 @@ const isTopic = (value: string): boolean => {
 // cookie, so its path is read under its origin. Forum section 0 is the forum index.
 const pages = urlRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
-  { key: 'platform', main: '{scheme}://{domain}{/tail*}', checks: { domain: isOwnSiteHost } },
+  { key: 'platform', main: '{scheme}://{domain}{/tail*}', checks: { domain: ownSiteCheck } },
   {
     key: 'forum-section',
     main: '{scheme}://{host}/forum/{sectionId}-{topic}{/tail*}',

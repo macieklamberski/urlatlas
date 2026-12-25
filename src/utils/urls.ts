@@ -77,21 +77,34 @@ export const dropMalformedHost = (name: string): ((values: UrlValues) => UrlValu
   }
 }
 
+export type BrandDomainOptions = {
+  subdomains?: Array<string> // An empty string is the bare domain
+}
+
 // A host entry for a brand's own domain under any ending, as `example.de`, `example.co.uk` and
 // `example.com.br`, and for no host under one, as `www.example.de` or `example.example.de`.
+// `subdomains` lists the hosts to take in place of the bare domain: `['', 'www']` takes both.
 export const getBrandDomainCheck = /* #__NO_SIDE_EFFECTS__ */ (
   brands: string | Array<string>,
+  { subdomains = [''] }: BrandDomainOptions = {},
 ): UrlHostCheck => {
   const prefixes = coerceArray(brands).map((brand) => `${brand}.`)
+  const labels = subdomains.map((subdomain) => subdomain && `${subdomain}.`)
 
-  return (host) => {
-    const parent = host.slice(host.indexOf('.') + 1)
+  const isBrandDomain = (domain: string): boolean => {
+    const parent = domain.slice(domain.indexOf('.') + 1)
 
     return (
-      startsWithAnyOf(host, prefixes) &&
-      isBrandDomainOf(`https://${host}`, brands) &&
+      startsWithAnyOf(domain, prefixes) &&
+      isBrandDomainOf(`https://${domain}`, brands) &&
       !isBrandDomainOf(`https://${parent}`, brands)
     )
+  }
+
+  return (host) => {
+    return labels.some((label) => {
+      return host.toLowerCase().startsWith(label) && isBrandDomain(host.slice(label.length))
+    })
   }
 }
 
