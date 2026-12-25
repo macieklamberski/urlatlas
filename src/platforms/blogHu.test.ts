@@ -33,6 +33,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.hu/atom/tags/example', { key: 'blog-hu:tag', format: 'atom' }],
   ['https://blog.hu/user/12345/rss', { key: 'blog-hu:user' }],
   ['https://blog.hu/user/12345/rss?token=0123456789abcdef', { key: 'blog-hu:user' }],
+  ['https://blog.hu/rss/blogtags/gasztro', { key: 'blog-hu:blogtag', format: 'rss' }],
+  ['https://blog.hu/rss/blogtags/k%C3%B6nyv', { key: 'blog-hu:blogtag', format: 'rss' }],
+  ['https://blog.hu/blogtags/gasztro', { key: 'blog-hu:blogtag', format: 'rss' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -49,6 +52,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.hu/comments/comments/rss', 'https://example.blog.hu/comments/rss2'],
   ['https://example.blog.hu/comments/comments/rss2', 'https://example.blog.hu/comments/rss2'],
   ['http://blog.hu/user/12345/rss', 'http://blog.hu/user/12345/rss'],
+  ['https://blog.hu/blogtags/gasztro', 'https://blog.hu/rss/blogtags/gasztro'],
+  ['https://blog.hu/blogtags/k%C3%B6nyv', 'https://blog.hu/rss/blogtags/k%C3%B6nyv'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -168,6 +173,12 @@ describe('blogHu', () => {
 
     it('should return undefined for a feed path on the www host', () => {
       const value = 'https://www.blog.hu/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed path on a blog', () => {
+      const value = 'https://example.blog.hu/rss/blogtags/gasztro'
 
       expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -313,6 +324,13 @@ describe('blogHu', () => {
       const expected = 'https://blog.hu/user/12345/rss'
 
       expect(blogHu.feeds.getFeedUrl('user', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a category', () => {
+      const value = { tag: 'gasztro' }
+      const expected = 'https://blog.hu/rss/blogtags/gasztro'
+
+      expect(blogHu.feeds.getFeedUrl('blogtag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a post year that is not four digits', () => {

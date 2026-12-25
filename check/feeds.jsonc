@@ -180,6 +180,7 @@
     "bitchute:channel": "https://api.bitchute.com/feeds/rss/channel/bcsupport/"
   },
   "blogHu": {
+    "blog-hu:blogtag": "https://blog.hu/rss/blogtags/gasztro",
     "blog-hu:comments": [
       "https://kertbuvolo.blog.hu/comments/rss2",
       "https://kertbuvolo.blog.hu/comments/atom"
@@ -411,6 +412,17 @@
       "https://dasauge.es/workspaces/feed"
     ]
   },
+  "datalifeEngine": {
+    "datalife-engine:category": [
+      "https://mirpoeta.ru/proza/rasskaz/rss.xml",
+      "https://4stor.ru/strashilki/rss.xml"
+    ],
+    "datalife-engine:site": ["https://mirpoeta.ru/rss.xml", "https://4stor.ru/rss.xml"],
+    "datalife-engine:user": [
+      "https://mirpoeta.ru/user/KoBrA/rss.xml",
+      "https://4stor.ru/user/Ksun/rss.xml"
+    ]
+  },
   "dblp": {
     "dblp:person": false, // dblp answers every script with an Anubis bot challenge.
     "dblp:updates": false, // dblp answers every script with an Anubis bot challenge.
@@ -453,6 +465,10 @@
     "discourse:topic": "https://users.rust-lang.org/t/welcome-to-the-rust-users-forum/2.rss"
   },
   "discuz": {
+    "discuz:blog": [
+      "https://blog.sciencenet.cn/home.php?mod=rss&uid=1000829",
+      "https://www.eechina.com/home.php?mod=rss&uid=120506"
+    ],
     "discuz:board": [
       "https://bbs.kafan.cn/forum.php?mod=rss&fid=22&auth=0",
       "http://myq.joinbbs.net/rss.php?fid=113&auth=0",
@@ -1572,12 +1588,20 @@
   },
   "phpbb": {
     "phpbb:active-topics": "https://forum.mxlinux.org/feed.php?mode=topics_active",
-    "phpbb:forum": "https://forum.openmw.org/feed.php?f=2",
+    "phpbb:forum": [
+      "https://forum.openmw.org/feed.php?f=2",
+      "https://honda-club.cz/forum/rss.php?f=59",
+      "https://freel2.com/forum/rss.php?atom&f=14&t=1"
+    ],
     "phpbb:forums": "https://forum.mxlinux.org/feed.php?mode=forums",
     "phpbb:new-topics": "https://forums.gentoo.org/feed.php?mode=topics",
     "phpbb:news": "https://forum.mxlinux.org/feed.php?mode=news",
-    "phpbb:site": "https://forums.gentoo.org/feed.php",
-    "phpbb:topic": "https://forums.gentoo.org/feed.php?t=410444"
+    "phpbb:site": ["https://forums.gentoo.org/feed.php", "https://forum.polishorigins.com/rss.php"],
+    "phpbb:topic": [
+      "https://forums.gentoo.org/feed.php?t=410444",
+      "https://honda-club.cz/forum/rss.php?t=62808",
+      "https://honda-club.cz/forum/rss.php?p=1214877"
+    ]
   },
   "pika": {
     "pika:posts": ["https://pika.pika.page/posts_feed", "https://pika.pika.page/posts_feed.rss"],
@@ -2260,6 +2284,8 @@
     "v2ex:tab": "https://www.v2ex.com/feed/tab/tech.xml"
   },
   "vbulletin": {
+    "vbulletin:blog": "https://www.forumklassika.ru/blog_external.php?type=RSS2&bloguserid=13386",
+    "vbulletin:blogs": "https://ball-pythons.net/forums/blog_external.php?type=RSS2",
     "vbulletin:forum": [
       "https://rangeroverclub.com/external.php?type=RSS2&forumids=28",
       "https://megomuseum.com/community/external?type=rss2&nodeid=19"
