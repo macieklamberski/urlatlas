@@ -274,6 +274,21 @@ const embedCases: Array<EmbedCase> = [
     { host: 'youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
   ],
   [
+    'https://www.youtube.com/embed/https://youtu.be/E0kcLClTL4w?rel=0',
+    'video',
+    { videoId: 'E0kcLClTL4w' },
+  ],
+  [
+    'https://www.youtube.com/embed/HLskmvDeOkI\\u0026pp=0gcJCUAEdf6zKzOD?controls=1',
+    'video',
+    {
+      host: 'www.youtube.com',
+      videoId: 'HLskmvDeOkI',
+      settings: 'pp=0gcJCUAEdf6zKzOD',
+      scheme: 'https',
+    },
+  ],
+  [
     'https://music.youtube.com/watch?v=dQw4w9WgXcQ',
     'video',
     { scheme: 'https', host: 'music.youtube.com', videoId: 'dQw4w9WgXcQ' },
@@ -309,6 +324,9 @@ const refusedEmbedValues: Array<string> = [
   'http://openyoutube.co/watch?v=QE_akHs8um0',
   'https://iv.melmac.space/embed/fHKJ6IXcJ0I',
   'http://go.youtube.com/v/dQw4w9WgXcQ',
+  'https://www.youtube.com/embed/https://i.ytimg.com/vi/bRA832UQ4T0',
+  'https://www.youtube.com/embed/https://example.com/watch?v=dQw4w9WgXcQ',
+  'https://www.youtube.com/embed/https://www.youtube.com/watch?v=?rel=0',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -475,6 +493,70 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=90s',
   ],
   ['https://youtube.com/watch?v=/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.youtube.com/embed/https://youtu.be/E0kcLClTL4w?rel=0',
+    'https://www.youtube.com/embed/E0kcLClTL4w',
+  ],
+  [
+    'https://www.youtube.com/embed/https://www.youtube.com/watch?v=eJX29iaqWYA',
+    'https://www.youtube.com/embed/eJX29iaqWYA',
+  ],
+  [
+    'http://www.youtube.com/embed/http://www.youtube.com/watch?feature=player_embedded&v=Y_BcPflOAQc',
+    'https://www.youtube.com/embed/Y_BcPflOAQc',
+  ],
+  [
+    'https://www.youtube.com/embed/https://www.youtube.com/watch?v=4XAnOL8DKIs?rel=0&wmode=opaque',
+    'https://www.youtube.com/embed/4XAnOL8DKIs',
+  ],
+  [
+    'https://www.youtube.com/embed/https://www.youtube.com/watch?v=PH6l-oH_kWM&t=1366s?origin=https://example.com&wmode=opaque',
+    'https://www.youtube.com/embed/PH6l-oH_kWM?start=1366s',
+  ],
+  [
+    'http://www.youtube.com/embed/https://www.youtube.com/v/XUH7sjHeuOw',
+    'https://www.youtube.com/embed/XUH7sjHeuOw',
+  ],
+  [
+    'https://www.youtube.com/embed/https://www.youtube.com/embed/Ji1XFQa2Bhs?version=3&rel=1',
+    'https://www.youtube.com/embed/Ji1XFQa2Bhs',
+  ],
+  [
+    'https://www.youtube.com/embed/https://youtube.com/shorts/dQw4w9WgXcQ?feature=share',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  [
+    'https://www.youtube.com/embed/https://youtube.com/playlist?list=PLP2wHOv06b-6V8gbzxHIDH5CXifmgz6iR',
+    'https://www.youtube.com/embed/videoseries?list=PLP2wHOv06b-6V8gbzxHIDH5CXifmgz6iR',
+  ],
+  [
+    'https://www.youtube.com/embed/HLskmvDeOkI\\u0026pp=0gcJCUAEdf6zKzOD?controls=1',
+    'https://www.youtube.com/embed/HLskmvDeOkI',
+  ],
+  [
+    'https://www.youtube.com/embed/Ig0LtfqpDy0\\u0026t=78s?controls=1',
+    'https://www.youtube.com/embed/Ig0LtfqpDy0?start=78s',
+  ],
+  [
+    'https://www.youtube.com/embed/jEkQsOsmC88\\u0026t=21s\\u0026pp=0gcJCV4AdtSAhXgk?controls=1',
+    'https://www.youtube.com/embed/jEkQsOsmC88?start=21s',
+  ],
+  [
+    'https://www.youtube.com/embed/8ix4uFwK8n4\\u0026list=PLwfi3XxgsnLM7qDf8nDGkXi40qU_cwHkh?controls=1',
+    'https://www.youtube.com/embed/8ix4uFwK8n4?list=PLwfi3XxgsnLM7qDf8nDGkXi40qU_cwHkh',
+  ],
+  [
+    'https://www.youtube.com/embed/ohNqsS0sh6w\\u0026list=RDohNqsS0sh6w\\u0026start_radio=1',
+    'https://www.youtube.com/embed/ohNqsS0sh6w?list=RDohNqsS0sh6w',
+  ],
+  [
+    'https://www.youtube.com/embed/PkuH0gqxKaYu0026t=248s?version=3',
+    'https://www.youtube.com/embed/PkuH0gqxKaY?start=248s',
+  ],
+  [
+    'https://www.youtube.com/embed/w4lJnLR1ziEu0026pp=YAHIAQHwAQG6AwIYAugFAaIG?hl=es',
+    'https://www.youtube.com/embed/w4lJnLR1ziE',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
@@ -486,6 +568,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
     'https://www.youtube.com/playlist?list=PLB863A0EC10FE8F5B',
+  ],
+  [
+    'https://www.youtube.com/embed/https://youtu.be/E0kcLClTL4w?rel=0',
+    'https://www.youtube.com/watch?v=E0kcLClTL4w',
   ],
   [
     'https://www.youtube.com/p/B863A0EC10FE8F5B',
@@ -547,6 +633,13 @@ describe('youtube', () => {
     const read = youtube.readUrl(value)
 
     expect(read && youtube.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it('should read a video behind a long run of glued queries', () => {
+    const value = `https://www.youtube.com/embed/https://youtu.be/E0kcLClTL4w${'?a=b'.repeat(50_000)}`
+    const expected = 'https://www.youtube.com/embed/E0kcLClTL4w'
+
+    expect(youtube.getMainUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

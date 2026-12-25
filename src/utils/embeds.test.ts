@@ -569,6 +569,30 @@ describe('defineEmbedUrls with wrapper rows', () => {
     expect(based.getMainUrl(value)).toBe(expected)
   })
 
+  it('should read a URL that takes the rest of its wrapper', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://example.com/{user}/{track}{?start}' },
+      { key: 'track', main: 'https://player.example.com/embed/{+url}', unwrap: 'url' },
+    ])
+    const trailing = defineEmbedUrls(rows, { isQueryKept: false })
+    const value = 'https://player.example.com/embed/https://example.com/alice/song?start=2'
+    const expected = 'https://example.com/alice/song?start=2'
+
+    expect(trailing.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should read the query of a wrapper behind the query of the URL that takes its rest', () => {
+    const rows = embedRows([
+      { key: 'track', main: 'https://example.com/listen?track={track}{&start}' },
+      { key: 'track', main: 'https://player.example.com/embed/{+url}', unwrap: 'url' },
+    ])
+    const trailing = defineEmbedUrls(rows, { isQueryKept: false })
+    const value = 'https://player.example.com/embed/https://example.com/listen?track=song?start=2'
+    const expected = 'https://example.com/listen?track=song&start=2'
+
+    expect(trailing.getMainUrl(value)).toBe(expected)
+  })
+
   it('should return undefined for a relative URL in a wrapper with no base', () => {
     const rows = embedRows([
       { key: 'track', main: 'https://player.example.com/{?path}', unwrap: 'path' },

@@ -161,11 +161,28 @@ const embeds = embedRows([
       '{scheme}://{host}/user/{user}#p/{+grid}/{videoId}',
       '{scheme}://{host}/embed/{videoId}&{settings}',
       '{scheme}://{host}/v/{videoId}&{settings}',
+      // Feeds glue options onto the ID with `\u0026`, the JavaScript escape of `&`, or with `u0026`
+      // where the backslash is lost. A URL parser reads the backslash as a slash.
+      '{scheme}://{host}/embed/{videoId}/u0026t={start}/u0026{settings}',
+      '{scheme}://{host}/embed/{videoId}/u0026t={start}',
+      '{scheme}://{host}/embed/{videoId}/u0026list={list}/u0026{settings}',
+      '{scheme}://{host}/embed/{videoId}/u0026list={list}',
+      '{scheme}://{host}/embed/{videoId}/u0026{settings}',
+      '{scheme}://{host}/embed/{videoId}u0026t={start}',
+      '{scheme}://{host}/embed/{videoId}u0026{settings}',
       `https://youtu.be/{videoId}${playerQuery}`,
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
       'https://youtube.googleapis.com/v/{videoId}&{settings}',
     ],
     page: { main: 'https://www.youtube.com/watch?v={videoId}' },
+  },
+  // Feeds glue a video's whole address behind `/embed/` in place of its ID, as
+  // `/embed/https://youtu.be/{id}`, and YouTube plays nothing there.
+  {
+    key: 'video',
+    main: 'https://www.youtube.com/embed/{+url}',
+    aliases: ['{scheme}://{host}/embed/{+url}'],
+    unwrap: 'url',
   },
   {
     key: 'flash-playlist',
