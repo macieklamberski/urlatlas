@@ -30,9 +30,19 @@ const embedCases: Array<EmbedCase> = [
     { id: '8yZgzIn1mb0cxDsL0QrkUg' },
   ],
   ['https://animoto.com/play/lOQ0AZE7TOF03FD2hc4SMA', 'video', { id: 'lOQ0AZE7TOF03FD2hc4SMA' }],
+  [
+    'https://animoto.com/play/lOQ0AZE7TOF03FD2hc4SMA/extra',
+    'video',
+    { id: 'lOQ0AZE7TOF03FD2hc4SMA' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
+  [
+    'https://player.animoto.com/play.html?w=swf/production/vp1&amp;f=x3cf1cSZahC2T87RUGnwMg',
+    'video',
+    { id: 'x3cf1cSZahC2T87RUGnwMg' },
+  ],
   [
     'https://player.animoto.com/PLAY.html?f=x3cf1cSZahC2T87RUGnwMg',
     'video',

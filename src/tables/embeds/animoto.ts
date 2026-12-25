@@ -17,14 +17,17 @@ const embeds = embedRows([
       'https://static.animoto.com/swf/w.swf?f={id}',
       'https://d150hyw1dtprld.cloudfront.net/swf/w.swf?f={id}',
     ],
-    page: { main: 'https://animoto.com/play/{id}' },
+    page: {
+      main: 'https://animoto.com/play/{id}',
+      aliases: ['https://animoto.com/play/{id}{/tail*}'],
+    },
   },
 ])
 
 const embedOptions = {
   isQueryKept: false,
   isFragmentKept: false,
-  lenient: { hostWww: true, textCase: true, trailingSlash: true },
+  lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const animoto = defineEmbedUrls(embeds, embedOptions)
