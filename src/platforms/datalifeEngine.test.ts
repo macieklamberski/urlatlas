@@ -251,6 +251,11 @@ const refusedPageValues: Array<string> = [
 const pageBuildCases: Array<['site' | 'category' | 'user', UrlValues, string]> = [
   ['site', { host: 'example.com' }, 'https://example.com/'],
   ['site', { host: 'example.com', base: ['content'] }, 'https://example.com/content/'],
+  [
+    'site',
+    { host: 'example.com', section: ['news'], file: '15-spring-concert.html' },
+    'https://example.com/news/15-spring-concert.html',
+  ],
   ['user', { host: 'example.com', user: 'Anna' }, 'https://example.com/user/Anna/'],
   [
     'user',

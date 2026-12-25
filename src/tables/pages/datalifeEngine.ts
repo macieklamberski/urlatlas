@@ -56,8 +56,8 @@ const pages = urlRows([
     ],
   },
   // A post or a static page, on its own or under its category.
-  { key: 'site', main: '{scheme}://{host}{/base*}/{file}' },
   { key: 'site', main: '{scheme}://{host}{/base*}{/section*}/{file}' },
+  { key: 'site', main: '{scheme}://{host}{/base*}/{file}' },
   // The own feed of a tag, of a month and of the newest posts answers with no items, so each page
   // reads as the site.
   {
