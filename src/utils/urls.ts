@@ -9,6 +9,10 @@ import {
 import type { UrlHostCheck, UrlValues } from 'urlmason'
 
 export const digitsRegex = /^\d+$/
+// A year of four digits.
+export const yearRegex = /^\d{4}$/
+// Two digits, as a month or a day with its leading zero.
+export const twoDigitsRegex = /^\d{2}$/
 // Digits, with an optional minus in front.
 export const signedDigitsRegex = /^-?\d+$/
 // One or more characters, none of them a slash.
