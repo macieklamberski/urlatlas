@@ -59,16 +59,38 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/section*}/{file}' },
   { key: 'site', main: '{scheme}://{host}{/base*}/{file}' },
   // The own feed of a tag, of a month and of the newest posts answers with no items, so each page
-  // reads as the site.
+  // reads as the site. So does every other archive and search page.
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}/tags/{tag}/',
     aliases: ['{scheme}://{host}{/base*}/tags/{tag}{/tail*}'],
   },
+  // The posts that share a value of an extra field, as `/xfsearch/{field}/{value}/` or
+  // `/xfsearch/{value}/`.
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/xfsearch{/filter*}/',
+    aliases: ['{scheme}://{host}{/base*}/xfsearch{/filter*}/rss.xml'],
+  },
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/{year}/{month}/{day}/',
+    aliases: ['{scheme}://{host}{/base*}/{year}/{month}/{day}{/tail*}'],
+    checks: { day: twoDigitsRegex },
+  },
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}/{year}/{month}/',
     aliases: ['{scheme}://{host}{/base*}/{year}/{month}{/tail*}'],
+  },
+  // A longer path may be a category under a folder named as a year, so no open tail here.
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/{year}/',
+    aliases: [
+      '{scheme}://{host}{/base*}/{year}/rss.xml',
+      '{scheme}://{host}{/base*}/{year}/page/{pageNumber}/',
+    ],
   },
   {
     key: 'site',
@@ -77,7 +99,7 @@ const pages = urlRows([
   },
   {
     key: 'site',
-    main: '{scheme}://{host}{/base*}/{?do,subaction,newsid,page,year,month,cstart}',
+    main: '{scheme}://{host}{/base*}/{?do,subaction,newsid,tag,story,xfname,xf,page,year,month,day,cstart}',
     aliases: [
       '{scheme}://{host}{/base*}/rss.xml',
       '{scheme}://{host}{/base*}/index.php?mod=rss',
@@ -86,7 +108,7 @@ const pages = urlRows([
   },
   {
     key: 'site',
-    main: '{scheme}://{host}{/base*}/index.php{?do,subaction,newsid,page,year,month,cstart}',
+    main: '{scheme}://{host}{/base*}/index.php{?do,subaction,newsid,tag,story,xfname,xf,page,year,month,day,cstart}',
   },
   // Below the home page, since a build takes the first row its values fill.
   {

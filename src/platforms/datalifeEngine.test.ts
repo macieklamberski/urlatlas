@@ -148,7 +148,33 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.com/2024/05/17/',
     'site',
-    { year: '2024', month: '05', scheme: 'https', host: 'example.com' },
+    { year: '2024', month: '05', day: '17', scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/2024/', 'site', { year: '2024', scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/2024/page/2/',
+    'site',
+    { year: '2024', pageNumber: '2', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/movies/2024/',
+    'category',
+    { category: ['movies', '2024'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/xfsearch/genre/drama/',
+    'site',
+    { filter: ['genre', 'drama'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/xfsearch/drama/',
+    'site',
+    { filter: ['drama'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/xfsearch/genre/drama/page/2/',
+    'site',
+    { filter: ['genre', 'drama', 'page', '2'], scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/2024/05/17/slug.html',
@@ -216,6 +242,9 @@ const edgeAnyHostPageCases: Array<PageCase> = [
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/tags/spring/rss.xml', 'https://example.com/tags/spring/'],
   ['https://example.com/2024/05/rss.xml', 'https://example.com/2024/05/'],
+  ['https://example.com/2024/rss.xml', 'https://example.com/2024/'],
+  ['https://example.com/2024/05/17/rss.xml', 'https://example.com/2024/05/17/'],
+  ['https://example.com/xfsearch/genre/drama/rss.xml', 'https://example.com/xfsearch/genre/drama/'],
   ['https://example.com/lastnews/rss.xml', 'https://example.com/lastnews/'],
   ['https://example.com/page/2/rss.xml', 'https://example.com/page/2/'],
   ['https://example.com/news/page/2/rss.xml', 'https://example.com/news/page/2/'],
@@ -240,6 +269,15 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://example.com/index.php?mod=rss&subaction=allnews&user=Anna',
     'https://example.com/index.php?subaction=userinfo&user=Anna',
   ],
+]
+
+const queryPageUrls: Array<string> = [
+  'https://example.com/index.php?do=tags&tag=spring',
+  'https://example.com/?do=tags&tag=spring',
+  'https://example.com/index.php?do=search&subaction=search&story=concert',
+  'https://example.com/?do=search&subaction=search&story=concert',
+  'https://example.com/index.php?do=xfsearch&xfname=genre&xf=drama',
+  'https://example.com/index.php?year=2024&month=05&day=17',
 ]
 
 const refusedPageValues: Array<string> = [
@@ -439,6 +477,12 @@ describe('datalifeEngine', () => {
       const options = { isAnyHost: true }
 
       expect(datalifeEngine.pages.getMainUrl(value, options)).toBe(expected)
+    })
+
+    it.each(queryPageUrls)('should keep every parameter of %s in its main URL', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(datalifeEngine.pages.getMainUrl(value, options)).toBe(value)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
