@@ -13,7 +13,10 @@ const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://player.simplecast.com/{episodeId}',
-    aliases: ['https://play.simplecast.com/{episodeId}'],
+    aliases: [
+      'https://play.simplecast.com/{episodeId}',
+      'https://player.bleav.com/?episode={episodeId}', // Bleav's own player over its Simplecast shows
+    ],
   },
   { key: 'episode', main: 'https://embed.simplecast.com/{legacyId}' },
   { key: 'episode', main: 'https://simplecast.com/e/{legacyNumber}' },

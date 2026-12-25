@@ -28,6 +28,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gitlab:group-merge-requests' },
   ],
   ['https://gitlab.com/groups/alicegroup.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/explore/projects/topics/python.atom', { key: 'gitlab:topic' }],
+  ['https://gitlab.com/explore/projects/topics/issues.atom', { key: 'gitlab:topic' }],
   [
     'https://gitlab.com/alice/project/-/commits/master?format=atom',
     { key: 'gitlab:branch-commits' },
@@ -159,6 +161,26 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/explore/projects/topics/python',
+    'topic',
+    { host: 'gitlab.com', topic: 'python', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/explore/projects/topics/python.atom',
+    'topic',
+    { host: 'gitlab.com', topic: 'python', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/explore/projects/topics/issues',
+    'topic',
+    { host: 'gitlab.com', topic: 'issues', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/explore/projects/topics/2d%20renderer',
+    'topic',
+    { host: 'gitlab.com', topic: '2d renderer', scheme: 'https' },
+  ],
   [
     'https://gitlab.com/gitlab-org',
     'namespace',
@@ -717,6 +739,10 @@ const feedPageCases: Array<PageCase> = [
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://gitlab.com/explore/projects/topics/python.atom',
+    'https://gitlab.com/explore/projects/topics/python',
+  ],
   [
     'https://gitlab.com/groups/alicegroup/-/issues.atom',
     'https://gitlab.com/groups/alicegroup/-/issues',
