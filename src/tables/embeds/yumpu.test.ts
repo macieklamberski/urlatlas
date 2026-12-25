@@ -31,7 +31,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://www.yumpu.com/xx/embed/view/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com/x%2Fde/embed/view/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com/de/embed/view/',
   'https://www.yumpu.com/de/embed/other/z4xYaRXnsDqwc2GE',
@@ -39,6 +38,7 @@ const refusedEmbedValues: Array<string> = [
   'https://www.yumpu.com/de/user/sukultur',
   'https://players.yumpu.com/de/embed/view/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com.evil.test/de/embed/view/z4xYaRXnsDqwc2GE',
+  'https://www.yumpu.com/zz/embed/view/z4xYaRXnsDqwc2GE',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -53,6 +53,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.yumpu.com/embed/view/z4xYaRXnsDqwc2GE',
     'https://www.yumpu.com/en/embed/view/z4xYaRXnsDqwc2GE',
+  ],
+  [
+    'https://www.yumpu.com/xx/embed/view/GEXswBSbanNIvo62',
+    'https://www.yumpu.com/xx/embed/view/GEXswBSbanNIvo62',
   ],
 ]
 

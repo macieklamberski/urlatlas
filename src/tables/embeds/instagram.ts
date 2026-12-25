@@ -9,7 +9,7 @@ const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] 
 // share dialog writes it. A post's or a reel's page names the same post, with or without its
 // account in front, and `/reels/` is the plural spelling of the reel. `tv` is the retired IGTV
 // route, and its videos play under `/p/`. The embed plays without the trailing slash, and its
-// route words are lowercase only. The account's page, `/{handle}/`, is the author's profile.
+// route words are lowercase only. A second slash in front of `embed` answers 404 today. The account's page, `/{handle}/`, is the author's profile.
 const embeds = embedRows([
   {
     key: 'post',
@@ -77,7 +77,7 @@ const embedOptions = {
   hosts: postHosts,
   isQueryKept: false,
   isFragmentKept: false,
-  lenient: { textCase: true, trailingSlash: true },
+  lenient: { slashRun: true, textCase: true, trailingSlash: true },
 }
 
 export const instagram = defineEmbedUrls(embeds, embedOptions)

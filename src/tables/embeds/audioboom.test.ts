@@ -119,6 +119,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://audioboo.fm/boos/1078557-la-minute-gourmande-du-27-novembre-la-faim-on-peut-la-convoquer/embed',
     'https://embeds.audioboom.com/posts/1078557/embed/v4',
   ],
+  [
+    'https://embeds.audioboom.com/posts/8325592/embed/hero',
+    'https://embeds.audioboom.com/posts/8325592/embed/v4',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

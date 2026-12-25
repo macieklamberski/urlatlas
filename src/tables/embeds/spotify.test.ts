@@ -94,6 +94,16 @@ const embedCases: Array<EmbedCase> = [
     'playlist',
     { user: 'pgarvin', id: '0kIIitgk59kQIL3NxnYugs' },
   ],
+  [
+    'https://open.spotify.com/embed/prerelease/3UDttS404GqYNa3Z8C4cgw?utm_source=generator',
+    'prerelease',
+    { id: '3UDttS404GqYNa3Z8C4cgw' },
+  ],
+  [
+    'https://open.spotify.com/embed/album/5rQVe8rVecHbwAKWyeFBIa%3Fsi%3DSHQbq1sJShOmxIE43hDomA',
+    'album',
+    { id: '5rQVe8rVecHbwAKWyeFBIa', settings: 'si=SHQbq1sJShOmxIE43hDomA' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -182,6 +192,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
     'https://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
   ],
+  [
+    'https://open.spotify.com/embed/user/rgenower/playlist/5ITuoKv7dlGpyq0ijh7ahV%3Fsi%3DF0MEgGgRTTuUHCtzJMQg5A',
+    'https://open.spotify.com/embed/playlist/5ITuoKv7dlGpyq0ijh7ahV',
+  ],
+  [
+    'https://open.spotify.com/embed?uri=spotify%3Atrack%3A15s3PQjVCiHSwRqSKaqkDw%3Fsi%3Deo9_5bB3RIWd98vnwq6kxg&view=coverart',
+    'https://open.spotify.com/embed/track/15s3PQjVCiHSwRqSKaqkDw',
+  ],
+  [
+    'https://embed.spotify.com/?uri=spotify:album:6JyNWU5OrHs00ayVrY896l?si=gdjbhWGXRDyUnSr1rbcNJQ&dl_branch=1',
+    'https://open.spotify.com/embed/album/6JyNWU5OrHs00ayVrY896l',
+  ],
+  [
+    'https://embed.spotify.com/album/1LCKo13afT7Ax5OhMG6Rt5',
+    'https://open.spotify.com/embed/album/1LCKo13afT7Ax5OhMG6Rt5',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -215,6 +241,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://open.spotify.com/embed/episode/3NWIdbGMrQNgbTSVAGUXTA?t=919492',
     'https://open.spotify.com/episode/3NWIdbGMrQNgbTSVAGUXTA',
+  ],
+  [
+    'https://open.spotify.com/embed/prerelease/3UDttS404GqYNa3Z8C4cgw',
+    'https://open.spotify.com/prerelease/3UDttS404GqYNa3Z8C4cgw',
   ],
 ]
 

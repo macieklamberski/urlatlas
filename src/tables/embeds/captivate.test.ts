@@ -14,6 +14,11 @@ const embedCases: Array<EmbedCase> = [
     'show',
     { id: '01234567-89ab-4cde-8f01-23456789abcd' },
   ],
+  [
+    'https://player.captivate.fm/collection/569fd388-919d-46a2-8288-6de8af265996',
+    'collection',
+    { id: '569fd388-919d-46a2-8288-6de8af265996' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -41,6 +46,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?t=60',
     'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd?t=60',
   ],
+  [
+    'https://player.captivate.fm/3635b3e3-7cc3-47f0-9ab9-0797ba456105',
+    'https://player.captivate.fm/episode/3635b3e3-7cc3-47f0-9ab9-0797ba456105',
+  ],
+  [
+    'https://player.captivate.fm/collection/569fd388-919d-46a2-8288-6de8af265996?utm_source=newsletter',
+    'https://player.captivate.fm/collection/569fd388-919d-46a2-8288-6de8af265996',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -48,11 +61,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f/#?secret=nkygyFAPpV',
     'https://player.captivate.fm/episode/da911323-a816-4e01-96cc-047abe51c62f',
   ],
+  [
+    'https://player.captivate.fm/show/f9624de6-8b39-46cc-a055-1728d67a2734/latest/',
+    'https://player.captivate.fm/show/f9624de6-8b39-46cc-a055-1728d67a2734/latest',
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
   'https://player.captivate.fm/episode/some-episode',
-  'https://player.captivate.fm/collection/01234567-89ab-4cde-8f01-23456789abcd',
   'https://player.captivate.fm/media/01234567-89ab-4cde-8f01-23456789abcd/episode.mp3',
   'https://myshow.captivate.fm/episode/01234567-89ab-4cde-8f01-23456789abcd',
 ]

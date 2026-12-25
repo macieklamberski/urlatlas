@@ -41,6 +41,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.podbean.com/media/player/yx4hr-f3d1e1?from=pb6admin&download=1',
     'https://www.podbean.com/player-v2/?i=yx4hr-f3d1e1',
   ],
+  [
+    'https://www.podbean.com/media/player/gwvw7-f640a0&?from=usersite&skin=1',
+    'https://www.podbean.com/player-v2/?i=gwvw7-f640a0',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [

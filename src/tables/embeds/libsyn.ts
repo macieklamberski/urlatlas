@@ -10,7 +10,8 @@ const checks = { id: digitsRegex }
 
 // The player spells its options as path segments in any order, as `/height/90/theme/custom/`, and
 // keeps only where it starts, `time-start/{hh:mm:ss}`. A destination is a show's feed, under an id
-// of its own, and its player lists the show's episodes.
+// of its own, and its player lists the show's episodes. An option left empty keeps its slashes, as
+// `/width//thumbnail/no/`, and the player serves the episode all the same.
 const embeds = embedRows([
   {
     key: 'episode',
@@ -43,7 +44,7 @@ const embedOptions = {
   hosts: embedHosts,
   checks,
   isQueryKept: false,
-  lenient: { trailingSlash: true },
+  lenient: { slashRun: true, trailingSlash: true },
 }
 
 export const libsyn = defineEmbedUrls(embeds, embedOptions)
