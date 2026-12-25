@@ -26,7 +26,6 @@ const embeds = embedRows([
 
 const embedOptions = {
   isQueryKept: false,
-  isFragmentKept: false,
   lenient: { ampersandEntity: true, hostWww: true, textCase: true, trailingSlash: true },
 }
 
