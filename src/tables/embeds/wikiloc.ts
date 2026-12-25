@@ -9,10 +9,10 @@ const hosts = { subdomain: ['wikiloc.com'] }
 // A trail id is a number, which tells it from the slug in front of it on the trail's page.
 const checks = { id: digitsRegex }
 
-// The host sets the map's language and its units: `es.` writes kilometres and `www.` miles.
-// `spatialArtifacts.do` is the older embed of the same trail, and without `event=view` it refuses
-// a frame. `view.do` answers 301 to the trail's page, whose activity route and slug follow the
-// host's language. The route words answer in the case written here alone.
+// The host sets the map's language and its default units: `es.` writes kilometres and `www.`
+// miles. `spatialArtifacts.do` is the older embed of the same trail, and without `event=view` it
+// refuses a frame. `view.do` answers 301 to the trail's page, whose activity route and slug follow
+// the host's language. The route words answer in the case written here alone.
 const embeds = embedRows([
   {
     key: 'trail',
