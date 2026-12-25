@@ -187,6 +187,16 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   [
+    'https://www.facebook.com/media/set/?set=a.380805445739255.1073741836.1619878442876...]]',
+    'album',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      albumId: '380805445739255',
+      albumTail: '1073741836.1619878442876...]]',
+    },
+  ],
+  [
     'https://www.facebook.com/media/set/?set=a.10150461997624009.421181',
     'album',
     {
@@ -289,7 +299,6 @@ const refusedEmbedValues: Array<string> = [
   'https://www.facebook.com/media/set/',
   'https://www.facebook.com/StopFrackingOhio/photos/?tab=album',
   'https://www.facebook.com/media/albums/?id=49552472139',
-  'https://www.facebook.com/media/set/?set=a.380805445739255.1073741836.1619878442876...]]',
   'https://www.facebook.com/plugins/post.php?href=https://evil.test/nasa/posts/123',
   'https://www.facebook.com/x/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FPageName%2Fposts%2F123',
 ]

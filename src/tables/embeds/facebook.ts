@@ -22,7 +22,6 @@ const checks = {
   postId: slashlessRegex,
   photoId: digitsRegex,
   albumId: digitsRegex,
-  albumTail: /^\d+(?:\.\d+)*$/,
   // A group's album is `oa.` and a number, and a set of photos picked from an album is `ms.c.` and
   // a packed token.
   setId: /^(?:oa\.\d+|ms\.c\.[\w.~;-]+)$/,
