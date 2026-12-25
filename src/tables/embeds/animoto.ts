@@ -4,8 +4,8 @@ import { embedRows } from '../../utils/rows.js'
 // Animoto's oEmbed writes the player on `player.animoto.com`, where `f` alone names the video. The
 // player plays without `e`, an expiry time, and `options` holds autostart and loop in one value.
 // Its S3 bucket serves the same files with the bucket as the first segment of the path. The
-// retired hosts `embed.animoto.com` and `static.animoto.com` answer no more, and their ids play on
-// the player. The Flash player on `static.animoto.com` named the video in `f` too, as the
+// retired hosts `embed.animoto.com` and `static.animoto.com` serve no player, and their ids play
+// on the player. The Flash player on `static.animoto.com` named the video in `f` too, as the
 // `video_url` of the oEmbed answer still does on CloudFront. The video's page refuses a frame.
 const embeds = embedRows([
   {
