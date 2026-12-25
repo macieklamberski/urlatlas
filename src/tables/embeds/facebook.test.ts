@@ -143,35 +143,93 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.2806564776100939%26type=3',
     'album',
-    { albumId: 'a.2806564776100939' },
+    { albumId: '2806564776100939' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.1358427874173850.1073741954.492122960804350%26type=3',
     'album',
-    { albumId: 'a.1358427874173850.1073741954.492122960804350' },
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      albumId: '1358427874173850',
+      albumTail: '1073741954.492122960804350',
+    },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=oa.2066194450675973',
     'album',
-    { albumId: 'oa.2066194450675973' },
+    { setId: 'oa.2066194450675973' },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=ms.c.eJxFkskNRDEIQzsasS~;9Nzb6WJDrkzHGCTNTGkWKuSbljz~_grf2BUl9A6VkpRAtMPsBxioZHnocZFLrAeUzlAWsWsgoAI2J46Fv7KVz1FD6K6AUsAHKmiM6~_iuQvB~_ltyVmrETsSOjledPRRr48kAFvANMf1UxgUdMFignndSGLkKhR4VN5IT9KqBYpO9bbIJHU~_gMbqNSaIbi8YPF5SaXjwbjG0rudReFvZt63GM5geCIDrQwmmd5z6ALr~;UchRl6NxPt~;5Nsdp5x8IN4TV.bps.a.1110738912453883',
     'album',
     {
-      albumId:
+      setId:
         'ms.c.eJxFkskNRDEIQzsasS~;9Nzb6WJDrkzHGCTNTGkWKuSbljz~_grf2BUl9A6VkpRAtMPsBxioZHnocZFLrAeUzlAWsWsgoAI2J46Fv7KVz1FD6K6AUsAHKmiM6~_iuQvB~_ltyVmrETsSOjledPRRr48kAFvANMf1UxgUdMFignndSGLkKhR4VN5IT9KqBYpO9bbIJHU~_gMbqNSaIbi8YPF5SaXjwbjG0rudReFvZt63GM5geCIDrQwmmd5z6ALr~;UchRl6NxPt~;5Nsdp5x8IN4TV.bps.a.1110738912453883',
     },
   ],
   [
     'https://www.facebook.com/plugins/post.php?href=https://business.facebook.com/media/set/?set=a.3394542933941173',
     'album',
-    { scheme: 'https', host: 'business.facebook.com', albumId: 'a.3394542933941173' },
+    { scheme: 'https', host: 'business.facebook.com', albumId: '3394542933941173' },
   ],
   [
     'https://m.facebook.com/media/set/?set=a.580750605447666&s=12',
     'album',
-    { scheme: 'https', host: 'm.facebook.com', albumId: 'a.580750605447666' },
+    { scheme: 'https', host: 'm.facebook.com', albumId: '580750605447666' },
+  ],
+  [
+    'https://www.facebook.com/media/set/?set=ms.c.eJxFVVmSBTEIutFU3PX~_F5tqfCG~;lBIE21aLkFKTFtPK~_FMAYsdrJswuEA3gsMJdPFM6WSGoEL3AgMOLHJloSb9ALUeQYwoAn9Xj4Ii5gKzSpo7WD2hxVjQ4qEM1wGH9A2xJ7ZEahnO9pKH5kXqdC5gDSJJ6fK8c6jA5S0rpPlDqdYHYlrotmnDMzyUNtw8QPSSNjyNbfkCliGdEXummCtLTJE3omGJFgYMtWmshpzWzrTACDSDomPsCV6kFlJrQoLBPWFURWAudFemoyBt2FMY~;w~;ErUBE0qHKVXg5twbTOWToXYPq7dMaliwZw~_gEr7EmfQgWF5VHo0CYAC63vsynb4rfFNpehyanLwVwssYU6zShno7zZJoaL5HBW4JgXQyFbbWa7y59c~;i~_4r8WVpNggE74y6jU99YAC8MbXXukMe5DLGBdmsNrBHfOTqNCrw2X9kDtLradJT13WD79An~;l0dJBDz1bc5NKwdMcOK1YYj5LbgbA3y26y0UK3ffbp2G9O347NfkDJ4XxQQZM9cD~;0DIH1w9iCSxfNS5euq~_MBu1IM22ul65VeZfBjDi1sBMXPozbsYNh2dvn5IWfss~;w82g5aDi0s~_CFNP2pnkTvLd~_m~;Z5~;S3pbiJu~_uJ3fdB~_ci3mE7iMH5Sq5jRsdCFKQhBAoWCmdJXJhkLm0Y7v1Oss5W8MvWJXWezz0oL~_waHKWw63pDRzd1tKzJ~;J20bsthUC4wSPnNwdMeTiuKA9tl~;zvcgoo~-.bps.a.2355171224799541',
+    'album',
+    {
+      setId:
+        'ms.c.eJxFVVmSBTEIutFU3PX~_F5tqfCG~;lBIE21aLkFKTFtPK~_FMAYsdrJswuEA3gsMJdPFM6WSGoEL3AgMOLHJloSb9ALUeQYwoAn9Xj4Ii5gKzSpo7WD2hxVjQ4qEM1wGH9A2xJ7ZEahnO9pKH5kXqdC5gDSJJ6fK8c6jA5S0rpPlDqdYHYlrotmnDMzyUNtw8QPSSNjyNbfkCliGdEXummCtLTJE3omGJFgYMtWmshpzWzrTACDSDomPsCV6kFlJrQoLBPWFURWAudFemoyBt2FMY~;w~;ErUBE0qHKVXg5twbTOWToXYPq7dMaliwZw~_gEr7EmfQgWF5VHo0CYAC63vsynb4rfFNpehyanLwVwssYU6zShno7zZJoaL5HBW4JgXQyFbbWa7y59c~;i~_4r8WVpNggE74y6jU99YAC8MbXXukMe5DLGBdmsNrBHfOTqNCrw2X9kDtLradJT13WD79An~;l0dJBDz1bc5NKwdMcOK1YYj5LbgbA3y26y0UK3ffbp2G9O347NfkDJ4XxQQZM9cD~;0DIH1w9iCSxfNS5euq~_MBu1IM22ul65VeZfBjDi1sBMXPozbsYNh2dvn5IWfss~;w82g5aDi0s~_CFNP2pnkTvLd~_m~;Z5~;S3pbiJu~_uJ3fdB~_ci3mE7iMH5Sq5jRsdCFKQhBAoWCmdJXJhkLm0Y7v1Oss5W8MvWJXWezz0oL~_waHKWw63pDRzd1tKzJ~;J20bsthUC4wSPnNwdMeTiuKA9tl~;zvcgoo~-.bps.a.2355171224799541',
+    },
+  ],
+  [
+    'https://www.facebook.com/media/set/?set=a.10150461997624009.421181',
+    'album',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      albumId: '10150461997624009',
+      albumTail: '421181',
+    },
+  ],
+  [
+    'https://www.facebook.com/pg/Reebok.Taiwan/photos/?tab=album&album_id=2253475038016345',
+    'album',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      page: 'Reebok.Taiwan',
+      albumId: '2253475038016345',
+    },
+  ],
+  [
+    'https://www.facebook.com/StopFrackingOhio/photos/?tab=album&album_id=331405510212583',
+    'album',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      page: 'StopFrackingOhio',
+      albumId: '331405510212583',
+    },
+  ],
+  [
+    'https://m.facebook.com/media/set/?set=oa.2066194450675973',
+    'album',
+    { scheme: 'https', host: 'm.facebook.com', setId: 'oa.2066194450675973' },
+  ],
+  [
+    'https://www.facebook.com/ashley.bovan/albums/238744719496409/',
+    'album',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      page: 'ashley.bovan',
+      albumId: '238744719496409',
+    },
   ],
   ['https://fb.watch/GUYDvOdCrO/', 'video', { code: 'GUYDvOdCrO' }],
   ['https://fb.watch/GUYDvOdCrO', 'video', { code: 'GUYDvOdCrO' }],
@@ -229,6 +287,8 @@ const refusedEmbedValues: Array<string> = [
   'https://www.facebook.com/nasa/photos/',
   'https://www.facebook.com/photo.php?fbid=banana',
   'https://www.facebook.com/media/set/',
+  'https://www.facebook.com/StopFrackingOhio/photos/?tab=album',
+  'https://www.facebook.com/media/albums/?id=49552472139',
   'https://www.facebook.com/media/set/?set=a.380805445739255.1073741836.1619878442876...]]',
   'https://www.facebook.com/plugins/post.php?href=https://evil.test/nasa/posts/123',
   'https://www.facebook.com/x/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FPageName%2Fposts%2F123',
@@ -313,7 +373,15 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://web.facebook.com/plugins/post.php?href=https%3A%2F%2Fweb.facebook.com%2Fmedia%2Fset%2F%3Fset%3Da.1374713312555123.1073741904.100000494027052%26type%3D3&width=500',
-    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.1374713312555123.1073741904.100000494027052',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.1374713312555123',
+  ],
+  [
+    'https://www.facebook.com/pg/Reebok.Taiwan/photos/?tab=album&album_id=2253475038016345&__tn__=-UC-R',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.2253475038016345',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=oa.2066194450675973&type=3&type=3&width=500',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=oa.2066194450675973',
   ],
   [
     'https://www.facebook.com/media/set/?set=a.2806564776100939&type=3',
@@ -353,6 +421,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fmedia%2Fset%2F%3Fset%3Da.2806564776100939%26type%3D3&width=500',
     'https://www.facebook.com/media/set/?set=a.2806564776100939',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=oa.2066194450675973&type=3&type=3&width=500',
+    'https://www.facebook.com/media/set/?set=oa.2066194450675973',
   ],
   [
     'https://www.facebook.com/BlowflyOfficial/posts/10153426898243990/',
