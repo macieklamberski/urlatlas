@@ -47,7 +47,7 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFallThrough: true,
-  lenient: { slashRun: true, trailingSlash: true },
+  lenient: { trailingSlash: true },
 }
 
 export const libsyn = defineEmbedUrls(embeds, embedOptions)

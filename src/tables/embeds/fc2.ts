@@ -29,7 +29,7 @@ const embeds = embedRows([
 const embedOptions = {
   checks,
   isQueryKept: false,
-  lenient: { slashRun: true, textCase: true, trailingSlash: true },
+  lenient: { textCase: true, trailingSlash: true },
 }
 
 export const fc2 = defineEmbedUrls(embeds, embedOptions)

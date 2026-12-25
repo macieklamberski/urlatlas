@@ -63,7 +63,7 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFallThrough: true,
-  lenient: { hostWww: true, slashRun: true, textCase: true, trailingSlash: true },
+  lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const internetArchive = defineEmbedUrls(embeds, embedOptions)

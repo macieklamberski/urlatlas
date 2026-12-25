@@ -277,8 +277,9 @@ const resolveItemUrl = (value: string, base: string | undefined): string | undef
 // rows builds the key's main URL around the item's, and one listed after them only reads.
 export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends EmbedUrlRow>(
   rows: Array<ExactRow<Row, EmbedUrlRow>>,
-  options: UrlTableOptions = {},
+  tableOptions: UrlTableOptions = {},
 ): EmbedUrlTable<Row['key'], Row> => {
+  const options = { ...tableOptions, lenient: { slashRun: true, ...tableOptions.lenient } }
   const itemRows: Array<Row> = []
   const wrapperRows: Array<Row> = []
 

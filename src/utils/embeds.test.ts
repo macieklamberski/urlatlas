@@ -15,6 +15,21 @@ describe('defineEmbedUrls', () => {
   ])
   const table = defineEmbedUrls(rows)
 
+  it('should read a doubled slash in the path as one', () => {
+    const value = 'https://player.example.com/video//abc'
+    const expected = 'https://player.example.com/video/abc'
+
+    expect(table.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should read a doubled slash on a table with marks of its own', () => {
+    const markedTable = defineEmbedUrls(rows, { lenient: { textCase: true } })
+    const value = 'https://player.example.com/video//abc'
+    const expected = 'https://player.example.com/video/abc'
+
+    expect(markedTable.getMainUrl(value)).toBe(expected)
+  })
+
   it('should read a row page as the row', () => {
     const value = 'https://example.com/watch/abc'
 

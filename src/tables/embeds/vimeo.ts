@@ -156,7 +156,6 @@ const embedOptions = {
     queryLikeFragment: true,
     questionMarkSeparator: true,
     hostWww: true,
-    slashRun: true,
     textCase: true,
     trailingSlash: true,
   },
