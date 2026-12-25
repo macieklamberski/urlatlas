@@ -40,7 +40,7 @@ const postPlugin = '{?href}'
 // sit between `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's
 // id and its own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid`
 // alone: the plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
-// An album's `set` is `a.` and its id, which older links follow with two more numbers, and the
+// An album's `set` is `a.` and its id, which older links follow with one or more numbers, and the
 // plugin plays the same album without them. It refuses the album named by the page's own album
 // pages, and plays it named by its `set`.
 // An `fb.watch` short link names no id offline, and the video plugin plays it as written, while the
