@@ -13,16 +13,14 @@ const pages = urlRows([
   {
     key: 'blog',
     main: '{scheme}://lichess.org/@/{username}/blog{/tail*}',
+    aliases: ['{scheme}://lichess.org/@/{username}/blog.atom'],
     checks: { username: wordOrHyphenRegex },
   },
   // The profile of a user, whose one feed is the user's blog.
   {
     key: 'blog',
     main: '{scheme}://lichess.org/@/{username}',
-    aliases: [
-      '{scheme}://lichess.org/@/{username}/blog.atom',
-      '{scheme}://lichess.org/@/{username}{/tail*}',
-    ],
+    aliases: ['{scheme}://lichess.org/@/{username}{/tail*}'],
     checks: { username: wordOrHyphenRegex },
   },
   { key: 'community', main: '{scheme}://lichess.org/blog/community' },

@@ -246,6 +246,13 @@ describe('lichess', () => {
       expect(lichess.pages.readUrl(value)).toBeUndefined()
     })
 
+    it('should write the page of a blog feed as the blog', () => {
+      const value = 'https://lichess.org/@/alice/blog.atom'
+      const expected = 'https://lichess.org/@/alice/blog'
+
+      expect(lichess.pages.getMainUrl(value)).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://lichess.org/@/alice/Blog'
       const page = lichess.pages.readUrl(value)
