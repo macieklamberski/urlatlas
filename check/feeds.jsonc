@@ -480,6 +480,15 @@
       "https://www.pdawiki.com/forum/forum.php?mod=rss"
     ]
   },
+  "docusaurus": {
+    "docusaurus:blog": [
+      "https://jestjs.io/blog/rss.xml",
+      "https://crawlee.dev/blog/atom.xml",
+      "https://reactnative.dev/blog/feed.json",
+      "https://docs.swmansion.com/react-native-reanimated/examples/rss.xml",
+      "https://reasonml.github.io/blog/feed.xml"
+    ]
+  },
   "dokuwiki": {
     "dokuwiki:namespace": "https://wiki.php.net/feed.php?ns=rfc",
     "dokuwiki:namespace-pages": "https://wiki.php.net/feed.php?mode=list&ns=rfc",
