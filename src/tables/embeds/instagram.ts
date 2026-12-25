@@ -47,7 +47,6 @@ const embeds = embedRows([
     main: 'https://www.instagram.com/reel/{shortcode}/embed/',
     aliases: [
       '{scheme}://{host}/reel/{shortcode}/embed/',
-      '{scheme}://{host}/reel/{shortcode}//embed/',
       '{scheme}://{host}/reel/{shortcode}/',
       '{scheme}://{host}/{handle}/reel/{shortcode}/embed/',
       '{scheme}://{host}/{handle}/reel/{shortcode}/',
