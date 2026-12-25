@@ -1,7 +1,6 @@
 import { expect } from 'bun:test'
 import type { UrlReadOptions, UrlValue } from 'urlmason'
 import type { FeedHint, Platform } from '../types.js'
-import { getMainFeedUrl } from '../utils/feeds.js'
 
 // A feed URL and the hint its table gives it.
 export type FeedClaimCase = [url: string, hint: FeedHint]
@@ -33,6 +32,8 @@ export type AudioCase = [url: string, key: string, params: Record<string, UrlVal
 // A file URL, the key of the row that reads it and the values the row reads.
 export type FileCase = [url: string, key: string, params: Record<string, UrlValue>]
 
+type FeedTable = Pick<Platform['feeds'], 'readUrl' | 'getFeedHint' | 'getMainFeedUrl'>
+
 type ReadTable = Pick<Platform['pages'], 'readUrl'>
 
 type MainUrlTable = Pick<Platform['pages'], 'readUrl' | 'getMainUrl'>
@@ -40,31 +41,30 @@ type MainUrlTable = Pick<Platform['pages'], 'readUrl' | 'getMainUrl'>
 // A test asserts a table fact, a URL spelled as its row's template writes it, with
 // `isLenientMatch` false, and an edge spelling, one read only through a lenient mark, with true.
 
-// The hint a platform gives a feed URL, and whether its feed table reads it through a mark.
+// The hint a feed table gives a URL, and whether it reads the URL through a mark.
 export const expectFeedHint = (
-  platform: Platform,
+  table: FeedTable,
   [url, hint]: FeedClaimCase,
   isLenientMatch: boolean,
 ): void => {
-  const feed = platform.feeds.readUrl(url)
+  const feed = table.readUrl(url)
   const result = {
-    hint: platform.feeds.getFeedHint(url),
+    hint: table.getFeedHint(url),
     isLenientMatch: feed?.isLenientMatch ?? false,
   }
 
   expect(result).toEqual({ hint, isLenientMatch })
 }
 
-// The main URL a platform writes for a feed URL, and whether its feed table reads it through a
-// mark.
+// The main URL a feed table writes for a URL, and whether it reads the URL through a mark.
 export const expectMainFeedUrl = (
-  platform: Platform,
+  table: FeedTable,
   [url, mainUrl]: FeedMainUrlCase,
   isLenientMatch: boolean,
 ): void => {
-  const feed = platform.feeds.readUrl(url)
+  const feed = table.readUrl(url)
   const result = {
-    mainUrl: getMainFeedUrl(url, [platform]),
+    mainUrl: table.getMainFeedUrl(url),
     isLenientMatch: feed?.isLenientMatch ?? false,
   }
 

@@ -59,6 +59,7 @@ const brands = [
 ]
 
 const brandCheck = getBrandDomainCheck(brands)
+const ownSiteCheck = getBrandDomainCheck(brands, { subdomains: ['', 'www'] })
 
 // The `forum` brand is too generic to match under any domain, so it keeps its one domain. The apex
 // and `www` of each run Forumotion's own site, and a board lives under one.
@@ -67,9 +68,7 @@ export const hosts = { exact: ownDomains, tenant: ownDomains }
 
 // Forumotion's own site is no board, so only the platform row reads it.
 const isBoardHost = (host: string): boolean => {
-  const domain = stripWww(host)
-
-  return domain !== 'forum.co.ee' && !brandCheck(domain)
+  return stripWww(host) !== 'forum.co.ee' && !ownSiteCheck(host)
 }
 
 const checks = { host: isBoardHost }

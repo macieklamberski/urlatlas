@@ -7,9 +7,14 @@ import { digitsRegex, wordOrHyphenRegex } from '../../utils/urls.js'
 export const hosts = {
   tenant: [
     'edublogs.org',
+    'food.blog',
     'home.blog',
     'hypotheses.org',
+    'news.blog',
+    'school.blog',
+    'tech.blog',
     'unblog.fr',
+    'video.blog',
     'wordpress.com',
     'wpcomstaging.com',
   ],
@@ -29,25 +34,6 @@ const datePathRegex = /^(?:date\/)?\d{4}(?:\/\d{2}){0,2}$/i
 const idPathRegex = /^\d+(?:(?:\/|feed\/?$).*)?$/i
 // A year, a month or a day, as `2016`, `201610` or `20161025`.
 const monthRegex = /^\d{4}(?:\d{2}){0,2}$/
-
-// The rewrite endpoints a nested category path ends at. `amp` is the AMP view of the category,
-// which redirects to the category itself.
-const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page', 'amp'] as const
-
-// The query of a page without pretty permalinks, on the site or on the folder it sits in, which
-// reads as a post. A type limits an archive or a search to it.
-const plainPages = [
-  'p={postId}',
-  'page_id={pageId}',
-  'attachment_id={attachmentId}',
-  'cat={categoryId}{&post_type}',
-  'category_name={categoryName}{&post_type}',
-  'tag={tagName}{&post_type}',
-  'author={authorId}{&post_type}',
-  'm={month}{&post_type}',
-  's={search}{&post_type}',
-  'post_type={postType}',
-] as const
 
 export const tenant = '{scheme}://{host}'
 
@@ -95,10 +81,25 @@ export const wordpressSitePages = urlRows([
   {
     key: 'category',
     main: `${tenant}/category{/category*}`,
-    aliases: categoryEndpoints.flatMap((endpoint) => [
-      `${tenant}/category{/category*}/${endpoint}{/rest*}` as const,
-      `${tenant}/category{/category*}/${endpoint}` as const,
-    ]),
+    // WordPress's rewrite endpoints. `amp` is the AMP view, which redirects to the category itself.
+    aliases: [
+      `${tenant}/category{/category*}/feed{/rest*}`,
+      `${tenant}/category{/category*}/feed`,
+      `${tenant}/category{/category*}/rdf{/rest*}`,
+      `${tenant}/category{/category*}/rdf`,
+      `${tenant}/category{/category*}/rss{/rest*}`,
+      `${tenant}/category{/category*}/rss`,
+      `${tenant}/category{/category*}/rss2{/rest*}`,
+      `${tenant}/category{/category*}/rss2`,
+      `${tenant}/category{/category*}/atom{/rest*}`,
+      `${tenant}/category{/category*}/atom`,
+      `${tenant}/category{/category*}/embed{/rest*}`,
+      `${tenant}/category{/category*}/embed`,
+      `${tenant}/category{/category*}/page{/rest*}`,
+      `${tenant}/category{/category*}/page`,
+      `${tenant}/category{/category*}/amp{/rest*}`,
+      `${tenant}/category{/category*}/amp`,
+    ],
   },
   { key: 'tag', main: `${tenant}/tag/{tag}{/tail*}` },
   { key: 'author', main: `${tenant}/author/{author}{/tail*}` },
@@ -109,9 +110,29 @@ export const wordpressSitePages = urlRows([
   { key: 'post', main: `${tenant}{/post*}/embed` },
   { key: 'post', main: `${tenant}{/post*}/trackback` },
   { key: 'post', main: `${tenant}{/post*}/comment-page-{page}` },
-  ...plainPages.map((query) => ({ key: 'post' as const, main: `${tenant}{/post*}?${query}` })),
+  // A page without pretty permalinks, on the site or on the folder it sits in, which reads as a
+  // post. A type limits an archive or a search to it.
+  { key: 'post', main: `${tenant}{/post*}?p={postId}` },
+  { key: 'post', main: `${tenant}{/post*}?page_id={pageId}` },
+  { key: 'post', main: `${tenant}{/post*}?attachment_id={attachmentId}` },
+  { key: 'post', main: `${tenant}{/post*}?cat={categoryId}{&post_type}` },
+  { key: 'post', main: `${tenant}{/post*}?category_name={categoryName}{&post_type}` },
+  { key: 'post', main: `${tenant}{/post*}?tag={tagName}{&post_type}` },
+  { key: 'post', main: `${tenant}{/post*}?author={authorId}{&post_type}` },
+  { key: 'post', main: `${tenant}{/post*}?m={month}{&post_type}` },
+  { key: 'post', main: `${tenant}{/post*}?s={search}{&post_type}` },
+  { key: 'post', main: `${tenant}{/post*}?post_type={postType}` },
   { key: 'post', main: `${tenant}{/post*}` },
-  ...plainPages.map((query) => ({ key: 'site' as const, main: `${tenant}{/tail*}?${query}` })),
+  { key: 'site', main: `${tenant}{/tail*}?p={postId}` },
+  { key: 'site', main: `${tenant}{/tail*}?page_id={pageId}` },
+  { key: 'site', main: `${tenant}{/tail*}?attachment_id={attachmentId}` },
+  { key: 'site', main: `${tenant}{/tail*}?cat={categoryId}{&post_type}` },
+  { key: 'site', main: `${tenant}{/tail*}?category_name={categoryName}{&post_type}` },
+  { key: 'site', main: `${tenant}{/tail*}?tag={tagName}{&post_type}` },
+  { key: 'site', main: `${tenant}{/tail*}?author={authorId}{&post_type}` },
+  { key: 'site', main: `${tenant}{/tail*}?m={month}{&post_type}` },
+  { key: 'site', main: `${tenant}{/tail*}?s={search}{&post_type}` },
+  { key: 'site', main: `${tenant}{/tail*}?post_type={postType}` },
   { key: 'site', main: `${tenant}{/tail*}` },
 ])
 
@@ -121,9 +142,15 @@ export const wordpressPageOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed.
+// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. The
+// other `.blog` domains do the same.
 const pages = urlRows([
   { key: 'platform-feed', main: '{scheme}://home.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://food.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://news.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://school.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://tech.blog/feed/', lenient: { trailingSlash: false } },
+  { key: 'platform-feed', main: '{scheme}://video.blog/feed/', lenient: { trailingSlash: false } },
   ...wordpressSitePages,
 ])
 
