@@ -10,6 +10,7 @@ const feedValues: Array<string> = [
   'https://example.com/forum.php?mod=rss',
   'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0',
   'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0',
+  'https://example.com/home.php?mod=rss&uid=120506',
   'https://example.com/rss.php?auth=0',
   'https://example.com/forum/rss.php?fid=22&auth=0',
   'https://example.com/forum/rss.php?fid=22&auth=0',
@@ -60,6 +61,26 @@ const pageCases: Array<PageCase> = [
     'https://example.com/bbs/archiver/?fid-22.html',
     'board',
     { boardId: '22', scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/home.php?mod=space&uid=120506',
+    'blog',
+    { userId: '120506', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/bbs/home.php?mod=space&uid=120506&do=blog&view=me&from=space',
+    'blog',
+    { userId: '120506', scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/bbs/home.php?mod=rss&uid=120506',
+    'blog',
+    { userId: '120506', scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/space-uid-120506.html',
+    'blog',
+    { userId: '120506', scheme: 'https', host: 'example.com' },
   ],
   ['http://example.com/archiver/', 'site', { scheme: 'http', host: 'example.com' }],
   [
@@ -133,6 +154,14 @@ describe('discuz', () => {
 
       expect(discuz.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
+
+    it('should build the feed of the blog a member page names', () => {
+      const value = 'https://example.com/bbs/space-uid-120506.html'
+      const page = discuz.pages.readUrl(value, { isAnyHost: true })
+      const expected = 'https://example.com/bbs/home.php?mod=rss&uid=120506'
+
+      expect(discuz.feeds.getFeedUrl('blog', { values: page?.values ?? {} })).toBe(expected)
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -161,6 +190,20 @@ describe('discuz', () => {
       }
 
       expect(discuz.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
+    })
+
+    it('should return the feed of a blog with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        userId: '120506',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/home.php?mod=rss&uid=120506',
+        hint: { key: 'discuz:blog' },
+      }
+
+      expect(discuz.feeds.getFeedEntry('blog', { values: value })).toEqual(expected)
     })
   })
 

@@ -14,7 +14,7 @@ export const checks = {
 // A page sits in the install's folder, the base, beside its script, except the archiver, which
 // sits in an `archiver` folder inside it. A board page names the board in a `fid` parameter, in a
 // rewritten `forum-{id}-{page}` segment, or on the archiver in the path or in the name of a flag.
-// Every other page reads as the site.
+// A member's home space reads as the member's blog, and every other page as the site.
 const pages = urlRows([
   // A build writes the script it is given. A read tries the feeds below first.
   {
@@ -50,12 +50,14 @@ const pages = urlRows([
   { key: 'board', main: '{scheme}://{host}{/base*}/forum-{boardId}-{rest}{/tail*}' },
   { key: 'board', main: '{scheme}://{host}{/base*}/archiver/fid-{boardId}.html' },
   { key: 'board', main: '{scheme}://{host}{/base*}/archiver/?fid-{boardId}.html' },
-  // The feed of a member or of a portal category reads as that page.
+  // The home space of a member, whose blog has a feed that reads as the space.
   {
-    key: 'site',
+    key: 'blog',
     main: '{scheme}://{host}{/base*}/home.php?mod=space&uid={userId}',
     aliases: ['{scheme}://{host}{/base*}/home.php?mod=rss&uid={userId}'],
   },
+  { key: 'blog', main: '{scheme}://{host}{/base*}/space-uid-{userId}.html' },
+  // The feed of a portal category reads as that page.
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}/portal.php?mod=list&catid={categoryId}',

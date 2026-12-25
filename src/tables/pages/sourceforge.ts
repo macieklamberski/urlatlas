@@ -77,6 +77,26 @@ const pages = urlRows([
     ],
   },
   { key: 'tool', main: '{scheme}://{host}/p/{project}/{tool}{/tail*}' },
+  // A user's space holds tools as a project does, as `profile`, `wiki` and `blog`.
+  {
+    key: 'user',
+    main: '{scheme}://{host}/u/{user}',
+    aliases: [
+      '{scheme}://{host}/u/{user}/feed',
+      '{scheme}://{host}/u/{user}/feed.rss',
+      '{scheme}://{host}/u/{user}/feed.atom',
+    ],
+  },
+  {
+    key: 'user-tool',
+    main: '{scheme}://{host}/u/{user}/{tool}',
+    aliases: [
+      '{scheme}://{host}/u/{user}/{tool}/feed',
+      '{scheme}://{host}/u/{user}/{tool}/feed.rss',
+      '{scheme}://{host}/u/{user}/{tool}/feed.atom',
+    ],
+  },
+  { key: 'user-tool', main: '{scheme}://{host}/u/{user}/{tool}{/tail*}' },
 ])
 
 const table = definePageUrls(pages, {

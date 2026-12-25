@@ -3,7 +3,8 @@ import { embedRows } from '../../utils/rows.js'
 import { dotlessRegex } from '../../utils/urls.js'
 
 // A vid names a video and never holds a dot, so a file name in it names no player.
-const checks = { vid: dotlessRegex }
+// A cover ID is longer than the one-letter folder an old series URL files it under.
+const checks = { vid: dotlessRegex, cid: (value: string) => value.length > 1 }
 
 // The player answers one shell for any vid and 404 for its path in capitals. The older
 // `/iframe/player.html` is a stub that moves onto it, and `/iframe/preview.html` is the mobile
@@ -19,7 +20,11 @@ const embeds = embedRows([
       'http://static.video.qq.com/TPout.swf?vid={vid}',
       'http://imgcache.qq.com/tencentvideo_v1/playerv3/TPout.swf?vid={vid}',
     ],
-    page: { main: 'https://v.qq.com/x/page/{vid}.html' },
+    // A cover is a series. Its page names the video only in the segment after the cover ID.
+    page: {
+      main: 'https://v.qq.com/x/page/{vid}.html',
+      aliases: ['https://v.qq.com/x/cover/{cid}/{vid}.html'],
+    },
   },
 ])
 
