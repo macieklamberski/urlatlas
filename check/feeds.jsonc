@@ -465,6 +465,10 @@
     "discourse:topic": "https://users.rust-lang.org/t/welcome-to-the-rust-users-forum/2.rss"
   },
   "discuz": {
+    "discuz:blog": [
+      "https://blog.sciencenet.cn/home.php?mod=rss&uid=1000829",
+      "https://www.eechina.com/home.php?mod=rss&uid=120506"
+    ],
     "discuz:board": [
       "https://bbs.kafan.cn/forum.php?mod=rss&fid=22&auth=0",
       "http://myq.joinbbs.net/rss.php?fid=113&auth=0",
