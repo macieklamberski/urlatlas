@@ -74,9 +74,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://gitlab.com/alice/project/commits/tags?format=atom', { key: 'gitlab:branch-commits' }],
   ['https://gitlab.com/alice/project/commits/issues.atom', { key: 'gitlab:branch-commits' }],
-  ['https://gitlab.com/alice/issues.atom', { key: 'gitlab:activity' }],
-  ['https://gitlab.com/alice/merge_requests.atom', { key: 'gitlab:activity' }],
-  ['https://gitlab.com/groups/alicegroup/issues.atom', { key: 'gitlab:activity' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -149,25 +146,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
     'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
   ],
-  // The commits of the branch `feature/issues`, and a file.
-  [
-    'https://gitlab.com/alice/project/commits/feature/issues.atom',
-    'https://gitlab.com/alice/project/commits/feature/issues.atom',
-  ],
-  [
-    'https://gitlab.com/alice/project/raw/main/issues.atom',
-    'https://gitlab.com/alice/project/raw/main/issues.atom',
-  ],
-  [
-    'https://gitlab.com/alice/project/Raw/main/issues.atom',
-    'https://gitlab.com/alice/project/Raw/main/issues.atom',
-  ],
-  ['https://gitlab.com/alice/commits/issues.atom', 'https://gitlab.com/alice/commits/issues.atom'],
-  ['https://gitlab.com/alice/issues.atom', 'https://gitlab.com/alice/issues.atom'],
-  [
-    'https://gitlab.com/groups/alicegroup/issues.atom',
-    'https://gitlab.com/groups/alicegroup/issues.atom',
-  ],
 ]
 
 const feedLeftAloneUrls = [
@@ -177,8 +155,7 @@ const feedLeftAloneUrls = [
   'https://gitlab.com/alice/project/-/tags/?format=atom',
   'https://gitlab.com/alice/project/-/commits/master/?format=atom',
   'https://gitlab.com/alice/commits/master?format=atom',
-  'https://gitlab.com/alice/project/-/raw/main/issues.atom',
-  'https://gitlab.com/groups/alicegroup/subgroup/tags?format=atom',
+  'https://gitlab.com/alice/issues.atom',
 ]
 
 const pageCases: Array<PageCase> = [

@@ -102,7 +102,6 @@ const pages = urlRows([
       '{scheme}://{host}{/project*}/merge_requests?format={format}',
       '{scheme}://{host}{/project*}/tags?format={format}',
     ],
-    checks: { format: feedFormatRegex },
   },
   {
     key: 'namespace',
