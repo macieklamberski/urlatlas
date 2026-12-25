@@ -2,9 +2,15 @@ import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 
 // Bits on the Run, JW Player's former name, served the same player routes on its own host, and
-// its media and player ids play on `cdn.jwplayer.com`.
+// its media and player ids play on `cdn.jwplayer.com`. Starseed TV points a host of its own at JW
+// Player's by CNAME, and it answers the same ids.
 const embedHosts = {
-  exact: ['cdn.jwplayer.com', 'content.jwplatform.com', 'content.bitsontherun.com'],
+  exact: [
+    'cdn.jwplayer.com',
+    'content.jwplatform.com',
+    'content.bitsontherun.com',
+    'medien.starseed.tv',
+  ],
 }
 
 // The first hyphen ends the media id and starts the player id.

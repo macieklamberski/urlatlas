@@ -1,7 +1,16 @@
 import type { UrlMainOptions } from 'urlmason'
 import { defineEmbedUrls, withEmbedMethods } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
-import { ampersandlessRegex, getRegionHostCheck, wordOrHyphenRegex } from '../../utils/urls.js'
+import {
+  ampersandlessRegex,
+  getBrandDomainCheck,
+  getRegionHostCheck,
+  wordOrHyphenRegex,
+} from '../../utils/urls.js'
+
+// YouTube's own domain under any ending, bare or behind `www.`. `youtube.co`, `youtube.be` and
+// `youtube.com.br` each answer 301 to the same path on `www.youtube.com`.
+const brandHostCheck = getBrandDomainCheck('youtube', { subdomains: ['', 'www'] })
 
 // A channel ID is UC and then word characters and hyphens.
 export const youtubeChannelIdRegex = /^UC[\w-]+$/
@@ -16,16 +25,12 @@ const countryHostCheck = getRegionHostCheck('youtube.com')
 // The hosts that serve the embed routes: YouTube's own, its country hosts and its
 // privacy-enhanced host, and the Invidious and Piped instances, which serve YouTube's routes for
 // the same video IDs and read as YouTube's own player. `web1.nyc.youtube.com` no longer resolves,
-// and old feeds still carry its Flash player. `youtube.co`, YouTube's Colombian domain, answers
-// 301 to the same path on `www.youtube.com`.
+// and old feeds still carry its Flash player.
 const embedHosts = {
   exact: [
-    'youtube.com',
-    'www.youtube.com',
+    brandHostCheck,
     'm.youtube.com',
     'music.youtube.com',
-    'youtube.co',
-    'www.youtube.co',
     countryHostCheck,
     'web1.nyc.youtube.com',
     'youtube-nocookie.com',
@@ -154,6 +159,8 @@ const embeds = embedRows([
       `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/watch?vi={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
+      // Fast Youtube plays a video at this route alone.
+      `https://tube.rvere.com/embed?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/shorts/{videoId}${playerQuery}`,
       `{scheme}://{host}/apiplayer?video_id={videoId}${playerAltQuery}`,
       '{scheme}://{host}/watch#!v={videoId}',

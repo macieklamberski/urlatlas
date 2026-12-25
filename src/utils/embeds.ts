@@ -49,6 +49,10 @@ const getHostAliases = (
 
 const placeholderRegex = /\{[/?&+]?([^{}*]+)\*?\}/g
 
+const getPlaceholderNames = (template: string): Array<string> => {
+  return [...template.matchAll(placeholderRegex)].flatMap((match) => match[1].split(','))
+}
+
 // The checks of a row for the names its page or profile templates write. A check on a name no
 // template writes is an error in urlmason, and a player often reads more values than its page.
 const getLinkChecks = (checks: UrlRow['checks'], templates: Array<string>): UrlRow['checks'] => {
@@ -56,11 +60,17 @@ const getLinkChecks = (checks: UrlRow['checks'], templates: Array<string>): UrlR
     return
   }
 
-  const names = templates.flatMap((template) => {
-    return [...template.matchAll(placeholderRegex)].flatMap((match) => match[1].split(','))
-  })
+  return pick(checks, templates.flatMap(getPlaceholderNames))
+}
 
-  return pick(checks, names)
+// The options without the `valueCase` names no template of the rows writes, which throw. A row's
+// page can write fewer values than its player.
+const pickValueCase = (rows: Array<UrlRow>, options: UrlTableOptions): UrlTableOptions => {
+  const templates = rows.flatMap((row) => [row.main, ...(row.aliases ?? [])])
+  const names = templates.flatMap(getPlaceholderNames)
+  const valueCase = options.lenient?.valueCase?.filter((name) => names.includes(name))
+
+  return { ...options, lenient: { ...options.lenient, valueCase } }
 }
 
 // The path segments a row's templates write out, as `p` and `embed` of `/p/{id}/embed`.
@@ -121,7 +131,8 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   rows: Array<Row>,
   options: UrlTableOptions,
 ): EmbedUrlTable<Row['key'], Row> => {
-  const hostRoots = defineTable([{ key: 'root', main: '{scheme}://{host}/' }], options)
+  const rootRows: Array<UrlRow> = [{ key: 'root', main: '{scheme}://{host}/' }]
+  const hostRoots = defineTable(rootRows, pickValueCase(rootRows, options))
   const isTableHost = (host: string): boolean => {
     return !!hostRoots.readUrl(`https://${host}/`)
   }
@@ -145,8 +156,8 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   const profileRows = rows.flatMap((row) => toLinkRows(row, row.profile))
 
   const table = defineCarrierTable<Row>(rows, options)
-  const pages = defineTable(pageRows, options)
-  const profiles = defineTable(profileRows, options)
+  const pages = defineTable(pageRows, pickValueCase(pageRows, options))
+  const profiles = defineTable(profileRows, pickValueCase(profileRows, options))
 
   // The main URL of the row whose page a read is, the first row sharing that page whose values
   // fill its main URL.

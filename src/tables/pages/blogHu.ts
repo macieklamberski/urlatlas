@@ -1,13 +1,10 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
+import { digitsRegex, twoDigitsRegex, yearRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenant: ['blog.hu'] }
 
 // A post path is dated: a four-digit year, then a two-digit month and day.
-const yearRegex = /^\d{4}$/
-const twoDigitsRegex = /^\d{2}$/
-
 export const checks = {
   year: yearRegex,
   month: twoDigitsRegex,
