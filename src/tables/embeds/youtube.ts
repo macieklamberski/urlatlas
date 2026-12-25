@@ -1,4 +1,3 @@
-import { stripWww } from 'trousse'
 import type { UrlMainOptions } from 'urlmason'
 import { defineEmbedUrls, withEmbedMethods } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
@@ -9,13 +8,9 @@ import {
   wordOrHyphenRegex,
 } from '../../utils/urls.js'
 
-const brandCheck = getBrandDomainCheck('youtube')
-
 // YouTube's own domain under any ending, bare or behind `www.`. `youtube.co`, `youtube.be` and
 // `youtube.com.br` each answer 301 to the same path on `www.youtube.com`.
-const isBrandHost = (host: string): boolean => {
-  return brandCheck(stripWww(host))
-}
+const brandHostCheck = getBrandDomainCheck('youtube', { subdomains: ['', 'www'] })
 
 // A channel ID is UC and then word characters and hyphens.
 export const youtubeChannelIdRegex = /^UC[\w-]+$/
@@ -33,7 +28,7 @@ const countryHostCheck = getRegionHostCheck('youtube.com')
 // and old feeds still carry its Flash player.
 const embedHosts = {
   exact: [
-    isBrandHost,
+    brandHostCheck,
     'm.youtube.com',
     'music.youtube.com',
     countryHostCheck,
