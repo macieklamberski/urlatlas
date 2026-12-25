@@ -1,0 +1,226 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase } from '../../platforms/cases.js'
+import { expectFeedHint } from '../../platforms/cases.js'
+import type { FeedEntry } from '../../types.js'
+import { hubspot } from './hubspot.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://12345.hs-sites.com/rss.xml', { key: 'hubspot:blog' }],
+  ['http://12345.hs-sites.com/rss.xml', { key: 'hubspot:blog' }],
+  ['https://alice-12345.hs-sites-eu1.com/rss.xml', { key: 'hubspot:blog' }],
+  ['https://alice-12345.hs-sites-ap1.com/rss.xml', { key: 'hubspot:blog' }],
+  ['https://12345.hs-sites.com/author/alice/rss.xml', { key: 'hubspot:author' }],
+  ['https://12345.hs-sites.com/tag/news/rss.xml', { key: 'hubspot:tag' }],
+  ['https://12345.hs-sites.com/tag/news/rss.xml?utm_source=newsletter', { key: 'hubspot:tag' }],
+  ['https://12345.hs-sites.com/topic/news/rss.xml', { key: 'hubspot:tag' }],
+  ['https://12345.hs-sitesqa.com/topic/news/rss.xml', { key: 'hubspot:tag' }],
+  ['https://12345.hs-sites.com/podcasts/67890/rss.xml', { key: 'hubspot:podcast' }],
+  ['https://12345.hs-sites-na2.com/podcasts/67890/rss.xml', { key: 'hubspot:podcast' }],
+]
+
+describe('hubspot', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(hubspot, [value, expected], false)
+    })
+
+    it('should return undefined for a feed on a host that only looks regional', () => {
+      const value = 'https://alice-12345.hs-sites-eu.com/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed under a path', () => {
+      const value = 'https://12345.hs-sites.com/blog/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed under a path', () => {
+      const value = 'https://12345.hs-sites.com/blog/tag/news/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog post', () => {
+      const value = 'https://12345.hs-sites.com/a-post'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://12345.hs-sites.com/tag/news'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://hs-sites.com/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.hs-sites.com/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested host', () => {
+      const value = 'https://blog.12345.hs-sites.com/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed on a custom domain', () => {
+      const value = 'https://example.com/podcasts/67890/rss.xml'
+
+      expect(hubspot.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the blog feed at the host root', () => {
+      const value = {
+        scheme: 'https',
+        host: '12345.hs-sites.com',
+      }
+      const expected = 'https://12345.hs-sites.com/rss.xml'
+
+      expect(hubspot.getFeedUrl('blog', { values: value })).toBe(expected)
+    })
+
+    it('should build the blog feed under a blog root on a custom domain', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+      }
+      const expected = 'https://example.com/blog/rss.xml'
+
+      expect(hubspot.getFeedUrl('blog', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of an author', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+        name: 'alice',
+      }
+      const expected = 'https://example.com/blog/author/alice/rss.xml'
+
+      expect(hubspot.getFeedUrl('author', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+        name: 'news',
+      }
+      const expected = 'https://example.com/blog/tag/news/rss.xml'
+
+      expect(hubspot.getFeedUrl('tag', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a topic', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+        topic: 'news',
+      }
+      const expected = 'https://example.com/blog/topic/news/rss.xml'
+
+      expect(hubspot.getFeedUrl('tag', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a podcast', () => {
+      const value = {
+        scheme: 'https',
+        host: '12345.hs-sites.com',
+        id: '67890',
+      }
+      const expected = 'https://12345.hs-sites.com/podcasts/67890/rss.xml'
+
+      expect(hubspot.getFeedUrl('podcast', { values: value })).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the author feed with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+        name: 'alice',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/blog/author/alice/rss.xml',
+        hint: { key: 'hubspot:author' },
+      }
+
+      expect(hubspot.getFeedEntry('author', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the blog feed at the origin of a page on a custom domain', () => {
+      const value = 'https://example.com/blog/a-post'
+      const expected = 'https://example.com/rss.xml'
+      const feedUrl = hubspot.forSite(value)?.getFeedUrl('blog')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should keep the http scheme of the page', () => {
+      const value = 'http://12345.hs-sites.com/a-post'
+      const expected = 'http://12345.hs-sites.com/rss.xml'
+      const feedUrl = hubspot.forSite(value)?.getFeedUrl('blog')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the tag feed under the blog root given', () => {
+      const value = 'https://www.example.com/blog/tag/news'
+      const params = {
+        scheme: 'https',
+        host: 'www.example.com',
+        base: ['blog'],
+        name: 'news',
+      }
+      const expected = 'https://www.example.com/blog/tag/news/rss.xml'
+      const feedUrl = hubspot.forSite(value)?.getFeedUrl('tag', { values: params })
+
+      expect(feedUrl).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should keep a blog feed over http', () => {
+      const value = 'http://12345.hs-sites.com/rss.xml'
+
+      expect(hubspot.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should keep a topic feed, which is no alias of the tag feed', () => {
+      const value = 'https://12345.hs-sites.com/topic/news/rss.xml'
+
+      expect(hubspot.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'http://example.com/rss.xml'
+
+      expect(hubspot.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})

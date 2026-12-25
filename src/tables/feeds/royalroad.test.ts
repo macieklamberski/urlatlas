@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedEntry, FeedSpellings } from '../../types.js'
+import { royalroad } from './royalroad.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
+  ['http://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
+  ['https://www.royalroad.com/syndication/12345?count=1', { key: 'royalroad:fiction' }],
+  ['https://www.royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
+  ['https://royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://www.royalroad.com/fiction/syndication/12345',
+    'https://www.royalroad.com/syndication/12345',
+  ],
+  ['http://www.royalroad.com/syndication/12345', 'http://www.royalroad.com/syndication/12345'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://royalroad.com/fiction/syndication/12345',
+    'https://www.royalroad.com/syndication/12345',
+  ],
+  ['https://royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
+  [
+    'http://royalroad.com/syndication/12345?count=1',
+    'http://www.royalroad.com/syndication/12345?count=1',
+  ],
+]
+
+const feedLeftAloneUrls = ['http://royalroad.com/syndication/12345/']
+
+describe('royalroad', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(royalroad, [value, expected], false)
+    })
+
+    it('should return undefined for a fiction page', () => {
+      const value = 'https://www.royalroad.com/fiction/12345'
+
+      expect(royalroad.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction page with its title', () => {
+      const value = 'https://www.royalroad.com/fiction/12345/example-story'
+
+      expect(royalroad.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the syndication path without a fiction id', () => {
+      const value = 'https://www.royalroad.com/syndication/'
+
+      expect(royalroad.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a fiction feed', () => {
+      const value = 'https://www.royalroad.com/syndication/12345/chapters'
+
+      expect(royalroad.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/syndication/12345'
+
+      expect(royalroad.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction id that is not digits', () => {
+      const value = 'https://www.royalroad.com/syndication/example-story'
+
+      expect(royalroad.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(royalroad, [value, expected], true)
+      })
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a fiction', () => {
+      const value = { fictionId: '12345' }
+      const expected = 'https://www.royalroad.com/syndication/12345'
+
+      expect(royalroad.getFeedUrl('fiction', { values: value })).toBe(expected)
+    })
+
+    it('should return undefined for a fiction id that is not digits', () => {
+      const value = { fictionId: 'example-story' }
+
+      expect(royalroad.getFeedUrl('fiction', { values: value })).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a fiction with its hint', () => {
+      const value = { fictionId: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://www.royalroad.com/syndication/12345',
+        hint: { key: 'royalroad:fiction' },
+      }
+
+      expect(royalroad.getFeedEntry('fiction', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the fiction feed under /syndication and under /fiction/syndication', () => {
+      const value = { fictionId: '12345' }
+      const expected: FeedSpellings = {
+        uri: [
+          'https://www.royalroad.com/syndication/12345',
+          'https://www.royalroad.com/fiction/syndication/12345',
+        ],
+        hint: { key: 'royalroad:fiction' },
+      }
+
+      expect(royalroad.getFeedSpellings('fiction', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(royalroad.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(royalroad, [value, expected], false)
+    })
+
+    it('should keep a fiction feed with a count already on its main URL', () => {
+      const value = 'https://www.royalroad.com/syndication/12345?count=1'
+
+      expect(royalroad.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should return undefined for a fiction feed with a trailing slash', () => {
+      const value = 'http://royalroad.com/syndication/12345/'
+
+      expect(royalroad.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction page', () => {
+      const value = 'https://royalroad.com/fiction/12345'
+
+      expect(royalroad.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction id that is not digits', () => {
+      const value = 'https://royalroad.com/fiction/syndication/example-story'
+
+      expect(royalroad.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(royalroad, [value, expected], true)
+      })
+    })
+  })
+})

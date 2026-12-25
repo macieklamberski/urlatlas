@@ -1,0 +1,216 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedSpellings } from '../../types.js'
+import { prose } from './prose.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.prose.sh/rss', { key: 'prose:blog' }],
+  ['http://alice.prose.sh/rss', { key: 'prose:blog' }],
+  ['https://alice.prose.sh/atom', { key: 'prose:blog' }],
+  ['https://alice.prose.sh/rss.xml', { key: 'prose:blog' }],
+  ['https://alice.prose.sh/feed.xml', { key: 'prose:blog' }],
+  ['https://alice.prose.sh/atom.xml', { key: 'prose:blog' }],
+  ['https://www.prose.sh/rss', { key: 'prose:blog' }],
+  ['https://alice.prose.sh/rss?tag=go', { key: 'prose:tag' }],
+  ['https://alice.prose.sh/atom?tag=go', { key: 'prose:tag' }],
+  ['https://alice.prose.sh/rss.xml?tag=go', { key: 'prose:tag' }],
+  ['https://alice.prose.sh/feed.xml?tag=go', { key: 'prose:tag' }],
+  ['https://alice.prose.sh/atom.xml?tag=go', { key: 'prose:tag' }],
+  ['https://prose.sh/rss', { key: 'prose:discovery' }],
+  ['https://prose.sh/rss.atom', { key: 'prose:discovery' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.prose.sh/atom', 'https://alice.prose.sh/rss'],
+  ['https://alice.prose.sh/rss.xml', 'https://alice.prose.sh/rss'],
+  ['https://alice.prose.sh/feed.xml', 'https://alice.prose.sh/rss'],
+  ['https://alice.prose.sh/atom.xml', 'https://alice.prose.sh/rss'],
+  ['http://alice.prose.sh/atom', 'http://alice.prose.sh/rss'],
+  ['https://www.prose.sh/atom', 'https://www.prose.sh/rss'],
+  ['https://alice.prose.sh/atom?tag=go', 'https://alice.prose.sh/rss?tag=go'],
+  ['https://alice.prose.sh/rss.xml?tag=go', 'https://alice.prose.sh/rss?tag=go'],
+  ['https://alice.prose.sh/feed.xml?tag=go', 'https://alice.prose.sh/rss?tag=go'],
+  ['https://alice.prose.sh/atom.xml?tag=go', 'https://alice.prose.sh/rss?tag=go'],
+  ['https://prose.sh/rss.atom', 'https://prose.sh/rss'],
+  ['http://prose.sh/rss', 'http://prose.sh/rss'],
+  ['http://prose.sh/rss.atom', 'http://prose.sh/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.prose.sh/rss/?tag=go', 'https://alice.prose.sh/rss?tag=go'],
+]
+
+const feedMainUrls = ['http://alice.prose.sh/rss', 'https://alice.prose.sh/rss?tag=go']
+
+const feedLeftAloneUrls = [
+  'https://alice.prose.sh/some-article-slug',
+  'https://alice.example.com/atom',
+]
+
+describe('prose', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(prose, [value, expected], false)
+    })
+
+    it('should return undefined for a blog post page', () => {
+      const value = 'https://alice.prose.sh/some-article-slug'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home page', () => {
+      const value = 'https://alice.prose.sh/'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the discovery home page', () => {
+      const value = 'https://prose.sh/'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed spelling on the apex', () => {
+      const value = 'https://prose.sh/atom'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the discovery feed spelling on a blog', () => {
+      const value = 'https://alice.prose.sh/rss.atom'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.prose.sh/rss'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://alice.example.com/rss'
+
+      expect(prose.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(prose, [value, expected], true)
+      })
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the discovery feed', () => {
+      const expected = 'https://prose.sh/rss'
+
+      expect(prose.getFeedUrl('discovery')).toBe(expected)
+    })
+
+    it('should build the feed of the blog a page is on', () => {
+      const value = 'https://alice.prose.sh/some-article-slug'
+      const expected = 'https://alice.prose.sh/rss'
+      const pageFeeds = prose.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://alice.prose.sh/'
+      const expected = 'http://alice.prose.sh/rss'
+      const pageFeeds = prose.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should build the feed of the blog of the user named www', () => {
+      const value = 'https://www.prose.sh/'
+      const expected = 'https://www.prose.sh/rss'
+      const pageFeeds = prose.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = 'https://alice.prose.sh/?tag=go'
+      const params = { tag: 'go' }
+      const expected = 'https://alice.prose.sh/rss?tag=go'
+      const pageFeeds = prose.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the discovery feed at rss and at rss.atom', () => {
+      const expected: FeedSpellings = {
+        uri: ['https://prose.sh/rss', 'https://prose.sh/rss.atom'],
+        hint: { key: 'prose:discovery' },
+      }
+
+      expect(prose.getFeedSpellings('discovery')).toEqual(expected)
+    })
+
+    it('should return the blog feed under its five spellings', () => {
+      const value = 'https://alice.prose.sh/some-article-slug'
+      const expected: FeedSpellings = {
+        uri: [
+          'https://alice.prose.sh/rss',
+          'https://alice.prose.sh/atom',
+          'https://alice.prose.sh/rss.xml',
+          'https://alice.prose.sh/feed.xml',
+          'https://alice.prose.sh/atom.xml',
+        ],
+        hint: { key: 'prose:blog' },
+      }
+      const pageFeeds = prose.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('blog')).toEqual(expected)
+    })
+
+    it('should return the tag feed under its five spellings', () => {
+      const value = 'https://alice.prose.sh/?tag=go'
+      const params = { tag: 'go' }
+      const expected: FeedSpellings = {
+        uri: [
+          'https://alice.prose.sh/rss?tag=go',
+          'https://alice.prose.sh/atom?tag=go',
+          'https://alice.prose.sh/rss.xml?tag=go',
+          'https://alice.prose.sh/feed.xml?tag=go',
+          'https://alice.prose.sh/atom.xml?tag=go',
+        ],
+        hint: { key: 'prose:tag' },
+      }
+      const pageFeeds = prose.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('tag', { values: params })).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(prose, [value, expected], false)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(prose, [value, value], false)
+    })
+
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(prose.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(prose, [value, expected], true)
+      })
+    })
+  })
+})
