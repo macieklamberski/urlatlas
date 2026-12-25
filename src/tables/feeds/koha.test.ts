@@ -1,0 +1,311 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedSpellings } from '../../types.js'
+import { koha } from './koha.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss',
+    { key: 'koha:search' },
+  ],
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&idx=ti&q=water&sort_by=relevance',
+    { key: 'koha:search' },
+  ],
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water&count=50&sort_by=acqdate_dsc&format=rss2',
+    { key: 'koha:search' },
+  ],
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12',
+    { key: 'koha:list' },
+  ],
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12',
+    { key: 'koha:list' },
+  ],
+  [
+    'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12',
+    { key: 'koha:list' },
+  ],
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-showreviews.pl?format=rss',
+    { key: 'koha:comments' },
+  ],
+  ['https://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl', { key: 'koha:news' }],
+  ['http://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl', { key: 'koha:news' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12',
+    'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12',
+  ],
+  [
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water&count=50&sort_by=acqdate_dsc&format=rss2',
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc&q=water',
+  ],
+]
+
+const feedMainUrls = ['http://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl']
+
+describe('koha', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(koha, [value, expected], false)
+    })
+
+    it('should return undefined for a search page', () => {
+      const value = 'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search in a format the table does not hold', () => {
+      const value =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water&format=atom'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a list page', () => {
+      const value =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&shelfnumber=12'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a comments page', () => {
+      const value = 'https://example.kohacatalog.com/cgi-bin/koha/opac-showreviews.pl'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the main page', () => {
+      const value = 'https://example.kohacatalog.com/cgi-bin/koha/opac-main.pl'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://kohacatalog.com/cgi-bin/koha/opac-news-rss.pl'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.kohacatalog.com/cgi-bin/koha/opac-showreviews.pl?format=rss'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value =
+        'https://opac.example.kohacatalog.com/cgi-bin/koha/opac-showreviews.pl?format=rss'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a comments feed on a custom domain', () => {
+      const value = 'https://example.com/cgi-bin/koha/opac-showreviews.pl?format=rss'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search feed on a custom domain', () => {
+      const value = 'https://example.com/cgi-bin/koha/opac-search.pl?q=water&format=rss'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a list feed of a shelf number that is not digits', () => {
+      const value =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=favourites'
+
+      expect(koha.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the search feed of a host', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.kohacatalog.com',
+      }
+      const expected =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc'
+
+      expect(koha.getFeedUrl('search', { values: value })).toBe(expected)
+    })
+
+    it('should build the search feed of a search page in a folder with its query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['opac'],
+        query: { q: ['water', 'river'], idx: 'kw' },
+      }
+      const expected =
+        'https://example.org/opac/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc&q=water&q=river&idx=kw'
+
+      expect(koha.getFeedUrl('search', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a list', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        shelfNumber: '12',
+      }
+      const expected =
+        'https://example.org/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
+
+      expect(koha.getFeedUrl('list', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a list of an install under a base path', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['opac'],
+        shelfNumber: '12',
+      }
+      const expected =
+        'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
+
+      expect(koha.getFeedUrl('list', { values: value })).toBe(expected)
+    })
+
+    it('should build the comments feed', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+      }
+      const expected = 'https://example.org/cgi-bin/koha/opac-showreviews.pl?format=rss'
+
+      expect(koha.getFeedUrl('comments', { values: value })).toBe(expected)
+    })
+
+    it('should build the news feed', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+      }
+      const expected = 'https://example.org/cgi-bin/koha/opac-news-rss.pl'
+
+      expect(koha.getFeedUrl('news', { values: value })).toBe(expected)
+    })
+
+    it('should return undefined for the list feed of a shelf number that is not digits', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        shelfNumber: 'favourites',
+      }
+
+      expect(koha.getFeedUrl('list', { values: value })).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the search feed as rss and as rss2', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.kohacatalog.com',
+      }
+      const expected: FeedSpellings = {
+        uri: [
+          'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc',
+          'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss2&count=50&sort_by=acqdate_dsc',
+        ],
+        hint: { key: 'koha:search' },
+      }
+
+      expect(koha.getFeedSpellings('search', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the news feed at the origin of a page on a custom domain', () => {
+      const value = 'https://example.org/cgi-bin/koha/opac-main.pl'
+      const expected = 'https://example.org/cgi-bin/koha/opac-news-rss.pl'
+      const pageFeeds = koha.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the list feed under a root passed for a page', () => {
+      const value = 'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?op=view&shelfnumber=12'
+      const params = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['opac'],
+        shelfNumber: '12',
+      }
+      const expected =
+        'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
+      const pageFeeds = koha.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('list', { values: params })).toBe(expected)
+    })
+
+    it('should build the search feed under the scheme and host of a page', () => {
+      const value = 'http://example.kohacatalog.com/cgi-bin/koha/opac-main.pl'
+      const expected =
+        'http://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc'
+      const pageFeeds = koha.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('search')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(koha, [value, expected], false)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(koha, [value, value], false)
+    })
+
+    it('should keep a search feed already on its main URL', () => {
+      const value =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&sort_by=relevance&idx=ti&q=water'
+
+      expect(koha.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should keep a search feed over http', () => {
+      const value = 'http://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&q=water'
+
+      expect(koha.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should keep a list feed already on its main URL', () => {
+      const value =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
+
+      expect(koha.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should keep a comments feed already on its main URL', () => {
+      const value = 'https://example.kohacatalog.com/cgi-bin/koha/opac-showreviews.pl?format=rss'
+
+      expect(koha.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should return undefined for a news feed on a custom domain', () => {
+      const value = 'https://example.com/cgi-bin/koha/opac-news-rss.pl'
+
+      expect(koha.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a list feed of a shelf number that is not digits', () => {
+      const value =
+        'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=favourites'
+
+      expect(koha.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})

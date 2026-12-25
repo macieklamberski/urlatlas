@@ -12,10 +12,17 @@ const pages = urlRows([
     main: '{scheme}://medium.com/@{username}{/tail*}',
     aliases: ['{scheme}://medium.com/feed/@{username}'],
   },
+  // Medium's own lists, whose feeds stay under /feed/topic/, where a topic's redirects to its tag's.
+  { key: 'app', main: '{scheme}://medium.com/topic/editors-picks{/tail*}' },
+  { key: 'app', main: '{scheme}://medium.com/topic/popular{/tail*}' },
   {
     key: 'tag',
     main: '{scheme}://medium.com/tag/{tag}{/tail*}',
-    aliases: ['{scheme}://medium.com/feed/tag/{tag}'],
+    aliases: [
+      '{scheme}://medium.com/feed/tag/{tag}',
+      // The old topic pages, whose canonical URL is the tag page of the same name.
+      '{scheme}://medium.com/topic/{tag}{/tail*}',
+    ],
   },
   // `/p/{id}` is a post's short link and `/m/` holds Medium's own routes, as `/m/signin`, so
   // neither names a publication.

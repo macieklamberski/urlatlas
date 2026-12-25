@@ -1,7 +1,8 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
-export const hosts = { tenant: ['ghost.io'] }
+// DigitalPress hosts Ghost blogs under its own domain.
+export const hosts = { tenant: ['ghost.io', 'digitalpress.blog'] }
 
 // A private site serves its feed under a 30-character hex token in place of a collection name.
 const privateTokenRegex = /^[\da-f]{30}$/i

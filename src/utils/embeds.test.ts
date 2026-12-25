@@ -255,6 +255,29 @@ describe('defineEmbedUrls', () => {
     })
   })
 
+  describe('with a value read in any letter case', () => {
+    const caseRows = embedRows([
+      {
+        key: 'video',
+        main: 'https://player.example.com/{user}/{id}',
+        page: { main: 'https://example.com/v/{id}' },
+      },
+    ])
+    const caseTable = defineEmbedUrls(caseRows, { lenient: { valueCase: ['user', 'id'] } })
+
+    it('should write a player value in lowercase', () => {
+      const value = 'https://player.example.com/Alice/ABC'
+
+      expect(caseTable.getMainUrl(value)).toBe('https://player.example.com/alice/abc')
+    })
+
+    it('should read a value of a page that writes fewer values than its player', () => {
+      const read = caseTable.readPageUrl('https://example.com/v/ABC')
+
+      expect(read?.values).toEqual({ id: 'abc' })
+    })
+  })
+
   it('should read no page from a player URL', () => {
     expect(table.readPageUrl('https://player.example.com/video/abc')).toBeUndefined()
   })

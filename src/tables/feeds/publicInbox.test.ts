@@ -1,0 +1,183 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedHint } from '../../types.js'
+import { publicInbox } from './publicInbox.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://lore.kernel.org/example/new.atom', { key: 'public-inbox:messages' }],
+  ['http://lore.kernel.org/example/new.atom', { key: 'public-inbox:messages' }],
+  [
+    'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
+    { key: 'public-inbox:thread' },
+  ],
+  [
+    'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
+    { key: 'public-inbox:thread' },
+  ],
+  [
+    'https://lore.kernel.org/example/alice%2Fexample%2Fissues%2F1%2F12345@github.com/t.atom',
+    { key: 'public-inbox:thread' },
+  ],
+  [
+    'https://lore.kernel.org/example/=%3Futf-8%3Fq%3F=3C12345=2Egit=2Ealice=40example=2Ecom=3E%3F=/t.atom',
+    { key: 'public-inbox:thread' },
+  ],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://lore.kernel.org/example/new.atom', 'http://lore.kernel.org/example/new.atom'],
+  [
+    'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
+    'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
+  ],
+]
+
+const feedLeftAloneUrls = ['https://lore.kernel.org/example/new.atom/']
+
+describe('publicInbox', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(publicInbox, [value, expected], false)
+    })
+
+    it('should return undefined for an inbox page', () => {
+      const value = 'https://lore.kernel.org/example/'
+
+      expect(publicInbox.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a message page', () => {
+      const value = 'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/'
+
+      expect(publicInbox.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed at the root of lore.kernel.org', () => {
+      const value = 'https://lore.kernel.org/new.atom'
+
+      expect(publicInbox.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the inbox feed of a self-hosted inbox', () => {
+      const value = 'https://lore.example.org/example/new.atom'
+
+      expect(publicInbox.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the thread feed of a self-hosted inbox', () => {
+      const value =
+        'https://lore.example.org/example/20260101000000.12345-1-alice@example.com/t.atom'
+
+      expect(publicInbox.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the messages hint for an inbox with a dot in its name', () => {
+      const value = 'https://lore.kernel.org/example.lists/new.atom'
+      const expected: FeedHint = { key: 'public-inbox:messages' }
+
+      expect(publicInbox.getFeedHint(value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the messages feed of a lore.kernel.org inbox', () => {
+      const value = { inbox: 'example' }
+      const expected = 'https://lore.kernel.org/example/new.atom'
+
+      expect(publicInbox.getFeedUrl('messages', { values: value })).toBe(expected)
+    })
+
+    it('should build the thread feed of a lore.kernel.org message', () => {
+      const value = {
+        inbox: 'example',
+        messageId: '20260101000000.12345-1-alice@example.com',
+      }
+      const expected =
+        'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom'
+
+      expect(publicInbox.getFeedUrl('thread', { values: value })).toBe(expected)
+    })
+
+    it('should build the messages feed under an inbox root', () => {
+      const value = {
+        scheme: 'https',
+        host: 'lore.example.org',
+        base: ['example'],
+      }
+      const expected = 'https://lore.example.org/example/new.atom'
+
+      expect(publicInbox.getFeedUrl('messages', { values: value })).toBe(expected)
+    })
+
+    it('should build the messages feed under a two-level inbox root', () => {
+      const value = {
+        scheme: 'https',
+        host: 'lore.kernel.org',
+        base: ['example', 'lists'],
+      }
+      const expected = 'https://lore.kernel.org/example/lists/new.atom'
+
+      expect(publicInbox.getFeedUrl('messages', { values: value })).toBe(expected)
+    })
+
+    it('should build the thread feed under an inbox root over http', () => {
+      const value = {
+        scheme: 'http',
+        host: 'lore.example.org',
+        base: ['example'],
+        messageId: '20260101000000.12345-1-alice@example.com',
+      }
+      const expected =
+        'http://lore.example.org/example/20260101000000.12345-1-alice@example.com/t.atom'
+
+      expect(publicInbox.getFeedUrl('thread', { values: value })).toBe(expected)
+    })
+  })
+
+  describe('forSite', () => {
+    it('should build the messages feed under the inbox root of a message page', () => {
+      const value = 'https://lore.example.org/example/20260101000000.12345-1-alice@example.com/'
+      const params = {
+        scheme: 'https',
+        host: 'lore.example.org',
+        base: ['example'],
+      }
+      const expected = 'https://lore.example.org/example/new.atom'
+      const pageFeeds = publicInbox.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('messages', { values: params })).toBe(expected)
+    })
+
+    it('should build the thread feed under the scheme of a lore.kernel.org page over http', () => {
+      const value = 'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/'
+      const params = {
+        scheme: 'http',
+        host: 'lore.kernel.org',
+        base: ['example'],
+        messageId: '20260101000000.12345-1-alice@example.com',
+      }
+      const expected =
+        'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom'
+      const pageFeeds = publicInbox.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('thread', { values: params })).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(publicInbox.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(publicInbox, [value, expected], false)
+    })
+
+    it('should return undefined for the inbox feed of a self-hosted inbox over http', () => {
+      const value = 'http://lore.example.org/example/new.atom'
+
+      expect(publicInbox.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})
