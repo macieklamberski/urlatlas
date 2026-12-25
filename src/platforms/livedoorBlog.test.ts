@@ -25,6 +25,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.blog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['https://example.blog.jp/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
   ['https://example.livedoor.blog/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.bloggeek.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.blogto.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.golog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.officeblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.officialblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.weblog.to/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.youblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
 ]
@@ -63,6 +70,29 @@ const pageCases: Array<PageCase> = [
     'https://example.livedoor.blog/',
     'blog',
     { blog: 'example', domain: 'livedoor.blog', scheme: 'https' },
+  ],
+  [
+    'https://example.bloggeek.jp/',
+    'blog',
+    { blog: 'example', domain: 'bloggeek.jp', scheme: 'https' },
+  ],
+  ['https://example.blogto.jp/', 'blog', { blog: 'example', domain: 'blogto.jp', scheme: 'https' }],
+  ['https://example.golog.jp/', 'blog', { blog: 'example', domain: 'golog.jp', scheme: 'https' }],
+  [
+    'https://example.officeblog.jp/',
+    'blog',
+    { blog: 'example', domain: 'officeblog.jp', scheme: 'https' },
+  ],
+  [
+    'https://example.officialblog.jp/',
+    'blog',
+    { blog: 'example', domain: 'officialblog.jp', scheme: 'https' },
+  ],
+  ['https://example.weblog.to/', 'blog', { blog: 'example', domain: 'weblog.to', scheme: 'https' }],
+  [
+    'https://example.youblog.jp/',
+    'blog',
+    { blog: 'example', domain: 'youblog.jp', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/12345678.html',

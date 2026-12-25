@@ -33,6 +33,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/?feed=rdf', { key: 'wordpress:posts', format: 'rdf' }],
   ['https://example.edublogs.org/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.home.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.food.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.news.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.school.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.tech.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.video.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.hypotheses.org/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['http://example.unblog.fr/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wpcomstaging.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
@@ -706,6 +711,11 @@ const feedPageSpellingCases: Array<[string, FeedFormat, FeedSpellings]> = [
 
 const pageCases: Array<PageCase> = [
   ['https://home.blog/feed/', 'platform-feed', {}],
+  ['https://food.blog/feed/', 'platform-feed', {}],
+  ['https://news.blog/feed/', 'platform-feed', {}],
+  ['https://school.blog/feed/', 'platform-feed', {}],
+  ['https://tech.blog/feed/', 'platform-feed', {}],
+  ['https://video.blog/feed/', 'platform-feed', {}],
   [
     'https://dave.hypotheses.org/1009',
     'post',
@@ -717,6 +727,11 @@ const pageCases: Array<PageCase> = [
     { post: ['1009', 'comments'], scheme: 'https', host: 'dave.hypotheses.org' },
   ],
   ['https://example.home.blog/', 'site', { scheme: 'https', host: 'example.home.blog' }],
+  ['https://example.food.blog/', 'site', { scheme: 'https', host: 'example.food.blog' }],
+  ['https://example.news.blog/', 'site', { scheme: 'https', host: 'example.news.blog' }],
+  ['https://example.school.blog/', 'site', { scheme: 'https', host: 'example.school.blog' }],
+  ['https://example.tech.blog/', 'site', { scheme: 'https', host: 'example.tech.blog' }],
+  ['https://example.video.blog/', 'site', { scheme: 'https', host: 'example.video.blog' }],
   [
     'https://example.wordpress.com/page/2/',
     'site',

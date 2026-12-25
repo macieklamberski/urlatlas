@@ -15,6 +15,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/tag/getting-started/feed/', { key: 'ghost:tag' }],
   ['https://alice.ghost.io/author/jane/feed/', { key: 'ghost:author' }],
   ['https://alice.ghost.io/archive/feed/', { key: 'ghost:collection' }],
+  ['https://alice.digitalpress.blog/rss/', { key: 'ghost:blog' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -74,6 +75,11 @@ const pageCases: Array<PageCase> = [
     'http://alice.ghost.io/tag/news/',
     'tag',
     { host: 'alice.ghost.io', tag: 'news', scheme: 'http' },
+  ],
+  [
+    'https://alice.digitalpress.blog/',
+    'blog',
+    { host: 'alice.digitalpress.blog', scheme: 'https' },
   ],
   ['https://alice.ghost.io/some-article-slug', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
 ]

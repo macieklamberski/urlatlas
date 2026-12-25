@@ -543,8 +543,14 @@
     "edlio:news-category": "https://west.vallivue.org/apps/news/rss?categoryid=10874"
   },
   "eklablog": {
-    "eklablog:comments": "https://enaelyork.eklablog.com/rss/comments",
-    "eklablog:posts": "https://enaelyork.eklablog.com/rss"
+    "eklablog:comments": [
+      "https://enaelyork.eklablog.com/rss/comments",
+      "https://bleachblog.shonenblog.com/rss/comments"
+    ],
+    "eklablog:posts": [
+      "https://enaelyork.eklablog.com/rss",
+      "https://bleachblog.shonenblog.com/rss"
+    ]
   },
   "estranky": {
     "estranky:article-slice": [
@@ -712,10 +718,16 @@
     "geoblog:trip": "http://zielonagora.geoblog.pl/podroz/rss/27449.xml"
   },
   "ghost": {
-    "ghost:author": "https://demo.ghost.io/author/ghost/rss/",
-    "ghost:blog": "https://demo.ghost.io/rss/",
+    "ghost:author": [
+      "https://demo.ghost.io/author/ghost/rss/",
+      "https://bluemineral.digitalpress.blog/author/rafi/rss/"
+    ],
+    "ghost:blog": ["https://demo.ghost.io/rss/", "https://bluemineral.digitalpress.blog/rss/"],
     "ghost:collection": "https://unprecedented.ghost.io/archive/rss/",
-    "ghost:tag": "https://demo.ghost.io/tag/getting-started/rss/"
+    "ghost:tag": [
+      "https://demo.ghost.io/tag/getting-started/rss/",
+      "https://bluemineral.digitalpress.blog/tag/learn/rss/"
+    ]
   },
   "gitea": {
     "gitea:activity": [
@@ -1012,7 +1024,11 @@
     "jellypod:podcast": "https://der-dms-podcast.jellypod.com/rss"
   },
   "jimdo": {
-    "jimdo:blog": ["https://www.quon-for.com/rss/blog", "https://neubritz.jimdofree.com/rss/blog"],
+    "jimdo:blog": [
+      "https://www.quon-for.com/rss/blog",
+      "https://neubritz.jimdofree.com/rss/blog",
+      "https://lemmyzwo.jimdoweb.com/rss/blog"
+    ],
     "jimdo:blog-tag": "https://cedra52.jimdofree.com/rss/blog/com"
   },
   "jinbo": {
@@ -1150,7 +1166,13 @@
       "https://ganma1123.livedoor.blog/archives/cat_1018969.xml",
       "https://kabuka-yosou.blog.jp/archives/cat_115857.xml",
       "https://pachwalker.doorblog.jp/archives/cat_841987.xml",
-      "https://strong99.livedoor.biz/archives/cat_10027036.xml"
+      "https://strong99.livedoor.biz/archives/cat_10027036.xml",
+      "https://c-through.blogto.jp/archives/cat_506773.xml",
+      "https://ampur.weblog.to/archives/cat_193557.xml",
+      "https://line.officialblog.jp/archives/cat_192854.xml",
+      "https://fx.golog.jp/archives/cat_16422.xml",
+      "https://kaigai.youblog.jp/archives/cat_1180294.xml",
+      "https://monacoin.officeblog.jp/archives/cat_488271.xml"
     ],
     "livedoor-blog:posts": [
       "http://blog.livedoor.jp/kuma_road51/index.rdf",
@@ -1164,7 +1186,21 @@
       "https://news4vip.livedoor.biz/index.rdf",
       "https://news4vip.livedoor.biz/atom.xml",
       "https://pachwalker.doorblog.jp/index.rdf",
-      "https://pachwalker.doorblog.jp/atom.xml"
+      "https://pachwalker.doorblog.jp/atom.xml",
+      "https://c-through.blogto.jp/index.rdf",
+      "https://c-through.blogto.jp/atom.xml",
+      "https://ampur.weblog.to/index.rdf",
+      "https://ampur.weblog.to/atom.xml",
+      "https://line.officialblog.jp/index.rdf",
+      "https://line.officialblog.jp/atom.xml",
+      "https://fx.golog.jp/index.rdf",
+      "https://fx.golog.jp/atom.xml",
+      "https://kaigai.youblog.jp/index.rdf",
+      "https://kaigai.youblog.jp/atom.xml",
+      "https://monacoin.officeblog.jp/index.rdf",
+      "https://monacoin.officeblog.jp/atom.xml",
+      "https://comicessay365.bloggeek.jp/index.rdf",
+      "https://comicessay365.bloggeek.jp/atom.xml"
     ]
   },
   "livejournal": {
@@ -1677,7 +1713,8 @@
       "https://necom.proboards.com/rss/public",
       "https://gmsboatclub.freeforums.net/rss/public",
       "https://a380.boards.net/rss/public",
-      "https://forum.obdeleven.com/rss/public"
+      "https://forum.obdeleven.com/rss/public",
+      "https://bloodstained.forums.net/rss/public"
     ]
   },
   "producthunt": {
@@ -2344,7 +2381,11 @@
       "https://eurel.hypotheses.org/author/communautarismes/feed/",
       "https://s2t2.home.blog/author/jimrandell/feed/",
       "https://tugster.wpcomstaging.com/author/tugster/feed/",
-      "https://bwatwood.edublogs.org/author/bwatwood/feed/"
+      "https://bwatwood.edublogs.org/author/bwatwood/feed/",
+      "https://moldedmemories.food.blog/author/sannieb/feed/",
+      "https://kvdigest.news.blog/author/slfaisal/feed/",
+      "https://cloudyday.tech.blog/author/tgeek1977/feed/",
+      "https://cupoftee.video.blog/author/tantoekundayo/feed/"
     ],
     "wordpress:category": [
       "https://terrytao.wordpress.com/category/expository/feed/",
@@ -2359,7 +2400,12 @@
       "https://raffl.hypotheses.org/category/actualites/feed/",
       "https://s2t2.home.blog/category/teaser/feed/",
       "https://tugster.wpcomstaging.com/category/great-lakes/feed/",
-      "https://visualisingideas.edublogs.org/category/articles/feed/"
+      "https://visualisingideas.edublogs.org/category/articles/feed/",
+      "https://moldedmemories.food.blog/category/1900s/feed/",
+      "https://kvdigest.news.blog/category/national/feed/",
+      "https://soundanddistrictprimaryblog.school.blog/category/onyx-class/feed/",
+      "https://cloudyday.tech.blog/category/uncategorized/feed/",
+      "https://cupoftee.video.blog/category/lifestyle/feed/"
     ],
     "wordpress:comments": [
       "https://terrytao.wordpress.com/comments/feed/",
@@ -2371,7 +2417,12 @@
       "https://eurel.hypotheses.org/comments/feed/",
       "https://s2t2.home.blog/comments/feed/",
       "https://tugster.wpcomstaging.com/comments/feed/",
-      "https://bwatwood.edublogs.org/comments/feed/"
+      "https://bwatwood.edublogs.org/comments/feed/",
+      "https://moldedmemories.food.blog/comments/feed/",
+      "https://kvdigest.news.blog/comments/feed/",
+      "https://comicsinclass.school.blog/comments/feed/",
+      "https://cloudyday.tech.blog/comments/feed/",
+      "https://cupoftee.video.blog/comments/feed/"
     ],
     "wordpress:date-archive": [
       "https://terrytao.wordpress.com/2007/feed/",
@@ -2402,7 +2453,12 @@
       "https://raffl.hypotheses.org/date/2024/feed/",
       "https://s2t2.home.blog/2026/feed/",
       "https://tugster.wpcomstaging.com/2026/feed/",
-      "https://bwatwood.edublogs.org/2025/feed/"
+      "https://bwatwood.edublogs.org/2025/feed/",
+      "https://moldedmemories.food.blog/2024/feed/",
+      "https://kvdigest.news.blog/2020/feed/",
+      "https://comicsinclass.school.blog/2024/feed/",
+      "https://cloudyday.tech.blog/2022/feed/",
+      "https://cupoftee.video.blog/2021/feed/"
     ],
     "wordpress:post-comments": [
       "https://terrytao.wordpress.com/2007/03/18/why-global-regularity-for-navier-stokes-is-hard/feed/",
@@ -2415,7 +2471,12 @@
       "https://eurel.hypotheses.org/1/feed/",
       "https://s2t2.home.blog/2026/10/04/teaser-3341-sum-of-squares/feed/",
       "https://tugster.wpcomstaging.com/2026/10/04/alpena-3/feed/",
-      "https://bwatwood.edublogs.org/2024/10/21/what-comes-around-rss/feed/"
+      "https://bwatwood.edublogs.org/2024/10/21/what-comes-around-rss/feed/",
+      "https://moldedmemories.food.blog/2024/12/31/cauliflower-radish-salad/feed/",
+      "https://kvdigest.news.blog/2020/06/27/odisha-cancellation-of-exams-brings-smiles-but-adds-to-some-worries/feed/",
+      "https://comicsinclass.school.blog/2024/02/08/peng-and-spanners-who-stole-all-the-pizzas-by-steve-webb/feed/",
+      "https://cloudyday.tech.blog/2022/08/04/an-update/feed/",
+      "https://cupoftee.video.blog/2021/06/10/my-20th-birthday-one-thing-ive-learnt-so-far/feed/"
     ],
     "wordpress:posts": [
       "https://terrytao.wordpress.com/feed/",
@@ -2430,7 +2491,12 @@
       "https://raffl.hypotheses.org/feed/",
       "https://s2t2.home.blog/feed/",
       "https://tugster.wpcomstaging.com/feed/",
-      "https://bwatwood.edublogs.org/feed/"
+      "https://bwatwood.edublogs.org/feed/",
+      "https://moldedmemories.food.blog/feed/",
+      "https://kvdigest.news.blog/feed/",
+      "https://comicsinclass.school.blog/feed/",
+      "https://cloudyday.tech.blog/feed/",
+      "https://cupoftee.video.blog/feed/"
     ],
     "wordpress:tag": [
       "https://terrytao.wordpress.com/tag/additive-combinatorics/feed/",
@@ -2445,7 +2511,9 @@
       "https://eurel.hypotheses.org/tag/correspondants/feed/",
       "https://s2t2.home.blog/tag/by-colin-vout/feed/",
       "https://tugster.wpcomstaging.com/tag/alpena/feed/",
-      "https://bwatwood.edublogs.org/tag/ai/feed/"
+      "https://bwatwood.edublogs.org/tag/ai/feed/",
+      "https://moldedmemories.food.blog/tag/1960s/feed/",
+      "https://cupoftee.video.blog/tag/birthday/feed/"
     ]
   },
   "wpengine": {

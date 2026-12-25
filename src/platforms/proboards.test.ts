@@ -8,6 +8,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.proboards.com/rss/public', { key: 'proboards:posts' }],
   ['https://example.freeforums.net/rss/public', { key: 'proboards:posts' }],
   ['https://example.boards.net/rss/public', { key: 'proboards:posts' }],
+  ['https://example.forums.net/rss/public', { key: 'proboards:posts' }],
   ['http://example.proboards.com/rss/public', { key: 'proboards:posts' }],
 ]
 
@@ -50,9 +51,15 @@ const pageCases: Array<PageCase> = [
     'forum',
     { forum: 'example', domain: 'boards.net', scheme: 'https' },
   ],
+  [
+    'https://example.forums.net/',
+    'forum',
+    { forum: 'example', domain: 'forums.net', scheme: 'https' },
+  ],
   ['https://www.proboards.com/', 'platform', { host: 'www.proboards.com', scheme: 'https' }],
   ['https://www.freeforums.net/', 'platform', { host: 'www.freeforums.net', scheme: 'https' }],
   ['https://www.boards.net/', 'platform', { host: 'www.boards.net', scheme: 'https' }],
+  ['https://www.forums.net/', 'platform', { host: 'www.forums.net', scheme: 'https' }],
   [
     'https://forum.example.proboards.com/',
     'platform',
