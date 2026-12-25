@@ -1,21 +1,18 @@
-import { startsWithAnyOf } from 'trousse'
 import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 import { digitsRegex, getBrandDomainCheck } from '../../utils/urls.js'
 
 // The form host on jotform.com, .ca, .co, .me and .us, and on the regional and legacy
 // jotformeu.com, jotformpro.com and jotformz.com, all serving the same form ids.
-const brandDomainCheck = getBrandDomainCheck(['jotform', 'jotformeu', 'jotformpro', 'jotformz'])
-
-const isFormHost = (host: string): boolean => {
-  return startsWithAnyOf(host, 'form.') && brandDomainCheck(host.slice(host.indexOf('.') + 1))
-}
+const formHostCheck = getBrandDomainCheck(['jotform', 'jotformeu', 'jotformpro', 'jotformz'], {
+  subdomains: ['form'],
+})
 
 // The page hosts only, since `files.jotform.com` and other subdomains serve uploads. The EU and
 // HIPAA hosts serve the forms of every account.
 const embedHosts = {
   exact: [
-    isFormHost,
+    formHostCheck,
     'eu.jotform.com',
     'hipaa.jotform.com',
     'italian.jotform.com',
