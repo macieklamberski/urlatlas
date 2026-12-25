@@ -7,27 +7,28 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://es.wikiloc.com/wikiloc/embedv2.do?id=291447648&elevation=off&images=off&maptype=T',
     'trail',
-    { host: 'es.wikiloc.com', id: '291447648' },
+    { language: 'es', id: '291447648' },
   ],
   [
     'https://es.wikiloc.com/wikiloc/spatialArtifacts.do?event=view&id=47242410&measures=off&title=off&near=off&images=off&maptype=H',
     'trail',
-    { scheme: 'https', host: 'es.wikiloc.com', id: '47242410' },
+    { language: 'es', id: '47242410' },
   ],
-  [
-    'http://es.wikiloc.com/wikiloc/view.do?id=3481214',
-    'trail',
-    { host: 'es.wikiloc.com', id: '3481214' },
-  ],
+  ['http://es.wikiloc.com/wikiloc/view.do?id=3481214', 'trail', { language: 'es', id: '3481214' }],
   [
     'https://es.wikiloc.com/rutas-senderismo/penyagolosa-techo-de-castellon-291447648',
     'trail',
-    { host: 'es.wikiloc.com', id: '291447648' },
+    { language: 'es', id: '291447648' },
   ],
   [
     'https://es.wikiloc.com/rutas-senderismo/penyagolosa-techo-de-castellon-291447648/extra',
     'trail',
-    { host: 'es.wikiloc.com', id: '291447648' },
+    { language: 'es', id: '291447648' },
+  ],
+  [
+    'https://www.wikiloc.com/wikiloc/embedv2.do?id=242143097&elevation=off&images=off&maptype=H',
+    'trail',
+    { id: '242143097' },
   ],
 ]
 
@@ -35,17 +36,17 @@ const edgeEmbedCases: Array<EmbedCase> = [
   [
     'https://es.wikiloc.com/wikiloc/spatialArtifacts.do?event=view&amp;id=47242410',
     'trail',
-    { scheme: 'https', host: 'es.wikiloc.com', id: '47242410' },
+    { language: 'es', id: '47242410' },
   ],
   [
     'https://es.wikiloc.com/wikiloc/spatialartifacts.do?event=view&id=47242410',
     'trail',
-    { scheme: 'https', host: 'es.wikiloc.com', id: '47242410' },
+    { language: 'es', id: '47242410' },
   ],
   [
     'https://es.wikiloc.com/wikiloc/embedv2.do/?id=291447648',
     'trail',
-    { host: 'es.wikiloc.com', id: '291447648' },
+    { language: 'es', id: '291447648' },
   ],
 ]
 
@@ -57,6 +58,7 @@ const refusedEmbedValues: Array<string> = [
   'http://es.wikiloc.com/wikiloc/badge.do?user=maria&num=5',
   'https://www.wikiloc.com/trails/offroading/united-states/california/ocotillo-wells',
   'https://www.wikiloc.com/trails/hiking',
+  'https://blog.wikiloc.com/wikiloc/embedv2.do?id=291447648',
   'https://evil.test/wikiloc/embedv2.do?id=291447648',
   'https://wikiloc.com.evil.test/wikiloc/embedv2.do?id=291447648',
   'https://examplewikiloc.com/wikiloc/embedv2.do?id=291447648',
@@ -81,10 +83,21 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://wikiloc.com/wikiloc/embedv2.do?id=242143097',
+    'https://www.wikiloc.com/wikiloc/embedv2.do?id=242143097',
+  ],
+]
+
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://es.wikiloc.com/wikiloc/embedv2.do?id=291447648&elevation=off&images=off&maptype=T',
     'https://es.wikiloc.com/wikiloc/view.do?id=291447648',
+  ],
+  [
+    'https://www.wikiloc.com/wikiloc/embedv2.do?id=242143097&elevation=off&images=off&maptype=H',
+    'https://www.wikiloc.com/wikiloc/view.do?id=242143097',
   ],
 ]
 
@@ -108,6 +121,10 @@ describe('wikiloc', () => {
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(wikiloc, [value, key, params], true)
+    })
+
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(wikiloc, [value, expected], true)
     })
   })
 })
