@@ -140,6 +140,39 @@ const embedCases: Array<EmbedCase> = [
       postId: '1643634053798631',
     },
   ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.2806564776100939%26type=3',
+    'album',
+    { albumId: 'a.2806564776100939' },
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.1358427874173850.1073741954.492122960804350%26type=3',
+    'album',
+    { albumId: 'a.1358427874173850.1073741954.492122960804350' },
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=oa.2066194450675973',
+    'album',
+    { albumId: 'oa.2066194450675973' },
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=ms.c.eJxFkskNRDEIQzsasS~;9Nzb6WJDrkzHGCTNTGkWKuSbljz~_grf2BUl9A6VkpRAtMPsBxioZHnocZFLrAeUzlAWsWsgoAI2J46Fv7KVz1FD6K6AUsAHKmiM6~_iuQvB~_ltyVmrETsSOjledPRRr48kAFvANMf1UxgUdMFignndSGLkKhR4VN5IT9KqBYpO9bbIJHU~_gMbqNSaIbi8YPF5SaXjwbjG0rudReFvZt63GM5geCIDrQwmmd5z6ALr~;UchRl6NxPt~;5Nsdp5x8IN4TV.bps.a.1110738912453883',
+    'album',
+    {
+      albumId:
+        'ms.c.eJxFkskNRDEIQzsasS~;9Nzb6WJDrkzHGCTNTGkWKuSbljz~_grf2BUl9A6VkpRAtMPsBxioZHnocZFLrAeUzlAWsWsgoAI2J46Fv7KVz1FD6K6AUsAHKmiM6~_iuQvB~_ltyVmrETsSOjledPRRr48kAFvANMf1UxgUdMFignndSGLkKhR4VN5IT9KqBYpO9bbIJHU~_gMbqNSaIbi8YPF5SaXjwbjG0rudReFvZt63GM5geCIDrQwmmd5z6ALr~;UchRl6NxPt~;5Nsdp5x8IN4TV.bps.a.1110738912453883',
+    },
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https://business.facebook.com/media/set/?set=a.3394542933941173',
+    'album',
+    { scheme: 'https', host: 'business.facebook.com', albumId: 'a.3394542933941173' },
+  ],
+  [
+    'https://m.facebook.com/media/set/?set=a.580750605447666&s=12',
+    'album',
+    { scheme: 'https', host: 'm.facebook.com', albumId: 'a.580750605447666' },
+  ],
   ['https://fb.watch/GUYDvOdCrO/', 'video', { code: 'GUYDvOdCrO' }],
   ['https://fb.watch/GUYDvOdCrO', 'video', { code: 'GUYDvOdCrO' }],
   [
@@ -195,6 +228,8 @@ const refusedEmbedValues: Array<string> = [
   'https://www.facebook.com/nasa/posts/',
   'https://www.facebook.com/nasa/photos/',
   'https://www.facebook.com/photo.php?fbid=banana',
+  'https://www.facebook.com/media/set/',
+  'https://www.facebook.com/media/set/?set=a.380805445739255.1073741836.1619878442876...]]',
   'https://www.facebook.com/plugins/post.php?href=https://evil.test/nasa/posts/123',
   'https://www.facebook.com/x/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FPageName%2Fposts%2F123',
 ]
@@ -273,6 +308,18 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
   ],
   [
+    'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fmedia%2Fset%2F%3Fset%3Da.10155707990571721%26type%3D1%26l%3D5bd641935d&width=500&show_text=true&height=645',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.10155707990571721',
+  ],
+  [
+    'https://web.facebook.com/plugins/post.php?href=https%3A%2F%2Fweb.facebook.com%2Fmedia%2Fset%2F%3Fset%3Da.1374713312555123.1073741904.100000494027052%26type%3D3&width=500',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.1374713312555123.1073741904.100000494027052',
+  ],
+  [
+    'https://www.facebook.com/media/set/?set=a.2806564776100939&type=3',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/media/set/?set=a.2806564776100939',
+  ],
+  [
     'https://fb.watch/2tpKgOGUzb/',
     'https://www.facebook.com/plugins/video.php?href=https://fb.watch/2tpKgOGUzb/',
   ],
@@ -302,6 +349,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo.php?fbid=317243261734291%26type=3',
     'https://www.facebook.com/photo/?fbid=317243261734291',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fmedia%2Fset%2F%3Fset%3Da.2806564776100939%26type%3D3&width=500',
+    'https://www.facebook.com/media/set/?set=a.2806564776100939',
   ],
   [
     'https://www.facebook.com/BlowflyOfficial/posts/10153426898243990/',

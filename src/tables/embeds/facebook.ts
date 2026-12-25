@@ -21,10 +21,13 @@ const checks = {
   // A post id is digits, digits behind a `:0`, or a `pfbid` token, and ends at a slash.
   postId: slashlessRegex,
   photoId: digitsRegex,
+  // An album id is `a.` and one or more numbers, `oa.` and a number for a group's album, or
+  // `ms.c.` and a packed token for a set of photos picked from one.
+  albumId: /^(?:a(?:\.\d+)+|oa\.\d+|ms\.c\.[\w.~;-]+)$/,
 }
 
-// The video plugin is the player and the post plugin frames a post and a photo. Each names its
-// item by the item's page in `href`, and a video keeps where it starts.
+// The video plugin is the player and the post plugin frames a post, a photo and an album. Each
+// names its item by the item's page in `href`, and a video keeps where it starts.
 const videoPlugin = '{?href,t}'
 const postPlugin = '{?href}'
 
@@ -35,6 +38,7 @@ const postPlugin = '{?href}'
 // sit between `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's
 // id and its own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid`
 // alone: the plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
+// An album is named by its `set`, and the plugin refuses its `/{page}/albums/{id}` page.
 // An `fb.watch` short link names no id offline, and the video plugin plays it as written, while the
 // post plugin answers 400 for it. The
 // page's own address, `/{page}`, is the author's profile.
@@ -49,7 +53,7 @@ const embeds = embedRows([
     ],
     unwrap: 'href',
   },
-  // The post plugin's `href` holds the page URL of the post or the photo.
+  // The post plugin's `href` holds the page URL of the post, the photo or the album.
   {
     key: 'post',
     main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
@@ -61,6 +65,15 @@ const embeds = embedRows([
   },
   {
     key: 'photo',
+    main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
+    aliases: [
+      `{scheme}://{host}/plugins/post.php${postPlugin}`,
+      `{scheme}://{host}/{version}/plugins/post.php${postPlugin}`,
+    ],
+    unwrap: 'href',
+  },
+  {
+    key: 'album',
     main: `https://www.facebook.com/plugins/post.php${postPlugin}`,
     aliases: [
       `{scheme}://{host}/plugins/post.php${postPlugin}`,
@@ -116,6 +129,13 @@ const embeds = embedRows([
       '{scheme}://{host}/{page}/photos/{photoId}',
     ],
     page: { main: 'https://www.facebook.com/photo/?fbid={photoId}' },
+    profile: { main: 'https://www.facebook.com/{page}' },
+  },
+  {
+    key: 'album',
+    main: 'https://www.facebook.com/media/set/?set={albumId}',
+    aliases: ['{scheme}://{host}/media/set/?set={albumId}'],
+    page: { main: 'https://www.facebook.com/media/set/?set={albumId}' },
     profile: { main: 'https://www.facebook.com/{page}' },
   },
 ])
