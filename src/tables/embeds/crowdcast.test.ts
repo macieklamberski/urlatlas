@@ -119,11 +119,22 @@ const embedCases: Array<EmbedCase> = [
 const edgeEmbedCases: Array<EmbedCase> = [
   ['https://www.crowdcast.io/c/langsmith/', 'event', { eventCode: 'langsmith' }],
   ['https://www.crowdcast.io/C/langsmith', 'event', { eventCode: 'langsmith' }],
+  ['https://www.crowdcast.io/c/LangSmith', 'event', { eventCode: 'langsmith' }],
+  [
+    'https://www.crowdcast.io/e/Stella-Lee',
+    'event',
+    { host: 'www.crowdcast.io', scheme: 'https', slug: 'stella-lee' },
+  ],
   [
     'https://www.crowdcast.io/clips/7abca121-e19c-4415-8154-23036af40f57?utm_source=feed&amp;embed=1',
     'clip',
     { clipId: '7abca121-e19c-4415-8154-23036af40f57' },
   ],
+]
+
+const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.crowdcast.io/c/LangSmith', 'https://www.crowdcast.io/c/langsmith'],
+  ['https://www.crowdcast.io/e/Stella-Lee', 'https://www.crowdcast.io/c/stella-lee_1'],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -199,6 +210,10 @@ describe('crowdcast', () => {
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(crowdcast, [value, key, params], true)
+    })
+
+    it.each(edgeEmbedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(crowdcast, [value, expected], true)
     })
   })
 })

@@ -6,7 +6,8 @@ const hosts = { exact: ['www.crowdcast.io', 'crowdcast.io'] }
 
 // The embed code of an event frames the event's own page, `/c/{eventCode}`. An older address is
 // `/e/{slug}`, which redirects to the code `{slug}_1`, while `/c/{slug}` is another event or none.
-// A session's address, `/c/{eventCode}/{session}`, draws the same page of the whole event.
+// A session's address, `/c/{eventCode}/{session}`, draws the same page of the whole event. An event
+// opens only in lowercase: `/e/Stella-Lee` answers an empty page, `/e/stella-lee` the event.
 const embeds = embedRows([
   {
     key: 'event',
@@ -34,7 +35,12 @@ const embeds = embedRows([
 const embedOptions = {
   hosts,
   isQueryKept: false,
-  lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
+  lenient: {
+    ampersandEntity: true,
+    textCase: true,
+    trailingSlash: true,
+    valueCase: ['slug', 'eventCode'],
+  },
 }
 
 export const crowdcast = defineEmbedUrls(embeds, embedOptions)
