@@ -1,0 +1,141 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedEntry } from '../../types.js'
+import { behance } from './behance.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
+  ['http://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
+  [
+    'https://www.behance.net/feeds/user?username=alice&content=appreciated',
+    { key: 'behance:portfolio' },
+  ],
+  ['https://www.behance.net/feeds/projects', { key: 'behance:projects' }],
+  ['http://www.behance.net/feeds/projects', { key: 'behance:projects' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
+  ['https://behance.net/feeds/projects', { key: 'behance:projects' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'http://www.behance.net/feeds/user?username=alice',
+    'http://www.behance.net/feeds/user?username=alice',
+  ],
+  ['http://www.behance.net/feeds/projects', 'http://www.behance.net/feeds/projects'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://behance.net/feeds/user?username=alice',
+    'https://www.behance.net/feeds/user?username=alice',
+  ],
+  ['https://behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
+]
+
+describe('behance', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(behance, [value, expected], false)
+    })
+
+    it('should return undefined for a user feed without a username', () => {
+      const value = 'https://www.behance.net/feeds/user'
+
+      expect(behance.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the bare feeds path', () => {
+      const value = 'https://www.behance.net/feeds'
+
+      expect(behance.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://www.behance.net/alice'
+
+      expect(behance.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the projects feed path on another host', () => {
+      const value = 'https://example.com/feeds/projects'
+
+      expect(behance.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the user feed path on another host', () => {
+      const value = 'https://example.com/feeds/user?username=alice'
+
+      expect(behance.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(behance, [value, expected], true)
+      })
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the portfolio feed of a user', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://www.behance.net/feeds/user?username=alice'
+
+      expect(behance.getFeedUrl('portfolio', { values: value })).toBe(expected)
+    })
+
+    it('should build the projects feed', () => {
+      const expected = 'https://www.behance.net/feeds/projects'
+
+      expect(behance.getFeedUrl('projects')).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the portfolio feed of a user with its hint', () => {
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://www.behance.net/feeds/user?username=alice',
+        hint: { key: 'behance:portfolio' },
+      }
+
+      expect(behance.getFeedEntry('portfolio', { values: value })).toEqual(expected)
+    })
+
+    it('should return the projects feed with its hint', () => {
+      const expected: FeedEntry = {
+        uri: 'https://www.behance.net/feeds/projects',
+        hint: { key: 'behance:projects' },
+      }
+
+      expect(behance.getFeedEntry('projects')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(behance, [value, expected], false)
+    })
+
+    it('should keep a portfolio feed already on its main URL', () => {
+      const value = 'https://www.behance.net/feeds/user?username=alice'
+
+      expect(behance.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://behance.net/alice'
+
+      expect(behance.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(behance, [value, expected], true)
+      })
+    })
+  })
+})

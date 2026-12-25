@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedEntry } from '../../types.js'
+import { canpan } from './canpan.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://blog.canpan.info/alice/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
+  ['https://blog.canpan.info/alice/index1_0.rdf', { key: 'canpan:posts', format: 'rdf' }],
+  ['http://blog.canpan.info/alice_example/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
+  ['http://blog.canpan.info/alice-example/index1_0.rdf', { key: 'canpan:posts', format: 'rdf' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'http://blog.canpan.info/alice_example/index2_0.xml',
+    'http://blog.canpan.info/alice_example/index2_0.xml',
+  ],
+  [
+    'http://blog.canpan.info/alice-example/index1_0.rdf',
+    'http://blog.canpan.info/alice-example/index1_0.rdf',
+  ],
+]
+
+describe('canpan', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(canpan, [value, expected], false)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://blog.canpan.info/alice/'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an entry page', () => {
+      const value = 'https://blog.canpan.info/alice/archive/573'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another file of a blog', () => {
+      const value = 'https://blog.canpan.info/alice/index.xml'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file outside a blog', () => {
+      const value = 'https://blog.canpan.info/index2_0.xml'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another canpan host', () => {
+      const value = 'https://fields.canpan.info/rss/topic_all.rdf'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed path on another canpan host', () => {
+      const value = 'https://fields.canpan.info/alice/index2_0.xml'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed path on another host', () => {
+      const value = 'https://example.com/alice/index2_0.xml'
+
+      expect(canpan.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS 2.0 feed of a blog', () => {
+      const value = { blog: 'alice' }
+      const expected = 'https://blog.canpan.info/alice/index2_0.xml'
+
+      expect(canpan.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
+    })
+
+    it('should build the RDF feed of a blog', () => {
+      const value = { blog: 'alice' }
+      const expected = 'https://blog.canpan.info/alice/index1_0.rdf'
+
+      expect(canpan.getFeedUrl('posts', { values: value, format: 'rdf' })).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RSS 2.0 feed with its format', () => {
+      const value = { blog: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://blog.canpan.info/alice/index2_0.xml',
+        hint: { key: 'canpan:posts', format: 'rss' },
+      }
+
+      expect(canpan.getFeedEntry('posts', { values: value, format: 'rss' })).toEqual(expected)
+    })
+
+    it('should return the RDF feed with its format', () => {
+      const value = { blog: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://blog.canpan.info/alice/index1_0.rdf',
+        hint: { key: 'canpan:posts', format: 'rdf' },
+      }
+
+      expect(canpan.getFeedEntry('posts', { values: value, format: 'rdf' })).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(canpan, [value, expected], false)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://blog.canpan.info/alice/'
+
+      expect(canpan.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})

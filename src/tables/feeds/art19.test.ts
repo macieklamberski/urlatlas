@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedEntry } from '../../types.js'
+import { art19 } from './art19.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://rss.art19.com/alice-show', { key: 'art19:show' }],
+  ['http://rss.art19.com/alice-show', { key: 'art19:show' }],
+  ['https://rss.art19.com/01234567-89ab-4cde-8f01-23456789abcd', { key: 'art19:show' }],
+  ['https://rss.art19.com/Bob-Health-Show', { key: 'art19:show' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://rss.art19.com/alice-show', 'http://rss.art19.com/alice-show'],
+  ['https://rss.art19.com/alice-show?access_token=abc123', 'https://rss.art19.com/alice-show'],
+]
+
+describe('art19', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(art19, [value, expected], false)
+    })
+
+    it('should return undefined for a private feed of a listener', () => {
+      const value = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
+
+      expect(art19.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed host root', () => {
+      const value = 'https://rss.art19.com/'
+
+      expect(art19.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'https://art19.com/shows/alice-show'
+
+      expect(art19.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug on the page host', () => {
+      const value = 'https://art19.com/alice-show'
+
+      expect(art19.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a show feed', () => {
+      const value = 'https://rss.art19.com/alice-show/episodes'
+
+      expect(art19.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/alice-show'
+
+      expect(art19.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a show', () => {
+      const value = { slug: 'alice-show' }
+      const expected = 'https://rss.art19.com/alice-show'
+
+      expect(art19.getFeedUrl('show', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a show under its uuid', () => {
+      const value = { slug: '01234567-89ab-4cde-8f01-23456789abcd' }
+      const expected = 'https://rss.art19.com/01234567-89ab-4cde-8f01-23456789abcd'
+
+      expect(art19.getFeedUrl('show', { values: value })).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a show with its hint', () => {
+      const value = { slug: 'alice-show' }
+      const expected: FeedEntry = {
+        uri: 'https://rss.art19.com/alice-show',
+        hint: { key: 'art19:show' },
+      }
+
+      expect(art19.getFeedEntry('show', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(art19, [value, expected], false)
+    })
+
+    it('should keep a show feed with a capitalized slug', () => {
+      const value = 'https://rss.art19.com/Bob-Health-Show'
+
+      expect(art19.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'https://art19.com/shows/alice-show'
+
+      expect(art19.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})

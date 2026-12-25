@@ -87,6 +87,10 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://medien.starseed.tv/players/4CkamCsv-wkIFJi9C.js',
+    'https://cdn.jwplayer.com/players/4CkamCsv-wkIFJi9C.html',
+  ],
+  [
     'http://content.jwplatform.com/players/pMReMeXT-U4CTA3JQ.html',
     'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html',
   ],

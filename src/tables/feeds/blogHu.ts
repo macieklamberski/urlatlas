@@ -37,6 +37,13 @@ const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/atom/tags/{tag}', format: 'atom' },
   // A user feed with a `token` query is the same feed signed for one reader.
   { key: 'user', main: '{scheme}://blog.hu/user/{userId}/rss' },
+  // The newest posts of every blog in one category. The category's page answers 301 to its feed.
+  {
+    key: 'blogtag',
+    main: '{scheme}://blog.hu/rss/blogtags/{tag}',
+    format: 'rss',
+    aliases: ['{scheme}://blog.hu/blogtags/{tag}'],
+  },
 ])
 
 // No feed of blog.hu changes with a parameter, so a main URL keeps none.

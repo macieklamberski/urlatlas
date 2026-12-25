@@ -1,4 +1,3 @@
-import { startsWithAnyOf } from 'trousse'
 import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 import { digitsRegex, getBrandDomainCheck } from '../../utils/urls.js'
@@ -6,13 +5,7 @@ import { digitsRegex, getBrandDomainCheck } from '../../utils/urls.js'
 // The player and the pages serve on each country host, as `.by`, `.com`, `.kg`, `.kz` and `.uz`,
 // and `music.yandex.ua` no longer resolves: a retired host reads as the player it named, and the
 // main URL writes the one that plays.
-const countryDomainCheck = getBrandDomainCheck('yandex')
-
-const isPlayerHost = (host: string): boolean => {
-  return startsWithAnyOf(host, 'music.') && countryDomainCheck(host.slice(host.indexOf('.') + 1))
-}
-
-const embedHosts = { exact: [isPlayerHost] }
+const embedHosts = { exact: [getBrandDomainCheck('yandex', { subdomains: ['music'] })] }
 
 // A track is a number, so `#track/:221094` names no track.
 const checks = { track: digitsRegex }
