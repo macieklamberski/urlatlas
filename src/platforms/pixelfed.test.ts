@@ -11,6 +11,11 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
   [
+    'https://example.com/@alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/users/alice',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
@@ -30,6 +35,11 @@ const pageCases: Array<PageCase> = [
 const edgePageCases: Array<PageCase> = [
   [
     'https://example.com/Users/alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/@alice/',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
@@ -85,6 +95,14 @@ describe('pixelfed', () => {
       const pageFeeds = pixelfed.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
+    })
+
+    it('should build the posts feed of the user a profile page names', () => {
+      const value = 'https://example.com/@alice'
+      const page = pixelfed.pages.readUrl(value, { isAnyHost: true })
+      const expected = 'https://example.com/users/alice.atom'
+
+      expect(pixelfed.feeds.getFeedUrl('posts', { values: page?.values ?? {} })).toBe(expected)
     })
 
     it('should keep the scheme of an http instance', () => {

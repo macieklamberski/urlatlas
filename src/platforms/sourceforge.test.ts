@@ -226,6 +226,21 @@ const feedUnchangedValues: Array<string> = ['https://sourceforge.net/projects/ex
 
 const pageCases: Array<PageCase> = [
   [
+    'https://sourceforge.net/u/boruch-baum',
+    'user',
+    { host: 'sourceforge.net', user: 'boruch-baum', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/blog',
+    'user-tool',
+    { host: 'sourceforge.net', user: 'boruch-baum', tool: 'blog', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/blog/2019/01/some-post',
+    'user-tool',
+    { host: 'sourceforge.net', user: 'boruch-baum', tool: 'blog', scheme: 'https' },
+  ],
+  [
     'https://sourceforge.net/projects/SevenZip/',
     'project',
     { host: 'sourceforge.net', project: 'SevenZip', scheme: 'https' },
@@ -330,6 +345,16 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   [
+    'https://sourceforge.net/u/boruch-baum/',
+    'user',
+    { host: 'sourceforge.net', user: 'boruch-baum', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/blog/',
+    'user-tool',
+    { host: 'sourceforge.net', user: 'boruch-baum', tool: 'blog', scheme: 'https' },
+  ],
+  [
     'https://sourceforge.net/P/nmap',
     'project',
     { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
@@ -354,6 +379,7 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://sourceforge.net/projects/',
   'https://sourceforge.net/p',
+  'https://sourceforge.net/u',
   'https://sourceforge.net/directory',
   'https://sourceforge.net/',
   'https://example.com/projects/nmap',
@@ -363,6 +389,36 @@ const refusedPageValues: Array<string> = [
 ]
 
 const feedPageCases: Array<PageCase> = [
+  [
+    'https://sourceforge.net/u/boruch-baum/feed',
+    'user',
+    { host: 'sourceforge.net', user: 'boruch-baum', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/blog/feed',
+    'user-tool',
+    { host: 'sourceforge.net', user: 'boruch-baum', tool: 'blog', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/feed.rss',
+    'user',
+    { host: 'sourceforge.net', user: 'boruch-baum', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/blog/feed.rss',
+    'user-tool',
+    { host: 'sourceforge.net', user: 'boruch-baum', tool: 'blog', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/feed.atom',
+    'user',
+    { host: 'sourceforge.net', user: 'boruch-baum', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/u/boruch-baum/blog/feed.atom',
+    'user-tool',
+    { host: 'sourceforge.net', user: 'boruch-baum', tool: 'blog', scheme: 'https' },
+  ],
   [
     'https://sourceforge.net/projects/example/rss',
     'project',
