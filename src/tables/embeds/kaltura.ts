@@ -139,7 +139,6 @@ const embedOptions = {
     trailingSlash: true,
     ampersandEntity: true,
     hostWww: true,
-    slashRun: true,
   },
 }
 

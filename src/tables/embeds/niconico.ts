@@ -15,11 +15,11 @@ const checks = { programId: /^lv\d+$/ }
 // serves the ids of Seiga, manga and news too.
 const shortVideoIdRegex = /^(?:nm|sm|so)?\d+$/
 
-// Every player and card route names the item in the segment after its route word. The broadcast
-// row sits above the video row, and writes the video player's own host, so a broadcast id under a
-// video route is the broadcast. The video
-// player starts at `from`, in seconds. The script loader at `/thumb_watch/{id}` answers 302 to
-// `/watch/{id}/script` on the player host.
+// Every player and card route names the item in the segment after its route word, and the oldest
+// card, `/thumb?v={id}`, which answers 404 today, in its query. The broadcast row sits above the
+// video row, and writes the video player's own host, so a broadcast id under a video route is the
+// broadcast. The video player starts at `from`, in seconds. The script loader at
+// `/thumb_watch/{id}` answers 302 to `/watch/{id}/script` on the player host.
 const embeds = embedRows([
   {
     key: 'program',
@@ -29,6 +29,7 @@ const embeds = embedRows([
       '{scheme}://{host}/embed/{programId}',
       '{scheme}://{host}/watch/{programId}',
       '{scheme}://{host}/thumb/{programId}',
+      '{scheme}://{host}/thumb?v={programId}',
       '{scheme}://{host}/thumb_watch/{programId}',
     ],
     page: {
@@ -44,6 +45,7 @@ const embeds = embedRows([
       '{scheme}://{host}/watch/{videoId}/script{?from}',
       '{scheme}://{host}/embed/{videoId}{?from}',
       '{scheme}://{host}/thumb/{videoId}{?from}',
+      '{scheme}://{host}/thumb?v={videoId}{&from}',
       '{scheme}://{host}/thumb_watch/{videoId}{?from}',
     ],
     page: { main: 'https://www.nicovideo.jp/watch/{videoId}' },

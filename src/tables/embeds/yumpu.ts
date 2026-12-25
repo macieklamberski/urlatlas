@@ -1,9 +1,5 @@
-import { isLocaleOrRegion } from 'trousse'
 import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
-
-// The interface language in front of the route, which a 301 lowercases.
-const checks = { locale: isLocaleOrRegion }
 
 // The embed answers 404 for an unknown hash. Every locale in front of the route serves the same
 // document in its own interface language, and a path with none answers 301 onto `/en/`. The
@@ -23,7 +19,6 @@ const embeds = embedRows([
 ])
 
 const embedOptions = {
-  checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }

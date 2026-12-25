@@ -5,12 +5,16 @@ import { embedRows } from '../../utils/rows.js'
 // words `audio` and `multi` under `/media/player/` name no episode.
 const checks = { id: /^[\da-z]+(?:-[\da-z]+)+$/i }
 
-// The legacy `/media/player/{id}` answers 301 to the v2 player of the same episode.
+// The legacy `/media/player/{id}` answers 301 to the v2 player of the same episode, and
+// so does the id with a stray `&` in front of its query, as `/{id}&?from=site`.
 const embeds = embedRows([
   {
     key: 'episode',
     main: 'https://www.podbean.com/player-v2/?i={id}',
-    aliases: ['https://www.podbean.com/media/player/{id}'],
+    aliases: [
+      'https://www.podbean.com/media/player/{id}',
+      'https://www.podbean.com/media/player/{id}&',
+    ],
   },
 ])
 

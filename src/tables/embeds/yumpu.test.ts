@@ -20,6 +20,11 @@ const embedCases: Array<EmbedCase> = [
     { locale: 'es', hash: 'HItJxtpSy3tdyhFd' },
   ],
   ['https://www.yumpu.com/embed/view/z4xYaRXnsDqwc2GE', 'document', { hash: 'z4xYaRXnsDqwc2GE' }],
+  [
+    'https://www.yumpu.com/xx/embed/view/GEXswBSbanNIvo62',
+    'document',
+    { locale: 'xx', hash: 'GEXswBSbanNIvo62' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -31,8 +36,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://www.yumpu.com/xx/embed/view/z4xYaRXnsDqwc2GE',
-  'https://www.yumpu.com/x%2Fde/embed/view/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com/de/embed/view/',
   'https://www.yumpu.com/de/embed/other/z4xYaRXnsDqwc2GE',
   'https://www.yumpu.com/de/document/view/71235096/sukultur-2026',
@@ -53,6 +56,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.yumpu.com/embed/view/z4xYaRXnsDqwc2GE',
     'https://www.yumpu.com/en/embed/view/z4xYaRXnsDqwc2GE',
+  ],
+  [
+    'https://www.yumpu.com/xx/embed/view/GEXswBSbanNIvo62',
+    'https://www.yumpu.com/xx/embed/view/GEXswBSbanNIvo62',
   ],
 ]
 

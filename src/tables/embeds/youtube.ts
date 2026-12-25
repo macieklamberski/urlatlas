@@ -185,7 +185,6 @@ const embedOptions = {
   lenient: {
     ampersandEntity: true,
     hostWww: true,
-    slashRun: true,
     textCase: true,
     trailingSlash: true,
   },
