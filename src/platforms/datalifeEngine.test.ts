@@ -150,11 +150,15 @@ const anyHostPageCases: Array<PageCase> = [
     'site',
     { year: '2024', month: '05', day: '17', scheme: 'https', host: 'example.com' },
   ],
-  ['https://example.com/2024/', 'site', { year: '2024', scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/2024/',
+    'category',
+    { category: ['2024'], scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/2024/page/2/',
-    'site',
-    { year: '2024', pageNumber: '2', scheme: 'https', host: 'example.com' },
+    'category',
+    { category: ['2024'], pageNumber: '2', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/movies/2024/',
@@ -243,7 +247,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/tags/spring/rss.xml', 'https://example.com/tags/spring/'],
   ['https://example.com/2024/05/rss.xml', 'https://example.com/2024/05/'],
   ['https://example.com/2024/rss.xml', 'https://example.com/2024/'],
-  ['https://example.com/2024/page/2/rss.xml', 'https://example.com/2024/'],
+  ['https://example.com/2024/page/2/rss.xml', 'https://example.com/2024/page/2/'],
   ['https://example.com/2024/05/17/rss.xml', 'https://example.com/2024/05/17/'],
   ['https://example.com/xfsearch/genre/drama/rss.xml', 'https://example.com/xfsearch/genre/drama/'],
   ['https://example.com/lastnews/rss.xml', 'https://example.com/lastnews/'],

@@ -59,7 +59,7 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/section*}/{file}' },
   { key: 'site', main: '{scheme}://{host}{/base*}/{file}' },
   // The own feed of a tag, of a month and of the newest posts answers with no items, so each page
-  // reads as the site. So does every other archive and search page.
+  // reads as the site. So do a day and a search page.
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}/tags/{tag}/',
@@ -82,16 +82,6 @@ const pages = urlRows([
     key: 'site',
     main: '{scheme}://{host}{/base*}/{year}/{month}/',
     aliases: ['{scheme}://{host}{/base*}/{year}/{month}{/tail*}'],
-  },
-  // A longer path may be a category under a folder named as a year, so no open tail here.
-  {
-    key: 'site',
-    main: '{scheme}://{host}{/base*}/{year}/',
-    aliases: [
-      '{scheme}://{host}{/base*}/{year}/rss.xml',
-      '{scheme}://{host}{/base*}/{year}/page/{pageNumber}/',
-      '{scheme}://{host}{/base*}/{year}/page/{pageNumber}/rss.xml',
-    ],
   },
   {
     key: 'site',
