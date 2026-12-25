@@ -44,4 +44,17 @@ const feeds = feedRows([
   },
 ])
 
+// phpBB 2 has no feed of its own, and its boards serve one from the `rss.php` of a common mod. A
+// post id gives the feed of the topic the post is in. A forum feed keeps the `t=1` of
+// RSS Feed 2.2.4, another mod.
+const legacyFeeds = feedRows([
+  { key: 'forum', main: '{scheme}://{host}{/base*}/rss.php?f={forumId}&t={flag}' },
+  { key: 'forum', main: '{scheme}://{host}{/base*}/rss.php?f={forumId}' },
+  { key: 'topic', main: '{scheme}://{host}{/base*}/rss.php?t={topicId}' },
+  { key: 'topic', main: '{scheme}://{host}{/base*}/rss.php?p={postId}' },
+  { key: 'site', main: '{scheme}://{host}{/base*}/rss.php' },
+])
+
 export const phpbb = defineFeedUrls('phpbb', feeds, { checks: { ...checks, app: /^app\.php$/ } })
+
+export const phpbbLegacy = defineFeedUrls('phpbb', legacyFeeds, { checks })

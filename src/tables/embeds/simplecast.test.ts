@@ -19,6 +19,11 @@ const embedCases: Array<EmbedCase> = [
     'episode',
     { episodeId: 'ac66d04c-a132-40b5-8f30-bd1f277b5521' },
   ],
+  [
+    'https://player.bleav.com/?episode=2c0f2400-25d3-4908-af33-406a8ef4c5f0',
+    'episode',
+    { episodeId: '2c0f2400-25d3-4908-af33-406a8ef4c5f0' },
+  ],
   ['https://embed.simplecast.com/fc9a4d22', 'episode', { legacyId: 'fc9a4d22' }],
   ['http://embed.simplecast.com/fc9a4d22?color=fff', 'episode', { legacyId: 'fc9a4d22' }],
   ['https://simplecast.com/e/1234567', 'episode', { legacyNumber: '1234567' }],
@@ -34,6 +39,8 @@ const refusedEmbedValues: Array<string> = [
   'https://embed.simplecast.com/ab%2Fc3d',
   'https://embed.simplecast.com/06de288b-8b48-49a1-8de1-32cedc5a2ee9',
   'https://player.simplecast.com/..%2Fa1b2c3d4',
+  'https://player.bleav.com/',
+  'https://player.bleav.com/?episode=latest',
   'https://simplecast.com/pricing',
   'https://simplecast.com/e/abc123',
   'https://simplecast.com/',
@@ -48,6 +55,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://play.simplecast.com/ac66d04c-a132-40b5-8f30-bd1f277b5521',
     'https://player.simplecast.com/ac66d04c-a132-40b5-8f30-bd1f277b5521',
+  ],
+  [
+    'https://player.bleav.com/?episode=2c0f2400-25d3-4908-af33-406a8ef4c5f0',
+    'https://player.simplecast.com/2c0f2400-25d3-4908-af33-406a8ef4c5f0',
   ],
   ['http://embed.simplecast.com/fc9a4d22?color=fff', 'https://embed.simplecast.com/fc9a4d22'],
   ['https://simplecast.com/e/144908?style=light', 'https://simplecast.com/e/144908'],
