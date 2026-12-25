@@ -1,12 +1,21 @@
+import type { UrlReadOptions } from 'urlmason'
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex, htmlFileRegex } from '../../utils/urls.js'
+import { digitsRegex, dotlessRegex, htmlFileRegex } from '../../utils/urls.js'
+import { readPlusAsSpace } from '../../utils/values.js'
 
-const checks = { pageNumber: digitsRegex, file: htmlFileRegex }
+// A segment with a dot in it is a file, as `/sitemap.xml` or `/engine/rss.php`, never a folder or a
+// category.
+const checks = {
+  base: dotlessRegex,
+  category: dotlessRegex,
+  pageNumber: digitsRegex,
+  file: htmlFileRegex,
+}
 
 // A category sits at the site root under its own name, as `/news/` or `/news/local/`. A tag, as
 // `/tags/spring/`, and a month, as `/2024/05/`, read as one, since their feeds have its shape. A
-// site without URL rewriting serves every page from `/index.php`.
+// site without URL rewriting opens a page only by its query.
 const pages = urlRows([
   {
     key: 'user',
@@ -14,7 +23,13 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/base*}/user/{user}/rss.xml',
       '{scheme}://{host}{/base*}/user/{user}{/tail*}',
-      '{scheme}://{host}{/base*}/index.php?subaction=userinfo&user={user}',
+    ],
+  },
+  {
+    key: 'user',
+    main: '{scheme}://{host}{/base*}/index.php?subaction=userinfo&user={user}',
+    aliases: [
+      '{scheme}://{host}{/base*}/?subaction=userinfo&user={user}',
       '{scheme}://{host}{/base*}/index.php?subaction=allnews&user={user}',
       '{scheme}://{host}{/base*}/index.php?mod=rss&subaction=allnews&user={user}',
       '{scheme}://{host}{/base*}/engine/rss.php?subaction=allnews&user={user}',
@@ -23,8 +38,9 @@ const pages = urlRows([
   // The query holds the whole path of a category as one value.
   {
     key: 'category',
-    main: '{scheme}://{host}{/base*}/index.php?do=cat&category={categoryPath}',
+    main: '{scheme}://{host}{/base*}/index.php?do=cat&category={categoryPath}{&cstart}',
     aliases: [
+      '{scheme}://{host}{/base*}/?do=cat&category={categoryPath}{&cstart}',
       '{scheme}://{host}{/base*}/index.php?mod=rss&do=cat&category={categoryPath}',
       '{scheme}://{host}{/base*}/engine/rss.php?do=cat&category={categoryPath}',
     ],
@@ -35,14 +51,17 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/page/{pageNumber}/' },
   {
     key: 'site',
-    main: '{scheme}://{host}{/base*}/',
+    main: '{scheme}://{host}{/base*}/{?do,subaction,newsid,page,year,month,cstart}',
     aliases: [
       '{scheme}://{host}{/base*}/rss.xml',
       '{scheme}://{host}{/base*}/index.php?mod=rss',
       '{scheme}://{host}{/base*}/engine/rss.php',
     ],
   },
-  { key: 'site', main: '{scheme}://{host}{/base*}/index.php{?do,subaction,newsid,page}' },
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/index.php{?do,subaction,newsid,page,year,month,cstart}',
+  },
   { key: 'category', main: '{scheme}://{host}{/base*}{/category*}/page/{pageNumber}/' },
   {
     key: 'category',
@@ -51,7 +70,14 @@ const pages = urlRows([
   },
 ])
 
-export const datalifeEngine = definePageUrls(pages, {
+const pageTable = definePageUrls(pages, {
   checks,
   lenient: { textCase: true, trailingSlash: true },
 })
+
+// A user path writes a space in the name as `+`, as a query does.
+const readPageUrl = (url: string, options?: UrlReadOptions) => {
+  return readPlusAsSpace(pageTable.readUrl(url, options), ['user'])
+}
+
+export const datalifeEngine = { ...pageTable, readUrl: readPageUrl } as const

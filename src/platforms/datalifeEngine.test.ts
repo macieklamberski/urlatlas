@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
 import { datalifeEngine } from './datalifeEngine.js'
@@ -42,6 +42,51 @@ const anyHostFeedCases: Array<PageCase> = [
 ]
 
 const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/?do=feedback',
+    'site',
+    { do: 'feedback', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/?newsid=15',
+    'site',
+    { newsid: '15', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?year=2024&month=05',
+    'site',
+    { year: '2024', month: '05', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?cstart=2',
+    'site',
+    { cstart: '2', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/?do=cat&category=news',
+    'category',
+    { categoryPath: 'news', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?do=cat&category=news&cstart=2',
+    'category',
+    { categoryPath: 'news', cstart: '2', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/?subaction=userinfo&user=Anna',
+    'user',
+    { user: 'Anna', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/user/Anna+Kern/',
+    'user',
+    { user: 'Anna Kern', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/user/Anna%2BKern/',
+    'user',
+    { user: 'Anna+Kern', scheme: 'https', host: 'example.com' },
+  ],
   ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
   [
     'https://example.com/page/2/',
@@ -146,12 +191,18 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/user/Anna/rss.xml', 'https://example.com/user/Anna/'],
   [
     'https://example.com/engine/rss.php?subaction=allnews&user=Anna',
-    'https://example.com/user/Anna/',
+    'https://example.com/index.php?subaction=userinfo&user=Anna',
   ],
   [
     'https://example.com/index.php?mod=rss&subaction=allnews&user=Anna',
-    'https://example.com/user/Anna/',
+    'https://example.com/index.php?subaction=userinfo&user=Anna',
   ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/sitemap.xml',
+  'https://example.com/engine/rss.php?do=lastnews',
+  'https://example.com/index.php?mod=rss&do=lastnews',
 ]
 
 describe('datalifeEngine', () => {
@@ -230,6 +281,25 @@ describe('datalifeEngine', () => {
     })
   })
 
+  describe('getFeedSpellings', () => {
+    it('should list the scripts of both versions for a category a query names', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        categoryPath: 'news',
+      }
+      const expected: FeedSpellings = {
+        uri: [
+          'https://example.com/engine/rss.php?do=cat&category=news',
+          'https://example.com/index.php?mod=rss&do=cat&category=news',
+        ],
+        hint: { key: 'datalife-engine:category' },
+      }
+
+      expect(datalifeEngine.feeds.getFeedSpellings('category', { values: value })).toEqual(expected)
+    })
+  })
+
   describe('getFeedEntry', () => {
     it('should return the feed of a user with its hint', () => {
       const value = {
@@ -268,6 +338,12 @@ describe('datalifeEngine', () => {
       const options = { isAnyHost: true }
 
       expect(datalifeEngine.pages.getMainUrl(value, options)).toBe(expected)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(datalifeEngine.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should build the feed of a user named in windows-1251 escapes with the same escapes', () => {

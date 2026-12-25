@@ -14,14 +14,11 @@ const feeds = feedRows([
     ],
   },
   // The query holds the whole path of a category as one value, which the list in the path row
-  // cannot take. No site serves both scripts, so neither is an alias of the other.
+  // cannot take.
   {
     key: 'category',
     main: '{scheme}://{host}{/base*}/engine/rss.php?do=cat&category={categoryPath}',
-  },
-  {
-    key: 'category',
-    main: '{scheme}://{host}{/base*}/index.php?mod=rss&do=cat&category={categoryPath}',
+    aliases: ['{scheme}://{host}{/base*}/index.php?mod=rss&do=cat&category={categoryPath}'],
   },
   {
     key: 'site',
