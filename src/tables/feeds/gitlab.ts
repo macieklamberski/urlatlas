@@ -29,6 +29,8 @@ const feeds = feedRows([
   { key: 'tags', main: '{scheme}://{host}{/project*}/-/tags?format=atom' },
   { key: 'issues', main: '{scheme}://{host}{/project*}/-/issues.atom' },
   { key: 'merge-requests', main: '{scheme}://{host}{/project*}/-/merge_requests.atom' },
+  // The newest projects that carry a topic.
+  { key: 'topic', main: '{scheme}://{host}/explore/projects/topics/{topic}.atom' },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
 ])

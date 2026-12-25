@@ -105,6 +105,10 @@ const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/@bob/some-article', 'user', { username: 'bob' }],
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://medium.com/topic/machine-learning', 'tag', { tag: 'machine-learning' }],
+  ['https://medium.com/topic/editors-picks', 'app', {}],
+  ['https://medium.com/topic/editors-picks/', 'app', {}],
+  ['https://medium.com/topic/popular', 'app', {}],
   ['https://medium.com/m/signin', 'app', {}],
   ['https://medium.com/p/3f6a1b2c4d5e', 'post', { id: '3f6a1b2c4d5e' }],
   [
@@ -156,6 +160,7 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   ['https://medium.com/Tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://www.medium.com/topic/technology', 'tag', { tag: 'technology' }],
   [
     'https://medium.com/towards-data-science/Tagged/machine-learning',
     'publication',

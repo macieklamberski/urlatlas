@@ -776,7 +776,8 @@
     "gitlab:issues": "https://gitlab.com/gitlab-org/gitlab/-/issues.atom",
     "gitlab:merge-requests": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests.atom",
     "gitlab:releases": "https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/releases.atom",
-    "gitlab:tags": "https://gitlab.com/gitlab-org/gitlab/-/tags?format=atom"
+    "gitlab:tags": "https://gitlab.com/gitlab-org/gitlab/-/tags?format=atom",
+    "gitlab:topic": "https://gitlab.com/explore/projects/topics/python.atom"
   },
   "gnuboard": {
     "gnuboard:board": [
