@@ -411,6 +411,17 @@
       "https://dasauge.es/workspaces/feed"
     ]
   },
+  "datalifeEngine": {
+    "datalife-engine:category": [
+      "https://mirpoeta.ru/proza/rasskaz/rss.xml",
+      "https://4stor.ru/strashilki/rss.xml"
+    ],
+    "datalife-engine:site": ["https://mirpoeta.ru/rss.xml", "https://4stor.ru/rss.xml"],
+    "datalife-engine:user": [
+      "https://mirpoeta.ru/user/KoBrA/rss.xml",
+      "https://4stor.ru/user/Ksun/rss.xml"
+    ]
+  },
   "dblp": {
     "dblp:person": false, // dblp answers every script with an Anubis bot challenge.
     "dblp:updates": false, // dblp answers every script with an Anubis bot challenge.
