@@ -1,8 +1,9 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
-// A hosted XenForo board sits on a subdomain of this domain.
-export const hosts = { tenant: ['community.forum'] }
+// A hosted XenForo board sits on a subdomain of one of these domains.
+// See: https://xenforo.com/purchase/xenforo-details.
+export const hosts = { tenant: ['community.forum', 'xenforo.cloud', 'xenforo-hosting.com'] }
 
 // A forum path is its slug and its numeric id, as `general.2`.
 const forumPathRegex = /^.+\.\d+$/

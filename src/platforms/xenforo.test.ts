@@ -8,6 +8,8 @@ import { xenforo } from './xenforo.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.community.forum/forums/-/index.rss', { key: 'xenforo:site' }],
   ['https://example.community.forum/f/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.xenforo.cloud/forums/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.xenforo-hosting.com/forums/-/index.rss', { key: 'xenforo:site' }],
   ['https://example.community.forum/forums/general.17/index.rss', { key: 'xenforo:forum' }],
   ['https://example.community.forum/f/general.17/index.rss', { key: 'xenforo:forum' }],
   ['https://example.community.forum/forums/17/index.rss', { key: 'xenforo:forum' }],
@@ -16,6 +18,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedUnclaimedTenantUrls = [
   'https://community.forum/forums/-/index.rss',
+  'https://xenforo.cloud/forums/-/index.rss',
+  'https://xenforo-hosting.com/forums/-/index.rss',
   'https://example.community.forum/',
   'https://example.community.forum/forums/general.17/',
   'https://community.forum.example.com/forums/-/index.rss',
@@ -26,6 +30,12 @@ const pageCases: Array<PageCase> = [
     'https://example.community.forum/',
     'board',
     { scheme: 'https', host: 'example.community.forum' },
+  ],
+  ['https://example.xenforo.cloud/', 'board', { scheme: 'https', host: 'example.xenforo.cloud' }],
+  [
+    'https://example.xenforo-hosting.com/',
+    'board',
+    { scheme: 'https', host: 'example.xenforo-hosting.com' },
   ],
   [
     'https://example.community.forum/forums/general.17/',
