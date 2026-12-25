@@ -13,9 +13,9 @@ const embeds = embedRows([
     main: 'https://www.zeemaps.com/pub?group={group}{&x,y,z}',
     aliases: ['{scheme}://{host}/pub?group={group}{&x,y,z}'],
     page: {
-      main: 'https://www.zeemaps.com/view?group={group}',
+      main: 'https://www.zeemaps.com/view?group={group}{&x,y,z}',
       aliases: [
-        '{scheme}://{host}/map{/tail*}?group={group}',
+        '{scheme}://{host}/map{/tail*}?group={group}{&x,y,z}',
         '{scheme}://{host}/mobile?group={group}',
       ],
     },

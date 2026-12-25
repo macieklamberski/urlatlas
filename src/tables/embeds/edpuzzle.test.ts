@@ -83,6 +83,10 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d?utm_source=feed',
+    'https://edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d',
+  ],
+  [
     'http://edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d',
     'https://edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d',
   ],

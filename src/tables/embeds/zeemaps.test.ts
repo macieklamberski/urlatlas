@@ -44,6 +44,14 @@ const refusedEmbedValues: Array<string> = [
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://www.zeemaps.com/view?group=4410859&x=-89.849631&y=44.059004&z=14',
+    'https://www.zeemaps.com/pub?group=4410859&x=-89.849631&y=44.059004&z=14',
+  ],
+  [
+    'https://zeemaps.com/map?group=180409&x=-89.849631&y=44.059004&z=14',
+    'https://www.zeemaps.com/pub?group=180409&x=-89.849631&y=44.059004&z=14',
+  ],
+  [
     'http://www.zeemaps.com/pub?group=3418648&legend=1&nopdf=1&search=1&nomobile=1&locate=1&add=1',
     'https://www.zeemaps.com/pub?group=3418648',
   ],
@@ -58,7 +66,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.zeemaps.com/pub?group=3418648&legend=1&x=1&y=2&z=3',
-    'https://www.zeemaps.com/view?group=3418648',
+    'https://www.zeemaps.com/view?group=3418648&x=1&y=2&z=3',
   ],
 ]
 

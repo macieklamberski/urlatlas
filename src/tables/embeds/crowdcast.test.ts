@@ -27,18 +27,22 @@ const embedCases: Array<EmbedCase> = [
   ],
   [
     'https://www.crowdcast.io/c/virtualpayaraconference/xstAZ',
-    'session',
-    { eventCode: 'virtualpayaraconference', session: 'xstAZ' },
+    'event',
+    { host: 'www.crowdcast.io', scheme: 'https', eventCode: 'virtualpayaraconference' },
   ],
   [
     'https://www.crowdcast.io/c/virtualpayaraconference/xstAZ/extra',
-    'session',
+    'event',
     {
       host: 'www.crowdcast.io',
       scheme: 'https',
       eventCode: 'virtualpayaraconference',
-      session: 'xstAZ',
     },
+  ],
+  [
+    'https://crowdcast.io/c/neuromatch_1',
+    'event',
+    { host: 'crowdcast.io', scheme: 'https', slug: 'neuromatch' },
   ],
   [
     'https://www.crowdcast.io/c/the-evening-jones-08-07-23_1',
@@ -60,11 +64,15 @@ const embedCases: Array<EmbedCase> = [
     'event',
     { host: 'www.crowdcast.io', scheme: 'https', slug: 'the-evening-jones-08-07-23' },
   ],
-  ['https://www.crowdcast.io/c/neuromatch_1/9', 'session', { slug: 'neuromatch', session: '9' }],
+  [
+    'https://www.crowdcast.io/c/neuromatch_1/9',
+    'event',
+    { host: 'www.crowdcast.io', scheme: 'https', slug: 'neuromatch' },
+  ],
   [
     'https://www.crowdcast.io/c/neuromatch_1/9/extra',
-    'session',
-    { host: 'www.crowdcast.io', scheme: 'https', slug: 'neuromatch', session: '9' },
+    'event',
+    { host: 'www.crowdcast.io', scheme: 'https', slug: 'neuromatch' },
   ],
   [
     'https://www.crowdcast.io/e/the-evening-jones-08-07-23?navlinks=false&embed=true',
@@ -88,8 +96,8 @@ const embedCases: Array<EmbedCase> = [
   ],
   [
     'https://www.crowdcast.io/e/neuromatch/9',
-    'session',
-    { host: 'www.crowdcast.io', scheme: 'https', slug: 'neuromatch', session: '9' },
+    'event',
+    { host: 'www.crowdcast.io', scheme: 'https', slug: 'neuromatch' },
   ],
   [
     'https://www.crowdcast.io/clips/7abca121-e19c-4415-8154-23036af40f57?embed=1',
@@ -137,7 +145,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.crowdcast.io/c/langsmith/register', 'https://www.crowdcast.io/c/langsmith'],
   [
     'https://www.crowdcast.io/c/virtualpayaraconference/xstAZ',
-    'https://www.crowdcast.io/c/virtualpayaraconference/xstAZ',
+    'https://www.crowdcast.io/c/virtualpayaraconference',
   ],
   [
     'https://www.crowdcast.io/e/the-evening-jones-08-07-23?navlinks=false&embed=true',
@@ -147,7 +155,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.crowdcast.io/c/the-evening-jones-08-07-23_1',
     'https://www.crowdcast.io/c/the-evening-jones-08-07-23_1',
   ],
-  ['https://crowdcast.io/e/neuromatch/9', 'https://www.crowdcast.io/c/neuromatch_1/9'],
+  ['https://crowdcast.io/e/neuromatch/9', 'https://www.crowdcast.io/c/neuromatch_1'],
   [
     'https://www.crowdcast.io/clips/7abca121-e19c-4415-8154-23036af40f57?embed=true',
     'https://www.crowdcast.io/clips/7abca121-e19c-4415-8154-23036af40f57?embed=1',
@@ -159,11 +167,11 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.crowdcast.io/e/the-evening-jones-08-07-23',
     'https://www.crowdcast.io/c/the-evening-jones-08-07-23_1',
   ],
-  ['https://www.crowdcast.io/e/neuromatch/9', 'https://www.crowdcast.io/c/neuromatch_1/9'],
+  ['https://www.crowdcast.io/e/neuromatch/9', 'https://www.crowdcast.io/c/neuromatch_1'],
   ['https://www.crowdcast.io/c/langsmith/register', 'https://www.crowdcast.io/c/langsmith'],
   [
     'https://www.crowdcast.io/c/virtualpayaraconference/xstAZ',
-    'https://www.crowdcast.io/c/virtualpayaraconference/xstAZ',
+    'https://www.crowdcast.io/c/virtualpayaraconference',
   ],
   [
     'https://www.crowdcast.io/clips/7abca121-e19c-4415-8154-23036af40f57?embed=1',
