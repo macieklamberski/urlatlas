@@ -1,0 +1,143 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import type { FeedEntry } from '../../types.js'
+import { learnku } from './learnku.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://learnku.com/feed', { key: 'learnku:site' }],
+  ['http://learnku.com/feed', { key: 'learnku:site' }],
+  ['https://learnku.com/example/feed', { key: 'learnku:community' }],
+  ['http://learnku.com/example/feed', { key: 'learnku:community' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.learnku.com/feed', { key: 'learnku:site' }],
+  ['https://www.learnku.com/example/feed', { key: 'learnku:community' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://learnku.com/feed', 'http://learnku.com/feed'],
+  ['http://learnku.com/example/feed', 'http://learnku.com/example/feed'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.learnku.com/feed', 'https://learnku.com/feed'],
+  ['https://www.learnku.com/example/feed', 'https://learnku.com/example/feed'],
+]
+
+const feedLeftAloneUrls = ['https://learnku.com/feed/', 'https://learnku.com/example/feed/']
+
+describe('learnku', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(learnku, [value, expected], false)
+    })
+
+    it('should return undefined for a community page', () => {
+      const value = 'https://learnku.com/example'
+
+      expect(learnku.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the home page', () => {
+      const value = 'https://learnku.com/'
+
+      expect(learnku.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below a community section', () => {
+      const value = 'https://learnku.com/example/topics/feed'
+
+      expect(learnku.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a community path outside /feed', () => {
+      const value = 'https://learnku.com/example/rss'
+
+      expect(learnku.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the community feed path on another host', () => {
+      const value = 'https://example.com/example/feed'
+
+      expect(learnku.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the site feed path on another host', () => {
+      const value = 'https://example.com/feed'
+
+      expect(learnku.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(learnku, [value, expected], true)
+      })
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the site feed', () => {
+      const expected = 'https://learnku.com/feed'
+
+      expect(learnku.getFeedUrl('site')).toBe(expected)
+    })
+
+    it('should build the feed of a community', () => {
+      const value = { community: 'example' }
+      const expected = 'https://learnku.com/example/feed'
+
+      expect(learnku.getFeedUrl('community', { values: value })).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the site feed with its hint', () => {
+      const expected: FeedEntry = {
+        uri: 'https://learnku.com/feed',
+        hint: { key: 'learnku:site' },
+      }
+
+      expect(learnku.getFeedEntry('site')).toEqual(expected)
+    })
+
+    it('should return the feed of a community with its hint', () => {
+      const value = { community: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://learnku.com/example/feed',
+        hint: { key: 'learnku:community' },
+      }
+
+      expect(learnku.getFeedEntry('community', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(learnku.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(learnku, [value, expected], false)
+    })
+
+    it('should return undefined for a community feed with a trailing slash', () => {
+      const value = 'http://learnku.com/example/feed/'
+
+      expect(learnku.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a community page', () => {
+      const value = 'https://www.learnku.com/example'
+
+      expect(learnku.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(learnku, [value, expected], true)
+      })
+    })
+  })
+})

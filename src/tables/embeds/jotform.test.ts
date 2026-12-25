@@ -50,6 +50,56 @@ const embedCases: Array<EmbedCase> = [
     'form',
     { scheme: 'https', host: 'form.jotform.ca', id: '260493476454061' },
   ],
+  [
+    'https://secure.jotform.com/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.com', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotform.co/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.co', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotform.us/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.us', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotform.ca/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.ca', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotform.me/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.me', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotformeu.com/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotformeu.com', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotformpro.com/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotformpro.com', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotformz.com/form/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotformz.com', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotform.com/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.com', id: '33636195520858' },
+  ],
+  [
+    'https://secure.jotform.com/jsform/33636195520858',
+    'form',
+    { scheme: 'https', host: 'secure.jotform.com', id: '33636195520858' },
+  ],
   // Constructed: no real host has a two-label ending, so this pins the any-ending read.
   [
     'https://form.jotform.co.uk/260493476454061',
@@ -94,6 +144,8 @@ const refusedEmbedValues: Array<string> = [
   'https://form.jotform.com/jsform/260493476454061/extra',
   'https://files.jotform.com/260493476454061',
   'https://form.jotformfoo.com/260493476454061',
+  'https://secure.jotformfoo.com/33636195520858',
+  'https://secure.jotform.com/login',
   'https://form.jotform.jotform.com/260493476454061',
   'https://evil.test/260493476454061',
 ]
@@ -109,6 +161,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://oembed.jotform.com/212921991643056#?secret=glKLMjyCzY',
     'https://form.jotform.com/212921991643056',
   ],
+  ['https://secure.jotform.co/form/33636195520858', 'https://form.jotform.com/33636195520858'],
   ['https://eu.jotform.com/form/93085627230355', 'https://form.jotform.com/93085627230355'],
 ]
 

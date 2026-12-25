@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../../types.js'
+import { dokuwiki } from './dokuwiki.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/feed.php',
+  'https://example.com/wiki/feed.php?ns=manual',
+  'https://example.com/feed.php?mode=list&ns=manual',
+]
+
+describe('dokuwiki', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(dokuwiki.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the recent changes feed of a wiki under a root', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const expected = 'https://example.com/feed.php'
+
+      expect(dokuwiki.getFeedUrl('recent-changes', { values: value })).toBe(expected)
+    })
+
+    it('should build the recent changes feed under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['tools', 'dokuwiki'],
+      }
+      const expected = 'https://example.com/tools/dokuwiki/feed.php'
+
+      expect(dokuwiki.getFeedUrl('recent-changes', { values: value })).toBe(expected)
+    })
+
+    it('should keep the http scheme of a site', () => {
+      const value = {
+        scheme: 'http',
+        host: 'example.org',
+        base: ['wiki'],
+      }
+      const expected = 'http://example.org/wiki/feed.php'
+
+      expect(dokuwiki.getFeedUrl('recent-changes', { values: value })).toBe(expected)
+    })
+
+    it('should build the changes feed of a namespace', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['wiki'],
+        namespace: 'manual',
+      }
+      const expected = 'https://example.com/wiki/feed.php?ns=manual'
+
+      expect(dokuwiki.getFeedUrl('namespace', { values: value })).toBe(expected)
+    })
+
+    it('should build the pages feed of a namespace', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['wiki'],
+        namespace: 'manual',
+      }
+      const expected = 'https://example.com/wiki/feed.php?mode=list&ns=manual'
+
+      expect(dokuwiki.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the changes feed of a namespace with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['wiki'],
+        namespace: 'manual',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/wiki/feed.php?ns=manual',
+        hint: { key: 'dokuwiki:namespace' },
+      }
+
+      expect(dokuwiki.getFeedEntry('namespace', { values: value })).toEqual(expected)
+    })
+
+    it('should return the pages feed of a namespace with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['wiki'],
+        namespace: 'manual',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/wiki/feed.php?mode=list&ns=manual',
+        hint: { key: 'dokuwiki:namespace-pages' },
+      }
+
+      expect(dokuwiki.getFeedEntry('namespace-pages', { values: value })).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the recent changes feed at the origin of a page', () => {
+      const value = 'https://example.com/doku.php?id=start'
+      const expected = 'https://example.com/feed.php'
+      const pageFeeds = dokuwiki.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('recent-changes')).toBe(expected)
+    })
+
+    it('should build the namespace feed under a root passed for a page', () => {
+      const value = 'https://example.com/wiki/doku.php?id=manual:start'
+      const params = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['wiki'],
+        namespace: 'manual',
+      }
+      const expected = 'https://example.com/wiki/feed.php?ns=manual'
+      const pageFeeds = dokuwiki.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('namespace', { values: params })).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a recent changes feed over http', () => {
+      const value = 'http://example.com/feed.php'
+
+      expect(dokuwiki.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})
