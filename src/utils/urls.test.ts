@@ -74,6 +74,41 @@ describe('getBrandDomainCheck', () => {
 
     expect(isBrandDomain(value)).toBe(false)
   })
+
+  it('should return true for any subdomain of the list', () => {
+    const value = 'secure.example.co.uk'
+    const isBrandDomain = getBrandDomainCheck('example', { subdomains: ['form', 'secure'] })
+
+    expect(isBrandDomain(value)).toBe(true)
+  })
+
+  it('should return false for a subdomain the list leaves out', () => {
+    const value = 'files.example.de'
+    const isBrandDomain = getBrandDomainCheck('example', { subdomains: ['form', 'secure'] })
+
+    expect(isBrandDomain(value)).toBe(false)
+  })
+
+  it('should return false for the bare domain when the list leaves it out', () => {
+    const value = 'example.de'
+    const isBrandDomain = getBrandDomainCheck('example', { subdomains: ['form', 'secure'] })
+
+    expect(isBrandDomain(value)).toBe(false)
+  })
+
+  it('should return true for the bare domain when the list holds an empty string', () => {
+    const value = 'example.de'
+    const isBrandDomain = getBrandDomainCheck('example', { subdomains: ['', 'www'] })
+
+    expect(isBrandDomain(value)).toBe(true)
+  })
+
+  it('should return false for a listed subdomain of the brand under its own domain', () => {
+    const value = 'form.example.example.de'
+    const isBrandDomain = getBrandDomainCheck('example', { subdomains: ['form'] })
+
+    expect(isBrandDomain(value)).toBe(false)
+  })
 })
 
 describe('getRegionHostCheck', () => {

@@ -2,7 +2,7 @@ import { isHostOrSubdomainOf } from 'trousse'
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
-export const hosts = { tenant: ['proboards.com', 'freeforums.net', 'boards.net'] }
+export const hosts = { tenant: ['proboards.com', 'freeforums.net', 'boards.net', 'forums.net'] }
 
 // The apex, `www` and a nested host such as storage.proboards.com run ProBoards itself.
 const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }

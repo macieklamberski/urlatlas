@@ -1,0 +1,176 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase } from '../../platforms/cases.js'
+import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
+import { wikidot } from './wikidot.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.wikidot.com/feed/site-changes.xml', { key: 'wikidot:site-changes' }],
+  ['https://alice.wikidot.com/feed/forum/threads.xml', { key: 'wikidot:forum-threads' }],
+  ['https://alice.wikidot.com/feed/forum/posts.xml', { key: 'wikidot:forum-posts' }],
+  ['http://alice.wikidot.com/feed/forum/posts.xml', { key: 'wikidot:forum-posts' }],
+  ['https://alice.wikidot.com/feed/forum/t-12345.xml', { key: 'wikidot:forum-thread' }],
+  ['http://alice.wikidot.com/feed/forum/t-12345.xml', { key: 'wikidot:forum-thread' }],
+  ['https://alice.wikidot.com/feed/forum/ct-678.xml', { key: 'wikidot:forum-category-threads' }],
+  ['https://alice.wikidot.com/feed/forum/cp-678.xml', { key: 'wikidot:forum-category-posts' }],
+  ['https://alice.wikidot.com/feed/page/comments-1234567.xml', { key: 'wikidot:page-comments' }],
+  ['http://alice.wikidot.com/feed/page/comments-1234567.xml', { key: 'wikidot:page-comments' }],
+  ['https://alice.wikidot.com/feed/front/en:start/news.xml', { key: 'wikidot:front-forum' }],
+  ['http://alice.wikidot.com/feed/front/start/news.xml', { key: 'wikidot:front-forum' }],
+  [
+    'https://alice.wikidot.com/feed/pages/pagename/blog:_start/category/blog/limit/10/t/My+Blog',
+    { key: 'wikidot:pages' },
+  ],
+  ['http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag', { key: 'wikidot:pages' }],
+]
+
+const feedMainUrls = [
+  'http://alice.wikidot.com/feed/site-changes.xml',
+  'http://alice.wikidot.com/feed/forum/t-12345.xml',
+  'http://alice.wikidot.com/feed/pages/tags/example/t/Example%2BTag',
+]
+
+const feedCustomDomainCases = [
+  'https://example.com/feed/site-changes.xml',
+  'https://example.com/feed/forum/t-12345.xml',
+  'https://example.com/feed/forum/ct-678.xml',
+  'https://example.com/feed/forum/cp-678.xml',
+  'https://example.com/feed/page/comments-1234567.xml',
+  'https://example.com/feed/front/en:start/news.xml',
+  'https://example.com/feed/pages/pagename/blog:_start/category/blog/limit/10/t/My+Blog',
+  'http://example.com/feed/pages/tags/example/t/Example+Tag',
+]
+
+const feedUnchangedCases = ['https://example.com/feed/site-changes.xml']
+
+describe('wikidot', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(wikidot, [value, expected], false)
+    })
+
+    it.each(feedCustomDomainCases)('should return undefined for %s on a custom domain', (value) => {
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a page', () => {
+      const value = 'https://alice.wikidot.com/page'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a forum thread page', () => {
+      const value = 'https://alice.wikidot.com/forum/t-12345/a-title'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.wikidot.com/feed/site-changes.xml'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a ListPages feed on the www host', () => {
+      const value = 'https://www.wikidot.com/feed/pages/category/blog/t/Blog'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://wikidot.com/feed/site-changes.xml'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://forum.alice.wikidot.com/feed/forum/posts.xml'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a ListPages feed without arguments', () => {
+      const value = 'https://alice.wikidot.com/feed/pages'
+
+      expect(wikidot.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the site changes feed of a site on wikidot.com', () => {
+      const value = 'https://alice.wikidot.com/page'
+      const expected = 'https://alice.wikidot.com/feed/site-changes.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('site-changes')).toBe(expected)
+    })
+
+    it('should build the forum threads feed of a site on wikidot.com', () => {
+      const value = 'https://alice.wikidot.com/page'
+      const expected = 'https://alice.wikidot.com/feed/forum/threads.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('forum-threads')).toBe(expected)
+    })
+
+    it('should build the forum posts feed of a site on wikidot.com', () => {
+      const value = 'https://alice.wikidot.com/page'
+      const expected = 'https://alice.wikidot.com/feed/forum/posts.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('forum-posts')).toBe(expected)
+    })
+
+    it('should keep the http scheme of a site on wikidot.com', () => {
+      const value = 'http://alice.wikidot.com/page'
+      const expected = 'http://alice.wikidot.com/feed/site-changes.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('site-changes')).toBe(expected)
+    })
+
+    it('should build the site changes feed of a site on a custom domain', () => {
+      const value = 'https://example.com/page'
+      const expected = 'https://example.com/feed/site-changes.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('site-changes')).toBe(expected)
+    })
+
+    it('should build the feed of a forum thread', () => {
+      const value = 'https://alice.wikidot.com/forum/t-12345/a-title'
+      const params = { threadId: '12345' }
+      const expected = 'https://alice.wikidot.com/feed/forum/t-12345.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('forum-thread', { values: params })).toBe(expected)
+    })
+
+    it('should build the threads feed of a forum category', () => {
+      const value = 'https://example.com/forum/c-678/general'
+      const params = { categoryId: '678' }
+      const expected = 'https://example.com/feed/forum/ct-678.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('forum-category-threads', { values: params })).toBe(expected)
+    })
+
+    it('should build the posts feed of a forum category', () => {
+      const value = 'https://example.com/forum/c-678/general'
+      const params = { categoryId: '678' }
+      const expected = 'https://example.com/feed/forum/cp-678.xml'
+      const pageFeeds = wikidot.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('forum-category-posts', { values: params })).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(wikidot, [value, value], false)
+    })
+
+    it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
+      expect(wikidot.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})

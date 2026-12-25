@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase } from '../../platforms/cases.js'
+import { expectFeedHint } from '../../platforms/cases.js'
+import { dasauge } from './dasauge.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://dasauge.de/jobs/feed', { key: 'dasauge:jobs', format: 'atom' }],
+  ['http://dasauge.ch/jobs/feed', { key: 'dasauge:jobs', format: 'atom' }],
+  ['https://dasauge.co.uk/jobs/feed', { key: 'dasauge:jobs', format: 'atom' }],
+  ['https://dasauge.com/workspaces/feed', { key: 'dasauge:workspaces', format: 'atom' }],
+  ['https://dasauge.de/-alice/?rss', { key: 'dasauge:profile' }],
+  ['https://dasauge.de/-alice/?rss=', { key: 'dasauge:profile' }],
+  ['https://dasauge.co.uk/-alice/?rss=', { key: 'dasauge:profile' }],
+]
+
+const feedLeftAloneUrls = [
+  'https://dasauge.es/workspaces/feed/',
+  'https://dasauge.de/-alice?rss',
+  'https://dasauge.co.uk/-alice?rss',
+]
+
+describe('dasauge', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(dasauge, [value, expected], false)
+    })
+
+    it('should return undefined for the news feed', () => {
+      const value = 'https://dasauge.de/news/feed'
+
+      expect(dasauge.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://dasauge.de/-alice/'
+
+      expect(dasauge.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an rss query with a value', () => {
+      const value = 'https://dasauge.de/-alice/?rss=1'
+
+      expect(dasauge.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a directory listing feed', () => {
+      const value = 'https://dasauge.de/profile/fotografen/?rss='
+
+      expect(dasauge.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a subdomain', () => {
+      const value = 'https://shop.dasauge.de/jobs/feed'
+
+      expect(dasauge.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/-alice/?rss'
+
+      expect(dasauge.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the jobs feed', () => {
+      const value = {
+        scheme: 'https',
+        host: 'dasauge.de',
+      }
+      const expected = 'https://dasauge.de/jobs/feed'
+
+      expect(dasauge.getFeedUrl('jobs', { values: value, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the workspaces feed over http', () => {
+      const value = {
+        scheme: 'http',
+        host: 'dasauge.co.uk',
+      }
+      const expected = 'http://dasauge.co.uk/workspaces/feed'
+
+      expect(dasauge.getFeedUrl('workspaces', { values: value, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the feed of a profile', () => {
+      const value = {
+        scheme: 'https',
+        host: 'dasauge.de',
+        username: 'alice',
+      }
+      const expected = 'https://dasauge.de/-alice/?rss'
+
+      expect(dasauge.getFeedUrl('profile', { values: value })).toBe(expected)
+    })
+  })
+
+  describe('forSite', () => {
+    it('should build the jobs feed on the host of a profile page', () => {
+      const value = 'https://dasauge.at/-carol-jones'
+      const expected = 'https://dasauge.at/jobs/feed'
+      const pageFeeds = dasauge.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('jobs', { format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the workspaces feed under the scheme of an http page', () => {
+      const value = 'http://dasauge.de/'
+      const expected = 'http://dasauge.de/workspaces/feed'
+      const pageFeeds = dasauge.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('workspaces', { format: 'atom' })).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(dasauge.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should keep a profile feed already on its main URL', () => {
+      const value = 'https://dasauge.de/-alice/?rss'
+
+      expect(dasauge.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should keep the jobs feed over http', () => {
+      const value = 'http://dasauge.ch/jobs/feed'
+
+      expect(dasauge.getMainFeedUrl(value)).toBe(value)
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/jobs/feed'
+
+      expect(dasauge.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
+})
