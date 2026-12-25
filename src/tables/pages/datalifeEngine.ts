@@ -90,6 +90,7 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/base*}/{year}/rss.xml',
       '{scheme}://{host}{/base*}/{year}/page/{pageNumber}/',
+      '{scheme}://{host}{/base*}/{year}/page/{pageNumber}/rss.xml',
     ],
   },
   {

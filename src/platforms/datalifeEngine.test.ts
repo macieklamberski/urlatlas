@@ -243,6 +243,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/tags/spring/rss.xml', 'https://example.com/tags/spring/'],
   ['https://example.com/2024/05/rss.xml', 'https://example.com/2024/05/'],
   ['https://example.com/2024/rss.xml', 'https://example.com/2024/'],
+  ['https://example.com/2024/page/2/rss.xml', 'https://example.com/2024/'],
   ['https://example.com/2024/05/17/rss.xml', 'https://example.com/2024/05/17/'],
   ['https://example.com/xfsearch/genre/drama/rss.xml', 'https://example.com/xfsearch/genre/drama/'],
   ['https://example.com/lastnews/rss.xml', 'https://example.com/lastnews/'],
