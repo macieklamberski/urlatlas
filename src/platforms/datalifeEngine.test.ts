@@ -131,8 +131,45 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/tags/spring/',
+    'site',
+    { tag: 'spring', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/tags/spring/page/2/',
+    'site',
+    { tag: 'spring', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/2024/05/',
+    'site',
+    { year: '2024', month: '05', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/2024/05/17/',
+    'site',
+    { year: '2024', month: '05', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/2024/05/17/slug.html',
+    'site',
+    { section: ['2024', '05', '17'], file: 'slug.html', scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/lastnews/', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/lastnews/page/2/', 'site', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/page/2/rss.xml',
+    'site',
+    { pageNumber: '2', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/news/page/2/rss.xml',
     'category',
-    { category: ['tags', 'spring'], scheme: 'https', host: 'example.com' },
+    { category: ['news'], pageNumber: '2', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/news/page/about/',
+    'category',
+    { category: ['news', 'page', 'about'], scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/index.php?do=cat&category=news/local',
@@ -176,6 +213,11 @@ const edgeAnyHostPageCases: Array<PageCase> = [
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://example.com/tags/spring/rss.xml', 'https://example.com/tags/spring/'],
+  ['https://example.com/2024/05/rss.xml', 'https://example.com/2024/05/'],
+  ['https://example.com/lastnews/rss.xml', 'https://example.com/lastnews/'],
+  ['https://example.com/page/2/rss.xml', 'https://example.com/page/2/'],
+  ['https://example.com/news/page/2/rss.xml', 'https://example.com/news/page/2/'],
   ['https://example.com/rss.xml', 'https://example.com/'],
   ['https://example.com/engine/rss.php', 'https://example.com/'],
   ['https://example.com/index.php?mod=rss', 'https://example.com/'],
@@ -344,6 +386,15 @@ describe('datalifeEngine', () => {
       const options = { isAnyHost: true }
 
       expect(datalifeEngine.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should build the feed of the site for a tag page', () => {
+      const value = 'https://example.com/tags/spring/'
+      const expected = 'https://example.com/rss.xml'
+      const options = { isAnyHost: true }
+      const page = datalifeEngine.pages.readUrl(value, options)
+
+      expect(datalifeEngine.feeds.getFeedUrl('site', { values: page?.values })).toBe(expected)
     })
 
     it('should build the feed of a user named in windows-1251 escapes with the same escapes', () => {
