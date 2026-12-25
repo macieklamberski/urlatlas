@@ -36,6 +36,8 @@ const pageCases: Array<PageCase> = [
   ['https://lichess.org/@/Alice/blog', 'blog', { username: 'Alice' }],
   ['https://lichess.org/@/alice', 'blog', { username: 'alice' }],
   ['https://lichess.org/@/Al-I_Ce', 'blog', { username: 'Al-I_Ce' }],
+  ['https://lichess.org/@/alice/blog.atom', 'blog', { username: 'alice' }],
+  ['https://lichess.org/@/alice/all', 'blog', { username: 'alice' }],
   ['https://lichess.org/@/alice/blog/how-to-report-a-bug/otcAwtvA', 'blog', { username: 'alice' }],
   ['https://lichess.org/blog/community', 'community', {}],
   ['https://lichess.org/blog/community?filter=best', 'community', {}],

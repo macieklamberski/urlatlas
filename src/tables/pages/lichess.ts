@@ -19,6 +19,10 @@ const pages = urlRows([
   {
     key: 'blog',
     main: '{scheme}://lichess.org/@/{username}',
+    aliases: [
+      '{scheme}://lichess.org/@/{username}/blog.atom',
+      '{scheme}://lichess.org/@/{username}{/tail*}',
+    ],
     checks: { username: wordOrHyphenRegex },
   },
   { key: 'community', main: '{scheme}://lichess.org/blog/community' },
