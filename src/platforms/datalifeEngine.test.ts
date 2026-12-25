@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlValues } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import type { EmbedMainUrlCase, PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -247,6 +248,46 @@ const refusedPageValues: Array<string> = [
   'https://example.com/index.php?mod=rss&do=lastnews',
 ]
 
+const pageBuildCases: Array<['site' | 'category' | 'user', UrlValues, string]> = [
+  ['site', { host: 'example.com' }, 'https://example.com/'],
+  ['site', { host: 'example.com', base: ['content'] }, 'https://example.com/content/'],
+  ['user', { host: 'example.com', user: 'Anna' }, 'https://example.com/user/Anna/'],
+  [
+    'user',
+    { host: 'example.com', base: ['content'], user: 'Anna' },
+    'https://example.com/content/user/Anna/',
+  ],
+  ['category', { host: 'example.com', category: ['news'] }, 'https://example.com/news/'],
+  [
+    'category',
+    { host: 'example.com', base: ['content'], category: ['news'] },
+    'https://example.com/content/news/',
+  ],
+]
+
+const folderPageCases: Array<PageCase> = [
+  [
+    'https://example.com/content/',
+    'site',
+    { base: ['content'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/content/news/',
+    'category',
+    { base: ['content'], category: ['news'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/content/user/Anna/',
+    'user',
+    { base: ['content'], user: 'Anna', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/content/user/Anna/rss.xml',
+    'user',
+    { base: ['content'], user: 'Anna', scheme: 'https', host: 'example.com' },
+  ],
+]
+
 describe('datalifeEngine', () => {
   describe('getFeedHint', () => {
     it.each(anyHostFeedCases)(
@@ -374,6 +415,19 @@ describe('datalifeEngine', () => {
 
     it.each(anyHostFeedCases)('should read %s as the %s page it follows', (value, key, params) => {
       expectRead(datalifeEngine.pages, [value, key, params], false, { isAnyHost: true })
+    })
+
+    it.each(pageBuildCases)('should build the %s page of %j as %s', (key, values, expected) => {
+      expect(datalifeEngine.pages.buildUrl(key, values)).toBe(expected)
+    })
+
+    it.each(folderPageCases)('should read %s as the %s page in a folder', (value, key, params) => {
+      const options = {
+        isAnyHost: true,
+        base: '/content',
+      }
+
+      expectRead(datalifeEngine.pages, [value, key, params], false, options)
     })
 
     it.each(feedPageMainUrlCases)('should write the page of %s as %s', (value, expected) => {

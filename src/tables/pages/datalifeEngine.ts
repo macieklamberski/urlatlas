@@ -10,10 +10,13 @@ import {
 } from '../../utils/urls.js'
 import { readPlusAsSpace } from '../../utils/values.js'
 
+// A site at the root of its domain has an empty base.
+const dotlessOrEmptyRegex = /^[^.]*$/
+
 // A segment with a dot in it is a file, as `/sitemap.xml` or `/engine/rss.php`, never a folder or a
 // category.
 const checks = {
-  base: dotlessRegex,
+  base: dotlessOrEmptyRegex,
   category: dotlessRegex,
   pageNumber: digitsRegex,
   file: htmlFileRegex,
@@ -69,11 +72,6 @@ const pages = urlRows([
   },
   {
     key: 'site',
-    main: '{scheme}://{host}{/base*}/lastnews/',
-    aliases: ['{scheme}://{host}{/base*}/lastnews{/tail*}'],
-  },
-  {
-    key: 'site',
     main: '{scheme}://{host}{/base*}/page/{pageNumber}/',
     aliases: ['{scheme}://{host}{/base*}/page/{pageNumber}/rss.xml'],
   },
@@ -89,6 +87,12 @@ const pages = urlRows([
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}/index.php{?do,subaction,newsid,page,year,month,cstart}',
+  },
+  // Below the home page, since a build takes the first row its values fill.
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/lastnews/',
+    aliases: ['{scheme}://{host}{/base*}/lastnews{/tail*}'],
   },
   {
     key: 'category',
