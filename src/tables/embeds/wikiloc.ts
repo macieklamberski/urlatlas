@@ -20,15 +20,8 @@ const embeds = embedRows([
     aliases: ['{scheme}://{host}/wikiloc/spatialArtifacts.do?id={id}'],
     page: {
       main: 'https://{host}/wikiloc/view.do?id={id}',
-      aliases: ['{scheme}://{host}/{activity}/{slug}-{id}'],
+      aliases: ['{scheme}://{host}/{activity}/{slug}-{id}{/tail*}'],
     },
-  },
-  // The app's share link names no language host.
-  {
-    key: 'trail',
-    main: 'https://www.wikiloc.com/wikiloc/embedv2.do?id={id}',
-    aliases: ['https://loc.wiki/t/{id}'],
-    page: { main: 'https://www.wikiloc.com/wikiloc/view.do?id={id}' },
   },
 ])
 
@@ -37,7 +30,7 @@ const embedOptions = {
   checks,
   isQueryKept: false,
   isFragmentKept: false,
-  lenient: { textCase: true, trailingSlash: true },
+  lenient: { ampersandEntity: true, textCase: true, trailingSlash: true },
 }
 
 export const wikiloc = defineEmbedUrls(embeds, embedOptions)

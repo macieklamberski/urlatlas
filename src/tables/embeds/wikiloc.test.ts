@@ -24,10 +24,19 @@ const embedCases: Array<EmbedCase> = [
     'trail',
     { host: 'es.wikiloc.com', id: '291447648' },
   ],
-  ['https://loc.wiki/t/47242410', 'trail', { id: '47242410' }],
+  [
+    'https://es.wikiloc.com/rutas-senderismo/penyagolosa-techo-de-castellon-291447648/extra',
+    'trail',
+    { host: 'es.wikiloc.com', id: '291447648' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
+  [
+    'https://es.wikiloc.com/wikiloc/spatialArtifacts.do?event=view&amp;id=47242410',
+    'trail',
+    { scheme: 'https', host: 'es.wikiloc.com', id: '47242410' },
+  ],
   [
     'https://es.wikiloc.com/wikiloc/spatialartifacts.do?event=view&id=47242410',
     'trail',
@@ -70,7 +79,6 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://es.wikiloc.com/rutas-senderismo/penyagolosa-techo-de-castellon-291447648',
     'https://es.wikiloc.com/wikiloc/embedv2.do?id=291447648',
   ],
-  ['https://loc.wiki/t/47242410', 'https://www.wikiloc.com/wikiloc/embedv2.do?id=47242410'],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
@@ -78,7 +86,6 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://es.wikiloc.com/wikiloc/embedv2.do?id=291447648&elevation=off&images=off&maptype=T',
     'https://es.wikiloc.com/wikiloc/view.do?id=291447648',
   ],
-  ['https://loc.wiki/t/47242410', 'https://www.wikiloc.com/wikiloc/view.do?id=47242410'],
 ]
 
 describe('wikiloc', () => {
@@ -96,13 +103,6 @@ describe('wikiloc', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(wikiloc.getPageUrl(value)).toBe(expected)
-  })
-
-  it('should build the map on www for an id with no host', () => {
-    const value = { id: '47242410' }
-    const expected = 'https://www.wikiloc.com/wikiloc/embedv2.do?id=47242410'
-
-    expect(wikiloc.buildUrl('trail', value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
