@@ -7,6 +7,13 @@ import { checks, hosts } from '../pages/gitlab.js'
 // depth and ends at a `/-/` separator, not always the first: in
 // `/{ns}/{project}/-/{x}/-/releases.atom` the project is `{ns}/{project}/-/{x}`.
 const feeds = feedRows([
+  // The commits of one file or folder under a branch, another feed under the same key. On top,
+  // since a file may sit in a folder named `commits`.
+  {
+    key: 'branch-commits',
+    main: '{scheme}://{host}{/project*}/-/commits/{branch}{/file*}?format=atom',
+    aliases: ['{scheme}://{host}{/project*}/commits/{branch}{/file*}?format=atom'],
+  },
   {
     key: 'branch-commits',
     main: '{scheme}://{host}{/project*}/-/commits/{branch}?format=atom',
@@ -14,23 +21,49 @@ const feeds = feedRows([
       // `/-/commits/{branch}.atom` serves the bytes `?format=atom` does. Under a file path GitLab
       // reads the suffix as part of the file and redirects to the tree.
       '{scheme}://{host}{/project*}/-/commits/{branch}.atom',
+      '{scheme}://{host}{/project*}/commits/{branch}?format=atom',
+      '{scheme}://{host}{/project*}/commits/{branch}.atom',
     ],
-  },
-  // The commits of one file or folder under a branch, another feed under the same key.
-  {
-    key: 'branch-commits',
-    main: '{scheme}://{host}{/project*}/-/commits/{branch}{/file*}?format=atom',
   },
   // A group's issues and merge requests, above the project rows that would read `groups` as a
   // namespace. Fetched on fdroid, inkscape and gitlab-org/security-products on 2026-11-28.
-  { key: 'group-issues', main: '{scheme}://{host}/groups{/group*}/-/issues.atom' },
-  { key: 'group-merge-requests', main: '{scheme}://{host}/groups{/group*}/-/merge_requests.atom' },
+  {
+    key: 'group-issues',
+    main: '{scheme}://{host}/groups{/group*}/-/issues.atom',
+    aliases: ['{scheme}://{host}/groups{/group*}/-/issues?format=atom'],
+  },
+  {
+    key: 'group-merge-requests',
+    main: '{scheme}://{host}/groups{/group*}/-/merge_requests.atom',
+    aliases: ['{scheme}://{host}/groups{/group*}/-/merge_requests?format=atom'],
+  },
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
-  { key: 'tags', main: '{scheme}://{host}{/project*}/-/tags?format=atom' },
-  { key: 'issues', main: '{scheme}://{host}{/project*}/-/issues.atom' },
-  { key: 'merge-requests', main: '{scheme}://{host}{/project*}/-/merge_requests.atom' },
-  // The newest projects that carry a topic.
+  // The newest projects that carry a topic, above the old paths, which would read a topic named
+  // `issues` as a project's issues.
   { key: 'topic', main: '{scheme}://{host}/explore/projects/topics/{topic}.atom' },
+  {
+    key: 'tags',
+    main: '{scheme}://{host}{/project*}/-/tags?format=atom',
+    aliases: ['{scheme}://{host}{/project*}/tags?format=atom'],
+  },
+  {
+    key: 'issues',
+    main: '{scheme}://{host}{/project*}/-/issues.atom',
+    aliases: [
+      '{scheme}://{host}{/project*}/-/issues?format=atom',
+      '{scheme}://{host}{/project*}/issues.atom',
+      '{scheme}://{host}{/project*}/issues?format=atom',
+    ],
+  },
+  {
+    key: 'merge-requests',
+    main: '{scheme}://{host}{/project*}/-/merge_requests.atom',
+    aliases: [
+      '{scheme}://{host}{/project*}/-/merge_requests?format=atom',
+      '{scheme}://{host}{/project*}/merge_requests.atom',
+      '{scheme}://{host}{/project*}/merge_requests?format=atom',
+    ],
+  },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
 ])

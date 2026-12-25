@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { EmbedMainUrlCase, FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
+import type { EmbedMainUrlCase, FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { gitlab } from './gitlab.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -22,8 +22,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitlab.com/groups/alicegroup/subgroup/-/merge_requests.atom',
     { key: 'gitlab:group-merge-requests' },
   ],
+  ['https://gitlab.com/groups/fdroid/-/issues?format=atom', { key: 'gitlab:group-issues' }],
+  [
+    'https://gitlab.com/groups/fdroid/-/merge_requests?format=atom',
+    { key: 'gitlab:group-merge-requests' },
+  ],
   ['https://gitlab.com/groups/alicegroup.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/explore/projects/topics/python.atom', { key: 'gitlab:topic' }],
+  ['https://gitlab.com/explore/projects/topics/issues.atom', { key: 'gitlab:topic' }],
   [
     'https://gitlab.com/alice/project/-/commits/master?format=atom',
     { key: 'gitlab:branch-commits' },
@@ -45,6 +51,103 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitlab.com/alice/project/-/commits/feature/x?format=atom',
     { key: 'gitlab:branch-commits' },
   ],
+  ['https://gitlab.com/inkscape/inkscape/-/issues?format=atom', { key: 'gitlab:issues' }],
+  ['https://gitlab.com/inkscape/inkscape/issues.atom', { key: 'gitlab:issues' }],
+  ['https://gitlab.com/inkscape/inkscape/issues?format=atom', { key: 'gitlab:issues' }],
+  ['https://gitlab.com/BuildStream/nosoftware/alignment/issues.atom', { key: 'gitlab:issues' }],
+  [
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests?format=atom',
+    { key: 'gitlab:merge-requests' },
+  ],
+  ['https://gitlab.com/inkscape/inkscape/merge_requests.atom', { key: 'gitlab:merge-requests' }],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
+    { key: 'gitlab:merge-requests' },
+  ],
+  ['https://gitlab.com/inkscape/inkscape/tags?format=atom', { key: 'gitlab:tags' }],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  ['https://gitlab.com/inkscape/inkscape/commits/master.atom', { key: 'gitlab:branch-commits' }],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master/README.md?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  ['https://gitlab.com/alice/project/commits/tags?format=atom', { key: 'gitlab:branch-commits' }],
+  ['https://gitlab.com/alice/project/commits/issues.atom', { key: 'gitlab:branch-commits' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://gitlab.com/groups/fdroid/-/issues?format=atom',
+    'https://gitlab.com/groups/fdroid/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/groups/fdroid/-/merge_requests?format=atom',
+    'https://gitlab.com/groups/fdroid/-/merge_requests.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/issues.atom',
+    'https://gitlab.com/inkscape/inkscape/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/issues?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/-/issues?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/issues.atom?state=opened',
+    'https://gitlab.com/inkscape/inkscape/-/issues.atom?state=opened',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests.atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/tags?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/tags?format=atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/commits/master?format=atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master.atom',
+    'https://gitlab.com/inkscape/inkscape/-/commits/master?format=atom',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master/README.md?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/commits/master/README.md?format=atom',
+  ],
+  [
+    'https://gitlab.com/alice/project/commits/master/src/commits/index.ts?format=atom',
+    'https://gitlab.com/alice/project/-/commits/master/src/commits/index.ts?format=atom',
+  ],
+  [
+    'https://gitlab.com/alicegroup/software/alice-sdk/issues.atom',
+    'https://gitlab.com/alicegroup/software/alice-sdk/-/issues.atom',
+  ],
+  // A group may take a name GitLab reserves for its projects.
+  [
+    'https://gitlab.com/alicegroup/commits/alice-sdk/issues.atom',
+    'https://gitlab.com/alicegroup/commits/alice-sdk/-/issues.atom',
+  ],
+  [
+    'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
+    'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
+  ],
 ]
 
 const feedLeftAloneUrls = [
@@ -53,6 +156,8 @@ const feedLeftAloneUrls = [
   'https://gitlab.com/alice/project/-/releases.atom/',
   'https://gitlab.com/alice/project/-/tags/?format=atom',
   'https://gitlab.com/alice/project/-/commits/master/?format=atom',
+  'https://gitlab.com/alice/commits/master?format=atom',
+  'https://gitlab.com/alice/issues.atom',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -65,6 +170,11 @@ const pageCases: Array<PageCase> = [
     'https://gitlab.com/explore/projects/topics/python.atom',
     'topic',
     { host: 'gitlab.com', topic: 'python', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/explore/projects/topics/issues',
+    'topic',
+    { host: 'gitlab.com', topic: 'issues', scheme: 'https' },
   ],
   [
     'https://gitlab.com/explore/projects/topics/2d%20renderer',
@@ -559,6 +669,73 @@ const feedPageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://gitlab.com/inkscape/inkscape/issues.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['inkscape', 'inkscape'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/issues?format=atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['inkscape', 'inkscape'],
+      format: 'atom',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['inkscape', 'inkscape'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['inkscape', 'inkscape'],
+      format: 'atom',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/tags?format=atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['inkscape', 'inkscape'],
+      format: 'atom',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master.atom',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['inkscape', 'inkscape'],
+      branch: 'master',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/alice/issues.atom',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['alice', 'issues'],
+      scheme: 'https',
+    },
+  ],
 ]
 
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -634,6 +811,16 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://gitlab.com/alice/project.atom?access_token=abc123', 'https://gitlab.com/alice/project'],
   ['https://gitlab.com/alice/project.atom?job_token=abc123', 'https://gitlab.com/alice/project'],
+  ['https://gitlab.com/inkscape/inkscape/issues.atom', 'https://gitlab.com/inkscape/inkscape'],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
+    'https://gitlab.com/inkscape/inkscape',
+  ],
+  ['https://gitlab.com/inkscape/inkscape/tags?format=atom', 'https://gitlab.com/inkscape/inkscape'],
+  [
+    'https://gitlab.com/inkscape/inkscape/commits/master.atom',
+    'https://gitlab.com/inkscape/inkscape/commits/master',
+  ],
 ]
 
 describe('gitlab', () => {
@@ -844,7 +1031,7 @@ describe('gitlab', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the commits feed of a branch as a format query and as a suffix', () => {
+    it('should return the commits feed of a branch in every spelling', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = {
         project: 'alice/project',
@@ -854,6 +1041,8 @@ describe('gitlab', () => {
         uri: [
           'https://gitlab.com/alice/project/-/commits/main?format=atom',
           'https://gitlab.com/alice/project/-/commits/main.atom',
+          'https://gitlab.com/alice/project/commits/main?format=atom',
+          'https://gitlab.com/alice/project/commits/main.atom',
         ],
         hint: { key: 'gitlab:branch-commits' },
       }
@@ -864,6 +1053,10 @@ describe('gitlab', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as %s', (value, expected) => {
+      expectMainFeedUrl(gitlab, [value, expected], false)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
     })
@@ -879,6 +1072,13 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice/project/-/commits/master?format=atom'
 
       expect(getMainFeedUrl(value, [gitlab])).toBe(value)
+    })
+
+    it('should write a feed with no separator as its main URL on a self-hosted instance', () => {
+      const value = 'https://gitlab.example.com/team/project/issues.atom'
+      const expected = 'https://gitlab.example.com/team/project/-/issues.atom'
+
+      expect(gitlab.feeds.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
     })
 
     it('should keep a releases feed already on its main URL', () => {

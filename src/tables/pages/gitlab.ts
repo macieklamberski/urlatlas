@@ -88,14 +88,26 @@ const pages = urlRows([
   },
   { key: 'branch', main: '{scheme}://{host}{/project*}/commits/{branch}{/file*}' },
   { key: 'branch', main: '{scheme}://{host}{/project*}/tree/{branch}{/file*}' },
-  { key: 'branch', main: '{scheme}://{host}{/project*}/commits/{branch}' },
+  {
+    key: 'branch',
+    main: '{scheme}://{host}{/project*}/commits/{branch}',
+    aliases: ['{scheme}://{host}{/project*}/commits/{branch}.atom'],
+  },
   { key: 'branch', main: '{scheme}://{host}{/project*}/tree/{branch}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/commits' },
   { key: 'project', main: '{scheme}://{host}{/project*}/tree' },
   {
     key: 'project',
     main: '{scheme}://{host}{/project*}',
-    aliases: ['{scheme}://{host}{/project*}.atom'],
+    aliases: [
+      '{scheme}://{host}{/project*}.atom',
+      // The feeds of a project with no separator.
+      '{scheme}://{host}{/project*}/issues.atom',
+      '{scheme}://{host}{/project*}/issues?format={format}',
+      '{scheme}://{host}{/project*}/merge_requests.atom',
+      '{scheme}://{host}{/project*}/merge_requests?format={format}',
+      '{scheme}://{host}{/project*}/tags?format={format}',
+    ],
   },
   {
     key: 'namespace',
