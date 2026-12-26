@@ -21,12 +21,17 @@ export const hosts = {
 
 // A blog on the shared host names itself in the path, as `blog.livedoor.jp/alice/`.
 const pages = urlRows([
-  { key: 'blog', main: 'http://blog.livedoor.jp/{blog}{/tail*}' },
   {
     key: 'category',
     main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html',
     aliases: ['{scheme}://{blog}.{domain}/archives/cat_{category}.xml'],
   },
+  {
+    key: 'category',
+    main: 'http://blog.livedoor.jp/{blog}/archives/cat_{category}.html',
+    aliases: ['http://blog.livedoor.jp/{blog}/archives/cat_{category}.xml'],
+  },
+  { key: 'blog', main: 'http://blog.livedoor.jp/{blog}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 

@@ -33,6 +33,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.youblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://blog.livedoor.jp/example/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
+  [
+    'http://blog.livedoor.jp/example/archives/cat_24573.xml',
+    { key: 'livedoor-blog:category', format: 'rdf' },
+  ],
 ]
 
 const feedMainUrls = [
@@ -40,11 +44,16 @@ const feedMainUrls = [
   'http://example.blog.jp/index.rdf',
   'http://blog.livedoor.jp/example/index.rdf',
   'http://blog.livedoor.jp/example/atom.xml',
+  'http://blog.livedoor.jp/example/archives/cat_24573.xml',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://blog.livedoor.jp/example/index.rdf', 'http://blog.livedoor.jp/example/index.rdf'],
   ['https://blog.livedoor.jp/example/atom.xml', 'http://blog.livedoor.jp/example/atom.xml'],
+  [
+    'https://blog.livedoor.jp/example/archives/cat_24573.xml',
+    'http://blog.livedoor.jp/example/archives/cat_24573.xml',
+  ],
 ]
 
 const feedLeftAloneUrls = [
@@ -172,6 +181,27 @@ describe('livedoorBlog', () => {
       const pageFeeds = livedoorBlog.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
+    })
+
+    it('should build the feed of a category of a blog on the shared host', () => {
+      const value = 'http://blog.livedoor.jp/example/archives/cat_24573.html'
+      const params = {
+        blog: 'example',
+        category: '24573',
+      }
+      const expected = 'http://blog.livedoor.jp/example/archives/cat_24573.xml'
+      const pageFeeds = livedoorBlog.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBe(expected)
+    })
+
+    it('should build the posts feed of a www page on the bare shared host', () => {
+      const value = 'http://www.blog.livedoor.jp/example/'
+      const params = { blog: 'example' }
+      const expected = 'http://blog.livedoor.jp/example/index.rdf'
+      const pageFeeds = livedoorBlog.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the posts feed of a tenant blog from the values of its page', () => {

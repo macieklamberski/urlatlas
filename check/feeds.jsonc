@@ -1162,6 +1162,7 @@
   },
   "livedoorBlog": {
     "livedoor-blog:category": [
+      "http://blog.livedoor.jp/the_crescent/archives/cat_24573.xml",
       "https://anicobin.ldblog.jp/archives/cat_1080833.xml",
       "https://ganma1123.livedoor.blog/archives/cat_1018969.xml",
       "https://kabuka-yosou.blog.jp/archives/cat_115857.xml",

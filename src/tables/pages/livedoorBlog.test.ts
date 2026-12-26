@@ -68,6 +68,17 @@ const pageCases: Array<PageCase> = [
   ['http://blog.livedoor.jp/example/', 'blog', { blog: 'example' }],
   ['https://blog.livedoor.jp/example/', 'blog', { blog: 'example' }],
   ['http://blog.livedoor.jp/example/archives/12345678.html', 'blog', { blog: 'example' }],
+  ['http://blog.livedoor.jp/guide/', 'blog', { blog: 'guide' }],
+  [
+    'http://blog.livedoor.jp/example/archives/cat_24573.html',
+    'category',
+    { blog: 'example', category: '24573' },
+  ],
+  [
+    'http://blog.livedoor.jp/example/archives/cat_24573.xml',
+    'category',
+    { blog: 'example', category: '24573' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -75,6 +86,12 @@ const edgePageCases: Array<PageCase> = [
     'https://example.blog.jp/Archives/Cat_184845.html',
     'category',
     { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
+  ],
+  ['http://www.blog.livedoor.jp/example/', 'blog', { blog: 'example' }],
+  [
+    'http://www.blog.livedoor.jp/example/archives/cat_24573.html',
+    'category',
+    { blog: 'example', category: '24573' },
   ],
 ]
 
@@ -94,6 +111,18 @@ describe('livedoorBlog', () => {
 
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     expect(livedoorBlog.readUrl(value)).toBeUndefined()
+  })
+
+  it('should build the category page of a tenant blog from its values', () => {
+    const params = {
+      scheme: 'https',
+      blog: 'example',
+      domain: 'blog.jp',
+      category: '184845',
+    }
+    const expected = 'https://example.blog.jp/archives/cat_184845.html'
+
+    expect(livedoorBlog.buildUrl('category', params)).toBe(expected)
   })
 
   it('should read a capitalized route word as a lenient match', () => {
