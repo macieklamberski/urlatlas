@@ -7,6 +7,7 @@ import { vimeo } from './vimeo.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://vimeo.com/alice/videos/rss', { key: 'vimeo:videos' }],
   ['https://vimeo.com/user12345/videos/all/rss', { key: 'vimeo:videos' }],
+  ['https://vimeo.com/alice/videos/appears/rss', { key: 'vimeo:appearances' }],
   ['https://vimeo.com/alice/likes/rss', { key: 'vimeo:likes' }],
   ['https://vimeo.com/channels/staffpicks/videos/rss', { key: 'vimeo:channel' }],
   ['https://vimeo.com/channels/12345/videos/rss', { key: 'vimeo:channel' }],
@@ -147,6 +148,13 @@ describe('vimeo', () => {
       const expected = 'https://vimeo.com/alice/likes/rss'
 
       expect(vimeo.getFeedUrl('likes', { values: value })).toBe(expected)
+    })
+
+    it('should build the appearances feed of a user', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://vimeo.com/alice/videos/appears/rss'
+
+      expect(vimeo.getFeedUrl('appearances', { values: value })).toBe(expected)
     })
 
     it('should build the videos feed of a user', () => {

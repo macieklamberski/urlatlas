@@ -109,6 +109,7 @@
   },
   "bangumi": {
     "bangumi:blog": ["https://bgm.tv/feed/blog/all", "https://bangumi.tv/feed/blog/all"],
+    "bangumi:blog-category": "https://bgm.tv/feed/blog/anime",
     "bangumi:collections": [
       "https://bgm.tv/feed/user/sai/interests",
       "https://bangumi.tv/feed/user/sai/interests"
@@ -1145,7 +1146,7 @@
       "https://roundersradio.libsyn.com/rss/category/Poker+Talk+Beyond+The+Books",
       "https://sites.libsyn.com/36312/rss/category/the_haunted_artist"
     ],
-    "libsyn:podcast": "https://thefeed.libsyn.com/rss"
+    "libsyn:podcast": ["https://thefeed.libsyn.com/rss", "https://feeds.libsyn.com/103520/playerfm"]
   },
   "lichess": {
     "lichess:blog": [
@@ -1734,6 +1735,7 @@
     "promodj:content": "https://promodj.com/maxigroove/rss.xml",
     "promodj:events": "https://promodj.com/maxigroove/avisha.xml",
     "promodj:favorites": "https://promodj.com/maxigroove/bookmarks.xml",
+    "promodj:group": "https://promodj.com/bobina/groups/576617/Russia_Goes_Deeper_Ezhemesyachniy_Podcast/rss.xml",
     "promodj:podcast": "https://promodj.com/maxigroove/podcast.xml"
   },
   "prose": {
@@ -2289,7 +2291,10 @@
   "v2ex": {
     "v2ex:index": "https://www.v2ex.com/index.xml",
     "v2ex:member": "https://www.v2ex.com/feed/member/livid.xml",
-    "v2ex:node": "https://www.v2ex.com/feed/programmer.xml",
+    "v2ex:node": [
+      "https://www.v2ex.com/feed/programmer.xml",
+      "https://www.v2ex.com/feed/programmer.json"
+    ],
     "v2ex:tab": "https://www.v2ex.com/feed/tab/tech.xml"
   },
   "vbulletin": {
@@ -2319,6 +2324,7 @@
   },
   "vimeo": {
     "vimeo:album": "https://vimeo.com/album/12345/rss",
+    "vimeo:appearances": "https://vimeo.com/adamskyagency/videos/appears/rss",
     "vimeo:channel": "https://vimeo.com/channels/staffpicks/videos/rss",
     "vimeo:group": "https://vimeo.com/groups/animation/videos/rss",
     "vimeo:likes": "https://vimeo.com/casey/likes/rss",

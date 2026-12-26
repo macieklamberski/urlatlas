@@ -25,6 +25,12 @@ const icons = iconRows([
   },
   // The owner's feeds show the owner's image.
   {
+    key: 'appearances',
+    main: '{scheme}://vimeo.com/api/v2/{username}/info.json',
+    isBuildOnly: true,
+    pointers: ['/portrait_huge'],
+  },
+  {
     key: 'videos',
     main: '{scheme}://vimeo.com/api/v2/{username}/info.json',
     isBuildOnly: true,
