@@ -6,46 +6,47 @@ import { embedRows } from '../../utils/rows.js'
 // material page answers 301 onto it.
 const embedHosts = { exact: ['www.geogebra.org', 'geogebra.org', 'tube.geogebra.org'] }
 
-// The share dialog frames a material on `/material/iframe/id/{id}`. `width` and `height` set the
-// size the applet is laid out at before it is scaled into the frame, and the applet lays out at
-// 800 by 600 without them, so they decide what the frame shows. The material page, the Classic
-// app, the retired `simple` and `show` routes and both short hosts name the same material. The
-// frame reads its options as `/{name}/{value}` pairs in any order. The share dialog writes display
-// options as more pairs behind the size, and some writers sort the pairs by name, which puts
-// `height` before `width`. The main URL drops every other pair, and a size with no other half.
+// The apps read these words in the id's place as the view to open, as `/classic/3d`.
+const materialIdRegex =
+  /^(?!(?:3d|calculator|cas|geometry|graphing|probability|spreadsheet|whiteboard)$)[^/]+$/i
+
+const checks = { materialId: materialIdRegex }
+
+// The calculator opens a material of any app by its id. The older share frame,
+// `/material/iframe/id/{id}` with its size and display options as `/{name}/{value}` pairs behind
+// the id, answers 410. The scientific, probability and spreadsheet routes read no id.
 const embeds = embedRows([
   {
     key: 'material',
-    main: 'https://www.geogebra.org/material/iframe/id/{materialId}/width/{width}/height/{height}',
+    main: 'https://www.geogebra.org/calculator/{materialId}?embed',
     aliases: [
-      '{scheme}://{host}/material/iframe/id/{materialId}/width/{width}/height/{height}',
-      '{scheme}://{host}/material/iframe/id/{materialId}/width/{width}/height/{height}{/tail*}',
-      '{scheme}://{host}/material/iframe/id/{materialId}/height/{height}/width/{width}',
-      '{scheme}://{host}/material/iframe/id/{materialId}{/before*}/height/{height}/width/{width}',
-      '{scheme}://{host}/material/iframe/id/{materialId}/height/{height}{/between*}/width/{width}',
-      '{scheme}://{host}/material/iframe/id/{materialId}{/before*}/height/{height}{/between*}/width/{width}',
-    ],
-    page: { main: 'https://www.geogebra.org/m/{materialId}' },
-  },
-  {
-    key: 'material',
-    main: 'https://www.geogebra.org/material/iframe/id/{materialId}',
-    aliases: [
-      '{scheme}://{host}/material/iframe/id/{materialId}',
-      '{scheme}://{host}/material/iframe/id/{materialId}{/tail*}',
-      '{scheme}://{host}/material/simple/id/{materialId}',
-      '{scheme}://{host}/material/show/id/{materialId}',
       '{scheme}://{host}/m/{materialId}',
-      '{scheme}://{host}/classic/{materialId}',
       'https://ggbm.at/{materialId}',
       'http://ggbtu.be/e{materialId}',
     ],
-    page: { main: 'https://www.geogebra.org/m/{materialId}' },
+    // An alias of the main URL refuses `?embed=true`, since the main URL writes a bare `embed`, and
+    // an alias of the page reads it. `isOwnHost` knows only the hosts of the main URL's aliases.
+    page: {
+      main: 'https://www.geogebra.org/m/{materialId}',
+      aliases: [
+        '{scheme}://{host}/calculator/{materialId}',
+        '{scheme}://{host}/classic/{materialId}',
+        '{scheme}://{host}/graphing/{materialId}',
+        '{scheme}://{host}/geometry/{materialId}',
+        '{scheme}://{host}/3d/{materialId}',
+        '{scheme}://{host}/cas/{materialId}',
+        '{scheme}://{host}/notes/{materialId}',
+        '{scheme}://{host}/material/iframe/id/{materialId}{/tail*}',
+        '{scheme}://{host}/material/simple/id/{materialId}',
+        '{scheme}://{host}/material/show/id/{materialId}',
+      ],
+    },
   },
 ])
 
 const embedOptions = {
   hosts: embedHosts,
+  checks,
   isQueryKept: false,
   isFragmentKept: false,
   lenient: { textCase: true },
