@@ -3,9 +3,10 @@ import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
 // Ocnk runs shops on `ocnk.net` and sells its homepage builder on three domains of its own.
+const shopDomains = ['ocnk.net']
 const homepageDomains = ['ocnk.me', 'salon.tm', 'style.tm']
 
-export const hosts = { tenant: ['ocnk.net', ...homepageDomains] }
+export const hosts = { tenant: [...shopDomains, ...homepageDomains] }
 
 const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
