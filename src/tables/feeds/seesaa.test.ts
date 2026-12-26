@@ -18,6 +18,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.stablo.jp/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
   ['http://alice.stablo.jp/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
   ['https://alice.xblog.jp/index_custom.rdf', { key: 'seesaa:podcast', format: 'rss' }],
+  ['https://alice.gurume.net/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
+  ['https://alice.ryokou.me/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
+  ['https://alice.yarikomi.org/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
 ]
 
 const stabloMainFeedUrls: Array<string> = [
