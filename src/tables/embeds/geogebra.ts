@@ -20,21 +20,27 @@ const embeds = embedRows([
     key: 'material',
     main: 'https://www.geogebra.org/calculator/{materialId}?embed',
     aliases: [
-      '{scheme}://{host}/calculator/{materialId}',
-      '{scheme}://{host}/classic/{materialId}',
-      '{scheme}://{host}/graphing/{materialId}',
-      '{scheme}://{host}/geometry/{materialId}',
-      '{scheme}://{host}/3d/{materialId}',
-      '{scheme}://{host}/cas/{materialId}',
-      '{scheme}://{host}/notes/{materialId}',
-      '{scheme}://{host}/material/iframe/id/{materialId}{/tail*}',
-      '{scheme}://{host}/material/simple/id/{materialId}',
-      '{scheme}://{host}/material/show/id/{materialId}',
       '{scheme}://{host}/m/{materialId}',
       'https://ggbm.at/{materialId}',
       'http://ggbtu.be/e{materialId}',
     ],
-    page: { main: 'https://www.geogebra.org/m/{materialId}' },
+    // An alias of the main URL refuses `?embed=true`, since the main URL writes a bare `embed`, and
+    // an alias of the page reads it. `isOwnHost` knows only the hosts of the main URL's aliases.
+    page: {
+      main: 'https://www.geogebra.org/m/{materialId}',
+      aliases: [
+        '{scheme}://{host}/calculator/{materialId}',
+        '{scheme}://{host}/classic/{materialId}',
+        '{scheme}://{host}/graphing/{materialId}',
+        '{scheme}://{host}/geometry/{materialId}',
+        '{scheme}://{host}/3d/{materialId}',
+        '{scheme}://{host}/cas/{materialId}',
+        '{scheme}://{host}/notes/{materialId}',
+        '{scheme}://{host}/material/iframe/id/{materialId}{/tail*}',
+        '{scheme}://{host}/material/simple/id/{materialId}',
+        '{scheme}://{host}/material/show/id/{materialId}',
+      ],
+    },
   },
 ])
 

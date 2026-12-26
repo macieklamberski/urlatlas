@@ -5,51 +5,23 @@ import { geogebra } from './geogebra.js'
 
 const embedCases: Array<EmbedCase> = [
   ['https://www.geogebra.org/calculator/rjz6fkdw?embed', 'material', { materialId: 'rjz6fkdw' }],
-  [
-    'https://www.geogebra.org/material/iframe/id/yqZMrWXI',
-    'material',
-    { scheme: 'https', host: 'www.geogebra.org', materialId: 'yqZMrWXI' },
-  ],
-  [
-    'https://tube.geogebra.org/material/iframe/id/417349',
-    'material',
-    { scheme: 'https', host: 'tube.geogebra.org', materialId: '417349' },
-  ],
-  [
-    'http://tube.geogebra.org/material/simple/id/2327571',
-    'material',
-    { scheme: 'http', host: 'tube.geogebra.org', materialId: '2327571' },
-  ],
-  [
-    'http://tube.geogebra.org/material/show/id/692835',
-    'material',
-    { scheme: 'http', host: 'tube.geogebra.org', materialId: '692835' },
-  ],
+  ['https://www.geogebra.org/material/iframe/id/yqZMrWXI', 'material', { materialId: 'yqZMrWXI' }],
+  ['https://tube.geogebra.org/material/iframe/id/417349', 'material', { materialId: '417349' }],
+  ['http://tube.geogebra.org/material/simple/id/2327571', 'material', { materialId: '2327571' }],
+  ['http://tube.geogebra.org/material/show/id/692835', 'material', { materialId: '692835' }],
   [
     'https://www.geogebra.org/m/NM8q9xuS',
     'material',
     { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
   ],
-  [
-    'https://www.geogebra.org/classic/gjencrn6?embed',
-    'material',
-    { scheme: 'https', host: 'www.geogebra.org', materialId: 'gjencrn6' },
-  ],
-  [
-    'https://www.geogebra.org/graphing/qhqxxhp9?embed',
-    'material',
-    { scheme: 'https', host: 'www.geogebra.org', materialId: 'qhqxxhp9' },
-  ],
+  ['https://www.geogebra.org/classic/gjencrn6?embed', 'material', { materialId: 'gjencrn6' }],
+  ['https://www.geogebra.org/graphing/qhqxxhp9?embed', 'material', { materialId: 'qhqxxhp9' }],
   ['https://ggbm.at/zgf6xn7b', 'material', { materialId: 'zgf6xn7b' }],
   ['http://ggbtu.be/e279?w=980&h=584', 'material', { materialId: '279' }],
   [
     'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
     'material',
-    {
-      scheme: 'https',
-      host: 'www.geogebra.org',
-      materialId: 'yqZMrWXI',
-    },
+    { materialId: 'yqZMrWXI' },
   ],
 ]
 
@@ -59,11 +31,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
     'material',
     { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
   ],
-  [
-    'https://www.geogebra.org/material/IFRAME/id/yqZMrWXI',
-    'material',
-    { scheme: 'https', host: 'www.geogebra.org', materialId: 'yqZMrWXI' },
-  ],
+  ['https://www.geogebra.org/material/IFRAME/id/yqZMrWXI', 'material', { materialId: 'yqZMrWXI' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -134,6 +102,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['http://ggbtu.be/e279?w=980&h=584', 'https://www.geogebra.org/calculator/279?embed'],
   ['https://ggbm.at/zgf6xn7b', 'https://www.geogebra.org/calculator/zgf6xn7b?embed'],
+  [
+    'https://www.geogebra.org/calculator/rjz6fkdw?embed=true',
+    'https://www.geogebra.org/calculator/rjz6fkdw?embed',
+  ],
+  [
+    'https://www.geogebra.org/classic/gjencrn6?embed=1',
+    'https://www.geogebra.org/calculator/gjencrn6?embed',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400?embed=true',
+    'https://www.geogebra.org/calculator/yqZMrWXI?embed',
+  ],
+  [
+    'https://www.geogebra.org/classic/gjencrn6?lang=en&embed',
+    'https://www.geogebra.org/calculator/gjencrn6?embed',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
@@ -142,6 +126,14 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
     'https://www.geogebra.org/m/yqZMrWXI',
   ],
+]
+
+const ownHostValues: Array<string> = [
+  'https://www.geogebra.org/classic/gjencrn6?embed',
+  'https://geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+  'https://tube.geogebra.org/material/iframe/id/417349',
+  'https://ggbm.at/zgf6xn7b',
+  'http://ggbtu.be/e279?w=980&h=584',
 ]
 
 describe('geogebra', () => {
@@ -159,6 +151,10 @@ describe('geogebra', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(geogebra.getPageUrl(value)).toBe(expected)
+  })
+
+  it.each(ownHostValues)('should list the host of %s as its own', (value) => {
+    expect(geogebra.isOwnHost(value)).toBe(true)
   })
 
   describe('edge spellings', () => {
