@@ -55,9 +55,9 @@ const flashUrl = '{scheme}://player.soundcloud.com/player.swf{?url,secret_token,
 // A private item's token, in the query of the URL in `url=` or in a page's path, is the widget's
 // `secret_token`, which the widget's own query writes. A share link on
 // on.soundcloud.com redirects to the page it names, and the widget plays it. A podcast feed's
-// enclosure on feeds.soundcloud.com names the track by its id ahead of the slug. A tab of a user's
-// profile, as `/likes`, plays nothing in the widget, and the profile's player plays, so a tab reads
-// as the user above the track row that would read it as a track.
+// enclosure on feeds.soundcloud.com names the track by its id ahead of the file name, an `.mp3` or
+// an `.m4a`. A tab of a user's profile, as `/likes`, plays nothing in the widget, and the profile's
+// player plays, so a tab reads as the user above the track row that would read it as a track.
 const embeds = embedRows([
   // The widget's and the Flash player's `url` holds the item's API reference or page URL.
   { key: 'track', main: widgetUrl, aliases: [flashUrl], unwrap: 'url' },
@@ -71,7 +71,7 @@ const embeds = embedRows([
       'https://api-v2.soundcloud.com/tracks/{trackId}{?secret_token}',
       'https://api.soundcloud.com/tracks/soundcloud:tracks:{trackId}{?secret_token}',
       'https://api-v2.soundcloud.com/tracks/soundcloud:tracks:{trackId}{?secret_token}',
-      '{scheme}://feeds.soundcloud.com/stream/{trackId}-{slug}.mp3',
+      '{scheme}://feeds.soundcloud.com/stream/{trackId}-{file}',
     ],
   },
   {
