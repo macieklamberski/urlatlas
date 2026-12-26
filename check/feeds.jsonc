@@ -2607,7 +2607,6 @@
   },
   "writeas": {
     "writeas:blog": "https://write.as/matt/feed/",
-    "writeas:reader": "https://read.write.as/feed/",
     "writeas:tag": "https://write.as/matt/tag:reading/feed/"
   },
   "writefreely": {
