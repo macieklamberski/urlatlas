@@ -29,26 +29,6 @@ const embedCases: Array<EmbedCase> = [
     'lesson',
     { mediaId: '6723ebb61b7162c9aaaf3a9d' },
   ],
-  [
-    'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd/watch',
-    'assignment',
-    { assignmentId: '661c4972b10f47a72e265bfd' },
-  ],
-  [
-    'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd',
-    'assignment',
-    { assignmentId: '661c4972b10f47a72e265bfd' },
-  ],
-  [
-    'https://edpuzzle.com/assignments/661c4972b10f47a72e265bfd/watch',
-    'assignment',
-    { assignmentId: '661c4972b10f47a72e265bfd' },
-  ],
-  [
-    'https://edpuzzle.com/assignments/661c4972b10f47a72e265bfd',
-    'assignment',
-    { assignmentId: '661c4972b10f47a72e265bfd' },
-  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -74,7 +54,8 @@ const refusedEmbedValues: Array<string> = [
   'https://edpuzzle.com/embed',
   'https://edpuzzle.com/embed/media/',
   'https://edpuzzle.com/embed/6723ebb61b7162c9aaaf3a9d',
-  'https://edpuzzle.com/assignments/',
+  'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd/watch',
+  'https://edpuzzle.com/assignments/661c4972b10f47a72e265bfd/watch',
   'https://edpuzzle.com/x/embed/media/6723ebb61b7162c9aaaf3a9d',
   'https://support.edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d',
   'https://evil.test/embed/media/6723ebb61b7162c9aaaf3a9d',
@@ -102,24 +83,12 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://edpuzzle.com/media/6723ebb61b7162c9aaaf3a9d',
     'https://edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d',
   ],
-  [
-    'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd',
-    'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd/watch',
-  ],
-  [
-    'https://edpuzzle.com/assignments/661c4972b10f47a72e265bfd/watch',
-    'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd/watch',
-  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://edpuzzle.com/embed/media/6723ebb61b7162c9aaaf3a9d',
     'https://edpuzzle.com/media/6723ebb61b7162c9aaaf3a9d',
-  ],
-  [
-    'https://edpuzzle.com/embed/assignments/661c4972b10f47a72e265bfd/watch',
-    'https://edpuzzle.com/assignments/661c4972b10f47a72e265bfd/watch',
   ],
 ]
 
