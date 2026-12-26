@@ -40,8 +40,9 @@ export type EmbedLinkRow = {
 
 // An embed row, with the template of its item's page beside its player, and the template of the
 // author's profile its item links. A wrapper row names in `unwrap` the query parameter of its own
-// templates that holds the item's URL, and in `unwrapBase` the URL a relative one resolves against.
-// A row names in `carriedUrl` the value that is a URL the player loads, which no row reads.
+// templates that holds the item's URL, or the `{+name}` at their end, and in `unwrapBase` the URL a
+// relative one resolves against. A row names in `carriedUrl` the value that is a URL the player
+// loads, which no row reads.
 export type EmbedUrlRow<Key extends string = string> = UrlRow<Key> & {
   page?: EmbedLinkRow
   profile?: EmbedLinkRow

@@ -1,4 +1,4 @@
-import { filterQuery, isAnyOf, isString, omit, parseUrl, pick, t } from 'trousse'
+import { filterQuery, fixMalformedQuery, isAnyOf, isString, omit, parseUrl, pick, t } from 'trousse'
 import type {
   UrlBuildOptions,
   UrlMainOptions,
@@ -273,19 +273,34 @@ const getQueryNames = (template: string): Array<string> => {
   return [...template.matchAll(queryListRegex)].flatMap((match) => match[1].split(','))
 }
 
-// The item's URL a wrapper holds, a relative one resolved against the wrapper row's `unwrapBase`.
-const resolveItemUrl = (value: string, base: string | undefined): string | undefined => {
-  if (!base || parseUrl(value)) {
-    return value
-  }
+const restNameRegex = /\{\+([^{}]+)\}$/
 
-  return parseUrl(value, base)?.href
+// The name a template gives the rest of the URL, as `url` of `/embed/{+url}`.
+const getRestName = (template: string): string | undefined => {
+  return restNameRegex.exec(template)?.[1]
 }
 
-// One table of a provider's embed URLs. A row with `unwrap` names its item by the item's own URL
-// in that query parameter: a read takes the value whole and reads it through the other rows, so
-// each escape in the item's URL reads as it reads bare. A wrapper row listed first among its key's
-// rows builds the key's main URL around the item's, and one listed after them only reads.
+// The item's URL a wrapper holds, a relative one resolved against the wrapper row's `unwrapBase`.
+// One that takes the rest of the wrapper holds the wrapper's query too, so an item's URL with a
+// query of its own has a second `?`, as `/embed/https://example.com/watch?v=1?rel=0`.
+const resolveItemUrl = (value: string, name: string, row: EmbedUrlRow): string | undefined => {
+  const isRest = [row.main, ...(row.aliases ?? [])].some((template) => {
+    return getRestName(template) === name
+  })
+  const itemUrl = isRest ? fixMalformedQuery(value) : value
+
+  if (!row.unwrapBase || parseUrl(itemUrl)) {
+    return itemUrl
+  }
+
+  return parseUrl(itemUrl, row.unwrapBase)?.href
+}
+
+// One table of a provider's embed URLs. A row with `unwrap` names its item by the item's own URL in
+// that query parameter, or in a `{+name}` that takes the rest of the URL: a read takes the value
+// whole and reads it through the other rows, so each escape in the item's URL reads as it reads
+// bare. A wrapper row listed first among its key's rows builds the key's main URL around the
+// item's, and one listed after them only reads.
 export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends EmbedUrlRow>(
   rows: Array<ExactRow<Row, EmbedUrlRow>>,
   options: UrlTableOptions = {},
@@ -300,7 +315,9 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
     }
 
     for (const template of [row.main, ...(row.aliases ?? [])]) {
-      if (!getQueryNames(template).includes(row.unwrap)) {
+      const names = [...getQueryNames(template), getRestName(template)]
+
+      if (!names.includes(row.unwrap)) {
         throw new Error(
           t(locales.errors.unwrapNameUnwritten, { key: row.key, name: row.unwrap, template }),
         )
@@ -364,7 +381,8 @@ export const defineEmbedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Emb
       const name = wrapper?.row.unwrap
       const wrapperValues: UrlValues = wrapper?.values ?? {}
       const value = name ? wrapperValues[name] : undefined
-      const itemUrl = isString(value) ? resolveItemUrl(value, wrapper?.row.unwrapBase) : undefined
+      const itemUrl =
+        wrapper && name && isString(value) ? resolveItemUrl(value, name, wrapper.row) : undefined
       const read = isString(itemUrl) ? table.readUrl(itemUrl, readOptions) : undefined
 
       if (!wrapper || !name || !isString(itemUrl) || !read) {
