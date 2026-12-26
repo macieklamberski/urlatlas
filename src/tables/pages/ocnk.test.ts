@@ -11,6 +11,22 @@ const pageCases: Array<PageCase> = [
     { shop: 'alice', domain: 'ocnk.net', scheme: 'https' },
   ],
   ['http://alice.ocnk.net/', 'shop', { shop: 'alice', domain: 'ocnk.net', scheme: 'http' }],
+  [
+    'https://orange.salon.tm/news-detail/55',
+    'homepage',
+    { homepage: 'orange', domain: 'salon.tm', scheme: 'https' },
+  ],
+  [
+    'https://fukudasyouten.ocnk.me/',
+    'homepage',
+    { homepage: 'fukudasyouten', domain: 'ocnk.me', scheme: 'https' },
+  ],
+  [
+    'https://princessclub.style.tm/',
+    'homepage',
+    { homepage: 'princessclub', domain: 'style.tm', scheme: 'https' },
+  ],
+  ['https://www.ocnk.me/', 'platform', { host: 'www.ocnk.me', scheme: 'https' }],
   ['https://ocnk.net/', 'platform', { host: 'ocnk.net', scheme: 'https' }],
   ['https://www.ocnk.net/', 'platform', { host: 'www.ocnk.net', scheme: 'https' }],
   ['https://a.example.ocnk.net/', 'platform', { host: 'a.example.ocnk.net', scheme: 'https' }],
