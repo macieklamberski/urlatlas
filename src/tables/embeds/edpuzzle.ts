@@ -2,7 +2,8 @@ import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 
 // A public lesson is framed on `/embed/media/{mediaId}`, and Edpuzzle's app still routes the older
-// `/embed/m/{mediaId}`. An assignment opens only for the class it was given to, so it has no row.
+// `/embed/m/{mediaId}`. An assignment belongs to a class and shows an outside reader an error, so
+// it has no row.
 const embeds = embedRows([
   {
     key: 'lesson',
