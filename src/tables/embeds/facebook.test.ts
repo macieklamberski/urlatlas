@@ -131,6 +131,27 @@ const embedCases: Array<EmbedCase> = [
     },
   ],
   [
+    'https://www.facebook.com/100011095422941/videos/682777838768724/UzpfSTEwMDAyODQzOTUyOTQyMDoyNjgxOTk2NDM4MjAzNTM/',
+    'video',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      page: '100011095422941',
+      videoId: '682777838768724',
+      token: 'UzpfSTEwMDAyODQzOTUyOTQyMDoyNjgxOTk2NDM4MjAzNTM',
+    },
+  ],
+  [
+    'https://www.facebook.com/video.php?v=366758813520009',
+    'video',
+    { scheme: 'https', host: 'www.facebook.com', videoId: '366758813520009' },
+  ],
+  [
+    'https://www.facebook.com/photo.php?v=710919938960638&set=vb.174516135934357&type=2&theater',
+    'video',
+    { scheme: 'https', host: 'www.facebook.com', videoId: '710919938960638' },
+  ],
+  [
     'https://www.facebook.com/permalink.php?story_fbid=1643634053798631&id=100044561550831',
     'post',
     {
@@ -323,6 +344,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.facebook.com/video/embed?video_id=835543906514182',
     'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=835543906514182',
+  ],
+  [
+    'https://www.facebook.com/video.php?v=682777838768724',
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=682777838768724',
+  ],
+  [
+    'https://www.facebook.com/photo.php?v=710919938960638&set=vb.174516135934357&type=2&theater',
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=710919938960638',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Fv%3D710919938960638',
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=710919938960638',
+  ],
+  [
+    'https://www.facebook.com/100011095422941/videos/682777838768724/UzpfSTEwMDAyODQzOTUyOTQyMDoyNjgxOTk2NDM4MjAzNTM/',
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=682777838768724',
   ],
   [
     'http://www.facebook.com/v/203603585296',

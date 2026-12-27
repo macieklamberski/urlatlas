@@ -36,7 +36,8 @@ const postPlugin = '{?href}'
 // publisher. The watch page answers 302 to the publisher's page, and both refuse framing. The
 // pre-plugin frame names the video in `video_id`, and the Flash player in the path. A reel's id is
 // its video's id, and a plugin plays it named by its reel page. A list segment, as `vb.{n}`, may
-// sit between `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's
+// sit between `videos` and the video id, and a share token may follow the id. `photo.php` names a
+// video by `v` and a photo by `fbid`. `permalink.php` and `story.php` name a post by its owner's
 // id and its own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid`
 // alone: the plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
 // An album's `set` is `a.` and its id, which older links follow with one or more numbers, and the
@@ -89,6 +90,10 @@ const embeds = embedRows([
       '{scheme}://{host}/{page}/videos/{videoId}',
       '{scheme}://{host}/{page}/videos/{list}/{videoId}/',
       '{scheme}://{host}/{page}/videos/{list}/{videoId}',
+      '{scheme}://{host}/{page}/videos/{videoId}/{token}/',
+      '{scheme}://{host}/{page}/videos/{videoId}/{token}',
+      '{scheme}://{host}/video.php?v={videoId}',
+      '{scheme}://{host}/photo.php?v={videoId}',
       '{scheme}://{host}/video/embed?video_id={videoId}',
       '{scheme}://{host}/v/{videoId}',
       '{scheme}://{host}/reel/{videoId}/',

@@ -241,12 +241,12 @@ const embedCases: Array<EmbedCase> = [
   [
     'https://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
     'track',
-    { scheme: 'https', trackId: '2386923495', slug: 'linear-digressions-ai' },
+    { scheme: 'https', trackId: '2386923495', file: 'linear-digressions-ai.mp3' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
     'track',
-    { scheme: 'https', trackId: '2386923495', slug: 'linear-digressions-ai' },
+    { scheme: 'https', trackId: '2386923495', file: 'linear-digressions-ai.mp3' },
   ],
   [
     'https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/oc32m',
@@ -298,6 +298,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/2386923495',
+  ],
+  [
+    'https://feeds.soundcloud.com/stream/368682710-animo2011-init.m4a',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/368682710',
   ],
   [
     'http://feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
