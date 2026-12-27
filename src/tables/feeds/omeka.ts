@@ -13,12 +13,12 @@ const feeds = feedRows([
   // takes the first row its values fill.
   {
     key: 'items',
-    main: '{scheme}://{host}{/base*}/items/browse/{page}?output=rss2',
+    main: '{scheme}://{host}{/base*}/items/browse/{pageNumber}?output=rss2',
     format: 'rss',
   },
   {
     key: 'items',
-    main: '{scheme}://{host}{/base*}/items/browse/{page}?output=atom',
+    main: '{scheme}://{host}{/base*}/items/browse/{pageNumber}?output=atom',
     format: 'atom',
   },
   {
