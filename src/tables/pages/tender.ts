@@ -10,7 +10,7 @@ const pageHosts = { exact: [portalHostRegex], tenant: hosts.tenant }
 
 // A discussion's id leads its path segment, and `new.atom` under a category is the form for a
 // new discussion.
-const discussionRegex = /^\d+[^/]*$/
+const discussionRegex = /^\d+(?:[^\d/][^/]*)?$/
 
 export const checks = { discussion: discussionRegex }
 
