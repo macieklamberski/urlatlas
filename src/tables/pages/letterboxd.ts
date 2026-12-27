@@ -8,7 +8,6 @@ export const hosts = { exact: ['letterboxd.com', 'www.letterboxd.com'] }
 export const checks = { username: dotlessRegex }
 
 const pages = urlRows([
-  { key: 'journal', main: '{scheme}://letterboxd.com/journal{/tail*}' },
   { key: 'member', main: '{scheme}://letterboxd.com/{username}{/tail*}' },
   // A films page reads as its member's page, and carries the member's avatar.
   { key: 'films', main: '{scheme}://letterboxd.com/{username}/films/', isBuildOnly: true },

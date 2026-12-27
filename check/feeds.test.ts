@@ -67,8 +67,6 @@ const openQueryPages = [
 // Pages whose own name is a feed word.
 const feedWordPages = [
   ...openQueryPages,
-  'https://www.bing.com/news/search?q=rss&format=rss',
-  'https://www.bing.com/search?q=rss&format=rss',
   'https://b.hatena.ne.jp/q/rss?mode=rss',
   'https://index.medium.com/feed',
   'https://index.medium.com/feed/tagged/work',

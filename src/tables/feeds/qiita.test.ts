@@ -13,8 +13,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://qiita.com/organizations/example/activities.atom', { key: 'qiita:organization' }],
   ['https://qiita.com/popular-items/feed', { key: 'qiita:popular' }],
   ['https://qiita.com/popular-items/feed.atom', { key: 'qiita:popular' }],
-  ['https://qiita.com/official-columns/feed/', { key: 'qiita:zine', format: 'rss' }],
-  ['https://qiita.com/official-columns/feed/atom/', { key: 'qiita:zine', format: 'atom' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -29,10 +27,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.qiita.com/alice/feed', 'http://qiita.com/alice/feed'],
-  [
-    'http://www.qiita.com/official-columns/feed/atom/',
-    'http://qiita.com/official-columns/feed/atom/',
-  ],
 ]
 
 describe('qiita', () => {
@@ -103,20 +97,6 @@ describe('qiita', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the Qiita Zine RSS feed', () => {
-      const value = {}
-      const expected = 'https://qiita.com/official-columns/feed/'
-
-      expect(qiita.getFeedUrl('zine', { values: value, format: 'rss' })).toBe(expected)
-    })
-
-    it('should build the Qiita Zine Atom feed', () => {
-      const value = {}
-      const expected = 'https://qiita.com/official-columns/feed/atom/'
-
-      expect(qiita.getFeedUrl('zine', { values: value, format: 'atom' })).toBe(expected)
-    })
-
     it('should build the popular items feed', () => {
       const expected = 'https://qiita.com/popular-items/feed'
 

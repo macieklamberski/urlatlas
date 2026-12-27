@@ -1,11 +1,9 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 
-// Qiita serves the user, tag and popular feeds at `/feed.atom` too. The literal rows read before
-// `/{username}/feed`, so a user named popular-items or official-columns reads as the site feed.
+// Qiita serves the user, tag and popular feeds at `/feed.atom` too. The popular row reads before
+// `/{username}/feed`, so a user named popular-items reads as the popular feed.
 const feeds = feedRows([
-  { key: 'zine', main: '{scheme}://qiita.com/official-columns/feed/', format: 'rss' },
-  { key: 'zine', main: '{scheme}://qiita.com/official-columns/feed/atom/', format: 'atom' },
   {
     key: 'popular',
     main: '{scheme}://qiita.com/popular-items/feed',

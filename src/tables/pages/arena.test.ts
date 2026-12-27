@@ -20,13 +20,11 @@ const pageCases: Array<PageCase> = [
     'channel',
     { username: 'bob-jones', channel: 'good-sign-offs' },
   ],
-  ['https://www.are.na/editorial', 'editorial', {}],
 ]
 
 const edgePageCases: Array<PageCase> = [
   ['https://are.na/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones' }],
-  ['https://www.are.na/Editorial/learning-to-float', 'editorial', {}],
 ]
 
 const refusedPageValues: Array<string> = [
