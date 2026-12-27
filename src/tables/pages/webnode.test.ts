@@ -85,6 +85,13 @@ describe('webnode', () => {
     expectRead(webnode, [value, key, params], false, { base: [] })
   })
 
+  it('should write a later page of the feed list as the list', () => {
+    const value = 'https://erin.webnode.cz/rss/newscbm_1/3/'
+    const expected = 'https://erin.webnode.cz/rss/'
+
+    expect(webnode.getMainUrl(value)).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeRootPageCases)(
       'should read %s as the %s page under its origin',
