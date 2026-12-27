@@ -15,11 +15,7 @@ const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{name}{/tail*}' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/topic/{topic}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}/{blog}{/tail*}' },
-  {
-    key: 'blog',
-    main: '{scheme}://{host}{/base*}{/tail*}',
-    aliases: ['{scheme}://{host}/rss.xml'],
-  },
+  { key: 'blog', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
 export const hubspot = definePageUrls(pages, { hosts, checks, lenient: { textCase: true } })

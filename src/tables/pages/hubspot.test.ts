@@ -63,13 +63,6 @@ const rootPageCases: Array<PageCase> = [
 const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice']
 
 describe('hubspot', () => {
-  it('should write the feed of a root blog as the blog', () => {
-    const value = 'https://12345.hs-sites.com/rss.xml'
-    const expected = 'https://12345.hs-sites.com/'
-
-    expect(hubspot.getMainUrl(value)).toBe(expected)
-  })
-
   it('should read a capitalized route word as a lenient match', () => {
     const value = 'https://example.com/blog/Topic/news'
     const options = { isAnyHost: true }

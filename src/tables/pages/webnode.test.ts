@@ -42,7 +42,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://erin.webnode.cz/rss/newscbm_1/3/',
     'site',
-    { scheme: 'https', host: 'erin.webnode.cz' },
+    { list: 'newscbm_1', page: '3', scheme: 'https', host: 'erin.webnode.cz' },
   ],
   [
     'https://erin.webnode.cz/blog/',
@@ -90,6 +90,12 @@ describe('webnode', () => {
     const expected = 'https://erin.webnode.cz/rss/'
 
     expect(webnode.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should not write a feed of the site as the feed list', () => {
+    const value = 'https://erin.webnode.cz/rss/all.xml'
+
+    expect(webnode.getMainUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
