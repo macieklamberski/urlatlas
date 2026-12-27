@@ -96,6 +96,11 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.habr.com/ru/rss/articles/', 'https://habr.com/rss/articles/'],
 ]
 
+const builtFeedUrls = [
+  'https://habr.com/rss/articles/top/weekly/',
+  'https://habr.com/rss/news/top/weekly/',
+]
+
 describe('habr', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -188,6 +193,13 @@ describe('habr', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = habr.readUrl(value)
+      const built = feed && habr.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the articles feed without a language', () => {
       const expected = 'https://habr.com/rss/articles/'
 

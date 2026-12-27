@@ -2,11 +2,17 @@ import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks } from '../pages/habr.js'
 
-// The first row of a key is the feed Habr's pages link or, for a user, the one that link redirects
-// to. The hub and user spellings below it serve the same items, and a top listing is the same feed
-// sorted. A feed under a language prefix, as `/ru/rss/articles/` or `/en/rss/articles/`, serves the
+// The main URL of a key is the feed Habr's pages link or, for a user, the one that link redirects
+// to. The hub and user aliases serve the same items, and a top listing is the same feed sorted. One
+// that names a period sits on top, since a build takes the first row its values fill. A feed under a language prefix, as `/ru/rss/articles/` or `/en/rss/articles/`, serves the
 // same entries as the one without it.
 const feeds = feedRows([
+  // Removal candidate: a feed of one setting the reader picks.
+  {
+    key: 'articles',
+    main: '{scheme}://habr.com/rss/articles/top/{period}/',
+    aliases: ['{scheme}://habr.com/{language}/rss/articles/top/{period}/'],
+  },
   {
     key: 'articles',
     main: '{scheme}://habr.com/rss/articles/',
@@ -20,20 +26,14 @@ const feeds = feedRows([
   },
   // Removal candidate: a feed of one setting the reader picks.
   {
-    key: 'articles',
-    main: '{scheme}://habr.com/rss/articles/top/{period}/',
-    aliases: ['{scheme}://habr.com/{language}/rss/articles/top/{period}/'],
+    key: 'news',
+    main: '{scheme}://habr.com/rss/news/top/{period}/',
+    aliases: ['{scheme}://habr.com/{language}/rss/news/top/{period}/'],
   },
   {
     key: 'news',
     main: '{scheme}://habr.com/rss/news/',
     aliases: ['{scheme}://habr.com/{language}/rss/news/'],
-  },
-  // Removal candidate: a feed of one setting the reader picks.
-  {
-    key: 'news',
-    main: '{scheme}://habr.com/rss/news/top/{period}/',
-    aliases: ['{scheme}://habr.com/{language}/rss/news/top/{period}/'],
   },
   {
     key: 'hub-posts',

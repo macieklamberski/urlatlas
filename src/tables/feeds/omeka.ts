@@ -9,6 +9,18 @@ import { checks, hosts } from '../pages/omeka.js'
 // than the dropped parameters makes a feed the filtered items one. The short `/items` route and an
 // item shown inside an exhibit serve the same feeds, so they are claimed under the same keys.
 const feeds = feedRows([
+  // The browse serves the items feed page by page. Above the rows without a page, since a build
+  // takes the first row its values fill.
+  {
+    key: 'items',
+    main: '{scheme}://{host}{/base*}/items/browse/{page}?output=rss2',
+    format: 'rss',
+  },
+  {
+    key: 'items',
+    main: '{scheme}://{host}{/base*}/items/browse/{page}?output=atom',
+    format: 'atom',
+  },
   {
     key: 'items',
     main: '{scheme}://{host}{/base*}/items/browse?output=rss2{&query*}',
@@ -27,17 +39,6 @@ const feeds = feedRows([
       '{scheme}://{host}{/base*}/items?output=atom',
       '{scheme}://{host}{/base*}/?output=atom',
     ],
-  },
-  // The browse serves the items feed page by page.
-  {
-    key: 'items',
-    main: '{scheme}://{host}{/base*}/items/browse/{page}?output=rss2',
-    format: 'rss',
-  },
-  {
-    key: 'items',
-    main: '{scheme}://{host}{/base*}/items/browse/{page}?output=atom',
-    format: 'atom',
   },
   {
     key: 'filtered-items',

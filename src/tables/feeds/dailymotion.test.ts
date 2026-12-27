@@ -22,6 +22,12 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
 ]
 
+const builtFeedUrls = [
+  'https://www.dailymotion.com/rss/user/Euronews-en/2',
+  'https://www.dailymotion.com/rss/playlist/x5e4h5/2',
+  'https://www.dailymotion.com/rss/relevance/lang/es/search/cats/0',
+]
+
 describe('dailymotion', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -219,6 +225,13 @@ describe('dailymotion', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = dailymotion.readUrl(value)
+      const built = feed && dailymotion.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the trending feed', () => {
       const value = 'trending'
       const expected = 'https://www.dailymotion.com/rss/trending'

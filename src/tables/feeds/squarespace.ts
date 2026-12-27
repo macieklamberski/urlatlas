@@ -48,6 +48,12 @@ const feeds = feedRows([
     main: '{scheme}://{host}/{collection}?tag={tag}&format=rss',
     aliases: ['{scheme}://{host}/{collection}/tag/{tag}?format=rss'],
   },
+  // Above the row without a parent, since a build takes the first row its values fill.
+  {
+    key: 'collection',
+    main: '{scheme}://{host}/{parent}/{collection}?format=rss',
+    format: 'rss',
+  },
   {
     key: 'collection',
     main: '{scheme}://{host}/{collection}?format=rss',
@@ -64,11 +70,6 @@ const feeds = feedRows([
     main: '{scheme}://{host}/?format=rss',
     format: 'rss',
     aliases: ['{scheme}://{host}/?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt'],
-  },
-  {
-    key: 'collection',
-    main: '{scheme}://{host}/{parent}/{collection}?format=rss',
-    format: 'rss',
   },
   // A row of its own, since only a newer site redirects it to `?format=rss`. A Squarespace 5
   // site serves the feed here and a page there.
