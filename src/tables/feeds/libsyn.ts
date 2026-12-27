@@ -2,8 +2,8 @@ import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks, hosts } from '../pages/libsyn.js'
 
-// A row that takes more values sits above the ones that take fewer, since a build takes the first row
-// its values fill.
+// A row that takes more values sits above the ones that take fewer, since a build takes the first
+// row its values fill.
 const feeds = feedRows([
   // A build given a destination takes this row, and a read takes the one below `/rss`.
   {
