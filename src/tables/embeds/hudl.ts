@@ -17,7 +17,7 @@ const embeds = embedRows([
     main: 'https://www.hudl.com/embed/video/{id}',
     page: { main: 'https://www.hudl.com/video/{id}' },
   },
-  // The page of a numbered reel answers 301 to its video's page. Another reel has no known page.
+  // The page of a numbered reel answers 301 to its video, and any other to the athlete's profile.
   {
     key: 'athlete',
     main: 'https://www.hudl.com/embed/athlete/{athleteId}/highlights/{reel}',

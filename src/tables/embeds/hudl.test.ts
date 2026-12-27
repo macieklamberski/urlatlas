@@ -135,7 +135,7 @@ describe('hudl', () => {
   })
 
   it('should build no page for a reel that is no number', () => {
-    const value = 'https://www.hudl.com/embed/athlete/3949971/highlights/207852394a'
+    const value = 'https://www.hudl.com/embed/athlete/15370417/highlights/5fdd6cc8b3d2ee108cc3709f'
 
     expect(hudl.getPageUrl(value)).toBeUndefined()
   })
