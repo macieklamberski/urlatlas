@@ -30,6 +30,16 @@ const anyHostPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', blog: 'blog' },
   ],
   ['https://example.com/', 'blog', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/rss.xml', 'blog', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/blog/rss.xml',
+    'blog',
+    { scheme: 'https', host: 'example.com', blog: 'blog' },
+  ],
+]
+
+const rootFeedPageCases: Array<PageCase> = [
+  ['https://12345.hs-sites.com/rss.xml', 'blog', { scheme: 'https', host: '12345.hs-sites.com' }],
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -53,6 +63,13 @@ const rootPageCases: Array<PageCase> = [
 const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice']
 
 describe('hubspot', () => {
+  it('should write the feed of a root blog as the blog', () => {
+    const value = 'https://12345.hs-sites.com/rss.xml'
+    const expected = 'https://12345.hs-sites.com/'
+
+    expect(hubspot.getMainUrl(value)).toBe(expected)
+  })
+
   it('should read a capitalized route word as a lenient match', () => {
     const value = 'https://example.com/blog/Topic/news'
     const options = { isAnyHost: true }
@@ -65,6 +82,10 @@ describe('hubspot', () => {
 
   it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
     expectRead(hubspot, [value, key, params], false, { isAnyHost: true })
+  })
+
+  it.each(rootFeedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+    expectRead(hubspot, [value, key, params], false)
   })
 
   it.each(rootPageCases)(
