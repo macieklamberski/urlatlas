@@ -1,10 +1,8 @@
 import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
+import { slashlessRegex } from '../../utils/urls.js'
 
-// The form's own route, `/embed/`, names no campaign.
-const slugRegex = /^(?!embed$)[^/]+$/i
-
-const checks = { slug: slugRegex }
+const checks = { slug: slashlessRegex }
 
 // The campaign page names the same campaign as its form. `amount` prefills the donation,
 // `default_interval` picks a one-time or a recurring gift and `language` the form's language. www
