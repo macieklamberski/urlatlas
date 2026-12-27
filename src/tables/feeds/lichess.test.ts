@@ -114,6 +114,10 @@ describe('lichess', () => {
       expect(lichess.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
+    it('should return undefined for a blog feed without a user', () => {
+      expect(lichess.getFeedUrl('blog')).toBeUndefined()
+    })
+
     it('should build the community feed', () => {
       const value = {}
       const expected = 'https://lichess.org/blog/community.atom'

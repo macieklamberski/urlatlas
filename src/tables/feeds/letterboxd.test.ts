@@ -17,6 +17,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://www.letterboxd.com/alice/rss/', 'http://letterboxd.com/alice/rss/'],
   ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
 ]
 

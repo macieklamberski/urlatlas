@@ -13,6 +13,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
   ['https://www.myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
 ]
 
@@ -28,6 +29,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'http://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
+    'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
+  ],
   [
     'https://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
     'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
@@ -133,6 +138,12 @@ describe('myanimelist', () => {
 
     it('should return undefined for a feed URL without a list type', () => {
       const value = 'http://myanimelist.net/rss.php?u=AliceFox'
+
+      expect(myanimelist.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a list feed on another host', () => {
+      const value = 'http://example.com/rss.php?type=rw&u=AliceFox'
 
       expect(myanimelist.getMainFeedUrl(value)).toBeUndefined()
     })

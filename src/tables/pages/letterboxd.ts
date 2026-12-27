@@ -13,4 +13,4 @@ const pages = urlRows([
   { key: 'films', main: '{scheme}://letterboxd.com/{username}/films/', isBuildOnly: true },
 ])
 
-export const letterboxd = definePageUrls(pages, { checks, lenient: { textCase: true } })
+export const letterboxd = definePageUrls(pages, { checks })
