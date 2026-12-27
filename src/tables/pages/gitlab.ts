@@ -30,7 +30,8 @@ const feedFeatureRegex = /^(?:issues|merge_requests|releases|tags)$/i
 
 // A group page and its tabs sit under /groups/, its subgroups up to the `/-/` separator, and a user
 // page under /users/. A project page ends its path at the separator, and a legacy project URL puts
-// `tree` or `commits` straight after the project path. A namespace alone is one segment.
+// the route, as `tree` or `wikis`, straight after the project path. A namespace alone is one
+// segment.
 const pages = urlRows([
   // GitLab's own subdomains, such as about.gitlab.com, are its marketing and docs sites.
   { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },
@@ -90,12 +91,55 @@ const pages = urlRows([
   { key: 'branch', main: '{scheme}://{host}{/project*}/tree/{branch}{/file*}' },
   {
     key: 'branch',
+    main: '{scheme}://{host}{/project*}/-/blob/{branch}{/file*}',
+    aliases: ['{scheme}://{host}{/project*}/blob/{branch}{/file*}'],
+  },
+  {
+    key: 'branch',
     main: '{scheme}://{host}{/project*}/commits/{branch}',
     aliases: ['{scheme}://{host}{/project*}/commits/{branch}.atom'],
   },
   { key: 'branch', main: '{scheme}://{host}{/project*}/tree/{branch}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/commits' },
   { key: 'project', main: '{scheme}://{host}{/project*}/tree' },
+  // GitLab reserves the first three routes as project names, and no public project or group is
+  // named `merge_requests`. `issues`, `tags` and `pipelines` name real projects, as valot's
+  // `/valot/extensions/official/tags`. See: https://docs.gitlab.com/user/reserved_names/.
+  {
+    key: 'project',
+    main: '{scheme}://{host}{/project*}/-/raw{/page*}',
+    aliases: ['{scheme}://{host}{/project*}/raw{/page*}'],
+  },
+  {
+    key: 'project',
+    main: '{scheme}://{host}{/project*}/-/blame{/page*}',
+    aliases: ['{scheme}://{host}{/project*}/blame{/page*}'],
+  },
+  {
+    key: 'project',
+    main: '{scheme}://{host}{/project*}/-/wikis',
+    aliases: ['{scheme}://{host}{/project*}/wikis'],
+  },
+  {
+    key: 'project',
+    main: '{scheme}://{host}{/project*}/-/wikis{/page*}',
+    aliases: ['{scheme}://{host}{/project*}/wikis{/page*}'],
+  },
+  {
+    key: 'project',
+    main: '{scheme}://{host}{/project*}/-/merge_requests',
+    aliases: [
+      '{scheme}://{host}{/project*}/merge_requests',
+      '{scheme}://{host}{/project*}/merge_requests.atom',
+      '{scheme}://{host}{/project*}/merge_requests?format={format}',
+    ],
+    checks: { format: feedFormatRegex },
+  },
+  {
+    key: 'project',
+    main: '{scheme}://{host}{/project*}/-/merge_requests{/page*}',
+    aliases: ['{scheme}://{host}{/project*}/merge_requests{/page*}'],
+  },
   {
     key: 'project',
     main: '{scheme}://{host}{/project*}',
@@ -104,8 +148,6 @@ const pages = urlRows([
       // The feeds of a project with no separator.
       '{scheme}://{host}{/project*}/issues.atom',
       '{scheme}://{host}{/project*}/issues?format={format}',
-      '{scheme}://{host}{/project*}/merge_requests.atom',
-      '{scheme}://{host}{/project*}/merge_requests?format={format}',
       '{scheme}://{host}{/project*}/tags?format={format}',
     ],
   },

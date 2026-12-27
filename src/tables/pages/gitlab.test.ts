@@ -581,6 +581,124 @@ const feedPageCases: Array<PageCase> = [
   ],
 ]
 
+const legacyPageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/staltz/manyverse/wikis/roadmap',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['staltz', 'manyverse'],
+      page: ['roadmap'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/wikis',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/staltz/manyverse/blob/master/README.md',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['staltz', 'manyverse'],
+      branch: 'master',
+      file: ['README.md'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/raw/main/README.md',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      page: ['main', 'README.md'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/blame/main/README.md',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      page: ['main', 'README.md'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/merge_requests',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/merge_requests/1',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      page: ['1'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/valot/extensions/official/tags',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['valot', 'extensions', 'official', 'tags'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/pisgah.dev/openshift/ci/pipelines',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['pisgah.dev', 'openshift', 'ci', 'pipelines'],
+      scheme: 'https',
+    },
+  ],
+]
+
+const legacyPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://gitlab.com/staltz/manyverse/wikis/roadmap',
+    'https://gitlab.com/staltz/manyverse/-/wikis/roadmap',
+  ],
+  ['https://gitlab.com/gitlab-org/cli/wikis', 'https://gitlab.com/gitlab-org/cli/-/wikis'],
+  [
+    'https://gitlab.com/staltz/manyverse/blob/master/README.md',
+    'https://gitlab.com/staltz/manyverse/-/blob/master/README.md',
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/raw/main/README.md',
+    'https://gitlab.com/gitlab-org/cli/-/raw/main/README.md',
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/blame/main/README.md',
+    'https://gitlab.com/gitlab-org/cli/-/blame/main/README.md',
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/merge_requests',
+    'https://gitlab.com/gitlab-org/cli/-/merge_requests',
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/merge_requests/1',
+    'https://gitlab.com/gitlab-org/cli/-/merge_requests/1',
+  ],
+]
+
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://gitlab.com/explore/projects/topics/python.atom',
@@ -657,7 +775,11 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://gitlab.com/inkscape/inkscape/issues.atom', 'https://gitlab.com/inkscape/inkscape'],
   [
     'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
-    'https://gitlab.com/inkscape/inkscape',
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
+    'https://gitlab.com/inkscape/inkscape/-/merge_requests',
   ],
   ['https://gitlab.com/inkscape/inkscape/tags?format=atom', 'https://gitlab.com/inkscape/inkscape'],
   [
@@ -697,6 +819,14 @@ describe('gitlab', () => {
   })
 
   it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+    expectMainUrl(gitlab, [value, expected], false)
+  })
+
+  it.each(legacyPageCases)('should read %s as the %s page', (value, key, params) => {
+    expectRead(gitlab, [value, key, params], false)
+  })
+
+  it.each(legacyPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
     expectMainUrl(gitlab, [value, expected], false)
   })
 
