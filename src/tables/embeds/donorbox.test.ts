@@ -26,6 +26,7 @@ const embedCases: Array<EmbedCase> = [
     { slug: 'donation-form-248', default_interval: 'm' },
   ],
   ['https://donorbox.org/kde-community', 'form', { slug: 'kde-community' }],
+  ['https://donorbox.org/embed', 'form', { slug: 'embed' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -34,7 +35,6 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://donorbox.org/embed',
   'https://donorbox.org/embed/donation-form-248/x',
   'https://donorbox.org/embed/..%2Fx',
   'https://donorbox.org/nonprofit-blog/end-of-year-giving-statistics',

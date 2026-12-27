@@ -50,6 +50,17 @@ const embedCases: Array<EmbedCase> = [
     { user: 'photogmusic', slug: 'no-filter' },
   ],
   ['https://www.mixcloud.com/discover/jazz/', 'show', { user: 'discover', slug: 'jazz' }],
+  ['https://www.mixcloud.com/widget/iframe/', 'show', { user: 'widget', slug: 'iframe' }],
+  [
+    'https://www.mixcloud.com/widget/iframe/?feed=%2Fcategories%2Fhouse%2Ftop%2F',
+    'show',
+    { user: 'widget', slug: 'iframe' },
+  ],
+  [
+    'https://www.mixcloud.com/widget/iframe/?feed=%2Fphotogmusic%2F',
+    'show',
+    { user: 'widget', slug: 'iframe' },
+  ],
   [
     'https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2FMoonyTj%2Fplaylists%2Finterseccionesradio%2F',
     'playlist',
@@ -76,9 +87,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
 ]
 
 const refusedEmbedValues: Array<string> = [
-  'https://www.mixcloud.com/widget/iframe/',
-  'https://www.mixcloud.com/widget/iframe/?feed=%2Fcategories%2Fhouse%2Ftop%2F',
-  'https://www.mixcloud.com/widget/iframe/?feed=%2Fphotogmusic%2F',
+  'https://player-widget.mixcloud.com/widget/iframe/?feed=%2Fphotogmusic%2F',
   'http://www.mixcloud.com/media/swf/player/mixcloudLoader.swf',
   'https://audio.mixcloud.com/x/y.m4a',
   'https://thumbnailer.mixcloud.com/unsafe/cover.jpg',
