@@ -391,9 +391,13 @@ describe('googlesheets', () => {
     expect(googlesheets.getPageUrl(value)).toBe(expected)
   })
 
-  it.todo('should read a published sheet whose path doubles the slash before its id', () => {
-    // `/spreadsheets/d/e//2PACX-…/pubhtml` answers 404, and real frames carry it. Reading it needs
-    // the `slashRun` mark, which rests on a fetch the spelling serves the same sheet.
+  it('should write a published sheet whose path doubles the slash before its id', () => {
+    const value =
+      'https://docs.google.com/spreadsheets/d/e//2PACX-1vRu96x6GEP9i0hMcHTcR72FzgU8LHKu6nY0-GPLiy2K6jl5GCvWuF-S7BlG1yLaZRyISf_OQ2ODnryr/pubhtml?gid=1173473883&single=true'
+    const expected =
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vRu96x6GEP9i0hMcHTcR72FzgU8LHKu6nY0-GPLiy2K6jl5GCvWuF-S7BlG1yLaZRyISf_OQ2ODnryr/pubhtml?gid=1173473883&single=true'
+
+    expect(googlesheets.getMainUrl(value)).toBe(expected)
   })
 
   it('should write a link whose ampersands are entities as its main URL', () => {

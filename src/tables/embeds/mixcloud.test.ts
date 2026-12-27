@@ -50,6 +50,16 @@ const embedCases: Array<EmbedCase> = [
     { user: 'photogmusic', slug: 'no-filter' },
   ],
   ['https://www.mixcloud.com/discover/jazz/', 'show', { user: 'discover', slug: 'jazz' }],
+  [
+    'https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2FMoonyTj%2Fplaylists%2Finterseccionesradio%2F',
+    'playlist',
+    { user: 'MoonyTj', playlist: 'interseccionesradio' },
+  ],
+  [
+    'https://www.mixcloud.com/widget/iframe/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fjc_soulROCKS%2Fplaylists%2Fprogressive-soul%2F&hide_cover=1',
+    'playlist',
+    { user: 'jc_soulROCKS', playlist: 'progressive-soul' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -100,6 +110,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.mixcloud.com/media/swf/player/mixcloudLoader.swf?feed=http%3A%2F%2Fwww.mixcloud.com%2FFakeIDRadio%2F4-natty-champs%2F&embed_type=widget_standard',
     'https://www.mixcloud.com/widget/iframe/?feed=/FakeIDRadio/4-natty-champs/',
   ],
+  [
+    'https://player-widget.mixcloud.com/widget/iframe/?feed=https%3A%2F%2Fwww.mixcloud.com%2Femergingspecies%2Femsp-radio-wordplay-special%2F&hide_cover=1',
+    'https://www.mixcloud.com/widget/iframe/?feed=/emergingspecies/emsp-radio-wordplay-special/',
+  ],
+  [
+    'https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmusicismysanctuary%2Fbalance-581-hosted-by-spacewalker%2F&hide_cover=1',
+    'https://www.mixcloud.com/widget/iframe/?feed=/musicismysanctuary/balance-581-hosted-by-spacewalker/',
+  ],
+  [
+    'https://player-widget.mixcloud.com/?feed=%2Femergingspecies%2Femsp-radio-wordplay-special%2F',
+    'https://www.mixcloud.com/widget/iframe/?feed=/emergingspecies/emsp-radio-wordplay-special/',
+  ],
+  [
+    'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2FMoonyTj%2Fplaylists%2Finterseccionesradio%2F',
+    'https://www.mixcloud.com/widget/iframe/?feed=/MoonyTj/playlists/interseccionesradio/',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -113,6 +139,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.mixcloud.com/widget/iframe/?feed=/photogmusic/no-filter/',
     'https://www.mixcloud.com/photogmusic/no-filter/',
+  ],
+  [
+    'https://www.mixcloud.com/widget/iframe/?feed=/MoonyTj/playlists/interseccionesradio/',
+    'https://www.mixcloud.com/MoonyTj/playlists/interseccionesradio/',
   ],
 ]
 

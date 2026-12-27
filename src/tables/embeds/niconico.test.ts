@@ -47,6 +47,11 @@ const edgeEmbedCases: Array<EmbedCase> = [
   ],
   ['https://embed.nicovideo.jp/Watch/sm9', 'video', { videoId: 'sm9' }],
   ['https://embed.nicovideo.jp/watch/sm9/', 'video', { videoId: 'sm9' }],
+  [
+    'http://www.nicovideo.jp/thumb?v=sm10344',
+    'video',
+    { scheme: 'http', host: 'nicovideo.jp', videoId: 'sm10344' },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -76,6 +81,7 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://embed.nicovideo.jp/Watch/sm9/', 'https://embed.nicovideo.jp/watch/sm9'],
   ['https://www.nicovideo.jp/watch/lv346883570', 'https://live.nicovideo.jp/embed/lv346883570'],
+  ['http://www.nicovideo.jp/thumb?v=sm10344', 'https://embed.nicovideo.jp/watch/sm10344'],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [

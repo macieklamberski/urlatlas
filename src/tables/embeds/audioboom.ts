@@ -1,6 +1,6 @@
 import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
-import { digitsRegex, dotlessRegex, versionRegex } from '../../utils/urls.js'
+import { digitsRegex, dotlessRegex } from '../../utils/urls.js'
 
 // The player serves on embeds.audioboom.com and on the site's own hosts. audioboo.fm was the
 // pre-rename host and now serves another site, and old posts still carry it.
@@ -9,8 +9,10 @@ const embedHosts = {
 }
 
 // A post id is digits, and a share link hangs a slug off it. A slug holds no dot, so the audio
-// file `/posts/{id}-{slug}.mp3` is no player. A player version is `v` and digits.
-const checks = { postId: digitsRegex, slug: dotlessRegex, version: versionRegex }
+// file `/posts/{id}-{slug}.mp3` is no player. A player version is `v` and digits, or `hero`.
+const playerVersionRegex = /^(?:v\d+|hero)$/
+
+const checks = { postId: digitsRegex, slug: dotlessRegex, version: playerVersionRegex }
 
 // Every version of the player plays the post, and v4 is the current one. The post page names the
 // same post, and `/boos/` is the pre-rename route, which answers 301 to `/posts/`.

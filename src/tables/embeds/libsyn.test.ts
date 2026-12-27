@@ -85,6 +85,16 @@ const edgeEmbedCases: Array<EmbedCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://html5-player.libsyn.com/embed/episode/id/44046742/height/100/width//thumbnail/no',
+    'episode',
+    {
+      host: 'html5-player.libsyn.com',
+      id: '44046742',
+      options: ['height', '100', 'width', 'thumbnail', 'no'],
+      scheme: 'https',
+    },
+  ],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -127,6 +137,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://play.libsyn.com/embed/destination/id/12345/height/200/',
     'https://play.libsyn.com/embed/destination/id/12345/',
+  ],
+  [
+    'https://html5-player.libsyn.com/embed/episode/id/33017422/height/100/theme/legacy/thumbnail/yes/menu//direction/forward/tdest_id/120098/',
+    'https://play.libsyn.com/embed/episode/id/33017422/',
+  ],
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/time-start//height/90/',
+    'https://play.libsyn.com/embed/episode/id/41557470/',
   ],
 ]
 

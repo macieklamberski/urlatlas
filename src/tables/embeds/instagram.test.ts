@@ -110,6 +110,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.instagram.com/Reel/CdWN1jeOWr0/',
     'https://www.instagram.com/reel/CdWN1jeOWr0/embed/',
   ],
+  [
+    'https://www.instagram.com/p/B3r13aCHdXQ//embed',
+    'https://www.instagram.com/p/B3r13aCHdXQ/embed/',
+  ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [

@@ -18,7 +18,7 @@ const embeds = embedRows([
 // A widget keeps no parameter, as the `v=2` a copied snippet carries.
 const embedOptions = {
   isQueryKept: false,
-  lenient: { hostWww: true, slashRun: true, trailingSlash: true },
+  lenient: { hostWww: true, trailingSlash: true },
 }
 
 export const kickstarter = defineEmbedUrls(embeds, embedOptions)
