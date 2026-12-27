@@ -56,27 +56,53 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 
   // The feed methods on a table or on the table of one page.
   const onPage = (page: Pick<typeof urls, 'buildUrl' | 'buildUrls'>): FeedPage<Key> => {
+    // The format of the row that wrote a built URL, for a build that names none.
+    const getBuiltFormat = (
+      uri: string,
+      key: Key,
+      { values, rawValues, variant }: FeedBuildOptions,
+    ): FeedFormat | undefined => {
+      const builtRow = urls.rows.find((row) => {
+        if (row.key !== key || (variant !== undefined && row.variant !== variant)) {
+          return false
+        }
+
+        const select = (candidate: Row) => {
+          return candidate.main === row.main && candidate.variant === row.variant
+        }
+
+        return page.buildUrl(key, values, { rawValues, select }) === uri
+      })
+
+      return builtRow?.format
+    }
+
     return {
       getFeedUrl: (key, { values, rawValues, format, variant } = {}) => {
         return page.buildUrl(key, values, { rawValues, select: selectRow(format, variant) })
       },
-      getFeedEntry: (key, { values, rawValues, format, variant } = {}) => {
+      getFeedEntry: (key, options = {}) => {
+        const { values, rawValues, format, variant } = options
         const uri = page.buildUrl(key, values, { rawValues, select: selectRow(format, variant) })
 
         if (!uri) {
           return
         }
 
-        return { uri, hint: composeHint(key, format) }
+        return { uri, hint: composeHint(key, format ?? getBuiltFormat(uri, key, options)) }
       },
-      getFeedSpellings: (key, { values, rawValues, format, variant } = {}) => {
+      getFeedSpellings: (key, options = {}) => {
+        const { values, rawValues, format, variant } = options
         const uris = page.buildUrls(key, values, { rawValues, select: selectRow(format, variant) })
 
         if (uris.length === 0) {
           return
         }
 
-        return { uri: uris.length === 1 ? uris[0] : uris, hint: composeHint(key, format) }
+        return {
+          uri: uris.length === 1 ? uris[0] : uris,
+          hint: composeHint(key, format ?? getBuiltFormat(uris[0], key, options)),
+        }
       },
     }
   }

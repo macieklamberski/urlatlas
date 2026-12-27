@@ -297,6 +297,19 @@ describe('jinbo', () => {
       expect(jinbo.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(expected)
     })
 
+    it('should return the RSS posts feed with its format when none is given', () => {
+      const value = { username: 'bobworld' }
+      const expected: FeedEntry = {
+        uri: 'https://blog.jinbo.net/bobworld/rss',
+        hint: {
+          key: 'jinbo:posts',
+          format: 'rss',
+        },
+      }
+
+      expect(jinbo.getFeedEntry('posts', { values: value })).toEqual(expected)
+    })
+
     it('should return the RSS responses feed of a post with its hint and format', () => {
       const value = {
         username: 'alice',

@@ -287,6 +287,20 @@ describe('defineFeedUrls', () => {
       expect(value).toEqual(expected)
     })
 
+    it('should return the format of the row that built the feed when none is given', () => {
+      const formatFeeds = defineFeedUrls('example', [
+        { key: 'posts', main: 'https://www.example.com/{username}/{tag}.atom', format: 'atom' },
+        { key: 'posts', main: 'https://www.example.com/{username}.xml', format: 'rss' },
+      ])
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://www.example.com/alice.xml',
+        hint: { key: 'example:posts', format: 'rss' },
+      }
+
+      expect(formatFeeds.getFeedEntry('posts', { values: value })).toEqual(expected)
+    })
+
     it('should return undefined for a format no row of the key has', () => {
       const value = { username: 'alice' }
 
@@ -363,6 +377,28 @@ describe('defineFeedUrls', () => {
       expect(spellingFeeds.getFeedSpellings('posts', { values: value, format: 'atom' })).toEqual(
         expected,
       )
+    })
+
+    it('should return the format of the row that built the spellings when none is given', () => {
+      const formatFeeds = defineFeedUrls('example', [
+        {
+          key: 'posts',
+          main: '{scheme}://{host}/feed/',
+          format: 'rss',
+          aliases: ['{scheme}://{host}/?feed=rss'],
+        },
+        { key: 'posts', main: '{scheme}://{host}/feed/atom/', format: 'atom' },
+      ])
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const expected: FeedSpellings = {
+        uri: ['https://example.com/feed/', 'https://example.com/?feed=rss'],
+        hint: { key: 'example:posts', format: 'rss' },
+      }
+
+      expect(formatFeeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
 
     it('should return one spelling as a string', () => {
@@ -548,6 +584,20 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:products' },
       }
       const pageFeeds = siteFeeds.forSite(value)
+
+      expect(pageFeeds?.getFeedEntry('products')).toEqual(expected)
+    })
+
+    it('should return the format of the row that built the feed when none is given', () => {
+      const formatFeeds = defineFeedUrls('example', [
+        { key: 'products', main: '{scheme}://{host}/rss.php', format: 'rdf' },
+      ])
+      const value = 'https://example.com/about'
+      const expected: FeedEntry = {
+        uri: 'https://example.com/rss.php',
+        hint: { key: 'example:products', format: 'rdf' },
+      }
+      const pageFeeds = formatFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('products')).toEqual(expected)
     })

@@ -124,7 +124,7 @@ describe('fluxbb', () => {
       expect(fluxbb.getFeedEntry('posts', { values: value, format: 'rss' })).toEqual(expected)
     })
 
-    it('should return the feed of a forum with its hint', () => {
+    it('should return the feed of a forum with its hint and format', () => {
       const value = {
         scheme: 'https',
         host: 'example.com',
@@ -132,7 +132,7 @@ describe('fluxbb', () => {
       }
       const expected: FeedEntry = {
         uri: 'https://example.com/extern.php?action=feed&fid=3&type=atom',
-        hint: { key: 'fluxbb:forum' },
+        hint: { key: 'fluxbb:forum', format: 'atom' },
       }
 
       expect(fluxbb.getFeedEntry('forum', { values: value })).toEqual(expected)
