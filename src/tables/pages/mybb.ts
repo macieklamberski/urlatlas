@@ -3,7 +3,7 @@ import { urlRows } from '../../utils/rows.js'
 import { digitsRegex, profileActionRegex } from '../../utils/urls.js'
 
 // A board script or a rewritten page is a file, named with a dot.
-const fileRegex = /^.+\..+$/
+const fileRegex = /^.+\.[\s\S]+$/
 
 export const checks = {
   threadId: digitsRegex,

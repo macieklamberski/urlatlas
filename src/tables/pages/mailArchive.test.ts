@@ -66,4 +66,11 @@ describe('mailArchive', () => {
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     expect(mailArchive.readUrl(value)).toBeUndefined()
   })
+
+  it('should read a long run of at signs before a line break without slowing down', () => {
+    const value = `https://www.mail-archive.com/${'@'.repeat(200_000)}%0A!/`
+    const page = mailArchive.readUrl(value)
+
+    expect(page?.key).toBe('list')
+  })
 })

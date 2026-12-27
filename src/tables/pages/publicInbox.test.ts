@@ -135,4 +135,11 @@ describe('publicInbox', () => {
     expect(page?.key).toBe('help')
     expect(page?.isLenientMatch).toBe(true)
   })
+
+  it('should read a long run of at signs before a line break without slowing down', () => {
+    const value = `https://lore.kernel.org/list/${'@'.repeat(200_000)}%0A!/`
+    const page = publicInbox.readUrl(value)
+
+    expect(page?.key).toBe('message')
+  })
 })

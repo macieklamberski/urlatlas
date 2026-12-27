@@ -9,7 +9,7 @@ export const hosts = { exact: ['lore.kernel.org'] }
 const fileRegex = /^.*\.(?:html?|txt|json|xml|ico)$/i
 
 // Every Message-ID carries an `@`, and no route segment of an inbox does.
-const messageIdRegex = /^.*@.*$/
+const messageIdRegex = /^.*@[\s\S]*$/
 
 const isInbox = (value: string): boolean => {
   return !fileRegex.test(value)
