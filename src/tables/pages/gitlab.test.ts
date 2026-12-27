@@ -674,28 +674,12 @@ const legacyPageCases: Array<PageCase> = [
 const legacyPageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://gitlab.com/staltz/manyverse/wikis/roadmap',
-    'https://gitlab.com/staltz/manyverse/-/wikis/roadmap',
+    'https://gitlab.com/staltz/manyverse/wikis/roadmap',
   ],
-  ['https://gitlab.com/gitlab-org/cli/wikis', 'https://gitlab.com/gitlab-org/cli/-/wikis'],
+  // A folder inside the repository can be named after a route.
   [
-    'https://gitlab.com/staltz/manyverse/blob/master/README.md',
-    'https://gitlab.com/staltz/manyverse/-/blob/master/README.md',
-  ],
-  [
-    'https://gitlab.com/gitlab-org/cli/raw/main/README.md',
-    'https://gitlab.com/gitlab-org/cli/-/raw/main/README.md',
-  ],
-  [
-    'https://gitlab.com/gitlab-org/cli/blame/main/README.md',
-    'https://gitlab.com/gitlab-org/cli/-/blame/main/README.md',
-  ],
-  [
-    'https://gitlab.com/gitlab-org/cli/merge_requests',
-    'https://gitlab.com/gitlab-org/cli/-/merge_requests',
-  ],
-  [
-    'https://gitlab.com/gitlab-org/cli/merge_requests/1',
-    'https://gitlab.com/gitlab-org/cli/-/merge_requests/1',
+    'https://gitlab.com/gitlab-org/gitlab/blob/master/app/assets/javascripts/blob/viewer/index.js',
+    'https://gitlab.com/gitlab-org/gitlab/blob/master/app/assets/javascripts/blob/viewer/index.js',
   ],
 ]
 
@@ -775,11 +759,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://gitlab.com/inkscape/inkscape/issues.atom', 'https://gitlab.com/inkscape/inkscape'],
   [
     'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
-    'https://gitlab.com/inkscape/inkscape/-/merge_requests',
-  ],
-  [
-    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
-    'https://gitlab.com/inkscape/inkscape/-/merge_requests',
+    'https://gitlab.com/inkscape/inkscape/merge_requests',
   ],
   ['https://gitlab.com/inkscape/inkscape/tags?format=atom', 'https://gitlab.com/inkscape/inkscape'],
   [

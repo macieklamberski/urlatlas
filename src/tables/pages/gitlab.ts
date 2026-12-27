@@ -89,11 +89,7 @@ const pages = urlRows([
   },
   { key: 'branch', main: '{scheme}://{host}{/project*}/commits/{branch}{/file*}' },
   { key: 'branch', main: '{scheme}://{host}{/project*}/tree/{branch}{/file*}' },
-  {
-    key: 'branch',
-    main: '{scheme}://{host}{/project*}/-/blob/{branch}{/file*}',
-    aliases: ['{scheme}://{host}{/project*}/blob/{branch}{/file*}'],
-  },
+  { key: 'branch', main: '{scheme}://{host}{/project*}/blob/{branch}{/file*}' },
   {
     key: 'branch',
     main: '{scheme}://{host}{/project*}/commits/{branch}',
@@ -105,41 +101,20 @@ const pages = urlRows([
   // GitLab reserves the first three routes as project names, and no public project or group is
   // named `merge_requests`. `issues`, `tags` and `pipelines` name real projects, as valot's
   // `/valot/extensions/official/tags`. See: https://docs.gitlab.com/user/reserved_names/.
+  { key: 'project', main: '{scheme}://{host}{/project*}/raw{/page*}' },
+  { key: 'project', main: '{scheme}://{host}{/project*}/blame{/page*}' },
+  { key: 'project', main: '{scheme}://{host}{/project*}/wikis' },
+  { key: 'project', main: '{scheme}://{host}{/project*}/wikis{/page*}' },
   {
     key: 'project',
-    main: '{scheme}://{host}{/project*}/-/raw{/page*}',
-    aliases: ['{scheme}://{host}{/project*}/raw{/page*}'],
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/blame{/page*}',
-    aliases: ['{scheme}://{host}{/project*}/blame{/page*}'],
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/wikis',
-    aliases: ['{scheme}://{host}{/project*}/wikis'],
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/wikis{/page*}',
-    aliases: ['{scheme}://{host}{/project*}/wikis{/page*}'],
-  },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/merge_requests',
+    main: '{scheme}://{host}{/project*}/merge_requests',
     aliases: [
-      '{scheme}://{host}{/project*}/merge_requests',
       '{scheme}://{host}{/project*}/merge_requests.atom',
       '{scheme}://{host}{/project*}/merge_requests?format={format}',
     ],
     checks: { format: feedFormatRegex },
   },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/-/merge_requests{/page*}',
-    aliases: ['{scheme}://{host}{/project*}/merge_requests{/page*}'],
-  },
+  { key: 'project', main: '{scheme}://{host}{/project*}/merge_requests{/page*}' },
   {
     key: 'project',
     main: '{scheme}://{host}{/project*}',
