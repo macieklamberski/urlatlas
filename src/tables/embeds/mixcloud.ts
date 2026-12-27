@@ -2,13 +2,16 @@ import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 import { slashlessRegex } from '../../utils/urls.js'
 
+// The widget's own route, `/widget/iframe/`, is the player and names no account.
+const userRegex = /^(?!widget$)[^/]+$/i
+
 // A show is an account and a slug, each one segment of the path `feed` holds.
-const checks = { user: slashlessRegex, slug: slashlessRegex, playlist: slashlessRegex }
+const checks = { user: userRegex, slug: slashlessRegex, playlist: slashlessRegex }
 
 // The widget names a show by its path in `feed`. www answers 301 onto the widget host
 // player-widget.mixcloud.com, which plays the same `feed` at its root. The show's own page names
-// it too. A site route of two segments, as `/discover/jazz/`, reads as a show the widget answers
-// with an empty shell. So does a www widget whose `feed` no row reads.
+// it too. A site route of two segments, as
+// `/discover/jazz/`, reads as a show the widget answers with an empty shell.
 const embeds = embedRows([
   {
     key: 'show',
