@@ -58,7 +58,19 @@ const refusedEmbedValues: Array<string> = [
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://books.google.com/books?id=Gqz3UF5FbI0C&lpg=PP1&dq=mcafee&hl=de&pg=PP1&output=embed',
-    'https://books.google.com/books?id=Gqz3UF5FbI0C&output=embed&pg=PP1&dq=mcafee',
+    'https://books.google.com/books?id=Gqz3UF5FbI0C&output=embed&pg=PP1&dq=mcafee&hl=de',
+  ],
+  [
+    'https://books.google.com/books?id=Gqz3UF5FbI0C&hl=es-419&output=embed',
+    'https://books.google.com/books?id=Gqz3UF5FbI0C&output=embed&hl=es-419',
+  ],
+  [
+    'https://www.google.com/books/edition/_/Fp1ct-bKYdcC?hl=en&gbpv=1&pg=PA433',
+    'https://books.google.com/books?id=Fp1ct-bKYdcC&output=embed&pg=PA433&hl=en',
+  ],
+  [
+    'https://books.google.com/books/about/Ernest_Bevin.html?id=LOHsDwAAQBAJ&hl=fr',
+    'https://books.google.com/books?id=LOHsDwAAQBAJ&output=embed&hl=fr',
   ],
   [
     'https://books.google.com.au/books?id=3bm6g7DHDjAC&output=embed',
@@ -89,6 +101,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://books.google.com/books?id=Fp1ct-bKYdcC&pg=PA433&output=embed',
     'https://books.google.com/books?id=Fp1ct-bKYdcC&pg=PA433',
+  ],
+  [
+    'http://books.google.com/books?id=Gqz3UF5FbI0C&lpg=PP1&dq=mcafee&hl=de&pg=PP1&output=embed',
+    'https://books.google.com/books?id=Gqz3UF5FbI0C&pg=PP1&hl=de',
   ],
 ]
 
