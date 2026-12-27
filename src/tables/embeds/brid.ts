@@ -2,8 +2,8 @@ import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 
 // The player's path is the video, the partner and the player, and the partner number 1 plays the
-// video of any partner. A video and a player with no partner between them opens an error. The
-// player answers 404 to its route words in capitals.
+// video of any partner. With no partner between them, Brid takes the player's number for one and
+// opens an error. The player answers 404 to its route words in capitals.
 const embeds = embedRows([
   {
     key: 'video',
