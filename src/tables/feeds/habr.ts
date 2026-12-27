@@ -5,8 +5,8 @@ import { checks } from '../pages/habr.js'
 // The main URL of a key is the feed Habr's pages link or, for a user, the one that link redirects
 // to. The hub and user aliases serve the same items, and a top listing is the same feed sorted. One
 // that names a period sits on top, since a build takes the first row its values fill. A feed
-// under a language prefix, as `/ru/rss/articles/` or `/en/rss/articles/`, serves the same entries as
-// the one without it.
+// under a language prefix, as `/ru/rss/articles/` or `/en/rss/articles/`, serves the same entries
+// as the one without it.
 const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   {
