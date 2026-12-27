@@ -6,12 +6,6 @@ import { embedRows } from '../../utils/rows.js'
 // material page answers 301 onto it.
 const embedHosts = { exact: ['www.geogebra.org', 'geogebra.org', 'tube.geogebra.org'] }
 
-// The apps read these words in the id's place as the view to open, as `/classic/3d`.
-const materialIdRegex =
-  /^(?!(?:3d|calculator|cas|geometry|graphing|probability|spreadsheet|whiteboard)$)[^/]+$/i
-
-const checks = { materialId: materialIdRegex }
-
 // The calculator opens a material of any app by its id. The older share frame,
 // `/material/iframe/id/{id}` with its size and display options as `/{name}/{value}` pairs behind
 // the id, answers 410. The scientific, probability and spreadsheet routes read no id.
@@ -46,7 +40,6 @@ const embeds = embedRows([
 
 const embedOptions = {
   hosts: embedHosts,
-  checks,
   isQueryKept: false,
   isFragmentKept: false,
   lenient: { textCase: true },
