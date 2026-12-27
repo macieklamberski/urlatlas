@@ -31,6 +31,9 @@ const embeds = embedRows([
       `{scheme}://{host}/a/{workspace}/file/d/{id}{/tail*}${fileQuery}`,
       `{scheme}://{host}/file/u/{account}/d/{id}{/tail*}${fileQuery}`,
       '{scheme}://{host}/open?id={id}{&resourcekey}',
+      // The document viewer frames a Drive file by `srcid` and any other file by `url`.
+      '{scheme}://{host}/viewer?srcid={id}{&resourcekey}',
+      '{scheme}://{host}/a/{workspace}/viewer?srcid={id}{&resourcekey}',
     ],
     page: { main: 'https://drive.google.com/file/d/{id}/view' },
   },

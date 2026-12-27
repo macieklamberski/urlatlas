@@ -24,6 +24,14 @@ const refusedFileValues: Array<string> = [
 
 const fileMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://docs.google.com/viewer?srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&pid=explorer&efh=false&a=v&chrome=false&embedded=true',
+    'https://drive.usercontent.google.com/download?id=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&export=download&confirm=t',
+  ],
+  [
+    'https://docs.google.com/a/example.com/viewer?a=v&pid=explorer&chrome=false&embedded=true&srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&hl=en',
+    'https://drive.usercontent.google.com/download?id=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&export=download&confirm=t',
+  ],
+  [
     'https://drive.google.com/file/d/1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS/view/',
     'https://drive.usercontent.google.com/download?id=1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS&export=download&confirm=t',
   ],
