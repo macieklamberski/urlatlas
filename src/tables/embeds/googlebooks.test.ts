@@ -65,6 +65,10 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://books.google.com/books?id=Gqz3UF5FbI0C&output=embed&hl=es-419',
   ],
   [
+    'https://books.google.com/books?id=Gqz3UF5FbI0C&hl=de',
+    'https://books.google.com/books?id=Gqz3UF5FbI0C&output=embed&hl=de',
+  ],
+  [
     'https://www.google.com/books/edition/_/Fp1ct-bKYdcC?hl=en&gbpv=1&pg=PA433',
     'https://books.google.com/books?id=Fp1ct-bKYdcC&output=embed&pg=PA433&hl=en',
   ],
