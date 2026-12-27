@@ -60,18 +60,14 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
     const getBuiltFormat = (
       uri: string,
       key: Key,
-      { values, rawValues, variant }: FeedBuildOptions,
+      { values, rawValues }: FeedBuildOptions,
     ): FeedFormat | undefined => {
       const builtRow = urls.rows.find((row) => {
-        if (row.key !== key || (variant !== undefined && row.variant !== variant)) {
-          return false
-        }
-
         const select = (candidate: Row) => {
-          return candidate.main === row.main && candidate.variant === row.variant
+          return candidate.main === row.main
         }
 
-        return page.buildUrl(key, values, { rawValues, select }) === uri
+        return row.key === key && page.buildUrl(key, values, { rawValues, select }) === uri
       })
 
       return builtRow?.format
