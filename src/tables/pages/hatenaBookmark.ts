@@ -4,8 +4,9 @@ import { wordRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['b.hatena.ne.jp'] }
 
-// A Hatena ID starts with a letter and holds letters, digits, underscores and hyphens.
-const usernameRegex = /^[a-z][\w-]*$/i
+// A Hatena ID starts with a letter and holds letters, digits, underscores and hyphens. One letter
+// is no ID, so the search page `/q/rss` reads as no user's feed.
+const usernameRegex = /^[a-z][\w-]+$/i
 
 // The old search path names a text or a title search, which the search keeps as its `target`.
 const searchTargetRegex = /^(?:text|title)$/

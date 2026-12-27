@@ -30,7 +30,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://b.hatena.ne.jp/site/example.com?mode=rss&sort=eid', { key: 'hatena-bookmark:site' }],
   ['https://b.hatena.ne.jp/carol/bookmark.rss', { key: 'hatena-bookmark:bookmarks' }],
   ['https://b.hatena.ne.jp/site/bookmark.rss', { key: 'hatena-bookmark:bookmarks' }],
+  ['https://b.hatena.ne.jp/kakku22/rss', { key: 'hatena-bookmark:bookmarks' }],
   ['https://b.hatena.ne.jp/alice/bookmark.rss?tag=atom', { key: 'hatena-bookmark:user-tag' }],
+  ['https://b.hatena.ne.jp/alice/rss?tag=atom', { key: 'hatena-bookmark:user-tag' }],
   [
     'https://b.hatena.ne.jp/alice/bookmark.rss?tag=%E4%BD%90%E8%97%A4%E4%BA%9C%E7%B4%80',
     { key: 'hatena-bookmark:user-tag' },
@@ -50,6 +52,11 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://b.hatena.ne.jp/kakku22/rss', 'https://b.hatena.ne.jp/kakku22/bookmark.rss'],
+  [
+    'https://b.hatena.ne.jp/alice/rss?tag=atom',
+    'https://b.hatena.ne.jp/alice/bookmark.rss?tag=atom',
+  ],
   ['https://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
   ['http://b.hatena.ne.jp/hotentry/all.rss', 'http://b.hatena.ne.jp/hotentry.rss'],
   ['https://b.hatena.ne.jp/entrylist/all.rss', 'https://b.hatena.ne.jp/entrylist.rss'],

@@ -15,6 +15,8 @@ const feeds = feedRows([
     main: '{scheme}://vimeo.com/{username}/videos/rss',
     aliases: ['{scheme}://vimeo.com/{username}/videos/all/rss'],
   },
+  // The videos of other users that credit the user.
+  { key: 'appearances', main: '{scheme}://vimeo.com/{username}/videos/appears/rss' },
 ])
 
 export const vimeo = defineFeedUrls('vimeo', feeds, { checks: feedChecks })

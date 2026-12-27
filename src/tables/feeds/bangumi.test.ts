@@ -12,6 +12,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bgm.tv/feed/blog/all', { key: 'bangumi:blog' }],
   ['http://bgm.tv/feed/blog/all', { key: 'bangumi:blog' }],
   ['https://bangumi.tv/feed/blog/all', { key: 'bangumi:blog' }],
+  ['https://bgm.tv/feed/blog/anime', { key: 'bangumi:blog-category' }],
+  ['https://bangumi.tv/feed/blog/anime', { key: 'bangumi:blog-category' }],
 ]
 
 describe('bangumi', () => {
@@ -65,6 +67,15 @@ describe('bangumi', () => {
   })
 
   describe('forSite', () => {
+    it('should build a blog category feed on bgm.tv for a page on bangumi.tv', () => {
+      const value = 'https://bangumi.tv/'
+      const params = { category: 'anime' }
+      const expected = 'https://bgm.tv/feed/blog/anime'
+      const feedUrl = bangumi.forSite(value)?.getFeedUrl('blog-category', { values: params })
+
+      expect(feedUrl).toBe(expected)
+    })
+
     it('should build the collections feed on the host of a user page', () => {
       const value = 'https://bgm.tv/user/alice'
       const params = { username: 'alice' }
@@ -107,6 +118,13 @@ describe('bangumi', () => {
     it('should return the bgm.tv URL for a timeline feed on bangumi.tv', () => {
       const value = 'https://bangumi.tv/feed/user/alice/timeline'
       const expected = 'https://bgm.tv/feed/user/alice/timeline'
+
+      expect(bangumi.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should return the bgm.tv URL for a blog category feed on bangumi.tv', () => {
+      const value = 'https://bangumi.tv/feed/blog/anime'
+      const expected = 'https://bgm.tv/feed/blog/anime'
 
       expect(bangumi.getMainFeedUrl(value)).toBe(expected)
     })
