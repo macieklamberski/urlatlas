@@ -27,6 +27,17 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'example', domain: 'sokuho.org', scheme: 'https' },
   ],
+  [
+    'https://example.gurume.net/',
+    'blog',
+    { blog: 'example', domain: 'gurume.net', scheme: 'https' },
+  ],
+  ['https://example.ryokou.me/', 'blog', { blog: 'example', domain: 'ryokou.me', scheme: 'https' }],
+  [
+    'https://example.yarikomi.org/',
+    'blog',
+    { blog: 'example', domain: 'yarikomi.org', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
