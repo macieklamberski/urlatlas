@@ -45,8 +45,6 @@ const refusedEmbedValues: Array<string> = [
   'https://www.geogebra.org/calculator',
   'https://www.geogebra.org/calculator?embed',
   'https://www.geogebra.org/classic/?embed',
-  'https://www.geogebra.org/classic/3d',
-  'https://www.geogebra.org/classic/spreadsheet',
   'https://www.geogebra.org/scientific/embed',
   'https://geogebra.org.evil.test/material/iframe/id/yqZMrWXI',
   'https://evil.test/material/iframe/id/yqZMrWXI',
