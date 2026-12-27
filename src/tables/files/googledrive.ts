@@ -23,6 +23,8 @@ const files = urlRows([
       '{scheme}://{host}/download?id={id}{&resourcekey}',
       '{scheme}://{host}/uc?id={id}{&resourcekey}',
       '{scheme}://{host}/file/d/{id}{/tail*}{?resourcekey}',
+      // Drive answers 401 to the key behind `resourceKey`, as some publishers write it.
+      '{scheme}://{host}/file/d/{id}{/tail*}?resourceKey={resourcekey}',
       '{scheme}://{host}/a/{workspace}/file/d/{id}{/tail*}{?resourcekey}',
       '{scheme}://{host}/file/u/{account}/d/{id}{/tail*}{?resourcekey}',
       '{scheme}://{host}/open?id={id}{&resourcekey}',
