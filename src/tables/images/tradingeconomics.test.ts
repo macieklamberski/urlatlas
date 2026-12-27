@@ -9,6 +9,7 @@ const imageCases: Array<ImageCase> = [
     'chart',
     {
       scheme: 'https',
+      host: 'tradingeconomics.com',
       symbol: 'usareninf',
       d1: '2019-06-01',
       d2: '2024-06-01',
@@ -21,8 +22,6 @@ const imageCases: Array<ImageCase> = [
     'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&title=false&url2=/united-states/terms-of-trade',
     'chart',
     {
-      scheme: 'https',
-      host: 'd3fy651gv2fhd3.cloudfront.net',
       symbol: 'dxy',
       type: 'area',
       title: 'false',
@@ -45,64 +44,68 @@ const imageCases: Array<ImageCase> = [
 
 const imageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://tradingeconomics.com/charts/embed.png?s=usareninf&d1=2019-06-01&d2=2024-06-01&type=spline&h=300&w=600',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=usareninf&d1=2019-06-01&d2=2024-06-01&type=spline&h=300&w=600',
+  ],
+  [
     'https://ar.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://de.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://es.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://fr.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://id.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://jp.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://ko.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://pl.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://pt.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://ru.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://tr.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://zh.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'http://cdn.tradingeconomics.com/charts/germany-labour-costs.png?s=germanylabcos&v=201509080931h&d1=20050101&d2=20151231&url2=/euro-area/labour-costs',
-    'http://tradingeconomics.com/charts/embed.png?s=germanylabcos&d1=20050101&d2=20151231&url2=/euro-area/labour-costs',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=germanylabcos&d1=20050101&d2=20151231&url2=/euro-area/labour-costs',
   ],
   [
     'https://it.tradingeconomics.com/charts/armenia-external-debt.png?s=armeniaextdeb&d1=19960101&d2=20151231',
-    'https://tradingeconomics.com/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=armeniaextdeb&d1=19960101&d2=20151231',
   ],
   [
     'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&title=false&url2=/united-states/terms-of-trade',
-    'https://tradingeconomics.com/charts/embed.png?s=dxy&type=area&url2=/united-states/terms-of-trade&title=false',
+    'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&url2=/united-states/terms-of-trade&title=false',
   ],
 ]
 
@@ -132,7 +135,7 @@ describe('tradingeconomics', () => {
       url2: '/united-states/terms-of-trade',
     }
     const expected =
-      'https://tradingeconomics.com/charts/embed.png?s=dxy&type=area&url2=/united-states/terms-of-trade'
+      'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&type=area&url2=/united-states/terms-of-trade'
 
     expect(tradingeconomics.buildUrl('chart', values)).toBe(expected)
   })
@@ -145,7 +148,8 @@ describe('tradingeconomics', () => {
       w: '600',
       ref: '/united-states/currency',
     }
-    const expected = 'https://tradingeconomics.com/charts/embed.png?s=dxy&forecast=2&h=300&w=600'
+    const expected =
+      'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s=dxy&forecast=2&h=300&w=600'
 
     expect(tradingeconomics.buildUrl('chart', values)).toBe(expected)
   })

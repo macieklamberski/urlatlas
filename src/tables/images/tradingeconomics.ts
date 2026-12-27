@@ -14,7 +14,7 @@ const hosts = {
 const images = urlRows([
   {
     key: 'chart',
-    main: '{scheme}://tradingeconomics.com/charts/embed.png?s={symbol}{&d1,d2,type,forecast,url2,title,h,w}',
+    main: 'https://d3fy651gv2fhd3.cloudfront.net/charts/embed.png?s={symbol}{&d1,d2,type,forecast,url2,title,h,w}',
     aliases: [
       '{scheme}://{host}/charts/embed.png?s={symbol}{&d1,d2,type,forecast,url2,title,h,w}',
       '{scheme}://{host}/charts/{slug}.png?s={symbol}{&d1,d2,type,forecast,url2,title,h,w}',
