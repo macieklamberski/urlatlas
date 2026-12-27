@@ -3,6 +3,25 @@ import type { PageCase } from '../../platforms/cases.js'
 import { expectRead } from '../../platforms/cases.js'
 import { xenforo } from './xenforo.js'
 
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.community.forum/',
+    'board',
+    { scheme: 'https', host: 'example.community.forum' },
+  ],
+  ['https://example.xenforo.cloud/', 'board', { scheme: 'https', host: 'example.xenforo.cloud' }],
+  [
+    'https://example.xenforo-hosting.com/',
+    'board',
+    { scheme: 'https', host: 'example.xenforo-hosting.com' },
+  ],
+  [
+    'https://example.community.forum/forums/general.17/',
+    'forum',
+    { scheme: 'https', host: 'example.community.forum', forumPath: 'general.17' },
+  ],
+]
+
 const anyHostPageCases: Array<PageCase> = [
   [
     'https://forum.example/f/general.2/',
@@ -35,6 +54,10 @@ const edgeAnyHostPageCases: Array<PageCase> = [
 const refusedAnyHostPageValues: Array<string> = ['example://example.com/forums/news.2/']
 
 describe('xenforo', () => {
+  it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+    expectRead(xenforo, [value, key, params], false)
+  })
+
   it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
     expectRead(xenforo, [value, key, params], false, { isAnyHost: true })
   })

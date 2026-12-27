@@ -1,6 +1,28 @@
 import { describe, expect, it } from 'bun:test'
+import type { FeedClaimCase } from '../../platforms/cases.js'
+import { expectFeedHint } from '../../platforms/cases.js'
 import type { FeedEntry, FeedSpellings } from '../../types.js'
 import { xenforo } from './xenforo.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.community.forum/forums/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.community.forum/f/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.xenforo.cloud/forums/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.xenforo-hosting.com/forums/-/index.rss', { key: 'xenforo:site' }],
+  ['https://example.community.forum/forums/general.17/index.rss', { key: 'xenforo:forum' }],
+  ['https://example.community.forum/f/general.17/index.rss', { key: 'xenforo:forum' }],
+  ['https://example.community.forum/forums/17/index.rss', { key: 'xenforo:forum' }],
+  ['https://example.community.forum/forums/news/index.rss', { key: 'xenforo:forum' }],
+]
+
+const feedUnclaimedTenantUrls = [
+  'https://community.forum/forums/-/index.rss',
+  'https://xenforo.cloud/forums/-/index.rss',
+  'https://xenforo-hosting.com/forums/-/index.rss',
+  'https://example.community.forum/',
+  'https://example.community.forum/forums/general.17/',
+  'https://community.forum.example.com/forums/-/index.rss',
+]
 
 const feedUnclaimedUrls = [
   'https://example.com/forums/general.17/index.rss',
@@ -11,6 +33,14 @@ const feedUnclaimedUrls = [
 
 describe('xenforo', () => {
   describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(xenforo, [value, expected], false)
+    })
+
+    it.each(feedUnclaimedTenantUrls)('should return undefined for %s', (value) => {
+      expect(xenforo.getFeedHint(value)).toBeUndefined()
+    })
+
     it.each(feedUnclaimedUrls)(
       'should return undefined for %s, which names no platform',
       (value) => {
@@ -190,6 +220,12 @@ describe('xenforo', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should keep the board feed of a hosted board, already a main URL', () => {
+      const value = 'https://example.community.forum/forums/-/index.rss'
+
+      expect(xenforo.getMainFeedUrl(value)).toBe(value)
+    })
+
     it('should return undefined for a site feed over http', () => {
       const value = 'http://example.com/f/-/index.rss'
 
