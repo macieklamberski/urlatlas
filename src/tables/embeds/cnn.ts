@@ -6,19 +6,23 @@ const hosts = { subdomain: ['cnn.com', 'cnn.io', 'cdn.turner.com'] }
 
 // A video is the path of its page, `{section}/{yyyy}/{mm}/{dd}/{slug}.cnn`. The suffix keeps out
 // the other Turner properties on the same CDN, whose ids are numbers.
-const checks = { id: /^(?:[^/?#]+\/)+\d{4}\/\d{2}\/\d{2}\/[^/?#]+\.cnn$/i }
+const pathChecks = { id: /^(?:[^/?#]+\/)+\d{4}\/\d{2}\/\d{2}\/[^/?#]+\.cnn$/i }
+
+// A video of the current site is `me` and hex digits, an id that names no page.
+const mediaChecks = { id: /^me[0-9a-f]+$/ }
 
 // The fave player answers 200 for any video, and 404 at `/v1/fav` with no slash or in capitals.
 // `customer`, `edition` and `env` pick the player's settings, written as CNN's snippet writes
 // them. The 2014 frame names the video in its fragment and the 2008 one in `vid`, behind
-// `/video/`. The Flash player names it in `videoId`, and the 2009 loader script in `vid`.
+// `/video/`. `stellarUri` names the video's record, and the player loads no video without it. The
+// Flash player names it in `videoId`, and the 2009 loader script in `vid`.
 const embeds = embedRows([
   {
     key: 'video',
-    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod',
+    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod{&stellarUri,stellarSite}',
     aliases: [
-      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}',
-      '{scheme}://{host}/v1/fav/?video={id}',
+      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}{&stellarUri,stellarSite}',
+      '{scheme}://{host}/v1/fav/?video={id}{&stellarUri,stellarSite}',
       '{scheme}://{host}/video/api/embed.html#/video/{+id}',
       '{scheme}://{host}/video/savp/evp/?vid=/video/{id}',
       '{scheme}://{host}/cnn/.element/apps/cvp/{+player}.swf?videoId={id}',
@@ -26,12 +30,21 @@ const embeds = embedRows([
       '{scheme}://{host}/videos/{+id}',
     ],
     page: { main: 'https://www.cnn.com/videos/{+id}' },
+    checks: pathChecks,
+  },
+  {
+    key: 'video',
+    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod{&stellarUri,stellarSite}',
+    aliases: [
+      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}{&stellarUri,stellarSite}',
+      '{scheme}://{host}/v1/fav/?video={id}{&stellarUri,stellarSite}',
+    ],
+    checks: mediaChecks,
   },
 ])
 
 const embedOptions = {
   hosts,
-  checks,
   isQueryKept: false,
   lenient: { textCase: true, trailingSlash: true },
 }
