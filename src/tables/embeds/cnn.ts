@@ -15,14 +15,34 @@ const mediaChecks = { id: /^me[0-9a-f]+$/ }
 // `customer`, `edition` and `env` pick the player's settings, written as CNN's snippet writes
 // them. The 2014 frame names the video in its fragment and the 2008 one in `vid`, behind
 // `/video/`. `stellarUri` names the video's record, and the player loads no video without it. The
-// Flash player names it in `videoId`, and the 2009 loader script in `vid`.
+// Flash player names it in `videoId`, and the 2009 loader script in `vid`. An id of the current
+// site is read and built only with its record, and a page path with or without it.
 const embeds = embedRows([
   {
     key: 'video',
-    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod{&stellarUri,stellarSite}',
+    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod&stellarUri={stellarUri}{&stellarSite}',
     aliases: [
-      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}{&stellarUri,stellarSite}',
-      '{scheme}://{host}/v1/fav/?video={id}{&stellarUri,stellarSite}',
+      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}&stellarUri={stellarUri}{&stellarSite}',
+      '{scheme}://{host}/v1/fav/?video={id}&stellarUri={stellarUri}{&stellarSite}',
+    ],
+    checks: mediaChecks,
+  },
+  {
+    key: 'video',
+    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod&stellarUri={stellarUri}{&stellarSite}',
+    aliases: [
+      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}&stellarUri={stellarUri}{&stellarSite}',
+      '{scheme}://{host}/v1/fav/?video={id}&stellarUri={stellarUri}{&stellarSite}',
+    ],
+    page: { main: 'https://www.cnn.com/videos/{+id}' },
+    checks: pathChecks,
+  },
+  {
+    key: 'video',
+    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod',
+    aliases: [
+      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}',
+      '{scheme}://{host}/v1/fav/?video={id}',
       '{scheme}://{host}/video/api/embed.html#/video/{+id}',
       '{scheme}://{host}/video/savp/evp/?vid=/video/{id}',
       '{scheme}://{host}/cnn/.element/apps/cvp/{+player}.swf?videoId={id}',
@@ -31,15 +51,6 @@ const embeds = embedRows([
     ],
     page: { main: 'https://www.cnn.com/videos/{+id}' },
     checks: pathChecks,
-  },
-  {
-    key: 'video',
-    main: 'https://fave.api.cnn.io/v1/fav/?video={id}&customer=cnn&edition=domestic&env=prod{&stellarUri,stellarSite}',
-    aliases: [
-      '{scheme}://{host}/v1/fav/?video={id}&edition={edition}{&stellarUri,stellarSite}',
-      '{scheme}://{host}/v1/fav/?video={id}{&stellarUri,stellarSite}',
-    ],
-    checks: mediaChecks,
   },
 ])
 

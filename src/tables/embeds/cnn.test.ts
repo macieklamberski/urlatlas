@@ -93,11 +93,6 @@ const embedCases: Array<EmbedCase> = [
       stellarSite: 'cnn',
     },
   ],
-  [
-    'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b',
-    'video',
-    { scheme: 'https', host: 'fave.api.cnn.io', id: 'me333467f5f468f57f1502272d2291ebf17e1a5e8b' },
-  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -124,6 +119,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
 const refusedEmbedValues: Array<string> = [
   'https://fave.api.cnn.io/v1/fav/?customer=cnn&edition=domestic&env=prod',
   'https://fave.api.cnn.io/v1/fav/?video=19701&customer=cnn',
+  'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b',
   'https://fave.api.cnn.io/v1/fav/?video=arts/2018/07/09/spencer-tunick-nude-art-melbourne.cnn%26env%3Ddev',
   'http://i.cdn.turner.com/v5cache/TBS/cvp/teamcoco_drupal_embed.swf?context=teamcoco_embed_offsite&videoId=19701',
   'http://i.cdn.turner.com/cnn/.element/apps/cvp/3.0/swf/cnn_416x234_embed.swf',
@@ -208,9 +204,16 @@ describe('cnn', () => {
   })
 
   it('should build no page for an id that is no page path', () => {
-    const value = 'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b'
+    const value =
+      'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn'
 
     expect(cnn.getPageUrl(value)).toBeUndefined()
+  })
+
+  it('should build no player for an id of the current site without its record', () => {
+    const value = { id: 'me333467f5f468f57f1502272d2291ebf17e1a5e8b' }
+
+    expect(cnn.buildUrl('video', value)).toBeUndefined()
   })
 
   it('should build no player for a video id holding a question mark', () => {
