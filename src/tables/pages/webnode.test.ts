@@ -38,6 +38,17 @@ const rootPageCases: Array<PageCase> = [
     'section',
     { parent: ['about'], section: 'sitemap', scheme: 'https', host: 'erin.webnode.cz' },
   ],
+  ['https://erin.webnode.cz/rss/', 'site', { scheme: 'https', host: 'erin.webnode.cz' }],
+  [
+    'https://erin.webnode.cz/rss/newscbm_1/3/',
+    'site',
+    { scheme: 'https', host: 'erin.webnode.cz' },
+  ],
+  [
+    'https://erin.webnode.cz/blog/',
+    'section',
+    { section: 'blog', scheme: 'https', host: 'erin.webnode.cz' },
+  ],
   ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
   ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
   ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],

@@ -19,6 +19,8 @@ const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}/archive{/tail*}' },
   { key: 'site', main: '{scheme}://{host}/news{/tail*}' },
   { key: 'site', main: '{scheme}://{host}/products{/tail*}' },
+  // The built-in list of the site's feeds, with its later pages, as `/rss/newscbm_1/3/`.
+  { key: 'site', main: '{scheme}://{host}/rss{/tail*}' },
   // The built-in sitemap page at the top is no section: its `/rss/sitemap.xml` is the XML sitemap.
   { key: 'site', main: '{scheme}://{host}/sitemap/' },
   // A section feed is named after the page's last segment at any depth.
