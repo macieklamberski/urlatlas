@@ -26,6 +26,8 @@ const embeds = embedRows([
     main: `https://drive.google.com/file/d/{id}/preview${fileQuery}`,
     aliases: [
       `{scheme}://{host}/file/d/{id}{/tail*}${fileQuery}`,
+      // Drive answers 401 to the key behind `resourceKey`, as some publishers write it.
+      '{scheme}://{host}/file/d/{id}{/tail*}?resourceKey={resourcekey}',
       `{scheme}://{host}/a/{workspace}/file/d/{id}{/tail*}${fileQuery}`,
       `{scheme}://{host}/file/u/{account}/d/{id}{/tail*}${fileQuery}`,
       '{scheme}://{host}/open?id={id}{&resourcekey}',
