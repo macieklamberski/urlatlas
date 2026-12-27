@@ -20,6 +20,7 @@ const refusedFileValues: Array<string> = [
   'https://drive.google.com/drive/folders/0B7EVK8r0v71pTUZsaXdaSnZBZzg',
   'https://drive.google.com/file/u/me/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/view', // Constructed.
   'https://example.com/uc?export=download&id=1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f',
+  'https://docs.google.com/a/example.com/viewer?a=v&pid=sites&srcid=a2llbmdpYW5ndGVjLmVkdS52bnxmb3J3ZWJ8Z3g6M2E0ZTNlOTJkOWFlZTRjYg&embedded=true',
 ]
 
 const fileMainUrlCases: Array<EmbedMainUrlCase> = [

@@ -135,6 +135,7 @@ const refusedEmbedValues: Array<string> = [
   'https://drive.google.com/drive/folders/1ueGbF6A5QtIqeuEZXvAJZe2UQt0O_eAH/x',
   'https://drive.google.com/open/view?id=1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_',
   'https://docs.google.com/viewer?url=https://example.com/report.pdf&embedded=true',
+  'https://docs.google.com/a/example.com/viewer?a=v&pid=sites&srcid=a2llbmdpYW5ndGVjLmVkdS52bnxmb3J3ZWJ8Z3g6M2E0ZTNlOTJkOWFlZTRjYg&embedded=true',
   'https://docs.google.com/document/d/1UVR7LiwlrKoff6cJI32-H6zWrwyu4-4R/edit',
   'https://sites.google.com/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
   'https://evil.test/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
