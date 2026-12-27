@@ -62,6 +62,26 @@ const embedCases: Array<EmbedCase> = [
     'file',
     { workspace: 'ncps-k12.org', id: '10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0' },
   ],
+  [
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+    'formkey',
+    { formkey: 'dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ' },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheet/embeddedform?formkey=dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ',
+    'formkey',
+    { workspace: 'example.com', formkey: 'dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ' },
+  ],
+  [
+    'https://spreadsheets.google.com/embeddedform?formkey=dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ',
+    'formkey',
+    { formkey: 'dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ' },
+  ],
+  [
+    'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+    'formkey',
+    { formkey: 'dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ' },
+  ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'share', { code: '3mfiVWiFzt6E1hhx6' }],
 ]
 
@@ -74,6 +94,7 @@ const refusedEmbedValues: Array<string> = [
   'https://docs.google.com/x/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
   'https://docs.google.com/notaform/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
   'https://docs.google.com/forms/x/e/1FAIpQLSc2TjIaI6kPtQDHE7/viewform',
+  'https://docs.google.com/spreadsheet/embeddedform',
   'https://forms.gle/3mfiVWiFzt6E1hhx6/extra',
   'https://forms.gle/',
   'https://evil.test/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
@@ -104,6 +125,22 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'http://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
     'https://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
+  ],
+  [
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ&hl=fr#gid=0',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ&hl=fr',
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheet/embeddedform?formkey=dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ',
+  ],
+  [
+    'http://spreadsheets.google.com/embeddedform?formkey=dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ',
+  ],
+  [
+    'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
   ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
 ]
