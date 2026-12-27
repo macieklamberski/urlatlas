@@ -31,11 +31,11 @@ const embeds = embedRows([
   // onto its id only there. The spreadsheet host serves the same keys.
   {
     key: 'formkey',
-    main: 'https://docs.google.com/spreadsheet/embeddedform?formkey={formkey}{&query*}',
+    main: 'https://docs.google.com/spreadsheet/embeddedform?formkey={formkey}{&hl}',
     aliases: [
-      'https://docs.google.com/a/{workspace}/spreadsheet/embeddedform?formkey={formkey}{&query*}',
-      'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey={formkey}{&query*}',
-      'https://spreadsheets.google.com/embeddedform?formkey={formkey}{&query*}',
+      'https://docs.google.com/a/{workspace}/spreadsheet/embeddedform?formkey={formkey}{&hl}',
+      'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey={formkey}{&hl}',
+      'https://spreadsheets.google.com/embeddedform?formkey={formkey}{&hl}',
     ],
   },
   // A short link names a form only through its redirect.
