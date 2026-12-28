@@ -36,7 +36,25 @@ const embeds = embedRows([
       'https://docs.google.com/a/{workspace}/spreadsheet/embeddedform?formkey={formkey}{&query*}',
       'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey={formkey}{&query*}',
       'https://spreadsheets.google.com/embeddedform?formkey={formkey}{&query*}',
+      'https://spreadsheets0.google.com/embeddedform?formkey={formkey}{&query*}',
+      'https://spreadsheets1.google.com/embeddedform?formkey={formkey}{&query*}',
+      'https://spreadsheets.google.com/a/{workspace}/embeddedform?formkey={formkey}{&query*}',
+      'https://spreadsheets.google.com/a/{workspace}/spreadsheet/embeddedform?formkey={formkey}{&query*}',
     ],
+    page: {
+      main: 'https://docs.google.com/spreadsheet/viewform?formkey={formkey}{&query*}',
+      aliases: ['https://spreadsheets.google.com/viewform?formkey={formkey}{&query*}'],
+    },
+  },
+  // An older frame names the form by the key of the sheet that takes its answers.
+  {
+    key: 'sheetkey',
+    main: 'https://docs.google.com/spreadsheet/embeddedform?key={sheetkey}{&query*}',
+    aliases: ['https://spreadsheets.google.com/embeddedform?key={sheetkey}{&query*}'],
+    page: {
+      main: 'https://docs.google.com/spreadsheet/viewform?key={sheetkey}{&query*}',
+      aliases: ['https://spreadsheets.google.com/viewform?key={sheetkey}{&query*}'],
+    },
   },
   // A short link names a form only through its redirect.
   {
