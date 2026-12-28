@@ -5,6 +5,16 @@ import { washingtonpost } from './washingtonpost.js'
 
 const embedCases: Array<EmbedCase> = [
   [
+    'https://player.washingtonpost.com/prod/powaEmbed.html?adBar=true&autoinit=true&org=wapo&playthrough=true&uuid=40d37288-f408-11e3-a4a8-8ac203a4c406',
+    'video',
+    { id: '40d37288-f408-11e3-a4a8-8ac203a4c406' },
+  ],
+  [
+    'https://wapo.video-player.arcpublishing.com/prod/powaEmbed.html?org=wapo&uuid=6c688908-1e4f-4130-b5ca-e371afc1c78b',
+    'video',
+    { id: '6c688908-1e4f-4130-b5ca-e371afc1c78b' },
+  ],
+  [
     'https://www.washingtonpost.com/video/c/embed/6c688908-1e4f-4130-b5ca-e371afc1c78b',
     'video',
     { id: '6c688908-1e4f-4130-b5ca-e371afc1c78b' },
@@ -59,10 +69,20 @@ const refusedEmbedValues: Array<string> = [
   'https://www.washingtonpost.com/video/c/embed/6c688908-1e4f-4130-b5ca-e371afc1c78b/extra',
   'http://www.washingtonpost.com/opinions/dana-milbank-political-sketch-an-oasis-at-the-dnc/2012/09/05/609cbc68-f753-11e1-8253-3f495ae70650_inline.html/extra',
   'http://www.washingtonpost.com/wp-srv/special/politics/track-presidential-campaign-ads-2012/video-embed/?flvURL=%2Fmedia%2Fcmag%2Fpresrestoreourfuture-saved.m4v&width=480&height=270',
+  'https://wapo.video-player.arcpublishing.com/prod/powaEmbed.html?org=tbt&uuid=6c688908-1e4f-4130-b5ca-e371afc1c78b',
+  'https://player.washingtonpost.com/video/c/embed/6c688908-1e4f-4130-b5ca-e371afc1c78b',
   'https://evil.test/video/c/embed/6c688908-1e4f-4130-b5ca-e371afc1c78b',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://player.washingtonpost.com/prod/powaEmbed.html?adBar=true&autoinit=true&org=wapo&playthrough=true&uuid=40d37288-f408-11e3-a4a8-8ac203a4c406',
+    'https://www.washingtonpost.com/video/c/embed/40d37288-f408-11e3-a4a8-8ac203a4c406',
+  ],
+  [
+    'https://wapo.video-player.arcpublishing.com/prod/powaEmbed.html?org=wapo&uuid=6c688908-1e4f-4130-b5ca-e371afc1c78b',
+    'https://www.washingtonpost.com/video/c/embed/6c688908-1e4f-4130-b5ca-e371afc1c78b',
+  ],
   [
     'http://www.washingtonpost.com/opinions/dana-milbank-political-sketch-an-oasis-at-the-dnc/2012/09/05/609cbc68-f753-11e1-8253-3f495ae70650_inline.html',
     'https://www.washingtonpost.com/video/c/embed/609cbc68-f753-11e1-8253-3f495ae70650',

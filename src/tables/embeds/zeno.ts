@@ -1,22 +1,18 @@
 import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 
-// www.zeno.fm answers 301 for every path onto zeno.fm.
-const embedHosts = { exact: ['zeno.fm'] }
-
-// The widget loads the station by its slug, case included. The station page names the same
-// station.
+// The player loads the station by its slug, case included. Without the empty `player-id` it takes
+// the path for the id of a web player, so `listen.zeno.fm/player/{id}` alone names no station.
 const embeds = embedRows([
   {
     key: 'station',
-    main: 'https://zeno.fm/player/{station}',
-    aliases: ['{scheme}://{host}/player/{station}', '{scheme}://{host}/radio/{station}/'],
+    main: 'https://listen.zeno.fm/player/{station}?player-id=&station-id={station}',
+    aliases: ['https://zeno.fm/player/{station}', 'https://zeno.fm/radio/{station}/'],
     page: { main: 'https://zeno.fm/radio/{station}/' },
   },
 ])
 
 const embedOptions = {
-  hosts: embedHosts,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }
