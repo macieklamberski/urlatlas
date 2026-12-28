@@ -38,6 +38,17 @@ const rootPageCases: Array<PageCase> = [
     'section',
     { parent: ['about'], section: 'sitemap', scheme: 'https', host: 'erin.webnode.cz' },
   ],
+  ['https://erin.webnode.cz/rss/', 'site', { scheme: 'https', host: 'erin.webnode.cz' }],
+  [
+    'https://erin.webnode.cz/rss/newscbm_1/3/',
+    'site',
+    { list: 'newscbm_1', page: '3', scheme: 'https', host: 'erin.webnode.cz' },
+  ],
+  [
+    'https://erin.webnode.cz/blog/',
+    'section',
+    { section: 'blog', scheme: 'https', host: 'erin.webnode.cz' },
+  ],
   ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
   ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
   ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],
@@ -72,6 +83,19 @@ describe('webnode', () => {
 
   it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) => {
     expectRead(webnode, [value, key, params], false, { base: [] })
+  })
+
+  it('should write a later page of the feed list as the list', () => {
+    const value = 'https://erin.webnode.cz/rss/newscbm_1/3/'
+    const expected = 'https://erin.webnode.cz/rss/'
+
+    expect(webnode.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should not write a feed of the site as the feed list', () => {
+    const value = 'https://erin.webnode.cz/rss/all.xml'
+
+    expect(webnode.getMainUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
