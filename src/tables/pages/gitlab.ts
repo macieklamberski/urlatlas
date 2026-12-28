@@ -1,6 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
 
@@ -25,6 +24,9 @@ const namespaceRegex = /^(?!-$).+$/
 
 // A `format=atom` written out in an alias would refuse every other `format` on its row.
 const feedFormatRegex = /^atom$/i
+
+// An issue, or the form for a new one.
+const issueRegex = /^(?:\d+|new)$/i
 
 // The features with a feed. Any other path keeps its `.atom`, as the file `/-/raw/main/feed.atom`.
 const feedFeatureRegex = /^(?:issues|merge_requests|releases|tags)$/i
@@ -101,7 +103,8 @@ const pages = urlRows([
   { key: 'project', main: '{scheme}://{host}{/project*}/tree' },
   // GitLab reserves the first three routes as project names, and no public project or group is
   // named `merge_requests`. `issues`, `tags` and `pipelines` name real projects, as valot's
-  // `/valot/extensions/official/tags`, so `issues` needs a number after it.
+  // `/valot/extensions/official/tags`, so `issues` needs a number after it, or the
+  // reserved `new`.
   // See: https://docs.gitlab.com/user/reserved_names/.
   { key: 'project', main: '{scheme}://{host}{/project*}/raw{/page*}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/blame{/page*}' },
@@ -120,7 +123,7 @@ const pages = urlRows([
   {
     key: 'project',
     main: '{scheme}://{host}{/project*}/issues/{issue}',
-    checks: { issue: digitsRegex },
+    checks: { issue: issueRegex },
   },
   {
     key: 'project',
