@@ -700,7 +700,7 @@
     "friendica:replies": "https://libranet.de/feed/clacke/replies"
   },
   "funkwhale": {
-    "funkwhale:channel": "https://open.audio/api/v1/channels/stralci/rss"
+    "funkwhale:channel": "https://funkwhale.it/api/v1/channels/companybeampodcast/rss"
   },
   "gancio": {
     "gancio:collection": "https://calndr.de/feed/rss/collection/Linux",
