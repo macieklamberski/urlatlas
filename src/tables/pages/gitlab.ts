@@ -101,7 +101,8 @@ const pages = urlRows([
   { key: 'project', main: '{scheme}://{host}{/project*}/tree' },
   // GitLab reserves the first three routes as project names, and no public project or group is
   // named `merge_requests`. `issues`, `tags` and `pipelines` name real projects, as valot's
-  // `/valot/extensions/official/tags`, so `issues` needs a number after it. See: https://docs.gitlab.com/user/reserved_names/.
+  // `/valot/extensions/official/tags`, so `issues` needs a number after it.
+  // See: https://docs.gitlab.com/user/reserved_names/.
   { key: 'project', main: '{scheme}://{host}{/project*}/raw{/page*}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/blame{/page*}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/wikis' },

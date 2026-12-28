@@ -671,6 +671,29 @@ const legacyPageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://gitlab.com/edwardhilgendorf_ultimate_group/public/issues/start-date-field-in-issues',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: [
+        'edwardhilgendorf_ultimate_group',
+        'public',
+        'issues',
+        'start-date-field-in-issues',
+      ],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/davinkevin.fr/issues/spring/test-infinite-sse-with-mvc',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['davinkevin.fr', 'issues', 'spring', 'test-infinite-sse-with-mvc'],
+      scheme: 'https',
+    },
+  ],
+  [
     'https://gitlab.com/valot/extensions/official/tags',
     'project',
     {
