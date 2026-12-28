@@ -9,8 +9,8 @@ const feeds = feedRows([
     main: '{scheme}://{host}{/base*}/index.php?route={version}/blog/feed',
     format: 'rss',
   },
-  // OpenCart 4 separates a route's method with a dot and answers the slash form with a 404, and
-  // OpenCart 3 does the reverse. Only Journal 3 runs on OpenCart 4.
+  // OpenCart separates a route's method with a dot since 4.0.2 and answers the slash form with a
+  // 404, and OpenCart 3 does the reverse. Only Journal 3 runs on OpenCart 4.
   {
     key: 'blog',
     main: '{scheme}://{host}{/base*}/index.php?route=journal3/blog.feed',
