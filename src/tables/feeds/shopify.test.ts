@@ -28,6 +28,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedLeftAloneUrls = ['http://example.myshopify.com/blogs/journal.atom/']
 
+const builtFeedUrls = [
+  'https://example.myshopify.com/fr/blogs/news.atom',
+  'https://example.myshopify.com/fr/blogs/news/tagged/travel.atom',
+  'https://example.myshopify.com/fr/collections/shirts.atom',
+  'https://example.myshopify.com/fr/collections/all/blue.atom',
+]
+
 describe('shopify', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -84,6 +91,13 @@ describe('shopify', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = shopify.readUrl(value)
+      const built = feed && shopify.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the feed of a blog', () => {
       const value = {
         scheme: 'https',
