@@ -208,6 +208,8 @@ const feedMainUrls = [
   'http://alice.squarespace.com/blog/rss-comments.xml',
 ]
 
+const builtFeedUrls = ['https://alice.squarespace.com/news/blog?format=rss']
+
 describe('squarespace', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -295,6 +297,18 @@ describe('squarespace', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = squarespace.readUrl(value)
+      const built =
+        feed &&
+        squarespace.getFeedUrl(feed.key, {
+          values: feed.values,
+          format: feed.row.format,
+        })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the RSS feed of a collection', () => {
       const value = 'https://alice.squarespace.com/blog/2020/1/a-post'
       const params = { collection: 'blog' }

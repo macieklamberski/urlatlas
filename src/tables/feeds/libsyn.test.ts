@@ -36,6 +36,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const builtFeedUrls = [
+  'https://rss.libsyn.com/shows/45546/destinations/149503.xml',
+  'https://feeds.libsyn.com/103520/last10',
+  'https://thefeed.libsyn.com/rss/last5',
+]
+
 describe('libsyn', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -140,6 +146,13 @@ describe('libsyn', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = libsyn.readUrl(value)
+      const built = feed && libsyn.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the podcast feed of a show id', () => {
       const value = { showId: '12345' }
       const expected = 'https://feeds.libsyn.com/12345/rss'
