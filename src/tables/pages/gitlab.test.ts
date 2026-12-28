@@ -662,6 +662,16 @@ const legacyPageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://gitlab.com/drobilla/patchage/issues/new',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['drobilla', 'patchage'],
+      issue: 'new',
+      scheme: 'https',
+    },
+  ],
+  [
     'https://gitlab.com/gitlab-org/cli/issues',
     'project',
     {
