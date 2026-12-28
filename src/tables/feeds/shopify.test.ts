@@ -9,6 +9,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.myshopify.com/fr/blogs/news.atom', { key: 'shopify:blog' }],
   ['https://example.myshopify.com/blogs/news/tagged/travel.atom', { key: 'shopify:blog-tag' }],
   ['https://example.myshopify.com/fr/blogs/news/tagged/travel.atom', { key: 'shopify:blog-tag' }],
+  [
+    'https://example.myshopify.com/blogs/collections/tagged/travel.atom',
+    { key: 'shopify:blog-tag' },
+  ],
   ['https://example.myshopify.com/collections/shirts.atom', { key: 'shopify:collection' }],
   ['https://example.myshopify.com/en-us/collections/shirts.atom', { key: 'shopify:collection' }],
   ['https://example.myshopify.com/collections/all/blue.atom', { key: 'shopify:collection-tag' }],
