@@ -27,6 +27,17 @@ const embeds = embedRows([
     ],
     page: { main: 'https://docs.google.com/forms/d/{id}/viewform{?query*}' },
   },
+  // A form made before 2013 is framed by its key, which answers 301 to the form's file and maps
+  // onto its id only there. The spreadsheet host serves the same keys.
+  {
+    key: 'formkey',
+    main: 'https://docs.google.com/spreadsheet/embeddedform?formkey={formkey}{&query*}',
+    aliases: [
+      'https://docs.google.com/a/{workspace}/spreadsheet/embeddedform?formkey={formkey}{&query*}',
+      'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey={formkey}{&query*}',
+      'https://spreadsheets.google.com/embeddedform?formkey={formkey}{&query*}',
+    ],
+  },
   // A short link names a form only through its redirect.
   {
     key: 'share',
