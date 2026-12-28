@@ -13,12 +13,12 @@ const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}&logNo={logNo}',
-    checks: { script: /^.*\..*$/, logNo: digitsRegex },
+    checks: { script: /^.*\.[\s\S]*$/, logNo: digitsRegex },
   },
   {
     key: 'post',
     main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}',
-    checks: { script: /^.*\..*$/ },
+    checks: { script: /^.*\.[\s\S]*$/ },
   },
   {
     key: 'post',

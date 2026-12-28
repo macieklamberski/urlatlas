@@ -122,4 +122,10 @@ describe('tumblr', () => {
       expect(tumblr.getPageUrl(value)).toBeUndefined()
     })
   })
+
+  it('should refuse a long run of capitals that ends in another character without slowing down', () => {
+    const value = `https://embed.tumblr.com/embed/post/t:${'A'.repeat(200_000)}!/144854447139/v2`
+
+    expect(tumblr.readUrl(value)).toBeUndefined()
+  })
 })

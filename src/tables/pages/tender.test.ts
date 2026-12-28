@@ -186,4 +186,11 @@ describe('tender', () => {
       expectRead(tender, [value, key, params], true)
     })
   })
+
+  it('should refuse a long run of digits before an encoded slash without slowing down', () => {
+    const value = `https://example.com/discussions/problems/${'0'.repeat(200_000)}%2F`
+    const options = { isAnyHost: true }
+
+    expect(tender.readUrl(value, options)).toBeUndefined()
+  })
 })

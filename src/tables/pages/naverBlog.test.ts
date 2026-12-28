@@ -63,6 +63,8 @@ const refusedPageValues: Array<string> = [
   'https://naver.com',
 ]
 
+const postQueries: Array<string> = ['logNo=1', 'page=1']
+
 describe('naverBlog', () => {
   it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
     expectSchemeRead(naverBlog, [value, key, params], false)
@@ -102,5 +104,12 @@ describe('naverBlog', () => {
     const expected = 'https://blog.naver.com/prologue'
 
     expect(naverBlog.buildUrl('blog', value)).toBe(expected)
+  })
+
+  it.each(postQueries)('should read a long run of dots with %s without slowing down', (query) => {
+    const value = `https://m.blog.naver.com/${'.'.repeat(200_000)}%0A!?blogId=prologue&${query}`
+    const page = naverBlog.readUrl(value)
+
+    expect(page?.key).toBe('post')
   })
 })

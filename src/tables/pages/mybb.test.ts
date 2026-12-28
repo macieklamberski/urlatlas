@@ -96,4 +96,12 @@ describe('mybb', () => {
       expectRead(mybb, [value, key, params], true, { isAnyHost: true })
     })
   })
+
+  it('should read a long run of dots before a line break without slowing down', () => {
+    const value = `https://example.com/${'.'.repeat(200_000)}%0A!`
+    const options = { isAnyHost: true }
+    const page = mybb.readUrl(value, options)
+
+    expect(page?.key).toBe('board')
+  })
 })
