@@ -652,6 +652,25 @@ const legacyPageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://gitlab.com/gitlab-org/cli/issues/1000',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      issue: '1000',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/issues',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli', 'issues'],
+      scheme: 'https',
+    },
+  ],
+  [
     'https://gitlab.com/valot/extensions/official/tags',
     'project',
     {
