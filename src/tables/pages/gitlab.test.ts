@@ -581,6 +581,160 @@ const feedPageCases: Array<PageCase> = [
   ],
 ]
 
+const legacyPageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/staltz/manyverse/wikis/roadmap',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['staltz', 'manyverse'],
+      page: ['roadmap'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/wikis',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/staltz/manyverse/blob/master/README.md',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['staltz', 'manyverse'],
+      branch: 'master',
+      file: ['README.md'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/raw/main/README.md',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      page: ['main', 'README.md'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/blame/main/README.md',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      page: ['main', 'README.md'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/merge_requests',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/merge_requests/1',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      page: ['1'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/issues/1000',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli'],
+      issue: '1000',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/drobilla/patchage/issues/new',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['drobilla', 'patchage'],
+      issue: 'new',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/cli/issues',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'cli', 'issues'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/edwardhilgendorf_ultimate_group/public/issues/start-date-field-in-issues',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: [
+        'edwardhilgendorf_ultimate_group',
+        'public',
+        'issues',
+        'start-date-field-in-issues',
+      ],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/davinkevin.fr/issues/spring/test-infinite-sse-with-mvc',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['davinkevin.fr', 'issues', 'spring', 'test-infinite-sse-with-mvc'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/valot/extensions/official/tags',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['valot', 'extensions', 'official', 'tags'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gitlab.com/pisgah.dev/openshift/ci/pipelines',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: ['pisgah.dev', 'openshift', 'ci', 'pipelines'],
+      scheme: 'https',
+    },
+  ],
+]
+
+const legacyPageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://gitlab.com/staltz/manyverse/wikis/roadmap',
+    'https://gitlab.com/staltz/manyverse/wikis/roadmap',
+  ],
+  // A folder inside the repository can be named after a route.
+  [
+    'https://gitlab.com/gitlab-org/gitlab/blob/master/app/assets/javascripts/blob/viewer/index.js',
+    'https://gitlab.com/gitlab-org/gitlab/blob/master/app/assets/javascripts/blob/viewer/index.js',
+  ],
+]
+
 const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://gitlab.com/explore/projects/topics/python.atom',
@@ -657,7 +811,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://gitlab.com/inkscape/inkscape/issues.atom', 'https://gitlab.com/inkscape/inkscape'],
   [
     'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
-    'https://gitlab.com/inkscape/inkscape',
+    'https://gitlab.com/inkscape/inkscape/merge_requests',
   ],
   ['https://gitlab.com/inkscape/inkscape/tags?format=atom', 'https://gitlab.com/inkscape/inkscape'],
   [
@@ -697,6 +851,14 @@ describe('gitlab', () => {
   })
 
   it.each(feedPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
+    expectMainUrl(gitlab, [value, expected], false)
+  })
+
+  it.each(legacyPageCases)('should read %s as the %s page', (value, key, params) => {
+    expectRead(gitlab, [value, key, params], false)
+  })
+
+  it.each(legacyPageMainUrlCases)('should write %s as the page %s', (value, expected) => {
     expectMainUrl(gitlab, [value, expected], false)
   })
 

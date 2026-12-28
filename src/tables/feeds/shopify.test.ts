@@ -9,6 +9,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.myshopify.com/fr/blogs/news.atom', { key: 'shopify:blog' }],
   ['https://example.myshopify.com/blogs/news/tagged/travel.atom', { key: 'shopify:blog-tag' }],
   ['https://example.myshopify.com/fr/blogs/news/tagged/travel.atom', { key: 'shopify:blog-tag' }],
+  [
+    'https://example.myshopify.com/blogs/collections/tagged/travel.atom',
+    { key: 'shopify:blog-tag' },
+  ],
   ['https://example.myshopify.com/collections/shirts.atom', { key: 'shopify:collection' }],
   ['https://example.myshopify.com/en-us/collections/shirts.atom', { key: 'shopify:collection' }],
   ['https://example.myshopify.com/collections/all/blue.atom', { key: 'shopify:collection-tag' }],
@@ -27,6 +31,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedLeftAloneUrls = ['http://example.myshopify.com/blogs/journal.atom/']
+
+const builtFeedUrls = [
+  'https://example.myshopify.com/fr/blogs/news.atom',
+  'https://example.myshopify.com/fr/blogs/news/tagged/travel.atom',
+  'https://example.myshopify.com/fr/collections/shirts.atom',
+  'https://example.myshopify.com/fr/collections/all/blue.atom',
+]
 
 describe('shopify', () => {
   describe('getFeedHint', () => {
@@ -84,6 +95,13 @@ describe('shopify', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = shopify.readUrl(value)
+      const built = feed && shopify.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the feed of a blog', () => {
       const value = {
         scheme: 'https',

@@ -700,7 +700,7 @@
     "friendica:replies": "https://libranet.de/feed/clacke/replies"
   },
   "funkwhale": {
-    "funkwhale:channel": "https://open.audio/api/v1/channels/stralci/rss"
+    "funkwhale:channel": "https://funkwhale.it/api/v1/channels/companybeampodcast/rss"
   },
   "gancio": {
     "gancio:collection": "https://calndr.de/feed/rss/collection/Linux",
@@ -1098,7 +1098,7 @@
     "koha:comments": "https://library.hekima.ac.ke/cgi-bin/koha/opac-showreviews.pl?format=rss",
     "koha:list": "https://koha.ffzg.hr/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=6649",
     "koha:news": "https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl",
-    "koha:search": "https://biblioteca.unach.edu.ec/cgi-bin/koha/opac-search.pl?q=agua&count=50&sort_by=acqdate_dsc&format=rss"
+    "koha:search": "https://biblioteca.cade.gov.br/cgi-bin/koha/opac-search.pl?q=concorrencia&count=50&sort_by=acqdate_dsc&format=rss"
   },
   "laget": {
     "laget:news": [

@@ -48,6 +48,8 @@ const feedLeftAloneUrls = [
   'http://example.com/~alice/project/log/rss.xml',
 ]
 
+const builtFeedUrls = ['https://git.sr.ht/~sircmpwn/hare/log/master/rss.xml']
+
 describe('sourcehut', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -140,6 +142,13 @@ describe('sourcehut', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = sourcehut.readUrl(value)
+      const built = feed && sourcehut.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the commits feed of a repository', () => {
       const value = {
         owner: 'alice',

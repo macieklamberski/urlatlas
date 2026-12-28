@@ -74,6 +74,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const builtFeedUrls = [
+  'https://alice.omeka.net/items/browse/2?output=rss2',
+  'https://alice.omeka.net/items/browse/2?output=atom',
+]
+
 describe('omeka', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -219,6 +224,18 @@ describe('omeka', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = omeka.readUrl(value)
+      const built =
+        feed &&
+        omeka.getFeedUrl(feed.key, {
+          values: feed.values,
+          format: feed.row.format,
+        })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the RSS items feed of a site on a custom domain', () => {
       const value = {
         scheme: 'https',

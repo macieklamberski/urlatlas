@@ -67,6 +67,32 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { scheme: 'https', host: 'www.cnn.com', id: 'politics/2020/11/07/biden-wins-election-vpx.cnn' },
   ],
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=tech/2015/04/14/pkg-orig-nasa-new-car-drive-sideways-autonomous.cnn&stellarUri=cms.cnn.com/_components/video-resource/instances/h_8700e814ba872f72cf58b58cc8a7fab4@published&stellarSite=cnn&stellarUdk=rn120959&customer=cnn&edition=international&env=prod',
+    'video',
+    {
+      scheme: 'https',
+      host: 'fave.api.cnn.io',
+      id: 'tech/2015/04/14/pkg-orig-nasa-new-car-drive-sideways-autonomous.cnn',
+      edition: 'international',
+      stellarUri:
+        'cms.cnn.com/_components/video-resource/instances/h_8700e814ba872f72cf58b58cc8a7fab4@published',
+      stellarSite: 'cnn',
+    },
+  ],
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn&stellarUdk=rn120959&customer=cnn&edition=international&env=prod',
+    'video',
+    {
+      scheme: 'https',
+      host: 'fave.api.cnn.io',
+      id: 'me333467f5f468f57f1502272d2291ebf17e1a5e8b',
+      edition: 'international',
+      stellarUri:
+        'cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published',
+      stellarSite: 'cnn',
+    },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -93,6 +119,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
 const refusedEmbedValues: Array<string> = [
   'https://fave.api.cnn.io/v1/fav/?customer=cnn&edition=domestic&env=prod',
   'https://fave.api.cnn.io/v1/fav/?video=19701&customer=cnn',
+  'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b',
   'https://fave.api.cnn.io/v1/fav/?video=arts/2018/07/09/spencer-tunick-nude-art-melbourne.cnn%26env%3Ddev',
   'http://i.cdn.turner.com/v5cache/TBS/cvp/teamcoco_drupal_embed.swf?context=teamcoco_embed_offsite&videoId=19701',
   'http://i.cdn.turner.com/cnn/.element/apps/cvp/3.0/swf/cnn_416x234_embed.swf',
@@ -103,6 +130,22 @@ const refusedEmbedValues: Array<string> = [
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=tech/2015/04/14/pkg-orig-nasa-new-car-drive-sideways-autonomous.cnn&stellarUri=cms.cnn.com/_components/video-resource/instances/h_8700e814ba872f72cf58b58cc8a7fab4@published&stellarSite=cnn&stellarUdk=rn120959&customer=cnn&edition=international&env=prod',
+    'https://fave.api.cnn.io/v1/fav/?video=tech/2015/04/14/pkg-orig-nasa-new-car-drive-sideways-autonomous.cnn&customer=cnn&edition=domestic&env=prod&stellarUri=cms.cnn.com/_components/video-resource/instances/h_8700e814ba872f72cf58b58cc8a7fab4@published&stellarSite=cnn',
+  ],
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn&stellarUdk=rn120959&customer=cnn&edition=international&env=prod',
+    'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&customer=cnn&edition=domestic&env=prod&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn',
+  ],
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn',
+    'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&customer=cnn&edition=domestic&env=prod&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn',
+  ],
+  [
+    'https://fave.api.cnn.io/v1/fav/?video=tech/2015/04/14/pkg-orig-nasa-new-car-drive-sideways-autonomous.cnn&stellarUri=cms.cnn.com/_components/video-resource/instances/h_8700e814ba872f72cf58b58cc8a7fab4@published&stellarSite=cnn',
+    'https://fave.api.cnn.io/v1/fav/?video=tech/2015/04/14/pkg-orig-nasa-new-car-drive-sideways-autonomous.cnn&customer=cnn&edition=domestic&env=prod&stellarUri=cms.cnn.com/_components/video-resource/instances/h_8700e814ba872f72cf58b58cc8a7fab4@published&stellarSite=cnn',
+  ],
   [
     'https://fave.api.cnn.io/v1/fav/?video=arts/2018/07/09/spencer-tunick-nude-art-melbourne.cnn&customer=cnn&edition=international&env=prod',
     'https://fave.api.cnn.io/v1/fav/?video=arts/2018/07/09/spencer-tunick-nude-art-melbourne.cnn&customer=cnn&edition=domestic&env=prod',
@@ -158,6 +201,19 @@ describe('cnn', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(cnn.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should build no page for an id that is no page path', () => {
+    const value =
+      'https://fave.api.cnn.io/v1/fav/?video=me333467f5f468f57f1502272d2291ebf17e1a5e8b&stellarUri=cms.cnn.com/_components/video-resource/instances/cmy1xt2ik0000356rqdixubvt@published&stellarSite=cnn'
+
+    expect(cnn.getPageUrl(value)).toBeUndefined()
+  })
+
+  it('should build no player for an id of the current site without its record', () => {
+    const value = { id: 'me333467f5f468f57f1502272d2291ebf17e1a5e8b' }
+
+    expect(cnn.buildUrl('video', value)).toBeUndefined()
   })
 
   it('should build no player for a video id holding a question mark', () => {

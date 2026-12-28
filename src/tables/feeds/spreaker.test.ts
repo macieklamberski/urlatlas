@@ -53,6 +53,8 @@ const feedLeftAloneUrls = [
   'https://www.spreaker.com/user/7251878/episodes/feed/',
 ]
 
+const builtFeedUrls = ['https://www.spreaker.com/show/1433865/episodes/feed/items/3']
+
 describe('spreaker', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the podcast hint of %s', (value) => {
@@ -97,6 +99,13 @@ describe('spreaker', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = spreaker.readUrl(value)
+      const built = feed && spreaker.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the podcast feed of a show', () => {
       const value = { showId: '12345' }
       const expected = 'https://www.spreaker.com/show/12345/episodes/feed'

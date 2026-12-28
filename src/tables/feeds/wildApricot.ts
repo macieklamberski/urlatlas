@@ -19,6 +19,13 @@ const feeds = feedRows([
     key: 'page',
     main: '{scheme}://{site}.wildapricot.org/page-{page}/RSS',
   },
+  // A build given a page's name takes this row. A read takes `/widget/RSS` first, whose path the
+  // name's row fits too.
+  {
+    key: 'page',
+    main: '{scheme}://{site}.wildapricot.org/{name}/RSS',
+    isBuildOnly: true,
+  },
   {
     key: 'page',
     main: '{scheme}://{site}.wildapricot.org/widget/RSS',

@@ -5,6 +5,11 @@ import { hudl } from './hudl.js'
 
 const embedCases: Array<EmbedCase> = [
   [
+    'https://www.hudl.com/athlete/3949971/highlights/207852394',
+    'athlete',
+    { athleteId: '3949971', reel: '207852394' },
+  ],
+  [
     'https://www.hudl.com/embed/video/3/19761882/69609f4ae166c81cc232f5b9',
     'video',
     { kind: '3', owner: '19761882', id: '69609f4ae166c81cc232f5b9' },
@@ -33,6 +38,16 @@ const embedCases: Array<EmbedCase> = [
     'https://www.hudl.com/embed/video/3/6929219/5858BDEFFF0D1A25E4A19C68',
     'video',
     { kind: '3', owner: '6929219', id: '5858BDEFFF0D1A25E4A19C68' },
+  ],
+  [
+    'https://www.hudl.com/embed/video/2/406080/60860fcc02b1891750b467cb',
+    'video',
+    { kind: '2', owner: '406080', id: '60860fcc02b1891750b467cb' },
+  ],
+  [
+    'https://www.hudl.com/embed/team/406080/highlights/60860fcc02b1891750b467cb',
+    'video',
+    { owner: '406080', id: '60860fcc02b1891750b467cb' },
   ],
 ]
 
@@ -80,6 +95,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.hudl.com/embed/video/3/6929219/5858bdefff0d1a25e4a19c68?autoplay=true&utm_source=feed',
     'https://www.hudl.com/embed/video/3/6929219/5858bdefff0d1a25e4a19c68',
   ],
+  [
+    'https://www.hudl.com/embed/team/406080/highlights/60860fcc02b1891750b467cb',
+    'https://www.hudl.com/embed/video/2/406080/60860fcc02b1891750b467cb',
+  ],
+  [
+    'https://www.hudl.com/embed/team/502/highlights/67573817',
+    'https://www.hudl.com/embed/video/2/502/67573817',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -105,6 +128,22 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.hudl.com/embed/video/58407c8402b1c80ee42b7112',
     'https://www.hudl.com/video/58407c8402b1c80ee42b7112',
+  ],
+  [
+    'https://www.hudl.com/embed/athlete/3949971/highlights/207852394',
+    'https://www.hudl.com/athlete/3949971/highlights/207852394',
+  ],
+  [
+    'https://www.hudl.com/embed/athlete/15370417/highlights/5fdd6cc8b3d2ee108cc3709f',
+    'https://www.hudl.com/video/3/15370417/5fdd6cc8b3d2ee108cc3709f',
+  ],
+  [
+    'https://www.hudl.com/embed/team/406080/highlights/60860fcc02b1891750b467cb',
+    'https://www.hudl.com/video/2/406080/60860fcc02b1891750b467cb',
+  ],
+  [
+    'https://www.hudl.com/embed/team/502/highlights/67573817',
+    'https://www.hudl.com/video/2/502/67573817',
   ],
 ]
 

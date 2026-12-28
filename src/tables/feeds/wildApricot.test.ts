@@ -29,6 +29,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedLeftAloneUrls = ['http://example.com/page-12345/BlogPost/67890/RSS']
 
+const builtFeedUrls = ['https://txand.wildapricot.org/news/RSS']
+
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -97,6 +99,13 @@ describe('wildApricot', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(builtFeedUrls)('should build %s back from its values', (value) => {
+      const feed = wildApricot.readUrl(value)
+      const built = feed && wildApricot.getFeedUrl(feed.key, { values: feed.values })
+
+      expect(built).toBe(value)
+    })
+
     it('should build the feed of a blog module under a base', () => {
       const value = {
         scheme: 'https',

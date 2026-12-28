@@ -19,6 +19,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://feeds.libsyn.com/113039/rss', 'feed', { showId: '113039' }],
   ['https://feeds.libsyn.com/113039', 'feed', { showId: '113039' }],
+  ['https://rss.libsyn.com/shows/45546/destinations/149503.xml', 'feed', { showId: '45546' }],
   [
     'http://alice.libsyn.com/website',
     'podcast',
@@ -34,6 +35,7 @@ const pageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://feeds.libsyn.com/about',
   'https://sites.libsyn.com/about',
+  'https://rss.libsyn.com/rss',
   'https://example.com/',
   'https://blog.example.libsyn.com',
   'https://libsyn.com',

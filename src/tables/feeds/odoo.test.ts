@@ -98,7 +98,7 @@ describe('odoo', () => {
       expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should keep the http scheme and drop the language prefix of the page', () => {
+    it('should keep the http scheme and build the bare feed when no language is passed', () => {
       const value = { blog: 'news-1' }
       const expected = 'http://acme.odoo.com/blog/news-1/feed'
       const pageFeeds = odoo.forSite('http://acme.odoo.com/fr/blog/news-1')
@@ -106,12 +106,12 @@ describe('odoo', () => {
       expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
-    it('should drop the language the page values carry', () => {
+    it('should keep the language the page values carry', () => {
       const value = {
         language: 'fr_FR',
         blog: 'actualites-5',
       }
-      const expected = 'https://example.com/blog/actualites-5/feed'
+      const expected = 'https://example.com/fr_FR/blog/actualites-5/feed'
       const pageFeeds = odoo.forSite('https://example.com/fr_FR/blog/actualites-5')
 
       expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
