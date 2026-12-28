@@ -7,13 +7,15 @@ import { uuidRegex } from '../../utils/urls.js'
 const checks = { id: uuidRegex }
 
 // The retired inline player and the video's page sit under the article's section, slug and date,
-// and name the same video.
+// and name the same video. The certificate of player.washingtonpost.com has expired, so no browser
+// loads its https frames.
 const embeds = embedRows([
   {
     key: 'video',
-    main: 'https://wapo.video-player.arcpublishing.com/prod/powaEmbed.html?org=wapo&uuid={id}',
+    main: 'https://www.washingtonpost.com/video/c/embed/{id}',
     aliases: [
-      'https://www.washingtonpost.com/video/c/embed/{id}',
+      'https://player.washingtonpost.com/prod/powaEmbed.html?org=wapo&uuid={id}',
+      'https://wapo.video-player.arcpublishing.com/prod/powaEmbed.html?org=wapo&uuid={id}',
       'https://www.washingtonpost.com/{section}/{slug}/{year}/{month}/{day}/{id}_inline.html',
       'https://www.washingtonpost.com/video/{section}/{slug}/{year}/{month}/{day}/{id}_video.html',
     ],
