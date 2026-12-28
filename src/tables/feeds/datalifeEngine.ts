@@ -1,5 +1,8 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
+import { isCategoryPath } from '../pages/datalifeEngine.js'
+
+const feedChecks = { category: isCategoryPath }
 
 // A site runs on its own domain and is known only by its markup, so its feeds are built here but
 // not claimed. Older versions serve each feed from `/engine/rss.php` too, and newer ones from
@@ -31,4 +34,4 @@ const feeds = feedRows([
   { key: 'category', main: '{scheme}://{host}{/base*}{/category*}/rss.xml' },
 ])
 
-export const datalifeEngine = defineFeedUrls('datalife-engine', feeds)
+export const datalifeEngine = defineFeedUrls('datalife-engine', feeds, { checks: feedChecks })

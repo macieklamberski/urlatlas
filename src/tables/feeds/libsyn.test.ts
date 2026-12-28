@@ -120,6 +120,12 @@ describe('libsyn', () => {
       expect(libsyn.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for the feed path on the rss host without a show id', () => {
+      const value = 'https://rss.libsyn.com/rss'
+
+      expect(libsyn.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the feed path on the sites host without a show id', () => {
       const value = 'https://sites.libsyn.com/rss'
 

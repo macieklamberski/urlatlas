@@ -30,6 +30,16 @@ const anyHostPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', blog: 'blog' },
   ],
   ['https://example.com/', 'blog', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/rss.xml', 'blog', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/blog/rss.xml',
+    'blog',
+    { scheme: 'https', host: 'example.com', blog: 'blog' },
+  ],
+]
+
+const rootFeedPageCases: Array<PageCase> = [
+  ['https://12345.hs-sites.com/rss.xml', 'blog', { scheme: 'https', host: '12345.hs-sites.com' }],
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -65,6 +75,10 @@ describe('hubspot', () => {
 
   it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
     expectRead(hubspot, [value, key, params], false, { isAnyHost: true })
+  })
+
+  it.each(rootFeedPageCases)('should read the feed %s as the %s page', (value, key, params) => {
+    expectRead(hubspot, [value, key, params], false)
   })
 
   it.each(rootPageCases)(
