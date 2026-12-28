@@ -63,8 +63,30 @@ describe('opencartJournal', () => {
     })
   })
 
+  describe('getFeedEntry', () => {
+    it('should return the dot route alone under the opencart4 variant', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['shop'],
+        version: 'journal3',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/shop/index.php?route=journal3/blog.feed',
+        hint: { key: 'opencart-journal:blog', format: 'rss' },
+      }
+      const entry = opencartJournal.getFeedEntry('blog', {
+        values: value,
+        format: 'rss',
+        variant: 'opencart4',
+      })
+
+      expect(entry).toEqual(expected)
+    })
+  })
+
   describe('getFeedSpellings', () => {
-    it('should return the Journal 3 blog feed under its slash and its dot route', () => {
+    it('should return the slash route alone without a variant', () => {
       const value = {
         scheme: 'https',
         host: 'example.com',
@@ -72,10 +94,7 @@ describe('opencartJournal', () => {
         version: 'journal3',
       }
       const expected: FeedSpellings = {
-        uri: [
-          'https://example.com/shop/index.php?route=journal3/blog/feed',
-          'https://example.com/shop/index.php?route=journal3/blog.feed',
-        ],
+        uri: 'https://example.com/shop/index.php?route=journal3/blog/feed',
         hint: { key: 'opencart-journal:blog', format: 'rss' },
       }
       const spellings = opencartJournal.getFeedSpellings('blog', {
@@ -124,8 +143,20 @@ describe('opencartJournal', () => {
     })
   })
 
+  describe('readUrl', () => {
+    it.each(feedValues)('should build %s again from the values it reads', (value) => {
+      const feed = opencartJournal.readUrl(value, { isAnyHost: true })
+
+      expect(opencartJournal.getFeedUrl('blog', { values: feed?.values })).toBe(value)
+    })
+  })
+
   describe('getMainFeedUrl', () => {
-    it('should return undefined for the dot route of a Journal 3 blog feed', () => {
+    it.each(feedValues)('should keep %s as written', (value) => {
+      expect(opencartJournal.getMainFeedUrl(value, { isAnyHost: true })).toBe(value)
+    })
+
+    it('should return undefined for the dot route on a host the caller does not vouch for', () => {
       const value = 'https://example.com/index.php?route=journal3/blog.feed'
 
       expect(opencartJournal.getMainFeedUrl(value)).toBeUndefined()
