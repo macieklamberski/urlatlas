@@ -62,6 +62,76 @@ const embedCases: Array<EmbedCase> = [
     'file',
     { workspace: 'ncps-k12.org', id: '10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0' },
   ],
+  [
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+    'formkey',
+    { formkey: 'dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ' },
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheet/embeddedform?formkey=dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ',
+    'formkey',
+    { workspace: 'example.com', formkey: 'dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ' },
+  ],
+  [
+    'https://spreadsheets.google.com/embeddedform?formkey=dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ',
+    'formkey',
+    { formkey: 'dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ' },
+  ],
+  [
+    'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+    'formkey',
+    { formkey: 'dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ' },
+  ],
+  [
+    'https://spreadsheets0.google.com/embeddedform?formkey=dC1ic1Fvb2hnM2ZzQlJaRUVuWHEwYmc6MQ',
+    'formkey',
+    { formkey: 'dC1ic1Fvb2hnM2ZzQlJaRUVuWHEwYmc6MQ' },
+  ],
+  [
+    'https://spreadsheets1.google.com/embeddedform?formkey=dHFJY1B1SDJQUVc0Sk9UNTRjZ3ZhOVE6MQ',
+    'formkey',
+    { formkey: 'dHFJY1B1SDJQUVc0Sk9UNTRjZ3ZhOVE6MQ' },
+  ],
+  [
+    'https://spreadsheets.google.com/a/example.com/embeddedform?formkey=dEk2dHVOVUxYbmwySDBKb1pTSUsyNnc6MQ',
+    'formkey',
+    { workspace: 'example.com', formkey: 'dEk2dHVOVUxYbmwySDBKb1pTSUsyNnc6MQ' },
+  ],
+  [
+    'https://spreadsheets.google.com/a/example.com/spreadsheet/embeddedform?formkey=dFYwbThueUNQS2NFT1AwdnA0bzBXRHc6MQ',
+    'formkey',
+    { workspace: 'example.com', formkey: 'dFYwbThueUNQS2NFT1AwdnA0bzBXRHc6MQ' },
+  ],
+  [
+    'https://docs.google.com/spreadsheet/viewform?formkey=dDBEX1hzeTZUV2JUOE9MM2N5Y0xNb1E6MA',
+    'formkey',
+    { formkey: 'dDBEX1hzeTZUV2JUOE9MM2N5Y0xNb1E6MA' },
+  ],
+  [
+    'https://spreadsheets.google.com/viewform?formkey=dGlyVW9lN3B1X1MteUV0YWZCdmVTQkE6MQ',
+    'formkey',
+    { formkey: 'dGlyVW9lN3B1X1MteUV0YWZCdmVTQkE6MQ' },
+  ],
+  [
+    'https://docs.google.com/spreadsheet/embeddedform?key=tVbAMXkoWNMr3bi1xrq9iUg',
+    'sheetkey',
+    { sheetkey: 'tVbAMXkoWNMr3bi1xrq9iUg' },
+  ],
+  [
+    'http://spreadsheets.google.com/embeddedform?key=tVbAMXkoWNMr3bi1xrq9iUg',
+    'sheetkey',
+    { sheetkey: 'tVbAMXkoWNMr3bi1xrq9iUg' },
+  ],
+  [
+    'https://docs.google.com/spreadsheet/viewform?key=tVbAMXkoWNMr3bi1xrq9iUg',
+    'sheetkey',
+    { sheetkey: 'tVbAMXkoWNMr3bi1xrq9iUg' },
+  ],
+  [
+    'https://spreadsheets.google.com/viewform?key=tVbAMXkoWNMr3bi1xrq9iUg',
+    'sheetkey',
+    { sheetkey: 'tVbAMXkoWNMr3bi1xrq9iUg' },
+  ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'share', { code: '3mfiVWiFzt6E1hhx6' }],
 ]
 
@@ -74,6 +144,9 @@ const refusedEmbedValues: Array<string> = [
   'https://docs.google.com/x/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
   'https://docs.google.com/notaform/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
   'https://docs.google.com/forms/x/e/1FAIpQLSc2TjIaI6kPtQDHE7/viewform',
+  'https://docs.google.com/spreadsheet/embeddedform',
+  'https://spreadsheets.google.com/embeddedform',
+  'https://spreadsheets.google.com/pub?key=pHTrQsufqUNW-oAmOJdh6Lw',
   'https://forms.gle/3mfiVWiFzt6E1hhx6/extra',
   'https://forms.gle/',
   'https://evil.test/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
@@ -105,6 +178,42 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'http://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
     'https://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
   ],
+  [
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ&hl=fr#gid=0',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ&hl=fr',
+  ],
+  [
+    'https://docs.google.com/a/example.com/spreadsheet/embeddedform?formkey=dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dGhYWk02Sy1qd1NZZ2ZmUFYwSWx5OHc6MQ',
+  ],
+  [
+    'http://spreadsheets.google.com/embeddedform?formkey=dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dG5jdFZvNm5PbmhPZ0VUS0x0c1BiRWc6MQ',
+  ],
+  [
+    'https://spreadsheets.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dFRJbnFZTndNUEtrQUpxQjJyd3VrOWc6MQ',
+  ],
+  [
+    'https://spreadsheets0.google.com/embeddedform?formkey=dC1ic1Fvb2hnM2ZzQlJaRUVuWHEwYmc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dC1ic1Fvb2hnM2ZzQlJaRUVuWHEwYmc6MQ',
+  ],
+  [
+    'https://spreadsheets.google.com/a/example.com/embeddedform?formkey=dEk2dHVOVUxYbmwySDBKb1pTSUsyNnc6MQ',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dEk2dHVOVUxYbmwySDBKb1pTSUsyNnc6MQ',
+  ],
+  [
+    'https://docs.google.com/spreadsheet/viewform?formkey=dEJoZHcxcF9YOUxNZ3RINnhTbDJjNWc6MQ#gid=0',
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dEJoZHcxcF9YOUxNZ3RINnhTbDJjNWc6MQ',
+  ],
+  [
+    'http://spreadsheets.google.com/embeddedform?key=pQvlWYJOXnNwraoxh0WXweg&hl=ja',
+    'https://docs.google.com/spreadsheet/embeddedform?key=pQvlWYJOXnNwraoxh0WXweg&hl=ja',
+  ],
+  [
+    'http://docs.google.com/spreadsheet/embeddedform?bc=transparent&f=georgia&hl=en&key=0An42XXIurCZfdFZIX25GWGpOV0dSOHpiQ1VJLTBjTmc&pli=1',
+    'https://docs.google.com/spreadsheet/embeddedform?key=0An42XXIurCZfdFZIX25GWGpOV0dSOHpiQ1VJLTBjTmc&bc=transparent&f=georgia&hl=en&pli=1',
+  ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
 ]
 
@@ -120,6 +229,14 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true&entry.553414390=SMA+Negeri+1',
     'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?entry.553414390=SMA%20Negeri%201',
+  ],
+  [
+    'https://docs.google.com/spreadsheet/embeddedform?formkey=dDBEX1hzeTZUV2JUOE9MM2N5Y0xNb1E6MA',
+    'https://docs.google.com/spreadsheet/viewform?formkey=dDBEX1hzeTZUV2JUOE9MM2N5Y0xNb1E6MA',
+  ],
+  [
+    'http://spreadsheets.google.com/embeddedform?key=pQvlWYJOXnNwraoxh0WXweg&hl=ja',
+    'https://docs.google.com/spreadsheet/viewform?key=pQvlWYJOXnNwraoxh0WXweg&hl=ja',
   ],
   ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
 ]

@@ -13,11 +13,20 @@ import { readPlusAsSpace } from '../../utils/values.js'
 // A site at the root of its domain has an empty base.
 const dotlessOrEmptyRegex = /^[^.]*$/
 
+// A name behind `/user/` is a user, also on a site in a folder, as `/content/user/Anna/rss.xml`.
+export const isCategoryPath = (path: string): boolean => {
+  return path.split('/').at(-2) !== 'user'
+}
+
+const isDotlessCategoryPath = (path: string): boolean => {
+  return dotlessRegex.test(path) && isCategoryPath(path)
+}
+
 // A segment with a dot in it is a file, as `/sitemap.xml` or `/engine/rss.php`, never a folder or a
 // category.
-const checks = {
+const pageChecks = {
   base: dotlessOrEmptyRegex,
-  category: dotlessRegex,
+  category: isDotlessCategoryPath,
   pageNumber: digitsRegex,
   file: htmlFileRegex,
   year: yearRegex,
@@ -120,7 +129,7 @@ const pages = urlRows([
 ])
 
 const pageTable = definePageUrls(pages, {
-  checks,
+  checks: pageChecks,
   lenient: { textCase: true, trailingSlash: true },
 })
 

@@ -30,6 +30,11 @@ const anyHostFeedCases: Array<PageCase> = [
     { user: 'Anna', scheme: 'https', host: 'example.com' },
   ],
   [
+    'https://example.com/content/user/Anna/rss.xml',
+    'user',
+    { user: 'Anna', scheme: 'https', host: 'example.com', base: ['content'] },
+  ],
+  [
     'https://example.com/engine/rss.php?subaction=allnews&user=Anna',
     'user',
     { user: 'Anna', scheme: 'https', host: 'example.com' },

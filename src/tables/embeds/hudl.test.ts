@@ -5,6 +5,11 @@ import { hudl } from './hudl.js'
 
 const embedCases: Array<EmbedCase> = [
   [
+    'https://www.hudl.com/athlete/3949971/highlights/207852394',
+    'athlete',
+    { athleteId: '3949971', reel: '207852394' },
+  ],
+  [
     'https://www.hudl.com/embed/video/3/19761882/69609f4ae166c81cc232f5b9',
     'video',
     { kind: '3', owner: '19761882', id: '69609f4ae166c81cc232f5b9' },
@@ -106,6 +111,10 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.hudl.com/embed/video/58407c8402b1c80ee42b7112',
     'https://www.hudl.com/video/58407c8402b1c80ee42b7112',
   ],
+  [
+    'https://www.hudl.com/embed/athlete/3949971/highlights/207852394',
+    'https://www.hudl.com/athlete/3949971/highlights/207852394',
+  ],
 ]
 
 describe('hudl', () => {
@@ -123,6 +132,12 @@ describe('hudl', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(hudl.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should build no page for a reel that is no number', () => {
+    const value = 'https://www.hudl.com/embed/athlete/15370417/highlights/5fdd6cc8b3d2ee108cc3709f'
+
+    expect(hudl.getPageUrl(value)).toBeUndefined()
   })
 
   it('should build the embed of a video', () => {

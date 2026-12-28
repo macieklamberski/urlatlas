@@ -20,9 +20,22 @@ const refusedFileValues: Array<string> = [
   'https://drive.google.com/drive/folders/0B7EVK8r0v71pTUZsaXdaSnZBZzg',
   'https://drive.google.com/file/u/me/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/view', // Constructed.
   'https://example.com/uc?export=download&id=1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f',
+  'https://docs.google.com/a/example.com/viewer?a=v&pid=sites&srcid=a2llbmdpYW5ndGVjLmVkdS52bnxmb3J3ZWJ8Z3g6M2E0ZTNlOTJkOWFlZTRjYg&embedded=true',
 ]
 
 const fileMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://drive.google.com/file/d/0B_sgF3n4MJzKMDdFVGFqWVIycEE/preview?resourceKey=0-qXVUH0KR3VvR5Zq-OEQWjw',
+    'https://drive.usercontent.google.com/download?id=0B_sgF3n4MJzKMDdFVGFqWVIycEE&export=download&confirm=t&resourcekey=0-qXVUH0KR3VvR5Zq-OEQWjw',
+  ],
+  [
+    'https://docs.google.com/viewer?srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&pid=explorer&efh=false&a=v&chrome=false&embedded=true',
+    'https://drive.usercontent.google.com/download?id=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&export=download&confirm=t',
+  ],
+  [
+    'https://docs.google.com/a/example.com/viewer?a=v&pid=explorer&chrome=false&embedded=true&srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&hl=en',
+    'https://drive.usercontent.google.com/download?id=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&export=download&confirm=t',
+  ],
   [
     'https://drive.google.com/file/d/1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS/view/',
     'https://drive.usercontent.google.com/download?id=1lO0JGojMJBGqybJs7rM4vufF2K9_D2aS&export=download&confirm=t',
