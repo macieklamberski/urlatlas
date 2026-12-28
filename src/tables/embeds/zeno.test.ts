@@ -4,6 +4,11 @@ import { expectMainUrl, expectRead } from '../../platforms/cases.js'
 import { zeno } from './zeno.js'
 
 const embedCases: Array<EmbedCase> = [
+  [
+    'https://listen.zeno.fm/player/halshack?player-id=&station-id=halshack',
+    'station',
+    { station: 'halshack' },
+  ],
   ['https://zeno.fm/player/halshack', 'station', { station: 'halshack' }],
   [
     'https://zeno.fm/player/radio-panamericana-bolivia',
@@ -11,11 +16,7 @@ const embedCases: Array<EmbedCase> = [
     { station: 'radio-panamericana-bolivia' },
   ],
   ['https://zeno.fm/player/StraightTalkRadio', 'station', { station: 'StraightTalkRadio' }],
-  [
-    'https://zeno.fm/radio/halshack/',
-    'station',
-    { scheme: 'https', host: 'zeno.fm', station: 'halshack' },
-  ],
+  ['https://zeno.fm/radio/halshack/', 'station', { station: 'halshack' }],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -25,11 +26,7 @@ const edgeEmbedCases: Array<EmbedCase> = [
     { station: 'radio-panamericana-bolivia' },
   ],
   ['https://zeno.fm/player/halshack/', 'station', { station: 'halshack' }],
-  [
-    'https://zeno.fm/radio/halshack',
-    'station',
-    { scheme: 'https', host: 'zeno.fm', station: 'halshack' },
-  ],
+  ['https://zeno.fm/radio/halshack', 'station', { station: 'halshack' }],
 ]
 
 const refusedEmbedValues: Array<string> = [
@@ -37,22 +34,38 @@ const refusedEmbedValues: Array<string> = [
   'https://zeno.fm/Player/halshack',
   'https://zeno.fm/player/halshack/extra',
   'https://evil.test/player/halshack',
+  'https://listen.zeno.fm/player/halshack',
+  'https://listen.zeno.fm/player/halshack?station-id=halshack',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
-  ['https://zeno.fm/radio/halshack/', 'https://zeno.fm/player/halshack'],
-  ['http://zeno.fm/player/StraightTalkRadio', 'https://zeno.fm/player/StraightTalkRadio'],
+  [
+    'https://zeno.fm/radio/halshack/',
+    'https://listen.zeno.fm/player/halshack?player-id&station-id=halshack',
+  ],
+  [
+    'http://zeno.fm/player/StraightTalkRadio',
+    'https://listen.zeno.fm/player/StraightTalkRadio?player-id&station-id=StraightTalkRadio',
+  ],
+  [
+    'https://listen.zeno.fm/player/halshack?player-id=&station-id=halshack&autoplay=true',
+    'https://listen.zeno.fm/player/halshack?player-id&station-id=halshack',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://www.zeno.fm/player/radio-panamericana-bolivia',
-    'https://zeno.fm/player/radio-panamericana-bolivia',
+    'https://listen.zeno.fm/player/radio-panamericana-bolivia?player-id&station-id=radio-panamericana-bolivia',
   ],
 ]
 
 const embedPageUrlCases: Array<EmbedMainUrlCase> = [
   ['https://zeno.fm/player/halshack', 'https://zeno.fm/radio/halshack/'],
+  [
+    'https://listen.zeno.fm/player/halshack?player-id&station-id=halshack',
+    'https://zeno.fm/radio/halshack/',
+  ],
 ]
 
 describe('zeno', () => {
@@ -70,6 +83,13 @@ describe('zeno', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(zeno.getPageUrl(value)).toBe(expected)
+  })
+
+  it('should build the player of a station', () => {
+    const value = { station: 'halshack' }
+    const expected = 'https://listen.zeno.fm/player/halshack?player-id&station-id=halshack'
+
+    expect(zeno.buildUrl('station', value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -11,8 +11,9 @@ const checks = { id: uuidRegex }
 const embeds = embedRows([
   {
     key: 'video',
-    main: 'https://www.washingtonpost.com/video/c/embed/{id}',
+    main: 'https://wapo.video-player.arcpublishing.com/prod/powaEmbed.html?org=wapo&uuid={id}',
     aliases: [
+      'https://www.washingtonpost.com/video/c/embed/{id}',
       'https://www.washingtonpost.com/{section}/{slug}/{year}/{month}/{day}/{id}_inline.html',
       'https://www.washingtonpost.com/video/{section}/{slug}/{year}/{month}/{day}/{id}_video.html',
     ],
