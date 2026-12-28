@@ -70,6 +70,35 @@ const embedCases: Array<EmbedCase> = [
     { scheme: 'https', host: 'drive.google.com', id: '1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_' },
   ],
   [
+    'https://drive.google.com/file/d/0B_sgF3n4MJzKMDdFVGFqWVIycEE/preview?resourceKey=0-qXVUH0KR3VvR5Zq-OEQWjw',
+    'file',
+    {
+      scheme: 'https',
+      host: 'drive.google.com',
+      id: '0B_sgF3n4MJzKMDdFVGFqWVIycEE',
+      resourcekey: '0-qXVUH0KR3VvR5Zq-OEQWjw',
+    },
+  ],
+  [
+    'https://docs.google.com/viewer?srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&pid=explorer&efh=false&a=v&chrome=false&embedded=true',
+    'file',
+    {
+      scheme: 'https',
+      host: 'docs.google.com',
+      id: '0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy',
+    },
+  ],
+  [
+    'https://docs.google.com/a/example.com/viewer?a=v&pid=explorer&chrome=false&embedded=true&srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&hl=en',
+    'file',
+    {
+      scheme: 'https',
+      host: 'docs.google.com',
+      workspace: 'example.com',
+      id: '0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy',
+    },
+  ],
+  [
     'https://drive.google.com/embeddedfolderview?id=1inhF0kfQE_Q4XytgjWg59zq6CXr4lHpS',
     'folder',
     { id: '1inhF0kfQE_Q4XytgjWg59zq6CXr4lHpS' },
@@ -105,12 +134,26 @@ const refusedEmbedValues: Array<string> = [
   'https://drive.google.com/drive/shared/1ueGbF6A5QtIqeuEZXvAJZe2UQt0O_eAH',
   'https://drive.google.com/drive/folders/1ueGbF6A5QtIqeuEZXvAJZe2UQt0O_eAH/x',
   'https://drive.google.com/open/view?id=1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_',
+  'https://docs.google.com/viewer?url=https://example.com/report.pdf&embedded=true',
+  'https://docs.google.com/a/example.com/viewer?a=v&pid=sites&srcid=a2llbmdpYW5ndGVjLmVkdS52bnxmb3J3ZWJ8Z3g6M2E0ZTNlOTJkOWFlZTRjYg&embedded=true',
   'https://docs.google.com/document/d/1UVR7LiwlrKoff6cJI32-H6zWrwyu4-4R/edit',
   'https://sites.google.com/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
   'https://evil.test/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
 ]
 
 const embedMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://docs.google.com/viewer?srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&pid=explorer&efh=false&a=v&chrome=false&embedded=true',
+    'https://drive.google.com/file/d/0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy/preview',
+  ],
+  [
+    'https://docs.google.com/a/example.com/viewer?a=v&pid=explorer&chrome=false&embedded=true&srcid=0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy&hl=en',
+    'https://drive.google.com/file/d/0B-faMs6O3fVrMTViZDA3ZTAtOGE5NC00YzRiLTk5MTktZDQxZTdiOTQ5NWQy/preview',
+  ],
+  [
+    'https://drive.google.com/file/d/0B_sgF3n4MJzKMDdFVGFqWVIycEE/preview?resourceKey=0-qXVUH0KR3VvR5Zq-OEQWjw',
+    'https://drive.google.com/file/d/0B_sgF3n4MJzKMDdFVGFqWVIycEE/preview?resourcekey=0-qXVUH0KR3VvR5Zq-OEQWjw',
+  ],
   [
     'https://drive.google.com/file/d/1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G/view?usp=sharing',
     'https://drive.google.com/file/d/1sefYqtj-3TfSZEq2qvoiPY16_F0jAk6G/preview',

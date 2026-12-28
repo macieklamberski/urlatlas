@@ -26,9 +26,15 @@ const embeds = embedRows([
     main: `https://drive.google.com/file/d/{id}/preview${fileQuery}`,
     aliases: [
       `{scheme}://{host}/file/d/{id}{/tail*}${fileQuery}`,
+      // Drive answers 401 to the key behind `resourceKey`, as some publishers write it.
+      '{scheme}://{host}/file/d/{id}{/tail*}?resourceKey={resourcekey}',
       `{scheme}://{host}/a/{workspace}/file/d/{id}{/tail*}${fileQuery}`,
       `{scheme}://{host}/file/u/{account}/d/{id}{/tail*}${fileQuery}`,
       '{scheme}://{host}/open?id={id}{&resourcekey}',
+      // The document viewer frames a Drive file by `srcid`, beside `pid=explorer`. With `pid=sites`
+      // the same parameter names a Google Sites attachment.
+      '{scheme}://{host}/viewer?pid=explorer&srcid={id}',
+      '{scheme}://{host}/a/{workspace}/viewer?pid=explorer&srcid={id}',
     ],
     page: { main: 'https://drive.google.com/file/d/{id}/view' },
   },
