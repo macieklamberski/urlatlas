@@ -107,6 +107,19 @@ describe('overblog', () => {
     })
   })
 
+  describe('getFeedUrl', () => {
+    it('should build the feed of a tenant name of many labels', () => {
+      const values = {
+        scheme: 'https',
+        host: `${'a.'.repeat(100_000)}over-blog.com`,
+      }
+      const expected = 'a-a-a.over-blog.com/rss'
+      const feedUrl = overblog.getFeedUrl('posts', { values })
+
+      expect(feedUrl).toEndWith(expected)
+    })
+  })
+
   describe('forSite', () => {
     it('should build the feed of a dotted tenant with hyphens for dots', () => {
       const value = 'http://imam.almahdi.over-blog.com/2019/01/post.html'

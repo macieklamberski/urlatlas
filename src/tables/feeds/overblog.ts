@@ -28,8 +28,10 @@ const respellTenantHost = (url: string): string => {
 
   const { hostname } = parsed
   const labels = hostname.split('.')
+  // An own domain has three labels at most, and a trailing dot adds an empty one.
+  const firstStart = Math.max(1, labels.length - 4)
   const domainStart = labels.findIndex((_label, index) => {
-    return index > 0 && isOwnDomain(labels.slice(index).join('.'))
+    return index >= firstStart && isOwnDomain(labels.slice(index).join('.'))
   })
 
   if (domainStart < 2) {
