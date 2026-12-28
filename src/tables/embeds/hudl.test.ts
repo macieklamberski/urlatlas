@@ -39,6 +39,16 @@ const embedCases: Array<EmbedCase> = [
     'video',
     { kind: '3', owner: '6929219', id: '5858BDEFFF0D1A25E4A19C68' },
   ],
+  [
+    'https://www.hudl.com/embed/video/2/406080/60860fcc02b1891750b467cb',
+    'video',
+    { kind: '2', owner: '406080', id: '60860fcc02b1891750b467cb' },
+  ],
+  [
+    'https://www.hudl.com/embed/team/406080/highlights/60860fcc02b1891750b467cb',
+    'video',
+    { owner: '406080', id: '60860fcc02b1891750b467cb' },
+  ],
 ]
 
 const edgeEmbedCases: Array<EmbedCase> = [
@@ -85,6 +95,14 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.hudl.com/embed/video/3/6929219/5858bdefff0d1a25e4a19c68?autoplay=true&utm_source=feed',
     'https://www.hudl.com/embed/video/3/6929219/5858bdefff0d1a25e4a19c68',
   ],
+  [
+    'https://www.hudl.com/embed/team/406080/highlights/60860fcc02b1891750b467cb',
+    'https://www.hudl.com/embed/video/2/406080/60860fcc02b1891750b467cb',
+  ],
+  [
+    'https://www.hudl.com/embed/team/502/highlights/67573817',
+    'https://www.hudl.com/embed/video/2/502/67573817',
+  ],
 ]
 
 const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -115,6 +133,18 @@ const embedPageUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.hudl.com/embed/athlete/3949971/highlights/207852394',
     'https://www.hudl.com/athlete/3949971/highlights/207852394',
   ],
+  [
+    'https://www.hudl.com/embed/athlete/15370417/highlights/5fdd6cc8b3d2ee108cc3709f',
+    'https://www.hudl.com/video/3/15370417/5fdd6cc8b3d2ee108cc3709f',
+  ],
+  [
+    'https://www.hudl.com/embed/team/406080/highlights/60860fcc02b1891750b467cb',
+    'https://www.hudl.com/video/2/406080/60860fcc02b1891750b467cb',
+  ],
+  [
+    'https://www.hudl.com/embed/team/502/highlights/67573817',
+    'https://www.hudl.com/video/2/502/67573817',
+  ],
 ]
 
 describe('hudl', () => {
@@ -132,12 +162,6 @@ describe('hudl', () => {
 
   it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
     expect(hudl.getPageUrl(value)).toBe(expected)
-  })
-
-  it('should build no page for a reel that is no number', () => {
-    const value = 'https://www.hudl.com/embed/athlete/15370417/highlights/5fdd6cc8b3d2ee108cc3709f'
-
-    expect(hudl.getPageUrl(value)).toBeUndefined()
   })
 
   it('should build the embed of a video', () => {
