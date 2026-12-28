@@ -1,4 +1,4 @@
-import { parseUrl } from 'trousse'
+import { getRegistrableDomain, getSubdomain } from 'trousse'
 import { defineFeedUrls, withFeedBuildHooks } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { hosts, isOwnDomain } from '../pages/overblog.js'
@@ -17,29 +17,24 @@ const table = defineFeedUrls('overblog', feeds, {
   lenient: { tenantWww: true, trailingSlash: true },
 })
 
+const wwwPrefixRegex = /^www\./
+
 // A dotted tenant, with or without `www` in front, redirects to its name with hyphens for dots on
 // the same domain, as imam.almahdi.over-blog.com to imam-almahdi.over-blog.com.
 const respellTenantHost = (url: string): string => {
-  const parsed = parseUrl(url)
+  const domain = getRegistrableDomain(url)
 
-  if (!parsed) {
+  if (!domain || !isOwnDomain(domain)) {
     return url
   }
 
-  const { hostname } = parsed
-  const labels = hostname.split('.')
-  const domainStart = labels.findIndex((_label, index) => {
-    return index > 0 && isOwnDomain(labels.slice(index).join('.'))
-  })
+  const tenant = getSubdomain(url, domain)
 
-  if (domainStart < 2) {
+  if (!tenant?.includes('.')) {
     return url
   }
 
-  const tenantLabels = labels.slice(labels[0] === 'www' ? 1 : 0, domainStart)
-  const tenantHost = [tenantLabels.join('-'), ...labels.slice(domainStart)].join('.')
-
-  return url.replace(hostname, tenantHost)
+  return url.replace(tenant, tenant.replace(wwwPrefixRegex, '').replaceAll('.', '-'))
 }
 
 export const overblog = withFeedBuildHooks(table, { url: respellTenantHost })
