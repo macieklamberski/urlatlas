@@ -57,7 +57,7 @@ const getPageNames = (page: PageRead): Array<string> => {
 
 // A search on Koha and Omeka keeps the whole query, its feed format included.
 const openQueryPages = [
-  'https://biblioteca.unach.edu.ec/cgi-bin/koha/opac-search.pl?q=agua&count=50&sort_by=acqdate_dsc&format=rss',
+  'https://biblioteca.cade.gov.br/cgi-bin/koha/opac-search.pl?q=concorrencia&count=50&sort_by=acqdate_dsc&format=rss',
   'https://digitalsc.lib.vt.edu/items/browse?collection=10&output=rss2',
   'https://digitalsc.lib.vt.edu/items/browse?collection=10&output=atom',
   'https://digitalsc.lib.vt.edu/items/browse?output=rss2',
