@@ -2,7 +2,8 @@ import { defineEmbedUrls } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 import { digitsRegex } from '../../utils/urls.js'
 
-// Each language is its own subdomain, as `es.` and `fr.`, and the apex answers 301 to www.
+// Each language is its own subdomain, as `es.` and `fr.`, and the apex answers 301 to www. The
+// player's own texts follow the game's language, not the host's, so the main URL stays on www.
 const hosts = { subdomain: ['educaplay.com'] }
 
 // A game id is a number, which ends it before the slug's own hyphens.
