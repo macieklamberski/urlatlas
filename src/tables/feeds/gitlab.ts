@@ -1,6 +1,12 @@
+import { endsWithAnyOf } from 'trousse'
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks, hosts } from '../pages/gitlab.js'
+
+// The path of a project named `issues`.
+const isIssuesPath = (value: string): boolean => {
+  return checks.path(value) && endsWithAnyOf(value, '/issues')
+}
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
 // instance is known by its page markup, which a feed URL does not carry. A project path has any
@@ -64,7 +70,11 @@ const feeds = feedRows([
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
   // The same feed of a project named `issues`. Another project's old issues feed has this address
   // too, and nothing in it tells the two apart, so it is no alias of `/-/issues.atom`.
-  { key: 'activity', main: '{scheme}://{host}{/path*}/issues?format=atom' },
+  {
+    key: 'activity',
+    main: '{scheme}://{host}{/path*}?format=atom',
+    checks: { path: isIssuesPath },
+  },
 ])
 
 export const gitlab = defineFeedUrls('gitlab', feeds, { hosts, checks })

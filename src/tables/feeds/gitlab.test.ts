@@ -392,6 +392,26 @@ describe('gitlab', () => {
     })
   })
 
+  describe('readUrl', () => {
+    it('should keep the name of a project named issues in its path', () => {
+      const value = 'https://gitlab.com/piveau/community/issues?format=atom'
+      const expected = {
+        scheme: 'https',
+        host: 'gitlab.com',
+        path: ['piveau', 'community', 'issues'],
+      }
+      const match = gitlab.readUrl(value)
+
+      expect(match?.values).toEqual(expected)
+    })
+
+    it('should return undefined for an issues path with a separator before a project', () => {
+      const value = 'https://gitlab.com/alice/-/project/issues?format=atom'
+
+      expect(gitlab.readUrl(value)).toBeUndefined()
+    })
+  })
+
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as %s', (value, expected) => {
       expectMainFeedUrl(gitlab, [value, expected], false)
