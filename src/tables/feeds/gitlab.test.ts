@@ -29,6 +29,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/groups/alicegroup.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/explore/projects/topics/python.atom', { key: 'gitlab:topic' }],
   ['https://gitlab.com/explore/projects/topics/issues.atom', { key: 'gitlab:topic' }],
+  ['https://gitlab.com/explore/projects/topics/merge_requests.atom', { key: 'gitlab:topic' }],
   [
     'https://gitlab.com/alice/project/-/commits/master?format=atom',
     { key: 'gitlab:branch-commits' },
