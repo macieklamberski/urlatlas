@@ -61,12 +61,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitlab.com/inkscape/inkscape/-/merge_requests?format=atom',
     { key: 'gitlab:merge-requests' },
   ],
-  ['https://gitlab.com/inkscape/inkscape/merge_requests.atom', { key: 'gitlab:merge-requests' }],
-  [
-    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
-    { key: 'gitlab:merge-requests' },
-  ],
-  ['https://gitlab.com/inkscape/inkscape/tags?format=atom', { key: 'gitlab:tags' }],
+  ['https://gitlab.com/explore/projects/topics/python?format=atom', { key: 'gitlab:topic' }],
+  ['https://gitlab.com/inkscape/inkscape?format=atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/inkscape?format=atom', { key: 'gitlab:activity' }],
+  // Projects named `merge_requests` and `tags` exist too.
+  ['https://gitlab.com/jeritiana/merge_requests.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/jeritiana/merge_requests?format=atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/inkscape/inkscape/merge_requests.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/inkscape/inkscape/merge_requests?format=atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/valot/extensions/official/tags?format=atom', { key: 'gitlab:activity' }],
   [
     'https://gitlab.com/inkscape/inkscape/commits/master?format=atom',
     { key: 'gitlab:branch-commits' },
@@ -112,20 +115,24 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://gitlab.com/inkscape/inkscape/-/issues.atom?state=opened',
   ],
   [
-    'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
-    'https://gitlab.com/inkscape/inkscape/-/merge_requests.atom',
+    'https://gitlab.com/inkscape/inkscape?format=atom',
+    'https://gitlab.com/inkscape/inkscape?format=atom',
+  ],
+  [
+    'https://gitlab.com/jeritiana/merge_requests.atom',
+    'https://gitlab.com/jeritiana/merge_requests.atom',
   ],
   [
     'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
-    'https://gitlab.com/inkscape/inkscape/-/merge_requests.atom',
+    'https://gitlab.com/inkscape/inkscape/merge_requests?format=atom',
   ],
   [
     'https://gitlab.com/inkscape/inkscape/-/merge_requests?format=atom',
     'https://gitlab.com/inkscape/inkscape/-/merge_requests.atom',
   ],
   [
-    'https://gitlab.com/inkscape/inkscape/tags?format=atom',
-    'https://gitlab.com/inkscape/inkscape/-/tags?format=atom',
+    'https://gitlab.com/valot/extensions/official/tags?format=atom',
+    'https://gitlab.com/valot/extensions/official/tags?format=atom',
   ],
   [
     'https://gitlab.com/inkscape/inkscape/commits/master?format=atom',
@@ -435,8 +442,8 @@ describe('gitlab', () => {
     })
 
     it('should write a feed with no separator as its main URL on a self-hosted instance', () => {
-      const value = 'https://gitlab.example.com/team/project/merge_requests.atom'
-      const expected = 'https://gitlab.example.com/team/project/-/merge_requests.atom'
+      const value = 'https://gitlab.example.com/team/project/commits/master.atom'
+      const expected = 'https://gitlab.example.com/team/project/-/commits/master?format=atom'
 
       expect(gitlab.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)
     })
