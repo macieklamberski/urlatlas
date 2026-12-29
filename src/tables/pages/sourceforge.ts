@@ -104,8 +104,8 @@ const table = definePageUrls(pages, {
   lenient: { trailingSlash: true, textCase: true },
 })
 
-// The folder feed names a nested folder in one query value, which a rewrite does not split into
-// the segments of the files page, so its main URL is built from the values.
+// A rewrite refuses a folder feed whose folder name holds a space, so that main URL is built
+// from the values.
 const getMainUrl: typeof table.getMainUrl = (url, options) => {
   const mainUrl = table.getMainUrl(url, options)
   const match = mainUrl ? undefined : table.readUrl(url, options)
