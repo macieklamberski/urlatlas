@@ -535,7 +535,7 @@ const feedPageCases: Array<PageCase> = [
     'project',
     {
       host: 'gitlab.com',
-      project: ['inkscape', 'inkscape'],
+      project: ['inkscape', 'inkscape', 'merge_requests'],
       scheme: 'https',
     },
   ],
@@ -544,18 +544,16 @@ const feedPageCases: Array<PageCase> = [
     'project',
     {
       host: 'gitlab.com',
-      project: ['inkscape', 'inkscape'],
-      format: 'atom',
+      project: ['inkscape', 'inkscape', 'merge_requests'],
       scheme: 'https',
     },
   ],
   [
-    'https://gitlab.com/inkscape/inkscape/tags?format=atom',
+    'https://gitlab.com/valot/extensions/official/tags?format=atom',
     'project',
     {
       host: 'gitlab.com',
-      project: ['inkscape', 'inkscape'],
-      format: 'atom',
+      project: ['valot', 'extensions', 'official', 'tags'],
       scheme: 'https',
     },
   ],
@@ -636,7 +634,7 @@ const legacyPageCases: Array<PageCase> = [
     'project',
     {
       host: 'gitlab.com',
-      project: ['gitlab-org', 'cli'],
+      project: ['gitlab-org', 'cli', 'merge_requests'],
       scheme: 'https',
     },
   ],
@@ -812,7 +810,10 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
     'https://gitlab.com/inkscape/inkscape/merge_requests',
   ],
-  ['https://gitlab.com/inkscape/inkscape/tags?format=atom', 'https://gitlab.com/inkscape/inkscape'],
+  [
+    'https://gitlab.com/valot/extensions/official/tags?format=atom',
+    'https://gitlab.com/valot/extensions/official/tags',
+  ],
   [
     'https://gitlab.com/inkscape/inkscape/commits/master.atom',
     'https://gitlab.com/inkscape/inkscape/commits/master',

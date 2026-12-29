@@ -790,7 +790,8 @@
     "gitlab:activity": [
       "https://gitlab.com/gitlab-org.atom",
       "https://gitlab.com/gitlab-org/security-products/analyzers/semgrep.atom",
-      "https://gitlab.com/gitlab-org/gitlab.atom"
+      "https://gitlab.com/gitlab-org/gitlab.atom",
+      "https://gitlab.com/inkscape/inkscape?format=atom"
     ],
     "gitlab:branch-commits": "https://gitlab.com/gitlab-org/gitlab/-/commits/master?format=atom",
     "gitlab:group-issues": "https://gitlab.com/groups/fdroid/-/issues.atom",
