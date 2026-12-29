@@ -101,24 +101,14 @@ const pages = urlRows([
   { key: 'branch', main: '{scheme}://{host}{/project*}/tree/{branch}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/commits' },
   { key: 'project', main: '{scheme}://{host}{/project*}/tree' },
-  // GitLab reserves the first three routes as project names, and no public project or group is
-  // named `merge_requests`. `issues`, `tags` and `pipelines` name real projects, as valot's
-  // `/valot/extensions/official/tags`, so `issues` needs a number after it, or the
-  // reserved `new`.
+  // GitLab reserves the first three routes as project names. `issues`, `merge_requests`, `tags` and
+  // `pipelines` name real projects, as valot's `/valot/extensions/official/tags`, so
+  // `merge_requests` needs a page after it, and `issues` a number or the reserved `new`.
   // See: https://docs.gitlab.com/user/reserved_names/.
   { key: 'project', main: '{scheme}://{host}{/project*}/raw{/page*}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/blame{/page*}' },
   { key: 'project', main: '{scheme}://{host}{/project*}/wikis' },
   { key: 'project', main: '{scheme}://{host}{/project*}/wikis{/page*}' },
-  {
-    key: 'project',
-    main: '{scheme}://{host}{/project*}/merge_requests',
-    aliases: [
-      '{scheme}://{host}{/project*}/merge_requests.atom',
-      '{scheme}://{host}{/project*}/merge_requests?format={format}',
-    ],
-    checks: { format: feedFormatRegex },
-  },
   { key: 'project', main: '{scheme}://{host}{/project*}/merge_requests{/page*}' },
   {
     key: 'project',
@@ -128,11 +118,7 @@ const pages = urlRows([
   {
     key: 'project',
     main: '{scheme}://{host}{/project*}',
-    aliases: [
-      '{scheme}://{host}{/project*}.atom',
-      // The tags feed of a project with no separator.
-      '{scheme}://{host}{/project*}/tags?format={format}',
-    ],
+    aliases: ['{scheme}://{host}{/project*}.atom'],
   },
   {
     key: 'namespace',

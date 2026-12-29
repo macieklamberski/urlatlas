@@ -3,9 +3,11 @@ import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks, hosts } from '../pages/gitlab.js'
 
-// The path of a project named `issues`.
-const isIssuesPath = (value: string): boolean => {
-  return endsWithAnyOf(value, '/issues')
+// The names a project can have that are also a feed of the project above it.
+const featureNames = ['/issues', '/merge_requests', '/tags']
+
+const isFeatureNamePath = (value: string): boolean => {
+  return endsWithAnyOf(value, featureNames)
 }
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
@@ -44,14 +46,10 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/groups{/group*}/-/merge_requests?format=atom'],
   },
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
-  // The newest projects that carry a topic, above the old paths, which would read a topic named
-  // `merge_requests` as a project's merge requests.
+  // The newest projects that carry a topic, above the activity row that would read the route as a
+  // project.
   { key: 'topic', main: '{scheme}://{host}/explore/projects/topics/{topic}.atom' },
-  {
-    key: 'tags',
-    main: '{scheme}://{host}{/project*}/-/tags?format=atom',
-    aliases: ['{scheme}://{host}{/project*}/tags?format=atom'],
-  },
+  { key: 'tags', main: '{scheme}://{host}{/project*}/-/tags?format=atom' },
   {
     key: 'issues',
     main: '{scheme}://{host}{/project*}/-/issues.atom',
@@ -60,20 +58,17 @@ const feeds = feedRows([
   {
     key: 'merge-requests',
     main: '{scheme}://{host}{/project*}/-/merge_requests.atom',
-    aliases: [
-      '{scheme}://{host}{/project*}/-/merge_requests?format=atom',
-      '{scheme}://{host}{/project*}/merge_requests.atom',
-      '{scheme}://{host}{/project*}/merge_requests?format=atom',
-    ],
+    aliases: ['{scheme}://{host}{/project*}/-/merge_requests?format=atom'],
   },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
-  // The same feed of a project named `issues`. Another project's old issues feed has this address
-  // too, and nothing in it tells the two apart, so it is no alias of `/-/issues.atom`.
+  // The same feed of a project named `issues`, `merge_requests` or `tags`. Another project's old
+  // feed has this address too, and nothing in it tells the two apart, so it is no alias of the
+  // `/-/` one.
   {
     key: 'activity',
     main: '{scheme}://{host}{/path*}?format=atom',
-    checks: { path: isIssuesPath },
+    checks: { path: isFeatureNamePath },
   },
 ])
 
