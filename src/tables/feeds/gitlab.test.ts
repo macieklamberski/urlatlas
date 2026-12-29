@@ -61,6 +61,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitlab.com/inkscape/inkscape/-/merge_requests?format=atom',
     { key: 'gitlab:merge-requests' },
   ],
+  ['https://gitlab.com/explore/projects/topics/python?format=atom', { key: 'gitlab:topic' }],
+  ['https://gitlab.com/inkscape/inkscape?format=atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/inkscape?format=atom', { key: 'gitlab:activity' }],
   // Projects named `merge_requests` and `tags` exist too.
   ['https://gitlab.com/jeritiana/merge_requests.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/jeritiana/merge_requests?format=atom', { key: 'gitlab:activity' }],
@@ -110,6 +113,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://gitlab.com/inkscape/inkscape/-/issues?format=atom&state=opened',
     'https://gitlab.com/inkscape/inkscape/-/issues.atom?state=opened',
+  ],
+  [
+    'https://gitlab.com/inkscape/inkscape?format=atom',
+    'https://gitlab.com/inkscape/inkscape?format=atom',
   ],
   [
     'https://gitlab.com/jeritiana/merge_requests.atom',

@@ -1,14 +1,6 @@
-import { endsWithAnyOf } from 'trousse'
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks, hosts } from '../pages/gitlab.js'
-
-// The names a project can have that are also a feed of the project above it.
-const featureNames = ['/issues', '/merge_requests', '/tags']
-
-const isFeatureNamePath = (value: string): boolean => {
-  return endsWithAnyOf(value, featureNames)
-}
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
 // instance is known by its page markup, which a feed URL does not carry. A project path has any
@@ -48,7 +40,11 @@ const feeds = feedRows([
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
   // The newest projects that carry a topic, above the activity row that would read the route as a
   // project.
-  { key: 'topic', main: '{scheme}://{host}/explore/projects/topics/{topic}.atom' },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}/explore/projects/topics/{topic}.atom',
+    aliases: ['{scheme}://{host}/explore/projects/topics/{topic}?format=atom'],
+  },
   { key: 'tags', main: '{scheme}://{host}{/project*}/-/tags?format=atom' },
   {
     key: 'issues',
@@ -62,14 +58,9 @@ const feeds = feedRows([
   },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
-  // The same feed of a project named `issues`, `merge_requests` or `tags`. Another project's old
-  // feed has this address too, and nothing in it tells the two apart, so it is no alias of the
-  // `/-/` one.
-  {
-    key: 'activity',
-    main: '{scheme}://{host}{/path*}?format=atom',
-    checks: { path: isFeatureNamePath },
-  },
+  // No alias of the row above: a project's old `/tags?format=atom` redirects to its tags feed, and
+  // `/tags.atom` to the sign-in page.
+  { key: 'activity', main: '{scheme}://{host}{/path*}?format=atom' },
 ])
 
 export const gitlab = defineFeedUrls('gitlab', feeds, { hosts, checks })
