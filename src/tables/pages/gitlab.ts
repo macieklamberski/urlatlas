@@ -130,9 +130,7 @@ const pages = urlRows([
     main: '{scheme}://{host}{/project*}',
     aliases: [
       '{scheme}://{host}{/project*}.atom',
-      // The feeds of a project with no separator.
-      '{scheme}://{host}{/project*}/issues.atom',
-      '{scheme}://{host}{/project*}/issues?format={format}',
+      // The tags feed of a project with no separator.
       '{scheme}://{host}{/project*}/tags?format={format}',
     ],
   },

@@ -1,6 +1,12 @@
+import { endsWithAnyOf } from 'trousse'
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { checks, hosts } from '../pages/gitlab.js'
+
+// The path of a project named `issues`.
+const isIssuesPath = (value: string): boolean => {
+  return endsWithAnyOf(value, '/issues')
+}
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
 // instance is known by its page markup, which a feed URL does not carry. A project path has any
@@ -39,7 +45,7 @@ const feeds = feedRows([
   },
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
   // The newest projects that carry a topic, above the old paths, which would read a topic named
-  // `issues` as a project's issues.
+  // `merge_requests` as a project's merge requests.
   { key: 'topic', main: '{scheme}://{host}/explore/projects/topics/{topic}.atom' },
   {
     key: 'tags',
@@ -49,11 +55,7 @@ const feeds = feedRows([
   {
     key: 'issues',
     main: '{scheme}://{host}{/project*}/-/issues.atom',
-    aliases: [
-      '{scheme}://{host}{/project*}/-/issues?format=atom',
-      '{scheme}://{host}{/project*}/issues.atom',
-      '{scheme}://{host}{/project*}/issues?format=atom',
-    ],
+    aliases: ['{scheme}://{host}{/project*}/-/issues?format=atom'],
   },
   {
     key: 'merge-requests',
@@ -66,6 +68,13 @@ const feeds = feedRows([
   },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
+  // The same feed of a project named `issues`. Another project's old issues feed has this address
+  // too, and nothing in it tells the two apart, so it is no alias of `/-/issues.atom`.
+  {
+    key: 'activity',
+    main: '{scheme}://{host}{/path*}?format=atom',
+    checks: { path: isIssuesPath },
+  },
 ])
 
 export const gitlab = defineFeedUrls('gitlab', feeds, { hosts, checks })
