@@ -5,7 +5,7 @@ import { checks, hosts } from '../pages/gitlab.js'
 
 // The path of a project named `issues`.
 const isIssuesPath = (value: string): boolean => {
-  return checks.path(value) && endsWithAnyOf(value, '/issues')
+  return endsWithAnyOf(value, '/issues')
 }
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
