@@ -38,8 +38,7 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/groups{/group*}/-/merge_requests?format=atom'],
   },
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
-  // The newest projects that carry a topic, above the old paths, which would read a topic named
-  // `issues` as a project's issues.
+  // The newest projects that carry a topic, above the activity row, which reads any path.
   { key: 'topic', main: '{scheme}://{host}/explore/projects/topics/{topic}.atom' },
   {
     key: 'tags',
@@ -51,7 +50,6 @@ const feeds = feedRows([
     main: '{scheme}://{host}{/project*}/-/issues.atom',
     aliases: [
       '{scheme}://{host}{/project*}/-/issues?format=atom',
-      '{scheme}://{host}{/project*}/issues.atom',
       '{scheme}://{host}{/project*}/issues?format=atom',
     ],
   },

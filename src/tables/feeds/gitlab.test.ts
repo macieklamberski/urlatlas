@@ -51,9 +51,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gitlab:branch-commits' },
   ],
   ['https://gitlab.com/inkscape/inkscape/-/issues?format=atom', { key: 'gitlab:issues' }],
-  ['https://gitlab.com/inkscape/inkscape/issues.atom', { key: 'gitlab:issues' }],
+  // GitLab allows a project named `issues`, and its activity feed has this address.
+  ['https://gitlab.com/hdos/issues.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/piveau/community/issues.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/inkscape/inkscape/issues?format=atom', { key: 'gitlab:issues' }],
-  ['https://gitlab.com/BuildStream/nosoftware/alignment/issues.atom', { key: 'gitlab:issues' }],
   [
     'https://gitlab.com/inkscape/inkscape/-/merge_requests?format=atom',
     { key: 'gitlab:merge-requests' },
@@ -78,6 +79,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://gitlab.com/hdos/issues.atom', 'https://gitlab.com/hdos/issues.atom'],
+  [
+    'https://gitlab.com/piveau/community/issues.atom',
+    'https://gitlab.com/piveau/community/issues.atom',
+  ],
   [
     'https://gitlab.com/groups/fdroid/-/issues?format=atom',
     'https://gitlab.com/groups/fdroid/-/issues.atom',
@@ -85,10 +91,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://gitlab.com/groups/fdroid/-/merge_requests?format=atom',
     'https://gitlab.com/groups/fdroid/-/merge_requests.atom',
-  ],
-  [
-    'https://gitlab.com/inkscape/inkscape/issues.atom',
-    'https://gitlab.com/inkscape/inkscape/-/issues.atom',
   ],
   [
     'https://gitlab.com/inkscape/inkscape/issues?format=atom',
@@ -99,7 +101,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://gitlab.com/inkscape/inkscape/-/issues.atom',
   ],
   [
-    'https://gitlab.com/inkscape/inkscape/issues.atom?state=opened',
+    'https://gitlab.com/inkscape/inkscape/issues?format=atom&state=opened',
     'https://gitlab.com/inkscape/inkscape/-/issues.atom?state=opened',
   ],
   [
@@ -135,14 +137,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://gitlab.com/alice/project/-/commits/master/src/commits/index.ts?format=atom',
   ],
   [
-    'https://gitlab.com/alicegroup/software/alice-sdk/issues.atom',
+    'https://gitlab.com/alicegroup/software/alice-sdk/issues?format=atom',
     'https://gitlab.com/alicegroup/software/alice-sdk/-/issues.atom',
   ],
   // A group may take a name GitLab reserves for its projects.
-  [
-    'https://gitlab.com/alicegroup/commits/alice-sdk/issues.atom',
-    'https://gitlab.com/alicegroup/commits/alice-sdk/-/issues.atom',
-  ],
   [
     'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
     'https://gitlab.com/alicegroup/software/commits/alice-sdk/-/issues.atom',
@@ -156,7 +154,6 @@ const feedLeftAloneUrls = [
   'https://gitlab.com/alice/project/-/tags/?format=atom',
   'https://gitlab.com/alice/project/-/commits/master/?format=atom',
   'https://gitlab.com/alice/commits/master?format=atom',
-  'https://gitlab.com/alice/issues.atom',
 ]
 
 describe('gitlab', () => {
@@ -411,7 +408,7 @@ describe('gitlab', () => {
     })
 
     it('should write a feed with no separator as its main URL on a self-hosted instance', () => {
-      const value = 'https://gitlab.example.com/team/project/issues.atom'
+      const value = 'https://gitlab.example.com/team/project/issues?format=atom'
       const expected = 'https://gitlab.example.com/team/project/-/issues.atom'
 
       expect(gitlab.getMainFeedUrl(value, { isAnyHost: true })).toBe(expected)

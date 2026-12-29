@@ -513,11 +513,11 @@ const feedPageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://gitlab.com/inkscape/inkscape/issues.atom',
+    'https://gitlab.com/piveau/community/issues.atom',
     'project',
     {
       host: 'gitlab.com',
-      project: ['inkscape', 'inkscape'],
+      project: ['piveau', 'community', 'issues'],
       scheme: 'https',
     },
   ],
@@ -808,7 +808,7 @@ const feedPageMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   ['https://gitlab.com/alice/project.atom?access_token=abc123', 'https://gitlab.com/alice/project'],
   ['https://gitlab.com/alice/project.atom?job_token=abc123', 'https://gitlab.com/alice/project'],
-  ['https://gitlab.com/inkscape/inkscape/issues.atom', 'https://gitlab.com/inkscape/inkscape'],
+  ['https://gitlab.com/piveau/community/issues.atom', 'https://gitlab.com/piveau/community/issues'],
   [
     'https://gitlab.com/inkscape/inkscape/merge_requests.atom',
     'https://gitlab.com/inkscape/inkscape/merge_requests',
