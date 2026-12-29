@@ -49,10 +49,7 @@ const feeds = feedRows([
   {
     key: 'issues',
     main: '{scheme}://{host}{/project*}/-/issues.atom',
-    aliases: [
-      '{scheme}://{host}{/project*}/-/issues?format=atom',
-      '{scheme}://{host}{/project*}/issues?format=atom',
-    ],
+    aliases: ['{scheme}://{host}{/project*}/-/issues?format=atom'],
   },
   {
     key: 'merge-requests',
@@ -65,6 +62,9 @@ const feeds = feedRows([
   },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{scheme}://{host}{/path*}.atom' },
+  // The same feed of a project named `issues`. Another project's old issues feed has this address
+  // too, and nothing in it tells the two apart, so it is no alias of `/-/issues.atom`.
+  { key: 'activity', main: '{scheme}://{host}{/path*}/issues?format=atom' },
 ])
 
 export const gitlab = defineFeedUrls('gitlab', feeds, { hosts, checks })

@@ -522,12 +522,11 @@ const feedPageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://gitlab.com/inkscape/inkscape/issues?format=atom',
+    'https://gitlab.com/piveau/community/issues?format=atom',
     'project',
     {
       host: 'gitlab.com',
-      project: ['inkscape', 'inkscape'],
-      format: 'atom',
+      project: ['piveau', 'community', 'issues'],
       scheme: 'https',
     },
   ],
