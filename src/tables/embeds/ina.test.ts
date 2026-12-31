@@ -252,6 +252,12 @@ describe('ina', () => {
     expect(ina.getPageUrl(value)).toBe(expected)
   })
 
+  it('should build the page of a lowercase id with an uppercase one', () => {
+    const expected = 'https://www.ina.fr/video/I04224962'
+
+    expect(ina.buildPageUrl('video', { id: 'i04224962' })).toBe(expected)
+  })
+
   describe('edge spellings', () => {
     it.each(edgeEmbedCases)('should read %s as the %s embed', (value, key, params) => {
       expectRead(ina, [value, key, params], true)

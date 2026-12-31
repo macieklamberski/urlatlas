@@ -256,11 +256,32 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     })
   }
 
+  const buildPageUrl = (key: Row['key'], values?: UrlValues): string | undefined => {
+    const keyRows = rows.filter((row) => row.key === key)
+    const isOnePage = keyRows.every((row) => row.page?.main === keyRows[0].page?.main)
+
+    // Rows of one key can differ in their page: a player with a private token has none. Then the
+    // page is that of the first row the values build a player from.
+    const pageRow = keyRows.find(({ main, page }) => {
+      const select = (row: Row) => row.main === main && row.page?.main === page?.main
+
+      return isOnePage || table.buildUrl(key, values, { select })
+    })
+    const page = pageRow?.page?.main
+
+    if (!page) {
+      return
+    }
+
+    return pages.buildUrl(key, values, { select: (row) => row.main === page })
+  }
+
   return {
     ...table,
     readUrl,
     getMainUrl,
     getPageUrl,
+    buildPageUrl,
     readPageUrl,
     readProfileUrl: profiles.readUrl,
   }

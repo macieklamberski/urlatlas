@@ -159,6 +159,55 @@ describe('defineEmbedUrls', () => {
     expect(pageless.getPageUrl('https://player.example.com/live/news')).toBeUndefined()
   })
 
+  it('should build the page of a key and its values', () => {
+    const expected = 'https://example.com/watch/abc'
+
+    expect(table.buildPageUrl('video', { id: 'abc' })).toBe(expected)
+  })
+
+  it('should build no page for a key whose row names none', () => {
+    expect(table.buildPageUrl('live', { channel: 'news' })).toBeUndefined()
+  })
+
+  it('should build no page from values that do not fill it', () => {
+    expect(table.buildPageUrl('video', { channel: 'news' })).toBeUndefined()
+  })
+
+  it('should build no page for values that fill the player of a row with no page', () => {
+    const value = embedRows([
+      { key: 'ride', main: 'https://player.example.com/ride/{id}?token={token}' },
+      {
+        key: 'ride',
+        main: 'https://player.example.com/ride/{id}',
+        page: { main: 'https://example.com/ride/{id}' },
+      },
+    ])
+    const table = defineEmbedUrls(value)
+
+    expect(table.buildPageUrl('ride', { id: '7', token: 'abc' })).toBeUndefined()
+    expect(table.buildPageUrl('ride', { id: '7' })).toBe('https://example.com/ride/7')
+  })
+
+  it('should build the page of the row whose checks the values pass', () => {
+    const value = embedRows([
+      {
+        key: 'deck',
+        main: 'https://player.example.com/{id}/embed',
+        page: { main: 'https://example.com/number/{id}' },
+        checks: { id: digitsRegex },
+      },
+      {
+        key: 'deck',
+        main: 'https://player.example.com/{id}/embed',
+        page: { main: 'https://example.com/word/{id}' },
+      },
+    ])
+    const table = defineEmbedUrls(value)
+    const expected = 'https://example.com/word/notes'
+
+    expect(table.buildPageUrl('deck', { id: 'notes' })).toBe(expected)
+  })
+
   it('should read a row page whose values fill no main URL', () => {
     const value = embedRows([
       {

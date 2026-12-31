@@ -68,6 +68,9 @@ export type EmbedUrlTable<Key extends string = string, Row = EmbedUrlRow<Key>> =
 > & {
   readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, EmbedItemRow<Row>> | undefined
   getPageUrl: (url: string, options?: EmbedPageOptions) => string | undefined
+  // The page of the item a key and its values name, for a consumer that holds them already and
+  // needs no read of the player URL.
+  buildPageUrl: (key: Key, values?: UrlValues) => string | undefined
   // The page of an item with the values it gives, which a consumer completes to build a player.
   readPageUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined
   readProfileUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, UrlRow<Key>> | undefined
