@@ -1,4 +1,14 @@
-import { coerceArray, filterQuery, isAnyOf, isString, omit, parseUrl, pick, t } from 'trousse'
+import {
+  coerceArray,
+  filterQuery,
+  isAnyOf,
+  isString,
+  omit,
+  parseUrl,
+  pick,
+  setKey,
+  t,
+} from 'trousse'
 import type {
   UrlBuildOptions,
   UrlMainOptions,
@@ -85,11 +95,12 @@ const getRouteWords = (row: UrlRow): Array<string> => {
   })
 }
 
-const dotSegments = ['.', '..']
+const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 
 // Whether a value is a path segment a browser resolves away, which leaves the URL of another page.
+// A build decodes `%2e` to a dot.
 const hasDotSegment = (value: UrlValues[string]): boolean => {
-  return coerceArray(value).some((segment) => isString(segment) && isAnyOf(segment, dotSegments))
+  return coerceArray(value).some((segment) => isString(segment) && dotSegmentRegex.test(segment))
 }
 
 // A table whose builds keep the escapes of the URL a row names in `carriedUrl`.
@@ -165,6 +176,18 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     return page && rows.every((row) => row.key !== key || row.page?.main === page.main)
   })
   const onePageKeys: Array<string> = onePageRows.map((row) => row.key)
+  const pagePathNames: Record<string, Array<string>> = {}
+
+  for (const { key, page } of rows) {
+    if (!page) {
+      continue
+    }
+
+    const [path] = page.main.split(queryStartRegex)
+    const names = [...(pagePathNames[key] ?? []), ...getPlaceholderNames(path)]
+
+    setKey(pagePathNames, key, names)
+  }
 
   const table = defineCarrierTable<Row>(rows, options)
   const pages = defineTable(pageRows, pickValueCase(pageRows, options))
@@ -270,7 +293,11 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
   // The player's page. A key whose rows all name one page needs no player, and any other page is
   // the one of the row a read of the player takes.
   const buildPageUrl = (key: Row['key'], values: UrlValues = {}): string | undefined => {
-    if (onePageKeys.includes(key) && !Object.values(values).some(hasDotSegment)) {
+    if (pagePathNames[key]?.some((name) => hasDotSegment(values[name]))) {
+      return
+    }
+
+    if (onePageKeys.includes(key)) {
       return pages.buildUrl(key, values)
     }
 

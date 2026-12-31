@@ -212,6 +212,39 @@ describe('defineEmbedUrls', () => {
     expect(table.buildPageUrl('video', { id: '..' })).toBeUndefined()
   })
 
+  const encodedDotSegments: Array<string> = ['%2e%2e', '%2E%2E', '.%2e', '%2e.', '%2e']
+
+  it.each(encodedDotSegments)('should build no page from the encoded dot segment %s', (value) => {
+    expect(table.buildPageUrl('video', { id: value })).toBeUndefined()
+  })
+
+  it('should build no page from a dot segment whose player reads a route word as the id', () => {
+    const value = embedRows([
+      {
+        key: 'post',
+        main: 'https://example.com/p/{id}/embed/',
+        page: { main: 'https://example.com/p/{id}/' },
+      },
+    ])
+    const postTable = defineEmbedUrls(value)
+
+    expect(postTable.buildPageUrl('post', { id: '%2e' })).toBeUndefined()
+  })
+
+  it('should build the page when a dot segment is a value the page never writes', () => {
+    const value = embedRows([
+      {
+        key: 'chart',
+        main: 'https://player.example.com/{id}/{version}/',
+        page: { main: 'https://example.com/chart/{id}' },
+      },
+    ])
+    const chartTable = defineEmbedUrls(value)
+    const expected = 'https://example.com/chart/abc'
+
+    expect(chartTable.buildPageUrl('chart', { id: 'abc', version: '..' })).toBe(expected)
+  })
+
   it('should read a row page whose values fill no main URL', () => {
     const value = embedRows([
       {
