@@ -3,24 +3,13 @@ import { urlRows } from '../../utils/rows.js'
 import { digitsRegex, htmlFileRegex, phpFileRegex } from '../../utils/urls.js'
 
 // A board sits in a directory, which a page names with or without a script in it. The feed of a
-// forum or a topic reads as that page.
+// forum or a topic reads as that page. The folder and file spellings are PunBB's URL schemes.
 const pages = urlRows([
   {
     key: 'forum',
     main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}',
-    aliases: ['{scheme}://{host}{/base*}/extern.php?fid={forumId}'],
-    checks: { forumId: digitsRegex },
-  },
-  {
-    key: 'topic',
-    main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}',
-    aliases: ['{scheme}://{host}{/base*}/extern.php?tid={topicId}'],
-  },
-  // The pages of PunBB's URL schemes, as folders or as files.
-  {
-    key: 'forum',
-    main: '{scheme}://{host}{/base*}/forum/{forumId}/',
     aliases: [
+      '{scheme}://{host}{/base*}/extern.php?fid={forumId}',
       '{scheme}://{host}{/base*}/forum/{forumId}{/tail*}',
       '{scheme}://{host}{/base*}/forum{forumId}.html',
       '{scheme}://{host}{/base*}/forum{forumId}-{slug}.html',
@@ -33,8 +22,9 @@ const pages = urlRows([
   },
   {
     key: 'topic',
-    main: '{scheme}://{host}{/base*}/topic/{topicId}/',
+    main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}',
     aliases: [
+      '{scheme}://{host}{/base*}/extern.php?tid={topicId}',
       '{scheme}://{host}{/base*}/topic/{topicId}{/tail*}',
       '{scheme}://{host}{/base*}/topic{topicId}.html',
       '{scheme}://{host}{/base*}/topic{topicId}-{slug}.html',
