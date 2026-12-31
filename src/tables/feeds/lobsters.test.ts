@@ -162,6 +162,14 @@ describe('lobsters', () => {
 
       expect(lobsters.getFeedUrl('comments')).toBe(expected)
     })
+
+    it('should build the feed of a tag on the host of another site', () => {
+      const value = 'https://www.example.com/t/kotlin'
+      const pageFeeds = lobsters.forSite(value)
+      const expected = 'https://www.example.com/t/kotlin.rss'
+
+      expect(pageFeeds?.getFeedUrl('tag', { values: { tags: 'kotlin' } })).toBe(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -185,6 +193,12 @@ describe('lobsters', () => {
 
     it('should return undefined for a tag page', () => {
       const value = 'https://lobste.rs/t/kotlin'
+
+      expect(lobsters.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed on another host', () => {
+      const value = 'https://example.com/t/kotlin.rss'
 
       expect(lobsters.getMainFeedUrl(value)).toBeUndefined()
     })
