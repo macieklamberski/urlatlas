@@ -83,4 +83,9 @@ const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefi
 export const codepen = withEmbedMethods(embedTable, {
   buildUrl: buildEmbedUrl,
   getPageUrl: getEmbedPageUrl,
+  buildPageUrl: (key, values) => {
+    const playerUrl = buildEmbedUrl(key, values)
+
+    return playerUrl && getEmbedPageUrl(playerUrl)
+  },
 })

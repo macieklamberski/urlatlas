@@ -87,4 +87,5 @@ export const ina = withEmbedMethods(embedTable, {
   },
   getMainUrl: getMainEmbedUrl,
   getPageUrl: (url, options) => embedTable.getPageUrl(getMainEmbedUrl(url) ?? url, options),
+  buildPageUrl: (key, values) => embedTable.buildPageUrl(key, values && withUppercaseId(values)),
 })

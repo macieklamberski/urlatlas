@@ -195,6 +195,16 @@ describe('codepen', () => {
     expect(codepen.getPageUrl(value)).toBe(expected)
   })
 
+  it('should build the page of a team pen of the 2.0 editor from its values', () => {
+    const value = {
+      owner: ['editor', 'team', 'keyframers'],
+      id: 'XJpKqXm',
+    }
+    const expected = 'https://codepen.io/team/keyframers/pen/XJpKqXm'
+
+    expect(codepen.buildPageUrl('pen', value)).toBe(expected)
+  })
+
   it.each(pagelessValues)('should build no page for %s', (value) => {
     expect(codepen.getPageUrl(value)).toBeUndefined()
   })

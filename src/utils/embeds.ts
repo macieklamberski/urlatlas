@@ -1,4 +1,4 @@
-import { filterQuery, isAnyOf, isString, omit, parseUrl, pick, t } from 'trousse'
+import { coerceArray, filterQuery, isAnyOf, isString, omit, parseUrl, pick, t } from 'trousse'
 import type {
   UrlBuildOptions,
   UrlMainOptions,
@@ -85,6 +85,13 @@ const getRouteWords = (row: UrlRow): Array<string> => {
   })
 }
 
+const dotSegments = ['.', '..']
+
+// Whether a value is a path segment a browser resolves away, which leaves the URL of another page.
+const hasDotSegment = (value: UrlValues[string]): boolean => {
+  return coerceArray(value).some((segment) => isString(segment) && isAnyOf(segment, dotSegments))
+}
+
 // A table whose builds keep the escapes of the URL a row names in `carriedUrl`.
 const defineCarrierTable = <const Row extends EmbedUrlRow>(
   rows: Array<Row>,
@@ -154,6 +161,10 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
 
   const pageRows = rows.flatMap((row) => toLinkRows(row, row.page))
   const profileRows = rows.flatMap((row) => toLinkRows(row, row.profile))
+  const onePageRows = rows.filter(({ key, page }) => {
+    return page && rows.every((row) => row.key !== key || row.page?.main === page.main)
+  })
+  const onePageKeys: Array<string> = onePageRows.map((row) => row.key)
 
   const table = defineCarrierTable<Row>(rows, options)
   const pages = defineTable(pageRows, pickValueCase(pageRows, options))
@@ -256,11 +267,24 @@ const defineItemUrls = <const Row extends EmbedUrlRow>(
     })
   }
 
+  // The player's page. A key whose rows all name one page needs no player, and any other page is
+  // the one of the row a read of the player takes.
+  const buildPageUrl = (key: Row['key'], values: UrlValues = {}): string | undefined => {
+    if (onePageKeys.includes(key) && !Object.values(values).some(hasDotSegment)) {
+      return pages.buildUrl(key, values)
+    }
+
+    const playerUrl = table.buildUrl(key, values)
+
+    return playerUrl && getPageUrl(playerUrl)
+  }
+
   return {
     ...table,
     readUrl,
     getMainUrl,
     getPageUrl,
+    buildPageUrl,
     readPageUrl,
     readProfileUrl: profiles.readUrl,
   }
