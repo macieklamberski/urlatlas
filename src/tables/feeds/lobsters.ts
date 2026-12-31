@@ -9,6 +9,7 @@ import { hosts } from '../pages/lobsters.js'
 // and /top.rss redirect to the one-week feed, so their rows only claim.
 const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/t/{tags}.rss' },
+  { key: 'category', main: '{scheme}://{host}/categories/{category}.rss' },
   { key: 'domain', main: '{scheme}://{host}/domains/{domain}.rss' },
   { key: 'user-stories', main: '{scheme}://{host}/~{username}/stories.rss' },
   { key: 'stories', main: '{scheme}://{host}/rss' },
