@@ -188,7 +188,7 @@ describe('defineEmbedUrls', () => {
     expect(table.buildPageUrl('ride', { id: '7' })).toBe('https://example.com/ride/7')
   })
 
-  it('should build the page of the row whose checks the values pass', () => {
+  it('should build the page of the row that reads the player', () => {
     const value = embedRows([
       {
         key: 'deck',
@@ -206,6 +206,10 @@ describe('defineEmbedUrls', () => {
     const expected = 'https://example.com/word/notes'
 
     expect(table.buildPageUrl('deck', { id: 'notes' })).toBe(expected)
+  })
+
+  it('should build no page from a dot segment, which names another page', () => {
+    expect(table.buildPageUrl('video', { id: '..' })).toBeUndefined()
   })
 
   it('should read a row page whose values fill no main URL', () => {

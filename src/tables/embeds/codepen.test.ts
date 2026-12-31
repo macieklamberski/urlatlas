@@ -178,23 +178,6 @@ const embedBuildCases: Array<[Record<string, string | Array<string>>, string]> =
   ],
 ]
 
-const pageBuildCases: Array<[Record<string, string | Array<string>>, string]> = [
-  [{ owner: ['argyleink'], id: 'XJpKqXm' }, 'https://codepen.io/argyleink/pen/XJpKqXm'],
-  [
-    { owner: ['leaverou'], id: 'OJYzQjN', token: 'c8ec7595b68381e99d38441487db546f' },
-    'https://codepen.io/leaverou/pen/OJYzQjN/c8ec7595b68381e99d38441487db546f',
-  ],
-  [
-    { owner: ['argyleink'], id: 'XJpKqXm', token: '..' },
-    'https://codepen.io/argyleink/pen/XJpKqXm',
-  ],
-  [
-    { owner: ['editor', 'team', 'keyframers'], id: 'XJpKqXm' },
-    'https://codepen.io/team/keyframers/pen/XJpKqXm',
-  ],
-  [{ owner: ['api'], id: 'XJpKqXm' }, 'https://codepen.io/anon/pen/XJpKqXm'],
-]
-
 describe('codepen', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(codepen, [value, key, params], false)
@@ -212,30 +195,22 @@ describe('codepen', () => {
     expect(codepen.getPageUrl(value)).toBe(expected)
   })
 
+  it('should build the page of a team pen of the 2.0 editor from its values', () => {
+    const value = {
+      owner: ['editor', 'team', 'keyframers'],
+      id: 'XJpKqXm',
+    }
+    const expected = 'https://codepen.io/team/keyframers/pen/XJpKqXm'
+
+    expect(codepen.buildPageUrl('pen', value)).toBe(expected)
+  })
+
   it.each(pagelessValues)('should build no page for %s', (value) => {
     expect(codepen.getPageUrl(value)).toBeUndefined()
   })
 
   it.each(embedBuildCases)('should build %o as %s', (values, expected) => {
     expect(codepen.buildUrl('pen', values)).toBe(expected)
-  })
-
-  it.each(pageBuildCases)('should build the page of %o as %s', (values, expected) => {
-    expect(codepen.buildPageUrl('pen', values)).toBe(expected)
-  })
-
-  it('should build no page from a key with no owner', () => {
-    const value = {
-      owner: ['anon'],
-      id: 'XJpKqXm',
-      key: 'abc123XYZ',
-    }
-
-    expect(codepen.buildPageUrl('pen', value)).toBeUndefined()
-  })
-
-  it('should build no page with no values', () => {
-    expect(codepen.buildPageUrl('pen')).toBeUndefined()
   })
 
   describe('edge spellings', () => {

@@ -167,17 +167,6 @@ describe('komoot', () => {
     expect(komoot.getPageUrl(value)).toBe(expected)
   })
 
-  it('should build the page of a collection with a slug', () => {
-    const value = {
-      locale: 'de-de',
-      collectionId: '3965053',
-      slug: 'estonian-islands',
-    }
-    const expected = 'https://www.komoot.com/collection/3965053/estonian-islands'
-
-    expect(komoot.buildPageUrl('collection', value)).toBe(expected)
-  })
-
   it.each(pagelessEmbedValues)('should build no page for the private tour %s', (value) => {
     expect(komoot.getPageUrl(value)).toBeUndefined()
   })

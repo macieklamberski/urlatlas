@@ -1,5 +1,5 @@
-import { coerceArray, isAnyOf, isString, omit } from 'trousse'
-import type { UrlReadOptions, UrlValues } from 'urlmason'
+import { isAnyOf, isString, omit } from 'trousse'
+import type { UrlReadOptions } from 'urlmason'
 import { defineEmbedUrls, withEmbedMethods } from '../../utils/embeds.js'
 import { embedRows } from '../../utils/rows.js'
 import { dotlessRegex } from '../../utils/urls.js'
@@ -46,14 +46,11 @@ const embedTable = defineEmbedUrls(embeds, embedOptions)
 
 // A `.` or `..` token is a dot segment, which a browser resolves away together with the slug, so a
 // build drops it and writes the pen with no token.
-const omitDotToken = (values: UrlValues): UrlValues => {
-  const isDotToken = isString(values.token) && isAnyOf(values.token, ['.', '..'])
-
-  return isDotToken ? omit(values, ['token']) : values
-}
-
 const buildEmbedUrl: typeof embedTable.buildUrl = (key, values, options) => {
-  return embedTable.buildUrl(key, omitDotToken(values ?? {}), options)
+  const token = values?.token
+  const isDotToken = isString(token) && isAnyOf(token, ['.', '..'])
+
+  return embedTable.buildUrl(key, isDotToken ? omit(values ?? {}, ['token']) : values, options)
 }
 
 // The page names no `editor/`. A route word in the owner's place, such as `api`, names no owner,
@@ -61,40 +58,34 @@ const buildEmbedUrl: typeof embedTable.buildUrl = (key, values, options) => {
 // a pen with a token or a key and no owner gets no page.
 const ownerlessWords = ['anon', 'api', 'pen', 'project']
 
-const getPageValues = (values: UrlValues): UrlValues | undefined => {
-  const path = coerceArray(values.owner).filter(isString)
-  const owner = isAnyOf(path[0], 'editor') && path.length > 1 ? path.slice(1) : path
-  const isOwnerless = owner.length === 1 && isAnyOf(owner[0], ownerlessWords)
-
-  if (isOwnerless && (values.token || values.key)) {
-    return
-  }
-
-  return { ...values, owner: isOwnerless ? ['anon'] : owner }
-}
-
 const getEmbedPageUrl = (url: string, options?: UrlReadOptions): string | undefined => {
   const read = embedTable.readUrl(url, options)
-  const values = read && getPageValues(read.values)
 
-  if (!values) {
+  if (!read) {
     return
   }
 
+  const [first, ...rest] = read.values.owner
+  const owner = isAnyOf(first, 'editor') && rest.length > 0 ? rest : read.values.owner
+  const isOwnerless = owner.length === 1 && isAnyOf(owner[0], ownerlessWords)
+
+  if (isOwnerless && (read.values.token || read.values.key)) {
+    return
+  }
+
+  const values = { ...read.values, owner: isOwnerless ? ['anon'] : owner }
   const select = (row: typeof read.row) => row.main === read.row.main
   const pageSource = embedTable.buildUrl(read.key, values, { select })
 
   return pageSource && embedTable.getPageUrl(pageSource, options)
 }
 
-const buildEmbedPageUrl: typeof embedTable.buildPageUrl = (key, values = {}) => {
-  const pageValues = getPageValues(omitDotToken(values))
-
-  return pageValues && embedTable.buildPageUrl(key, pageValues)
-}
-
 export const codepen = withEmbedMethods(embedTable, {
   buildUrl: buildEmbedUrl,
   getPageUrl: getEmbedPageUrl,
-  buildPageUrl: buildEmbedPageUrl,
+  buildPageUrl: (key, values) => {
+    const playerUrl = buildEmbedUrl(key, values)
+
+    return playerUrl && getEmbedPageUrl(playerUrl)
+  },
 })

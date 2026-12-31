@@ -55,7 +55,6 @@ const embeds = embedRows([
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/{locale}/collection/{collectionId}/{slug}',
     ],
-    page: { main: 'https://www.komoot.com/collection/{collectionId}/{slug}' },
     isBuildOnly: true,
   },
   {
@@ -65,7 +64,6 @@ const embeds = embedRows([
       '{scheme}://{host}/collection/{collectionId}/{slug}/embed',
       '{scheme}://{host}/collection/{collectionId}/{slug}',
     ],
-    page: { main: 'https://www.komoot.com/collection/{collectionId}/{slug}' },
     isBuildOnly: true,
   },
   // A read takes the first row that fits, and a slug row would read `embed` as its slug.
