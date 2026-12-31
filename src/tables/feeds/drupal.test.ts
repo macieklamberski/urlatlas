@@ -5,6 +5,9 @@ import { drupal } from './drupal.js'
 const feedValues: Array<string> = [
   'https://example.com/rss.xml',
   'https://example.com/site/rss.xml',
+  'https://example.com/taxonomy/term/332/feed',
+  'https://example.com/taxonomy/term/17/all/feed',
+  'https://example.com/blog/1/feed',
 ]
 
 describe('drupal', () => {
@@ -54,6 +57,41 @@ describe('drupal', () => {
       const expected = 'http://example.org/rss.xml'
 
       expect(drupal.getFeedUrl('site', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a topic', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        termId: '332',
+      }
+      const expected = 'https://example.com/taxonomy/term/332/feed'
+
+      expect(drupal.getFeedUrl('topic', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of a topic at a depth', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['en'],
+        termId: '17',
+        depth: 'all',
+      }
+      const expected = 'https://example.com/en/taxonomy/term/17/all/feed'
+
+      expect(drupal.getFeedUrl('topic', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of the blog of a user', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        userId: '1',
+      }
+      const expected = 'https://example.com/blog/1/feed'
+
+      expect(drupal.getFeedUrl('blog', { values: value })).toBe(expected)
     })
   })
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { FeedMainUrlCase } from '../../platforms/cases.js'
 import type { FeedEntry } from '../../types.js'
 import { fluxbb } from './fluxbb.js'
 
@@ -9,6 +10,56 @@ const feedValues: Array<string> = [
   'https://example.com/extern.php?action=feed&tid=7&type=atom',
   'https://example.com/forum/extern.php?action=feed&fid=3&type=rss',
   'https://example.com/extern.php?action=feed&tid=7&type=rss',
+]
+
+// A feed of PunBB's URL schemes and the `extern.php` URL of the same feed.
+const schemeFeedCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.com/forums/feed/atom/forum/3/',
+    'https://example.com/forums/extern.php?action=feed&fid=3&type=atom',
+  ],
+  [
+    'https://example.com/feed-atom-forum3.xml',
+    'https://example.com/extern.php?action=feed&fid=3&type=atom',
+  ],
+  [
+    'https://example.com/forums/feed/rss/forum/3/',
+    'https://example.com/forums/extern.php?action=feed&fid=3&type=rss',
+  ],
+  [
+    'https://example.com/feed-rss-forum3.xml',
+    'https://example.com/extern.php?action=feed&fid=3&type=rss',
+  ],
+  [
+    'https://example.com/forums/feed/atom/topic/10043/',
+    'https://example.com/forums/extern.php?action=feed&tid=10043&type=atom',
+  ],
+  [
+    'https://example.com/feed-atom-topic10043.xml',
+    'https://example.com/extern.php?action=feed&tid=10043&type=atom',
+  ],
+  [
+    'https://example.com/forums/feed/rss/topic/10043/',
+    'https://example.com/forums/extern.php?action=feed&tid=10043&type=rss',
+  ],
+  [
+    'https://example.com/forums/feed/rss/topic/10043',
+    'https://example.com/forums/extern.php?action=feed&tid=10043&type=rss',
+  ],
+  [
+    'https://example.com/feed-rss-topic10043.xml',
+    'https://example.com/extern.php?action=feed&tid=10043&type=rss',
+  ],
+  [
+    'https://example.com/forums/feed/atom/',
+    'https://example.com/forums/extern.php?action=feed&type=atom',
+  ],
+  ['https://example.com/feed-atom.xml', 'https://example.com/extern.php?action=feed&type=atom'],
+  [
+    'https://example.com/forums/feed/rss/',
+    'https://example.com/forums/extern.php?action=feed&type=rss',
+  ],
+  ['https://example.com/feed-rss.xml', 'https://example.com/extern.php?action=feed&type=rss'],
 ]
 
 describe('fluxbb', () => {
@@ -181,6 +232,12 @@ describe('fluxbb', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(schemeFeedCases)('should rewrite %s to %s on any host', (value, expected) => {
+      const options = { isAnyHost: true }
+
+      expect(fluxbb.getMainFeedUrl(value, options)).toBe(expected)
+    })
+
     it('should return undefined for a posts feed over http', () => {
       const value = 'http://example.com/extern.php?action=feed&type=atom'
 

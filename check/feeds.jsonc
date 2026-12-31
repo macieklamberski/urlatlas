@@ -519,7 +519,13 @@
     "dreamwidth:userpics": "https://dw-news.dreamwidth.org/data/userpics"
   },
   "drupal": {
-    "drupal:site": ["https://dri.es/rss.xml", "https://www.acquia.com/rss.xml"]
+    "drupal:blog": "https://www.advancedwebdesign.com/blog/1/feed",
+    "drupal:site": ["https://dri.es/rss.xml", "https://www.acquia.com/rss.xml"],
+    "drupal:topic": [
+      "https://www.cam.ac.uk/taxonomy/term/3/feed",
+      "https://trisquel.info/en/taxonomy/term/50/0/feed",
+      "https://www.undpaul.de/en/taxonomy/term/17/all/feed"
+    ]
   },
   "dspace": {
     "dspace:collection": [
@@ -668,7 +674,8 @@
   "fluxbb": {
     "fluxbb:forum": [
       "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=rss",
-      "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom"
+      "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom",
+      "https://mantruck.ru/forum/feed/rss/forum/1/"
     ],
     "fluxbb:posts": [
       "https://bbs.archlinux.org/extern.php?action=feed&type=rss",
@@ -676,7 +683,8 @@
     ],
     "fluxbb:topic": [
       "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=rss",
-      "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom"
+      "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom",
+      "https://bricksinmotion.com/forums/feed/rss/topic/10043/"
     ]
   },
   "forumotion": {
