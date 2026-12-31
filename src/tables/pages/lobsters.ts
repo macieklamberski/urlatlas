@@ -19,6 +19,11 @@ const pages = urlRows([
     checks: { tags: tagsRegex },
   },
   {
+    key: 'category',
+    main: '{scheme}://{host}/categories/{category}',
+    aliases: ['{scheme}://{host}/categories/{category}.rss'],
+  },
+  {
     key: 'domain',
     main: '{scheme}://{host}/domains/{domain}{/tail*}',
     aliases: ['{scheme}://{host}/domains/{domain}.rss'],

@@ -1233,6 +1233,7 @@
     ]
   },
   "lobsters": {
+    "lobsters:category": "https://lobste.rs/categories/compsci.rss",
     "lobsters:comments": "https://lobste.rs/comments.rss",
     "lobsters:domain": "https://lobste.rs/domains/github.com.rss",
     "lobsters:newest": "https://lobste.rs/newest.rss",

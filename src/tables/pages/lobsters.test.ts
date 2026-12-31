@@ -15,6 +15,16 @@ const pageCases: Array<PageCase> = [
     { host: 'lobste.rs', tags: 'programming,security', scheme: 'https' },
   ],
   [
+    'https://lobste.rs/categories/compsci',
+    'category',
+    { host: 'lobste.rs', category: 'compsci', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/categories/compsci.rss',
+    'category',
+    { host: 'lobste.rs', category: 'compsci', scheme: 'https' },
+  ],
+  [
     'https://lobste.rs/domains/example.com',
     'domain',
     { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
