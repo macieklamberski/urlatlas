@@ -85,11 +85,12 @@ const getRouteWords = (row: UrlRow): Array<string> => {
   })
 }
 
-const dotSegments = ['.', '..']
+const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 
 // Whether a value is a path segment a browser resolves away, which leaves the URL of another page.
+// A build decodes `%2e` to a dot.
 const hasDotSegment = (value: UrlValues[string]): boolean => {
-  return coerceArray(value).some((segment) => isString(segment) && isAnyOf(segment, dotSegments))
+  return coerceArray(value).some((segment) => isString(segment) && dotSegmentRegex.test(segment))
 }
 
 // A table whose builds keep the escapes of the URL a row names in `carriedUrl`.

@@ -212,6 +212,12 @@ describe('defineEmbedUrls', () => {
     expect(table.buildPageUrl('video', { id: '..' })).toBeUndefined()
   })
 
+  const encodedDotSegments: Array<string> = ['%2e%2e', '%2E%2E', '.%2e', '%2e.', '%2e']
+
+  it.each(encodedDotSegments)('should build no page from the encoded dot segment %s', (value) => {
+    expect(table.buildPageUrl('video', { id: value })).toBeUndefined()
+  })
+
   it('should read a row page whose values fill no main URL', () => {
     const value = embedRows([
       {
