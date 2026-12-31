@@ -3,18 +3,37 @@ import { urlRows } from '../../utils/rows.js'
 import { digitsRegex, htmlFileRegex, phpFileRegex } from '../../utils/urls.js'
 
 // A board sits in a directory, which a page names with or without a script in it. The feed of a
-// forum or a topic reads as that page.
+// forum or a topic reads as that page. The folder and file spellings are PunBB's URL schemes.
 const pages = urlRows([
   {
     key: 'forum',
     main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}',
-    aliases: ['{scheme}://{host}{/base*}/extern.php?fid={forumId}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/extern.php?fid={forumId}',
+      '{scheme}://{host}{/base*}/forum/{forumId}{/tail*}',
+      '{scheme}://{host}{/base*}/forum{forumId}.html',
+      '{scheme}://{host}{/base*}/forum{forumId}-{slug}.html',
+      '{scheme}://{host}{/base*}/feed/rss/forum/{forumId}{/tail*}',
+      '{scheme}://{host}{/base*}/feed-rss-forum{forumId}.xml',
+      '{scheme}://{host}{/base*}/feed/atom/forum/{forumId}{/tail*}',
+      '{scheme}://{host}{/base*}/feed-atom-forum{forumId}.xml',
+    ],
     checks: { forumId: digitsRegex },
   },
   {
     key: 'topic',
     main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}',
-    aliases: ['{scheme}://{host}{/base*}/extern.php?tid={topicId}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/extern.php?tid={topicId}',
+      '{scheme}://{host}{/base*}/topic/{topicId}{/tail*}',
+      '{scheme}://{host}{/base*}/topic{topicId}.html',
+      '{scheme}://{host}{/base*}/topic{topicId}-{slug}.html',
+      '{scheme}://{host}{/base*}/feed/rss/topic/{topicId}{/tail*}',
+      '{scheme}://{host}{/base*}/feed-rss-topic{topicId}.xml',
+      '{scheme}://{host}{/base*}/feed/atom/topic/{topicId}{/tail*}',
+      '{scheme}://{host}{/base*}/feed-atom-topic{topicId}.xml',
+    ],
+    checks: { topicId: digitsRegex },
   },
   // A build writes the page it is given. A read tries the feed of the site first.
   { key: 'board', main: '{scheme}://{host}{/base*}/{script}?pid={postId}', isBuildOnly: true },
@@ -24,7 +43,13 @@ const pages = urlRows([
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}',
-    aliases: ['{scheme}://{host}{/base*}/extern.php'],
+    aliases: [
+      '{scheme}://{host}{/base*}/extern.php',
+      '{scheme}://{host}{/base*}/feed/rss/',
+      '{scheme}://{host}{/base*}/feed/atom/',
+      '{scheme}://{host}{/base*}/feed-rss.xml',
+      '{scheme}://{host}{/base*}/feed-atom.xml',
+    ],
   },
   {
     key: 'board',

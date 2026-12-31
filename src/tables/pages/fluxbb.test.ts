@@ -57,6 +57,106 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
+const schemePageCases: Array<PageCase> = [
+  [
+    'https://example.com/forum/forum/3/',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/forum/3/brickfilms/page/2/',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum3.html',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum3-brickfilms.html',
+    'forum',
+    { forumId: '3', slug: 'brickfilms', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/feed/rss/forum/3/',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/feed-rss-forum3.xml',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/feed/atom/forum/3/',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/feed-atom-forum3.xml',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/topic/10043/',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/topic/10043/new-film/page/2/',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/topic10043.html',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/topic10043-new-film.html',
+    'topic',
+    { topicId: '10043', slug: 'new-film', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/feed/rss/topic/10043/',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/feed-rss-topic10043.xml',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/feed/atom/topic/10043/',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/feed-atom-topic10043.xml',
+    'topic',
+    { topicId: '10043', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/feed/rss/',
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  ['https://example.com/feed-rss.xml', 'board', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/forum/feed/atom/',
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  ['https://example.com/feed-atom.xml', 'board', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/topic/index.php',
+    'board',
+    { script: 'index.php', scheme: 'https', host: 'example.com', base: ['topic'] },
+  ],
+]
+
 const edgeAnyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/Viewforum.php?id=3',
@@ -76,6 +176,13 @@ describe('fluxbb', () => {
   it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
     expectRead(fluxbb, [value, key, params], false, { isAnyHost: true })
   })
+
+  it.each(schemePageCases)(
+    'should read %s of a PunBB URL scheme as the %s page',
+    (value, key, params) => {
+      expectRead(fluxbb, [value, key, params], false, { isAnyHost: true })
+    },
+  )
 
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     const options = { isAnyHost: true }

@@ -1,5 +1,6 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
+import { digitsRegex } from '../../utils/urls.js'
 
 const siteFeed = 'rss.xml'
 
@@ -22,6 +23,19 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}{/tail*}?q={path}/rss.xml',
     ],
     checks: { path: isPagePath },
+  },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}{/base*}/taxonomy/term/{termId}',
+    aliases: ['{scheme}://{host}{/base*}/taxonomy/term/{termId}{/tail*}'],
+  },
+  // The folder in front of `/blog/` can be a section of the site, as `/about/blog/2019`, and never
+  // reads as the base.
+  {
+    key: 'blog',
+    main: '{scheme}://{host}/blog/{userId}',
+    aliases: ['{scheme}://{host}/blog/{userId}/feed'],
+    checks: { userId: digitsRegex },
   },
   // `?q=rss.xml` as fixed text would make this row refuse a page whose `q` is empty or repeated.
   {
