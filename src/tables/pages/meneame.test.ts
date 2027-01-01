@@ -15,6 +15,16 @@ const pageCases: Array<PageCase> = [
     { community: 'tecnologia', scheme: 'https' },
   ],
   [
+    'https://www.meneame.net/m/tecnologia/subs',
+    'community',
+    { community: 'tecnologia', scheme: 'https' },
+  ],
+  [
+    'https://www.meneame.net/m/tecnologia/descubren-nueva-especie',
+    'story',
+    { community: 'tecnologia', story: 'descubren-nueva-especie', scheme: 'https' },
+  ],
+  [
     'https://www.meneame.net/story/descubren-nueva-especie',
     'story',
     { story: 'descubren-nueva-especie', scheme: 'https' },
