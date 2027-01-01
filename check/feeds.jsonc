@@ -54,6 +54,10 @@
     ],
     "artstation:portfolio": "https://www.artstation.com/rossdraws.rss"
   },
+  "arxiv": {
+    "arxiv:author": "https://arxiv.org/a/zhu_c_1.atom",
+    "arxiv:category": ["https://rss.arxiv.org/rss/cs.CL", "https://rss.arxiv.org/atom/cs.CL"]
+  },
   "atwiki": {
     "atwiki:new-pages": "https://w.atwiki.jp/aniwotawiki/rss10_new.xml",
     "atwiki:updated-pages": [
