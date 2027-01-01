@@ -53,6 +53,11 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', base: ['gardening'] },
   ],
   [
+    'https://example.com/gardening/members',
+    'site',
+    { scheme: 'https', host: 'example.com', base: ['gardening'] },
+  ],
+  [
     'https://example.com/forums/p/221739/1456187.aspx',
     'thread',
     { threadId: '221739', postId: '1456187', scheme: 'https', host: 'example.com' },

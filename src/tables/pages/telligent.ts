@@ -114,6 +114,7 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/rss',
       '{scheme}://{host}{/base*}/f',
       '{scheme}://{host}{/base*}/m',
+      '{scheme}://{host}{/base*}/members',
     ],
     checks: { base: isGroupPath },
   },
