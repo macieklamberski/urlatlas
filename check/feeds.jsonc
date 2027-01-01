@@ -207,6 +207,26 @@
       "https://caboclo.blogalia.com/rss20.xml"
     ]
   },
+  "blogengine": {
+    "blogengine:author": "https://blog.armandar.com/syndication.axd?author=farid",
+    "blogengine:category": [
+      "https://donauer.ca/blog/syndication.axd?category=ffef13e8-5c3e-42e3-89bb-c39a1f2ecda5",
+      "https://blogs.u2u.be/peter/category/feed/Blazor",
+      "https://final-draft.ca/blog/category/feed/Awards-Media.aspx"
+    ],
+    "blogengine:comments": "https://gunner.es/Blog/syndication.axd?comments=true",
+    "blogengine:post-comments": [
+      "https://dotnetprofessional.com/blog/syndication.axd?post=d7d66310-b677-4694-89be-05369428efd1",
+      "https://blogs.u2u.be/peter/post/feed/debugging-jwt-tokens-in-net-6",
+      "https://final-draft.ca/blog/post/feed/2014/06/05/From-a-Dream-Home-to-a-Real-Home-in-Saskatoon.aspx"
+    ],
+    "blogengine:posts": [
+      "https://blogs.u2u.be/peter/syndication.axd",
+      "https://blogs.u2u.be/peter/syndication.axd?format=rss",
+      "https://blogs.u2u.be/peter/syndication.axd?format=atom"
+    ],
+    "blogengine:tag": "https://final-draft.ca/blog/syndication.axd?tag=cabin+designs"
+  },
   "bloggang": {
     "bloggang:posts": "https://gonga.bloggang.com/rss"
   },
