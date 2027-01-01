@@ -14,6 +14,4 @@ const pages = urlRows([
   },
 ])
 
-export const freelists = definePageUrls(pages, {
-  lenient: { textCase: true, trailingSlash: true },
-})
+export const freelists = definePageUrls(pages, { lenient: { textCase: true } })
