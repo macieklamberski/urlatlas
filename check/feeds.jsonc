@@ -54,6 +54,10 @@
     ],
     "artstation:portfolio": "https://www.artstation.com/rossdraws.rss"
   },
+  "aspitalia": {
+    "aspitalia:forum": "https://forum.aspitalia.com/forum/ws/rss.aspx?ForumID=37",
+    "aspitalia:thread": "https://forum.aspitalia.com/forum/ws/rss.aspx?ThreadID=433611"
+  },
   "atwiki": {
     "atwiki:new-pages": "https://w.atwiki.jp/aniwotawiki/rss10_new.xml",
     "atwiki:updated-pages": [
