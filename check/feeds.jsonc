@@ -1871,6 +1871,23 @@
       "https://qiita.com/official-columns/feed/atom/"
     ]
   },
+  "question2answer": {
+    "question2answer:activity": [
+      "https://zak.bg/feed/activity.rss",
+      "https://www.aboutcivil.org/answers/feed/activity/urban-town-planning.rss"
+    ],
+    "question2answer:answers": "https://zak.bg/feed/answers.rss",
+    "question2answer:comments": "https://zak.bg/feed/comments.rss",
+    "question2answer:qa": [
+      "https://zak.bg/feed/qa.rss",
+      "https://templatetoaster.com/forum/feed/qa/drupal-themes.rss"
+    ],
+    "question2answer:questions": "https://zak.bg/feed/questions.rss",
+    "question2answer:unanswered": [
+      "https://zak.bg/feed/unanswered.rss",
+      "https://www.aboutcivil.org/answers/feed/unanswered/civil-engineering.rss"
+    ]
+  },
   "rakutenBlog": {
     "rakuten-blog:posts": "https://api.plaza.rakuten.ne.jp/buntankingdam/rss/"
   },
