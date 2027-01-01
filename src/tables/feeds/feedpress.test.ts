@@ -13,6 +13,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feedpress.me/sixcolors', { key: 'feedpress:feed' }],
   ['https://feedpress.me/sixcolors.xml', { key: 'feedpress:feed' }],
   ['https://feedpress.me/td/feed', { key: 'feedpress:feed' }],
+  ['https://feedpress.me/td/feed.xml', { key: 'feedpress:feed' }],
   ['https://feedpress.me/sixcolors.json', { key: 'feedpress:feed', format: 'json' }],
 ]
 
@@ -23,6 +24,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feedpress.me/sixcolors.xml', 'https://feedpress.me/sixcolors'],
+  ['https://feedpress.me/td/feed.xml', 'https://feedpress.me/td/feed'],
   ['https://feedpress.me/sixcolors?type=xml', 'https://feedpress.me/sixcolors'],
   ['https://feedpress.me/td/feed', 'https://feedpress.me/td/feed'],
 ]

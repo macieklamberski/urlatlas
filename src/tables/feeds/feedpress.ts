@@ -8,7 +8,11 @@ import { wordOrHyphenRegex } from '../../utils/urls.js'
 const checks = { feed: wordOrHyphenRegex }
 
 const feeds = feedRows([
-  { key: 'feed', main: '{scheme}://feedpress.me/{feed}/{subfeed}' },
+  {
+    key: 'feed',
+    main: '{scheme}://feedpress.me/{feed}/{subfeed}',
+    aliases: ['{scheme}://feedpress.me/{feed}/{subfeed}.xml'],
+  },
   {
     key: 'feed',
     main: '{scheme}://feedpress.me/{feed}',
