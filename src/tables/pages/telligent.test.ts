@@ -18,6 +18,7 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const pageVariantCases: Array<[string, 'aspx']> = [
   ['https://example.com/forums/p/221739/1456187.aspx', 'aspx'],
+  ['https://example.com/forums/t/221739.aspx', 'aspx'],
   ['https://example.com/forums/thread/1456187.aspx', 'aspx'],
   ['https://example.com/forums/10.aspx', 'aspx'],
   ['https://example.com/cs/forums/14/ShowForum.aspx', 'aspx'],
@@ -31,6 +32,11 @@ const pageVariantCases: Array<[string, 'aspx']> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/forums/t/221739.aspx',
+    'thread',
+    { threadId: '221739', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/members/anna.aspx',
     'member',

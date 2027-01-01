@@ -26,6 +26,11 @@ const pages = urlRows([
   {
     key: 'thread',
     variant: 'aspx',
+    main: '{scheme}://{host}{/base*}/forums/t/{threadId}.aspx',
+  },
+  {
+    key: 'thread',
+    variant: 'aspx',
     main: '{scheme}://{host}{/base*}/forums/thread/{postId}.aspx',
     aliases: [
       '{scheme}://{host}{/base*}/forums/{postId}/ShowThread.aspx',
