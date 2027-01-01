@@ -739,6 +739,9 @@
       "https://30-day-photo.forum2x2.ru/feed/?type=atom"
     ]
   },
+  "freelists": {
+    "freelists:list": "https://www.freelists.org/feed/haiku"
+  },
   "friendica": {
     "friendica:activity": "https://libranet.de/feed/clacke/activity",
     "friendica:comments": "https://friendica.world/feed/surazeus/comments",
