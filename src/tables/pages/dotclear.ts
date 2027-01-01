@@ -1,6 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 // A category can sit in another one, as `/category/Dotclear/Plugins`. The feed of one post names
 // it by a number that only the markup of its page holds, so it reads as the blog.
@@ -59,7 +58,4 @@ const pages = urlRows([
   },
 ])
 
-export const dotclear = definePageUrls(pages, {
-  checks: { pageNumber: digitsRegex, postId: digitsRegex },
-  lenient: { trailingSlash: true },
-})
+export const dotclear = definePageUrls(pages, { lenient: { trailingSlash: true } })
