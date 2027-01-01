@@ -2004,6 +2004,22 @@
       "https://bag.xblog.jp/index20.rdf"
     ]
   },
+  "serendipity": {
+    "serendipity:author": "https://www.onli-blogging.de/feeds/authors/1-onli.rss",
+    "serendipity:category": [
+      "https://blog.s9y.org/feeds/categories/2-Security.rss",
+      "https://blog.s9y.org/rss.php?version=2.0&category=2"
+    ],
+    "serendipity:comments": [
+      "https://blog.s9y.org/feeds/comments.rss2",
+      "https://blog.s9y.org/feeds/comments.atom"
+    ],
+    "serendipity:posts": [
+      "https://blog.s9y.org/feeds/index.rss2",
+      "https://blog.s9y.org/feeds/atom10.xml"
+    ],
+    "serendipity:trackbacks": "https://blog.s9y.org/feeds/trackbacks.rss2"
+  },
   "sermonNet": {
     "sermon-net:channel": [
       "https://faithchapelchurch.sermon.net/rss/faithchapel/audio",
