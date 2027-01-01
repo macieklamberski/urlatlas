@@ -1,6 +1,5 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 import { hosts } from '../pages/meneame.js'
 
 // A query such as `?status=queued` picks other posts, so a main URL keeps it. The comments of one
@@ -19,6 +18,5 @@ const feeds = feedRows([
 
 export const meneame = defineFeedUrls('meneame', feeds, {
   hosts,
-  checks: { storyId: digitsRegex },
   lenient: { trailingSlash: true },
 })

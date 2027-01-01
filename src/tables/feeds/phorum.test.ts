@@ -64,6 +64,20 @@ describe('phorum', () => {
 
       expect(phorum.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should return undefined for a forum feed with its settings', () => {
+      const value = 'https://example.com/forum/feed.php?5,type=rss'
+      const options = { isAnyHost: true }
+
+      expect(phorum.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should return undefined for a thread feed with its settings', () => {
+      const value = 'https://example.com/forum/feed.php?5,1204,type=rss'
+      const options = { isAnyHost: true }
+
+      expect(phorum.readUrl(value, options)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {

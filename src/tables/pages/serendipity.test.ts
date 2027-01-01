@@ -68,6 +68,11 @@ const pageCases: Array<PageCase> = [
       base: ['blog'],
     },
   ],
+  [
+    'https://example.com/categories/2-Web-Design',
+    'category',
+    { categoryId: '2', name: 'Web-Design', scheme: 'https', host: 'example.com' },
+  ],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/archives/12-Hello.html', 'home', { scheme: 'https', host: 'example.com' }],
 ]

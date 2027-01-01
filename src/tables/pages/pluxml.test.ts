@@ -62,6 +62,8 @@ const pageCases: Array<PageCase> = [
     { articleId: '30', slug: 'hello', scheme: 'https', host: 'example.com' },
   ],
   ['https://example.com/?tag/news', 'tag', { tag: 'news', scheme: 'https', host: 'example.com' }],
+  ['https://example.com/categories/news', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/articles/hello', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/index.php?static2/about', 'home', { scheme: 'https', host: 'example.com' }],
 ]

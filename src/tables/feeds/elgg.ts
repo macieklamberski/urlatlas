@@ -1,6 +1,5 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 // A community runs on its own domain, so its feeds are built here but not claimed. `view=rss`
 // turns a page into its feed. A section is a plugin's folder, as `blog`, `bookmarks`, `discussion`
@@ -27,6 +26,5 @@ const feeds = feedRows([
 ])
 
 export const elgg = defineFeedUrls('elgg', feeds, {
-  checks: { groupId: digitsRegex, entryId: digitsRegex },
   lenient: { trailingSlash: true },
 })

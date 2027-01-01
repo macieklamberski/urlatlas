@@ -1,6 +1,5 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 import { hosts } from '../pages/toonpool.js'
 
 // An artist's name reads in any letter case, but the feed's title repeats it as the URL writes it,
@@ -20,6 +19,5 @@ const feeds = feedRows([
 
 export const toonpool = defineFeedUrls('toonpool', feeds, {
   hosts,
-  checks: { collectionId: digitsRegex },
   lenient: { trailingSlash: true },
 })

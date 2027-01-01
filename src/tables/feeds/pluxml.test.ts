@@ -27,6 +27,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.com/blog/feed/rss/categorie1',
     'https://example.com/blog/feed.php?rss/categorie1',
   ],
+  ['https://example.com/blog/feed/rss/', 'https://example.com/blog/feed.php?rss'],
   [
     'https://example.com/blog/feed.php?rss%2Fcategorie1=',
     'https://example.com/blog/feed.php?rss/categorie1',
@@ -74,6 +75,20 @@ describe('pluxml', () => {
       const feed = pluxml.readUrl(value, options)
 
       expect(feed?.key).toBe(expected)
+    })
+
+    it('should return undefined for a path that only starts like a category', () => {
+      const value = 'https://example.com/blog/feed/rss/categories'
+      const options = { isAnyHost: true }
+
+      expect(pluxml.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should return undefined for a comments path that only starts like an article', () => {
+      const value = 'https://example.com/blog/feed/rss/commentaires/articles'
+      const options = { isAnyHost: true }
+
+      expect(pluxml.readUrl(value, options)).toBeUndefined()
     })
   })
 

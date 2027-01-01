@@ -18,6 +18,7 @@ const feedKeyCases: Array<[string, SerendipityKey]> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://example.com/blog/feeds/index.rss2/', 'https://example.com/blog/feeds/index.rss2'],
   ['https://example.com/blog/feeds/index.rss1', 'https://example.com/blog/feeds/index.rss2'],
   ['https://example.com/blog/feeds/index.rss', 'https://example.com/blog/feeds/index.rss2'],
   [
@@ -122,6 +123,20 @@ describe('serendipity', () => {
       const feed = serendipity.readUrl(value, options)
 
       expect(feed?.key).toBe(expected)
+    })
+
+    it('should return undefined for a category feed with a word for its id', () => {
+      const value = 'https://example.com/feeds/categories/web-design.rss'
+      const options = { isAnyHost: true }
+
+      expect(serendipity.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should return undefined for an author feed with a word for its id', () => {
+      const value = 'https://example.com/feeds/authors/alice-smith.rss'
+      const options = { isAnyHost: true }
+
+      expect(serendipity.readUrl(value, options)).toBeUndefined()
     })
 
     it('should return undefined for a category feed with no name', () => {

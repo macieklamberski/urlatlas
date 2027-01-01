@@ -1,6 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 // A section is a plugin's folder, as `blog`, `bookmarks`, `discussion` or `file`. A group and an
 // entry write a name behind their id.
@@ -17,6 +16,5 @@ const pages = urlRows([
 ])
 
 export const elgg = definePageUrls(pages, {
-  checks: { groupId: digitsRegex, entryId: digitsRegex },
   lenient: { textCase: true },
 })

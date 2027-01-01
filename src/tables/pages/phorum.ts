@@ -1,6 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 // A thread page adds the id of a message, or a page number, behind a comma.
 const pages = urlRows([
@@ -18,6 +17,5 @@ const pages = urlRows([
 ])
 
 export const phorum = definePageUrls(pages, {
-  checks: { forumId: digitsRegex, threadId: digitsRegex },
   lenient: { textCase: true },
 })

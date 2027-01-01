@@ -1,6 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['radiotalk.jp', 'www.radiotalk.jp'] }
 
@@ -12,6 +11,5 @@ const pages = urlRows([
 
 export const radiotalk = definePageUrls(pages, {
   hosts,
-  checks: { programId: digitsRegex },
   lenient: { textCase: true },
 })

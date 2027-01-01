@@ -36,6 +36,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.com/blog/summer-ride.story', 'home', { scheme: 'https', host: 'example.com' }],
   [
+    'https://example.com/blog/events/summer-ride.html',
+    'blog',
+    { blog: 'events', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/profile/alice/',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
