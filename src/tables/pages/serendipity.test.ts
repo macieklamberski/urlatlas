@@ -1,5 +1,5 @@
-import { describe, it } from 'bun:test'
-import type { PageCase } from '../../platforms/cases.js'
+import { describe, expect, it } from 'bun:test'
+import type { EmbedMainUrlCase, PageCase } from '../../platforms/cases.js'
 import { expectRead } from '../../platforms/cases.js'
 import { serendipity } from './serendipity.js'
 
@@ -21,6 +21,11 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/blog/feeds/categories/2-Development.rss',
+    'category',
+    { categoryId: '2', name: 'Development', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
+    'https://example.com/blog/index.php?/feeds/categories/2-Development.rss',
     'category',
     { categoryId: '2', name: 'Development', scheme: 'https', host: 'example.com', base: ['blog'] },
   ],
@@ -57,6 +62,11 @@ const pageCases: Array<PageCase> = [
     { authorId: '3', name: 'Alice-Smith', scheme: 'https', host: 'example.com', base: ['blog'] },
   ],
   [
+    'https://example.com/blog/index.php?/feeds/authors/3-Alice-Smith.rss',
+    'author',
+    { authorId: '3', name: 'Alice-Smith', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
     'https://example.com/blog/index.php?/authors/3-Alice-Smith/P2.html',
     'author',
     {
@@ -85,6 +95,25 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://example.com/blog/index.php?/categories/2-Development',
+    'https://example.com/blog/index.php?/categories/2-Development',
+  ],
+  [
+    'https://example.com/blog/categories/2-Development',
+    'https://example.com/blog/index.php?/categories/2-Development',
+  ],
+  [
+    'https://example.com/blog/index.php?/authors/3-Alice-Smith',
+    'https://example.com/blog/index.php?/authors/3-Alice-Smith',
+  ],
+  [
+    'https://example.com/blog/authors/3-Alice-Smith',
+    'https://example.com/blog/index.php?/authors/3-Alice-Smith',
+  ],
+]
+
 describe('serendipity', () => {
   it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
     expectRead(serendipity, [value, key, params], false, { isAnyHost: true })
@@ -93,6 +122,14 @@ describe('serendipity', () => {
   describe('edge spellings', () => {
     it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(serendipity, [value, key, params], true, { isAnyHost: true })
+    })
+  })
+
+  describe('getMainUrl', () => {
+    it.each(pageMainUrlCases)('should rewrite %s to %s on any host', (value, expected) => {
+      const options = { isAnyHost: true }
+
+      expect(serendipity.getMainUrl(value, options)).toBe(expected)
     })
   })
 })

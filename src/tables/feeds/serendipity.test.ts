@@ -7,47 +7,100 @@ import { serendipity } from './serendipity.js'
 type SerendipityKey = Parameters<typeof serendipity.getFeedUrl>[0]
 
 const feedKeyCases: Array<[string, SerendipityKey]> = [
-  ['https://example.com/blog/feeds/index.rss2', 'posts'],
-  ['https://example.com/blog/feeds/atom10.xml', 'posts'],
-  ['https://example.com/blog/feeds/comments.rss2', 'comments'],
-  ['https://example.com/blog/feeds/comments.atom', 'comments'],
-  ['https://example.com/blog/feeds/trackbacks.rss2', 'trackbacks'],
-  ['https://example.com/blog/feeds/categories/2-Development.rss', 'category'],
+  ['https://example.com/blog/index.php?/feeds/index.rss2', 'posts'],
+  ['https://example.com/blog/index.php?/feeds/atom10.xml', 'posts'],
+  ['https://example.com/blog/index.php?/feeds/comments.rss2', 'comments'],
+  ['https://example.com/blog/index.php?/feeds/comments.atom', 'comments'],
+  ['https://example.com/blog/index.php?/feeds/trackbacks.rss2', 'trackbacks'],
+  ['https://example.com/blog/index.php?/feeds/categories/2-Development.rss', 'category'],
   ['https://example.com/blog/rss.php?version=2.0&category=2', 'category'],
-  ['https://example.com/blog/feeds/authors/3-Alice-Smith.rss', 'author'],
+  ['https://example.com/blog/index.php?/feeds/authors/3-Alice-Smith.rss', 'author'],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://example.com/blog/feeds/index.rss2/', 'https://example.com/blog/feeds/index.rss2'],
-  ['https://example.com/blog/feeds/index.rss1', 'https://example.com/blog/feeds/index.rss2'],
-  ['https://example.com/blog/feeds/index.rss', 'https://example.com/blog/feeds/index.rss2'],
+  [
+    'https://example.com/blog/feeds/index.rss2/',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
+  ],
   [
     'https://example.com/blog/index.php?/feeds/index.rss2',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
+  ],
+  [
     'https://example.com/blog/feeds/index.rss2',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
+  ],
+  [
+    'https://example.com/blog/feeds/index.rss1',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
+  ],
+  [
+    'https://example.com/blog/feeds/index.rss',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
   ],
   [
     'https://example.com/blog/index.php?url=/feeds/index.rss2',
-    'https://example.com/blog/feeds/index.rss2',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
   ],
-  ['https://example.com/blog/rss.php?version=2.0', 'https://example.com/blog/feeds/index.rss2'],
-  ['https://example.com/blog/feeds/atom.xml', 'https://example.com/blog/feeds/atom10.xml'],
-  ['https://example.com/blog/feeds/index.atom', 'https://example.com/blog/feeds/atom10.xml'],
+  [
+    'https://example.com/blog/rss.php?version=2.0',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
+  ],
   [
     'https://example.com/blog/index.php?/feeds/atom10.xml',
-    'https://example.com/blog/feeds/atom10.xml',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
   ],
-  ['https://example.com/blog/rss.php?version=atom1.0', 'https://example.com/blog/feeds/atom10.xml'],
+  [
+    'https://example.com/blog/feeds/atom10.xml',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
+  ],
+  [
+    'https://example.com/blog/feeds/atom.xml',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
+  ],
+  [
+    'https://example.com/blog/feeds/index.atom',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
+  ],
+  [
+    'https://example.com/blog/rss.php?version=atom1.0',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
+  ],
   [
     'https://example.com/blog/index.php?/feeds/comments.rss2',
+    'https://example.com/blog/index.php?/feeds/comments.rss2',
+  ],
+  [
     'https://example.com/blog/feeds/comments.rss2',
+    'https://example.com/blog/index.php?/feeds/comments.rss2',
   ],
   [
     'https://example.com/blog/rss.php?version=2.0&type=comments',
-    'https://example.com/blog/feeds/comments.rss2',
+    'https://example.com/blog/index.php?/feeds/comments.rss2',
+  ],
+  [
+    'https://example.com/blog/index.php?/feeds/comments.atom',
+    'https://example.com/blog/index.php?/feeds/comments.atom',
+  ],
+  [
+    'https://example.com/blog/feeds/comments.atom',
+    'https://example.com/blog/index.php?/feeds/comments.atom',
+  ],
+  [
+    'https://example.com/blog/index.php?/feeds/trackbacks.rss2',
+    'https://example.com/blog/index.php?/feeds/trackbacks.rss2',
+  ],
+  [
+    'https://example.com/blog/feeds/trackbacks.rss2',
+    'https://example.com/blog/index.php?/feeds/trackbacks.rss2',
   ],
   [
     'https://example.com/blog/index.php?/feeds/categories/2-Development.rss',
+    'https://example.com/blog/index.php?/feeds/categories/2-Development.rss',
+  ],
+  [
     'https://example.com/blog/feeds/categories/2-Development.rss',
+    'https://example.com/blog/index.php?/feeds/categories/2-Development.rss',
   ],
   [
     'https://example.com/blog/rss.php?category=2',
@@ -55,7 +108,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://example.com/blog/index.php?/feeds/authors/3-Alice-Smith.rss',
+    'https://example.com/blog/index.php?/feeds/authors/3-Alice-Smith.rss',
+  ],
+  [
     'https://example.com/blog/feeds/authors/3-Alice-Smith.rss',
+    'https://example.com/blog/index.php?/feeds/authors/3-Alice-Smith.rss',
   ],
 ]
 
@@ -64,37 +121,37 @@ const feedBuildCases: Array<[SerendipityKey, UrlValues, FeedFormat, string]> = [
     'posts',
     { scheme: 'https', host: 'example.com', base: ['blog'] },
     'rss',
-    'https://example.com/blog/feeds/index.rss2',
+    'https://example.com/blog/index.php?/feeds/index.rss2',
   ],
   [
     'posts',
     { scheme: 'https', host: 'example.com', base: ['blog'] },
     'atom',
-    'https://example.com/blog/feeds/atom10.xml',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
   ],
   [
     'comments',
     { scheme: 'https', host: 'example.com', base: ['blog'] },
     'rss',
-    'https://example.com/blog/feeds/comments.rss2',
+    'https://example.com/blog/index.php?/feeds/comments.rss2',
   ],
   [
     'comments',
     { scheme: 'https', host: 'example.com', base: ['blog'] },
     'atom',
-    'https://example.com/blog/feeds/comments.atom',
+    'https://example.com/blog/index.php?/feeds/comments.atom',
   ],
   [
     'trackbacks',
     { scheme: 'https', host: 'example.com', base: ['blog'] },
     'rss',
-    'https://example.com/blog/feeds/trackbacks.rss2',
+    'https://example.com/blog/index.php?/feeds/trackbacks.rss2',
   ],
   [
     'category',
     { scheme: 'https', host: 'example.com', base: ['blog'], categoryId: '2', name: 'Development' },
     'rss',
-    'https://example.com/blog/feeds/categories/2-Development.rss',
+    'https://example.com/blog/index.php?/feeds/categories/2-Development.rss',
   ],
   [
     'category',
@@ -106,7 +163,7 @@ const feedBuildCases: Array<[SerendipityKey, UrlValues, FeedFormat, string]> = [
     'author',
     { scheme: 'https', host: 'example.com', base: ['blog'], authorId: '3', name: 'Alice-Smith' },
     'rss',
-    'https://example.com/blog/feeds/authors/3-Alice-Smith.rss',
+    'https://example.com/blog/index.php?/feeds/authors/3-Alice-Smith.rss',
   ],
 ]
 
