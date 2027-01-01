@@ -26,6 +26,16 @@ const pages = urlRows([
     checks: { artistId: digitsRegex },
   },
   {
+    key: 'collection',
+    main: '{scheme}://www.toonpool.com/collection?page=gallery&cid={collectionId}',
+    aliases: ['{scheme}://{host}/collection?page=gallery&cid={collectionId}'],
+  },
+  {
+    key: 'home',
+    main: '{scheme}://www.toonpool.com/collection?page={page}',
+    aliases: ['{scheme}://{host}/collection?page={page}'],
+  },
+  {
     key: 'home',
     main: '{scheme}://www.toonpool.com{/tail*}',
     aliases: ['{scheme}://{host}{/tail*}'],
