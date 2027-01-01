@@ -1721,6 +1721,13 @@
     "plurk:plurks": "https://www.plurk.com/plurkoffice.xml",
     "plurk:responses": "https://www.plurk.com/p/3j6p8yayds.xml"
   },
+  "pluxml": {
+    "pluxml:article-comments": "https://pluxml.org/feed.php?rss/commentaires/article30",
+    "pluxml:category": "https://pluxml.org/feed.php?rss/categorie1",
+    "pluxml:comments": "https://pluxml.org/feed.php?rss/commentaires",
+    "pluxml:posts": "https://pluxml.org/feed.php?rss",
+    "pluxml:tag": "https://istrya.com/feed.php?rss/tag/istrya"
+  },
   "pmwiki": {
     "pmwiki:group-changes": [
       "https://www.pmwiki.org/wiki?n=PmWiki.RecentChanges&action=rss",
