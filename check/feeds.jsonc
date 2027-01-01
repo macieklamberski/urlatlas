@@ -1827,6 +1827,21 @@
       "https://www.thisweekinphoto.com/feed/podcast/"
     ]
   },
+  "presseportal": {
+    "presseportal:category": "https://www.presseportal.de/rss/politik.rss2",
+    "presseportal:english-newsroom": "https://www.presseportal.de/en/rss/pm_51593.rss2",
+    "presseportal:english-site": "https://www.presseportal.de/en/rss/presseportal.rss2",
+    "presseportal:english-topic": "https://www.presseportal.de/en/rss/st/YouTube.rss2",
+    "presseportal:newsroom": "https://www.presseportal.de/rss/pm_6694.rss2",
+    "presseportal:office": "https://www.presseportal.de/rss/dienststelle_6313.rss2",
+    "presseportal:police": "https://www.presseportal.de/rss/polizei.rss2",
+    "presseportal:police-region": "https://www.presseportal.de/rss/polizei/r/Aalen.rss2",
+    "presseportal:police-service": "https://www.presseportal.de/rss/polizei/typ/3.rss2",
+    "presseportal:police-state": "https://www.presseportal.de/rss/polizei/laender/3.rss2",
+    "presseportal:region": "https://www.presseportal.de/rss/r/Hamburg.rss2",
+    "presseportal:site": "https://www.presseportal.de/rss/presseportal.rss2",
+    "presseportal:topic": "https://www.presseportal.de/rss/st/YouTube.rss2"
+  },
   "prlog": {
     "prlog:press-releases": "https://pressroom.prlog.org/AvantiPress/latest.xml"
   },
