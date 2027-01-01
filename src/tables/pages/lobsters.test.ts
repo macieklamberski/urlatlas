@@ -14,6 +14,7 @@ const pageCases: Array<PageCase> = [
     'tag',
     { host: 'lobste.rs', tags: 'programming,security', scheme: 'https' },
   ],
+  ['https://lobste.rs/t/c++', 'tag', { host: 'lobste.rs', tags: 'c++', scheme: 'https' }],
   [
     'https://lobste.rs/categories/compsci',
     'category',
@@ -29,6 +30,16 @@ const pageCases: Array<PageCase> = [
     'domain',
     { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
   ],
+  [
+    'https://lobste.rs/origins/github.com%2Falice',
+    'origin',
+    { host: 'lobste.rs', origin: 'github.com/alice', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/origins/github.com%2Falice.rss',
+    'origin',
+    { host: 'lobste.rs', origin: 'github.com/alice', scheme: 'https' },
+  ],
   ['https://lobste.rs/~alice', 'user', { host: 'lobste.rs', username: 'alice', scheme: 'https' }],
   ['https://lobste.rs/~bob/', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
   [
@@ -39,6 +50,11 @@ const pageCases: Array<PageCase> = [
   ['https://lobste.rs/~Bob', 'user', { host: 'lobste.rs', username: 'Bob', scheme: 'https' }],
   ['https://lobste.rs/top/1d', 'top', { host: 'lobste.rs', period: '1d', scheme: 'https' }],
   ['https://lobste.rs/top', 'top', { host: 'lobste.rs', scheme: 'https' }],
+  [
+    'https://lobste.rs/top/1y/page/2',
+    'top',
+    { host: 'lobste.rs', period: '1y', pageNumber: '2', scheme: 'https' },
+  ],
   ['https://lobste.rs/top/2y', 'top', { host: 'lobste.rs', period: '2y', scheme: 'https' }],
   ['https://lobste.rs/~@invalid', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/t/a', 'tag', { host: 'lobste.rs', tags: 'a', scheme: 'https' }],

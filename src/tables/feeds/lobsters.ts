@@ -11,6 +11,7 @@ const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/t/{tags}.rss' },
   { key: 'category', main: '{scheme}://{host}/categories/{category}.rss' },
   { key: 'domain', main: '{scheme}://{host}/domains/{domain}.rss' },
+  { key: 'origin', main: '{scheme}://{host}/origins/{origin}.rss' },
   { key: 'user-stories', main: '{scheme}://{host}/~{username}/stories.rss' },
   { key: 'stories', main: '{scheme}://{host}/rss' },
   // A build of a period takes this copy of the period row, since the one-week row below builds

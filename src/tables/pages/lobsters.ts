@@ -1,11 +1,11 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { wordOrHyphenRegex } from '../../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['lobste.rs'] }
 
-// Tags are letters, digits, underscores and hyphens, joined by commas.
-const tagsRegex = /^[\w,-]+$/
+// Tags are letters, digits, underscores, hyphens and plus signs, as c++, joined by commas.
+const tagsRegex = /^[\w,+-]+$/
 // A top period is a count and a unit, as 1d, 2w, 3m or 1y.
 const periodRegex = /^\d+[dwmy]$/i
 
@@ -28,6 +28,12 @@ const pages = urlRows([
     main: '{scheme}://{host}/domains/{domain}{/tail*}',
     aliases: ['{scheme}://{host}/domains/{domain}.rss'],
   },
+  // An origin is an account on a shared domain, with its slash encoded, as github.com%2Falice.
+  {
+    key: 'origin',
+    main: '{scheme}://{host}/origins/{origin}',
+    aliases: ['{scheme}://{host}/origins/{origin}.rss'],
+  },
   {
     key: 'user',
     main: '{scheme}://{host}/~{username}{/tail*}',
@@ -37,8 +43,12 @@ const pages = urlRows([
   {
     key: 'top',
     main: '{scheme}://{host}/top/{period}',
-    aliases: ['{scheme}://{host}/top/{period}.rss', '{scheme}://{host}/top/{period}/rss'],
-    checks: { period: periodRegex },
+    aliases: [
+      '{scheme}://{host}/top/{period}.rss',
+      '{scheme}://{host}/top/{period}/rss',
+      '{scheme}://{host}/top/{period}/page/{pageNumber}',
+    ],
+    checks: { period: periodRegex, pageNumber: digitsRegex },
   },
   {
     key: 'top',
