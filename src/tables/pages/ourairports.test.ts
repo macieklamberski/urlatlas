@@ -6,6 +6,14 @@ import { ourairports } from './ourairports.js'
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://ourairports.com/airports/CYEG/flights.html', 'https://ourairports.com/airports/CYEG/'],
   [
+    'https://ourairports.com/members/AlanM70/airports.html',
+    'https://ourairports.com/members/AlanM70/',
+  ],
+  [
+    'https://ourairports.com/countries/CA/AB/comments.html',
+    'https://ourairports.com/countries/CA/AB/',
+  ],
+  [
     'https://ourairports.com/countries/CA/problem-reports.html',
     'https://ourairports.com/countries/CA/',
   ],
