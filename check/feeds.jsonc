@@ -2302,6 +2302,10 @@
     "togetter:news": "https://togetter.com/rss/news",
     "togetter:recent": "https://togetter.com/rss/recent"
   },
+  "toonpool": {
+    "toonpool:artist": "https://www.toonpool.com/feeds/artists/Erl",
+    "toonpool:collection": "https://www.toonpool.com/feeds/collections/1273"
+  },
   "transistor": {
     "transistor:podcast": "https://feeds.transistor.fm/build-your-saas"
   },
