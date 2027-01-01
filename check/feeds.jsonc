@@ -1807,6 +1807,10 @@
     "producthunt:category": "https://www.producthunt.com/feed?category=developer-tools",
     "producthunt:products": "https://www.producthunt.com/feed"
   },
+  "project365": {
+    "project-365:latest-photos": "https://365project.org/browse/latest/feed",
+    "project-365:photos": "https://365project.org/annymalla/feed"
+  },
   "promodj": {
     "promodj:blog": "https://promodj.com/maxigroove/blog.xml",
     "promodj:content": "https://promodj.com/maxigroove/rss.xml",
