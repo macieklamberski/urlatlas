@@ -55,7 +55,11 @@ const pages = urlRows([
   {
     key: 'site',
     main: '{scheme}://zestedesavoir.com',
-    aliases: ['{scheme}://zestedesavoir.com/bibliotheque{/tail*}'],
+    aliases: [
+      '{scheme}://zestedesavoir.com/bibliotheque{/tail*}',
+      '{scheme}://zestedesavoir.com/bibliotheque/?type={type}',
+      '{scheme}://zestedesavoir.com/bibliotheque/?type=',
+    ],
   },
 ])
 
