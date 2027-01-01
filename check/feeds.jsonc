@@ -495,6 +495,45 @@
     "dokuwiki:namespace-pages": "https://wiki.php.net/feed.php?mode=list&ns=rfc",
     "dokuwiki:recent-changes": "https://wiki.php.net/feed.php"
   },
+  "dotclear": {
+    "dotclear:category": [
+      "https://open-time.net/feed/category/Dotclear/Plugins/atom",
+      "https://open-time.net/feed/category/Dotclear/Plugins/rss2"
+    ],
+    "dotclear:category-comments": [
+      "https://open-time.net/feed/category/Dotclear/atom/comments",
+      "https://open-time.net/feed/category/Dotclear/rss2/comments"
+    ],
+    "dotclear:comments": [
+      "https://open-time.net/feed/atom/comments",
+      "https://open-time.net/feed/rss2/comments"
+    ],
+    "dotclear:language": [
+      "https://open-time.net/feed/fr/atom",
+      "https://open-time.net/feed/fr/rss2"
+    ],
+    "dotclear:post-comments": [
+      "https://open-time.net/feed/atom/comments/17047",
+      "https://open-time.net/feed/rss2/comments/17047"
+    ],
+    "dotclear:posts": ["https://open-time.net/feed/atom", "https://open-time.net/feed/rss2"],
+    "dotclear:series": [
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/atom",
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/rss2"
+    ],
+    "dotclear:series-comments": [
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/atom/comments",
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/rss2/comments"
+    ],
+    "dotclear:tag": [
+      "https://open-time.net/feed/tag/dotclear/atom",
+      "https://open-time.net/feed/tag/dotclear/rss2"
+    ],
+    "dotclear:tag-comments": [
+      "https://open-time.net/feed/tag/dotclear/atom/comments",
+      "https://open-time.net/feed/tag/dotclear/rss2/comments"
+    ]
+  },
   "douban": {
     "douban:book-reviews": "https://www.douban.com/feed/review/book",
     "douban:drama-reviews": "https://www.douban.com/feed/review/drama",
