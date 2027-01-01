@@ -25,9 +25,17 @@ const pageVariantCases: Array<[string, 'aspx']> = [
   ['https://example.com/blogs/', 'aspx'],
   ['https://example.com/blogs/anna/default.aspx', 'aspx'],
   ['https://example.com/members/anna/default.aspx', 'aspx'],
+  ['https://example.com/members/anna.aspx', 'aspx'],
+  ['https://example.com/members/anna/activities/default.aspx', 'aspx'],
+  ['https://example.com/members/anna/activities/rss.aspx', 'aspx'],
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/members/anna.aspx',
+    'member',
+    { user: 'anna', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/gardening/f',
     'site',

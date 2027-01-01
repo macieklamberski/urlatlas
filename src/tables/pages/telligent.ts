@@ -66,6 +66,7 @@ const pages = urlRows([
     variant: 'aspx',
     main: '{scheme}://{host}{/base*}/members/{user}/default.aspx',
     aliases: [
+      '{scheme}://{host}{/base*}/members/{user}.aspx',
       '{scheme}://{host}{/base*}/members/{user}/activities/default.aspx',
       '{scheme}://{host}{/base*}/members/{user}/activities/rss.aspx',
     ],
