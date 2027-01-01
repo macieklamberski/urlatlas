@@ -13,9 +13,6 @@ const pageCases: Array<PageCase> = [
     { username: 'dave' },
   ],
   ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
-  ['https://letterboxd.com/journal/', 'journal', {}],
-  ['https://letterboxd.com/journal', 'journal', {}],
-  ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
   ['https://letterboxd.com/dave/rss/', 'member', { username: 'dave' }],
 ]
 
@@ -32,15 +29,6 @@ const refusedPageValues: Array<string> = [
 ]
 
 describe('letterboxd', () => {
-  it('should read a capitalized route word as a lenient match', () => {
-    const value = 'https://letterboxd.com/Journal'
-    const expected = 'journal'
-    const page = letterboxd.readUrl(value)
-
-    expect(page?.key).toBe(expected)
-    expect(page?.isLenientMatch).toBe(true)
-  })
-
   it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
     expectSchemeRead(letterboxd, [value, key, params], false)
   })

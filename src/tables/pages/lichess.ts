@@ -7,7 +7,6 @@ export const hosts = { exact: ['lichess.org'] }
 
 export const checks = { language: isLocale }
 
-// Lichess redirects `/blog` and its old `/blog/{id}/{slug}` posts to the blog of the user Lichess.
 // A topic page lists posts of every user.
 const pages = urlRows([
   {
@@ -26,8 +25,6 @@ const pages = urlRows([
   { key: 'community', main: '{scheme}://lichess.org/blog/community' },
   { key: 'community', main: '{scheme}://lichess.org/{language}/blog/community' },
   { key: 'topic', main: '{scheme}://lichess.org/blog/topic/{topic}{/tail*}' },
-  { key: 'officialBlog', main: '{scheme}://lichess.org/blog/{id}/{slug}' },
-  { key: 'officialBlog', main: '{scheme}://lichess.org/blog' },
 ])
 
 export const lichess = definePageUrls(pages, {

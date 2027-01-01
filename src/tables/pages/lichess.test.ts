@@ -16,22 +16,17 @@ const pageCases: Array<PageCase> = [
   ['https://lichess.org/fr/blog/community', 'community', { language: 'fr' }],
   ['https://lichess.org/FR/blog/community', 'community', { language: 'FR' }],
   ['https://lichess.org/blog/topic/Chess', 'topic', { topic: 'Chess' }],
-  ['https://lichess.org/blog', 'officialBlog', {}],
-  [
-    'https://lichess.org/blog/W3WeMyQAACQAdfAL/7-piece-syzygy-tablebases',
-    'officialBlog',
-    { id: 'W3WeMyQAACQAdfAL', slug: '7-piece-syzygy-tablebases' },
-  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
   ['https://lichess.org/@/alice/', 'blog', { username: 'alice' }],
   ['https://lichess.org/blog/community/', 'community', {}],
-  ['https://lichess.org/Blog/', 'officialBlog', {}],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://lichess.org/',
+  'https://lichess.org/blog',
+  'https://lichess.org/blog/W3WeMyQAACQAdfAL/7-piece-syzygy-tablebases',
   'https://lichess.org/@/a.b',
   'https://lichess.org/@/a.b/blog',
   'https://lichess.org/abcd/blog/community',

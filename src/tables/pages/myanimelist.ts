@@ -3,10 +3,8 @@ import { urlRows } from '../../utils/rows.js'
 
 export const hosts = { exact: ['myanimelist.net', 'www.myanimelist.net'] }
 
-// The lists, the history and the tabs under a profile are pages of their user. Any other page
-// reads as the news.
+// The lists, the history and the tabs under a profile are pages of their user.
 const pages = urlRows([
-  { key: 'featured', main: '{scheme}://myanimelist.net/featured{/tail*}' },
   { key: 'profile', main: '{scheme}://myanimelist.net/profile/{username}' },
   {
     key: 'user',
@@ -17,7 +15,6 @@ const pages = urlRows([
       '{scheme}://myanimelist.net/history/{username}{/tail*}',
     ],
   },
-  { key: 'news', main: '{scheme}://myanimelist.net{/tail*}' },
 ])
 
 export const myanimelist = definePageUrls(pages, {

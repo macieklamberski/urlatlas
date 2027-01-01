@@ -6,7 +6,6 @@ import { arena } from './arena.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.are.na/alice/feed/rss', { key: 'arena:profile' }],
   ['https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss', { key: 'arena:channel' }],
-  ['https://www.are.na/editorial/feed/rss', { key: 'arena:editorial' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -25,7 +24,6 @@ const feedLeftAloneUrls = [
   'http://are.na/jane-artist/feed/rss/',
   'http://www.are.na/bob/reading-notes/feed/rss/',
   'https://are.na/jane-artist/reading-list/feed/rss/',
-  'http://are.na/editorial/feed/rss/',
   'http://are.na/jane-artist/feed/rss/',
   'https://www.are.na/alice',
   'https://example.com/alice/feed/rss',
@@ -45,12 +43,6 @@ describe('arena', () => {
 
     it('should return undefined for a channel page', () => {
       const value = 'https://www.are.na/bob/reading-notes'
-
-      expect(arena.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for an editorial article', () => {
-      const value = 'https://www.are.na/editorial/learning-to-float'
 
       expect(arena.getFeedHint(value)).toBeUndefined()
     })
@@ -79,8 +71,8 @@ describe('arena', () => {
       expect(arena.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for the editorial feed with its path in another letter case', () => {
-      const value = 'https://www.are.na/Editorial/Feed/RSS'
+    it('should return undefined for a profile feed with its path in another letter case', () => {
+      const value = 'https://www.are.na/alice/Feed/RSS'
 
       expect(arena.getFeedHint(value)).toBeUndefined()
     })
@@ -93,12 +85,6 @@ describe('arena', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the editorial feed', () => {
-      const expected = 'https://www.are.na/editorial/feed/rss'
-
-      expect(arena.getFeedUrl('editorial')).toBe(expected)
-    })
-
     it('should build the feed of a profile', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.are.na/alice/feed/rss'

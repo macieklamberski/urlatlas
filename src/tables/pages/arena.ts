@@ -6,7 +6,6 @@ export const hosts = { exact: ['are.na', 'www.are.na'] }
 // The views of a profile read as the profile above the channel row, so `/alice/followers` names no
 // channel. The profile feed sits at /{username}/feed/rss, so `feed` is one of them.
 const pages = urlRows([
-  { key: 'editorial', main: '{scheme}://www.are.na/editorial{/tail*}' },
   {
     key: 'profile',
     main: '{scheme}://www.are.na/{username}/feed{/tail*}',

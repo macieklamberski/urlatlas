@@ -7,9 +7,7 @@ import { lichess } from './lichess.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lichess.org/@/alice/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/@/Al-I_Ce/blog.atom', { key: 'lichess:blog' }],
-  ['https://lichess.org/@/Lichess/blog.atom', { key: 'lichess:blog' }],
   ['http://lichess.org/@/alice/blog.atom', { key: 'lichess:blog' }],
-  ['https://lichess.org/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/blog/community.atom', { key: 'lichess:community' }],
   ['https://lichess.org/blog/community.atom?lang=de', { key: 'lichess:community' }],
   ['https://lichess.org/blog/community.atom?lang=tk', { key: 'lichess:community' }],
@@ -22,8 +20,6 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://lichess.org/@/alice/blog.atom', 'http://lichess.org/@/alice/blog.atom'],
-  ['https://lichess.org/@/Lichess/blog.atom', 'https://lichess.org/@/Lichess/blog.atom'],
-  ['https://lichess.org/blog.atom', 'https://lichess.org/@/Lichess/blog.atom'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -50,6 +46,12 @@ describe('lichess', () => {
 
     it('should return undefined for a community feed under a language prefix', () => {
       const value = 'https://lichess.org/fr/blog/community.atom'
+
+      expect(lichess.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the short path of the official blog', () => {
+      const value = 'https://lichess.org/blog.atom'
 
       expect(lichess.getFeedHint(value)).toBeUndefined()
     })
@@ -105,31 +107,15 @@ describe('lichess', () => {
       expect(lichess.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
-    it('should build the official blog feed as the blog of the user Lichess', () => {
-      const value = {}
-      const expected = 'https://lichess.org/@/Lichess/blog.atom'
-
-      expect(lichess.getFeedUrl('blog', { values: value, variant: 'official' })).toBe(expected)
-    })
-
-    it('should build the official blog feed and not the blog of a user passed with it', () => {
-      const value = { username: 'alice' }
-      const expected = 'https://lichess.org/@/Lichess/blog.atom'
-
-      expect(lichess.getFeedUrl('blog', { values: value, variant: 'official' })).toBe(expected)
-    })
-
-    it('should build the official blog feed when no user is given', () => {
-      const expected = 'https://lichess.org/@/Lichess/blog.atom'
-
-      expect(lichess.getFeedUrl('blog')).toBe(expected)
-    })
-
     it('should keep the case of a username', () => {
       const value = { username: 'Al-I_Ce' }
       const expected = 'https://lichess.org/@/Al-I_Ce/blog.atom'
 
       expect(lichess.getFeedUrl('blog', { values: value })).toBe(expected)
+    })
+
+    it('should return undefined for a blog feed without a user', () => {
+      expect(lichess.getFeedUrl('blog')).toBeUndefined()
     })
 
     it('should build the community feed', () => {

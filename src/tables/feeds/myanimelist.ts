@@ -2,8 +2,6 @@ import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 
 const feeds = feedRows([
-  { key: 'news', main: '{scheme}://myanimelist.net/rss/news.xml' },
-  { key: 'featured', main: '{scheme}://myanimelist.net/rss/featured.xml' },
   { key: 'anime', main: '{scheme}://myanimelist.net/rss.php?type=rw&u={username}' },
   { key: 'manga', main: '{scheme}://myanimelist.net/rss.php?type=rm&u={username}' },
   {

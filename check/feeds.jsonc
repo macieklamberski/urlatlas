@@ -41,7 +41,6 @@
   },
   "arena": {
     "arena:channel": "https://www.are.na/meg-miller/good-sign-offs/feed/rss",
-    "arena:editorial": "https://www.are.na/editorial/feed/rss",
     "arena:profile": "https://www.are.na/cab/feed/rss"
   },
   "art19": {
@@ -172,10 +171,6 @@
       "https://www.biggsports.com/rss.php?action=searchproducts&search_query=hat&type=rss",
       "https://www.biggsports.com/rss.php?action=searchproducts&search_query=hat&type=atom"
     ]
-  },
-  "bing": {
-    "bing:news": "https://www.bing.com/news/search?q=rss&format=rss",
-    "bing:search": "https://www.bing.com/search?q=rss&format=rss"
   },
   "bitchute": {
     "bitchute:channel": "https://api.bitchute.com/feeds/rss/channel/bcsupport/"
@@ -1152,8 +1147,7 @@
     "lemmy:user": "https://lemmy.ml/feeds/u/dessalines.xml"
   },
   "letterboxd": {
-    "letterboxd:diary": ["https://letterboxd.com/dave/rss/", "https://letterboxd.com/lynch/rss/"],
-    "letterboxd:journal": "https://letterboxd.com/journal/rss/"
+    "letterboxd:diary": ["https://letterboxd.com/dave/rss/", "https://letterboxd.com/lynch/rss/"]
   },
   "librivox": {
     "librivox:audiobook": "https://librivox.org/rss/253",
@@ -1167,10 +1161,7 @@
     "libsyn:podcast": ["https://thefeed.libsyn.com/rss", "https://feeds.libsyn.com/103520/playerfm"]
   },
   "lichess": {
-    "lichess:blog": [
-      "https://lichess.org/@/Lichess/blog.atom",
-      "https://lichess.org/@/thibault/blog.atom"
-    ],
+    "lichess:blog": "https://lichess.org/@/thibault/blog.atom",
     "lichess:community": [
       "https://lichess.org/blog/community.atom",
       "https://lichess.org/blog/community.atom?lang=fr"
@@ -1318,9 +1309,7 @@
   "myanimelist": {
     "myanimelist:anime": "https://myanimelist.net/rss.php?type=rw&u=Xinil",
     "myanimelist:blog": "https://myanimelist.net/rss.php?type=blog&u=Xinil",
-    "myanimelist:featured": "https://myanimelist.net/rss/featured.xml",
     "myanimelist:manga": "https://myanimelist.net/rss.php?type=rm&u=Xinil",
-    "myanimelist:news": "https://myanimelist.net/rss/news.xml",
     "myanimelist:recently-read": "https://myanimelist.net/rss.php?type=rrm&u=Xinil",
     "myanimelist:recently-watched": "https://myanimelist.net/rss.php?type=rwe&u=Xinil"
   },
@@ -1829,11 +1818,7 @@
     "qiita:organization": "https://qiita.com/organizations/qiita-inc/activities.atom",
     "qiita:popular": "https://qiita.com/popular-items/feed",
     "qiita:posts": "https://qiita.com/Qiita/feed",
-    "qiita:tag": "https://qiita.com/tags/javascript/feed",
-    "qiita:zine": [
-      "https://qiita.com/official-columns/feed/",
-      "https://qiita.com/official-columns/feed/atom/"
-    ]
+    "qiita:tag": "https://qiita.com/tags/javascript/feed"
   },
   "rakutenBlog": {
     "rakuten-blog:posts": "https://api.plaza.rakuten.ne.jp/buntankingdam/rss/"
@@ -2136,7 +2121,7 @@
       "https://store.steampowered.com/feeds/news/app/730/",
       "https://store.steampowered.com/feeds/news/app/570/"
     ],
-    "steam:news-collection": "https://store.steampowered.com/feeds/news/collection/steam",
+    "steam:news-collection": "https://store.steampowered.com/feeds/news/collection/featured",
     "steam:weekly-top-sellers": "https://store.steampowered.com/feeds/weeklytopsellers.xml"
   },
   "substack": {
@@ -2150,15 +2135,6 @@
   },
   "svbtle": {
     "svbtle:posts": "https://dcurt.is/feed"
-  },
-  "sverigesRadio": {
-    "sveriges-radio:group": "https://api.sr.se/api/rss/group/12932",
-    "sveriges-radio:program": [
-      "https://public-api.sr.se/rss/vetenskapsradion",
-      "https://api.sr.se/api/rss/program/412"
-    ],
-    "sveriges-radio:program-format": "https://api.sr.se/api/rss/program/83?format=145",
-    "sveriges-radio:traffic": "https://api.sr.se/api/rss/traffic/2863"
   },
   "syosetu": {
     "syosetu:activity": "https://api.syosetu.com/writer/372556.Atom",

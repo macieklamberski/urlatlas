@@ -7,8 +7,6 @@ const pages = urlRows([
   { key: 'tag', main: '{scheme}://qiita.com/tags/{tag}{/tail*}' },
   { key: 'organization', main: '{scheme}://qiita.com/organizations/{organization}{/tail*}' },
   { key: 'popularItems', main: '{scheme}://qiita.com/popular-items{/tail*}' },
-  // Qiita Zine.
-  { key: 'officialColumns', main: '{scheme}://qiita.com/official-columns{/tail*}' },
   { key: 'user', main: '{scheme}://qiita.com/{username}{/tail*}' },
 ])
 

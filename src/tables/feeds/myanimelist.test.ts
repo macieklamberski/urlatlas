@@ -4,8 +4,6 @@ import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
 import { myanimelist } from './myanimelist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
-  ['https://myanimelist.net/rss/news.xml', { key: 'myanimelist:news' }],
-  ['https://myanimelist.net/rss/featured.xml', { key: 'myanimelist:featured' }],
   ['https://myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
   ['https://myanimelist.net/rss.php?u=AliceFox&type=rw', { key: 'myanimelist:anime' }],
   ['https://myanimelist.net/rss.php?type=rm&u=AliceFox', { key: 'myanimelist:manga' }],
@@ -15,12 +13,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
-  ['http://www.myanimelist.net/rss/news.xml', { key: 'myanimelist:news' }],
+  ['http://www.myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
   ['https://www.myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://myanimelist.net/rss/news.xml', 'http://myanimelist.net/rss/news.xml'],
   [
     'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
     'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
@@ -32,8 +29,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.myanimelist.net/rss/news.xml', 'http://myanimelist.net/rss/news.xml'],
-  ['https://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
+  [
+    'http://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
+    'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
+  ],
   [
     'https://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
     'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
@@ -64,20 +63,14 @@ describe('myanimelist', () => {
       expect(myanimelist.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for another file under /rss', () => {
-      const value = 'https://myanimelist.net/rss/other.xml'
+    it('should return undefined for the news feed of the site', () => {
+      const value = 'https://myanimelist.net/rss/news.xml'
 
       expect(myanimelist.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for a profile page', () => {
       const value = 'https://myanimelist.net/profile/AliceFox'
-
-      expect(myanimelist.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the news feed path on another host', () => {
-      const value = 'https://example.com/rss/news.xml'
 
       expect(myanimelist.getFeedHint(value)).toBeUndefined()
     })
@@ -96,18 +89,6 @@ describe('myanimelist', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the news feed', () => {
-      const expected = 'https://myanimelist.net/rss/news.xml'
-
-      expect(myanimelist.getFeedUrl('news')).toBe(expected)
-    })
-
-    it('should build the featured articles feed', () => {
-      const expected = 'https://myanimelist.net/rss/featured.xml'
-
-      expect(myanimelist.getFeedUrl('featured')).toBe(expected)
-    })
-
     it('should build the anime list feed of a user', () => {
       const value = { username: 'AliceFox' }
       const expected = 'https://myanimelist.net/rss.php?type=rw&u=AliceFox'
@@ -161,8 +142,8 @@ describe('myanimelist', () => {
       expect(myanimelist.getMainFeedUrl(value)).toBeUndefined()
     })
 
-    it('should return undefined for the news feed path on another host', () => {
-      const value = 'http://example.com/rss/news.xml'
+    it('should return undefined for a list feed on another host', () => {
+      const value = 'http://example.com/rss.php?type=rw&u=AliceFox'
 
       expect(myanimelist.getMainFeedUrl(value)).toBeUndefined()
     })

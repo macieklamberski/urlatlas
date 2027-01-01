@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedClaimCase, FeedMainUrlCase } from '../../platforms/cases.js'
 import { expectFeedHint, expectMainFeedUrl } from '../../platforms/cases.js'
-import type { FeedEntry, FeedSpellings } from '../../types.js'
+import type { FeedSpellings } from '../../types.js'
 import { letterboxd } from './letterboxd.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
   ['http://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
   ['https://embed.letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
-  ['https://letterboxd.com/journal/rss/', { key: 'letterboxd:journal' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -18,14 +17,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://www.letterboxd.com/alice/rss/', 'http://letterboxd.com/alice/rss/'],
   ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
-  ['http://www.letterboxd.com/journal/rss/', 'http://letterboxd.com/journal/rss/'],
 ]
 
-const feedLeftAloneUrls = [
-  'https://www.letterboxd.com/alice/rss',
-  'http://www.letterboxd.com/journal/rss',
-]
+const feedLeftAloneUrls = ['https://www.letterboxd.com/alice/rss']
 
 describe('letterboxd', () => {
   describe('getFeedHint', () => {
@@ -59,12 +55,6 @@ describe('letterboxd', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the journal feed', () => {
-      const expected = 'https://letterboxd.com/journal/rss/'
-
-      expect(letterboxd.getFeedUrl('journal')).toBe(expected)
-    })
-
     it('should build the diary feed of a member', () => {
       const value = { username: 'alice' }
       const expected = 'https://letterboxd.com/alice/rss/'
@@ -88,15 +78,6 @@ describe('letterboxd', () => {
       }
 
       expect(letterboxd.getFeedSpellings('diary', { values: value })).toEqual(expected)
-    })
-
-    it('should return the journal feed in its one spelling', () => {
-      const expected: FeedEntry = {
-        uri: 'https://letterboxd.com/journal/rss/',
-        hint: { key: 'letterboxd:journal' },
-      }
-
-      expect(letterboxd.getFeedSpellings('journal')).toEqual(expected)
     })
   })
 
