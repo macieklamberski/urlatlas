@@ -1,6 +1,6 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex, wordOrHyphenRegex } from '../../utils/urls.js'
+import { wordOrHyphenRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['lobste.rs'] }
 
@@ -32,7 +32,10 @@ const pages = urlRows([
   {
     key: 'origin',
     main: '{scheme}://{host}/origins/{origin}',
-    aliases: ['{scheme}://{host}/origins/{origin}.rss'],
+    aliases: [
+      '{scheme}://{host}/origins/{origin}.rss',
+      '{scheme}://{host}/origins/{origin}/page/{pageNumber}',
+    ],
   },
   {
     key: 'user',
@@ -48,7 +51,7 @@ const pages = urlRows([
       '{scheme}://{host}/top/{period}/rss',
       '{scheme}://{host}/top/{period}/page/{pageNumber}',
     ],
-    checks: { period: periodRegex, pageNumber: digitsRegex },
+    checks: { period: periodRegex },
   },
   {
     key: 'top',

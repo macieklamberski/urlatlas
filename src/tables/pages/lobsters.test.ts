@@ -40,6 +40,11 @@ const pageCases: Array<PageCase> = [
     'origin',
     { host: 'lobste.rs', origin: 'github.com/alice', scheme: 'https' },
   ],
+  [
+    'https://lobste.rs/origins/github.com%2Falice/page/2',
+    'origin',
+    { host: 'lobste.rs', origin: 'github.com/alice', pageNumber: '2', scheme: 'https' },
+  ],
   ['https://lobste.rs/~alice', 'user', { host: 'lobste.rs', username: 'alice', scheme: 'https' }],
   ['https://lobste.rs/~bob/', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
   [
