@@ -5,6 +5,7 @@ import { radiotalk } from './radiotalk.js'
 
 const pageCases: Array<PageCase> = [
   ['https://radiotalk.jp/program/77328', 'program', { programId: '77328', scheme: 'https' }],
+  ['https://radiotalk.jp/program/popular', 'home', { scheme: 'https' }],
   ['https://radiotalk.jp/', 'home', { scheme: 'https' }],
 ]
 
