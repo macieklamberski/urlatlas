@@ -2413,6 +2413,13 @@
     "vimeo:likes": "https://vimeo.com/casey/likes/rss",
     "vimeo:videos": "https://vimeo.com/casey/videos/rss"
   },
+  "weblate": {
+    "weblate:component": "https://translate.tails.net/exports/rss/tails/metadata/fr/",
+    "weblate:language": "https://translate.tails.net/exports/rss/language/fr/",
+    "weblate:project": "https://translate.tails.net/exports/rss/tails/",
+    "weblate:project-language": "https://translate.tails.net/exports/rss/tails/-/fr/",
+    "weblate:site": "https://translate.tails.net/exports/rss/"
+  },
   "weblogLol": {
     "weblog-lol:posts": [
       "https://adam.weblog.lol/rss.xml",
