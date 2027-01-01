@@ -34,6 +34,8 @@ const pageCases: Array<PageCase> = [
   ['https://ourairports.com/countries/CA/problem-reports.html', 'country', { country: 'CA' }],
   ['https://ourairports.com/', 'home', {}],
   ['https://ourairports.com/comments.html', 'home', {}],
+  ['https://ourairports.com/problem-reports.html', 'home', {}],
+  ['https://ourairports.com/world.html', 'home', {}],
   ['https://ourairports.com/comments.rss', 'home', {}],
   ['https://ourairports.com/problem-reports.rss', 'home', {}],
 ]

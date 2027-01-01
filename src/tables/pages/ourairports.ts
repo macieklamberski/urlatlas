@@ -32,6 +32,8 @@ const pages = urlRows([
     main: 'https://ourairports.com/',
     aliases: [
       'https://ourairports.com/comments.html',
+      'https://ourairports.com/problem-reports.html',
+      'https://ourairports.com/world.html',
       'https://ourairports.com/comments.rss',
       'https://ourairports.com/problem-reports.rss',
     ],
