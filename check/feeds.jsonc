@@ -2817,5 +2817,43 @@
     "zenn:publication": "https://zenn.dev/p/team_zenn/feed",
     "zenn:topic": "https://zenn.dev/topics/react/feed",
     "zenn:trending": "https://zenn.dev/feed"
+  },
+  "zesteDeSavoir": {
+    "zeste-de-savoir:articles": [
+      "https://zestedesavoir.com/articles/flux/rss/",
+      "https://zestedesavoir.com/articles/flux/atom/"
+    ],
+    "zeste-de-savoir:forum-posts": [
+      "https://zestedesavoir.com/forums/flux/messages/rss/?forum=16",
+      "https://zestedesavoir.com/forums/flux/messages/atom/?forum=16"
+    ],
+    "zeste-de-savoir:forum-topics": [
+      "https://zestedesavoir.com/forums/flux/sujets/rss/?forum=16",
+      "https://zestedesavoir.com/forums/flux/sujets/atom/?forum=16"
+    ],
+    "zeste-de-savoir:opinions": [
+      "https://zestedesavoir.com/billets/flux/rss/",
+      "https://zestedesavoir.com/billets/flux/atom/"
+    ],
+    "zeste-de-savoir:posts": [
+      "https://zestedesavoir.com/forums/flux/messages/rss/",
+      "https://zestedesavoir.com/forums/flux/messages/atom/"
+    ],
+    "zeste-de-savoir:tag-posts": [
+      "https://zestedesavoir.com/forums/flux/messages/rss/?tag=48",
+      "https://zestedesavoir.com/forums/flux/messages/atom/?tag=48"
+    ],
+    "zeste-de-savoir:tag-topics": [
+      "https://zestedesavoir.com/forums/flux/sujets/rss/?tag=48",
+      "https://zestedesavoir.com/forums/flux/sujets/atom/?tag=48"
+    ],
+    "zeste-de-savoir:topics": [
+      "https://zestedesavoir.com/forums/flux/sujets/rss/",
+      "https://zestedesavoir.com/forums/flux/sujets/atom/"
+    ],
+    "zeste-de-savoir:tutorials": [
+      "https://zestedesavoir.com/tutoriels/flux/rss/",
+      "https://zestedesavoir.com/tutoriels/flux/atom/"
+    ]
   }
 }
