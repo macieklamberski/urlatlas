@@ -1287,6 +1287,14 @@
   "mataroa": {
     "mataroa:blog": "https://hey.mataroa.blog/rss/"
   },
+  "mathnet": {
+    "mathnet:all-recent-issues": "https://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang=eng",
+    "mathnet:conferences": "https://www.mathnet.ru/rss/rssConference.phtml?option_lang=eng",
+    "mathnet:last-issue": "https://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid=rm&option_lang=eng",
+    "mathnet:recent-issues": "https://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid=rm&option_lang=eng",
+    "mathnet:seminars": "https://www.mathnet.ru/rss/rssSeminars.phtml?option_lang=eng",
+    "mathnet:videos": "https://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang=eng"
+  },
   "mediawiki": {
     "mediawiki:history": "https://www.mediawiki.org/w/index.php?title=Manual%3A%24wgFeed&action=history&feed=atom",
     "mediawiki:recent-changes": "https://wiki.gentoo.org/index.php?title=Special%3ARecentChanges&feed=atom"
