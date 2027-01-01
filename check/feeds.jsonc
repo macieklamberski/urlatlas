@@ -1095,6 +1095,10 @@
     ],
     "jugem:theme": "http://jugem.jp/theme/c189/7233/rss"
   },
+  "justia": {
+    // Cloudflare asks every visitor to pass a check, so no sample can be fetched.
+    "justia:docket": false
+  },
   "kickstarter": {
     "kickstarter:page": "https://www.kickstarter.com/pages/tees.atom",
     "kickstarter:projects": "https://www.kickstarter.com/projects/feed.atom",
