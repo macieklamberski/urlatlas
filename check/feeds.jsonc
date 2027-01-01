@@ -568,6 +568,15 @@
       "https://bleachblog.shonenblog.com/rss"
     ]
   },
+  "elgg": {
+    "elgg:activity": "https://elgg.org/activity?view=rss",
+    "elgg:entry": "https://iochatto.it/bookmarks/view/44488?view=rss",
+    "elgg:friends": "https://elgg.org/friends/Dhrup2000?view=rss",
+    "elgg:group": "https://elgg.org/groups/profile/131022?view=rss",
+    "elgg:group-section": "https://iochatto.it/blog/group/27718/all?view=rss",
+    "elgg:section": "https://congrazie.ro/blog/all?view=rss",
+    "elgg:user-section": "https://congrazie.ro/blog/owner/admin?view=rss"
+  },
   "estranky": {
     "estranky:article-slice": [
       "https://zkzhornibrizafotbal.estranky.cz/rss/slices/a/48/data.xml",
