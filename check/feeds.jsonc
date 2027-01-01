@@ -230,6 +230,14 @@
   "bloggang": {
     "bloggang:posts": "https://gonga.bloggang.com/rss"
   },
+  "bloggen": {
+    "bloggen:most-read": "https://www.bloggen.be/top_100.rss",
+    "bloggen:posts": [
+      "https://www.bloggen.be/runningfreaks/atom.xml",
+      "https://www.bloggen.be/runningfreaks/rdf.rss"
+    ],
+    "bloggen:updated": "https://www.bloggen.be/laatst_bijgewerkt.rss"
+  },
   "blogger": {
     "blogger:feed": "https://www.blogger.com/feeds/10861780/posts/default?redirect=false"
   },
