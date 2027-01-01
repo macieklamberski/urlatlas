@@ -1471,6 +1471,9 @@
       "https://cs50.noticeable.news/feed.json"
     ]
   },
+  "nuget": {
+    "nuget:package": "https://www.nuget.org/packages/newtonsoft.json/atom.xml"
+  },
   "observable": {
     "observable:collection": "https://api.observablehq.com/collection/@observablehq/visualization.rss",
     "observable:notebooks": "https://api.observablehq.com/documents/@mbostock.rss",
