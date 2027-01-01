@@ -1453,6 +1453,10 @@
   "naverBlog": {
     "naver-blog:blog": "https://rss.blog.naver.com/naverofficial.xml"
   },
+  "nber": {
+    "nber:papers": "https://back.nber.org/rss/new.xml",
+    "nber:program": "https://back.nber.org/rss/newefg.xml"
+  },
   "nebula": {
     "nebula:category": "https://rss.nebula.app/video/categories/technology.rss",
     "nebula:category-plus": "https://rss.nebula.app/video/categories/technology.rss?plus=true",
