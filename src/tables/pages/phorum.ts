@@ -1,7 +1,9 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
-// A thread page adds the id of a message, or a page number, behind a comma.
+const settingRegex = /(?:,|%2c)\w+=[^,&#]*/gi
+
+// A thread page adds the id of a message behind a comma.
 const pages = urlRows([
   {
     key: 'thread',
@@ -9,13 +11,20 @@ const pages = urlRows([
     aliases: ['{scheme}://{host}{/base*}/read.php?{forumId},{threadId},{messageId}'],
   },
   { key: 'forum', main: '{scheme}://{host}{/base*}/list.php?{forumId}' },
-  {
-    key: 'home',
-    main: '{scheme}://{host}{/base*}/index.php',
-    aliases: ['{scheme}://{host}{/base*}{/tail*}'],
-  },
+  { key: 'home', main: '{scheme}://{host}{/base*}/index.php' },
+  // Any other path names no folder, so this row stays apart from `index.php`.
+  { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const phorum = definePageUrls(pages, {
-  lenient: { textCase: true },
-})
+const table = definePageUrls(pages, { lenient: { textCase: true } })
+
+// Phorum writes its settings behind the ids with commas, as `?2,page=2`, which no template can say.
+const stripSettings = (url: string): string => {
+  return url.replace(settingRegex, '')
+}
+
+export const phorum: typeof table = {
+  ...table,
+  readUrl: (url, options) => table.readUrl(stripSettings(url), options),
+  getMainUrl: (url, options) => table.getMainUrl(stripSettings(url), options),
+}

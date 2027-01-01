@@ -9,9 +9,17 @@ const feedKeyCases: Array<[string, Exclude<PhorumKey, 'forum-replies'>]> = [
   ['https://example.com/forum/feed.php?0', 'site'],
   ['https://example.com/forum/feed.php?5', 'forum'],
   ['https://example.com/forum/feed.php?5,1204', 'thread'],
+  ['https://example.com/forum/feed.php?0,type=rss', 'site'],
+  ['https://example.com/forum/feed.php?5,type=rss', 'forum'],
+  ['https://example.com/forum/feed.php?5,1204,type=rss', 'thread'],
+  ['https://example.com/forum/feed.php?5%2C1204%2Ctype=rss', 'thread'],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.com/forum/feed.php?5,1204,type=rss',
+    'https://example.com/forum/feed.php?5,1204,type=rss',
+  ],
   ['https://example.com/forum/feed.php?0', 'https://example.com/forum/feed.php?0,type=rss'],
   ['https://example.com/forum/feed.php?5', 'https://example.com/forum/feed.php?5,type=rss'],
   [
@@ -65,15 +73,15 @@ describe('phorum', () => {
       expect(phorum.readUrl(value, options)).toBeUndefined()
     })
 
-    it('should return undefined for a forum feed with its settings', () => {
-      const value = 'https://example.com/forum/feed.php?5,type=rss'
+    it('should return undefined for a forum feed in Atom', () => {
+      const value = 'https://example.com/forum/feed.php?5,type=atom'
       const options = { isAnyHost: true }
 
       expect(phorum.readUrl(value, options)).toBeUndefined()
     })
 
-    it('should return undefined for a thread feed with its settings', () => {
-      const value = 'https://example.com/forum/feed.php?5,1204,type=rss'
+    it('should return undefined for a forum feed with the replies', () => {
+      const value = 'https://example.com/forum/feed.php?5,replies=1,type=rss'
       const options = { isAnyHost: true }
 
       expect(phorum.readUrl(value, options)).toBeUndefined()
