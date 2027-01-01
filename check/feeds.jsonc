@@ -1587,6 +1587,21 @@
       "https://etoileinfos.overblog.fr/rss"
     ]
   },
+  "ozbargain": {
+    "ozbargain:brand": "https://www.cheapies.nz/brand/twinings/feed",
+    "ozbargain:category": "https://www.cheapies.nz/cat/travel/feed",
+    "ozbargain:competition-group": "https://www.cheapies.nz/competition/draw/feed",
+    "ozbargain:competitions": "https://www.cheapies.nz/competition/feed",
+    "ozbargain:deals": "https://www.cheapies.nz/deals/feed",
+    "ozbargain:freebies": "https://www.cheapies.nz/freebies/feed",
+    "ozbargain:front-page": "https://www.cheapies.nz/feed",
+    "ozbargain:location": "https://www.cheapies.nz/location/vietnam/feed",
+    "ozbargain:popular-deals": "https://www.cheapies.nz/deals/popular/feed",
+    "ozbargain:product": "https://www.cheapies.nz/product/xiaomi-redmi-note-9s/feed",
+    "ozbargain:seller": false, // Only OzBargain has sellers, and it answers 403 to a plain request.
+    "ozbargain:store": "https://www.cheapies.nz/deals/jetstar.com/feed",
+    "ozbargain:tag": "https://www.cheapies.nz/tag/world-pepperoni-day/feed"
+  },
   "packagist": {
     "packagist:extension-releases": [
       "https://packagist.org/feeds/extension-releases.rss",
