@@ -1590,6 +1590,15 @@
     "opus:collection": "https://zeitgeschichte-digital.de/doks/rss/index/index/searchtype/collection/id/444",
     "opus:search": "https://opus-htw-aalen.bsz-bw.de/rss/index/index/searchtype/simple/query/%2A%3A%2A/yearfq/2011"
   },
+  "ourairports": {
+    "ourairports:airport": "https://ourairports.com/airports/CYYZ/comments.rss",
+    "ourairports:comments": "https://ourairports.com/comments.rss",
+    "ourairports:country-problem-reports": "https://ourairports.com/countries/CA/problem-reports.rss",
+    "ourairports:member": "https://ourairports.com/members/AlanM70/comments.rss",
+    "ourairports:problem-reports": "https://ourairports.com/problem-reports.rss",
+    "ourairports:region": "https://ourairports.com/countries/CA/AB/comments.rss",
+    "ourairports:region-problem-reports": "https://ourairports.com/countries/CA/AB/problem-reports.rss"
+  },
   "overblog": {
     "overblog:posts": [
       "https://cmoikife.over-blog.com/rss",
