@@ -29,7 +29,11 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.presseportal.de/blaulicht/d/polizei/l/bayern',
     'https://www.presseportal.de/blaulicht/l/bayern',
   ],
-  ['https://www.presseportal.de/regional/Wiesbaden', 'https://www.presseportal.de/r/Wiesbaden'],
+  ['https://www.presseportal.de/regional/Husby/30', 'https://www.presseportal.de/regional/Husby'],
+  [
+    'https://www.presseportal.ch/de/regional/Bern/30',
+    'https://www.presseportal.ch/de/regional/Bern',
+  ],
   ['https://www.presseportal.ch/de/rss/politik.rss2', 'https://www.presseportal.ch/de/t/politik'],
   ['https://www.presseportal.ch/fr/communiques', 'https://www.presseportal.ch/fr/'],
 ]
@@ -257,9 +261,45 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://www.presseportal.de/regional/Frankfurt%20am%20Main',
-    'region',
+    'regional',
     { host: 'www.presseportal.de', region: 'Frankfurt am Main', scheme: 'https' },
   ],
+  [
+    'https://www.presseportal.de/regional/Husby/30',
+    'regional',
+    { host: 'www.presseportal.de', region: 'Husby', scheme: 'https' },
+  ],
+  [
+    'https://www.presseportal.de/regional/Hamburg?langid=2',
+    'regional',
+    { host: 'www.presseportal.de', region: 'Hamburg', langid: '2', scheme: 'https' },
+  ],
+  [
+    'https://www.presseportal.ch/de/regional/Bern/30',
+    'regional',
+    { host: 'www.presseportal.ch', language: 'de', region: 'Bern', scheme: 'https' },
+  ],
+  [
+    'https://www.presseportal.de/rss/r/Hamburg.rss',
+    'region',
+    { host: 'www.presseportal.de', region: 'Hamburg', scheme: 'https' },
+  ],
+  [
+    'https://www.presseportal.de/en/rss/r/Hamburg.rss',
+    'region',
+    { host: 'www.presseportal.de', language: 'en', region: 'Hamburg', scheme: 'https' },
+  ],
+  [
+    'https://www.presseportal.de/rss/pressemappe_51593.rss2',
+    'newsroom',
+    { host: 'www.presseportal.de', newsroomId: '51593', scheme: 'https' },
+  ],
+  [
+    'https://www.presseportal.ch/de/rss/pressemappe_100008085.rss2',
+    'newsroom',
+    { host: 'www.presseportal.ch', language: 'de', newsroomId: '100008085', scheme: 'https' },
+  ],
+  ['https://www.presseportal.de/rss/polizei.rss', 'police', { scheme: 'https' }],
   [
     'https://www.presseportal.de/rss/r/Hamburg.rss2',
     'region',
@@ -277,7 +317,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://www.presseportal.ch/de/regional/Bern',
-    'region',
+    'regional',
     { host: 'www.presseportal.ch', language: 'de', region: 'Bern', scheme: 'https' },
   ],
   [
@@ -406,6 +446,30 @@ describe('presseportal', () => {
 
   it('should return undefined for a list of other releases', () => {
     const value = 'https://www.presseportal.de/trending/'
+
+    expect(presseportal.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a newsroom with no number', () => {
+    const value = 'https://www.presseportal.de/nr/example'
+
+    expect(presseportal.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a police office with no number', () => {
+    const value = 'https://www.presseportal.de/blaulicht/nr/example'
+
+    expect(presseportal.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a release with no number', () => {
+    const value = 'https://www.presseportal.de/pm/51593/example'
+
+    expect(presseportal.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a newsroom in a language with no number', () => {
+    const value = 'https://www.presseportal.de/nr/51593?langid=en'
 
     expect(presseportal.readUrl(value)).toBeUndefined()
   })

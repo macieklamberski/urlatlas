@@ -21,7 +21,8 @@ export const checks = {
 // The Swiss site writes the language in each path, the German one only for English. `langid` picks
 // the language of the releases and leaves the page around them as it is. Only the German site has
 // the reports of the police, whose feeds name a state or a kind of service by a number, so such a
-// feed reads as the police page.
+// feed reads as the police page. A `regional` page lists the press releases and the police reports
+// of a region, each of which has a feed of its own.
 const pages = urlRows([
   {
     key: 'office',
@@ -65,6 +66,7 @@ const pages = urlRows([
     main: '{scheme}://www.presseportal.de/blaulicht/',
     aliases: [
       '{scheme}://www.presseportal.de/rss/polizei.rss2',
+      '{scheme}://www.presseportal.de/rss/polizei.rss',
       '{scheme}://www.presseportal.de/rss/polizei/laender/{state}.rss2',
       '{scheme}://www.presseportal.de/rss/polizei/typ/{service}.rss2',
     ],
@@ -76,6 +78,7 @@ const pages = urlRows([
       '{scheme}://{host}/{language}/nr/{newsroomId}{/tail*}{?langid}',
       '{scheme}://{host}/{language}/rss/pm_{newsroomId}.rss2{?langid}',
       '{scheme}://{host}/{language}/rss/pm_{newsroomId}.rss{?langid}',
+      '{scheme}://{host}/{language}/rss/pressemappe_{newsroomId}.rss2{?langid}',
     ],
   },
   {
@@ -90,6 +93,7 @@ const pages = urlRows([
       '{scheme}://{host}/nr/{newsroomId}{/tail*}{?langid}',
       '{scheme}://{host}/rss/pm_{newsroomId}.rss2{?langid}',
       '{scheme}://{host}/rss/pm_{newsroomId}.rss{?langid}',
+      '{scheme}://{host}/rss/pressemappe_{newsroomId}.rss2{?langid}',
     ],
   },
   {
@@ -120,8 +124,8 @@ const pages = urlRows([
     main: '{scheme}://{host}/{language}/r/{region}{?langid}',
     aliases: [
       '{scheme}://{host}/{language}/r/{region}{/tail*}{?langid}',
-      '{scheme}://{host}/{language}/regional/{region}{/tail*}{?langid}',
       '{scheme}://{host}/{language}/rss/r/{region}.rss2{?langid}',
+      '{scheme}://{host}/{language}/rss/r/{region}.rss{?langid}',
     ],
   },
   {
@@ -129,9 +133,19 @@ const pages = urlRows([
     main: '{scheme}://{host}/r/{region}{?langid}',
     aliases: [
       '{scheme}://{host}/r/{region}{/tail*}{?langid}',
-      '{scheme}://{host}/regional/{region}{/tail*}{?langid}',
       '{scheme}://{host}/rss/r/{region}.rss2{?langid}',
+      '{scheme}://{host}/rss/r/{region}.rss{?langid}',
     ],
+  },
+  {
+    key: 'regional',
+    main: '{scheme}://{host}/{language}/regional/{region}{?langid}',
+    aliases: ['{scheme}://{host}/{language}/regional/{region}{/tail*}{?langid}'],
+  },
+  {
+    key: 'regional',
+    main: '{scheme}://{host}/regional/{region}{?langid}',
+    aliases: ['{scheme}://{host}/regional/{region}{/tail*}{?langid}'],
   },
   {
     key: 'site',

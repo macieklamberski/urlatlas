@@ -48,12 +48,18 @@ const feeds = feedRows([
   {
     key: 'newsroom',
     main: '{scheme}://{host}/{language}/rss/pm_{newsroomId}.rss2{?langid}',
-    aliases: ['{scheme}://{host}/{language}/rss/pm_{newsroomId}.rss{?langid}'],
+    aliases: [
+      '{scheme}://{host}/{language}/rss/pm_{newsroomId}.rss{?langid}',
+      '{scheme}://{host}/{language}/rss/pressemappe_{newsroomId}.rss2{?langid}',
+    ],
   },
   {
     key: 'newsroom',
     main: '{scheme}://{host}/rss/pm_{newsroomId}.rss2{?langid}',
-    aliases: ['{scheme}://{host}/rss/pm_{newsroomId}.rss{?langid}'],
+    aliases: [
+      '{scheme}://{host}/rss/pm_{newsroomId}.rss{?langid}',
+      '{scheme}://{host}/rss/pressemappe_{newsroomId}.rss2{?langid}',
+    ],
   },
   {
     key: 'office',
@@ -74,8 +80,16 @@ const feeds = feedRows([
     main: '{scheme}://{host}/rss/st/{topic}.rss2{?langid}',
     aliases: ['{scheme}://{host}/rss/st/{topic}.rss{?langid}'],
   },
-  { key: 'region', main: '{scheme}://{host}/{language}/rss/r/{region}.rss2{?langid}' },
-  { key: 'region', main: '{scheme}://{host}/rss/r/{region}.rss2{?langid}' },
+  {
+    key: 'region',
+    main: '{scheme}://{host}/{language}/rss/r/{region}.rss2{?langid}',
+    aliases: ['{scheme}://{host}/{language}/rss/r/{region}.rss{?langid}'],
+  },
+  {
+    key: 'region',
+    main: '{scheme}://{host}/rss/r/{region}.rss2{?langid}',
+    aliases: ['{scheme}://{host}/rss/r/{region}.rss{?langid}'],
+  },
   {
     key: 'site',
     main: '{scheme}://{host}/{language}/rss/presseportal.rss2{?langid}',
@@ -98,7 +112,11 @@ const feeds = feedRows([
     key: 'police-service',
     main: '{scheme}://www.presseportal.de/rss/polizei/typ/{service}.rss2{?langid}',
   },
-  { key: 'police', main: '{scheme}://www.presseportal.de/rss/polizei.rss2{?langid}' },
+  {
+    key: 'police',
+    main: '{scheme}://www.presseportal.de/rss/polizei.rss2{?langid}',
+    aliases: ['{scheme}://www.presseportal.de/rss/polizei.rss{?langid}'],
+  },
   {
     key: 'category',
     main: '{scheme}://{host}/{language}/rss/{category}.rss2{?langid}',
@@ -124,9 +142,12 @@ const writeIds = (values: UrlValues): UrlValues => {
 }
 
 // A `langid` that names the language of its own path changes nothing, so it is dropped. The bare
-// host redirects to the `www` one.
+// host redirects to the `www` one. The Swiss site answers 404 to most feeds without a language in
+// the path, and gives the others in German.
 const respellUrl = (url: string): string => {
-  const wwwUrl = url.replace('://presseportal.', '://www.presseportal.')
+  const wwwUrl = url
+    .replace('://presseportal.', '://www.presseportal.')
+    .replace('://www.presseportal.ch/rss/', '://www.presseportal.ch/de/rss/')
   const [address, languageId] = wwwUrl.split('?langid=')
   const [, , , language] = address.split('/')
 

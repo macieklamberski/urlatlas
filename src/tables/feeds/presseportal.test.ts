@@ -23,6 +23,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.presseportal.de/en/rss/st/YouTube.rss', { key: 'presseportal:topic' }],
   ['https://www.presseportal.de/rss/r/Hamburg.rss2', { key: 'presseportal:region' }],
   ['https://www.presseportal.ch/fr/rss/r/Berne.rss2', { key: 'presseportal:region' }],
+  ['https://www.presseportal.de/rss/r/Hamburg.rss', { key: 'presseportal:region' }],
+  ['https://www.presseportal.de/en/rss/r/Hamburg.rss', { key: 'presseportal:region' }],
+  ['https://www.presseportal.de/rss/pressemappe_51593.rss2', { key: 'presseportal:newsroom' }],
+  [
+    'https://www.presseportal.ch/de/rss/pressemappe_100008085.rss2',
+    { key: 'presseportal:newsroom' },
+  ],
+  ['https://www.presseportal.de/rss/polizei.rss', { key: 'presseportal:police' }],
   ['https://www.presseportal.de/rss/presseportal.rss2', { key: 'presseportal:site' }],
   ['https://www.presseportal.de/rss/presseportal.rss', { key: 'presseportal:site' }],
   ['https://www.presseportal.ch/fr/rss/presseportal.rss2', { key: 'presseportal:site' }],
@@ -122,6 +130,27 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.presseportal.de/rss/presseportal.rss2?id=3',
     'https://www.presseportal.de/rss/presseportal.rss2',
   ],
+  [
+    'https://www.presseportal.ch/rss/pm_100008085.rss2',
+    'https://www.presseportal.ch/de/rss/pm_100008085.rss2',
+  ],
+  [
+    'https://www.presseportal.ch/de/rss/pm_100008085.rss2',
+    'https://www.presseportal.ch/de/rss/pm_100008085.rss2',
+  ],
+  [
+    'https://www.presseportal.ch/rss/pm_100008085.rss2?langid=3',
+    'https://www.presseportal.ch/de/rss/pm_100008085.rss2?langid=3',
+  ],
+  [
+    'https://www.presseportal.de/rss/pressemappe_51593.rss2',
+    'https://www.presseportal.de/rss/pm_51593.rss2',
+  ],
+  [
+    'https://www.presseportal.de/rss/r/Hamburg.rss',
+    'https://www.presseportal.de/rss/r/Hamburg.rss2',
+  ],
+  ['https://www.presseportal.de/rss/polizei.rss', 'https://www.presseportal.de/rss/polizei.rss2'],
 ]
 
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -133,6 +162,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://presseportal.de/rss/pm_51593.rss2?langid=1',
     'http://www.presseportal.de/rss/pm_51593.rss2',
   ],
+  ['https://presseportal.ch/rss/r/Bern.rss2', 'https://www.presseportal.ch/de/rss/r/Bern.rss2'],
   [
     'https://presseportal.ch/fr/rss/r/Berne.rss2',
     'https://www.presseportal.ch/fr/rss/r/Berne.rss2',
@@ -169,6 +199,11 @@ const feedBuildCases: Array<[PresseportalKey, UrlValues, string]> = [
     'https://www.presseportal.de/en/rss/st/YouTube.rss2',
   ],
   ['region', { region: 'Hamburg' }, 'https://www.presseportal.de/rss/r/Hamburg.rss2'],
+  [
+    'region',
+    { host: 'www.presseportal.ch', region: 'Bern' },
+    'https://www.presseportal.ch/de/rss/r/Bern.rss2',
+  ],
   [
     'region',
     { region: 'Frankfurt am Main', language: 'en' },
