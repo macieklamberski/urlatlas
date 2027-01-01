@@ -1050,6 +1050,48 @@
       "https://cors.archive.org/services/collection-rss.php?query=subject%3Atrance"
     ]
   },
+  "ipernity": {
+    "ipernity:album": [
+      "https://www.ipernity.com/feed/doc?album_id=78445",
+      "https://www.ipernity.com/feed/doc?album_id=78445&format=rss"
+    ],
+    "ipernity:all-articles": [
+      "https://www.ipernity.com/feed/post",
+      "https://www.ipernity.com/feed/post?format=rss"
+    ],
+    "ipernity:all-photos": [
+      "https://www.ipernity.com/feed/doc",
+      "https://www.ipernity.com/feed/doc?format=rss"
+    ],
+    "ipernity:article-comments": [
+      "https://www.ipernity.com/feed/comments?post_id=4728280",
+      "https://www.ipernity.com/feed/comments?post_id=4728280&format=rss"
+    ],
+    "ipernity:articles": [
+      "https://www.ipernity.com/feed/post?user_id=giridhar",
+      "https://www.ipernity.com/feed/post?user_id=giridhar&format=rss"
+    ],
+    "ipernity:group": [
+      "https://www.ipernity.com/feed/doc?group_id=30497",
+      "https://www.ipernity.com/feed/doc?group_id=30497&format=rss"
+    ],
+    "ipernity:group-topics": [
+      "https://www.ipernity.com/feed/topic?group_id=artists4",
+      "https://www.ipernity.com/feed/topic?group_id=artists4&format=rss"
+    ],
+    "ipernity:photo-comments": [
+      "https://www.ipernity.com/feed/comments?doc_id=49277840",
+      "https://www.ipernity.com/feed/comments?doc_id=49277840&format=rss"
+    ],
+    "ipernity:photos": [
+      "https://www.ipernity.com/feed/doc?user_id=giridhar",
+      "https://www.ipernity.com/feed/doc?user_id=giridhar&format=rss"
+    ],
+    "ipernity:topic-comments": [
+      "https://www.ipernity.com/feed/comments?topic_id=146407",
+      "https://www.ipernity.com/feed/comments?topic_id=146407&format=rss"
+    ]
+  },
   "isProgrammer": {
     "is-programmer:comments": "http://bachue.is-programmer.com/comments.rss",
     "is-programmer:messages": "http://bachue.is-programmer.com/messages.rss",
