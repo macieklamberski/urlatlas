@@ -1261,6 +1261,12 @@
   "logosSermons": {
     "logos-sermons:channel": "https://sermons.logos.com/api/channels/2615641/feed"
   },
+  "loomji": {
+    "loomji:commune": "https://www.loomji.fr/rss/?code_insee=75056",
+    "loomji:department": "https://www.loomji.fr/rss/?code_dep=33",
+    "loomji:region": "https://www.loomji.fr/rss/?region=bretagne",
+    "loomji:site": "https://www.loomji.fr/rss/"
+  },
   "mailArchive": {
     "mail-archive:list": [
       "https://www.mail-archive.com/gnupg-users@gnupg.org/maillist.xml",
