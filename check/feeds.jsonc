@@ -2235,6 +2235,19 @@
       "https://textpattern.com/atom?section=weblog"
     ]
   },
+  "theOpenJournals": {
+    "the-open-journals:active": "https://joss.theoj.org/papers/active.atom",
+    "the-open-journals:author": "https://joss.theoj.org/papers/by/Michael%20Zingale.atom",
+    "the-open-journals:editor": "https://joss.theoj.org/papers/edited_by/@AJQuinn.atom",
+    "the-open-journals:language": "https://joss.theoj.org/papers/in/Python.atom",
+    "the-open-journals:papers": [
+      "https://joss.theoj.org/papers.atom",
+      "https://jose.theoj.org/papers.atom"
+    ],
+    "the-open-journals:published": "https://joss.theoj.org/papers/published.atom",
+    "the-open-journals:reviewer": "https://joss.theoj.org/papers/reviewed_by/@zingale.atom",
+    "the-open-journals:tag": "https://joss.theoj.org/papers/tagged/astronomy.atom"
+  },
   "tildes": {
     "tildes:group": [
       "https://tildes.net/~tildes/topics.rss",
