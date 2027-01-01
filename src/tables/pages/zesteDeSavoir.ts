@@ -7,7 +7,8 @@ export const hosts = { exact: ['zestedesavoir.com', 'www.zestedesavoir.com'] }
 const checks = { topicId: digitsRegex, contentId: digitsRegex }
 
 // The feeds of a tag and of a forum name it by a number that only the markup of its page holds, so
-// a feed with one reads as the page of all forums.
+// a feed with one reads as the page of all forums. `/articles/` and `/tutoriels/` redirect to the
+// library without their kind.
 const pages = urlRows([
   { key: 'tag', main: '{scheme}://zestedesavoir.com/forums/sujets/tag/{tag}/' },
   { key: 'topic', main: '{scheme}://zestedesavoir.com/forums/sujet/{topicId}{/tail*}' },
@@ -24,16 +25,18 @@ const pages = urlRows([
   { key: 'forum', main: '{scheme}://zestedesavoir.com/forums/{category}/{forum}/' },
   {
     key: 'articles',
-    main: '{scheme}://zestedesavoir.com/articles/',
+    main: '{scheme}://zestedesavoir.com/bibliotheque/?type=article',
     aliases: [
+      '{scheme}://zestedesavoir.com/articles/',
       '{scheme}://zestedesavoir.com/articles/flux/rss/',
       '{scheme}://zestedesavoir.com/articles/flux/atom/',
     ],
   },
   {
     key: 'tutorials',
-    main: '{scheme}://zestedesavoir.com/tutoriels/',
+    main: '{scheme}://zestedesavoir.com/bibliotheque/?type=tutorial',
     aliases: [
+      '{scheme}://zestedesavoir.com/tutoriels/',
       '{scheme}://zestedesavoir.com/tutoriels/flux/rss/',
       '{scheme}://zestedesavoir.com/tutoriels/flux/atom/',
     ],

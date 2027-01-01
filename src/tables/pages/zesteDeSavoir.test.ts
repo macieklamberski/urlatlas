@@ -12,6 +12,8 @@ const pageCases: Array<PageCase> = [
     'forum',
     { category: 'savoirs', forum: 'programmation' },
   ],
+  ['https://zestedesavoir.com/bibliotheque/?type=article', 'articles', {}],
+  ['https://zestedesavoir.com/bibliotheque/?type=tutorial', 'tutorials', {}],
   ['https://zestedesavoir.com/articles/', 'articles', {}],
   ['https://zestedesavoir.com/tutoriels/', 'tutorials', {}],
   ['https://zestedesavoir.com/billets/', 'opinions', {}],
@@ -40,6 +42,12 @@ const edgePageCases: Array<PageCase> = [
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://zestedesavoir.com/forums/flux/sujets/rss/?tag=48', 'https://zestedesavoir.com/forums/'],
   ['https://zestedesavoir.com/billets/flux/atom/', 'https://zestedesavoir.com/billets/'],
+  ['https://zestedesavoir.com/articles/', 'https://zestedesavoir.com/bibliotheque/?type=article'],
+  [
+    'https://zestedesavoir.com/tutoriels/flux/rss/',
+    'https://zestedesavoir.com/bibliotheque/?type=tutorial',
+  ],
+  ['https://zestedesavoir.com/bibliotheque/?tag=python', 'https://zestedesavoir.com/'],
 ]
 
 const refusedPageValues: Array<string> = [
