@@ -16,5 +16,5 @@ const pages = urlRows([
 ])
 
 export const elgg = definePageUrls(pages, {
-  lenient: { textCase: true },
+  lenient: { textCase: true, trailingSlash: true },
 })

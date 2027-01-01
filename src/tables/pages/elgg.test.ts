@@ -88,6 +88,21 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   [
+    'https://example.com/community/activity/',
+    'activity',
+    { scheme: 'https', host: 'example.com', base: ['community'] },
+  ],
+  [
+    'https://example.com/community/friends/alice/',
+    'friends',
+    { username: 'alice', scheme: 'https', host: 'example.com', base: ['community'] },
+  ],
+  [
+    'https://example.com/community/blog/all/',
+    'section',
+    { section: 'blog', scheme: 'https', host: 'example.com', base: ['community'] },
+  ],
+  [
     'https://example.com/community/blog/All',
     'section',
     { section: 'blog', scheme: 'https', host: 'example.com', base: ['community'] },
