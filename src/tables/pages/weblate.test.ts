@@ -23,6 +23,60 @@ const pageCases: Array<PageCase> = [
     { language: 'fr', scheme: 'https', host: 'example.com' },
   ],
   [
+    'https://example.com/search/-/-/fr/',
+    'language',
+    { language: 'fr', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/checks/-/-/-/fr/',
+    'language',
+    { check: '-', language: 'fr', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/checks/same/-/-/fr/',
+    'language',
+    { check: 'same', language: 'fr', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/checks/-/garden/-/fr/',
+    'project-language',
+    { check: '-', project: 'garden', language: 'fr', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/checks/-/garden/',
+    'project',
+    { check: '-', project: 'garden', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/widgets/garden/',
+    'project',
+    { project: 'garden', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/checks/-/garden/website/fr/',
+    'component',
+    {
+      check: '-',
+      project: 'garden',
+      component: ['website', 'fr'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/matrix/garden/website/',
+    'component',
+    { project: 'garden', component: ['website'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/screenshots/garden/website/',
+    'component',
+    { project: 'garden', component: ['website'], scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/checks/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/checks/same/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/browse/-/-/fr/', 'home', { scheme: 'https', host: 'example.com' }],
+  [
     'https://example.com/exports/rss/language/fr/',
     'language',
     { language: 'fr', scheme: 'https', host: 'example.com' },
