@@ -1,11 +1,17 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
+import { digitsRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['podster.fm', 'www.podster.fm'], tenant: ['podster.fm'] }
 
 // A short link and the podcast's own host both redirect to the podcast's page. The id its feed
-// takes is only in the page.
+// takes is only in the page, but a link to a playlist of the podcast writes it.
 const pages = urlRows([
+  {
+    key: 'podcast',
+    main: '{scheme}://podster.fm/podcasts/{podcastId}/playlists/{playlistId}',
+    checks: { podcastId: digitsRegex },
+  },
   {
     key: 'podcast',
     main: '{scheme}://podster.fm/podcasts/{podcast}{/tail*}',
