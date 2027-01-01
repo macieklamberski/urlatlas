@@ -84,7 +84,10 @@ const feeds = feedRows([
   {
     key: 'tag',
     main: '{scheme}://{host}{/base*}/feed/tag/{tag}.rss',
-    aliases: ['{scheme}://{host}{/base*}/index.php/feed/tag/{tag}.rss'],
+    aliases: [
+      '{scheme}://{host}{/base*}/index.php/feed/tag/{tag}.rss',
+      '{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=tag&qa_2={tag}.rss',
+    ],
   },
 ])
 

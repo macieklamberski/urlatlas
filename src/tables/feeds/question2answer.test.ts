@@ -79,6 +79,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.com/answers/feed/tag/tomatoes.rss',
   ],
   [
+    'https://example.com/answers/index.php?qa=feed&qa_1=tag&qa_2=tomatoes.rss',
+    'https://example.com/answers/feed/tag/tomatoes.rss',
+  ],
+  [
     'https://example.com/index.php/feed/qa/gardening/tomatoes.rss',
     'https://example.com/feed/qa/gardening/tomatoes.rss',
   ],
