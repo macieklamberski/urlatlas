@@ -1757,6 +1757,9 @@
   "podomatic": {
     "podomatic:show": "https://0282.podomatic.com/rss2.xml"
   },
+  "podplayStudio": {
+    "podplay-studio:podcast": "https://rss.podplaystudio.com/999.xml"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
