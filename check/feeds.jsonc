@@ -1252,6 +1252,16 @@
       "https://www.livejournal.com/users/sbisson/data/userpics"
     ]
   },
+  "livestreet": {
+    "livestreet:blog": "https://hype.retroscene.org/rss/blog/misc/",
+    "livestreet:comments": "https://hype.retroscene.org/rss/allcomments/",
+    "livestreet:new-posts": "https://bikepost.ru/rss/new/",
+    "livestreet:personal-blogs": "https://hype.retroscene.org/rss/personal_blog/",
+    "livestreet:posts": "https://hype.retroscene.org/rss/index/",
+    "livestreet:tag": "https://bikepost.ru/rss/tag/yamaha/",
+    "livestreet:topic-comments": "https://bikepost.ru/rss/comments/97653/",
+    "livestreet:user": "https://hype.retroscene.org/rss/personal_blog/nodeus/"
+  },
   "lobsters": {
     "lobsters:category": "https://lobste.rs/categories/compsci.rss",
     "lobsters:comments": "https://lobste.rs/comments.rss",
