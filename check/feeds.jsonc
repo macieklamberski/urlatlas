@@ -1290,6 +1290,16 @@
   "megaphone": {
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
   },
+  "metro-publisher": {
+    "metro-publisher:comments": "https://richmondmagazine.com/api/content/0082979a-f229-11e7-b08e-121bebc5777e/comments.rss",
+    "metro-publisher:profile": "https://bocaratonobserver.com/profiles/cuisine-scene/index.rss",
+    "metro-publisher:section": [
+      "https://richmondmagazine.com/arts-entertainment/index.rss",
+      "https://richmondmagazine.com/arts-entertainment/books/index.rss"
+    ],
+    "metro-publisher:site": "https://richmondmagazine.com/api/rss/content.rss",
+    "metro-publisher:topic": "https://richmondmagazine.com/topics/books/index.rss"
+  },
   "microblog": {
     "microblog:archive": "https://vincent.micro.blog/archive/index.json",
     "microblog:category": [
