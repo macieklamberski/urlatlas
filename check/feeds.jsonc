@@ -1763,6 +1763,9 @@
   "podomatic": {
     "podomatic:show": "https://0282.podomatic.com/rss2.xml"
   },
+  "podster": {
+    "podster:podcast": "https://podster.fm/rss.xml?pid=101"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
