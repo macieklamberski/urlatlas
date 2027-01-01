@@ -44,10 +44,9 @@ const feeds = feedRows([
     main: '{scheme}://{host}{/base*}/syndication.axd?comments=true',
     aliases: ['{scheme}://{host}{/base*}/syndication.axd?comments=show'],
   },
-  { key: 'posts', main: '{scheme}://{host}{/base*}/syndication.axd', isBuildOnly: true },
+  { key: 'posts', main: '{scheme}://{host}{/base*}/syndication.axd' },
   { key: 'posts', main: '{scheme}://{host}{/base*}/syndication.axd?format=rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}{/base*}/syndication.axd?format=atom', format: 'atom' },
-  { key: 'posts', main: '{scheme}://{host}{/base*}/syndication.axd' },
 ])
 
 export const blogengine = defineFeedUrls('blogengine', feeds, { lenient: { textCase: true } })

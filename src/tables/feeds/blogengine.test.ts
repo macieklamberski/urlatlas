@@ -126,6 +126,71 @@ const feedPickedCases: Array<[BlogengineKey, UrlValues, FeedPick, string]> = [
   ],
 ]
 
+// The row decides the variant and the format a caller asks for.
+const feedRowCases: Array<[string, Record<string, unknown>]> = [
+  [
+    'https://example.com/category/feed/Gardening.aspx',
+    {
+      values: { category: 'Gardening', scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({
+        main: '{scheme}://{host}{/base*}/category/feed/{category}.aspx',
+        variant: 'aspx',
+      }),
+    },
+  ],
+  [
+    'https://example.com/category/feed/Gardening',
+    {
+      values: { category: 'Gardening', scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({ main: '{scheme}://{host}{/base*}/category/feed/{category}' }),
+    },
+  ],
+  [
+    'https://example.com/post/feed/winter-sowing.aspx',
+    {
+      values: { post: ['winter-sowing'], scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({
+        main: '{scheme}://{host}{/base*}/post/feed{/post*}.aspx',
+        variant: 'aspx',
+      }),
+    },
+  ],
+  [
+    'https://example.com/post/feed/winter-sowing',
+    {
+      values: { post: ['winter-sowing'], scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({ main: '{scheme}://{host}{/base*}/post/feed{/post*}' }),
+    },
+  ],
+  [
+    'https://example.com/syndication.axd',
+    {
+      values: { scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({ main: '{scheme}://{host}{/base*}/syndication.axd' }),
+    },
+  ],
+  [
+    'https://example.com/syndication.axd?format=rss',
+    {
+      values: { scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({
+        main: '{scheme}://{host}{/base*}/syndication.axd?format=rss',
+        format: 'rss',
+      }),
+    },
+  ],
+  [
+    'https://example.com/syndication.axd?format=atom',
+    {
+      values: { scheme: 'https', host: 'example.com' },
+      row: expect.objectContaining({
+        main: '{scheme}://{host}{/base*}/syndication.axd?format=atom',
+        format: 'atom',
+      }),
+    },
+  ],
+]
+
 describe('blogengine', () => {
   describe('readUrl', () => {
     it.each(feedKeyCases)('should read %s as the %s feed', (value, expected) => {
@@ -133,6 +198,13 @@ describe('blogengine', () => {
       const feed = blogengine.readUrl(value, options)
 
       expect(feed?.key).toBe(expected)
+    })
+
+    it.each(feedRowCases)('should read the row of %s', (value, expected) => {
+      const options = { isAnyHost: true }
+      const feed = blogengine.readUrl(value, options)
+
+      expect(feed).toEqual(expect.objectContaining(expected))
     })
   })
 
