@@ -3,8 +3,8 @@ import { feedRows } from '../../utils/rows.js'
 import { digitsRegex } from '../../utils/urls.js'
 
 // A blog runs on its own domain, so its feeds are built here but not claimed. A blog without
-// rewritten URLs writes each path behind `index.php?`, and every version answers `rss.php`. The
-// older RSS and Atom versions hold the same posts.
+// rewritten URLs writes each path behind `index.php?`, and both kinds answer `rss.php`. The older
+// RSS and Atom versions hold the same posts.
 const feeds = feedRows([
   // The id picks the category and the author, but without a name after it the path serves the
   // posts of the whole blog.
