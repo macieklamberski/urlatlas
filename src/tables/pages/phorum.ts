@@ -23,8 +23,8 @@ const stripSettings = (url: string): string => {
   return url.replace(settingRegex, '')
 }
 
-export const phorum: typeof table = {
+export const phorum = {
   ...table,
   readUrl: (url, options) => table.readUrl(stripSettings(url), options),
   getMainUrl: (url, options) => table.getMainUrl(stripSettings(url), options),
-}
+} satisfies typeof table
