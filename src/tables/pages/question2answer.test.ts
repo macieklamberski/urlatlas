@@ -68,6 +68,14 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
+  ['https://example.com/questions/', 'questions', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/questions/gardening/',
+    'questions',
+    { category: ['gardening'], scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/unanswered/', 'unanswered', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/activity/', 'activity', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/Questions', 'questions', { scheme: 'https', host: 'example.com' }],
 ]
 

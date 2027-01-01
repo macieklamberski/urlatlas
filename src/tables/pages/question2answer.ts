@@ -42,4 +42,6 @@ const pages = urlRows([
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const question2answer = definePageUrls(pages, { lenient: { textCase: true } })
+export const question2answer = definePageUrls(pages, {
+  lenient: { textCase: true, trailingSlash: true },
+})
