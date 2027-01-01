@@ -54,6 +54,7 @@ const pages = urlRows([
     aliases: [
       '{scheme}://theconversation.com/{region}/{section}/articles.atom',
       '{scheme}://theconversation.com/{region}/{section}/news.atom',
+      '{scheme}://theconversation.com/{region}/{section}/articles',
     ],
   },
 ])

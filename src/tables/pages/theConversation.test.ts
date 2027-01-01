@@ -15,6 +15,11 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://theconversation.com/us/technology/articles',
+    'section',
+    { region: 'us', section: 'technology', scheme: 'https' },
+  ],
   ['https://theconversation.com/topics/15m-1653', 'topic', { topic: '15m-1653', scheme: 'https' }],
   [
     'https://theconversation.com/topics/15m-1653/articles.atom',
