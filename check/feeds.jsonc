@@ -638,6 +638,9 @@
   "feedburner": {
     "feedburner:feed": "https://feeds.feedburner.com/GoogleOnlineSecurityBlog"
   },
+  "feedpress": {
+    "feedpress:feed": "https://feedpress.me/sixcolors"
+  },
   "fireside": {
     "fireside:blog": "https://nintendodispatch.fireside.fm/articles/rss",
     "fireside:podcast": [
