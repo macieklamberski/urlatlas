@@ -1707,6 +1707,9 @@
     "pinterest:board": "https://www.pinterest.com/nasa/hubble-space-telescope.rss",
     "pinterest:pins": "https://www.pinterest.com/pinterest/feed.rss"
   },
+  "piperka": {
+    "piperka:comic": "https://piperka.net/s/rss/129"
+  },
   "pixelfed": {
     "pixelfed:posts": "https://pixelfed.social/users/dansup.atom"
   },
