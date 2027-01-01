@@ -1010,6 +1010,18 @@
     ],
     "insanejournal:userpics": "https://ela.insanejournal.com/data/userpics"
   },
+  "instantCms1": {
+    "instant-cms-1:articles": [
+      "https://dokuchaevsk.info/rss/content/all/feed.rss",
+      "https://www.realbrest.by/rss/content/all/feed.rss"
+    ],
+    "instant-cms-1:category": "https://dokuchaevsk.info/rss/content/2/feed.rss",
+    "instant-cms-1:item-comments": [
+      "https://dokuchaevsk.info/rss/comments/boarditem-5482/feed.rss",
+      "https://www.realbrest.by/rss/comments/article-95402/feed.rss"
+    ],
+    "instant-cms-1:section": "https://dokuchaevsk.info/rss/blogs/all/feed.rss"
+  },
   "instatus": {
     "instatus:history": [
       "https://status.mastodon.social/history.rss",
