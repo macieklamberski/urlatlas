@@ -371,6 +371,18 @@
     ],
     "comicfury:reader": "https://comicfury.com/read/cardiac/rss"
   },
+  "copernicus": {
+    "copernicus:journal": [
+      "https://acp.copernicus.org/xml/rss2_0.xml",
+      "https://acp.copernicus.org/xml/atom1_0.xml",
+      "https://acp.copernicus.org/xml/rss1_0.xml"
+    ],
+    "copernicus:preprint": [
+      "https://acp.copernicus.org/preprints/acp-2015-1016/acp-2015-1016-rss2_0.xml",
+      "https://egusphere.copernicus.org/preprints/2022/egusphere-2022-1/egusphere-2022-1-atom1_0.xml",
+      "https://acp.copernicus.org/preprints/14/32667/2014/acpd-14-32667-2014-rss2_0.xml"
+    ]
+  },
   "cppblog": {
     "cppblog:category": "http://www.cppblog.com/erran/category/5356.html/rss",
     "cppblog:comments": "http://www.cppblog.com/erran/CommentsRSS.aspx",
