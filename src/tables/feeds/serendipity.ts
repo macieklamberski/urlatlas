@@ -36,6 +36,7 @@ const feeds = feedRows([
     key: 'posts',
     main: '{scheme}://{host}{/base*}/index.php?/feeds/atom10.xml',
     aliases: [
+      '{scheme}://{host}{/base*}/index.php?/feeds/atom.xml',
       '{scheme}://{host}{/base*}/feeds/atom10.xml',
       '{scheme}://{host}{/base*}/feeds/atom.xml',
       '{scheme}://{host}{/base*}/feeds/index.atom',

@@ -55,6 +55,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.com/blog/index.php?/feeds/atom10.xml',
   ],
   [
+    'https://example.com/blog/index.php?/feeds/atom.xml',
+    'https://example.com/blog/index.php?/feeds/atom10.xml',
+  ],
+  [
     'https://example.com/blog/feeds/atom.xml',
     'https://example.com/blog/index.php?/feeds/atom10.xml',
   ],
