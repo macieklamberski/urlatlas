@@ -1164,6 +1164,9 @@
     "letterboxd:diary": ["https://letterboxd.com/dave/rss/", "https://letterboxd.com/lynch/rss/"],
     "letterboxd:journal": "https://letterboxd.com/journal/rss/"
   },
+  "lexaloffle": {
+    "lexaloffle:user": "https://www.lexaloffle.com/bbs/feed.php?uid=1"
+  },
   "librivox": {
     "librivox:audiobook": "https://librivox.org/rss/253",
     "librivox:latest": "https://librivox.org/rss/latest_releases"
