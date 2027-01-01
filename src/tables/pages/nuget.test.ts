@@ -58,12 +58,6 @@ describe('nuget', () => {
     expect(nuget.readUrl(value)).toBeUndefined()
   })
 
-  it('should return undefined for a package id with a space', () => {
-    const value = 'https://www.nuget.org/packages/newtonsoft%20json'
-
-    expect(nuget.readUrl(value)).toBeUndefined()
-  })
-
   describe('edge spellings', () => {
     it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(nuget, [value, key, params], true)

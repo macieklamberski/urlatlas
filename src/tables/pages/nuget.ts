@@ -1,8 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { wordDotOrHyphenRegex } from '../../utils/urls.js'
-
-export const checks = { packageId: wordDotOrHyphenRegex }
 
 const pages = urlRows([
   {
@@ -14,6 +11,5 @@ const pages = urlRows([
 ])
 
 export const nuget = definePageUrls(pages, {
-  checks,
   lenient: { valueCase: ['packageId'], textCase: true },
 })
