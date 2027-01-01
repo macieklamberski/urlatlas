@@ -1648,6 +1648,12 @@
     "peertube:channel-podcast": "https://framatube.org/feeds/podcast/videos.xml?videoChannelId=2215",
     "peertube:instance": "https://framatube.org/feeds/videos.xml"
   },
+  "phorum": {
+    "phorum:forum": "https://forum.doozan.com/feed.php?2,type=rss",
+    "phorum:forum-replies": "https://forum.doozan.com/feed.php?2,replies=1,type=rss",
+    "phorum:site": "https://forum.doozan.com/feed.php?0,type=rss",
+    "phorum:thread": "https://forum.doozan.com/feed.php?2,141506,type=rss"
+  },
   "phpbb": {
     "phpbb:active-topics": "https://forum.mxlinux.org/feed.php?mode=topics_active",
     "phpbb:forum": [
