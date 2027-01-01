@@ -25,4 +25,8 @@ const feeds = feedRows([
   },
 ])
 
-export const loomji = defineFeedUrls('loomji', feeds, { checks })
+// A code in Corsica has a letter, as `2B072`, which the feed reads in any case.
+export const loomji = defineFeedUrls('loomji', feeds, {
+  checks,
+  lenient: { valueCase: ['communeId', 'departmentId'] },
+})
