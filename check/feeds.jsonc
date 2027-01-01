@@ -1318,6 +1318,7 @@
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
   },
   "metro-publisher": {
+    "metro-publisher:all": "https://bocaratonobserver.com/api/rss/all.rss",
     "metro-publisher:comments": "https://richmondmagazine.com/api/content/0082979a-f229-11e7-b08e-121bebc5777e/comments.rss",
     "metro-publisher:profile": "https://bocaratonobserver.com/profiles/cuisine-scene/index.rss",
     "metro-publisher:section": [
