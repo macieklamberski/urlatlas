@@ -191,6 +191,15 @@
     "bing:news": "https://www.bing.com/news/search?q=rss&format=rss",
     "bing:search": "https://www.bing.com/search?q=rss&format=rss"
   },
+  "biorxiv": {
+    "biorxiv:all": "https://connect.biorxiv.org/biorxiv_xml.php?subject=all",
+    "biorxiv:channel": "https://connect.biorxiv.org/group/feed/12",
+    "biorxiv:collection": "https://connect.biorxiv.org/relate/feed/181",
+    "biorxiv:medrxiv-all": "https://connect.medrxiv.org/medrxiv_xml.php?subject=all",
+    "biorxiv:medrxiv-collection": "https://connect.medrxiv.org/relate/feed/181",
+    "biorxiv:medrxiv-subject": "https://connect.medrxiv.org/medrxiv_xml.php?subject=oncology",
+    "biorxiv:subject": "https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience"
+  },
   "bitchute": {
     "bitchute:channel": "https://api.bitchute.com/feeds/rss/channel/bcsupport/"
   },
