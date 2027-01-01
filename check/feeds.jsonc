@@ -513,6 +513,12 @@
       "https://www.pdawiki.com/forum/forum.php?mod=rss"
     ]
   },
+  "djangoSnippets": {
+    "django-snippets:author": "https://djangosnippets.org/feeds/author/jezdez.xml",
+    "django-snippets:language": "https://djangosnippets.org/feeds/language/python.xml",
+    "django-snippets:latest": "https://djangosnippets.org/feeds/latest.xml",
+    "django-snippets:tag": "https://djangosnippets.org/feeds/tag/login.xml"
+  },
   "docusaurus": {
     "docusaurus:blog": [
       "https://jestjs.io/blog/rss.xml",
