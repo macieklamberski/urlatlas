@@ -1819,6 +1819,10 @@
     "prose:discovery": "https://prose.sh/rss",
     "prose:tag": "https://hey.prose.sh/rss?tag=feature"
   },
+  "pubDev": {
+    "pub-dev:package": "https://pub.dev/api/packages/http/feed.atom",
+    "pub-dev:packages": "https://pub.dev/feed.atom"
+  },
   "publicInbox": {
     "public-inbox:messages": [
       "https://lore.kernel.org/linux-pci/new.atom",
