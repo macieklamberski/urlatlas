@@ -1883,11 +1883,13 @@
     ],
     "question2answer:answers": "https://zak.bg/feed/answers.rss",
     "question2answer:comments": "https://zak.bg/feed/comments.rss",
+    "question2answer:hot": "https://www.sorumatix.com/feed/hot.rss",
     "question2answer:qa": [
       "https://zak.bg/feed/qa.rss",
       "https://templatetoaster.com/forum/feed/qa/drupal-themes.rss"
     ],
     "question2answer:questions": "https://zak.bg/feed/questions.rss",
+    "question2answer:tag": "https://www.sorumatix.com/feed/tag/hangisi-planlaman%C4%B1n-%C3%B6zelliklerinden-biri-de%C4%9Fildir.rss",
     "question2answer:unanswered": [
       "https://zak.bg/feed/unanswered.rss",
       "https://www.aboutcivil.org/answers/feed/unanswered/civil-engineering.rss"

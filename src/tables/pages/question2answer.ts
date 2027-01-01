@@ -39,6 +39,16 @@ const pages = urlRows([
     aliases: ['{scheme}://{host}{/base*}/feed/activity.rss'],
   },
   { key: 'questions', main: '{scheme}://{host}{/base*}/categories{/category*}' },
+  {
+    key: 'hot',
+    main: '{scheme}://{host}{/base*}/hot',
+    aliases: ['{scheme}://{host}{/base*}/feed/hot.rss'],
+  },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/tag/{tag}',
+    aliases: ['{scheme}://{host}{/base*}/feed/tag/{tag}.rss'],
+  },
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

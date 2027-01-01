@@ -73,6 +73,19 @@ const feeds = feedRows([
       '{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=activity.rss',
     ],
   },
+  {
+    key: 'hot',
+    main: '{scheme}://{host}{/base*}/feed/hot.rss',
+    aliases: [
+      '{scheme}://{host}{/base*}/index.php/feed/hot.rss',
+      '{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=hot.rss',
+    ],
+  },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/feed/tag/{tag}.rss',
+    aliases: ['{scheme}://{host}{/base*}/index.php/feed/tag/{tag}.rss'],
+  },
 ])
 
 export const question2answer = defineFeedUrls('question2answer', feeds)

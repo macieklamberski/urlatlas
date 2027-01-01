@@ -12,6 +12,8 @@ const feedKeyCases: Array<[string, Question2answerKey]> = [
   ['https://example.com/answers/feed/comments.rss', 'comments'],
   ['https://example.com/answers/feed/unanswered.rss', 'unanswered'],
   ['https://example.com/answers/feed/activity.rss', 'activity'],
+  ['https://example.com/answers/feed/hot.rss', 'hot'],
+  ['https://example.com/answers/feed/tag/tomatoes.rss', 'tag'],
   ['https://example.com/feed/qa/gardening/tomatoes.rss', 'qa'],
   ['https://example.com/feed/questions/gardening/tomatoes.rss', 'questions'],
   ['https://example.com/feed/unanswered/gardening/tomatoes.rss', 'unanswered'],
@@ -65,6 +67,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.com/answers/feed/activity.rss',
   ],
   [
+    'https://example.com/answers/index.php/feed/hot.rss',
+    'https://example.com/answers/feed/hot.rss',
+  ],
+  [
+    'https://example.com/answers/index.php?qa=feed&qa_1=hot.rss',
+    'https://example.com/answers/feed/hot.rss',
+  ],
+  [
+    'https://example.com/answers/index.php/feed/tag/tomatoes.rss',
+    'https://example.com/answers/feed/tag/tomatoes.rss',
+  ],
+  [
     'https://example.com/index.php/feed/qa/gardening/tomatoes.rss',
     'https://example.com/feed/qa/gardening/tomatoes.rss',
   ],
@@ -112,6 +126,16 @@ const feedBuildCases: Array<[Question2answerKey, UrlValues, string]> = [
     'activity',
     { scheme: 'https', host: 'example.com', base: ['answers'] },
     'https://example.com/answers/feed/activity.rss',
+  ],
+  [
+    'hot',
+    { scheme: 'https', host: 'example.com', base: ['answers'] },
+    'https://example.com/answers/feed/hot.rss',
+  ],
+  [
+    'tag',
+    { scheme: 'https', host: 'example.com', base: ['answers'], tag: 'tomatoes' },
+    'https://example.com/answers/feed/tag/tomatoes.rss',
   ],
   [
     'qa',

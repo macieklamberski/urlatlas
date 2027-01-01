@@ -59,6 +59,18 @@ const pageCases: Array<PageCase> = [
     'questions',
     { category: ['gardening'], scheme: 'https', host: 'example.com' },
   ],
+  ['https://example.com/hot', 'hot', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/feed/hot.rss', 'hot', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/tag/tomatoes',
+    'tag',
+    { tag: 'tomatoes', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/feed/tag/tomatoes.rss',
+    'tag',
+    { tag: 'tomatoes', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/1234/when-to-sow-tomatoes',
     'home',
