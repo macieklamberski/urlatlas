@@ -23,6 +23,10 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://journals.aps.org/prl', 'journal', { journal: 'prl' }],
+]
+
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://journals.aps.org/prl/recent', 'https://journals.aps.org/prl/'],
   ['https://feeds.aps.org/rss/recent/prstab.xml', 'https://journals.aps.org/prab/'],
@@ -52,5 +56,11 @@ describe('aps', () => {
 
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     expect(aps.readUrl(value)).toBeUndefined()
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+      expectSchemeRead(aps, [value, key, params], true)
+    })
   })
 })

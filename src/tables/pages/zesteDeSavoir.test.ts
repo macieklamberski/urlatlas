@@ -43,6 +43,7 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://zestedesavoir.com/articles/example/',
   'https://zestedesavoir.com/membres/',
   'https://example.com/articles/',
 ]

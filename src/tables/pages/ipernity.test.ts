@@ -26,9 +26,11 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   ['https://ipernity.com/home/alice', 'user', { user: 'alice' }],
+  ['https://www.ipernity.com/home/alice/', 'user', { user: 'alice' }],
 ]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.ipernity.com/home/alice/photos', 'https://www.ipernity.com/home/alice'],
   [
     'https://api.ipernity.com/feed/doc?user_id=alice&format=rss',
     'https://www.ipernity.com/home/alice',

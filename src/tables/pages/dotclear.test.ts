@@ -99,6 +99,10 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/feed/fr/rss2', 'blog', { host: 'example.com', language: 'fr' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://example.com/tag/spring/', 'tag', { host: 'example.com', tag: 'spring' }],
+]
+
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://example.com/feed/category/Travel/Alps/atom',
@@ -121,5 +125,11 @@ describe('dotclear', () => {
 
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     expect(dotclear.readUrl(value)).toBeUndefined()
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+      expectSchemeRead(dotclear, [value, key, params], true, { isAnyHost: true })
+    })
   })
 })

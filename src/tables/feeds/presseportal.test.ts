@@ -116,6 +116,34 @@ const feedLeftAloneUrls: Array<string> = [
   'https://www.presseportal.ch/rss/pm_6694.rss2',
 ]
 
+const stateFeedCases: Array<[name: string, feedUrl: string]> = [
+  ['baden-wuerttemberg', 'https://www.presseportal.de/rss/polizei/laender/1.rss2'],
+  ['bayern', 'https://www.presseportal.de/rss/polizei/laender/2.rss2'],
+  ['berlin-brandenburg', 'https://www.presseportal.de/rss/polizei/laender/3.rss2'],
+  ['bremen', 'https://www.presseportal.de/rss/polizei/laender/4.rss2'],
+  ['hamburg', 'https://www.presseportal.de/rss/polizei/laender/5.rss2'],
+  ['hessen', 'https://www.presseportal.de/rss/polizei/laender/6.rss2'],
+  ['mecklenburg-vorpommern', 'https://www.presseportal.de/rss/polizei/laender/7.rss2'],
+  ['niedersachsen', 'https://www.presseportal.de/rss/polizei/laender/8.rss2'],
+  ['nordrhein-westfalen', 'https://www.presseportal.de/rss/polizei/laender/9.rss2'],
+  ['rheinland-pfalz', 'https://www.presseportal.de/rss/polizei/laender/10.rss2'],
+  ['saarland', 'https://www.presseportal.de/rss/polizei/laender/13.rss2'],
+  ['sachsen', 'https://www.presseportal.de/rss/polizei/laender/14.rss2'],
+  ['sachsen-anhalt', 'https://www.presseportal.de/rss/polizei/laender/16.rss2'],
+  ['schleswig-holstein', 'https://www.presseportal.de/rss/polizei/laender/11.rss2'],
+  ['thueringen', 'https://www.presseportal.de/rss/polizei/laender/15.rss2'],
+]
+
+const serviceFeedCases: Array<[name: string, feedUrl: string]> = [
+  ['bundesbehoerden', 'https://www.presseportal.de/rss/polizei/typ/1.rss2'],
+  ['bundespolizei', 'https://www.presseportal.de/rss/polizei/typ/2.rss2'],
+  ['feuerwehr', 'https://www.presseportal.de/rss/polizei/typ/3.rss2'],
+  ['polizei', 'https://www.presseportal.de/rss/polizei/typ/4.rss2'],
+  ['staatsanwaltschaft', 'https://www.presseportal.de/rss/polizei/typ/5.rss2'],
+  ['zoll', 'https://www.presseportal.de/rss/polizei/typ/6.rss2'],
+  ['thw', 'https://www.presseportal.de/rss/polizei/typ/7.rss2'],
+]
+
 describe('presseportal', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -218,16 +246,6 @@ describe('presseportal', () => {
       expect(presseportal.getFeedUrl('police-region', { values: value })).toBe(expected)
     })
 
-    it('should build the police feed of a state by the name of its page', () => {
-      const value = {
-        scheme: 'https',
-        state: 'bayern',
-      }
-      const expected = 'https://www.presseportal.de/rss/polizei/laender/2.rss2'
-
-      expect(presseportal.getFeedUrl('police-state', { values: value })).toBe(expected)
-    })
-
     it('should build the police feed of a state by its number', () => {
       const value = {
         scheme: 'https',
@@ -245,16 +263,6 @@ describe('presseportal', () => {
       }
 
       expect(presseportal.getFeedUrl('police-state', { values: value })).toBeUndefined()
-    })
-
-    it('should build the feed of a kind of service by the name of its page', () => {
-      const value = {
-        scheme: 'https',
-        service: 'feuerwehr',
-      }
-      const expected = 'https://www.presseportal.de/rss/polizei/typ/3.rss2'
-
-      expect(presseportal.getFeedUrl('police-service', { values: value })).toBe(expected)
     })
 
     it('should build nothing for an unknown kind of service', () => {
@@ -282,6 +290,24 @@ describe('presseportal', () => {
 
       expect(presseportal.getFeedUrl('category', { values: value })).toBe(expected)
     })
+
+    it.each(stateFeedCases)(
+      'should build the police feed of the state %s as %s',
+      (value, expected) => {
+        const options = { values: { scheme: 'https', state: value } }
+
+        expect(presseportal.getFeedUrl('police-state', options)).toBe(expected)
+      },
+    )
+
+    it.each(serviceFeedCases)(
+      'should build the feed of the service %s as %s',
+      (value, expected) => {
+        const options = { values: { scheme: 'https', service: value } }
+
+        expect(presseportal.getFeedUrl('police-service', options)).toBe(expected)
+      },
+    )
   })
 
   describe('getMainFeedUrl', () => {

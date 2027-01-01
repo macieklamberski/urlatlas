@@ -69,6 +69,8 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   ['https://presseportal.de/nr/6694', 'newsroom', { newsroomId: '6694' }],
+  ['https://www.presseportal.de/blaulicht', 'police', {}],
+  ['https://www.presseportal.de/nr/6694/', 'newsroom', { newsroomId: '6694' }],
 ]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
@@ -79,6 +81,29 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.presseportal.de/blaulicht/',
   ],
   ['https://www.presseportal.de/nr/6694/30', 'https://www.presseportal.de/nr/6694'],
+  ['https://www.presseportal.de/en/nr/6694/30', 'https://www.presseportal.de/en/nr/6694'],
+  [
+    'https://www.presseportal.de/blaulicht/nr/6313/30',
+    'https://www.presseportal.de/blaulicht/nr/6313',
+  ],
+  [
+    'https://www.presseportal.de/blaulicht/r/Aalen/30',
+    'https://www.presseportal.de/blaulicht/r/Aalen',
+  ],
+  [
+    'https://www.presseportal.de/blaulicht/l/bayern/30',
+    'https://www.presseportal.de/blaulicht/l/bayern',
+  ],
+  [
+    'https://www.presseportal.de/blaulicht/d/zoll/30',
+    'https://www.presseportal.de/blaulicht/d/zoll',
+  ],
+  ['https://www.presseportal.de/st/Medien/30', 'https://www.presseportal.de/st/Medien'],
+  ['https://www.presseportal.de/rss/st/Medien.rss2', 'https://www.presseportal.de/st/Medien'],
+  ['https://www.presseportal.de/en/st/Medien/30', 'https://www.presseportal.de/en/st/Medien'],
+  ['https://www.presseportal.de/r/Hamburg/30', 'https://www.presseportal.de/r/Hamburg'],
+  ['https://www.presseportal.de/en/rss/presseportal.rss2?langid=1', 'https://www.presseportal.de/'],
+  ['https://www.presseportal.de/rss/presseportal.rss2', 'https://www.presseportal.de/'],
 ]
 
 const refusedPageValues: Array<string> = [

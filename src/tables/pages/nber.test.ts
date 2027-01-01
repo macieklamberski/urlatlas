@@ -16,7 +16,10 @@ const pageCases: Array<PageCase> = [
   ['https://www.nber.org/rss/newefg.xml', 'papers', { program: 'efg' }],
 ]
 
-const edgePageCases: Array<PageCase> = [['https://nber.org/papers', 'papers', {}]]
+const edgePageCases: Array<PageCase> = [
+  ['https://nber.org/papers', 'papers', {}],
+  ['https://www.nber.org/papers/', 'papers', {}],
+]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://back.nber.org/rss/newefg.xml', 'https://www.nber.org/papers'],

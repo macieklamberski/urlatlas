@@ -61,6 +61,14 @@ const pageCases: Array<PageCase> = [
   ['https://joss.theoj.org/about', 'journal', { host: 'joss.theoj.org' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://joss.theoj.org/papers/tagged/astronomy/',
+    'tag',
+    { host: 'joss.theoj.org', tag: 'astronomy' },
+  ],
+]
+
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://joss.theoj.org/papers/tagged/astronomy.atom',
@@ -82,5 +90,11 @@ describe('theOpenJournals', () => {
 
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     expect(theOpenJournals.readUrl(value)).toBeUndefined()
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+      expectSchemeRead(theOpenJournals, [value, key, params], true)
+    })
   })
 })

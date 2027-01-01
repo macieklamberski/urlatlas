@@ -27,6 +27,14 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/news/example.html', 'site', { host: 'example.com' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/rss/forum/all/feed.rss/',
+    'section',
+    { host: 'example.com', section: 'forum' },
+  ],
+]
+
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/rss/comments/boarditem-5/feed.rss', 'https://example.com/board/read5.html'],
   ['https://example.com/rss/forum/all/feed.rss', 'https://example.com/forum'],
@@ -46,5 +54,11 @@ describe('instantCms1', () => {
 
   it.each(refusedPageValues)('should return undefined for %s', (value) => {
     expect(instantCms1.readUrl(value)).toBeUndefined()
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+      expectSchemeRead(instantCms1, [value, key, params], true, { isAnyHost: true })
+    })
   })
 })

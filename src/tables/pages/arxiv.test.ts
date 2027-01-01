@@ -22,6 +22,7 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   ['https://www.arxiv.org/list/cs.CL/recent', 'category', { category: 'cs.CL' }],
+  ['https://arxiv.org/a/cruz_a_1/', 'author', { authorId: 'cruz_a_1' }],
 ]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [

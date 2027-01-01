@@ -38,6 +38,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedLeftAloneUrls: Array<string> = [
+  'https://arxiv.org/a/cruz.a.atom',
   'https://arxiv.org/list/cs.CL/recent',
   'https://arxiv.org/a/cruz_a_1',
   'https://arxiv.org/abs/2401.00001',

@@ -18,6 +18,7 @@ const pageCases: Array<PageCase> = [
     { subject: 'oncology' },
   ],
   ['https://www.medrxiv.org/', 'medrxiv-all', {}],
+  ['https://www.biorxiv.org/', 'all', {}],
   [
     'https://connect.biorxiv.org/biorxiv_xml.php?subject=cell_biology',
     'all',
@@ -26,6 +27,7 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
+  ['https://www.biorxiv.org/collection/neuroscience/', 'subject', { subject: 'neuroscience' }],
   ['https://biorxiv.org/collection/neuroscience', 'subject', { subject: 'neuroscience' }],
   ['https://medrxiv.org/collection/oncology', 'medrxiv-subject', { subject: 'oncology' }],
 ]
@@ -36,6 +38,7 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://www.biorxiv.org/content/early/recent',
   ],
   ['https://connect.biorxiv.org/relate/feed/181', 'https://connect.biorxiv.org/relate/content/181'],
+  ['https://connect.medrxiv.org/relate/feed/181', 'https://connect.medrxiv.org/relate/content/181'],
 ]
 
 const refusedPageValues: Array<string> = [

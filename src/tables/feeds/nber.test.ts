@@ -31,6 +31,28 @@ const feedLeftAloneUrls: Array<string> = [
   'https://example.com/rss/new.xml',
 ]
 
+const programFeedCases: Array<[name: string, feedUrl: string]> = [
+  ['asset-pricing', 'https://back.nber.org/rss/newap.xml'],
+  ['children-and-families', 'https://back.nber.org/rss/newch.xml'],
+  ['corporate-finance', 'https://back.nber.org/rss/newcf.xml'],
+  ['development-american-economy', 'https://back.nber.org/rss/newdae.xml'],
+  ['development-economics', 'https://back.nber.org/rss/newdev.xml'],
+  ['economic-fluctuations-and-growth', 'https://back.nber.org/rss/newefg.xml'],
+  ['economics-aging', 'https://back.nber.org/rss/newag.xml'],
+  ['economics-education', 'https://back.nber.org/rss/newed.xml'],
+  ['economics-health', 'https://back.nber.org/rss/neweh.xml'],
+  ['environment-and-energy-economics', 'https://back.nber.org/rss/neweee.xml'],
+  ['industrial-organization', 'https://back.nber.org/rss/newio.xml'],
+  ['international-finance-and-macroeconomics', 'https://back.nber.org/rss/newifm.xml'],
+  ['international-trade-and-investment', 'https://back.nber.org/rss/newiti.xml'],
+  ['labor-studies', 'https://back.nber.org/rss/newls.xml'],
+  ['law-and-economics', 'https://back.nber.org/rss/newle.xml'],
+  ['monetary-economics', 'https://back.nber.org/rss/newme.xml'],
+  ['political-economy', 'https://back.nber.org/rss/newpol.xml'],
+  ['productivity-innovation-and-entrepreneurship', 'https://back.nber.org/rss/newpr.xml'],
+  ['public-economics', 'https://back.nber.org/rss/newpe.xml'],
+]
+
 describe('nber', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -56,16 +78,6 @@ describe('nber', () => {
       expect(nber.getFeedUrl('papers', { values: value })).toBe(expected)
     })
 
-    it('should build the feed of a program by the name of its page', () => {
-      const value = {
-        scheme: 'https',
-        program: 'economic-fluctuations-and-growth',
-      }
-      const expected = 'https://back.nber.org/rss/newefg.xml'
-
-      expect(nber.getFeedUrl('program', { values: value })).toBe(expected)
-    })
-
     it('should build the feed of a program by its code', () => {
       const value = {
         scheme: 'https',
@@ -84,6 +96,15 @@ describe('nber', () => {
 
       expect(nber.getFeedUrl('program', { values: value })).toBeUndefined()
     })
+
+    it.each(programFeedCases)(
+      'should build the feed of the program %s as %s',
+      (value, expected) => {
+        const options = { values: { scheme: 'https', program: value } }
+
+        expect(nber.getFeedUrl('program', options)).toBe(expected)
+      },
+    )
   })
 
   describe('getMainFeedUrl', () => {
