@@ -1760,6 +1760,9 @@
   "podplayStudio": {
     "podplay-studio:podcast": "https://rss.podplaystudio.com/999.xml"
   },
+  "poesieRacconti": {
+    "poesieracconti:author": "https://www.poesieracconti.it/rss/vincenzo63.xml"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
