@@ -1199,6 +1199,10 @@
       "https://lichess.org/blog/community.atom?lang=fr"
     ]
   },
+  "liferay": {
+    "liferay:asset-publisher": "https://www.csn.es/proteccion-radiologica/supervision-y-control/actas/andalucia/-/asset_publisher/tbX5DqDjPdHo/rss",
+    "liferay:blogs": "https://www.end-sk.sk/aktuality/-/blogs/rss"
+  },
   "listed": {
     "listed:blog": ["https://listed.to/@Listed/feed.rss", "https://listed.to/authors/10462/feed"]
   },
