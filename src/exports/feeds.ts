@@ -1,5 +1,6 @@
 export { acast } from '../tables/feeds/acast.js'
 export { acomics } from '../tables/feeds/acomics.js'
+export { activerain } from '../tables/feeds/activerain.js'
 export { aladin } from '../tables/feeds/aladin.js'
 export { alloforum } from '../tables/feeds/alloforum.js'
 export { ameblo } from '../tables/feeds/ameblo.js'

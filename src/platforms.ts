@@ -1,5 +1,6 @@
 export { acast } from './platforms/acast.js'
 export { acomics } from './platforms/acomics.js'
+export { activerain } from './platforms/activerain.js'
 export { aladin } from './platforms/aladin.js'
 export { alloforum } from './platforms/alloforum.js'
 export { ameblo } from './platforms/ameblo.js'

@@ -20,6 +20,10 @@
     "acomics:issues": "https://acomics.ru/~TheSweetBerries/rss",
     "acomics:subscriptions": "https://acomics.ru/-Lilim/rss"
   },
+  "activerain": {
+    "activerain:all-posts": "https://activerain.com/index.rss",
+    "activerain:posts": "https://activerain.com/blogs/debe/rss"
+  },
   "aladin": {
     "aladin:category": false, // Aladin's CDN answers 403 to datacenter addresses.
     "aladin:posts": false // Aladin's CDN answers 403 to datacenter addresses.
