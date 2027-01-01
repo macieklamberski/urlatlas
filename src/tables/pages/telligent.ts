@@ -104,7 +104,11 @@ const pages = urlRows([
   {
     key: 'site',
     main: '{scheme}://{host}{/base*}',
-    aliases: ['{scheme}://{host}{/base*}/rss'],
+    aliases: [
+      '{scheme}://{host}{/base*}/rss',
+      '{scheme}://{host}{/base*}/f',
+      '{scheme}://{host}{/base*}/m',
+    ],
     checks: { base: isGroupPath },
   },
 ])
