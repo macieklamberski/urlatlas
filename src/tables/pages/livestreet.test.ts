@@ -1,5 +1,5 @@
-import { describe, it } from 'bun:test'
-import type { PageCase } from '../../platforms/cases.js'
+import { describe, expect, it } from 'bun:test'
+import type { EmbedMainUrlCase, PageCase } from '../../platforms/cases.js'
 import { expectRead } from '../../platforms/cases.js'
 import { livestreet } from './livestreet.js'
 
@@ -30,6 +30,11 @@ const pageCases: Array<PageCase> = [
     { topicId: '1115', scheme: 'https', host: 'example.com' },
   ],
   [
+    'https://example.com/blog/1115/summer-ride.html',
+    'topic',
+    { topicId: '1115', slug: 'summer-ride', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/blog/events/summer-ride.story',
     'blog',
     { blog: 'events', scheme: 'https', host: 'example.com' },
@@ -51,6 +56,20 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
   [
+    'https://example.com/my/alice/',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/personal_blog/',
+    'personal-blogs',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/comments/', 'comments', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/index/new/', 'new-posts', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/new/', 'new-posts', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/index/top/', 'home', { scheme: 'https', host: 'example.com' }],
+  [
     'https://example.com/tag/yamaha/',
     'tag',
     { tag: 'yamaha', scheme: 'https', host: 'example.com' },
@@ -66,6 +85,17 @@ const edgePageCases: Array<PageCase> = [
   ],
 ]
 
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://example.com/blog/1115/summer-ride.html',
+    'https://example.com/blog/1115/summer-ride.html',
+  ],
+  [
+    'https://example.com/blog/events/1115/summer-ride.html',
+    'https://example.com/blog/events/1115/summer-ride.html',
+  ],
+]
+
 describe('livestreet', () => {
   it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
     expectRead(livestreet, [value, key, params], false, { isAnyHost: true })
@@ -74,6 +104,14 @@ describe('livestreet', () => {
   describe('edge spellings', () => {
     it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(livestreet, [value, key, params], true, { isAnyHost: true })
+    })
+  })
+
+  describe('getMainUrl', () => {
+    it.each(pageMainUrlCases)('should rewrite %s to %s on any host', (value, expected) => {
+      const options = { isAnyHost: true }
+
+      expect(livestreet.getMainUrl(value, options)).toBe(expected)
     })
   })
 })
