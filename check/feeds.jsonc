@@ -1245,6 +1245,7 @@
     "lobsters:comments": "https://lobste.rs/comments.rss",
     "lobsters:domain": "https://lobste.rs/domains/github.com.rss",
     "lobsters:newest": "https://lobste.rs/newest.rss",
+    "lobsters:origin": "https://lobste.rs/origins/github.com%2Fmanulinares.rss",
     "lobsters:stories": "https://lobste.rs/rss",
     "lobsters:tag": "https://lobste.rs/t/programming.rss",
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],

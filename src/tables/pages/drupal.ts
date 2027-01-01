@@ -46,4 +46,4 @@ const pages = urlRows([
   },
 ])
 
-export const drupal = definePageUrls(pages)
+export const drupal = definePageUrls(pages, { lenient: { trailingSlash: true } })

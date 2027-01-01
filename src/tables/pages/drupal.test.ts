@@ -27,8 +27,18 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/about/blog/2019', 'site', { scheme: 'https', host: 'example.com' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://example.com/blog/1/', 'blog', { userId: '1', scheme: 'https', host: 'example.com' }],
+]
+
 describe('drupal', () => {
   it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
     expectRead(drupal, [value, key, params], false, { isAnyHost: true })
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(drupal, [value, key, params], true, { isAnyHost: true })
+    })
   })
 })

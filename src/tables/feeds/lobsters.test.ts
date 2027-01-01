@@ -9,6 +9,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://lobste.rs/t/openbsd.rss', { key: 'lobsters:tag' }],
   ['https://lobste.rs/categories/compsci.rss', { key: 'lobsters:category' }],
   ['https://lobste.rs/domains/example.com.rss', { key: 'lobsters:domain' }],
+  ['https://lobste.rs/origins/github.com%2Falice.rss', { key: 'lobsters:origin' }],
   ['https://lobste.rs/~alice/stories.rss', { key: 'lobsters:user-stories' }],
   ['https://lobste.rs/rss', { key: 'lobsters:stories' }],
   ['https://lobste.rs/rss?token=abc123', { key: 'lobsters:stories' }],
@@ -128,6 +129,13 @@ describe('lobsters', () => {
       const expected = 'https://lobste.rs/domains/example.com.rss'
 
       expect(lobsters.getFeedUrl('domain', { values: value })).toBe(expected)
+    })
+
+    it('should build the feed of an origin with its slash encoded', () => {
+      const value = { origin: 'github.com/alice' }
+      const expected = 'https://lobste.rs/origins/github.com%2Falice.rss'
+
+      expect(lobsters.getFeedUrl('origin', { values: value })).toBe(expected)
     })
 
     it('should build the stories feed of a user', () => {
