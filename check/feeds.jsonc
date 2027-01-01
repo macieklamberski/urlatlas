@@ -1746,6 +1746,9 @@
       "https://www.pmwiki.org/wiki?n=Site.AllRecentChanges&action=atom"
     ]
   },
+  "podSpace": {
+    "pod-space:show": "https://feed.pod.space/dagenstech"
+  },
   "podbean": {
     "podbean:latest": "https://feed.podbean.com/matthewndg/last1/feed.xml",
     "podbean:podcast": [
