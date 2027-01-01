@@ -1883,6 +1883,9 @@
       "https://qiita.com/official-columns/feed/atom/"
     ]
   },
+  "radiotalk": {
+    "radiotalk:program": "https://radiotalk.jp/rss/a78e9630c964c490"
+  },
   "rakutenBlog": {
     "rakuten-blog:posts": "https://api.plaza.rakuten.ne.jp/buntankingdam/rss/"
   },
