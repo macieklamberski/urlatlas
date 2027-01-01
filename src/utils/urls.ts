@@ -37,6 +37,8 @@ export const alphanumericRegex = /^[a-z0-9]+$/i
 export const alphanumericOrHyphenRegex = /^[a-z0-9-]+$/i
 // Hex digits and hyphens.
 export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
+// A slug with a number at its end, as `spring-market-42`.
+export const slugIdRegex = /^.+-\d+$/
 // A file name ending in `.php`.
 export const phpFileRegex = /^.*\.php$/i
 // A folder path with no script in it. A script such as `index.php` is a file in the install folder,

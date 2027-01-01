@@ -2280,6 +2280,18 @@
       "https://textpattern.com/atom?section=weblog"
     ]
   },
+  "the-conversation": {
+    "the-conversation:author": "https://theconversation.com/profiles/bo-petersson-2484745/articles.atom",
+    "the-conversation:column": "https://theconversation.com/columns/adam-kucharski-92561.atom",
+    "the-conversation:home-page": "https://theconversation.com/global/home-page.atom",
+    "the-conversation:institution": "https://theconversation.com/institutions/baylor-university-1084/articles.atom",
+    "the-conversation:language": "https://theconversation.com/articles.atom?language=fr",
+    "the-conversation:news": "https://theconversation.com/us/technology/news.atom",
+    "the-conversation:region": "https://theconversation.com/us/articles.atom",
+    "the-conversation:section": "https://theconversation.com/us/technology/articles.atom",
+    "the-conversation:site": "https://theconversation.com/articles.atom",
+    "the-conversation:topic": "https://theconversation.com/topics/15m-1653/articles.atom"
+  },
   "tildes": {
     "tildes:group": [
       "https://tildes.net/~tildes/topics.rss",
