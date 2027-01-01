@@ -5,6 +5,27 @@ import { liferay } from './liferay.js'
 
 const pageCases: Array<PageCase> = [
   [
+    'https://example.com/web/news/-/asset_publisher/7VRo/content/spring-market/38039',
+    'asset-publisher',
+    {
+      page: ['web', 'news'],
+      instanceId: '7VRo',
+      article: ['content', 'spring-market', '38039'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/news/-/blogs/spring-market/maximized',
+    'blogs',
+    {
+      page: ['news'],
+      post: ['spring-market', 'maximized'],
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
     'https://example.com/web/news/-/asset_publisher/g0dC',
     'asset-publisher',
     { page: ['web', 'news'], instanceId: 'g0dC', scheme: 'https', host: 'example.com' },
@@ -31,7 +52,7 @@ const pageCases: Array<PageCase> = [
     {
       page: ['web', 'news'],
       instanceId: 'g0dC',
-      article: 'spring-market',
+      article: ['content', 'spring-market'],
       scheme: 'https',
       host: 'example.com',
     },
@@ -54,7 +75,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/news/-/blogs/spring-market',
     'blogs',
-    { page: ['news'], post: 'spring-market', scheme: 'https', host: 'example.com' },
+    { page: ['news'], post: ['spring-market'], scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/web/news',

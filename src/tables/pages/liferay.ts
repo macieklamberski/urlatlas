@@ -10,7 +10,7 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/page*}/-/asset_publisher/{instanceId}/rss',
       '{scheme}://{host}{/page*}/-/asset_publisher/{instanceId}/rss;jsessionid={sessionId}',
-      '{scheme}://{host}{/page*}/-/asset_publisher/{instanceId}/content/{article}',
+      '{scheme}://{host}{/page*}/-/asset_publisher/{instanceId}{/article*}',
     ],
   },
   {
@@ -19,7 +19,7 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/page*}/-/blogs/rss',
       '{scheme}://{host}{/page*}/-/blogs/rss;jsessionid={sessionId}',
-      '{scheme}://{host}{/page*}/-/blogs/{post}',
+      '{scheme}://{host}{/page*}/-/blogs{/post*}',
     ],
   },
   { key: 'page', main: '{scheme}://{host}{/page*}' },
