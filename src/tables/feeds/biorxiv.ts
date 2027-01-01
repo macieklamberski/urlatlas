@@ -17,14 +17,25 @@ const feeds = feedRows([
   { key: 'medrxiv-collection', main: '{scheme}://connect.medrxiv.org/relate/feed/{collectionId}' },
 ])
 
+// medRxiv answers the full name of this subject with an empty feed.
+const shortSubjects: Record<string, string> = {
+  endocrinology_including_diabetes_mellitus_and_metabolic_disease: 'endocrinology',
+}
+
 // The page of a subject is `/collection/cell-biology`, and its feed answers only to
 // `cell_biology`.
-const writeUnderscores = (values: UrlValues): UrlValues => {
+const writeFeedSubject = (values: UrlValues): UrlValues => {
   const { subject } = values
 
-  return isString(subject) ? { ...values, subject: subject.replaceAll('-', '_') } : values
+  if (!isString(subject)) {
+    return values
+  }
+
+  const feedSubject = subject.replaceAll('-', '_')
+
+  return { ...values, subject: shortSubjects[feedSubject] ?? feedSubject }
 }
 
 export const biorxiv = withFeedBuildHooks(defineFeedUrls('biorxiv', feeds, { hosts, checks }), {
-  values: writeUnderscores,
+  values: writeFeedSubject,
 })

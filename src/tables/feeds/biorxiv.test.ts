@@ -70,6 +70,16 @@ describe('biorxiv', () => {
       expect(biorxiv.getFeedUrl('medrxiv-subject', { values: value })).toBe(expected)
     })
 
+    it('should build the feed of the medRxiv subject that its page names in full', () => {
+      const value = {
+        scheme: 'https',
+        subject: 'endocrinology-including-diabetes-mellitus-and-metabolic-disease',
+      }
+      const expected = 'https://connect.medrxiv.org/medrxiv_xml.php?subject=endocrinology'
+
+      expect(biorxiv.getFeedUrl('medrxiv-subject', { values: value })).toBe(expected)
+    })
+
     it('should build the feed of all medRxiv preprints', () => {
       const value = { scheme: 'https' }
       const expected = 'https://connect.medrxiv.org/medrxiv_xml.php?subject=all'
