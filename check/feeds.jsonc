@@ -268,6 +268,13 @@
     "bubblelife:posts": "https://coppell.bubblelife.com/rss?c=3562544",
     "bubblelife:topic": "https://grandprairie.bubblelife.com/rss?c=35671234&t=357400"
   },
+  "buddypress": {
+    "buddypress:friends": "https://www.durecomemuri.it/forum/members/angelica/activity/friends/feed/",
+    "buddypress:group": "https://mewx.info/groups/156/feed/",
+    "buddypress:member": "https://mewx.info/members/gewire/activity/feed/",
+    "buddypress:member-groups": "https://mewx.info/members/a_deadletter/activity/groups/feed/",
+    "buddypress:site": "https://sasquatchchronicles.com/activity/feed/"
+  },
   "buttondown": {
     "buttondown:newsletter": "https://buttondown.com/jmduke/rss"
   },
