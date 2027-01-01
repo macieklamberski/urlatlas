@@ -2204,6 +2204,37 @@
   "teletype": {
     "teletype:posts": ["https://teletype.in/rss/durov", "https://teletype.in/atom/durov"]
   },
+  "telligent": {
+    "telligent:blog": [
+      "https://communityhub.sage.com/us/sage300/b/sage_300_erp_supporthub/rss",
+      "https://communityhub.sage.com/us/sage300/b/sage_300_erp_supporthub/atom",
+      "https://www.dotnetzone.gr/cs/blogs/birbilis/rss.aspx"
+    ],
+    "telligent:blog-comments": [
+      "https://communityhub.sage.com/us/sage300/b/sage_300_erp_supporthub/rsscomments",
+      "https://www.amino.dk/blogs/aagaardlund/rsscomments.aspx"
+    ],
+    "telligent:blogs": [
+      "https://communityhub.sage.com/us/sage300/b/mainfeed",
+      "https://www.dotnetzone.gr/cs/blogs/MainFeed.aspx"
+    ],
+    "telligent:forum": [
+      "https://cancerchat.cancerresearchuk.org/f/living-with-cancer/rss",
+      "https://www.amino.dk/forums/rss.aspx?ForumID=10"
+    ],
+    "telligent:forum-posts": "https://cancerchat.cancerresearchuk.org/f/living-with-cancer/rss?Threadless=1",
+    "telligent:forums": "https://www.amino.dk/forums/aggregaterss.aspx?Mode=0",
+    "telligent:gallery": "https://communityhub.sage.com/ca/sage_50/m/sage50-ca-support-videos/rss",
+    "telligent:member": [
+      "https://cancerchat.cancerresearchuk.org/members/jovan/activities/rss",
+      "https://www.amino.dk/members/0xKlein/activities/rss.aspx"
+    ],
+    "telligent:site": "https://communityhub.sage.com/us/sage300/rss",
+    "telligent:thread": [
+      "https://communityhub.sage.com/es/sage-x3/f/discusion-general/272499/columnas-en-busqueda-lateral/rss",
+      "https://www.dotnetzone.gr/cs/forums/rss.aspx?ForumID=10&PostID=6928"
+    ]
+  },
   "tender": {
     "tender:comments": [
       "https://robotlegs.tenderapp.com/comments/recent.atom",
