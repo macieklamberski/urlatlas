@@ -78,6 +78,8 @@ const feedOnlyPages = [
   ...openQueryPages,
   // Koha shows its news on the catalog's front page, under another script.
   'https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl',
+  // A feed link of BlogEngine.NET names a category by its id, and its page is under the name.
+  'https://donauer.ca/blog/syndication.axd?category=ffef13e8-5c3e-42e3-89bb-c39a1f2ecda5',
   // A station has no page under its id, only its feed.
   'https://anchor.fm/s/133d445c/podcast/rss',
 ]

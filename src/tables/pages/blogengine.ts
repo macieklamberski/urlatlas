@@ -10,9 +10,16 @@ const isInstallFolder = (path: string): boolean => {
   return !path.split('/').some((segment) => segment.includes('.') || yearRegex.test(segment))
 }
 
-// A blog ends its links in `.aspx` or in nothing, and the feed of a category or a post ends as its
-// page does.
+// A blog ends its links in `.aspx` or in nothing. A feed link names a category by its id alone.
 const pages = urlRows([
+  {
+    key: 'category',
+    main: '{scheme}://{host}{/base*}/syndication.axd?category={categoryId}',
+    aliases: [
+      '{scheme}://{host}{/base*}/category/syndication.axd?category={categoryId}',
+      '{scheme}://{host}{/base*}/category/feed/syndication.axd?category={categoryId}',
+    ],
+  },
   {
     key: 'category',
     variant: 'aspx',
@@ -25,8 +32,16 @@ const pages = urlRows([
     aliases: ['{scheme}://{host}{/base*}/category/feed/{category}'],
   },
   { key: 'author', main: '{scheme}://{host}{/base*}/author/{author}.aspx' },
-  { key: 'author', main: '{scheme}://{host}{/base*}/author/{author}' },
-  { key: 'post', main: '{scheme}://{host}{/base*}/post.aspx?id={postId}' },
+  {
+    key: 'author',
+    main: '{scheme}://{host}{/base*}/author/{author}',
+    aliases: ['{scheme}://{host}{/base*}/syndication.axd?author={author}'],
+  },
+  {
+    key: 'post',
+    main: '{scheme}://{host}{/base*}/post.aspx?id={postId}',
+    aliases: ['{scheme}://{host}{/base*}/syndication.axd?post={postId}'],
+  },
   {
     key: 'post',
     variant: 'aspx',
@@ -41,7 +56,10 @@ const pages = urlRows([
   {
     key: 'tag',
     main: '{scheme}://{host}{/base*}/?tag=/{tag}',
-    aliases: ['{scheme}://{host}{/base*}/?tag={tag}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/?tag={tag}',
+      '{scheme}://{host}{/base*}/syndication.axd?tag={tag}',
+    ],
   },
   // A page the owner wrote and the posts of one year or month, with no feed of their own.
   { key: 'home', main: '{scheme}://{host}{/base*}/page/{page}' },

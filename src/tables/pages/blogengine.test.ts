@@ -14,6 +14,41 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   [
+    'https://example.com/blog/syndication.axd?category=63d6b200-9917-4949-ae5f-1f192b8bc98b',
+    'category',
+    {
+      categoryId: '63d6b200-9917-4949-ae5f-1f192b8bc98b',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['blog'],
+    },
+  ],
+  [
+    'https://example.com/category/syndication.axd?category=63d6b200-9917-4949-ae5f-1f192b8bc98b',
+    'category',
+    { categoryId: '63d6b200-9917-4949-ae5f-1f192b8bc98b', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/category/feed/syndication.axd?category=63d6b200-9917-4949-ae5f-1f192b8bc98b',
+    'category',
+    { categoryId: '63d6b200-9917-4949-ae5f-1f192b8bc98b', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/syndication.axd?author=anna',
+    'author',
+    { author: 'anna', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/syndication.axd?post=27aa889f-cc02-4a0e-9c73-618e4511eb4d',
+    'post',
+    { postId: '27aa889f-cc02-4a0e-9c73-618e4511eb4d', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/syndication.axd?tag=tomatoes',
+    'tag',
+    { tag: 'tomatoes', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/blog/category/Gardening.aspx',
     'category',
     { category: 'Gardening', scheme: 'https', host: 'example.com', base: ['blog'] },
