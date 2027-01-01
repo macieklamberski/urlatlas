@@ -1312,6 +1312,16 @@
   "megaphone": {
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
   },
+  "meneame": {
+    "meneame:comments": "https://www.meneame.net/comments_rss",
+    "meneame:community": "https://www.meneame.net/m/tecnologia/rss",
+    "meneame:community-comments": "https://www.meneame.net/m/tecnologia/comments_rss",
+    "meneame:posts": "https://www.meneame.net/rss",
+    "meneame:story-comments": [
+      "https://www.meneame.net/comments_rss?id=4248219",
+      "https://www.meneame.net/m/tecnologia/comments_rss?id=4248219"
+    ]
+  },
   "microblog": {
     "microblog:archive": "https://vincent.micro.blog/archive/index.json",
     "microblog:category": [
