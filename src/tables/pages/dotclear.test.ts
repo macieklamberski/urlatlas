@@ -9,6 +9,8 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/page/2', 'blog', { host: 'example.com', pageNumber: '2' }],
   ['https://example.com/archive', 'blog', { host: 'example.com' }],
   ['https://example.com/photo/archive', 'blog', { host: 'example.com', base: ['photo'] }],
+  ['https://example.com/contact', 'blog', { host: 'example.com' }],
+  ['https://example.com/photo/contact', 'blog', { host: 'example.com', base: ['photo'] }],
   ['https://example.com/tags', 'blog', { host: 'example.com' }],
   ['https://example.com/series', 'blog', { host: 'example.com' }],
   [

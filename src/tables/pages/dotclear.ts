@@ -45,6 +45,7 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}{/base*}/page/{pageNumber}',
       '{scheme}://{host}{/base*}/archive',
+      '{scheme}://{host}{/base*}/contact',
       '{scheme}://{host}{/base*}/tags',
       '{scheme}://{host}{/base*}/series',
       '{scheme}://{host}{/base*}/feed/atom',
