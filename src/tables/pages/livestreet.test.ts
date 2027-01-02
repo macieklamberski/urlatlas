@@ -96,12 +96,8 @@ const pageCases: Array<PageCase> = [
     'tag',
     { tag: 'yamaha', scheme: 'https', host: 'example.com' },
   ],
-  [
-    'https://example.com/rss/comments/1115/',
-    'topic',
-    { topicId: '1115', scheme: 'https', host: 'example.com' },
-  ],
-  ['https://example.com/rss/new/', 'new-posts', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/rss/comments/1115/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/rss/new/', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

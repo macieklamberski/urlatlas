@@ -27,12 +27,8 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/index.php?/authors/{authorId}-{name}/{page}',
     ],
   },
-  // A blog with an older feed link names a category by the id alone.
-  {
-    key: 'category',
-    main: '{scheme}://{host}{/base*}/rss.php?version={version}&category={categoryId}',
-    aliases: ['{scheme}://{host}{/base*}/rss.php?category={categoryId}'],
-  },
+  // `rss.php` names a category by the id alone, and its page needs the name too, so it reads as the
+  // home page.
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

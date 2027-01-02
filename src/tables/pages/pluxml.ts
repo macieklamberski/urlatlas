@@ -34,17 +34,8 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/tag/{tag}{/tail*}',
     ],
   },
-  // A feed names a category and an article by the id alone.
-  {
-    key: 'category',
-    main: '{scheme}://{host}{/base*}/feed.php?rss/categorie{categoryId}',
-    aliases: ['{scheme}://{host}{/base*}/feed/rss/categorie{categoryId}'],
-  },
-  {
-    key: 'article',
-    main: '{scheme}://{host}{/base*}/feed.php?rss/commentaires/article{articleId}',
-    aliases: ['{scheme}://{host}{/base*}/feed/rss/commentaires/article{articleId}'],
-  },
+  // A feed names a category and an article by the id alone, and their pages need the name too, so
+  // it reads as the home page.
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

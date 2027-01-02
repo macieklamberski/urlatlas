@@ -40,9 +40,8 @@ const pages = urlRows([
     main: '{scheme}://{host}/tag/{tag}{/tail*}',
     aliases: ['{scheme}://{host}/rss/tag/{tag}/'],
   },
-  // The feed of a topic names no blog, and the feed of new posts fits either page of them.
-  { key: 'topic', main: '{scheme}://{host}/rss/comments/{topicId}/' },
-  { key: 'new-posts', main: '{scheme}://{host}/rss/new/' },
+  // The feed of a topic names no blog, and the feed of new posts fits either page of them,
+  // so both read as the home page.
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 

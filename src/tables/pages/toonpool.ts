@@ -17,19 +17,14 @@ export const hosts = {
   ],
 }
 
-// The id decides which artist a page shows. The feed takes the name.
+// The id decides which artist a page shows. The feed holds the name alone, so it reads as the home
+// page.
 const pages = urlRows([
   {
     key: 'artist',
     main: '{scheme}://www.toonpool.com/artists/{artist}_{artistId}{/tail*}',
     aliases: ['{scheme}://{host}/artists/{artist}_{artistId}{/tail*}'],
     checks: { artistId: digitsRegex },
-  },
-  // A feed names an artist without the id.
-  {
-    key: 'artist',
-    main: '{scheme}://www.toonpool.com/feeds/artists/{artist}',
-    aliases: ['{scheme}://{host}/feeds/artists/{artist}'],
   },
   {
     key: 'collection',

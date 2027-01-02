@@ -87,14 +87,10 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/archives/12-Hello.html', 'home', { scheme: 'https', host: 'example.com' }],
   [
     'https://example.com/blog/rss.php?version=2.0&category=2',
-    'category',
-    { version: '2.0', categoryId: '2', scheme: 'https', host: 'example.com', base: ['blog'] },
+    'home',
+    { scheme: 'https', host: 'example.com' },
   ],
-  [
-    'https://example.com/blog/rss.php?category=2',
-    'category',
-    { categoryId: '2', scheme: 'https', host: 'example.com', base: ['blog'] },
-  ],
+  ['https://example.com/blog/rss.php?category=2', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

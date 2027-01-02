@@ -38,11 +38,11 @@ const pageCases: Array<PageCase> = [
   ['https://www.toonpool.com/artists/waldemar_kazak', 'home', { scheme: 'https' }],
   ['https://www.toonpool.com/', 'home', { scheme: 'https' }],
   ['https://de.toonpool.com/', 'home', { scheme: 'https', host: 'de.toonpool.com' }],
-  ['https://www.toonpool.com/feeds/artists/Erl', 'artist', { artist: 'Erl', scheme: 'https' }],
+  ['https://www.toonpool.com/feeds/artists/Erl', 'home', { scheme: 'https' }],
   [
     'https://de.toonpool.com/feeds/artists/Erl',
-    'artist',
-    { artist: 'Erl', scheme: 'https', host: 'de.toonpool.com' },
+    'home',
+    { scheme: 'https', host: 'de.toonpool.com' },
   ],
   [
     'https://www.toonpool.com/feeds/collections/1273',

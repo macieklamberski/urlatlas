@@ -73,23 +73,23 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/blog/feed.php?rss/categorie1',
-    'category',
-    { categoryId: '1', scheme: 'https', host: 'example.com', base: ['blog'] },
+    'home',
+    { scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blog/feed.php?rss/commentaires/article30',
-    'article',
-    { articleId: '30', scheme: 'https', host: 'example.com', base: ['blog'] },
+    'home',
+    { scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blog/feed/rss/categorie1',
-    'category',
-    { categoryId: '1', scheme: 'https', host: 'example.com', base: ['blog'] },
+    'home',
+    { scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blog/feed/rss/commentaires/article30',
-    'article',
-    { articleId: '30', scheme: 'https', host: 'example.com', base: ['blog'] },
+    'home',
+    { scheme: 'https', host: 'example.com' },
   ],
 ]
 
