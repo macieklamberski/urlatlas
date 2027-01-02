@@ -12,6 +12,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gets:agency' },
   ],
   [
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm?clientOrganisationID=542051',
+    { key: 'gets:agency' },
+  ],
+  ['https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm', { key: 'gets:tenders' }],
+  ['https://www.gets.govt.nz/AC/ExternalRSSFeed.htm', { key: 'gets:tenders' }],
+  [
     'https://www.gets.govt.nz/ExternalRSSFeed.htm?clientOrganisationID=542051',
     { key: 'gets:agency' },
   ],
@@ -30,7 +36,15 @@ const unclaimedUrls = ['https://www.gets.govt.nz/AC/ClientOrganisationTenders.ht
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.gets.govt.nz/ExternalRSSFeed.htm?clientOrganisationID=542051',
-    'https://www.gets.govt.nz/ExternalRSSFeed.htm?clientOrganisationID=542051',
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm?clientOrganisationID=542051',
+  ],
+  [
+    'https://www.gets.govt.nz/ExternalRSSFeed.htm',
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm',
+  ],
+  [
+    'https://www.gets.govt.nz/AC/ExternalRSSFeed.htm',
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm',
   ],
 ]
 
@@ -47,7 +61,12 @@ const feedBuildCases: Array<[GetsKey, UrlValues, string]> = [
     { agency: 'AC', organisationId: '542051' },
     'https://www.gets.govt.nz/AC/ExternalRSSFeed.htm?clientOrganisationID=542051',
   ],
-  ['tenders', {}, 'https://www.gets.govt.nz/ExternalRSSFeed.htm'],
+  [
+    'agency',
+    { organisationId: '542051' },
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm?clientOrganisationID=542051',
+  ],
+  ['tenders', {}, 'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm'],
 ]
 
 describe('gets', () => {

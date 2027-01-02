@@ -12,7 +12,24 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.gets.govt.nz/AC/ClientOrganisationTenders.htm',
     'agency',
-    { agency: 'AC', file: 'ClientOrganisationTenders.htm', scheme: 'https' },
+    { agency: 'AC', scheme: 'https' },
+  ],
+  [
+    'https://www.gets.govt.nz/AC/ClientOrganisationTenders.htm?action=close',
+    'agency',
+    { agency: 'AC', scheme: 'https' },
+  ],
+  [
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm?clientOrganisationID=542051',
+    'home',
+    { scheme: 'https' },
+  ],
+  ['https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm', 'home', { scheme: 'https' }],
+  ['https://www.gets.govt.nz/AC/ExternalRSSFeed.htm', 'home', { scheme: 'https' }],
+  [
+    'https://www.gets.govt.nz/GETS/ClientOrganisationTenders.htm',
+    'agency',
+    { agency: 'GETS', scheme: 'https' },
   ],
   [
     'https://www.gets.govt.nz/AC/ExternalTenderDetails.htm?id=35766625',
@@ -39,12 +56,17 @@ const edgePageCases: Array<PageCase> = [
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm?clientOrganisationID=542051',
+    'https://www.gets.govt.nz/ExternalIndex.htm',
+  ],
+  ['https://www.gets.govt.nz/ExternalRSSFeed.htm', 'https://www.gets.govt.nz/ExternalIndex.htm'],
+  [
     'https://www.gets.govt.nz/AC/ExternalRSSFeed.htm?clientOrganisationID=542051',
-    'https://www.gets.govt.nz/AC/ClientOrganisationTenders.htm?action=open',
+    'https://www.gets.govt.nz/AC/ClientOrganisationTenders.htm',
   ],
   [
     'https://www.gets.govt.nz/AC/ExternalTenderDetails.htm?id=35766625',
-    'https://www.gets.govt.nz/AC/ClientOrganisationTenders.htm?action=open',
+    'https://www.gets.govt.nz/AC/ClientOrganisationTenders.htm',
   ],
 ]
 
