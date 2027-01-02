@@ -8,17 +8,26 @@ const pages = urlRows([
   {
     key: 'show',
     main: '{scheme}://fountain.fm/show/{showId}',
-    aliases: ['{scheme}://play.fountain.fm/show/{showId}'],
+    aliases: [
+      '{scheme}://play.fountain.fm/show/{showId}',
+      '{scheme}://play.fountain.fm/app/show/{showId}',
+    ],
   },
   {
     key: 'album',
     main: '{scheme}://fountain.fm/album/{albumId}',
-    aliases: ['{scheme}://play.fountain.fm/album/{albumId}'],
+    aliases: [
+      '{scheme}://play.fountain.fm/album/{albumId}',
+      '{scheme}://play.fountain.fm/app/album/{albumId}',
+    ],
   },
   {
     key: 'episode',
     main: '{scheme}://fountain.fm/episode/{episodeId}',
-    aliases: ['{scheme}://play.fountain.fm/episode/{episodeId}'],
+    aliases: [
+      '{scheme}://play.fountain.fm/episode/{episodeId}',
+      '{scheme}://play.fountain.fm/app/episode/{episodeId}',
+    ],
   },
   {
     key: 'home',

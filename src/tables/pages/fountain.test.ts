@@ -27,6 +27,21 @@ const pageCases: Array<PageCase> = [
     'episode',
     { episodeId: 'VSvwKNDt7TSAu5dlv9Gf' },
   ],
+  [
+    'https://play.fountain.fm/app/show/VSvwKNDt7TSAu5dlv9Gf',
+    'show',
+    { showId: 'VSvwKNDt7TSAu5dlv9Gf' },
+  ],
+  [
+    'https://play.fountain.fm/app/album/VSvwKNDt7TSAu5dlv9Gf',
+    'album',
+    { albumId: 'VSvwKNDt7TSAu5dlv9Gf' },
+  ],
+  [
+    'https://play.fountain.fm/app/episode/VSvwKNDt7TSAu5dlv9Gf',
+    'episode',
+    { episodeId: 'VSvwKNDt7TSAu5dlv9Gf' },
+  ],
   ['https://feeds.fountain.fm/ylgvsFf522XXRkr3hiMw', 'home', { podcastId: 'ylgvsFf522XXRkr3hiMw' }],
 ]
 
@@ -45,6 +60,18 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
   [
     'https://play.fountain.fm/episode/VSvwKNDt7TSAu5dlv9Gf',
+    'https://fountain.fm/episode/VSvwKNDt7TSAu5dlv9Gf',
+  ],
+  [
+    'https://play.fountain.fm/app/show/VSvwKNDt7TSAu5dlv9Gf',
+    'https://fountain.fm/show/VSvwKNDt7TSAu5dlv9Gf',
+  ],
+  [
+    'https://play.fountain.fm/app/album/VSvwKNDt7TSAu5dlv9Gf',
+    'https://fountain.fm/album/VSvwKNDt7TSAu5dlv9Gf',
+  ],
+  [
+    'https://play.fountain.fm/app/episode/VSvwKNDt7TSAu5dlv9Gf',
     'https://fountain.fm/episode/VSvwKNDt7TSAu5dlv9Gf',
   ],
   ['https://feeds.fountain.fm/ylgvsFf522XXRkr3hiMw', 'https://fountain.fm/'],
