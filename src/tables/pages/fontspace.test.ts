@@ -8,6 +8,11 @@ const pageCases: Array<PageCase> = [
   ['https://www.fontspace.com/baka', 'designer', { designer: 'baka' }],
   ['https://www.fontspace.com/baka/~rss', 'designer', { designer: 'baka' }],
   ['https://www.fontspace.com/chop-font-f559', 'font', { slug: 'chop', fontId: '559' }],
+  [
+    'https://www.fontspace.com/glyphobet-font-foundry',
+    'designer',
+    { designer: 'glyphobet-font-foundry' },
+  ],
   ['https://www.fontspace.com/new/fonts', 'latest', {}],
   ['https://www.fontspace.com/rss', 'latest', {}],
   ['https://www.fontspace.com/category/cool', 'home', {}],
@@ -18,6 +23,10 @@ const edgePageCases: Array<PageCase> = [
 ]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.fontspace.com/glyphobet-font-foundry/~rss',
+    'https://www.fontspace.com/glyphobet-font-foundry',
+  ],
   ['https://www.fontspace.com/Ray-Larabie/~rss', 'https://www.fontspace.com/ray-larabie'],
   ['https://www.fontspace.com/rss', 'https://www.fontspace.com/new/fonts'],
   ['https://www.fontspace.com/category/cool', 'https://www.fontspace.com/'],
