@@ -26,7 +26,7 @@ const feedBuildCases: Array<[PodcastMirrorKey, UrlValues, string]> = [
   [
     'podcast',
     { folder: 'ricochet', slug: 'superfeed' },
-    'https://feeds.podcastmirror.com/superfeed',
+    'https://feeds.podcastmirror.com/ricochet/superfeed',
   ],
 ]
 
