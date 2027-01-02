@@ -481,6 +481,10 @@
       "https://www.pdawiki.com/forum/forum.php?mod=rss"
     ]
   },
+  "docswell": {
+    "docswell:latest": "https://www.docswell.com/feed/latest",
+    "docswell:user": "https://www.docswell.com/user/kota/feed"
+  },
   "docusaurus": {
     "docusaurus:blog": [
       "https://jestjs.io/blog/rss.xml",
@@ -701,6 +705,9 @@
       "https://30-day-photo.forum2x2.ru/feed/?type=atom"
     ]
   },
+  "fountain": {
+    "fountain:podcast": "https://feeds.fountain.fm/ylgvsFf522XXRkr3hiMw"
+  },
   "friendica": {
     "friendica:activity": "https://libranet.de/feed/clacke/activity",
     "friendica:comments": "https://friendica.world/feed/surazeus/comments",
@@ -829,6 +836,11 @@
     ],
     "goope:news": ["https://r.goope.jp/mizukami/feed.rss", "https://mameya.coffee/feed.rss"]
   },
+  "govdelivery": {
+    "govdelivery:account": "https://public.govdelivery.com/accounts/USFDIC/feed.rss",
+    "govdelivery:topic": "https://public.govdelivery.com/topics/USFDIC_26/feed.rss",
+    "govdelivery:widget": "https://public.govdelivery.com/accounts/USNAVYDMA/widgets/USNAVYDMA_WIDGET_1.rss"
+  },
   "grav": {
     "grav:page": ["https://getgrav.org/blog.rss", "https://getgrav.org/blog.atom"]
   },
@@ -848,6 +860,26 @@
     "habr:search": "https://habr.com/ru/rss/search/?order=date&q=%5BJabber%5D&target_type=posts",
     "habr:tag": "https://habr.com/ru/rss/tag/haskell/",
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
+  },
+  "hackerPublicRadio": {
+    "hacker-public-radio:all-episodes": [
+      "https://hackerpublicradio.org/hpr_total_rss.php",
+      "https://hackerpublicradio.org/hpr_total_ogg_rss.php"
+    ],
+    "hacker-public-radio:comments": "https://hackerpublicradio.org/comments.rss",
+    "hacker-public-radio:episodes": [
+      "https://hackerpublicradio.org/hpr_mp3_rss.php",
+      "https://hackerpublicradio.org/hpr_ogg_rss.php"
+    ],
+    "hacker-public-radio:host": [
+      "https://hackerpublicradio.org/hpr_mp3_rss.php?hostid=192",
+      "https://hackerpublicradio.org/hpr_ogg_rss.php?hostid=192"
+    ],
+    "hacker-public-radio:series": [
+      "https://hackerpublicradio.org/hpr_mp3_rss.php?series=108",
+      "https://hackerpublicradio.org/hpr_ogg_rss.php?series=108"
+    ],
+    "hacker-public-radio:upcoming-episodes": "https://hackerpublicradio.org/rss-future.php"
   },
   "hackernews": {
     "hackernews:front": "https://news.ycombinator.com/rss",
@@ -1131,6 +1163,16 @@
     "launchpad:project-bugs": "http://feeds.launchpad.net/launchpad/latest-bugs.atom",
     "launchpad:project-revisions": "http://feeds.launchpad.net/launchpad/revisions.atom"
   },
+  "leaflet": {
+    "leaflet:publication": [
+      "https://lab.leaflet.pub/rss",
+      "https://lab.leaflet.pub/atom",
+      "https://lab.leaflet.pub/json",
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/rss",
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/atom",
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/json"
+    ]
+  },
   "learnku": {
     "learnku:community": "https://learnku.com/laravel/feed",
     "learnku:site": "https://learnku.com/feed"
@@ -1178,6 +1220,10 @@
   },
   "listed": {
     "listed:blog": ["https://listed.to/@Listed/feed.rss", "https://listed.to/authors/10462/feed"]
+  },
+  "listenStyle": {
+    "listen-style:hosted-episodes": "https://listen.style/p/gochiso_3/rss/hosted",
+    "listen-style:podcast": "https://rss.listen.style/p/1minute/rss"
   },
   "livedoorBlog": {
     "livedoor-blog:category": [
@@ -2021,6 +2067,9 @@
   "soundon": {
     "soundon:podcast": "https://feeds.soundon.fm/podcasts/954689a5-3096-43a4-a80b-7810b219cef3.xml"
   },
+  "soundwise": {
+    "soundwise:soundcast": "https://app.mysoundwise.com/rss/1508293913676s"
+  },
   "sourceforge": {
     "sourceforge:activity": [
       "https://sourceforge.net/p/filezilla/activity/feed",
@@ -2195,6 +2244,9 @@
       "https://textpattern.com/rss?section=weblog",
       "https://textpattern.com/atom?section=weblog"
     ]
+  },
+  "theOldReader": {
+    "the-old-reader:profile": "https://theoldreader.com/profile/JpEncausse.rss"
   },
   "tildes": {
     "tildes:group": [
@@ -2375,6 +2427,10 @@
       "https://burnsidechurch.weebly.com/blog/feed",
       "https://ukiyaseed.weebly.com/1/feed"
     ]
+  },
+  "well": {
+    "well:conference": "https://people.well.com/conf/inkwell.vue/topics/newtopics.rss",
+    "well:topic": "https://people.well.com/conf/inkwell.vue/topics/568/recent.rss"
   },
   "wikidot": {
     "wikidot:forum-category-posts": "https://0-eetstoornissen-0.wikidot.com/feed/forum/cp-126694.xml",
@@ -2675,6 +2731,9 @@
     "youtube:popular-videos": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULPXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:shorts": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:videos": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXuqSBlHAE6Xw-yeJA0Tunw"
+  },
+  "zencast": {
+    "zencast:podcast": "https://media.zencast.fm/scaling-x/rss"
   },
   "zenfolio": {
     "zenfolio:blog": [

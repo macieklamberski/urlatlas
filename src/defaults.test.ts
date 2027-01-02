@@ -26,6 +26,8 @@ const valuesPassingChecks: UrlValues = {
   locale: 'en',
   language: 'en',
   edgeJournal: '-alice-',
+  account: 'ALICE',
+  widget: 'ALICE',
 }
 
 const getClaimedHost = ({ hosts }: Platform): string => {
