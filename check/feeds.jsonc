@@ -268,6 +268,13 @@
     "bubblelife:posts": "https://coppell.bubblelife.com/rss?c=3562544",
     "bubblelife:topic": "https://grandprairie.bubblelife.com/rss?c=35671234&t=357400"
   },
+  "buddypress": {
+    "buddypress:friends": "https://www.durecomemuri.it/forum/members/angelica/activity/friends/feed/",
+    "buddypress:group": "https://mewx.info/groups/156/feed/",
+    "buddypress:member": "https://mewx.info/members/gewire/activity/feed/",
+    "buddypress:member-groups": "https://mewx.info/members/a_deadletter/activity/groups/feed/",
+    "buddypress:site": "https://sasquatchchronicles.com/activity/feed/"
+  },
   "buttondown": {
     "buttondown:newsletter": "https://buttondown.com/jmduke/rss"
   },
@@ -370,6 +377,18 @@
       "https://spacecaptainpriya.thecomicseries.com/rss"
     ],
     "comicfury:reader": "https://comicfury.com/read/cardiac/rss"
+  },
+  "copernicus": {
+    "copernicus:journal": [
+      "https://acp.copernicus.org/xml/rss2_0.xml",
+      "https://acp.copernicus.org/xml/atom1_0.xml",
+      "https://acp.copernicus.org/xml/rss1_0.xml"
+    ],
+    "copernicus:preprint": [
+      "https://acp.copernicus.org/preprints/acp-2015-1016/acp-2015-1016-rss2_0.xml",
+      "https://egusphere.copernicus.org/preprints/2022/egusphere-2022-1/egusphere-2022-1-atom1_0.xml",
+      "https://acp.copernicus.org/preprints/14/32667/2014/acpd-14-32667-2014-rss2_0.xml"
+    ]
   },
   "cppblog": {
     "cppblog:category": "http://www.cppblog.com/erran/category/5356.html/rss",
@@ -1095,6 +1114,10 @@
     ],
     "jugem:theme": "http://jugem.jp/theme/c189/7233/rss"
   },
+  "justia": {
+    // Cloudflare asks every visitor to pass a check, so no sample can be fetched.
+    "justia:docket": false
+  },
   "kickstarter": {
     "kickstarter:page": "https://www.kickstarter.com/pages/tees.atom",
     "kickstarter:projects": "https://www.kickstarter.com/projects/feed.atom",
@@ -1175,6 +1198,10 @@
       "https://lichess.org/blog/community.atom",
       "https://lichess.org/blog/community.atom?lang=fr"
     ]
+  },
+  "liferay": {
+    "liferay:asset-publisher": "https://www.csn.es/proteccion-radiologica/supervision-y-control/actas/andalucia/-/asset_publisher/tbX5DqDjPdHo/rss",
+    "liferay:blogs": "https://www.end-sk.sk/aktuality/-/blogs/rss"
   },
   "listed": {
     "listed:blog": ["https://listed.to/@Listed/feed.rss", "https://listed.to/authors/10462/feed"]
@@ -1289,6 +1316,17 @@
   },
   "megaphone": {
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
+  },
+  "metro-publisher": {
+    "metro-publisher:all": "https://bocaratonobserver.com/api/rss/all.rss",
+    "metro-publisher:comments": "https://richmondmagazine.com/api/content/0082979a-f229-11e7-b08e-121bebc5777e/comments.rss",
+    "metro-publisher:profile": "https://bocaratonobserver.com/profiles/cuisine-scene/index.rss",
+    "metro-publisher:section": [
+      "https://richmondmagazine.com/arts-entertainment/index.rss",
+      "https://richmondmagazine.com/arts-entertainment/books/index.rss"
+    ],
+    "metro-publisher:site": "https://richmondmagazine.com/api/rss/content.rss",
+    "metro-publisher:topic": "https://richmondmagazine.com/topics/books/index.rss"
   },
   "microblog": {
     "microblog:archive": "https://vincent.micro.blog/archive/index.json",
@@ -1460,6 +1498,9 @@
       "https://cs50.noticeable.news/feed.atom",
       "https://cs50.noticeable.news/feed.json"
     ]
+  },
+  "nuget": {
+    "nuget:package": "https://www.nuget.org/packages/newtonsoft.json/atom.xml"
   },
   "observable": {
     "observable:collection": "https://api.observablehq.com/collection/@observablehq/visualization.rss",
@@ -1835,6 +1876,25 @@
       "https://qiita.com/official-columns/feed/atom/"
     ]
   },
+  "question2answer": {
+    "question2answer:activity": [
+      "https://zak.bg/feed/activity.rss",
+      "https://www.aboutcivil.org/answers/feed/activity/urban-town-planning.rss"
+    ],
+    "question2answer:answers": "https://zak.bg/feed/answers.rss",
+    "question2answer:comments": "https://zak.bg/feed/comments.rss",
+    "question2answer:hot": "https://www.sorumatix.com/feed/hot.rss",
+    "question2answer:qa": [
+      "https://zak.bg/feed/qa.rss",
+      "https://templatetoaster.com/forum/feed/qa/drupal-themes.rss"
+    ],
+    "question2answer:questions": "https://zak.bg/feed/questions.rss",
+    "question2answer:tag": "https://www.sorumatix.com/feed/tag/hangisi-planlaman%C4%B1n-%C3%B6zelliklerinden-biri-de%C4%9Fildir.rss",
+    "question2answer:unanswered": [
+      "https://zak.bg/feed/unanswered.rss",
+      "https://www.aboutcivil.org/answers/feed/unanswered/civil-engineering.rss"
+    ]
+  },
   "rakutenBlog": {
     "rakuten-blog:posts": "https://api.plaza.rakuten.ne.jp/buntankingdam/rss/"
   },
@@ -2168,6 +2228,37 @@
   "teletype": {
     "teletype:posts": ["https://teletype.in/rss/durov", "https://teletype.in/atom/durov"]
   },
+  "telligent": {
+    "telligent:blog": [
+      "https://communityhub.sage.com/us/sage300/b/sage_300_erp_supporthub/rss",
+      "https://communityhub.sage.com/us/sage300/b/sage_300_erp_supporthub/atom",
+      "https://www.dotnetzone.gr/cs/blogs/birbilis/rss.aspx"
+    ],
+    "telligent:blog-comments": [
+      "https://communityhub.sage.com/us/sage300/b/sage_300_erp_supporthub/rsscomments",
+      "https://www.amino.dk/blogs/aagaardlund/rsscomments.aspx"
+    ],
+    "telligent:blogs": [
+      "https://communityhub.sage.com/us/sage300/b/mainfeed",
+      "https://www.dotnetzone.gr/cs/blogs/MainFeed.aspx"
+    ],
+    "telligent:forum": [
+      "https://cancerchat.cancerresearchuk.org/f/living-with-cancer/rss",
+      "https://www.amino.dk/forums/rss.aspx?ForumID=10"
+    ],
+    "telligent:forum-posts": "https://cancerchat.cancerresearchuk.org/f/living-with-cancer/rss?Threadless=1",
+    "telligent:forums": "https://www.amino.dk/forums/aggregaterss.aspx?Mode=0",
+    "telligent:gallery": "https://communityhub.sage.com/ca/sage_50/m/sage50-ca-support-videos/rss",
+    "telligent:member": [
+      "https://cancerchat.cancerresearchuk.org/members/jovan/activities/rss",
+      "https://www.amino.dk/members/0xKlein/activities/rss.aspx"
+    ],
+    "telligent:site": "https://communityhub.sage.com/us/sage300/rss",
+    "telligent:thread": [
+      "https://communityhub.sage.com/es/sage-x3/f/discusion-general/272499/columnas-en-busqueda-lateral/rss",
+      "https://www.dotnetzone.gr/cs/forums/rss.aspx?ForumID=10&PostID=6928"
+    ]
+  },
   "tender": {
     "tender:comments": [
       "https://robotlegs.tenderapp.com/comments/recent.atom",
@@ -2195,6 +2286,18 @@
       "https://textpattern.com/rss?section=weblog",
       "https://textpattern.com/atom?section=weblog"
     ]
+  },
+  "the-conversation": {
+    "the-conversation:author": "https://theconversation.com/profiles/bo-petersson-2484745/articles.atom",
+    "the-conversation:column": "https://theconversation.com/columns/adam-kucharski-92561.atom",
+    "the-conversation:home-page": "https://theconversation.com/global/home-page.atom",
+    "the-conversation:institution": "https://theconversation.com/institutions/baylor-university-1084/articles.atom",
+    "the-conversation:language": "https://theconversation.com/articles.atom?language=fr",
+    "the-conversation:news": "https://theconversation.com/us/technology/news.atom",
+    "the-conversation:region": "https://theconversation.com/us/articles.atom",
+    "the-conversation:section": "https://theconversation.com/us/technology/articles.atom",
+    "the-conversation:site": "https://theconversation.com/articles.atom",
+    "the-conversation:topic": "https://theconversation.com/topics/15m-1653/articles.atom"
   },
   "tildes": {
     "tildes:group": [
@@ -2635,6 +2738,12 @@
       "https://developer.wpengine.com/tag/blocks/feed/rdf/",
       "https://developer.wpengine.com/tag/blocks/?feed=rdf"
     ]
+  },
+  "wpforo": {
+    "wpforo:forum": "https://egpu.io/forums/?type=rss2&forum=41&topic=0",
+    "wpforo:posts": "https://egpu.io/forums/?type=rss2&forum=g&topic=g",
+    "wpforo:topic": "https://egpu.io/forums/?type=rss2&forum=41&topic=98",
+    "wpforo:topics": "https://egpu.io/forums/?type=rss2&forum=g"
   },
   "writeas": {
     "writeas:blog": "https://write.as/matt/feed/",
