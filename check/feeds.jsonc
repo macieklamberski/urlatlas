@@ -334,6 +334,11 @@
     "civicplus:photo-gallery": "https://town.medfield.net/RSSFeed.aspx?ModID=53&CID=All-0",
     "civicplus:real-estate": "https://apachejunctionaz.gov/RSSFeed.aspx?ModID=64&CID=All-0"
   },
+  "cmsMadeSimpleForge": {
+    "cms-made-simple-forge:latest-files": "https://dev.cmsmadesimple.org/project/latest_files.rss",
+    "cms-made-simple-forge:latest-projects": "https://dev.cmsmadesimple.org/project/latest_registrations.rss",
+    "cms-made-simple-forge:project-files": "https://dev.cmsmadesimple.org/projects/youtubeplayer.rss"
+  },
   "cnblogs": {
     "cnblogs:posts": [
       "https://www.cnblogs.com/vamei/rss",
