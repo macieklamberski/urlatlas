@@ -20,6 +20,10 @@
     "acomics:issues": "https://acomics.ru/~TheSweetBerries/rss",
     "acomics:subscriptions": "https://acomics.ru/-Lilim/rss"
   },
+  "activerain": {
+    "activerain:all-posts": "https://activerain.com/index.rss",
+    "activerain:posts": "https://activerain.com/blogs/debe/rss"
+  },
   "aladin": {
     "aladin:category": false, // Aladin's CDN answers 403 to datacenter addresses.
     "aladin:posts": false // Aladin's CDN answers 403 to datacenter addresses.
@@ -633,6 +637,9 @@
   },
   "feedburner": {
     "feedburner:feed": "https://feeds.feedburner.com/GoogleOnlineSecurityBlog"
+  },
+  "feedpress": {
+    "feedpress:feed": "https://feedpress.me/sixcolors"
   },
   "fireside": {
     "fireside:blog": "https://nintendodispatch.fireside.fm/articles/rss",
@@ -1251,6 +1258,15 @@
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
     "lobsters:user-stories": "https://lobste.rs/~pushcx/stories.rss"
   },
+  "logosSermons": {
+    "logos-sermons:channel": "https://sermons.logos.com/api/channels/2615641/feed"
+  },
+  "loomji": {
+    "loomji:commune": "https://www.loomji.fr/rss/?code_insee=75056",
+    "loomji:department": "https://www.loomji.fr/rss/?code_dep=33",
+    "loomji:region": "https://www.loomji.fr/rss/?region=bretagne",
+    "loomji:site": "https://www.loomji.fr/rss/"
+  },
   "mailArchive": {
     "mail-archive:list": [
       "https://www.mail-archive.com/gnupg-users@gnupg.org/maillist.xml",
@@ -1270,6 +1286,14 @@
   },
   "mataroa": {
     "mataroa:blog": "https://hey.mataroa.blog/rss/"
+  },
+  "mathnet": {
+    "mathnet:all-recent-issues": "https://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang=eng",
+    "mathnet:conferences": "https://www.mathnet.ru/rss/rssConference.phtml?option_lang=eng",
+    "mathnet:last-issue": "https://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid=rm&option_lang=eng",
+    "mathnet:recent-issues": "https://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid=rm&option_lang=eng",
+    "mathnet:seminars": "https://www.mathnet.ru/rss/rssSeminars.phtml?option_lang=eng",
+    "mathnet:videos": "https://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang=eng"
   },
   "mediawiki": {
     "mediawiki:history": "https://www.mediawiki.org/w/index.php?title=Manual%3A%24wgFeed&action=history&feed=atom",
@@ -1563,6 +1587,21 @@
       "https://etoileinfos.overblog.fr/rss"
     ]
   },
+  "ozbargain": {
+    "ozbargain:brand": "https://www.cheapies.nz/brand/twinings/feed",
+    "ozbargain:category": "https://www.cheapies.nz/cat/travel/feed",
+    "ozbargain:competition-group": "https://www.cheapies.nz/competition/draw/feed",
+    "ozbargain:competitions": "https://www.cheapies.nz/competition/feed",
+    "ozbargain:deals": "https://www.cheapies.nz/deals/feed",
+    "ozbargain:freebies": "https://www.cheapies.nz/freebies/feed",
+    "ozbargain:front-page": "https://www.cheapies.nz/feed",
+    "ozbargain:location": "https://www.cheapies.nz/location/vietnam/feed",
+    "ozbargain:popular-deals": "https://www.cheapies.nz/deals/popular/feed",
+    "ozbargain:product": "https://www.cheapies.nz/product/xiaomi-redmi-note-9s/feed",
+    "ozbargain:seller": false, // Only OzBargain has sellers, and it answers 403 to a plain request.
+    "ozbargain:store": "https://www.cheapies.nz/deals/jetstar.com/feed",
+    "ozbargain:tag": "https://www.cheapies.nz/tag/world-pepperoni-day/feed"
+  },
   "packagist": {
     "packagist:extension-releases": [
       "https://packagist.org/feeds/extension-releases.rss",
@@ -1718,6 +1757,12 @@
   "podomatic": {
     "podomatic:show": "https://0282.podomatic.com/rss2.xml"
   },
+  "podplayStudio": {
+    "podplay-studio:podcast": "https://rss.podplaystudio.com/999.xml"
+  },
+  "poesieRacconti": {
+    "poesieracconti:author": "https://www.poesieracconti.it/rss/vincenzo63.xml"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
@@ -1734,6 +1779,18 @@
       "https://www.thisweekinphoto.com/feed/podcast/"
     ]
   },
+  "presseportal": {
+    "presseportal:category": "https://www.presseportal.de/rss/politik.rss2",
+    "presseportal:newsroom": "https://www.presseportal.de/rss/pm_6344.rss2",
+    "presseportal:office": "https://www.presseportal.de/rss/dienststelle_6313.rss2",
+    "presseportal:police": "https://www.presseportal.de/rss/polizei.rss2",
+    "presseportal:police-region": "https://www.presseportal.de/rss/polizei/r/Aalen.rss2",
+    "presseportal:police-service": "https://www.presseportal.de/rss/polizei/typ/3.rss2",
+    "presseportal:police-state": "https://www.presseportal.de/rss/polizei/laender/2.rss2",
+    "presseportal:region": "https://www.presseportal.de/rss/r/Hamburg.rss2",
+    "presseportal:site": "https://www.presseportal.de/rss/presseportal.rss2",
+    "presseportal:topic": "https://www.presseportal.de/rss/st/YouTube.rss2"
+  },
   "prlog": {
     "prlog:press-releases": "https://pressroom.prlog.org/AvantiPress/latest.xml"
   },
@@ -1749,6 +1806,10 @@
   "producthunt": {
     "producthunt:category": "https://www.producthunt.com/feed?category=developer-tools",
     "producthunt:products": "https://www.producthunt.com/feed"
+  },
+  "project365": {
+    "project-365:latest-photos": "https://365project.org/browse/latest/feed",
+    "project-365:photos": "https://365project.org/annymalla/feed"
   },
   "promodj": {
     "promodj:blog": "https://promodj.com/maxigroove/blog.xml",
