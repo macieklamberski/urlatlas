@@ -1904,6 +1904,9 @@
     "rubygems:latest-gems": "https://rubygems.org/gems.atom",
     "rubygems:versions": "https://rubygems.org/gems/rails/versions.atom"
   },
+  "runalyze": {
+    "runalyze:athlete": "https://runalyze.com/athlete/albatros/feed"
+  },
   "sakuraBlog": {
     "sakura-blog:posts": [
       "http://cwtokyo.sblo.jp/index20.rdf",
