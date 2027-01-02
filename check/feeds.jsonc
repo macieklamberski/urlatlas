@@ -988,6 +988,16 @@
       "https://huffduffer.com/search/json?q=podcast"
     ]
   },
+  "hypothesis": {
+    "hypothesis:tag": [
+      "https://hypothes.is/stream.atom?tags=annotation",
+      "https://hypothes.is/stream.rss?tags=annotation"
+    ],
+    "hypothesis:user": [
+      "https://hypothes.is/stream.atom?user=jeremydean",
+      "https://hypothes.is/stream.rss?user=jeremydean"
+    ]
+  },
   "insanejournal": {
     "insanejournal:posts": [
       "https://squeaky.insanejournal.com/data/rss",
