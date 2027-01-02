@@ -4,7 +4,7 @@ import { digitsRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['zestedesavoir.com', 'www.zestedesavoir.com'] }
 
-const checks = { topicId: digitsRegex, contentId: digitsRegex }
+const checks = { contentId: digitsRegex }
 
 // The feeds of a tag and of a forum name it by a number that only the markup of its page holds, so
 // a feed with one reads as the page of all forums. `/articles/` and `/tutoriels/` redirect to the
@@ -55,11 +55,7 @@ const pages = urlRows([
   {
     key: 'site',
     main: '{scheme}://zestedesavoir.com',
-    aliases: [
-      '{scheme}://zestedesavoir.com/bibliotheque{/tail*}',
-      '{scheme}://zestedesavoir.com/bibliotheque/?type={type}',
-      '{scheme}://zestedesavoir.com/bibliotheque/?type=',
-    ],
+    aliases: ['{scheme}://zestedesavoir.com/bibliotheque{/tail*}{?type}'],
   },
 ])
 

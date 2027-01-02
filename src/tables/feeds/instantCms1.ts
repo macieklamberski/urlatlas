@@ -32,5 +32,5 @@ const feeds = feedRows([
 ])
 
 export const instantCms1 = defineFeedUrls('instant-cms-1', feeds, {
-  checks: { adId: digitsRegex, itemId: digitsRegex, categoryId: digitsRegex },
+  checks: { categoryId: digitsRegex },
 })

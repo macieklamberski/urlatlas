@@ -1,11 +1,9 @@
+import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { digitsRegex } from '../../utils/urls.js'
 
-// A language code, as `fr` or `pt-br`.
-const languageRegex = /^[a-z]{2}(?:-[a-z]{2})?$/i
-
-const checks = { postId: digitsRegex, language: languageRegex }
+const checks = { postId: digitsRegex, language: isLocale }
 
 // A blog runs on its own domain and is known only by its markup, so its feeds are built here but
 // not claimed.

@@ -3,7 +3,7 @@ import { feedRows } from '../../utils/rows.js'
 import { digitsRegex } from '../../utils/urls.js'
 import { hosts } from '../pages/zesteDeSavoir.js'
 
-const checks = { tagId: digitsRegex, forumId: digitsRegex }
+const checks = { tagId: digitsRegex }
 
 const feeds = feedRows([
   {

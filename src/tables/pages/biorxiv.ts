@@ -1,6 +1,5 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
 
 export const hosts = {
   exact: [
@@ -12,8 +11,6 @@ export const hosts = {
     'connect.medrxiv.org',
   ],
 }
-
-export const checks = { collectionId: digitsRegex, channelId: digitsRegex }
 
 // The feed of a subject writes its name with underscores, and a bioRxiv page with hyphens, so a
 // subject feed reads as the page of all articles. medRxiv runs on the same software and has no
@@ -54,4 +51,4 @@ const pages = urlRows([
   },
 ])
 
-export const biorxiv = definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } })
+export const biorxiv = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })

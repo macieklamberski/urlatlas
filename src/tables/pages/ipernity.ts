@@ -5,10 +5,8 @@ import { digitsRegex } from '../../utils/urls.js'
 export const hosts = { exact: ['www.ipernity.com', 'ipernity.com', 'api.ipernity.com'] }
 
 export const checks = {
-  albumId: digitsRegex,
   photoId: digitsRegex,
   articleId: digitsRegex,
-  topicId: digitsRegex,
 }
 
 // A feed names a user or a group by the name in its pages or by its number, and a page opens under

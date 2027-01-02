@@ -12,6 +12,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.com/blogs', 'section', { host: 'example.com', section: 'blogs' }],
   ['https://example.com/board', 'section', { host: 'example.com', section: 'board' }],
+  ['https://example.com/board/readme.html', 'section', { host: 'example.com', section: 'board' }],
   ['https://example.com/catalog', 'section', { host: 'example.com', section: 'catalog' }],
   ['https://example.com/comments', 'section', { host: 'example.com', section: 'comments' }],
   ['https://example.com/forum', 'section', { host: 'example.com', section: 'forum' }],

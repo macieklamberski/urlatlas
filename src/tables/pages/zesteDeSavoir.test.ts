@@ -22,7 +22,12 @@ const pageCases: Array<PageCase> = [
   ['https://zestedesavoir.com/billets/123/example/', 'opinions', { contentId: '123' }],
   ['https://zestedesavoir.com/', 'site', {}],
   ['https://zestedesavoir.com/bibliotheque/', 'site', {}],
-  ['https://zestedesavoir.com/bibliotheque/?type=', 'site', {}],
+  ['https://zestedesavoir.com/bibliotheque/?type=', 'site', { type: '' }],
+  [
+    'https://zestedesavoir.com/bibliotheque/informatique/?type=article',
+    'site',
+    { type: 'article' },
+  ],
   ['https://zestedesavoir.com/bibliotheque/?type=opinion', 'site', { type: 'opinion' }],
   ['https://zestedesavoir.com/forums/flux/sujets/rss/', 'forums', {}],
   ['https://zestedesavoir.com/forums/flux/sujets/atom/', 'forums', {}],

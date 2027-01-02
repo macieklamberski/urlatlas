@@ -2,7 +2,7 @@ import { isString } from 'trousse'
 import type { UrlValues } from 'urlmason'
 import { defineFeedUrls, withFeedBuildHooks } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { checks, hosts } from '../pages/biorxiv.js'
+import { hosts } from '../pages/biorxiv.js'
 
 const feeds = feedRows([
   { key: 'all', main: '{scheme}://connect.biorxiv.org/biorxiv_xml.php?subject=all' },
@@ -36,6 +36,6 @@ const writeFeedSubject = (values: UrlValues): UrlValues => {
   return { ...values, subject: shortSubjects[feedSubject] ?? feedSubject }
 }
 
-export const biorxiv = withFeedBuildHooks(defineFeedUrls('biorxiv', feeds, { hosts, checks }), {
+export const biorxiv = withFeedBuildHooks(defineFeedUrls('biorxiv', feeds, { hosts }), {
   values: writeFeedSubject,
 })
