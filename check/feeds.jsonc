@@ -255,6 +255,9 @@
   "bluesky": {
     "bluesky:posts": "https://bsky.app/profile/jay.bsky.team/rss"
   },
+  "blurayDisc": {
+    "bluray-disc:blog": "https://bluray-disc.de/rss.php?type=blog&uid=10361"
+  },
   "bookwyrm": {
     "bookwyrm:activity": "https://bookwyrm.social/user/mouse/rss",
     "bookwyrm:comments": "https://bookwyrm.social/user/mouse/rss-comments",
@@ -288,6 +291,11 @@
     "captivate:latest": "https://feeds.captivate.fm/theknurdproject/latest/",
     "captivate:network": "https://feeds.captivate.fm/n/iacast-network/",
     "captivate:podcast": "https://feeds.captivate.fm/school-of-podcasting/"
+  },
+  "cargo": {
+    "cargo:gallery": "https://cargocollective.com/gallery/rss",
+    "cargo:site": "https://hronik.cargo.site/rss",
+    "cargo:user": "https://cargocollective.com/rss/mondrian"
   },
   "castopod": {
     "castopod:podcast": "https://castopod.it/@PlinPlon/feed.xml"
@@ -370,6 +378,11 @@
       "https://spacecaptainpriya.thecomicseries.com/rss"
     ],
     "comicfury:reader": "https://comicfury.com/read/cardiac/rss"
+  },
+  "courtlistener": {
+    "courtlistener:docket": "https://www.courtlistener.com/docket/4214664/feed/",
+    "courtlistener:opinions": "https://www.courtlistener.com/feed/court/scotus/",
+    "courtlistener:podcast": "https://www.courtlistener.com/podcast/court/scotus/"
   },
   "cppblog": {
     "cppblog:category": "http://www.cppblog.com/erran/category/5356.html/rss",
@@ -686,6 +699,10 @@
       "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom",
       "https://bricksinmotion.com/forums/feed/rss/topic/10043/"
     ]
+  },
+  "fontspace": {
+    "fontspace:designer": "https://www.fontspace.com/baka/~rss",
+    "fontspace:latest": "https://www.fontspace.com/rss"
   },
   "forumotion": {
     "forumotion:forum": [
@@ -1467,6 +1484,14 @@
     "observable:recent": "https://api.observablehq.com/documents/public.rss",
     "observable:trending": "https://api.observablehq.com/documents/trending.rss"
   },
+  "obsidianCommunity": {
+    "obsidian-community:category": "https://community.obsidian.md/categories/tasks/feed.xml",
+    "obsidian-community:plugin": "https://community.obsidian.md/plugins/homepage/feed.xml",
+    "obsidian-community:plugins": "https://community.obsidian.md/plugins/feed.xml",
+    "obsidian-community:theme": "https://community.obsidian.md/themes/minimal/feed.xml",
+    "obsidian-community:themes": "https://community.obsidian.md/themes/feed.xml",
+    "obsidian-community:user": "https://community.obsidian.md/users/akifyss/feed.xml"
+  },
   "ocnk": {
     "ocnk:diary": "https://fukudasyouten.ocnk.me/rss.php?type=diary",
     "ocnk:news": "https://nimu.salon.tm/rss.php?type=news",
@@ -1479,6 +1504,11 @@
       "https://athloncoffee.ocnk.net/rss/rss.php",
       "https://www.nect-shop.net/rss/rss.php"
     ]
+  },
+  "ocremix": {
+    "ocremix:artist": "https://ocremix.org/artist/1/yuzo-koshiro/rss/remixes",
+    "ocremix:latest": "https://ocremix.org/feeds/ten20/",
+    "ocremix:torrents": "https://ocremix.org/torrents/rss"
   },
   "odoo": {
     "odoo:blog": "https://www.odoo.com/blog/odoo-news-5/feed"
@@ -1904,6 +1934,9 @@
     "rubygems:latest-gems": "https://rubygems.org/gems.atom",
     "rubygems:versions": "https://rubygems.org/gems/rails/versions.atom"
   },
+  "runalyze": {
+    "runalyze:athlete": "https://runalyze.com/athlete/albatros/feed"
+  },
   "sakuraBlog": {
     "sakura-blog:posts": [
       "http://cwtokyo.sblo.jp/index20.rdf",
@@ -2234,6 +2267,9 @@
     "togetter:hot": "https://togetter.com/rss/hot",
     "togetter:news": "https://togetter.com/rss/news",
     "togetter:recent": "https://togetter.com/rss/recent"
+  },
+  "tradevenue": {
+    "tradevenue:user": "https://tradevenue.se/@sparaklokt/rss"
   },
   "transistor": {
     "transistor:podcast": "https://feeds.transistor.fm/build-your-saas"
