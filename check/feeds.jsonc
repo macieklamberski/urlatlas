@@ -222,6 +222,11 @@
     "blogia:comments": "https://ecoboletin.blogia.com/comentarios.xml",
     "blogia:posts": "https://39x28.blogia.com/feed.xml"
   },
+  "blogmn": {
+    "blogmn:all-posts": "https://www.blogmn.net/feeds/posts/",
+    "blogmn:comments": "https://borgotsoi.blogmn.net/feeds/comments/",
+    "blogmn:posts": "https://borgotsoi.blogmn.net/feeds/posts/"
+  },
   "blogspot": {
     "blogspot:comments": [
       "https://security.googleblog.com/feeds/comments/default",
@@ -328,6 +333,11 @@
     "civicplus:pages": "https://co.lucas.oh.us/RSSFeed.aspx?ModID=76&CID=All-0",
     "civicplus:photo-gallery": "https://town.medfield.net/RSSFeed.aspx?ModID=53&CID=All-0",
     "civicplus:real-estate": "https://apachejunctionaz.gov/RSSFeed.aspx?ModID=64&CID=All-0"
+  },
+  "cmsMadeSimpleForge": {
+    "cms-made-simple-forge:latest-files": "https://dev.cmsmadesimple.org/project/latest_files.rss",
+    "cms-made-simple-forge:latest-projects": "https://dev.cmsmadesimple.org/project/latest_registrations.rss",
+    "cms-made-simple-forge:project-files": "https://dev.cmsmadesimple.org/projects/youtubeplayer.rss"
   },
   "cnblogs": {
     "cnblogs:posts": [
@@ -611,6 +621,11 @@
       "https://caritas.estranky.sk/rss/slices/s/11/data.xml"
     ]
   },
+  "everything2": {
+    "everything2:cool-archive": "https://everything2.com/node/ticker/Cool+Archive+Atom+Feed",
+    "everything2:user-writeups": "https://everything2.com/node/ticker/New+Writeups+Atom+Feed?foruser=etouffee",
+    "everything2:writeups": "https://everything2.com/node/ticker/New+Writeups+Atom+Feed"
+  },
   "exblog": {
     "exblog:category": [
       "https://petitcc.exblog.jp/i2/index.xml",
@@ -837,6 +852,19 @@
     "greasy-fork:updated": "https://api.greasyfork.org/en/scripts.atom?sort=updated",
     "greasy-fork:user": "https://api.greasyfork.org/en/scripts.atom?by=1076667&filter_locale=0"
   },
+  "growstuff": {
+    "growstuff:comments": "https://www.growstuff.org/comments.rss",
+    "growstuff:crops": "https://www.growstuff.org/crops.rss",
+    "growstuff:harvests": "https://www.growstuff.org/harvests.rss",
+    "growstuff:member": "https://www.growstuff.org/members/shiny.rss",
+    "growstuff:member-harvests": "https://www.growstuff.org/members/shiny/harvests.rss",
+    "growstuff:member-plantings": "https://www.growstuff.org/members/shiny/plantings.rss",
+    "growstuff:member-posts": "https://www.growstuff.org/members/shiny/posts.rss",
+    "growstuff:member-seeds": "https://www.growstuff.org/members/shiny/seeds.rss",
+    "growstuff:plantings": "https://www.growstuff.org/plantings.rss",
+    "growstuff:posts": "https://www.growstuff.org/posts.rss",
+    "growstuff:seeds": "https://www.growstuff.org/seeds.rss"
+  },
   "habr": {
     "habr:articles": "https://habr.com/ru/rss/articles/",
     "habr:comments": "https://habr.com/ru/rss/publications/440736/",
@@ -1038,6 +1066,14 @@
     "ivoox:group": "https://www.ivoox.com/en/feed_fl_281_1.xml",
     "ivoox:playlist": "https://www.ivoox.com/en/itunes-feed_fp_2156902-_24062013_1.xml",
     "ivoox:podcast": "https://feeds.ivoox.com/feed_fg_f1106_filtro_1.xml"
+  },
+  "jamroom": {
+    "jamroom:blog": "https://metaldevastationradio.com/feed/blog",
+    "jamroom:forum": "https://metaldevastationradio.com/feed/forum",
+    "jamroom:profile-blog": "https://metaldevastationradio.com/feed/blog/thebeast",
+    "jamroom:profile-forum": "https://metaldevastationradio.com/feed/forum/thebeast",
+    "jamroom:profile-timeline": "https://metaldevastationradio.com/feed/timeline/thebeast",
+    "jamroom:timeline": "https://metaldevastationradio.com/feed/timeline"
   },
   "jellypod": {
     "jellypod:podcast": "https://der-dms-podcast.jellypod.com/rss"
@@ -1443,6 +1479,17 @@
     "nodebb:recent": "https://community.nodebb.org/recent.rss",
     "nodebb:topic": "https://community.nodebb.org/topic/180.rss"
   },
+  "nordicNewsrooms": {
+    "nordic-newsrooms:announcements": "https://www.sttinfo.fi/rss/announcements/latest",
+    "nordic-newsrooms:publisher-announcements": "https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795",
+    "nordic-newsrooms:publisher-releases": [
+      "https://www.sttinfo.fi/rss/releases/latest?publisherId=1624",
+      "https://kommunikasjon.ntb.no/rss/releases/latest?publisherId=17848594",
+      "https://via.ritzau.dk/rss/releases/latest?publisherId=90363",
+      "https://via.tt.se/rss/releases/latest?publisherId=3237313"
+    ],
+    "nordic-newsrooms:releases": "https://www.sttinfo.fi/rss/releases/latest"
+  },
   "note": {
     "note:blog": "https://note.com/info/rss",
     "note:featured": "https://note.com/rss",
@@ -1615,6 +1662,15 @@
     "peertube:channel": "https://framatube.org/feeds/videos.xml?videoChannelName=joinpeertube",
     "peertube:channel-podcast": "https://framatube.org/feeds/podcast/videos.xml?videoChannelId=2215",
     "peertube:instance": "https://framatube.org/feeds/videos.xml"
+  },
+  "photo35": {
+    "35photo:community": "https://35photo.pro/rss/community_768.xml",
+    "35photo:new-photos": "https://35photo.pro/rss/photo_new.xml",
+    "35photo:photo-of-the-day": "https://35photo.pro/rss/photo_day.xml",
+    "35photo:user": [
+      "https://35photo.pro/rss/user_30370.xml",
+      "https://35photo.ru/rss/user_30370.xml"
+    ]
   },
   "phpbb": {
     "phpbb:active-topics": "https://forum.mxlinux.org/feed.php?mode=topics_active",
@@ -1894,6 +1950,9 @@
       "https://watchmaker-bugs.idea.informer.com/proj/rss"
     ]
   },
+  "rgbstock": {
+    "rgbstock:user": "https://www.rgbstock.com/rss/lusi"
+  },
   "royalroad": {
     "royalroad:fiction": "https://www.royalroad.com/syndication/21220"
   },
@@ -1929,6 +1988,13 @@
     "sapo-blogs:tag": [
       "https://estadosentido.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa",
       "https://streetart.blogs.sapo.pt/data/rss?tag=gotos"
+    ]
+  },
+  "savane": {
+    "savane:news": [
+      "https://savannah.gnu.org/news/atom.php?group=texinfo",
+      "https://savannah.gnu.org/news/atom.php?group_id=1548",
+      "https://puszcza.gnu.org.ua/news/atom.php?group=direvent"
     ]
   },
   "seesaa": {
@@ -2138,6 +2204,9 @@
     ],
     "steam:news-collection": "https://store.steampowered.com/feeds/news/collection/steam",
     "steam:weekly-top-sellers": "https://store.steampowered.com/feeds/weeklytopsellers.xml"
+  },
+  "strikingly": {
+    "strikingly:blog": "https://upgplus.mystrikingly.com/blog/feed.xml"
   },
   "substack": {
     "substack:newsletter": [
