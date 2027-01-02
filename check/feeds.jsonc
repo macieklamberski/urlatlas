@@ -39,6 +39,16 @@
   "applePodcasts": {
     "apple-podcasts:podcast": "https://feeds.simplecast.com/Sl5CSM3S"
   },
+  "aps": {
+    "aps:accepted": "https://feeds.aps.org/rss/accepted/pre.xml",
+    "aps:all-suggestions": "https://feeds.aps.org/rss/allsuggestions.xml",
+    "aps:journal": [
+      "https://feeds.aps.org/rss/recent/prl.xml",
+      "https://feeds.aps.org/rss/recent/prstab.xml"
+    ],
+    "aps:section": "https://feeds.aps.org/rss/tocsec/PRL-NuclearPhysics.xml",
+    "aps:suggestions": "https://feeds.aps.org/rss/prlsuggestions.xml"
+  },
   "arena": {
     "arena:channel": "https://www.are.na/meg-miller/good-sign-offs/feed/rss",
     "arena:editorial": "https://www.are.na/editorial/feed/rss",
@@ -53,6 +63,10 @@
       "https://www.artstation.com/artwork.rss?sorting=latest"
     ],
     "artstation:portfolio": "https://www.artstation.com/rossdraws.rss"
+  },
+  "arxiv": {
+    "arxiv:author": "https://arxiv.org/a/zhu_c_1.atom",
+    "arxiv:category": ["https://rss.arxiv.org/rss/cs.CL", "https://rss.arxiv.org/atom/cs.CL"]
   },
   "atwiki": {
     "atwiki:new-pages": "https://w.atwiki.jp/aniwotawiki/rss10_new.xml",
@@ -176,6 +190,15 @@
   "bing": {
     "bing:news": "https://www.bing.com/news/search?q=rss&format=rss",
     "bing:search": "https://www.bing.com/search?q=rss&format=rss"
+  },
+  "biorxiv": {
+    "biorxiv:all": "https://connect.biorxiv.org/biorxiv_xml.php?subject=all",
+    "biorxiv:channel": "https://connect.biorxiv.org/group/feed/12",
+    "biorxiv:collection": "https://connect.biorxiv.org/relate/feed/181",
+    "biorxiv:medrxiv-all": "https://connect.medrxiv.org/medrxiv_xml.php?subject=all",
+    "biorxiv:medrxiv-collection": "https://connect.medrxiv.org/relate/feed/181",
+    "biorxiv:medrxiv-subject": "https://connect.medrxiv.org/medrxiv_xml.php?subject=oncology",
+    "biorxiv:subject": "https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience"
   },
   "bitchute": {
     "bitchute:channel": "https://api.bitchute.com/feeds/rss/channel/bcsupport/"
@@ -494,6 +517,45 @@
     "dokuwiki:namespace": "https://wiki.php.net/feed.php?ns=rfc",
     "dokuwiki:namespace-pages": "https://wiki.php.net/feed.php?mode=list&ns=rfc",
     "dokuwiki:recent-changes": "https://wiki.php.net/feed.php"
+  },
+  "dotclear": {
+    "dotclear:category": [
+      "https://open-time.net/feed/category/Dotclear/Plugins/atom",
+      "https://open-time.net/feed/category/Dotclear/Plugins/rss2"
+    ],
+    "dotclear:category-comments": [
+      "https://open-time.net/feed/category/Dotclear/atom/comments",
+      "https://open-time.net/feed/category/Dotclear/rss2/comments"
+    ],
+    "dotclear:comments": [
+      "https://open-time.net/feed/atom/comments",
+      "https://open-time.net/feed/rss2/comments"
+    ],
+    "dotclear:language": [
+      "https://open-time.net/feed/fr/atom",
+      "https://open-time.net/feed/fr/rss2"
+    ],
+    "dotclear:post-comments": [
+      "https://open-time.net/feed/atom/comments/17047",
+      "https://open-time.net/feed/rss2/comments/17047"
+    ],
+    "dotclear:posts": ["https://open-time.net/feed/atom", "https://open-time.net/feed/rss2"],
+    "dotclear:series": [
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/atom",
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/rss2"
+    ],
+    "dotclear:series-comments": [
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/atom/comments",
+      "https://open-time.net/feed/serie/Mini%20PC%20-%20petit%20pas/rss2/comments"
+    ],
+    "dotclear:tag": [
+      "https://open-time.net/feed/tag/dotclear/atom",
+      "https://open-time.net/feed/tag/dotclear/rss2"
+    ],
+    "dotclear:tag-comments": [
+      "https://open-time.net/feed/tag/dotclear/atom/comments",
+      "https://open-time.net/feed/tag/dotclear/rss2/comments"
+    ]
   },
   "douban": {
     "douban:book-reviews": "https://www.douban.com/feed/review/book",
@@ -971,6 +1033,18 @@
     ],
     "insanejournal:userpics": "https://ela.insanejournal.com/data/userpics"
   },
+  "instantCms1": {
+    "instant-cms-1:articles": [
+      "https://dokuchaevsk.info/rss/content/all/feed.rss",
+      "https://www.realbrest.by/rss/content/all/feed.rss"
+    ],
+    "instant-cms-1:category": "https://dokuchaevsk.info/rss/content/2/feed.rss",
+    "instant-cms-1:item-comments": [
+      "https://dokuchaevsk.info/rss/comments/boarditem-5482/feed.rss",
+      "https://www.realbrest.by/rss/comments/article-95402/feed.rss"
+    ],
+    "instant-cms-1:section": "https://dokuchaevsk.info/rss/blogs/all/feed.rss"
+  },
   "instatus": {
     "instatus:history": [
       "https://status.mastodon.social/history.rss",
@@ -997,6 +1071,48 @@
     "internet-archive:search": [
       "https://archive.org/services/collection-rss.php?query=subject%3Atrance",
       "https://cors.archive.org/services/collection-rss.php?query=subject%3Atrance"
+    ]
+  },
+  "ipernity": {
+    "ipernity:album": [
+      "https://www.ipernity.com/feed/doc?album_id=78445",
+      "https://www.ipernity.com/feed/doc?album_id=78445&format=rss"
+    ],
+    "ipernity:all-articles": [
+      "https://www.ipernity.com/feed/post",
+      "https://www.ipernity.com/feed/post?format=rss"
+    ],
+    "ipernity:all-photos": [
+      "https://www.ipernity.com/feed/doc",
+      "https://www.ipernity.com/feed/doc?format=rss"
+    ],
+    "ipernity:article-comments": [
+      "https://www.ipernity.com/feed/comments?post_id=4728280",
+      "https://www.ipernity.com/feed/comments?post_id=4728280&format=rss"
+    ],
+    "ipernity:articles": [
+      "https://www.ipernity.com/feed/post?user_id=giridhar",
+      "https://www.ipernity.com/feed/post?user_id=giridhar&format=rss"
+    ],
+    "ipernity:group": [
+      "https://www.ipernity.com/feed/doc?group_id=30497",
+      "https://www.ipernity.com/feed/doc?group_id=30497&format=rss"
+    ],
+    "ipernity:group-topics": [
+      "https://www.ipernity.com/feed/topic?group_id=artists4",
+      "https://www.ipernity.com/feed/topic?group_id=artists4&format=rss"
+    ],
+    "ipernity:photo-comments": [
+      "https://www.ipernity.com/feed/comments?doc_id=49277840",
+      "https://www.ipernity.com/feed/comments?doc_id=49277840&format=rss"
+    ],
+    "ipernity:photos": [
+      "https://www.ipernity.com/feed/doc?user_id=giridhar",
+      "https://www.ipernity.com/feed/doc?user_id=giridhar&format=rss"
+    ],
+    "ipernity:topic-comments": [
+      "https://www.ipernity.com/feed/comments?topic_id=146407",
+      "https://www.ipernity.com/feed/comments?topic_id=146407&format=rss"
     ]
   },
   "isProgrammer": {
@@ -1336,6 +1452,10 @@
   },
   "naverBlog": {
     "naver-blog:blog": "https://rss.blog.naver.com/naverofficial.xml"
+  },
+  "nber": {
+    "nber:papers": "https://back.nber.org/rss/new.xml",
+    "nber:program": "https://back.nber.org/rss/newefg.xml"
   },
   "nebula": {
     "nebula:category": "https://rss.nebula.app/video/categories/technology.rss",
@@ -2196,6 +2316,19 @@
       "https://textpattern.com/atom?section=weblog"
     ]
   },
+  "theOpenJournals": {
+    "the-open-journals:active": "https://joss.theoj.org/papers/active.atom",
+    "the-open-journals:author": "https://joss.theoj.org/papers/by/Michael%20Zingale.atom",
+    "the-open-journals:editor": "https://joss.theoj.org/papers/edited_by/@AJQuinn.atom",
+    "the-open-journals:language": "https://joss.theoj.org/papers/in/Python.atom",
+    "the-open-journals:papers": [
+      "https://joss.theoj.org/papers.atom",
+      "https://jose.theoj.org/papers.atom"
+    ],
+    "the-open-journals:published": "https://joss.theoj.org/papers/published.atom",
+    "the-open-journals:reviewer": "https://joss.theoj.org/papers/reviewed_by/@zingale.atom",
+    "the-open-journals:tag": "https://joss.theoj.org/papers/tagged/astronomy.atom"
+  },
   "tildes": {
     "tildes:group": [
       "https://tildes.net/~tildes/topics.rss",
@@ -2696,5 +2829,43 @@
     "zenn:publication": "https://zenn.dev/p/team_zenn/feed",
     "zenn:topic": "https://zenn.dev/topics/react/feed",
     "zenn:trending": "https://zenn.dev/feed"
+  },
+  "zesteDeSavoir": {
+    "zeste-de-savoir:articles": [
+      "https://zestedesavoir.com/articles/flux/rss/",
+      "https://zestedesavoir.com/articles/flux/atom/"
+    ],
+    "zeste-de-savoir:forum-posts": [
+      "https://zestedesavoir.com/forums/flux/messages/rss/?forum=16",
+      "https://zestedesavoir.com/forums/flux/messages/atom/?forum=16"
+    ],
+    "zeste-de-savoir:forum-topics": [
+      "https://zestedesavoir.com/forums/flux/sujets/rss/?forum=16",
+      "https://zestedesavoir.com/forums/flux/sujets/atom/?forum=16"
+    ],
+    "zeste-de-savoir:opinions": [
+      "https://zestedesavoir.com/billets/flux/rss/",
+      "https://zestedesavoir.com/billets/flux/atom/"
+    ],
+    "zeste-de-savoir:posts": [
+      "https://zestedesavoir.com/forums/flux/messages/rss/",
+      "https://zestedesavoir.com/forums/flux/messages/atom/"
+    ],
+    "zeste-de-savoir:tag-posts": [
+      "https://zestedesavoir.com/forums/flux/messages/rss/?tag=48",
+      "https://zestedesavoir.com/forums/flux/messages/atom/?tag=48"
+    ],
+    "zeste-de-savoir:tag-topics": [
+      "https://zestedesavoir.com/forums/flux/sujets/rss/?tag=48",
+      "https://zestedesavoir.com/forums/flux/sujets/atom/?tag=48"
+    ],
+    "zeste-de-savoir:topics": [
+      "https://zestedesavoir.com/forums/flux/sujets/rss/",
+      "https://zestedesavoir.com/forums/flux/sujets/atom/"
+    ],
+    "zeste-de-savoir:tutorials": [
+      "https://zestedesavoir.com/tutoriels/flux/rss/",
+      "https://zestedesavoir.com/tutoriels/flux/atom/"
+    ]
   }
 }
