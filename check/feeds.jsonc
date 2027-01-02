@@ -374,6 +374,11 @@
     ],
     "comicfury:reader": "https://comicfury.com/read/cardiac/rss"
   },
+  "courtlistener": {
+    "courtlistener:docket": "https://www.courtlistener.com/docket/4214664/feed/",
+    "courtlistener:opinions": "https://www.courtlistener.com/feed/court/scotus/",
+    "courtlistener:podcast": "https://www.courtlistener.com/podcast/court/scotus/"
+  },
   "cppblog": {
     "cppblog:category": "http://www.cppblog.com/erran/category/5356.html/rss",
     "cppblog:comments": "http://www.cppblog.com/erran/CommentsRSS.aspx",
