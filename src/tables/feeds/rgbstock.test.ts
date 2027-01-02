@@ -19,6 +19,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.rgbstock.com/rss/lusi/', 'https://www.rgbstock.com/rss/lusi'],
   ['https://rgbstock.com/rss/lusi', 'https://www.rgbstock.com/rss/lusi'],
+  ['https://www.rgbstock.com/rss/Lusi', 'https://www.rgbstock.com/rss/lusi'],
 ]
 
 const feedBuildCases: Array<[RgbstockKey, UrlValues, string]> = [

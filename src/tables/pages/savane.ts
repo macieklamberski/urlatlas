@@ -24,4 +24,7 @@ const pages = urlRows([
   },
 ])
 
-export const savane = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+export const savane = definePageUrls(pages, {
+  hosts,
+  lenient: { trailingSlash: true, valueCase: ['project'] },
+})

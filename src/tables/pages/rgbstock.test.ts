@@ -18,6 +18,7 @@ const edgePageCases: Array<PageCase> = [
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.rgbstock.com/gallery/lusi', 'https://www.rgbstock.com/user/lusi'],
   ['https://www.rgbstock.com/rss/lusi', 'https://www.rgbstock.com/user/lusi'],
+  ['https://www.rgbstock.com/rss/Lusi', 'https://www.rgbstock.com/user/lusi'],
 ]
 
 describe('rgbstock', () => {

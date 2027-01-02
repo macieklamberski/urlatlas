@@ -12,4 +12,7 @@ const pages = urlRows([
   },
 ])
 
-export const rgbstock = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+export const rgbstock = definePageUrls(pages, {
+  hosts,
+  lenient: { trailingSlash: true, valueCase: ['user'] },
+})

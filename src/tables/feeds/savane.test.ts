@@ -20,6 +20,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://savannah.nongnu.org/news/atom.php?group=LwIP',
+    'https://savannah.nongnu.org/news/atom.php?group=lwip',
+  ],
+]
+
 const feedBuildCases: Array<[SavaneKey, UrlValues, string]> = [
   [
     'news',
@@ -55,6 +62,12 @@ describe('savane', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
       expectMainFeedUrl(savane, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
+        expectMainFeedUrl(savane, [value, expected], true)
+      })
     })
   })
 

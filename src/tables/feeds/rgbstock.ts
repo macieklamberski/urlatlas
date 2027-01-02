@@ -13,6 +13,6 @@ const feeds = feedRows([
 
 export const rgbstock = defineFeedUrls('rgbstock', feeds, {
   hosts,
-  lenient: { trailingSlash: true },
+  lenient: { trailingSlash: true, valueCase: ['user'] },
   isQueryKept: false,
 })

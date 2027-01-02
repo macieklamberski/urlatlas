@@ -70,6 +70,10 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
     'https://savannah.gnu.org/news/atom.php?group_id=1548',
     'https://savannah.gnu.org/news/?group_id=1548',
   ],
+  [
+    'https://savannah.nongnu.org/news/atom.php?group=LwIP',
+    'https://savannah.nongnu.org/projects/lwip',
+  ],
 ]
 
 describe('savane', () => {

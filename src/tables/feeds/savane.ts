@@ -7,4 +7,8 @@ const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/news/atom.php?group_id={projectId}' },
 ])
 
-export const savane = defineFeedUrls('savane', feeds, { hosts, isQueryKept: false })
+export const savane = defineFeedUrls('savane', feeds, {
+  hosts,
+  lenient: { valueCase: ['project'] },
+  isQueryKept: false,
+})
