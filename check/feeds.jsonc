@@ -1315,6 +1315,9 @@
   "mailchimp": {
     "mailchimp:archive": "https://us17.campaign-archive.com/feed?u=1143ef2ae4c2f267d492eb9cc&id=3184b747b9"
   },
+  "maily": {
+    "maily:posts": "https://maily.so/tangtang/feed"
+  },
   "mastodon": {
     "mastodon:media": "https://mastodon.social/@Mastodon/media.rss",
     "mastodon:posts": "https://mastodon.social/@Mastodon.rss",
