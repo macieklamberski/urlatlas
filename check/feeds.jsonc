@@ -1963,6 +1963,13 @@
       "https://streetart.blogs.sapo.pt/data/rss?tag=gotos"
     ]
   },
+  "savane": {
+    "savane:news": [
+      "https://savannah.gnu.org/news/atom.php?group=texinfo",
+      "https://savannah.gnu.org/news/atom.php?group_id=1548",
+      "https://puszcza.gnu.org.ua/news/atom.php?group=direvent"
+    ]
+  },
   "seesaa": {
     "seesaa:podcast": "https://potcast-inami01.seesaa.net/index_custom.rdf",
     "seesaa:posts": [
