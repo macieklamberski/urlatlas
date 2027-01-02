@@ -2054,6 +2054,9 @@
   "soundon": {
     "soundon:podcast": "https://feeds.soundon.fm/podcasts/954689a5-3096-43a4-a80b-7810b219cef3.xml"
   },
+  "soundwise": {
+    "soundwise:soundcast": "https://app.mysoundwise.com/rss/1508293913676s"
+  },
   "sourceforge": {
     "sourceforge:activity": [
       "https://sourceforge.net/p/filezilla/activity/feed",
