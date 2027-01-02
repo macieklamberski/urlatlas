@@ -2178,6 +2178,9 @@
     "steam:news-collection": "https://store.steampowered.com/feeds/news/collection/steam",
     "steam:weekly-top-sellers": "https://store.steampowered.com/feeds/weeklytopsellers.xml"
   },
+  "strikingly": {
+    "strikingly:blog": "https://upgplus.mystrikingly.com/blog/feed.xml"
+  },
   "substack": {
     "substack:newsletter": [
       "https://newsletter.pragmaticengineer.com/feed",
