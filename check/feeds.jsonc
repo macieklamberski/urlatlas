@@ -388,6 +388,13 @@
     "cppblog:favorites": "http://www.cppblog.com/erran/favorite/1914.html/rss",
     "cppblog:posts": "http://www.cppblog.com/erran/rss.aspx"
   },
+  "craftisian": {
+    "craftisian:blogs": "https://craftisian.com/feed/blogs",
+    "craftisian:projects": "https://craftisian.com/feed/projects",
+    "craftisian:questions": "https://craftisian.com/feed/questions",
+    "craftisian:topics": "https://craftisian.com/feed/topics",
+    "craftisian:user-blog": "https://craftisian.com/feed/blogs/dutchy"
+  },
   "cratesIo": {
     "crates-io:new-crates": "https://static.crates.io/rss/crates.xml",
     "crates-io:releases": "https://static.crates.io/rss/crates/serde.xml",
