@@ -1749,6 +1749,9 @@
   "podomatic": {
     "podomatic:show": "https://0282.podomatic.com/rss2.xml"
   },
+  "podpoint": {
+    "podpoint:podcast": "https://podpoint.com/feed/8923"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
