@@ -1160,6 +1160,15 @@
     "launchpad:project-bugs": "http://feeds.launchpad.net/launchpad/latest-bugs.atom",
     "launchpad:project-revisions": "http://feeds.launchpad.net/launchpad/revisions.atom"
   },
+  "leaflet": {
+    "leaflet:publication": [
+      "https://lab.leaflet.pub/rss",
+      "https://lab.leaflet.pub/atom",
+      "https://lab.leaflet.pub/json",
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/rss",
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/atom"
+    ]
+  },
   "learnku": {
     "learnku:community": "https://learnku.com/laravel/feed",
     "learnku:site": "https://learnku.com/feed"
