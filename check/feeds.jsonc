@@ -13,6 +13,11 @@
       "date": "2026-12-17"
     }
   },
+  "academicTorrents": {
+    "academic-torrents:all-torrents": "https://academictorrents.com/database.xml",
+    "academic-torrents:collection": "https://academictorrents.com/collection/arxiv.xml",
+    "academic-torrents:torrents": "https://academictorrents.com/rss.xml"
+  },
   "acast": {
     "acast:podcast": "https://feeds.acast.com/public/shows/my-dad-wrote-a-porno"
   },
@@ -273,6 +278,12 @@
   },
   "buzzsprout": {
     "buzzsprout:podcast": "https://rss.buzzsprout.com/231452.rss"
+  },
+  "calendify": {
+    "calendify:calendar": [
+      "https://calendify.com/@foss_events/events/atom",
+      "https://calendify.com/@foss_events/events/rss"
+    ]
   },
   "canalblog": {
     "canalblog:posts": "https://ateliercorvette.canalblog.com/rss"
@@ -735,6 +746,10 @@
   "geoblog": {
     "geoblog:trip": "http://zielonagora.geoblog.pl/podroz/rss/27449.xml"
   },
+  "gets": {
+    "gets:agency": "https://www.gets.govt.nz/AC/ExternalRSSFeed.htm?clientOrganisationID=542051",
+    "gets:tenders": "https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm"
+  },
   "ghost": {
     "ghost:author": [
       "https://demo.ghost.io/author/ghost/rss/",
@@ -1095,6 +1110,10 @@
     ],
     "jugem:theme": "http://jugem.jp/theme/c189/7233/rss"
   },
+  "ketabnak": {
+    "ketabnak:books": "https://www.ketabnak.com/rss",
+    "ketabnak:category": "https://www.ketabnak.com/rss?subcat=1019"
+  },
   "kickstarter": {
     "kickstarter:page": "https://www.kickstarter.com/pages/tees.atom",
     "kickstarter:projects": "https://www.kickstarter.com/projects/feed.atom",
@@ -1366,6 +1385,10 @@
       "https://errorfreeled.nethouse.me/posts/rss"
     ]
   },
+  "nevasport": {
+    "nevasport:blog": "https://www.nevasport.com/feeds.php?from=blogs&id_blogs=1057",
+    "nevasport:blogs": "https://www.nevasport.com/feeds.php?from=blogs"
+  },
   "newswire": {
     "newswire:audio": "https://rrventuresllc.newswire.com/browse/rss/audio",
     "newswire:beat": "https://hubstor.newswire.com/browse/rss/beat/information-technology",
@@ -1460,6 +1483,11 @@
       "https://cs50.noticeable.news/feed.atom",
       "https://cs50.noticeable.news/feed.json"
     ]
+  },
+  "nuevosvecinos": {
+    "nuevosvecinos:activity": "https://www.nuevosvecinos.com/comunidad/rssactividad",
+    "nuevosvecinos:forum": "https://www.nuevosvecinos.com/bsanchinarro/rssforo",
+    "nuevosvecinos:thread": "https://www.nuevosvecinos.com/bsanchinarro/mensajerss/6144664"
   },
   "observable": {
     "observable:collection": "https://api.observablehq.com/collection/@observablehq/visualization.rss",
@@ -1700,6 +1728,9 @@
       "https://pcgcck1show.podbean.com/feed.xml"
     ]
   },
+  "podcastMirror": {
+    "podcast-mirror:podcast": "https://feeds.podcastmirror.com/zavtracast"
+  },
   "podcloud": {
     "podcloud:podcast": "https://nintendo-chronicles.lepodcast.fr/rss"
   },
@@ -1718,6 +1749,9 @@
   "podomatic": {
     "podomatic:show": "https://0282.podomatic.com/rss2.xml"
   },
+  "podpoint": {
+    "podpoint:podcast": "https://podpoint.com/feed/8923"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
@@ -1733,6 +1767,9 @@
       "https://www.rvfta.com/feed/podcast/",
       "https://www.thisweekinphoto.com/feed/podcast/"
     ]
+  },
+  "prestocast": {
+    "prestocast:podcast": "https://prestocast.com/borjagiron/feed"
   },
   "prlog": {
     "prlog:press-releases": "https://pressroom.prlog.org/AvantiPress/latest.xml"
@@ -2352,6 +2389,21 @@
     "vimeo:group": "https://vimeo.com/groups/animation/videos/rss",
     "vimeo:likes": "https://vimeo.com/casey/likes/rss",
     "vimeo:videos": "https://vimeo.com/casey/videos/rss"
+  },
+  "virtualGlobetrotting": {
+    "virtual-globetrotting:bing-maps": "https://virtualglobetrotting.com/rss_ve.xml",
+    "virtual-globetrotting:category": "https://virtualglobetrotting.com/category/buildings/dining/rss.xml",
+    "virtual-globetrotting:comments": "https://virtualglobetrotting.com/rss_comments.xml",
+    "virtual-globetrotting:country": "https://virtualglobetrotting.com/countries/FR/rss.xml",
+    "virtual-globetrotting:forum": "https://virtualglobetrotting.com/forums.xml",
+    "virtual-globetrotting:google-maps": "https://virtualglobetrotting.com/rss_gm.xml",
+    "virtual-globetrotting:maps": "https://virtualglobetrotting.com/rss.xml",
+    "virtual-globetrotting:news-maps": "https://virtualglobetrotting.com/rss_inthenews.xml",
+    "virtual-globetrotting:pics": "https://virtualglobetrotting.com/rss_pics.xml",
+    "virtual-globetrotting:state": "https://virtualglobetrotting.com/states/TX/rss.xml",
+    "virtual-globetrotting:stories": "https://virtualglobetrotting.com/rss_stories.xml",
+    "virtual-globetrotting:street-view-maps": "https://virtualglobetrotting.com/rss_sv.xml",
+    "virtual-globetrotting:trending-maps": "https://virtualglobetrotting.com/rss_trending.xml"
   },
   "weblogLol": {
     "weblog-lol:posts": [
