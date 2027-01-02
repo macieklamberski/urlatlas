@@ -25,7 +25,11 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https' },
   ],
   ['https://www.gets.govt.nz/GETS/ExternalRSSFeed.htm', 'home', { scheme: 'https' }],
-  ['https://www.gets.govt.nz/AC/ExternalRSSFeed.htm', 'home', { scheme: 'https' }],
+  [
+    'https://www.gets.govt.nz/AC/ExternalRSSFeed.htm',
+    'agency',
+    { agency: 'AC', file: 'ExternalRSSFeed.htm', scheme: 'https' },
+  ],
   [
     'https://www.gets.govt.nz/GETS/ClientOrganisationTenders.htm',
     'agency',
