@@ -2695,6 +2695,9 @@
     "youtube:shorts": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:videos": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXuqSBlHAE6Xw-yeJA0Tunw"
   },
+  "zencast": {
+    "zencast:podcast": "https://media.zencast.fm/scaling-x/rss"
+  },
   "zenfolio": {
     "zenfolio:blog": [
       "https://ctcphotography.zenfolio.com/blog.rss",
