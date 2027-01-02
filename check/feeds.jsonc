@@ -1423,6 +1423,9 @@
       "https://errorfreeled.nethouse.me/posts/rss"
     ]
   },
+  "newsblur": {
+    "newsblur:shared-stories": "https://www.newsblur.com/social/rss/13/samuel"
+  },
   "newswire": {
     "newswire:audio": "https://rrventuresllc.newswire.com/browse/rss/audio",
     "newswire:beat": "https://hubstor.newswire.com/browse/rss/beat/information-technology",
