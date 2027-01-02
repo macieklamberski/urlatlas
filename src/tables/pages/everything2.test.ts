@@ -33,6 +33,31 @@ const pageCases: Array<PageCase> = [
     { host: 'everything2.com', user: 'etouffee' },
   ],
   [
+    'https://everything2.com/title/New+Writeups+Atom+Feed?foruser=etouffee',
+    'user',
+    { host: 'everything2.com', user: 'etouffee' },
+  ],
+  [
+    'https://everything2.com/node/ticker/Cool+Archive+Atom+Feed?foruser=etouffee',
+    'user',
+    { host: 'everything2.com', user: 'etouffee' },
+  ],
+  [
+    'https://everything2.com/?node=Cool+Archive+Atom+Feed&type=ticker&foruser=etouffee',
+    'user',
+    { host: 'everything2.com', user: 'etouffee' },
+  ],
+  [
+    'https://everything2.com/index.pl?node=Cool+Archive+Atom+Feed&type=ticker&foruser=etouffee',
+    'user',
+    { host: 'everything2.com', user: 'etouffee' },
+  ],
+  [
+    'https://everything2.com/title/Cool+Archive+Atom+Feed?foruser=etouffee',
+    'user',
+    { host: 'everything2.com', user: 'etouffee' },
+  ],
+  [
     'https://everything2.com/node/ticker/New+Writeups+Atom+Feed',
     'home',
     { host: 'everything2.com' },

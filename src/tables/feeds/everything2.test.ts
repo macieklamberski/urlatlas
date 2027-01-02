@@ -23,6 +23,26 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://everything2.com/index.pl?node=New+Writeups+Atom+Feed&type=ticker&foruser=etouffee',
     { key: 'everything2:user-writeups' },
   ],
+  [
+    'https://everything2.com/title/New+Writeups+Atom+Feed?foruser=etouffee',
+    { key: 'everything2:user-writeups' },
+  ],
+  [
+    'https://everything2.com/node/ticker/Cool+Archive+Atom+Feed?foruser=etouffee',
+    { key: 'everything2:user-writeups' },
+  ],
+  [
+    'https://everything2.com/?node=Cool+Archive+Atom+Feed&type=ticker&foruser=etouffee',
+    { key: 'everything2:user-writeups' },
+  ],
+  [
+    'https://everything2.com/index.pl?node=Cool+Archive+Atom+Feed&type=ticker&foruser=etouffee',
+    { key: 'everything2:user-writeups' },
+  ],
+  [
+    'https://everything2.com/title/Cool+Archive+Atom+Feed?foruser=etouffee',
+    { key: 'everything2:user-writeups' },
+  ],
   ['https://everything2.com/node/ticker/New+Writeups+Atom+Feed', { key: 'everything2:writeups' }],
   [
     'https://everything2.com/?node=New+Writeups+Atom+Feed&type=ticker',
@@ -38,6 +58,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'everything2:cool-archive' },
   ],
   ['https://everything2.com/title/Cool+Archive+Atom+Feed', { key: 'everything2:cool-archive' }],
+  ['https://m.everything2.com/node/ticker/New+Writeups+Atom+Feed', { key: 'everything2:writeups' }],
+  [
+    'https://m.everything2.com/node/ticker/Cool+Archive+Atom+Feed',
+    { key: 'everything2:cool-archive' },
+  ],
   [
     'https://m.everything2.com/node/ticker/New+Writeups+Atom+Feed?foruser=etouffee',
     { key: 'everything2:user-writeups' },
@@ -76,6 +101,22 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://everything2.com/title/Cool+Archive+Atom+Feed',
     'https://everything2.com/node/ticker/Cool+Archive+Atom+Feed',
+  ],
+  [
+    'https://m.everything2.com/node/ticker/New+Writeups+Atom+Feed',
+    'https://everything2.com/node/ticker/New+Writeups+Atom+Feed',
+  ],
+  [
+    'https://m.everything2.com/node/ticker/Cool+Archive+Atom+Feed',
+    'https://everything2.com/node/ticker/Cool+Archive+Atom+Feed',
+  ],
+  [
+    'https://everything2.com/title/New+Writeups+Atom+Feed?foruser=etouffee',
+    'https://everything2.com/node/ticker/New+Writeups+Atom+Feed?foruser=etouffee',
+  ],
+  [
+    'https://everything2.com/node/ticker/Cool+Archive+Atom+Feed?foruser=etouffee',
+    'https://everything2.com/node/ticker/New+Writeups+Atom+Feed?foruser=etouffee',
   ],
   [
     'https://m.everything2.com/node/ticker/New+Writeups+Atom+Feed?foruser=etouffee',

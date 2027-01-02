@@ -15,6 +15,11 @@ const pages = urlRows([
       '{scheme}://{host}/node/ticker/New+Writeups+Atom+Feed?foruser={user}',
       '{scheme}://{host}/?node=New+Writeups+Atom+Feed&type=ticker&foruser={user}',
       '{scheme}://{host}/index.pl?node=New+Writeups+Atom+Feed&type=ticker&foruser={user}',
+      '{scheme}://{host}/title/New+Writeups+Atom+Feed?foruser={user}',
+      '{scheme}://{host}/node/ticker/Cool+Archive+Atom+Feed?foruser={user}',
+      '{scheme}://{host}/?node=Cool+Archive+Atom+Feed&type=ticker&foruser={user}',
+      '{scheme}://{host}/index.pl?node=Cool+Archive+Atom+Feed&type=ticker&foruser={user}',
+      '{scheme}://{host}/title/Cool+Archive+Atom+Feed?foruser={user}',
     ],
   },
   {
