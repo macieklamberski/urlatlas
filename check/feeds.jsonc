@@ -568,6 +568,15 @@
       "https://bleachblog.shonenblog.com/rss"
     ]
   },
+  "elgg": {
+    "elgg:activity": "https://elgg.org/activity?view=rss",
+    "elgg:entry": "https://iochatto.it/bookmarks/view/44488?view=rss",
+    "elgg:friends": "https://elgg.org/friends/Dhrup2000?view=rss",
+    "elgg:group": "https://elgg.org/groups/profile/131022?view=rss",
+    "elgg:group-section": "https://iochatto.it/blog/group/27718/all?view=rss",
+    "elgg:section": "https://congrazie.ro/blog/all?view=rss",
+    "elgg:user-section": "https://congrazie.ro/blog/owner/admin?view=rss"
+  },
   "estranky": {
     "estranky:article-slice": [
       "https://zkzhornibrizafotbal.estranky.cz/rss/slices/a/48/data.xml",
@@ -1155,6 +1164,9 @@
     "letterboxd:diary": ["https://letterboxd.com/dave/rss/", "https://letterboxd.com/lynch/rss/"],
     "letterboxd:journal": "https://letterboxd.com/journal/rss/"
   },
+  "lexaloffle": {
+    "lexaloffle:user": "https://www.lexaloffle.com/bbs/feed.php?uid=1"
+  },
   "librivox": {
     "librivox:audiobook": "https://librivox.org/rss/253",
     "librivox:latest": "https://librivox.org/rss/latest_releases"
@@ -1240,6 +1252,16 @@
       "https://www.livejournal.com/users/sbisson/data/userpics"
     ]
   },
+  "livestreet": {
+    "livestreet:blog": "https://hype.retroscene.org/rss/blog/misc/",
+    "livestreet:comments": "https://hype.retroscene.org/rss/allcomments/",
+    "livestreet:new-posts": "https://bikepost.ru/rss/new/",
+    "livestreet:personal-blogs": "https://hype.retroscene.org/rss/personal_blog/",
+    "livestreet:posts": "https://hype.retroscene.org/rss/index/",
+    "livestreet:tag": "https://bikepost.ru/rss/tag/yamaha/",
+    "livestreet:topic-comments": "https://bikepost.ru/rss/comments/97653/",
+    "livestreet:user": "https://hype.retroscene.org/rss/personal_blog/nodeus/"
+  },
   "lobsters": {
     "lobsters:category": "https://lobste.rs/categories/compsci.rss",
     "lobsters:comments": "https://lobste.rs/comments.rss",
@@ -1289,6 +1311,16 @@
   },
   "megaphone": {
     "megaphone:podcast": "https://feeds.megaphone.fm/GLT1412515089"
+  },
+  "meneame": {
+    "meneame:comments": "https://www.meneame.net/comments_rss",
+    "meneame:community": "https://www.meneame.net/m/tecnologia/rss",
+    "meneame:community-comments": "https://www.meneame.net/m/tecnologia/comments_rss",
+    "meneame:posts": "https://www.meneame.net/rss",
+    "meneame:story-comments": [
+      "https://www.meneame.net/comments_rss?id=4248219",
+      "https://www.meneame.net/m/tecnologia/comments_rss?id=4248219"
+    ]
   },
   "microblog": {
     "microblog:archive": "https://vincent.micro.blog/archive/index.json",
@@ -1616,6 +1648,12 @@
     "peertube:channel-podcast": "https://framatube.org/feeds/podcast/videos.xml?videoChannelId=2215",
     "peertube:instance": "https://framatube.org/feeds/videos.xml"
   },
+  "phorum": {
+    "phorum:forum": "https://forum.doozan.com/feed.php?2,type=rss",
+    "phorum:forum-replies": "https://forum.doozan.com/feed.php?2,replies=1,type=rss",
+    "phorum:site": "https://forum.doozan.com/feed.php?0,type=rss",
+    "phorum:thread": "https://forum.doozan.com/feed.php?2,141506,type=rss"
+  },
   "phpbb": {
     "phpbb:active-topics": "https://forum.mxlinux.org/feed.php?mode=topics_active",
     "phpbb:forum": [
@@ -1683,6 +1721,13 @@
     "plurk:plurks": "https://www.plurk.com/plurkoffice.xml",
     "plurk:responses": "https://www.plurk.com/p/3j6p8yayds.xml"
   },
+  "pluxml": {
+    "pluxml:article-comments": "https://pluxml.org/feed.php?rss/commentaires/article30",
+    "pluxml:category": "https://pluxml.org/feed.php?rss/categorie1",
+    "pluxml:comments": "https://pluxml.org/feed.php?rss/commentaires",
+    "pluxml:posts": "https://pluxml.org/feed.php?rss",
+    "pluxml:tag": "https://istrya.com/feed.php?rss/tag/istrya"
+  },
   "pmwiki": {
     "pmwiki:group-changes": [
       "https://www.pmwiki.org/wiki?n=PmWiki.RecentChanges&action=rss",
@@ -1717,6 +1762,9 @@
   },
   "podomatic": {
     "podomatic:show": "https://0282.podomatic.com/rss2.xml"
+  },
+  "podster": {
+    "podster:podcast": "https://podster.fm/rss.xml?pid=101"
   },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
@@ -1835,6 +1883,9 @@
       "https://qiita.com/official-columns/feed/atom/"
     ]
   },
+  "radiotalk": {
+    "radiotalk:program": "https://radiotalk.jp/rss/a78e9630c964c490"
+  },
   "rakutenBlog": {
     "rakuten-blog:posts": "https://api.plaza.rakuten.ne.jp/buntankingdam/rss/"
   },
@@ -1952,6 +2003,22 @@
       "http://daisy.stablo.jp/index20.rdf",
       "https://bag.xblog.jp/index20.rdf"
     ]
+  },
+  "serendipity": {
+    "serendipity:author": "https://www.onli-blogging.de/index.php?/feeds/authors/1-onli.rss",
+    "serendipity:category": [
+      "https://blog.s9y.org/index.php?/feeds/categories/2-Security.rss",
+      "https://blog.s9y.org/rss.php?version=2.0&category=2"
+    ],
+    "serendipity:comments": [
+      "https://blog.s9y.org/index.php?/feeds/comments.rss2",
+      "https://blog.s9y.org/index.php?/feeds/comments.atom"
+    ],
+    "serendipity:posts": [
+      "https://blog.s9y.org/index.php?/feeds/index.rss2",
+      "https://blog.s9y.org/index.php?/feeds/atom10.xml"
+    ],
+    "serendipity:trackbacks": "https://blog.s9y.org/index.php?/feeds/trackbacks.rss2"
   },
   "sermonNet": {
     "sermon-net:channel": [
@@ -2234,6 +2301,10 @@
     "togetter:hot": "https://togetter.com/rss/hot",
     "togetter:news": "https://togetter.com/rss/news",
     "togetter:recent": "https://togetter.com/rss/recent"
+  },
+  "toonpool": {
+    "toonpool:artist": "https://www.toonpool.com/feeds/artists/Erl",
+    "toonpool:collection": "https://www.toonpool.com/feeds/collections/1273"
   },
   "transistor": {
     "transistor:podcast": "https://feeds.transistor.fm/build-your-saas"
