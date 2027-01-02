@@ -1634,6 +1634,15 @@
     "peertube:channel-podcast": "https://framatube.org/feeds/podcast/videos.xml?videoChannelId=2215",
     "peertube:instance": "https://framatube.org/feeds/videos.xml"
   },
+  "photo35": {
+    "35photo:community": "https://35photo.pro/rss/community_768.xml",
+    "35photo:new-photos": "https://35photo.pro/rss/photo_new.xml",
+    "35photo:photo-of-the-day": "https://35photo.pro/rss/photo_day.xml",
+    "35photo:user": [
+      "https://35photo.pro/rss/user_30370.xml",
+      "https://35photo.ru/rss/user_30370.xml"
+    ]
+  },
   "phpbb": {
     "phpbb:active-topics": "https://forum.mxlinux.org/feed.php?mode=topics_active",
     "phpbb:forum": [
