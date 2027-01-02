@@ -3,15 +3,13 @@ import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 import {
   digitsRegex,
+  dotlessOrEmptyRegex,
   dotlessRegex,
   htmlFileRegex,
   twoDigitsRegex,
   yearRegex,
 } from '../../utils/urls.js'
 import { readPlusAsSpace } from '../../utils/values.js'
-
-// A site at the root of its domain has an empty base.
-const dotlessOrEmptyRegex = /^[^.]*$/
 
 // A name behind `/user/` is a user, also on a site in a folder, as `/content/user/Anna/rss.xml`.
 export const isCategoryPath = (path: string): boolean => {
@@ -23,7 +21,7 @@ const isDotlessCategoryPath = (path: string): boolean => {
 }
 
 // A segment with a dot in it is a file, as `/sitemap.xml` or `/engine/rss.php`, never a folder or a
-// category.
+// category. A site at the root of its domain has an empty base.
 const pageChecks = {
   base: dotlessOrEmptyRegex,
   category: isDotlessCategoryPath,

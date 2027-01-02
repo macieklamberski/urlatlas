@@ -1,11 +1,6 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
-import { digitsRegex, dotlessRegex } from '../../utils/urls.js'
-
-// A segment with a dot in it is a file, as `/msgs/default.aspx`, never a group.
-const isGroupPath = (path: string): boolean => {
-  return !path.includes('.')
-}
+import { digitsRegex, dotlessOrEmptyRegex, dotlessRegex } from '../../utils/urls.js'
 
 const checks = {
   forumId: digitsRegex,
@@ -116,7 +111,8 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/m',
       '{scheme}://{host}{/base*}/members',
     ],
-    checks: { base: isGroupPath },
+    // A segment with a dot in it is a file, as `/msgs/default.aspx`, never a group.
+    checks: { base: dotlessOrEmptyRegex },
   },
 ])
 
