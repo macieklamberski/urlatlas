@@ -255,6 +255,9 @@
   "bluesky": {
     "bluesky:posts": "https://bsky.app/profile/jay.bsky.team/rss"
   },
+  "blurayDisc": {
+    "bluray-disc:blog": "https://bluray-disc.de/rss.php?type=blog&uid=10361"
+  },
   "bookwyrm": {
     "bookwyrm:activity": "https://bookwyrm.social/user/mouse/rss",
     "bookwyrm:comments": "https://bookwyrm.social/user/mouse/rss-comments",
