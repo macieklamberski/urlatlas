@@ -1768,6 +1768,9 @@
       "https://www.thisweekinphoto.com/feed/podcast/"
     ]
   },
+  "prestocast": {
+    "prestocast:podcast": "https://prestocast.com/borjagiron/feed"
+  },
   "prlog": {
     "prlog:press-releases": "https://pressroom.prlog.org/AvantiPress/latest.xml"
   },
