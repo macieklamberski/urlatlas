@@ -76,6 +76,18 @@ const edgePageCases: Array<PageCase> = [
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
+    'https://public.govdelivery.com/topics/ohccc_173/feed.rss',
+    'https://public.govdelivery.com/accounts/OHCCC/subscriber/new?topic_id=OHCCC_173',
+  ],
+  [
+    'https://public.govdelivery.com/topics/OHCCC_173/feed.rss',
+    'https://public.govdelivery.com/accounts/OHCCC/subscriber/new?topic_id=OHCCC_173',
+  ],
+  [
+    'https://public.govdelivery.com/accounts/ortrimet/feed.rss',
+    'https://public.govdelivery.com/accounts/ORTRIMET/subscriber/new',
+  ],
+  [
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=USFDIC_26',
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
   ],

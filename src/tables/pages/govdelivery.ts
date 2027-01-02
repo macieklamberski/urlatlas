@@ -6,6 +6,13 @@ export const hosts = {
   exact: ['public.govdelivery.com', 'content.govdelivery.com', 'service.govdelivery.com'],
 }
 
+const codeRegex = /(?<=\/(?:topics|accounts|widgets)\/|\?topic_id=)[^/.?]+/gi
+
+// A feed answers to its code in any letter case. The sign-up page knows a topic in capitals only.
+export const respellCodes = (url: string): string => {
+  return url.replace(codeRegex, (code) => code.toUpperCase())
+}
+
 export const checks = { topicNumber: digitsRegex }
 
 // The id of a topic starts with the name of its account.
@@ -31,8 +38,20 @@ const pages = urlRows([
   },
 ])
 
-export const govdelivery = definePageUrls(pages, {
+const table = definePageUrls(pages, {
   hosts,
   checks,
   lenient: { trailingSlash: true },
 })
+
+const getMainUrl: typeof table.getMainUrl = (url, options) => {
+  const mainUrl = table.getMainUrl(url, options)
+
+  if (!mainUrl) {
+    return
+  }
+
+  return respellCodes(mainUrl)
+}
+
+export const govdelivery = { ...table, getMainUrl } as const

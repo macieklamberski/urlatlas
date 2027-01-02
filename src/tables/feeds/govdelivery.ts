@@ -1,6 +1,6 @@
-import { defineFeedUrls } from '../../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { checks, hosts } from '../pages/govdelivery.js'
+import { checks, hosts, respellCodes } from '../pages/govdelivery.js'
 
 // `item_updates.rss` answers 404, and the topic it names keeps its feed.
 const feeds = feedRows([
@@ -24,9 +24,11 @@ const feeds = feedRows([
   },
 ])
 
-export const govdelivery = defineFeedUrls('govdelivery', feeds, {
+const table = defineFeedUrls('govdelivery', feeds, {
   hosts,
   checks,
   lenient: { trailingSlash: true },
   isQueryKept: false,
 })
+
+export const govdelivery = withFeedBuildHooks(table, { url: respellCodes })

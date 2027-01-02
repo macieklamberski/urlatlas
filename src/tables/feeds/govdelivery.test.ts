@@ -32,6 +32,22 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
+    'https://public.govdelivery.com/topics/ohccc_173/feed.rss',
+    'https://public.govdelivery.com/topics/OHCCC_173/feed.rss',
+  ],
+  [
+    'https://public.govdelivery.com/topics/OHCCC_173/feed.rss',
+    'https://public.govdelivery.com/topics/OHCCC_173/feed.rss',
+  ],
+  [
+    'https://public.govdelivery.com/accounts/ortrimet/feed.rss',
+    'https://public.govdelivery.com/accounts/ORTRIMET/feed.rss',
+  ],
+  [
+    'https://public.govdelivery.com/accounts/usnavydma/widgets/usnavydma_widget_1.rss',
+    'https://public.govdelivery.com/accounts/USNAVYDMA/widgets/USNAVYDMA_WIDGET_1.rss',
+  ],
+  [
     'https://service.govdelivery.com/topics/USFDIC_26/feed.rss',
     'https://public.govdelivery.com/topics/USFDIC_26/feed.rss',
   ],
@@ -60,6 +76,11 @@ const feedBuildCases: Array<[GovdeliveryKey, UrlValues, string]> = [
   [
     'topic',
     { account: 'USFDIC', topicNumber: '26' },
+    'https://public.govdelivery.com/topics/USFDIC_26/feed.rss',
+  ],
+  [
+    'topic',
+    { account: 'usfdic', topicNumber: '26' },
     'https://public.govdelivery.com/topics/USFDIC_26/feed.rss',
   ],
   ['account', { account: 'USFDIC' }, 'https://public.govdelivery.com/accounts/USFDIC/feed.rss'],
