@@ -199,6 +199,16 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.sttinfo.fi/rss/releases/latest', 'home', { host: 'www.sttinfo.fi' }],
   ['https://www.sttinfo.fi/rss/announcements/latest', 'home', { host: 'www.sttinfo.fi' }],
+  [
+    'https://www.sttinfo.fi/rss/releases/latest?lang=sv',
+    'home',
+    { host: 'www.sttinfo.fi', lang: 'sv' },
+  ],
+  [
+    'https://www.sttinfo.fi/rss/announcements/latest?lang=fi',
+    'home',
+    { host: 'www.sttinfo.fi', lang: 'fi' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

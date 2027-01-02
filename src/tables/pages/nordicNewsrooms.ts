@@ -70,8 +70,8 @@ const pages = urlRows([
     key: 'home',
     main: '{scheme}://{host}/',
     aliases: [
-      '{scheme}://{host}/rss/releases/latest',
-      '{scheme}://{host}/rss/announcements/latest',
+      '{scheme}://{host}/rss/releases/latest{?lang}',
+      '{scheme}://{host}/rss/announcements/latest{?lang}',
     ],
   },
 ])
