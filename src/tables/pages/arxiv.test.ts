@@ -35,6 +35,8 @@ const refusedPageValues: Array<string> = [
   'https://arxiv.org/',
   'https://arxiv.org/abs/2401.00001',
   'https://arxiv.org/a/cruz_a_1.json',
+  'https://rss.arxiv.org/rss/cs.AI+q-bio.NC',
+  'https://arxiv.org/list/cs.AI+q-bio.NC/recent',
   'https://example.com/list/cs.CL/recent',
 ]
 

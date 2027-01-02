@@ -23,6 +23,11 @@ const pageCases: Array<PageCase> = [
     'section',
     { host: 'example.com', section: 'forum' },
   ],
+  [
+    'https://example.com/rss/board/3/feed.rss',
+    'section',
+    { host: 'example.com', section: 'board', categoryId: '3' },
+  ],
   ['https://example.com/', 'site', { host: 'example.com' }],
   ['https://example.com/rss/content/all/feed.rss', 'site', { host: 'example.com' }],
   ['https://example.com/news/example.html', 'site', { host: 'example.com' }],
@@ -39,6 +44,7 @@ const edgePageCases: Array<PageCase> = [
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://example.com/rss/comments/boarditem-5/feed.rss', 'https://example.com/board/read5.html'],
   ['https://example.com/rss/forum/all/feed.rss', 'https://example.com/forum'],
+  ['https://example.com/rss/board/3/feed.rss', 'https://example.com/board'],
   ['https://example.com/rss/content/all/feed.rss', 'https://example.com/'],
 ]
 

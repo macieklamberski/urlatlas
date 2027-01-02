@@ -13,6 +13,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.ipernity.com/home/alice', 'user', { user: 'alice' }],
   ['https://www.ipernity.com/user/alice', 'user', { user: 'alice' }],
   ['https://www.ipernity.com/doc/alice', 'user', { user: 'alice' }],
+  ['https://www.ipernity.com/doc/alice/album/page/2', 'user', { user: 'alice' }],
   ['https://www.ipernity.com/', 'site', {}],
   ['https://www.ipernity.com/feed/doc?group_id=30497', 'group', { group: '30497' }],
   ['https://www.ipernity.com/feed/topic?group_id=30497', 'group', { group: '30497' }],

@@ -19,7 +19,10 @@ const pages = urlRows([
   {
     key: 'section',
     main: '{scheme}://{host}/{section}',
-    aliases: ['{scheme}://{host}/rss/{section}/all/feed.rss'],
+    aliases: [
+      '{scheme}://{host}/rss/{section}/all/feed.rss',
+      '{scheme}://{host}/rss/{section}/{categoryId}/feed.rss',
+    ],
   },
   { key: 'section', main: '{scheme}://{host}/{section}{/tail*}' },
   {

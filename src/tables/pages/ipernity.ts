@@ -5,6 +5,7 @@ import { digitsRegex } from '../../utils/urls.js'
 export const hosts = { exact: ['www.ipernity.com', 'ipernity.com', 'api.ipernity.com'] }
 
 export const checks = {
+  albumId: digitsRegex,
   photoId: digitsRegex,
   articleId: digitsRegex,
 }
