@@ -2415,6 +2415,10 @@
       "https://ukiyaseed.weebly.com/1/feed"
     ]
   },
+  "well": {
+    "well:conference": "https://people.well.com/conf/inkwell.vue/topics/newtopics.rss",
+    "well:topic": "https://people.well.com/conf/inkwell.vue/topics/568/recent.rss"
+  },
   "wikidot": {
     "wikidot:forum-category-posts": "https://0-eetstoornissen-0.wikidot.com/feed/forum/cp-126694.xml",
     "wikidot:forum-category-threads": "https://0-eetstoornissen-0.wikidot.com/feed/forum/ct-126694.xml",
