@@ -5,6 +5,11 @@ import { academicTorrents } from './academicTorrents.js'
 
 const pageCases: Array<PageCase> = [
   [
+    'https://academictorrents.com/collection/arxiv/browse',
+    'collection',
+    { collection: 'arxiv', scheme: 'https' },
+  ],
+  [
     'https://academictorrents.com/collection/arxiv',
     'collection',
     { collection: 'arxiv', scheme: 'https' },
