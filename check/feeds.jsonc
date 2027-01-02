@@ -1480,6 +1480,11 @@
       "https://www.nect-shop.net/rss/rss.php"
     ]
   },
+  "ocremix": {
+    "ocremix:artist": "https://ocremix.org/artist/1/yuzo-koshiro/rss/remixes",
+    "ocremix:latest": "https://ocremix.org/feeds/ten20/",
+    "ocremix:torrents": "https://ocremix.org/torrents/rss"
+  },
   "odoo": {
     "odoo:blog": "https://www.odoo.com/blog/odoo-news-5/feed"
   },
