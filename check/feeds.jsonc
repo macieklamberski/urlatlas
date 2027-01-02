@@ -1484,6 +1484,14 @@
     "observable:recent": "https://api.observablehq.com/documents/public.rss",
     "observable:trending": "https://api.observablehq.com/documents/trending.rss"
   },
+  "obsidianCommunity": {
+    "obsidian-community:category": "https://community.obsidian.md/categories/tasks/feed.xml",
+    "obsidian-community:plugin": "https://community.obsidian.md/plugins/homepage/feed.xml",
+    "obsidian-community:plugins": "https://community.obsidian.md/plugins/feed.xml",
+    "obsidian-community:theme": "https://community.obsidian.md/themes/minimal/feed.xml",
+    "obsidian-community:themes": "https://community.obsidian.md/themes/feed.xml",
+    "obsidian-community:user": "https://community.obsidian.md/users/akifyss/feed.xml"
+  },
   "ocnk": {
     "ocnk:diary": "https://fukudasyouten.ocnk.me/rss.php?type=diary",
     "ocnk:news": "https://nimu.salon.tm/rss.php?type=news",
