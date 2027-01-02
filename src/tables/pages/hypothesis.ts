@@ -3,7 +3,7 @@ import { urlRows } from '../../utils/rows.js'
 
 export const hosts = { exact: ['hypothes.is'] }
 
-// A user or a tag written without quotes ends at the first space, and the rest is a search of its own.
+// Without quotes, a user or a tag ends at the first space, and the rest is a search of its own.
 const spacelessRegex = /^\S+$/
 
 const pages = urlRows([
