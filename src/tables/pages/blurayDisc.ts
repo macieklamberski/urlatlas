@@ -11,7 +11,10 @@ const pages = urlRows([
   {
     key: 'blog',
     main: '{scheme}://bluray-disc.de/blulife/blog/{userId}',
-    aliases: ['{scheme}://bluray-disc.de/rss.php?type=blog&uid={userId}'],
+    aliases: [
+      '{scheme}://bluray-disc.de/rss.php?type=blog&uid={userId}',
+      '{scheme}://bluray-disc.de/blulife/blog/{userId}{/tail*}',
+    ],
   },
   {
     key: 'blog',

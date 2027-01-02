@@ -12,6 +12,11 @@ const pageCases: Array<PageCase> = [
     { user: 'charlys-tante' },
   ],
   ['https://bluray-disc.de/blulife/blog/10361?categorie=21407', 'blog', { userId: '10361' }],
+  [
+    'https://bluray-disc.de/blulife/blog/10361/22522-avatar-3-fire-and-ashes',
+    'blog',
+    { userId: '10361' },
+  ],
   ['https://bluray-disc.de/rss.php?type=blog&uid=10361', 'blog', { userId: '10361' }],
   ['https://bluray-disc.de/blulife/profil/charlys-tante', 'home', {}],
 ]
