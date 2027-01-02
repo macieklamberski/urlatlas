@@ -49,6 +49,32 @@ const pages = urlRows([
     main: '{scheme}://{host}{/base*}/tag/{tag}',
     aliases: ['{scheme}://{host}{/base*}/feed/tag/{tag}.rss'],
   },
+  // A site without rewritten URLs writes its paths in the query.
+  {
+    key: 'questions',
+    main: '{scheme}://{host}{/base*}/index.php?qa=questions',
+    aliases: ['{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=questions.rss'],
+  },
+  {
+    key: 'unanswered',
+    main: '{scheme}://{host}{/base*}/index.php?qa=unanswered',
+    aliases: ['{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=unanswered.rss'],
+  },
+  {
+    key: 'activity',
+    main: '{scheme}://{host}{/base*}/index.php?qa=activity',
+    aliases: ['{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=activity.rss'],
+  },
+  {
+    key: 'hot',
+    main: '{scheme}://{host}{/base*}/index.php?qa=hot',
+    aliases: ['{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=hot.rss'],
+  },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/index.php?qa=tag&qa_1={tag}',
+    aliases: ['{scheme}://{host}{/base*}/index.php?qa=feed&qa_1=tag&qa_2={tag}.rss'],
+  },
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 

@@ -76,6 +76,52 @@ const pageCases: Array<PageCase> = [
     'home',
     { scheme: 'https', host: 'example.com' },
   ],
+  [
+    'https://example.com/index.php?qa=questions',
+    'questions',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=feed&qa_1=questions.rss',
+    'questions',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=unanswered',
+    'unanswered',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=feed&qa_1=unanswered.rss',
+    'unanswered',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=activity',
+    'activity',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=feed&qa_1=activity.rss',
+    'activity',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/index.php?qa=hot', 'hot', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/index.php?qa=feed&qa_1=hot.rss',
+    'hot',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=tag&qa_1=tomatoes',
+    'tag',
+    { tag: 'tomatoes', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php?qa=feed&qa_1=tag&qa_2=tomatoes.rss',
+    'tag',
+    { tag: 'tomatoes', scheme: 'https', host: 'example.com' },
+  ],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
