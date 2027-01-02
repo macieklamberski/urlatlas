@@ -1,3 +1,4 @@
+export { academicTorrents } from './platforms/academicTorrents.js'
 export { acast } from './platforms/acast.js'
 export { acomics } from './platforms/acomics.js'
 export { aladin } from './platforms/aladin.js'

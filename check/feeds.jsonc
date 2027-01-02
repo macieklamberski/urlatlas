@@ -13,6 +13,11 @@
       "date": "2026-12-17"
     }
   },
+  "academicTorrents": {
+    "academic-torrents:all-torrents": "https://academictorrents.com/database.xml",
+    "academic-torrents:collection": "https://academictorrents.com/collection/arxiv.xml",
+    "academic-torrents:torrents": "https://academictorrents.com/rss.xml"
+  },
   "acast": {
     "acast:podcast": "https://feeds.acast.com/public/shows/my-dad-wrote-a-porno"
   },
