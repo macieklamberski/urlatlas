@@ -481,6 +481,10 @@
       "https://www.pdawiki.com/forum/forum.php?mod=rss"
     ]
   },
+  "docswell": {
+    "docswell:latest": "https://www.docswell.com/feed/latest",
+    "docswell:user": "https://www.docswell.com/user/kota/feed"
+  },
   "docusaurus": {
     "docusaurus:blog": [
       "https://jestjs.io/blog/rss.xml",
