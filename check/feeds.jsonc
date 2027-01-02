@@ -89,6 +89,9 @@
     "audioboom:playlist": "https://audioboom.com/playlists/1303121.rss",
     "audioboom:podcast": "https://audioboom.com/channels/5071123.rss"
   },
+  "audiomack": {
+    "audiomack:podcast": "https://audiomack.com/rss/neverglowmusic/podcast.rss"
+  },
   "ausha": {
     "ausha:podcast": "https://feed.ausha.co/VODwGU7PMQGG"
   },
@@ -255,12 +258,20 @@
   "bluesky": {
     "bluesky:posts": "https://bsky.app/profile/jay.bsky.team/rss"
   },
+  "bonusLevel": {
+    "bonus-level:levels": "https://bonuslevel.org/feed/levels_4.html",
+    "bonus-level:updates": "https://bonuslevel.org/feed/"
+  },
   "bookwyrm": {
     "bookwyrm:activity": "https://bookwyrm.social/user/mouse/rss",
     "bookwyrm:comments": "https://bookwyrm.social/user/mouse/rss-comments",
     "bookwyrm:quotes": "https://bookwyrm.social/user/mouse/rss-quotes",
     "bookwyrm:reviews": "https://bookwyrm.social/user/mouse/rss-reviews",
     "bookwyrm:shelf": "https://bookwyrm.social/user/mouse/books/read/rss"
+  },
+  "browserMmorpg": {
+    "browser-mmorpg:articles": "https://browsermmorpg.com/articles/feed.xml",
+    "browser-mmorpg:game": "https://browsermmorpg.com/game-ashen-reach--2115/feed.xml"
   },
   "bubblelife": {
     "bubblelife:library": "https://denver.bubblelife.com/rss?c=35828711",
@@ -377,10 +388,27 @@
     "cppblog:favorites": "http://www.cppblog.com/erran/favorite/1914.html/rss",
     "cppblog:posts": "http://www.cppblog.com/erran/rss.aspx"
   },
+  "craftisian": {
+    "craftisian:blogs": "https://craftisian.com/feed/blogs",
+    "craftisian:projects": "https://craftisian.com/feed/projects",
+    "craftisian:questions": "https://craftisian.com/feed/questions",
+    "craftisian:topics": "https://craftisian.com/feed/topics",
+    "craftisian:user-blog": "https://craftisian.com/feed/blogs/dutchy"
+  },
   "cratesIo": {
     "crates-io:new-crates": "https://static.crates.io/rss/crates.xml",
     "crates-io:releases": "https://static.crates.io/rss/crates/serde.xml",
     "crates-io:updates": "https://static.crates.io/rss/updates.xml"
+  },
+  "csdb": {
+    "csdb:additions": "https://csdb.dk/rss/latestadditions.php?type=release",
+    "csdb:comments": "https://csdb.dk/rss/latestcomments.php",
+    "csdb:events": "https://csdb.dk/rss/upcomingevents.php",
+    "csdb:forum-posts": "https://csdb.dk/rss/latestforumposts.php",
+    "csdb:group-releases": "https://csdb.dk/rss/groupreleases.php?id=1",
+    "csdb:releases": "https://csdb.dk/rss/latestreleases.php",
+    "csdb:scene-news": "https://csdb.dk/rss/scenenews.php",
+    "csdb:topic": "https://csdb.dk/rss/latestforumposts.php?topicid=181158"
   },
   "csdn": {
     "csdn:blog": "https://rss.csdn.net/csdnnews/rss/map"
@@ -960,6 +988,16 @@
       "https://huffduffer.com/search/json?q=podcast"
     ]
   },
+  "hypothesis": {
+    "hypothesis:tag": [
+      "https://hypothes.is/stream.atom?tags=annotation",
+      "https://hypothes.is/stream.rss?tags=annotation"
+    ],
+    "hypothesis:user": [
+      "https://hypothes.is/stream.atom?user=jeremydean",
+      "https://hypothes.is/stream.rss?user=jeremydean"
+    ]
+  },
   "insanejournal": {
     "insanejournal:posts": [
       "https://squeaky.insanejournal.com/data/rss",
@@ -1102,6 +1140,17 @@
   },
   "kktix": {
     "kktix:events": "https://kafka.kktix.cc/events.atom?locale=zh-TW"
+  },
+  "klab": {
+    "klab:community-posts": [
+      "http://klab.lv/community/krogi/data/rss",
+      "http://klab.lv/community/krogi/data/atom"
+    ],
+    "klab:latest": "http://klab.lv/stats/latest-rss.bml",
+    "klab:posts": [
+      "http://klab.lv/users/eizhens/data/rss",
+      "http://klab.lv/users/eizhens/data/atom"
+    ]
   },
   "koha": {
     "koha:comments": "https://library.hekima.ac.ke/cgi-bin/koha/opac-showreviews.pl?format=rss",
@@ -1251,6 +1300,11 @@
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
     "lobsters:user-stories": "https://lobste.rs/~pushcx/stories.rss"
   },
+  "lsdb": {
+    "lsdb:artist": "https://lsdb.eu/artists/view/1.rss",
+    "lsdb:event": "https://lsdb.eu/events/view/103929.rss",
+    "lsdb:livesets": "https://lsdb.eu/livesets.rss"
+  },
   "mailArchive": {
     "mail-archive:list": [
       "https://www.mail-archive.com/gnupg-users@gnupg.org/maillist.xml",
@@ -1260,6 +1314,9 @@
   },
   "mailchimp": {
     "mailchimp:archive": "https://us17.campaign-archive.com/feed?u=1143ef2ae4c2f267d492eb9cc&id=3184b747b9"
+  },
+  "maily": {
+    "maily:posts": "https://maily.so/tangtang/feed"
   },
   "mastodon": {
     "mastodon:media": "https://mastodon.social/@Mastodon/media.rss",
@@ -1364,6 +1421,12 @@
     "nethouse:news": [
       "https://jivoirodnik.nethouse.ru/posts/rss",
       "https://errorfreeled.nethouse.me/posts/rss"
+    ]
+  },
+  "newsblur": {
+    "newsblur:shared-stories": [
+      "https://www.newsblur.com/social/rss/13/samuel",
+      "https://samuel.newsblur.com/feed"
     ]
   },
   "newswire": {
