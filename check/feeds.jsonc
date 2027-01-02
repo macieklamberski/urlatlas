@@ -2390,6 +2390,22 @@
     "vimeo:likes": "https://vimeo.com/casey/likes/rss",
     "vimeo:videos": "https://vimeo.com/casey/videos/rss"
   },
+  "virtualGlobetrotting": {
+    "virtual-globetrotting:bing-maps": "https://virtualglobetrotting.com/rss_ve.xml",
+    "virtual-globetrotting:birds-eye-maps": "https://virtualglobetrotting.com/rss_bev.xml",
+    "virtual-globetrotting:category": "https://virtualglobetrotting.com/category/buildings/dining/rss.xml",
+    "virtual-globetrotting:comments": "https://virtualglobetrotting.com/rss_comments.xml",
+    "virtual-globetrotting:country": "https://virtualglobetrotting.com/countries/FR/rss.xml",
+    "virtual-globetrotting:forum": "https://virtualglobetrotting.com/forums.xml",
+    "virtual-globetrotting:google-maps": "https://virtualglobetrotting.com/rss_gm.xml",
+    "virtual-globetrotting:maps": "https://virtualglobetrotting.com/rss.xml",
+    "virtual-globetrotting:news-maps": "https://virtualglobetrotting.com/rss_inthenews.xml",
+    "virtual-globetrotting:pics": "https://virtualglobetrotting.com/rss_pics.xml",
+    "virtual-globetrotting:state": "https://virtualglobetrotting.com/states/TX/rss.xml",
+    "virtual-globetrotting:stories": "https://virtualglobetrotting.com/rss_stories.xml",
+    "virtual-globetrotting:street-view-maps": "https://virtualglobetrotting.com/rss_sv.xml",
+    "virtual-globetrotting:trending-maps": "https://virtualglobetrotting.com/rss_trending.xml"
+  },
   "weblogLol": {
     "weblog-lol:posts": [
       "https://adam.weblog.lol/rss.xml",
