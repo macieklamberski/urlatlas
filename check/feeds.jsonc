@@ -701,6 +701,9 @@
       "https://30-day-photo.forum2x2.ru/feed/?type=atom"
     ]
   },
+  "fountain": {
+    "fountain:podcast": "https://feeds.fountain.fm/ylgvsFf522XXRkr3hiMw"
+  },
   "friendica": {
     "friendica:activity": "https://libranet.de/feed/clacke/activity",
     "friendica:comments": "https://friendica.world/feed/surazeus/comments",
