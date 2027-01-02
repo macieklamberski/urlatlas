@@ -19,10 +19,7 @@ export const checks = {
 }
 
 // The Swiss site writes the language in each path, the German one only for English. `langid` picks
-// the language of the releases and leaves the page around them as it is. Only the German site has
-// the reports of the police, whose feeds name a state or a kind of service by a number, so such a
-// feed reads as the police page. A `regional` page lists the press releases and the police reports
-// of a region, each of which has a feed of its own.
+// the language of the releases and leaves the page around them as it is.
 const pages = urlRows([
   {
     key: 'office',
@@ -61,6 +58,7 @@ const pages = urlRows([
     main: '{scheme}://www.presseportal.de/blaulicht/d/{service}',
     aliases: ['{scheme}://www.presseportal.de/blaulicht/d/{service}{/tail*}'],
   },
+  // A feed names a state or a service by a number, so it reads as the police page.
   {
     key: 'police',
     main: '{scheme}://www.presseportal.de/blaulicht/',
@@ -137,6 +135,7 @@ const pages = urlRows([
       '{scheme}://{host}/rss/r/{region}.rss{?langid}',
     ],
   },
+  // Lists press releases and police reports, each with a feed of its own.
   {
     key: 'regional',
     main: '{scheme}://{host}/{language}/regional/{region}{?langid}',

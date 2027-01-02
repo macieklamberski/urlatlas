@@ -250,6 +250,12 @@ describe('presseportal', () => {
       expect(presseportal.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a service with no number', () => {
+      const value = 'https://www.presseportal.de/rss/polizei/typ/feuerwehr.rss2'
+
+      expect(presseportal.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed of one podcast', () => {
       const value = 'https://www.presseportal.de/rss/podcast_9077.rss2'
 

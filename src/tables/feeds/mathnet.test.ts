@@ -105,7 +105,7 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 const feedBuildCases: Array<[MathnetKey, UrlValues, string]> = [
   [
     'last-issue',
-    { journal: 'rm', language: 'eng' },
+    { journal: 'rm', option_lang: 'eng' },
     'https://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid=rm&option_lang=eng',
   ],
   [
@@ -115,7 +115,7 @@ const feedBuildCases: Array<[MathnetKey, UrlValues, string]> = [
   ],
   [
     'recent-issues',
-    { journal: 'rm', language: 'eng' },
+    { journal: 'rm', option_lang: 'eng' },
     'https://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid=rm&option_lang=eng',
   ],
   [
@@ -125,21 +125,25 @@ const feedBuildCases: Array<[MathnetKey, UrlValues, string]> = [
   ],
   [
     'all-recent-issues',
-    { language: 'eng' },
+    { option_lang: 'eng' },
     'https://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang=eng',
   ],
   ['all-recent-issues', {}, 'https://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang=rus'],
   [
     'conferences',
-    { language: 'eng' },
+    { option_lang: 'eng' },
     'https://www.mathnet.ru/rss/rssConference.phtml?option_lang=eng',
   ],
   ['conferences', {}, 'https://www.mathnet.ru/rss/rssConference.phtml?option_lang=rus'],
-  ['seminars', { language: 'eng' }, 'https://www.mathnet.ru/rss/rssSeminars.phtml?option_lang=eng'],
+  [
+    'seminars',
+    { option_lang: 'eng' },
+    'https://www.mathnet.ru/rss/rssSeminars.phtml?option_lang=eng',
+  ],
   ['seminars', {}, 'https://www.mathnet.ru/rss/rssSeminars.phtml?option_lang=rus'],
   [
     'videos',
-    { language: 'eng' },
+    { option_lang: 'eng' },
     'https://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang=eng',
   ],
   ['videos', {}, 'https://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang=rus'],

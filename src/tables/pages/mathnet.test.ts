@@ -24,7 +24,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/php/journal.phtml?jrnid=rm&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/php/journal.phtml?jrnid=rm',
@@ -34,7 +34,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/php/archive.phtml?jrnid=rm&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/php/archive.phtml?jrnid=rm',
@@ -44,7 +44,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/php/contents.phtml?jrnid=rm&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/php/contents.phtml?jrnid=rm',
@@ -54,7 +54,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/php/currentissue.phtml?jrnid=rm&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/php/currentissue.phtml?jrnid=rm',
@@ -64,7 +64,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid=rm&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid=rm',
@@ -74,69 +74,73 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid=rm&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid=rm',
     'journal',
     { journal: 'rm', scheme: 'https' },
   ],
-  ['https://www.mathnet.ru/eng/rm', 'journal', { language: 'eng', journal: 'rm', scheme: 'https' }],
+  [
+    'https://www.mathnet.ru/eng/rm',
+    'journal',
+    { option_lang: 'eng', journal: 'rm', scheme: 'https' },
+  ],
   ['https://www.mathnet.ru/rm', 'journal', { journal: 'rm', scheme: 'https' }],
   [
     'https://www.mathnet.ru/php/archive.phtml?jrnid=rm&wshow=issue&year=2026&volume=81&issue=1&option_lang=eng',
     'journal',
-    { journal: 'rm', language: 'eng', scheme: 'https' },
+    { journal: 'rm', option_lang: 'eng', scheme: 'https' },
   ],
   [
     'https://www.mathnet.ru/php/conference.phtml?option_lang=eng',
     'conferences',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/php/conference.phtml', 'conferences', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/rss/rssConference.phtml?option_lang=eng',
     'conferences',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/rss/rssConference.phtml', 'conferences', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/php/seminars.phtml?option_lang=eng',
     'seminars',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/php/seminars.phtml', 'seminars', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/rss/rssSeminars.phtml?option_lang=eng',
     'seminars',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/rss/rssSeminars.phtml', 'seminars', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/php/presentation.phtml?option_lang=eng',
     'videos',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/php/presentation.phtml', 'videos', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang=eng',
     'videos',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/rss/rssVideolibrary.phtml', 'videos', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/index.phtml?option_lang=eng',
     'home',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/index.phtml', 'home', { scheme: 'https' }],
   [
     'https://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang=eng',
     'home',
-    { language: 'eng', scheme: 'https' },
+    { option_lang: 'eng', scheme: 'https' },
   ],
   ['https://www.mathnet.ru/rss/rssRecentIssues.phtml', 'home', { scheme: 'https' }],
-  ['https://www.mathnet.ru/?option_lang=eng', 'home', { language: 'eng', scheme: 'https' }],
+  ['https://www.mathnet.ru/?option_lang=eng', 'home', { option_lang: 'eng', scheme: 'https' }],
   ['https://www.mathnet.ru/', 'home', { scheme: 'https' }],
   ['https://www.mathnet.ru/eng', 'home', { scheme: 'https' }],
   ['https://www.mathnet.ru/rus', 'home', { scheme: 'https' }],
@@ -146,7 +150,7 @@ const edgePageCases: Array<PageCase> = [
   [
     'https://www.mathnet.ru/index.phtml/?option_lang=rus',
     'home',
-    { language: 'rus', scheme: 'https' },
+    { option_lang: 'rus', scheme: 'https' },
   ],
   ['https://mathnet.ru/rm', 'journal', { journal: 'rm', scheme: 'https' }],
 ]
@@ -158,6 +162,12 @@ describe('mathnet', () => {
 
   it('should return undefined for a person', () => {
     const value = 'https://www.mathnet.ru/person11916'
+
+    expect(mathnet.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a path with no language', () => {
+    const value = 'https://www.mathnet.ru/links/abcd'
 
     expect(mathnet.readUrl(value)).toBeUndefined()
   })

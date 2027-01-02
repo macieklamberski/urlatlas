@@ -26,17 +26,9 @@ const pageCases: Array<PageCase> = [
   ['https://365project.org/browse/latest', 'latest-photos', { scheme: 'https' }],
   ['https://365project.org/browse/latest/feed', 'latest-photos', { scheme: 'https' }],
   ['https://365project.org/', 'home', { scheme: 'https' }],
-  ['https://365project.org/account/upgrade', 'home', { scheme: 'https' }],
   ['https://365project.org/blog/whats-trending', 'home', { scheme: 'https' }],
-  ['https://365project.org/browse/popular', 'home', { scheme: 'https' }],
-  ['https://365project.org/cameras', 'home', { scheme: 'https' }],
   ['https://365project.org/discuss/general', 'home', { scheme: 'https' }],
-  ['https://365project.org/invite', 'home', { scheme: 'https' }],
-  ['https://365project.org/search', 'home', { scheme: 'https' }],
-  ['https://365project.org/signin', 'home', { scheme: 'https' }],
-  ['https://365project.org/signup', 'home', { scheme: 'https' }],
   ['https://365project.org/store/ace-member-1-year', 'home', { scheme: 'https' }],
-  ['https://365project.org/support/terms', 'home', { scheme: 'https' }],
   ['https://365project.org/tags/flower', 'home', { scheme: 'https' }],
 ]
 

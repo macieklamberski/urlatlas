@@ -7,7 +7,7 @@ import { checks } from '../pages/mathnet.js'
 const feeds = feedRows([
   {
     key: 'last-issue',
-    main: '{scheme}://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid={journal}&option_lang={language}',
+    main: '{scheme}://www.mathnet.ru/rss/rssLastIssue.phtml?jrnid={journal}&option_lang={option_lang}',
   },
   {
     key: 'last-issue',
@@ -16,7 +16,7 @@ const feeds = feedRows([
   },
   {
     key: 'recent-issues',
-    main: '{scheme}://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid={journal}&option_lang={language}{&mode}',
+    main: '{scheme}://www.mathnet.ru/rss/rssRecentIssues.phtml?jrnid={journal}&option_lang={option_lang}{&mode}',
   },
   {
     key: 'recent-issues',
@@ -25,7 +25,7 @@ const feeds = feedRows([
   },
   {
     key: 'all-recent-issues',
-    main: '{scheme}://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang={language}{&mode}',
+    main: '{scheme}://www.mathnet.ru/rss/rssRecentIssues.phtml?option_lang={option_lang}{&mode}',
   },
   {
     key: 'all-recent-issues',
@@ -34,7 +34,7 @@ const feeds = feedRows([
   },
   {
     key: 'conferences',
-    main: '{scheme}://www.mathnet.ru/rss/rssConference.phtml?option_lang={language}',
+    main: '{scheme}://www.mathnet.ru/rss/rssConference.phtml?option_lang={option_lang}',
   },
   {
     key: 'conferences',
@@ -43,7 +43,7 @@ const feeds = feedRows([
   },
   {
     key: 'seminars',
-    main: '{scheme}://www.mathnet.ru/rss/rssSeminars.phtml?option_lang={language}',
+    main: '{scheme}://www.mathnet.ru/rss/rssSeminars.phtml?option_lang={option_lang}',
   },
   {
     key: 'seminars',
@@ -52,7 +52,7 @@ const feeds = feedRows([
   },
   {
     key: 'videos',
-    main: '{scheme}://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang={language}',
+    main: '{scheme}://www.mathnet.ru/rss/rssVideolibrary.phtml?option_lang={option_lang}',
   },
   {
     key: 'videos',
