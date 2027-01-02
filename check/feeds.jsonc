@@ -1141,6 +1141,17 @@
   "kktix": {
     "kktix:events": "https://kafka.kktix.cc/events.atom?locale=zh-TW"
   },
+  "klab": {
+    "klab:community-posts": [
+      "http://klab.lv/community/krogi/data/rss",
+      "http://klab.lv/community/krogi/data/atom"
+    ],
+    "klab:latest": "http://klab.lv/stats/latest-rss.bml",
+    "klab:posts": [
+      "http://klab.lv/users/eizhens/data/rss",
+      "http://klab.lv/users/eizhens/data/atom"
+    ]
+  },
   "koha": {
     "koha:comments": "https://library.hekima.ac.ke/cgi-bin/koha/opac-showreviews.pl?format=rss",
     "koha:list": "https://koha.ffzg.hr/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=6649",
