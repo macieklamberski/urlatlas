@@ -6,7 +6,7 @@ export const hosts = {
   exact: ['public.govdelivery.com', 'content.govdelivery.com', 'service.govdelivery.com'],
 }
 
-const codeRegex = /(?<=\/(?:topics|accounts|widgets)\/|\?topic_id=)[^/.]+/g
+const codeRegex = /(?<=\/(?:topics|accounts|widgets)\/|\?topic_id=)[^/.]+/gi
 
 // A feed answers to its code in any letter case. The sign-up page knows a topic in capitals only.
 export const respellCodes = (url: string): string => {
