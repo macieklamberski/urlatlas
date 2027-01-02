@@ -58,6 +58,11 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   [
+    'https://www.toonpool.com/feeds/collections/1273/',
+    'collection',
+    { collectionId: '1273', scheme: 'https' },
+  ],
+  [
     'https://toonpool.com/artists/Erl_64',
     'artist',
     { artist: 'Erl', artistId: '64', scheme: 'https' },

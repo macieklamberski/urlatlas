@@ -102,6 +102,11 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   [
+    'https://example.com/rss/blog/events',
+    'blog',
+    { blog: 'events', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/Blog/events',
     'blog',
     { blog: 'events', scheme: 'https', host: 'example.com' },

@@ -47,4 +47,7 @@ const pages = urlRows([
   },
 ])
 
-export const toonpool = definePageUrls(pages, { hosts, lenient: { textCase: true } })
+export const toonpool = definePageUrls(pages, {
+  hosts,
+  lenient: { textCase: true, trailingSlash: true },
+})

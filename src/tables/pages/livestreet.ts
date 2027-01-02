@@ -47,5 +47,5 @@ const pages = urlRows([
 
 export const livestreet = definePageUrls(pages, {
   checks,
-  lenient: { textCase: true },
+  lenient: { textCase: true, trailingSlash: true },
 })
