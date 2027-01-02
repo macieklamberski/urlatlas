@@ -1728,6 +1728,9 @@
       "https://pcgcck1show.podbean.com/feed.xml"
     ]
   },
+  "podcastMirror": {
+    "podcast-mirror:podcast": "https://feeds.podcastmirror.com/zavtracast"
+  },
   "podcloud": {
     "podcloud:podcast": "https://nintendo-chronicles.lepodcast.fr/rss"
   },
