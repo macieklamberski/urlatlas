@@ -279,6 +279,12 @@
   "buzzsprout": {
     "buzzsprout:podcast": "https://rss.buzzsprout.com/231452.rss"
   },
+  "calendify": {
+    "calendify:calendar": [
+      "https://calendify.com/@foss_events/events/atom",
+      "https://calendify.com/@foss_events/events/rss"
+    ]
+  },
   "canalblog": {
     "canalblog:posts": "https://ateliercorvette.canalblog.com/rss"
   },
