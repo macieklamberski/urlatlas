@@ -12,6 +12,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://hypothes.is/u/jeremydean', 'user', { username: 'jeremydean', scheme: 'https' }],
   [
+    'https://hypothes.is/u/acct:jeremydean@hypothes.is',
+    'user',
+    { username: 'jeremydean', scheme: 'https' },
+  ],
+  [
     'https://hypothes.is/search?q=user:jeremydean',
     'user',
     { username: 'jeremydean', scheme: 'https' },
@@ -96,6 +101,7 @@ const unreadUrls = [
   'https://hypothes.is/stream',
   'https://hypothes.is/search?q=annotation',
   'https://hypothes.is/search?q=tag%3Aannotation+reading',
+  'https://hypothes.is/stream?q=user:jeremydean+tag:annotation',
   'https://hypothes.is/groups/wyvYNWpz/baseline-annotations',
 ]
 

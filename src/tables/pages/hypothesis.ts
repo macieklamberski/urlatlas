@@ -3,7 +3,7 @@ import { urlRows } from '../../utils/rows.js'
 
 export const hosts = { exact: ['hypothes.is'] }
 
-// A tag written without quotes ends at the first space, and the rest is a search of its own.
+// A user or a tag written without quotes ends at the first space, and the rest is a search of its own.
 const spacelessRegex = /^\S+$/
 
 const pages = urlRows([
@@ -12,6 +12,7 @@ const pages = urlRows([
     main: '{scheme}://hypothes.is/users/{username}',
     aliases: [
       '{scheme}://hypothes.is/u/{username}',
+      '{scheme}://hypothes.is/u/acct:{username}@hypothes.is',
       '{scheme}://hypothes.is/search?q=user:{username}',
       '{scheme}://hypothes.is/stream?q=user:{username}',
       '{scheme}://hypothes.is/stream.atom?user={username}',
@@ -19,6 +20,7 @@ const pages = urlRows([
       '{scheme}://hypothes.is/stream.rss?user={username}',
       '{scheme}://hypothes.is/stream.rss?user=acct:{username}@hypothes.is',
     ],
+    checks: { username: spacelessRegex },
   },
   {
     key: 'tag',
