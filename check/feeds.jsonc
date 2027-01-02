@@ -89,6 +89,9 @@
     "audioboom:playlist": "https://audioboom.com/playlists/1303121.rss",
     "audioboom:podcast": "https://audioboom.com/channels/5071123.rss"
   },
+  "audiomack": {
+    "audiomack:podcast": "https://audiomack.com/rss/neverglowmusic/podcast.rss"
+  },
   "ausha": {
     "ausha:podcast": "https://feed.ausha.co/VODwGU7PMQGG"
   },
