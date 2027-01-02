@@ -30,6 +30,41 @@ const pageCases: Array<PageCase> = [
     'artist',
     { artist: 'neverglowmusic', scheme: 'https' },
   ],
+  [
+    'https://audiomack.com/song/neverglowmusic/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
+  [
+    'https://audiomack.com/album/neverglowmusic/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
+  [
+    'https://audiomack.com/playlist/neverglowmusic/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
+  [
+    'https://audiomack.com/embed/song/neverglowmusic/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
+  [
+    'https://audiomack.com/embed/album/neverglowmusic/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
+  [
+    'https://audiomack.com/embed/playlist/neverglowmusic/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
+  [
+    'https://audiomack.com/embed/neverglowmusic/song/wonderwall',
+    'artist',
+    { artist: 'neverglowmusic', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -45,6 +80,7 @@ const unreadUrls = ['https://audiomack.com/']
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://audiomack.com/rss/neverglowmusic/podcast.rss', 'https://audiomack.com/neverglowmusic'],
   ['https://audiomack.com/artist/neverglowmusic', 'https://audiomack.com/neverglowmusic'],
+  ['https://audiomack.com/song/neverglowmusic/wonderwall', 'https://audiomack.com/neverglowmusic'],
 ]
 
 const edgePageMainUrlCases: Array<EmbedMainUrlCase> = [
