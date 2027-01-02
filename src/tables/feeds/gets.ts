@@ -2,7 +2,7 @@ import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 import { hosts } from '../pages/gets.js'
 
-// The id alone picks the agency. A firewall answers every address without a code with 403, and
+// The id alone picks the agency. A firewall answers every feed address without a code with 403, and
 // the links on the pages have none, so those build behind `GETS`, the code of the site itself.
 const feeds = feedRows([
   {
