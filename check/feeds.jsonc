@@ -1944,6 +1944,9 @@
       "https://watchmaker-bugs.idea.informer.com/proj/rss"
     ]
   },
+  "rgbstock": {
+    "rgbstock:user": "https://www.rgbstock.com/rss/lusi"
+  },
   "royalroad": {
     "royalroad:fiction": "https://www.royalroad.com/syndication/21220"
   },
