@@ -746,6 +746,10 @@
   "geoblog": {
     "geoblog:trip": "http://zielonagora.geoblog.pl/podroz/rss/27449.xml"
   },
+  "gets": {
+    "gets:agency": "https://www.gets.govt.nz/AC/ExternalRSSFeed.htm?clientOrganisationID=542051",
+    "gets:tenders": false // The firewall of GETS answers this address with 403 in every client.
+  },
   "ghost": {
     "ghost:author": [
       "https://demo.ghost.io/author/ghost/rss/",
