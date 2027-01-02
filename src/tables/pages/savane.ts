@@ -12,7 +12,6 @@ const pages = urlRows([
     key: 'project',
     main: '{scheme}://{host}/projects/{project}',
     aliases: [
-      '{scheme}://{host}/projects/{project}{/tail*}',
       '{scheme}://{host}/p/{project}',
       '{scheme}://{host}/{tool}/?group={project}',
       '{scheme}://{host}/{tool}/{script}?group={project}',

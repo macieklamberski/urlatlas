@@ -8,11 +8,7 @@ const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://{host}/user/{user}',
-    aliases: [
-      '{scheme}://{host}/user/{user}{/tail*}',
-      '{scheme}://{host}/gallery/{user}{/tail*}',
-      '{scheme}://{host}/rss/{user}',
-    ],
+    aliases: ['{scheme}://{host}/gallery/{user}{/tail*}', '{scheme}://{host}/rss/{user}'],
   },
 ])
 

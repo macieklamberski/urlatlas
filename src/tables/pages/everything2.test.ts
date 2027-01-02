@@ -54,6 +54,7 @@ const pageCases: Array<PageCase> = [
     { host: 'everything2.com' },
   ],
   ['https://everything2.com/title/Cool+Archive+Atom+Feed', 'home', { host: 'everything2.com' }],
+  ['https://m.everything2.com/', 'home', { host: 'm.everything2.com' }],
   [
     'https://m.everything2.com/user/etouffee',
     'user',

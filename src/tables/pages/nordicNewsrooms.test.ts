@@ -102,7 +102,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   ['https://www.sttinfo.fi/rss/releases/latest', 'home', { host: 'www.sttinfo.fi' }],
-  ['https://www.sttinfo.fi/pressroom/latest', 'newsroom', { publisherId: 'latest' }],
   ['https://www.sttinfo.fi/rss/announcements/latest', 'home', { host: 'www.sttinfo.fi' }],
 ]
 
@@ -139,6 +138,12 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
 describe('nordicNewsrooms', () => {
   it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
     expectSchemeRead(nordicNewsrooms, [value, key, params], false)
+  })
+
+  it('should return undefined for the newsroom redirect with no publisher', () => {
+    const value = 'https://www.sttinfo.fi/pressroom/latest'
+
+    expect(nordicNewsrooms.readUrl(value)).toBeUndefined()
   })
 
   it('should return undefined for a page of another section', () => {

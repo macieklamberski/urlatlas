@@ -33,7 +33,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://www.sttinfo.fi/rss/releases/latest', { key: 'nordic-newsrooms:releases' }],
   ['https://www.sttinfo.fi/rss/releases/latest?lang=sv', { key: 'nordic-newsrooms:releases' }],
-  ['https://www.sttinfo.fi/pressroom/latest', { key: 'nordic-newsrooms:releases' }],
   ['https://www.sttinfo.fi/rss/announcements/latest', { key: 'nordic-newsrooms:announcements' }],
   [
     'https://www.sttinfo.fi/rss/announcements/latest?lang=sv',

@@ -11,11 +11,7 @@ const feeds = feedRows([
     main: '{scheme}://{host}/rss/releases/latest?publisherId={publisherId}{&lang}',
     aliases: ['{scheme}://{host}/pressroom/latest?publisherId={publisherId}{&lang}'],
   },
-  {
-    key: 'releases',
-    main: '{scheme}://{host}/rss/releases/latest{?lang}',
-    aliases: ['{scheme}://{host}/pressroom/latest{?lang}'],
-  },
+  { key: 'releases', main: '{scheme}://{host}/rss/releases/latest{?lang}' },
   { key: 'announcements', main: '{scheme}://{host}/rss/announcements/latest{?lang}' },
 ])
 

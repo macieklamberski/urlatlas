@@ -13,7 +13,6 @@ const pages = urlRows([
     aliases: [
       '{scheme}://{host}/user/{user}{/tail*}',
       '{scheme}://{host}/node/ticker/New+Writeups+Atom+Feed?foruser={user}',
-      '{scheme}://{host}/node/ticker/New+Writeups+Atom+Feed?node=New+Writeups+Atom+Feed&type=ticker&foruser={user}',
       '{scheme}://{host}/?node=New+Writeups+Atom+Feed&type=ticker&foruser={user}',
       '{scheme}://{host}/index.pl?node=New+Writeups+Atom+Feed&type=ticker&foruser={user}',
     ],

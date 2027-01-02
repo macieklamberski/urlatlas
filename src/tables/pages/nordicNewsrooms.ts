@@ -1,5 +1,6 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
+import { digitsRegex } from '../../utils/urls.js'
 
 // STT Info, NTB Kommunikasjon, Via Ritzau and Via TT run one program.
 export const hosts = {
@@ -7,6 +8,7 @@ export const hosts = {
 }
 
 const checks = {
+  publisherId: digitsRegex,
   section: /^(?:tiedote|pressemelding|pressemeddelelse|pressmeddelande)$/,
 }
 
@@ -62,7 +64,6 @@ const pages = urlRows([
     main: '{scheme}://{host}/',
     aliases: [
       '{scheme}://{host}/rss/releases/latest',
-      '{scheme}://{host}/pressroom/latest',
       '{scheme}://{host}/rss/announcements/latest',
     ],
   },
