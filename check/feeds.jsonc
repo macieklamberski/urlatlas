@@ -269,6 +269,10 @@
     "bookwyrm:reviews": "https://bookwyrm.social/user/mouse/rss-reviews",
     "bookwyrm:shelf": "https://bookwyrm.social/user/mouse/books/read/rss"
   },
+  "browserMmorpg": {
+    "browser-mmorpg:articles": "https://browsermmorpg.com/articles/feed.xml",
+    "browser-mmorpg:game": "https://browsermmorpg.com/game-ashen-reach--2115/feed.xml"
+  },
   "bubblelife": {
     "bubblelife:library": "https://denver.bubblelife.com/rss?c=35828711",
     "bubblelife:news-alerts": "https://plano.bubblelife.com/rss?c=35600714,nofriends",
