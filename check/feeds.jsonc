@@ -837,6 +837,19 @@
     "greasy-fork:updated": "https://api.greasyfork.org/en/scripts.atom?sort=updated",
     "greasy-fork:user": "https://api.greasyfork.org/en/scripts.atom?by=1076667&filter_locale=0"
   },
+  "growstuff": {
+    "growstuff:comments": "https://www.growstuff.org/comments.rss",
+    "growstuff:crops": "https://www.growstuff.org/crops.rss",
+    "growstuff:harvests": "https://www.growstuff.org/harvests.rss",
+    "growstuff:member": "https://www.growstuff.org/members/shiny.rss",
+    "growstuff:member-harvests": "https://www.growstuff.org/members/shiny/harvests.rss",
+    "growstuff:member-plantings": "https://www.growstuff.org/members/shiny/plantings.rss",
+    "growstuff:member-posts": "https://www.growstuff.org/members/shiny/posts.rss",
+    "growstuff:member-seeds": "https://www.growstuff.org/members/shiny/seeds.rss",
+    "growstuff:plantings": "https://www.growstuff.org/plantings.rss",
+    "growstuff:posts": "https://www.growstuff.org/posts.rss",
+    "growstuff:seeds": "https://www.growstuff.org/seeds.rss"
+  },
   "habr": {
     "habr:articles": "https://habr.com/ru/rss/articles/",
     "habr:comments": "https://habr.com/ru/rss/publications/440736/",
