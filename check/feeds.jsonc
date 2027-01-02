@@ -258,6 +258,10 @@
   "bluesky": {
     "bluesky:posts": "https://bsky.app/profile/jay.bsky.team/rss"
   },
+  "bonusLevel": {
+    "bonus-level:levels": "https://bonuslevel.org/feed/levels_4.html",
+    "bonus-level:updates": "https://bonuslevel.org/feed/"
+  },
   "bookwyrm": {
     "bookwyrm:activity": "https://bookwyrm.social/user/mouse/rss",
     "bookwyrm:comments": "https://bookwyrm.social/user/mouse/rss-comments",
