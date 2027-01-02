@@ -54,6 +54,10 @@
     ],
     "artstation:portfolio": "https://www.artstation.com/rossdraws.rss"
   },
+  "aspitalia": {
+    "aspitalia:forum": "https://forum.aspitalia.com/forum/ws/rss.aspx?ForumID=37",
+    "aspitalia:thread": "https://forum.aspitalia.com/forum/ws/rss.aspx?ThreadID=433611"
+  },
   "atwiki": {
     "atwiki:new-pages": "https://w.atwiki.jp/aniwotawiki/rss10_new.xml",
     "atwiki:updated-pages": [
@@ -203,8 +207,36 @@
       "https://caboclo.blogalia.com/rss20.xml"
     ]
   },
+  "blogengine": {
+    "blogengine:author": "https://blog.armandar.com/syndication.axd?author=farid",
+    "blogengine:category": [
+      "https://donauer.ca/blog/syndication.axd?category=ffef13e8-5c3e-42e3-89bb-c39a1f2ecda5",
+      "https://blogs.u2u.be/peter/category/feed/Blazor",
+      "https://final-draft.ca/blog/category/feed/Awards-Media.aspx"
+    ],
+    "blogengine:comments": "https://gunner.es/Blog/syndication.axd?comments=true",
+    "blogengine:post-comments": [
+      "https://dotnetprofessional.com/blog/syndication.axd?post=d7d66310-b677-4694-89be-05369428efd1",
+      "https://blogs.u2u.be/peter/post/feed/debugging-jwt-tokens-in-net-6",
+      "https://final-draft.ca/blog/post/feed/2014/06/05/From-a-Dream-Home-to-a-Real-Home-in-Saskatoon.aspx"
+    ],
+    "blogengine:posts": [
+      "https://blogs.u2u.be/peter/syndication.axd",
+      "https://blogs.u2u.be/peter/syndication.axd?format=rss",
+      "https://blogs.u2u.be/peter/syndication.axd?format=atom"
+    ],
+    "blogengine:tag": "https://final-draft.ca/blog/syndication.axd?tag=cabin+designs"
+  },
   "bloggang": {
     "bloggang:posts": "https://gonga.bloggang.com/rss"
+  },
+  "bloggen": {
+    "bloggen:most-read": "https://www.bloggen.be/top_100.rss",
+    "bloggen:posts": [
+      "https://www.bloggen.be/runningfreaks/atom.xml",
+      "https://www.bloggen.be/runningfreaks/rdf.rss"
+    ],
+    "bloggen:updated": "https://www.bloggen.be/laatst_bijgewerkt.rss"
   },
   "blogger": {
     "blogger:feed": "https://www.blogger.com/feeds/10861780/posts/default?redirect=false"
@@ -481,6 +513,12 @@
       "https://www.pdawiki.com/forum/forum.php?mod=rss"
     ]
   },
+  "djangoSnippets": {
+    "django-snippets:author": "https://djangosnippets.org/feeds/author/jezdez.xml",
+    "django-snippets:language": "https://djangosnippets.org/feeds/language/python.xml",
+    "django-snippets:latest": "https://djangosnippets.org/feeds/latest.xml",
+    "django-snippets:tag": "https://djangosnippets.org/feeds/tag/login.xml"
+  },
   "docusaurus": {
     "docusaurus:blog": [
       "https://jestjs.io/blog/rss.xml",
@@ -700,6 +738,9 @@
       "https://30-day-photo.forum2x2.ru/feed/",
       "https://30-day-photo.forum2x2.ru/feed/?type=atom"
     ]
+  },
+  "freelists": {
+    "freelists:list": "https://www.freelists.org/feed/haiku"
   },
   "friendica": {
     "friendica:activity": "https://libranet.de/feed/clacke/activity",
@@ -1549,6 +1590,15 @@
     "opus:collection": "https://zeitgeschichte-digital.de/doks/rss/index/index/searchtype/collection/id/444",
     "opus:search": "https://opus-htw-aalen.bsz-bw.de/rss/index/index/searchtype/simple/query/%2A%3A%2A/yearfq/2011"
   },
+  "ourairports": {
+    "ourairports:airport": "https://ourairports.com/airports/CYYZ/comments.rss",
+    "ourairports:comments": "https://ourairports.com/comments.rss",
+    "ourairports:country-problem-reports": "https://ourairports.com/countries/CA/problem-reports.rss",
+    "ourairports:member": "https://ourairports.com/members/AlanM70/comments.rss",
+    "ourairports:problem-reports": "https://ourairports.com/problem-reports.rss",
+    "ourairports:region": "https://ourairports.com/countries/CA/AB/comments.rss",
+    "ourairports:region-problem-reports": "https://ourairports.com/countries/CA/AB/problem-reports.rss"
+  },
   "overblog": {
     "overblog:posts": [
       "https://cmoikife.over-blog.com/rss",
@@ -1657,6 +1707,9 @@
     "pinterest:board": "https://www.pinterest.com/nasa/hubble-space-telescope.rss",
     "pinterest:pins": "https://www.pinterest.com/pinterest/feed.rss"
   },
+  "piperka": {
+    "piperka:comic": "https://piperka.net/s/rss/129"
+  },
   "pixelfed": {
     "pixelfed:posts": "https://pixelfed.social/users/dansup.atom"
   },
@@ -1692,6 +1745,9 @@
       "https://www.pmwiki.org/wiki?n=Site.AllRecentChanges&action=rss",
       "https://www.pmwiki.org/wiki?n=Site.AllRecentChanges&action=atom"
     ]
+  },
+  "podSpace": {
+    "pod-space:show": "https://feed.pod.space/dagenstech"
   },
   "podbean": {
     "podbean:latest": "https://feed.podbean.com/matthewndg/last1/feed.xml",
@@ -1762,6 +1818,10 @@
     "prose:blog": "https://hey.prose.sh/rss",
     "prose:discovery": "https://prose.sh/rss",
     "prose:tag": "https://hey.prose.sh/rss?tag=feature"
+  },
+  "pubDev": {
+    "pub-dev:package": "https://pub.dev/api/packages/http/feed.atom",
+    "pub-dev:packages": "https://pub.dev/feed.atom"
   },
   "publicInbox": {
     "public-inbox:messages": [
@@ -2352,6 +2412,13 @@
     "vimeo:group": "https://vimeo.com/groups/animation/videos/rss",
     "vimeo:likes": "https://vimeo.com/casey/likes/rss",
     "vimeo:videos": "https://vimeo.com/casey/videos/rss"
+  },
+  "weblate": {
+    "weblate:component": "https://translate.tails.net/exports/rss/tails/metadata/fr/",
+    "weblate:language": "https://translate.tails.net/exports/rss/language/fr/",
+    "weblate:project": "https://translate.tails.net/exports/rss/tails/",
+    "weblate:project-language": "https://translate.tails.net/exports/rss/tails/-/fr/",
+    "weblate:site": "https://translate.tails.net/exports/rss/"
   },
   "weblogLol": {
     "weblog-lol:posts": [
