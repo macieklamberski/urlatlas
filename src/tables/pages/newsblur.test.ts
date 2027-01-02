@@ -25,6 +25,7 @@ const pageCases: Array<PageCase> = [
     'user',
     { username: 'samuel', scheme: 'https' },
   ],
+  ['https://samuel.newsblur.com/feed', 'user', { username: 'samuel', scheme: 'https' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -43,6 +44,7 @@ const edgePageCases: Array<PageCase> = [
 const unreadUrls = [
   'https://www.newsblur.com/',
   'https://newsblur.com/',
+  'https://www.newsblur.com/social/rss/13',
   'https://www.newsblur.com/site/13/example',
 ]
 

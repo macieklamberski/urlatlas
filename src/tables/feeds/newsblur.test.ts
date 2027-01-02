@@ -9,6 +9,7 @@ type NewsblurKey = Parameters<typeof newsblur.getFeedUrl>[0]
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.newsblur.com/social/rss/13/samuel', { key: 'newsblur:shared-stories' }],
   ['https://samuel.newsblur.com/social/rss/13/samuel', { key: 'newsblur:shared-stories' }],
+  ['https://samuel.newsblur.com/feed', { key: 'newsblur:shared-stories' }],
 ]
 
 const edgeFeedClaimCases: Array<FeedClaimCase> = [
@@ -19,6 +20,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const unclaimedUrls = [
   'https://samuel.newsblur.com/',
   'https://www.newsblur.com/social/13/samuel',
+  'https://www.newsblur.com/social/rss/13',
   'https://www.newsblur.com/site/13/example',
 ]
 
@@ -39,6 +41,7 @@ const feedBuildCases: Array<[NewsblurKey, UrlValues, string]> = [
     { userId: '13', username: 'samuel' },
     'https://www.newsblur.com/social/rss/13/samuel',
   ],
+  ['shared-stories', { username: 'samuel' }, 'https://samuel.newsblur.com/feed'],
 ]
 
 describe('newsblur', () => {

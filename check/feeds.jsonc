@@ -1424,7 +1424,10 @@
     ]
   },
   "newsblur": {
-    "newsblur:shared-stories": "https://www.newsblur.com/social/rss/13/samuel"
+    "newsblur:shared-stories": [
+      "https://www.newsblur.com/social/rss/13/samuel",
+      "https://samuel.newsblur.com/feed"
+    ]
   },
   "newswire": {
     "newswire:audio": "https://rrventuresllc.newswire.com/browse/rss/audio",
