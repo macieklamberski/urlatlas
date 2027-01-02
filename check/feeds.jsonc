@@ -292,6 +292,11 @@
     "captivate:network": "https://feeds.captivate.fm/n/iacast-network/",
     "captivate:podcast": "https://feeds.captivate.fm/school-of-podcasting/"
   },
+  "cargo": {
+    "cargo:gallery": "https://cargocollective.com/gallery/rss",
+    "cargo:site": "https://hronik.cargo.site/rss",
+    "cargo:user": "https://cargocollective.com/rss/mondrian"
+  },
   "castopod": {
     "castopod:podcast": "https://castopod.it/@PlinPlon/feed.xml"
   },
