@@ -400,6 +400,16 @@
     "crates-io:releases": "https://static.crates.io/rss/crates/serde.xml",
     "crates-io:updates": "https://static.crates.io/rss/updates.xml"
   },
+  "csdb": {
+    "csdb:additions": "https://csdb.dk/rss/latestadditions.php?type=release",
+    "csdb:comments": "https://csdb.dk/rss/latestcomments.php",
+    "csdb:events": "https://csdb.dk/rss/upcomingevents.php",
+    "csdb:forum-posts": "https://csdb.dk/rss/latestforumposts.php",
+    "csdb:group-releases": "https://csdb.dk/rss/groupreleases.php?id=1",
+    "csdb:releases": "https://csdb.dk/rss/latestreleases.php",
+    "csdb:scene-news": "https://csdb.dk/rss/scenenews.php",
+    "csdb:topic": "https://csdb.dk/rss/latestforumposts.php?topicid=181158"
+  },
   "csdn": {
     "csdn:blog": "https://rss.csdn.net/csdnnews/rss/map"
   },
