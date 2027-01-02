@@ -690,6 +690,10 @@
       "https://bricksinmotion.com/forums/feed/rss/topic/10043/"
     ]
   },
+  "fontspace": {
+    "fontspace:designer": "https://www.fontspace.com/baka/~rss",
+    "fontspace:latest": "https://www.fontspace.com/rss"
+  },
   "forumotion": {
     "forumotion:forum": [
       "https://shingamix.forumotion.com/feed/?f=104",
