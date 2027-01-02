@@ -140,6 +140,12 @@ describe('govdelivery', () => {
     expect(govdelivery.readUrl(value)).toBeUndefined()
   })
 
+  it('should write no page for the home page', () => {
+    const value = 'https://public.govdelivery.com/'
+
+    expect(govdelivery.getMainUrl(value)).toBeUndefined()
+  })
+
   it('should return undefined for a topic with no number', () => {
     const value = 'https://public.govdelivery.com/topics/CODE_RED/feed.rss'
 
