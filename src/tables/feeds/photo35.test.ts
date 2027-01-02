@@ -17,8 +17,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://35photo.pro/rss/', 'https://35photo.pro/rss/photo_new.xml'],
+  ['https://35photo.ru/rss/user_30370.xml', 'https://35photo.pro/rss/user_30370.xml'],
+  ['https://35photo.ru/rss/community_768.xml', 'https://35photo.pro/rss/community_768.xml'],
+  ['https://35photo.ru/rss/photo_day.xml', 'https://35photo.pro/rss/photo_day.xml'],
+  ['https://35photo.ru/rss/photo_new.xml', 'https://35photo.pro/rss/photo_new.xml'],
   ['https://en.35photo.pro/rss/user_30370.xml', 'https://35photo.pro/rss/user_30370.xml'],
-  ['https://ru.35photo.pro/rss/user_30370.xml', 'https://35photo.ru/rss/user_30370.xml'],
+  ['https://ru.35photo.pro/rss/user_30370.xml', 'https://35photo.pro/rss/user_30370.xml'],
   ['https://en.35photo.ru/rss/user_30370.xml', 'https://35photo.pro/rss/user_30370.xml'],
 ]
 
@@ -29,8 +33,6 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const feedBuildCases: Array<[Photo35Key, UrlValues, string]> = [
   ['user', { userId: '30370' }, 'https://35photo.pro/rss/user_30370.xml'],
-  ['user', { host: '35photo.ru', userId: '30370' }, 'https://35photo.ru/rss/user_30370.xml'],
-  ['user', { host: 'ru.35photo.pro', userId: '30370' }, 'https://35photo.ru/rss/user_30370.xml'],
   ['community', { communityId: '768' }, 'https://35photo.pro/rss/community_768.xml'],
   ['photo-of-the-day', {}, 'https://35photo.pro/rss/photo_day.xml'],
   ['new-photos', {}, 'https://35photo.pro/rss/photo_new.xml'],

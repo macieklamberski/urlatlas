@@ -1,7 +1,8 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
-// The `.pro` site is in English and the `.ru` one in Russian. The language hosts redirect to them.
+// The `.pro` site is in English and the `.ru` one in Russian, with the same photos and posts. The
+// language hosts redirect to one of the two.
 export const hosts = {
   exact: ['35photo.pro', '35photo.ru', 'en.35photo.pro', 'ru.35photo.pro', 'en.35photo.ru'],
 }
@@ -11,12 +12,12 @@ export const hosts = {
 const pages = urlRows([
   {
     key: 'home',
-    main: '{scheme}://{host}/',
-    aliases: ['{scheme}://{host}/rss/user_{userId}.xml'],
+    main: '{scheme}://35photo.pro/',
+    aliases: ['{scheme}://{host}/', '{scheme}://{host}/rss/user_{userId}.xml'],
   },
   {
     key: 'community',
-    main: '{scheme}://{host}/community_{communityId}/',
+    main: '{scheme}://35photo.pro/community_{communityId}/',
     aliases: [
       '{scheme}://{host}/community_{communityId}{/tail*}',
       '{scheme}://{host}/rss/community_{communityId}.xml',
@@ -24,12 +25,12 @@ const pages = urlRows([
   },
   {
     key: 'photo-of-the-day',
-    main: '{scheme}://{host}/rating/photo_day/',
+    main: '{scheme}://35photo.pro/rating/photo_day/',
     aliases: ['{scheme}://{host}/rating/photo_day{/tail*}', '{scheme}://{host}/rss/photo_day.xml'],
   },
   {
     key: 'new-photos',
-    main: '{scheme}://{host}/new/',
+    main: '{scheme}://35photo.pro/new/',
     aliases: [
       '{scheme}://{host}/new{/tail*}',
       '{scheme}://{host}/rss/photo_new.xml',
@@ -38,7 +39,7 @@ const pages = urlRows([
   },
   {
     key: 'user',
-    main: '{scheme}://{host}/{username}/',
+    main: '{scheme}://35photo.pro/{username}/',
     aliases: ['{scheme}://{host}/{username}{/tail*}'],
   },
 ])
