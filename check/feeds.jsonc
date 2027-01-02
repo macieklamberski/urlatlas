@@ -2246,6 +2246,9 @@
     "togetter:news": "https://togetter.com/rss/news",
     "togetter:recent": "https://togetter.com/rss/recent"
   },
+  "tradevenue": {
+    "tradevenue:user": "https://tradevenue.se/@sparaklokt/rss"
+  },
   "transistor": {
     "transistor:podcast": "https://feeds.transistor.fm/build-your-saas"
   },
