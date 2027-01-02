@@ -25,10 +25,20 @@ const pages = urlRows([
     aliases: ['{scheme}://{host}/artists/{artist}_{artistId}{/tail*}'],
     checks: { artistId: digitsRegex },
   },
+  // A feed names an artist without the id.
+  {
+    key: 'artist',
+    main: '{scheme}://www.toonpool.com/feeds/artists/{artist}',
+    aliases: ['{scheme}://{host}/feeds/artists/{artist}'],
+  },
   {
     key: 'collection',
     main: '{scheme}://www.toonpool.com/collection?page=gallery&cid={collectionId}',
-    aliases: ['{scheme}://{host}/collection?page=gallery&cid={collectionId}'],
+    aliases: [
+      '{scheme}://{host}/collection?page=gallery&cid={collectionId}',
+      '{scheme}://www.toonpool.com/feeds/collections/{collectionId}',
+      '{scheme}://{host}/feeds/collections/{collectionId}',
+    ],
   },
   {
     key: 'home',

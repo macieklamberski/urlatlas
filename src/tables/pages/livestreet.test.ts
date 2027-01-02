@@ -75,6 +75,33 @@ const pageCases: Array<PageCase> = [
     { tag: 'yamaha', scheme: 'https', host: 'example.com' },
   ],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/rss/blog/events/',
+    'blog',
+    { blog: 'events', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/rss/personal_blog/alice/',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/rss/personal_blog/',
+    'personal-blogs',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/rss/allcomments/', 'comments', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/rss/tag/yamaha/',
+    'tag',
+    { tag: 'yamaha', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/rss/comments/1115/',
+    'topic',
+    { topicId: '1115', scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/rss/new/', 'new-posts', { scheme: 'https', host: 'example.com' }],
 ]
 
 const edgePageCases: Array<PageCase> = [

@@ -1,6 +1,6 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
+import { checks } from '../pages/pluxml.js'
 
 // A blog runs on its own domain, so its feeds are built here but not claimed. A blog that rewrites
 // its URLs writes the query of `feed.php` as a path under `/feed/`, and serves both.
@@ -29,6 +29,6 @@ const feeds = feedRows([
 ])
 
 export const pluxml = defineFeedUrls('pluxml', feeds, {
-  checks: { articleId: digitsRegex, categoryId: digitsRegex },
+  checks,
   lenient: { trailingSlash: true },
 })

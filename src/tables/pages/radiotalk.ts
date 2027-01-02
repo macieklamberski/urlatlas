@@ -4,6 +4,8 @@ import { digitsRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['radiotalk.jp', 'www.radiotalk.jp'] }
 
+const checks = { programId: digitsRegex }
+
 // The hash a program's feed takes is only in the page. A word in place of a program's id, as
 // `/program/popular`, is a list.
 const pages = urlRows([
@@ -13,6 +15,6 @@ const pages = urlRows([
 
 export const radiotalk = definePageUrls(pages, {
   hosts,
-  checks: { programId: digitsRegex },
+  checks,
   lenient: { textCase: true },
 })

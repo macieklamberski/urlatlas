@@ -42,6 +42,26 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', base: ['forum'] },
   ],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/forum/feed.php?0,type=rss',
+    'home',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/feed.php?5,type=rss',
+    'forum',
+    { forumId: '5', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/feed.php?5,replies=1,type=rss',
+    'forum',
+    { forumId: '5', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/feed.php?5,1204,type=rss',
+    'thread',
+    { forumId: '5', threadId: '1204', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

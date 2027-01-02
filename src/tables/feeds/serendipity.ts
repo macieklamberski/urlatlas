@@ -1,6 +1,6 @@
 import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
-import { digitsRegex } from '../../utils/urls.js'
+import { checks } from '../pages/serendipity.js'
 
 // A blog runs on its own domain, so its feeds are built here but not claimed. Every blog
 // answers a path behind `index.php?`, and only one that rewrites its URLs answers the bare path.
@@ -74,6 +74,6 @@ const feeds = feedRows([
 ])
 
 export const serendipity = defineFeedUrls('serendipity', feeds, {
-  checks: { categoryId: digitsRegex, authorId: digitsRegex },
+  checks,
   lenient: { trailingSlash: true },
 })

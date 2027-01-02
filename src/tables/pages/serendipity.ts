@@ -2,6 +2,8 @@ import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 import { digitsRegex } from '../../utils/urls.js'
 
+export const checks = { categoryId: digitsRegex, authorId: digitsRegex }
+
 // Every blog answers a path behind `index.php?`, and only one that rewrites its URLs answers the
 // bare path. A feed path under `/feeds/` names the page it belongs to.
 const pages = urlRows([
@@ -25,10 +27,16 @@ const pages = urlRows([
       '{scheme}://{host}{/base*}/index.php?/authors/{authorId}-{name}/{page}',
     ],
   },
+  // A blog with an older feed link names a category by the id alone.
+  {
+    key: 'category',
+    main: '{scheme}://{host}{/base*}/rss.php?version={version}&category={categoryId}',
+    aliases: ['{scheme}://{host}{/base*}/rss.php?category={categoryId}'],
+  },
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
 export const serendipity = definePageUrls(pages, {
-  checks: { categoryId: digitsRegex, authorId: digitsRegex },
+  checks,
   lenient: { textCase: true },
 })

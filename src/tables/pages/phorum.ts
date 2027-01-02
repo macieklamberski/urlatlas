@@ -8,10 +8,22 @@ const pages = urlRows([
   {
     key: 'thread',
     main: '{scheme}://{host}{/base*}/read.php?{forumId},{threadId}',
-    aliases: ['{scheme}://{host}{/base*}/read.php?{forumId},{threadId},{messageId}'],
+    aliases: [
+      '{scheme}://{host}{/base*}/read.php?{forumId},{threadId},{messageId}',
+      '{scheme}://{host}{/base*}/feed.php?{forumId},{threadId}',
+    ],
   },
-  { key: 'forum', main: '{scheme}://{host}{/base*}/list.php?{forumId}' },
-  { key: 'home', main: '{scheme}://{host}{/base*}/index.php' },
+  // The feed of the whole site is that of forum 0, so this row stays above the forums.
+  {
+    key: 'home',
+    main: '{scheme}://{host}{/base*}/index.php',
+    aliases: ['{scheme}://{host}{/base*}/feed.php?0'],
+  },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/list.php?{forumId}',
+    aliases: ['{scheme}://{host}{/base*}/feed.php?{forumId}'],
+  },
   // Any other path names no folder, so this row stays apart from `index.php`.
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])

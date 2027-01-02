@@ -80,6 +80,13 @@ const feedOnlyPages = [
   'https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl',
   // A station has no page under its id, only its feed.
   'https://anchor.fm/s/133d445c/podcast/rss',
+  // These feeds name a category, an article, a topic or an artist by part of its page's address.
+  'https://pluxml.org/feed.php?rss/categorie1',
+  'https://pluxml.org/feed.php?rss/commentaires/article30',
+  'https://bikepost.ru/rss/comments/97653/',
+  'https://bikepost.ru/rss/new/',
+  'https://blog.s9y.org/rss.php?version=2.0&category=2',
+  'https://www.toonpool.com/feeds/artists/Erl',
 ]
 
 describe('feeds check list', () => {

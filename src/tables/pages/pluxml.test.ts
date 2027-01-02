@@ -66,6 +66,31 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/articles/hello', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/index.php?static2/about', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/blog/feed.php?rss/tag/news',
+    'tag',
+    { tag: 'news', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
+    'https://example.com/blog/feed.php?rss/categorie1',
+    'category',
+    { categoryId: '1', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
+    'https://example.com/blog/feed.php?rss/commentaires/article30',
+    'article',
+    { articleId: '30', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
+    'https://example.com/blog/feed/rss/categorie1',
+    'category',
+    { categoryId: '1', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
+    'https://example.com/blog/feed/rss/commentaires/article30',
+    'article',
+    { articleId: '30', scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [

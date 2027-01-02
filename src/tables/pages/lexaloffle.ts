@@ -5,7 +5,11 @@ export const hosts = { exact: ['www.lexaloffle.com', 'lexaloffle.com'] }
 
 // A thread page names no user in its URL.
 const pages = urlRows([
-  { key: 'user', main: '{scheme}://www.lexaloffle.com/bbs/?uid={userId}' },
+  {
+    key: 'user',
+    main: '{scheme}://www.lexaloffle.com/bbs/?uid={userId}',
+    aliases: ['{scheme}://www.lexaloffle.com/bbs/feed.php?uid={userId}'],
+  },
   { key: 'home', main: '{scheme}://www.lexaloffle.com{/tail*}' },
 ])
 
