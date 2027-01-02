@@ -1,5 +1,6 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
+import { yearRegex as fourDigitsRegex } from '../../utils/urls.js'
 
 export const hosts = { exact: ['hackerpublicradio.org', 'hackerpublicradio.com'] }
 
@@ -7,7 +8,7 @@ const threeDigitsRegex = /^[1-9]\d{2}$/
 const tensRegex = /^[1-9]\d$/
 const oneDigitRegex = /^\d$/
 
-const checks = { episodeNumber: /^\d{4}$/ }
+const checks = { episodeNumber: fourDigitsRegex }
 
 // The page of a host or a series writes its id in four digits, and a feed writes it with no zeros.
 const pages = urlRows([
