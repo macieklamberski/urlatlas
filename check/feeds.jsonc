@@ -1484,6 +1484,11 @@
       "https://cs50.noticeable.news/feed.json"
     ]
   },
+  "nuevosvecinos": {
+    "nuevosvecinos:activity": "https://www.nuevosvecinos.com/comunidad/rssactividad",
+    "nuevosvecinos:forum": "https://www.nuevosvecinos.com/bsanchinarro/rssforo",
+    "nuevosvecinos:thread": "https://www.nuevosvecinos.com/bsanchinarro/mensajerss/6144664"
+  },
   "observable": {
     "observable:collection": "https://api.observablehq.com/collection/@observablehq/visualization.rss",
     "observable:notebooks": "https://api.observablehq.com/documents/@mbostock.rss",
