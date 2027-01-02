@@ -140,6 +140,23 @@ describe('govdelivery', () => {
     expect(govdelivery.readUrl(value)).toBeUndefined()
   })
 
+  it('should build the page of a topic with its code in capitals', () => {
+    const value = {
+      account: 'ohccc',
+      topicNumber: '173',
+    }
+    const expected =
+      'https://public.govdelivery.com/accounts/OHCCC/subscriber/new?topic_id=OHCCC_173'
+
+    expect(govdelivery.buildUrl('topic', value)).toBe(expected)
+  })
+
+  it('should build no page for a topic with no number', () => {
+    const value = { account: 'ohccc' }
+
+    expect(govdelivery.buildUrl('topic', value)).toBeUndefined()
+  })
+
   it('should write no page for the home page', () => {
     const value = 'https://public.govdelivery.com/'
 

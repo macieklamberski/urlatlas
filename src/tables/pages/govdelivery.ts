@@ -6,7 +6,7 @@ export const hosts = {
   exact: ['public.govdelivery.com', 'content.govdelivery.com', 'service.govdelivery.com'],
 }
 
-const codeRegex = /(?<=\/(?:topics|accounts|widgets)\/|\?topic_id=)[^/.?]+/gi
+const codeRegex = /(?<=\/(?:topics|accounts|widgets)\/|\?topic_id=)[^/.]+/g
 
 // A feed answers to its code in any letter case. The sign-up page knows a topic in capitals only.
 export const respellCodes = (url: string): string => {
@@ -44,6 +44,16 @@ const table = definePageUrls(pages, {
   lenient: { trailingSlash: true },
 })
 
+const buildUrl: typeof table.buildUrl = (key, values, options) => {
+  const url = table.buildUrl(key, values, options)
+
+  if (!url) {
+    return
+  }
+
+  return respellCodes(url)
+}
+
 const getMainUrl: typeof table.getMainUrl = (url, options) => {
   const mainUrl = table.getMainUrl(url, options)
 
@@ -54,4 +64,4 @@ const getMainUrl: typeof table.getMainUrl = (url, options) => {
   return respellCodes(mainUrl)
 }
 
-export const govdelivery = { ...table, getMainUrl } as const
+export const govdelivery = { ...table, buildUrl, getMainUrl } as const
