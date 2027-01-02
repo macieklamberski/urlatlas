@@ -18,7 +18,7 @@ const feeds = feedRows([
 ])
 
 export const blogmn = defineFeedUrls('blogmn', feeds, {
-  hosts: { tenant: hosts.tenant },
+  hosts,
   lenient: { trailingSlash: true },
   isQueryKept: false,
 })

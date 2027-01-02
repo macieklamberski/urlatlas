@@ -1,7 +1,7 @@
 import { definePageUrls } from '../../utils/pages.js'
 import { urlRows } from '../../utils/rows.js'
 
-export const hosts = { exact: ['blogmn.net', 'www.blogmn.net'], tenant: ['blogmn.net'] }
+export const hosts = { tenant: ['blogmn.net'] }
 
 // A post, a category and an archive of a blog read as the blog.
 const pages = urlRows([
@@ -18,6 +18,6 @@ const pages = urlRows([
 ])
 
 export const blogmn = definePageUrls(pages, {
-  hosts: { tenant: hosts.tenant },
+  hosts,
   lenient: { trailingSlash: true },
 })
