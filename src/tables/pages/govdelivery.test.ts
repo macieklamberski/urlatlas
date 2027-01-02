@@ -1,0 +1,119 @@
+import { describe, expect, it } from 'bun:test'
+import type { EmbedMainUrlCase, PageCase } from '../../platforms/cases.js'
+import { expectSchemeRead } from '../../platforms/cases.js'
+import { govdelivery } from './govdelivery.js'
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new',
+    'account',
+    { account: 'USFDIC' },
+  ],
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
+    'topic',
+    { account: 'USFDIC', topicNumber: '26' },
+  ],
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=USFDIC_26',
+    'topic',
+    { account: 'USFDIC', topicNumber: '26' },
+  ],
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=CODE_RED',
+    'account',
+    { account: 'USFDIC' },
+  ],
+  [
+    'https://public.govdelivery.com/topics/USFDIC_26/feed.rss',
+    'topic',
+    { host: 'public.govdelivery.com', account: 'USFDIC', topicNumber: '26' },
+  ],
+  [
+    'https://service.govdelivery.com/service/rss/item_updates.rss?code=USFDIC_26',
+    'topic',
+    { account: 'USFDIC', topicNumber: '26' },
+  ],
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/feed.rss',
+    'account',
+    { host: 'public.govdelivery.com', account: 'USFDIC' },
+  ],
+  [
+    'https://content.govdelivery.com/accounts/USFDIC/bulletins/3c8f2a1',
+    'account',
+    { host: 'content.govdelivery.com', account: 'USFDIC' },
+  ],
+  [
+    'https://content.govdelivery.com/accounts/USNAVYDMA/widgets/USNAVYDMA_WIDGET_1.rss',
+    'account',
+    { host: 'content.govdelivery.com', account: 'USNAVYDMA' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new/?topic_id=USFDIC_26',
+    'topic',
+    { account: 'USFDIC', topicNumber: '26' },
+  ],
+]
+
+const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=USFDIC_26',
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
+  ],
+  [
+    'https://public.govdelivery.com/topics/USFDIC_26/feed.rss',
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
+  ],
+  [
+    'https://service.govdelivery.com/topics/USFDIC_26/feed.rss',
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
+  ],
+  [
+    'https://service.govdelivery.com/service/rss/item_updates.rss?code=USFDIC_26',
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
+  ],
+  [
+    'https://public.govdelivery.com/accounts/USFDIC/feed.rss',
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new',
+  ],
+  [
+    'https://content.govdelivery.com/accounts/USFDIC/bulletins/3c8f2a1',
+    'https://public.govdelivery.com/accounts/USFDIC/subscriber/new',
+  ],
+  [
+    'https://content.govdelivery.com/accounts/USNAVYDMA/widgets/USNAVYDMA_WIDGET_1.rss',
+    'https://public.govdelivery.com/accounts/USNAVYDMA/subscriber/new',
+  ],
+]
+
+describe('govdelivery', () => {
+  it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+    expectSchemeRead(govdelivery, [value, key, params], false)
+  })
+
+  it('should return undefined for the home page', () => {
+    const value = 'https://public.govdelivery.com/'
+
+    expect(govdelivery.readUrl(value)).toBeUndefined()
+  })
+
+  it('should return undefined for a topic with no number', () => {
+    const value = 'https://public.govdelivery.com/topics/CODE_RED/feed.rss'
+
+    expect(govdelivery.readUrl(value)).toBeUndefined()
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+      expectSchemeRead(govdelivery, [value, key, params], true)
+    })
+  })
+
+  it.each(pageMainUrlCases)('should write the page of %s as %s', (value, expected) => {
+    expect(govdelivery.getMainUrl(value)).toBe(expected)
+  })
+})

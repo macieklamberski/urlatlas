@@ -836,6 +836,11 @@
     ],
     "goope:news": ["https://r.goope.jp/mizukami/feed.rss", "https://mameya.coffee/feed.rss"]
   },
+  "govdelivery": {
+    "govdelivery:account": "https://public.govdelivery.com/accounts/USFDIC/feed.rss",
+    "govdelivery:topic": "https://public.govdelivery.com/topics/USFDIC_26/feed.rss",
+    "govdelivery:widget": "https://public.govdelivery.com/accounts/USNAVYDMA/widgets/USNAVYDMA_WIDGET_1.rss"
+  },
   "grav": {
     "grav:page": ["https://getgrav.org/blog.rss", "https://getgrav.org/blog.atom"]
   },
