@@ -1300,6 +1300,11 @@
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
     "lobsters:user-stories": "https://lobste.rs/~pushcx/stories.rss"
   },
+  "lsdb": {
+    "lsdb:artist": "https://lsdb.eu/artists/view/1.rss",
+    "lsdb:event": "https://lsdb.eu/events/view/103929.rss",
+    "lsdb:livesets": "https://lsdb.eu/livesets.rss"
+  },
   "mailArchive": {
     "mail-archive:list": [
       "https://www.mail-archive.com/gnupg-users@gnupg.org/maillist.xml",
