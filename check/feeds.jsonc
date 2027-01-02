@@ -1466,6 +1466,16 @@
     "nodebb:recent": "https://community.nodebb.org/recent.rss",
     "nodebb:topic": "https://community.nodebb.org/topic/180.rss"
   },
+  "nordicNewsrooms": {
+    "nordic-newsrooms:announcements": "https://www.sttinfo.fi/rss/announcements/latest",
+    "nordic-newsrooms:publisher-releases": [
+      "https://www.sttinfo.fi/rss/releases/latest?publisherId=1624",
+      "https://kommunikasjon.ntb.no/rss/releases/latest?publisherId=17848594",
+      "https://via.ritzau.dk/rss/releases/latest?publisherId=90363",
+      "https://via.tt.se/rss/releases/latest?publisherId=3237313"
+    ],
+    "nordic-newsrooms:releases": "https://www.sttinfo.fi/rss/releases/latest"
+  },
   "note": {
     "note:blog": "https://note.com/info/rss",
     "note:featured": "https://note.com/rss",
