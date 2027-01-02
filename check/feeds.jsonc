@@ -2392,7 +2392,6 @@
   },
   "virtualGlobetrotting": {
     "virtual-globetrotting:bing-maps": "https://virtualglobetrotting.com/rss_ve.xml",
-    "virtual-globetrotting:birds-eye-maps": "https://virtualglobetrotting.com/rss_bev.xml",
     "virtual-globetrotting:category": "https://virtualglobetrotting.com/category/buildings/dining/rss.xml",
     "virtual-globetrotting:comments": "https://virtualglobetrotting.com/rss_comments.xml",
     "virtual-globetrotting:country": "https://virtualglobetrotting.com/countries/FR/rss.xml",

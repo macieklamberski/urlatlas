@@ -32,7 +32,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'virtual-globetrotting:street-view-maps' },
   ],
   ['https://virtualglobetrotting.com/rss_ve.xml', { key: 'virtual-globetrotting:bing-maps' }],
-  ['https://virtualglobetrotting.com/rss_bev.xml', { key: 'virtual-globetrotting:birds-eye-maps' }],
   ['https://virtualglobetrotting.com/rss_comments.xml', { key: 'virtual-globetrotting:comments' }],
   ['https://virtualglobetrotting.com/rss_pics.xml', { key: 'virtual-globetrotting:pics' }],
   ['https://virtualglobetrotting.com/rss_stories.xml', { key: 'virtual-globetrotting:stories' }],
@@ -51,6 +50,7 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 
 const unclaimedUrls = [
   'https://virtualglobetrotting.com/blog.xml',
+  'https://virtualglobetrotting.com/rss_bev.xml',
   'https://virtualglobetrotting.com/category/buildings/rss.xml',
 ]
 

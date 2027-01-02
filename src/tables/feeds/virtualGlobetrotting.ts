@@ -19,7 +19,6 @@ const feeds = feedRows([
   { key: 'google-maps', main: '{scheme}://virtualglobetrotting.com/rss_gm.xml' },
   { key: 'street-view-maps', main: '{scheme}://virtualglobetrotting.com/rss_sv.xml' },
   { key: 'bing-maps', main: '{scheme}://virtualglobetrotting.com/rss_ve.xml' },
-  { key: 'birds-eye-maps', main: '{scheme}://virtualglobetrotting.com/rss_bev.xml' },
   { key: 'comments', main: '{scheme}://virtualglobetrotting.com/rss_comments.xml' },
   { key: 'pics', main: '{scheme}://virtualglobetrotting.com/rss_pics.xml' },
   {
