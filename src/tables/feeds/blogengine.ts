@@ -2,9 +2,8 @@ import { defineFeedUrls } from '../../utils/feeds.js'
 import { feedRows } from '../../utils/rows.js'
 
 // A blog runs on its own domain, so its feeds are built here but not claimed. The plain address
-// serves RSS or Atom as the blog is set up, so it is no spelling of either format. The `aspx` rows
-// are those of a blog that keeps the file ending in its links, where the address without it answers
-// 404. A build-only row is the one a caller that names no format or variant gets.
+// serves RSS or Atom as the blog is set up. Some blogs keep `.aspx` in their links and answer 404
+// without it. A caller that names no format or variant gets the build-only row.
 const feeds = feedRows([
   {
     key: 'category',
