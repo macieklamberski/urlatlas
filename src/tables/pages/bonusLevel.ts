@@ -3,9 +3,14 @@ import { urlRows } from '../../utils/rows.js'
 
 export const hosts = { exact: ['bonuslevel.org'] }
 
-// A game's page needs the slug its feed leaves out, so the feed reads as the list of games.
+// A game's feed leaves out the slug of its page, and the page without it only redirects to the one
+// with it, so the feed reads as the list of games.
 const pages = urlRows([
-  { key: 'game', main: '{scheme}://bonuslevel.org/games/game_{slug}_{gameId}.html' },
+  {
+    key: 'game',
+    main: '{scheme}://bonuslevel.org/games/game_{slug}_{gameId}.html',
+    aliases: ['{scheme}://bonuslevel.org/games/play_{slug}_{gameId}.html'],
+  },
   {
     key: 'games',
     main: '{scheme}://bonuslevel.org/games/',

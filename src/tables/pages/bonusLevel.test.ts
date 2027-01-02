@@ -18,10 +18,19 @@ const pageCases: Array<PageCase> = [
   ['https://bonuslevel.org/feed/levels_4.html', 'games', { gameId: '4', scheme: 'https' }],
   ['https://bonuslevel.org/feed/', 'games', { scheme: 'https' }],
   ['https://bonuslevel.org/', 'games', { scheme: 'https' }],
-  ['https://bonuslevel.org/games/play_jellify_155.html', 'games', { scheme: 'https' }],
+  [
+    'https://bonuslevel.org/games/play_jellify_155.html',
+    'game',
+    { slug: 'jellify', gameId: '155', scheme: 'https' },
+  ],
+  ['https://bonuslevel.org/users/profile_1.html', 'games', { scheme: 'https' }],
 ]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://bonuslevel.org/games/play_jellify_155.html',
+    'https://bonuslevel.org/games/game_jellify_155.html',
+  ],
   ['https://bonuslevel.org/feed/levels_4.html', 'https://bonuslevel.org/games/'],
 ]
 
