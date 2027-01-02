@@ -862,7 +862,10 @@
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
   },
   "hackerPublicRadio": {
-    "hacker-public-radio:all-episodes": "https://hackerpublicradio.org/hpr_total_rss.php",
+    "hacker-public-radio:all-episodes": [
+      "https://hackerpublicradio.org/hpr_total_rss.php",
+      "https://hackerpublicradio.org/hpr_total_ogg_rss.php"
+    ],
     "hacker-public-radio:comments": "https://hackerpublicradio.org/comments.rss",
     "hacker-public-radio:episodes": [
       "https://hackerpublicradio.org/hpr_mp3_rss.php",
@@ -1166,7 +1169,8 @@
       "https://lab.leaflet.pub/atom",
       "https://lab.leaflet.pub/json",
       "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/rss",
-      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/atom"
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/atom",
+      "https://leaflet.pub/lish/did:plc:btxrwcaeyodrap5mnjw2fvmz/3lppk75kw7k26/json"
     ]
   },
   "learnku": {
