@@ -33,6 +33,26 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://www.sttinfo.fi/rss/releases/latest', { key: 'nordic-newsrooms:releases' }],
   ['https://www.sttinfo.fi/rss/releases/latest?lang=sv', { key: 'nordic-newsrooms:releases' }],
+  [
+    'https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795',
+    { key: 'nordic-newsrooms:publisher-announcements' },
+  ],
+  [
+    'https://kommunikasjon.ntb.no/rss/announcements/latest?publisherId=69821795',
+    { key: 'nordic-newsrooms:publisher-announcements' },
+  ],
+  [
+    'https://via.ritzau.dk/rss/announcements/latest?publisherId=69821795',
+    { key: 'nordic-newsrooms:publisher-announcements' },
+  ],
+  [
+    'https://via.tt.se/rss/announcements/latest?publisherId=69821795',
+    { key: 'nordic-newsrooms:publisher-announcements' },
+  ],
+  [
+    'https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795&lang=en',
+    { key: 'nordic-newsrooms:publisher-announcements' },
+  ],
   ['https://www.sttinfo.fi/rss/announcements/latest', { key: 'nordic-newsrooms:announcements' }],
   [
     'https://www.sttinfo.fi/rss/announcements/latest?lang=sv',
@@ -70,6 +90,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.sttinfo.fi/rss/announcements/latest',
   ],
   [
+    'https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795&lang=fi',
+    'https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795',
+  ],
+  [
+    'https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795&lang=en',
+    'https://www.sttinfo.fi/rss/announcements/latest?publisherId=69821795&lang=en',
+  ],
+  [
     'https://www.sttinfo.fi/pressroom/latest?publisherId=1624',
     'https://www.sttinfo.fi/rss/releases/latest?publisherId=1624',
   ],
@@ -101,6 +129,11 @@ const feedBuildCases: Array<[NordicNewsroomsKey, UrlValues, string]> = [
     'publisher-releases',
     { host: 'www.sttinfo.fi', publisherId: '1624', lang: 'fi' },
     'https://www.sttinfo.fi/rss/releases/latest?publisherId=1624',
+  ],
+  [
+    'publisher-announcements',
+    { host: 'via.tt.se', publisherId: '3241125' },
+    'https://via.tt.se/rss/announcements/latest?publisherId=3241125',
   ],
   ['releases', { host: 'via.ritzau.dk' }, 'https://via.ritzau.dk/rss/releases/latest'],
   ['announcements', { host: 'via.tt.se' }, 'https://via.tt.se/rss/announcements/latest'],

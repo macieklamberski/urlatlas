@@ -12,6 +12,10 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/pressroom/latest?publisherId={publisherId}{&lang}'],
   },
   { key: 'releases', main: '{scheme}://{host}/rss/releases/latest{?lang}' },
+  {
+    key: 'publisher-announcements',
+    main: '{scheme}://{host}/rss/announcements/latest?publisherId={publisherId}{&lang}',
+  },
   { key: 'announcements', main: '{scheme}://{host}/rss/announcements/latest{?lang}' },
 ])
 
@@ -40,6 +44,7 @@ const writeMainSpelling = (url: string): string => {
 export const nordicNewsrooms = withFeedBuildHooks(
   defineFeedUrls('nordic-newsrooms', feeds, {
     hosts,
+    defaults: { host: 'www.sttinfo.fi' },
     lenient: { trailingSlash: true },
     isQueryKept: false,
   }),

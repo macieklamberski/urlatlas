@@ -12,47 +12,54 @@ const checks = {
   section: /^(?:tiedote|pressemelding|pressemeddelelse|pressmeddelande)$/,
 }
 
-// Each site has its own word for a newsroom and for a release. No page lists the announcements
-// alone, so their feed reads as the home page.
+// Each site has its own word for a newsroom and for a release. A build that names no host takes the
+// last newsroom row, STT Info's. The announcements of the whole site read as the home page.
 const pages = urlRows([
+  {
+    key: 'newsroom',
+    main: '{scheme}://{host}/presserom/{publisherId}',
+    aliases: [
+      '{scheme}://{host}/presserom/{publisherId}{/tail*}',
+      '{scheme}://{host}/pressroom/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://{host}/pressroom/{publisherId}{/tail*}',
+      '{scheme}://{host}/rss/releases/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://{host}/rss/announcements/latest?publisherId={publisherId}{&lang}',
+    ],
+    checks: { host: /^kommunikasjon\.ntb\.no$/ },
+  },
+  {
+    key: 'newsroom',
+    main: '{scheme}://{host}/nyhedsrum/{publisherId}',
+    aliases: [
+      '{scheme}://{host}/nyhedsrum/{publisherId}{/tail*}',
+      '{scheme}://{host}/pressroom/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://{host}/pressroom/{publisherId}{/tail*}',
+      '{scheme}://{host}/rss/releases/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://{host}/rss/announcements/latest?publisherId={publisherId}{&lang}',
+    ],
+    checks: { host: /^via\.ritzau\.dk$/ },
+  },
+  {
+    key: 'newsroom',
+    main: '{scheme}://{host}/pressrum/{publisherId}',
+    aliases: [
+      '{scheme}://{host}/pressrum/{publisherId}{/tail*}',
+      '{scheme}://{host}/pressroom/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://{host}/pressroom/{publisherId}{/tail*}',
+      '{scheme}://{host}/rss/releases/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://{host}/rss/announcements/latest?publisherId={publisherId}{&lang}',
+    ],
+    checks: { host: /^via\.tt\.se$/ },
+  },
   {
     key: 'newsroom',
     main: '{scheme}://www.sttinfo.fi/uutishuone/{publisherId}',
     aliases: [
       '{scheme}://www.sttinfo.fi/uutishuone/{publisherId}{/tail*}',
-      '{scheme}://www.sttinfo.fi/pressroom/latest?publisherId={publisherId}',
+      '{scheme}://www.sttinfo.fi/pressroom/latest?publisherId={publisherId}{&lang}',
       '{scheme}://www.sttinfo.fi/pressroom/{publisherId}{/tail*}',
-      '{scheme}://www.sttinfo.fi/rss/releases/latest?publisherId={publisherId}',
-    ],
-  },
-  {
-    key: 'newsroom',
-    main: '{scheme}://kommunikasjon.ntb.no/presserom/{publisherId}',
-    aliases: [
-      '{scheme}://kommunikasjon.ntb.no/presserom/{publisherId}{/tail*}',
-      '{scheme}://kommunikasjon.ntb.no/pressroom/latest?publisherId={publisherId}',
-      '{scheme}://kommunikasjon.ntb.no/pressroom/{publisherId}{/tail*}',
-      '{scheme}://kommunikasjon.ntb.no/rss/releases/latest?publisherId={publisherId}',
-    ],
-  },
-  {
-    key: 'newsroom',
-    main: '{scheme}://via.ritzau.dk/nyhedsrum/{publisherId}',
-    aliases: [
-      '{scheme}://via.ritzau.dk/nyhedsrum/{publisherId}{/tail*}',
-      '{scheme}://via.ritzau.dk/pressroom/latest?publisherId={publisherId}',
-      '{scheme}://via.ritzau.dk/pressroom/{publisherId}{/tail*}',
-      '{scheme}://via.ritzau.dk/rss/releases/latest?publisherId={publisherId}',
-    ],
-  },
-  {
-    key: 'newsroom',
-    main: '{scheme}://via.tt.se/pressrum/{publisherId}',
-    aliases: [
-      '{scheme}://via.tt.se/pressrum/{publisherId}{/tail*}',
-      '{scheme}://via.tt.se/pressroom/latest?publisherId={publisherId}',
-      '{scheme}://via.tt.se/pressroom/{publisherId}{/tail*}',
-      '{scheme}://via.tt.se/rss/releases/latest?publisherId={publisherId}',
+      '{scheme}://www.sttinfo.fi/rss/releases/latest?publisherId={publisherId}{&lang}',
+      '{scheme}://www.sttinfo.fi/rss/announcements/latest?publisherId={publisherId}{&lang}',
     ],
   },
   {
