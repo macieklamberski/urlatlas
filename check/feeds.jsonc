@@ -222,6 +222,11 @@
     "blogia:comments": "https://ecoboletin.blogia.com/comentarios.xml",
     "blogia:posts": "https://39x28.blogia.com/feed.xml"
   },
+  "blogmn": {
+    "blogmn:all-posts": "https://www.blogmn.net/feeds/posts/",
+    "blogmn:comments": "https://borgotsoi.blogmn.net/feeds/comments/",
+    "blogmn:posts": "https://borgotsoi.blogmn.net/feeds/posts/"
+  },
   "blogspot": {
     "blogspot:comments": [
       "https://security.googleblog.com/feeds/comments/default",
