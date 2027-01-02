@@ -2207,6 +2207,9 @@
       "https://textpattern.com/atom?section=weblog"
     ]
   },
+  "theOldReader": {
+    "the-old-reader:profile": "https://theoldreader.com/profile/JpEncausse.rss"
+  },
   "tildes": {
     "tildes:group": [
       "https://tildes.net/~tildes/topics.rss",
