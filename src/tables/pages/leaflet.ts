@@ -7,7 +7,7 @@ const isPublicationHost = (host: string): boolean => {
   return host !== 'leaflet.pub'
 }
 
-export const checks = { host: isPublicationHost }
+export const checks = { host: isPublicationHost, did: /^did:.+$/ }
 
 // A publication is on a host of its own, and on `leaflet.pub` under the DID of its author.
 const pages = urlRows([

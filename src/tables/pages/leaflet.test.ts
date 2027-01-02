@@ -44,6 +44,13 @@ describe('leaflet', () => {
     expect(leaflet.readUrl(value)).toBeUndefined()
   })
 
+  it('should return undefined for a link to a record by its AT URI', () => {
+    const value =
+      'https://leaflet.pub/lish/uri/at%3A%2F%2Fdid%3Aplc%3Abtxrwcaeyodrap5mnjw2fvmz%2Fsite.standard.publication%2F3lppk75kw7k26'
+
+    expect(leaflet.readUrl(value)).toBeUndefined()
+  })
+
   it.each(pageMainUrlCases)('should write the page of %s as %s', (value, expected) => {
     expect(leaflet.getMainUrl(value)).toBe(expected)
   })
