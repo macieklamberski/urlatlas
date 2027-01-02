@@ -1182,6 +1182,10 @@
   "listed": {
     "listed:blog": ["https://listed.to/@Listed/feed.rss", "https://listed.to/authors/10462/feed"]
   },
+  "listenStyle": {
+    "listen-style:hosted-episodes": "https://listen.style/p/gochiso_3/rss/hosted",
+    "listen-style:podcast": "https://rss.listen.style/p/1minute/rss"
+  },
   "livedoorBlog": {
     "livedoor-blog:category": [
       "http://blog.livedoor.jp/the_crescent/archives/cat_24573.xml",
