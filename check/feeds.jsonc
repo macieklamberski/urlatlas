@@ -861,6 +861,23 @@
     "habr:tag": "https://habr.com/ru/rss/tag/haskell/",
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
   },
+  "hackerPublicRadio": {
+    "hacker-public-radio:all-episodes": "https://hackerpublicradio.org/hpr_total_rss.php",
+    "hacker-public-radio:comments": "https://hackerpublicradio.org/comments.rss",
+    "hacker-public-radio:episodes": [
+      "https://hackerpublicradio.org/hpr_mp3_rss.php",
+      "https://hackerpublicradio.org/hpr_ogg_rss.php"
+    ],
+    "hacker-public-radio:host": [
+      "https://hackerpublicradio.org/hpr_mp3_rss.php?hostid=192",
+      "https://hackerpublicradio.org/hpr_ogg_rss.php?hostid=192"
+    ],
+    "hacker-public-radio:series": [
+      "https://hackerpublicradio.org/hpr_mp3_rss.php?series=108",
+      "https://hackerpublicradio.org/hpr_ogg_rss.php?series=108"
+    ],
+    "hacker-public-radio:upcoming-episodes": "https://hackerpublicradio.org/rss-future.php"
+  },
   "hackernews": {
     "hackernews:front": "https://news.ycombinator.com/rss",
     "hackernews:front-full": "https://news.ycombinator.com/bigrss",
