@@ -9,7 +9,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.example.com/timeline', 'timeline', { host: 'www.example.com' }],
   ['https://www.example.com/feed/blog', 'blog', { host: 'www.example.com' }],
   ['https://www.example.com/feed/timeline', 'timeline', { host: 'www.example.com' }],
-  ['https://www.example.com/feed/forum', 'home', { host: 'www.example.com' }],
+  ['https://www.example.com/feed/forum', 'home', { module: 'forum', host: 'www.example.com' }],
   ['https://www.example.com/ultrajam', 'profile', { profile: 'ultrajam', host: 'www.example.com' }],
   [
     'https://www.example.com/ultrajam/blog/12/new-release',
@@ -19,18 +19,24 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.example.com/feed/blog/ultrajam',
     'profile',
-    { profile: 'ultrajam', host: 'www.example.com' },
+    { module: 'blog', profile: 'ultrajam', host: 'www.example.com' },
   ],
   [
     'https://www.example.com/feed/timeline/ultrajam',
     'profile',
-    { profile: 'ultrajam', host: 'www.example.com' },
+    { module: 'timeline', profile: 'ultrajam', host: 'www.example.com' },
   ],
   [
     'https://www.example.com/feed/forum/ultrajam',
     'profile',
-    { profile: 'ultrajam', host: 'www.example.com' },
+    { module: 'forum', profile: 'ultrajam', host: 'www.example.com' },
   ],
+  [
+    'https://www.example.com/feed/youtube/ultrajam',
+    'profile',
+    { module: 'youtube', profile: 'ultrajam', host: 'www.example.com' },
+  ],
+  ['https://www.example.com/feed/event', 'home', { module: 'event', host: 'www.example.com' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
