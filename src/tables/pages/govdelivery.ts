@@ -14,7 +14,9 @@ const pages = urlRows([
     key: 'topic',
     main: '{scheme}://public.govdelivery.com/accounts/{account}/subscriber/new?topic_id={account}_{topicNumber}',
     aliases: [
-      '{scheme}://public.govdelivery.com/accounts/{account}/subscriber/new?qsp={account}_{topicNumber}',
+      '{scheme}://{host}/accounts/{account}/subscriber/new?topic_id={account}_{topicNumber}',
+      '{scheme}://{host}/accounts/{account}/subscriber/new?qsp={account}_{topicNumber}',
+      '{scheme}://{host}/accounts/{account}/subscriber/topics?qsp={account}_{topicNumber}',
       '{scheme}://{host}/topics/{account}_{topicNumber}/feed.rss',
       '{scheme}://service.govdelivery.com/service/rss/item_updates.rss?code={account}_{topicNumber}',
     ],
@@ -22,7 +24,10 @@ const pages = urlRows([
   {
     key: 'account',
     main: '{scheme}://public.govdelivery.com/accounts/{account}/subscriber/new',
-    aliases: ['{scheme}://{host}/accounts/{account}{/tail*}'],
+    aliases: [
+      '{scheme}://{host}/accounts/{account}{/tail*}',
+      '{scheme}://content.govdelivery.com/bulletins/gd/{account}-{bulletinId}',
+    ],
   },
 ])
 

@@ -10,6 +10,21 @@ const pageCases: Array<PageCase> = [
     { account: 'USFDIC' },
   ],
   [
+    'https://service.govdelivery.com/accounts/WIDNR/subscriber/new?topic_id=WIDNR_280',
+    'topic',
+    { host: 'service.govdelivery.com', account: 'WIDNR', topicNumber: '280' },
+  ],
+  [
+    'https://public.govdelivery.com/accounts/WASEATTLE/subscriber/topics?qsp=WASEATTLE_8',
+    'topic',
+    { host: 'public.govdelivery.com', account: 'WASEATTLE', topicNumber: '8' },
+  ],
+  [
+    'https://content.govdelivery.com/bulletins/gd/USDHSCBP-3db9e55',
+    'account',
+    { account: 'USDHSCBP', bulletinId: '3db9e55' },
+  ],
+  [
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
     'topic',
     { account: 'USFDIC', topicNumber: '26' },
@@ -17,7 +32,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=USFDIC_26',
     'topic',
-    { account: 'USFDIC', topicNumber: '26' },
+    { host: 'public.govdelivery.com', account: 'USFDIC', topicNumber: '26' },
   ],
   [
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=CODE_RED',
@@ -63,6 +78,18 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   [
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?qsp=USFDIC_26',
     'https://public.govdelivery.com/accounts/USFDIC/subscriber/new?topic_id=USFDIC_26',
+  ],
+  [
+    'https://service.govdelivery.com/accounts/WIDNR/subscriber/new?topic_id=WIDNR_280',
+    'https://public.govdelivery.com/accounts/WIDNR/subscriber/new?topic_id=WIDNR_280',
+  ],
+  [
+    'https://public.govdelivery.com/accounts/WASEATTLE/subscriber/topics?qsp=WASEATTLE_8',
+    'https://public.govdelivery.com/accounts/WASEATTLE/subscriber/new?topic_id=WASEATTLE_8',
+  ],
+  [
+    'https://content.govdelivery.com/bulletins/gd/USDHSCBP-3db9e55',
+    'https://public.govdelivery.com/accounts/USDHSCBP/subscriber/new',
   ],
   [
     'https://public.govdelivery.com/topics/USFDIC_26/feed.rss',
