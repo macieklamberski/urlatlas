@@ -1062,6 +1062,14 @@
     "ivoox:playlist": "https://www.ivoox.com/en/itunes-feed_fp_2156902-_24062013_1.xml",
     "ivoox:podcast": "https://feeds.ivoox.com/feed_fg_f1106_filtro_1.xml"
   },
+  "jamroom": {
+    "jamroom:blog": "https://metaldevastationradio.com/feed/blog",
+    "jamroom:forum": "https://metaldevastationradio.com/feed/forum",
+    "jamroom:profile-blog": "https://metaldevastationradio.com/feed/blog/thebeast",
+    "jamroom:profile-forum": "https://metaldevastationradio.com/feed/forum/thebeast",
+    "jamroom:profile-timeline": "https://metaldevastationradio.com/feed/timeline/thebeast",
+    "jamroom:timeline": "https://metaldevastationradio.com/feed/timeline"
+  },
   "jellypod": {
     "jellypod:podcast": "https://der-dms-podcast.jellypod.com/rss"
   },
