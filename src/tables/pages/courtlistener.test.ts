@@ -29,7 +29,7 @@ const pageCases: Array<PageCase> = [
       slug: 'national-veterans-legal-services-program-v-united-states',
     },
   ],
-  ['https://www.courtlistener.com/docket/4214664/feed/', 'home', {}],
+  ['https://www.courtlistener.com/docket/4214664/feed/', 'docket', { docketId: '4214664' }],
   ['https://www.courtlistener.com/podcast/court/scotus/', 'home', {}],
 ]
 
@@ -42,11 +42,15 @@ const edgePageCases: Array<PageCase> = [
 ]
 
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://www.courtlistener.com/podcast/court/scotus/', 'https://www.courtlistener.com/'],
   [
     'https://www.courtlistener.com/docket/4214664/10/national-veterans-legal-services-program-v-united-states/',
     'https://www.courtlistener.com/docket/4214664/national-veterans-legal-services-program-v-united-states/',
   ],
-  ['https://www.courtlistener.com/docket/4214664/feed/', 'https://www.courtlistener.com/'],
+  [
+    'https://www.courtlistener.com/docket/4214664/feed/',
+    'https://www.courtlistener.com/docket/4214664/_/',
+  ],
 ]
 
 describe('courtlistener', () => {
@@ -62,5 +66,15 @@ describe('courtlistener', () => {
 
   it.each(pageMainUrlCases)('should write the page of %s as %s', (value, expected) => {
     expect(courtlistener.getMainUrl(value)).toBe(expected)
+  })
+
+  it('should build the page of a docket with its case name', () => {
+    const value = {
+      docketId: '4214664',
+      slug: 'nvlsp-v-united-states',
+    }
+    const expected = 'https://www.courtlistener.com/docket/4214664/nvlsp-v-united-states/'
+
+    expect(courtlistener.buildUrl('docket', value)).toBe(expected)
   })
 })

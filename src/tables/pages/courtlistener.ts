@@ -9,8 +9,8 @@ const isDocketSlug = (value: string): boolean => {
 
 const checks = { slug: isDocketSlug }
 
-// A docket page needs a slug, which the feed of a docket leaves out, and a court has no page, so
-// every feed reads as the home page.
+// The feed of a docket leaves out the case name, and the site opens the docket under any name. A
+// court has no page, so its feeds read as the home page.
 const pages = urlRows([
   {
     key: 'docket',
@@ -19,6 +19,11 @@ const pages = urlRows([
       '{scheme}://www.courtlistener.com/docket/{docketId}/{entry}/{slug}/',
       '{scheme}://www.courtlistener.com/docket/{docketId}/{entry}/{attachment}/{slug}/',
     ],
+  },
+  {
+    key: 'docket',
+    main: '{scheme}://www.courtlistener.com/docket/{docketId}/_/',
+    aliases: ['{scheme}://www.courtlistener.com/docket/{docketId}/feed/'],
   },
   {
     key: 'home',
