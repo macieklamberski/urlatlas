@@ -1,29 +1,29 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, it } from 'bun:test'
 import type { EmbedMainUrlCase, PageCase } from '../../platforms/cases.js'
 import { expectMainUrl, expectRead } from '../../platforms/cases.js'
 import { craftisian } from './craftisian.js'
 
 const pageCases: Array<PageCase> = [
-  ['https://craftisian.com/Dutchy', 'user', { username: 'Dutchy', scheme: 'https' }],
+  ['https://craftisian.com/dutchy', 'user', { username: 'dutchy', scheme: 'https' }],
   [
-    'https://craftisian.com/Dutchy/blogs',
+    'https://craftisian.com/dutchy/blogs',
     'user',
-    { username: 'Dutchy', host: 'craftisian.com', scheme: 'https' },
+    { username: 'dutchy', host: 'craftisian.com', scheme: 'https' },
   ],
   [
-    'https://cards.craftisian.com/Dutchy',
+    'https://cards.craftisian.com/dutchy',
     'user',
-    { username: 'Dutchy', host: 'cards.craftisian.com', scheme: 'https' },
+    { username: 'dutchy', host: 'cards.craftisian.com', scheme: 'https' },
   ],
   [
-    'https://craftisian.com/feed/blogs/Dutchy',
+    'https://craftisian.com/feed/blogs/dutchy',
     'user',
-    { username: 'Dutchy', host: 'craftisian.com', scheme: 'https' },
+    { username: 'dutchy', host: 'craftisian.com', scheme: 'https' },
   ],
   [
-    'https://cards.craftisian.com/feed/blogs/Dutchy',
+    'https://cards.craftisian.com/feed/blogs/dutchy',
     'user',
-    { username: 'Dutchy', host: 'cards.craftisian.com', scheme: 'https' },
+    { username: 'dutchy', host: 'cards.craftisian.com', scheme: 'https' },
   ],
   ['https://craftisian.com/entries', 'blogs', { scheme: 'https' }],
   [
@@ -58,6 +58,13 @@ const pageCases: Array<PageCase> = [
     'topics',
     { host: 'craftisian.com', scheme: 'https' },
   ],
+  ['https://craftisian.com/', 'home', { scheme: 'https' }],
+  ['https://cards.craftisian.com/', 'home', { host: 'cards.craftisian.com', scheme: 'https' }],
+  [
+    'https://craftisian.com/feed/posts',
+    'home',
+    { section: 'posts', host: 'craftisian.com', scheme: 'https' },
+  ],
   [
     'https://cards.craftisian.com/entries',
     'blogs',
@@ -66,27 +73,26 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
-  ['https://craftisian.com/Dutchy/', 'user', { username: 'Dutchy', scheme: 'https' }],
+  ['https://craftisian.com/dutchy/', 'user', { username: 'dutchy', scheme: 'https' }],
 ]
 
-const unreadUrls = ['https://craftisian.com/']
-
 const pageMainUrlCases: Array<EmbedMainUrlCase> = [
-  ['https://cards.craftisian.com/feed/blogs/Dutchy', 'https://craftisian.com/Dutchy'],
+  ['https://cards.craftisian.com/feed/blogs/dutchy', 'https://craftisian.com/dutchy'],
+  ['https://craftisian.com/feed/posts', 'https://craftisian.com/'],
   ['https://craftisian.com/feed/blogs', 'https://craftisian.com/entries'],
   ['https://craftisian.com/feed/projects', 'https://craftisian.com/projects'],
   ['https://craftisian.com/feed/topics', 'https://craftisian.com/forums'],
   ['https://craftisian.com/feed/questions', 'https://craftisian.com/questions'],
 ]
 
+const edgePageMainUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://craftisian.com/Dutchy', 'https://craftisian.com/dutchy'],
+]
+
 describe('craftisian', () => {
   describe('readUrl', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       expectRead(craftisian, [value, key, params], false)
-    })
-
-    it.each(unreadUrls)('should return undefined for %s', (value) => {
-      expect(craftisian.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
@@ -99,6 +105,12 @@ describe('craftisian', () => {
   describe('getMainUrl', () => {
     it.each(pageMainUrlCases)('should rewrite %s to %s', (value, expected) => {
       expectMainUrl(craftisian, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageMainUrlCases)('should rewrite %s to %s', (value, expected) => {
+        expectMainUrl(craftisian, [value, expected], true)
+      })
     })
   })
 })

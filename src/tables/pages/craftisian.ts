@@ -28,6 +28,12 @@ const pages = urlRows([
     main: '{scheme}://craftisian.com/questions',
     aliases: ['{scheme}://{host}/feed/questions', '{scheme}://{host}/questions{/tail*}'],
   },
+  // The feeds Craftisian and its team write have no row, so they read as the home page.
+  {
+    key: 'home',
+    main: '{scheme}://craftisian.com/',
+    aliases: ['{scheme}://{host}/', '{scheme}://{host}/feed/{section}'],
+  },
   {
     key: 'user',
     main: '{scheme}://craftisian.com/{username}',
@@ -37,5 +43,5 @@ const pages = urlRows([
 
 export const craftisian = definePageUrls(pages, {
   hosts,
-  lenient: { trailingSlash: true },
+  lenient: { valueCase: ['username'], trailingSlash: true },
 })
