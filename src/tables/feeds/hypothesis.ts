@@ -21,6 +21,7 @@ const feeds = feedRows([
     format: 'atom',
     aliases: [
       "{scheme}://hypothes.is/stream.atom?tags='{tag}'",
+      '{scheme}://hypothes.is/stream.atom?tags="{tag}"',
       '{scheme}://hypothes.is/stream.atom?tag={tag}',
     ],
   },
@@ -30,6 +31,7 @@ const feeds = feedRows([
     format: 'rss',
     aliases: [
       "{scheme}://hypothes.is/stream.rss?tags='{tag}'",
+      '{scheme}://hypothes.is/stream.rss?tags="{tag}"',
       '{scheme}://hypothes.is/stream.rss?tag={tag}',
     ],
   },

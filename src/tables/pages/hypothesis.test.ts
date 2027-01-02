@@ -10,6 +10,17 @@ const pageCases: Array<PageCase> = [
     'user',
     { username: 'jeremydean', scheme: 'https' },
   ],
+  ['https://hypothes.is/u/jeremydean', 'user', { username: 'jeremydean', scheme: 'https' }],
+  [
+    'https://hypothes.is/search?q=user:jeremydean',
+    'user',
+    { username: 'jeremydean', scheme: 'https' },
+  ],
+  [
+    'https://hypothes.is/stream?q=user:jeremydean',
+    'user',
+    { username: 'jeremydean', scheme: 'https' },
+  ],
   [
     'https://hypothes.is/stream.atom?user=jeremydean',
     'user',
@@ -31,6 +42,12 @@ const pageCases: Array<PageCase> = [
     { username: 'jeremydean', scheme: 'https' },
   ],
   ['https://hypothes.is/search?q=tag%3Aannotation', 'tag', { tag: 'annotation', scheme: 'https' }],
+  ['https://hypothes.is/stream?q=tag:annotation', 'tag', { tag: 'annotation', scheme: 'https' }],
+  [
+    'https://hypothes.is/search?q=tag%3A%22social+annotation%22',
+    'tag',
+    { tag: 'social annotation', scheme: 'https' },
+  ],
   [
     'https://hypothes.is/search?q=tag%3A%27social+annotation%27',
     'tag',
@@ -46,6 +63,11 @@ const pageCases: Array<PageCase> = [
     'tag',
     { tag: 'social annotation', scheme: 'https' },
   ],
+  [
+    'https://hypothes.is/stream.atom?tags="social+annotation"',
+    'tag',
+    { tag: 'social annotation', scheme: 'https' },
+  ],
   ['https://hypothes.is/stream.atom?tag=annotation', 'tag', { tag: 'annotation', scheme: 'https' }],
   [
     'https://hypothes.is/stream.rss?tags=social+annotation',
@@ -54,6 +76,11 @@ const pageCases: Array<PageCase> = [
   ],
   [
     "https://hypothes.is/stream.rss?tags='social+annotation'",
+    'tag',
+    { tag: 'social annotation', scheme: 'https' },
+  ],
+  [
+    'https://hypothes.is/stream.rss?tags="social+annotation"',
     'tag',
     { tag: 'social annotation', scheme: 'https' },
   ],
@@ -76,17 +103,21 @@ const pageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://hypothes.is/stream.atom?user=jeremydean', 'https://hypothes.is/users/jeremydean'],
   [
     'https://hypothes.is/search?q=tag%3Aannotation',
-    'https://hypothes.is/search?q=tag:%27annotation%27',
+    'https://hypothes.is/search?q=tag:%22annotation%22',
   ],
   [
     'https://hypothes.is/stream.atom?tags=social+annotation',
-    'https://hypothes.is/search?q=tag:%27social%20annotation%27',
+    'https://hypothes.is/search?q=tag:%22social%20annotation%22',
+  ],
+  [
+    "https://hypothes.is/stream.rss?tags=bloom's+taxonomy",
+    'https://hypothes.is/search?q=tag:%22bloom%27s%20taxonomy%22',
   ],
 ]
 
 const edgePageMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://hypothes.is/users/JeremyDean', 'https://hypothes.is/users/jeremydean'],
-  ['https://hypothes.is/search?q=tag%3AOER', 'https://hypothes.is/search?q=tag:%27oer%27'],
+  ['https://hypothes.is/search?q=tag%3AOER', 'https://hypothes.is/search?q=tag:%22oer%22'],
 ]
 
 describe('hypothesis', () => {

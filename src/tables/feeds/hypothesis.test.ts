@@ -23,10 +23,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
     "https://hypothes.is/stream.atom?tags='social+annotation'",
     { key: 'hypothesis:tag', format: 'atom' },
   ],
+  [
+    'https://hypothes.is/stream.atom?tags="social+annotation"',
+    { key: 'hypothesis:tag', format: 'atom' },
+  ],
   ['https://hypothes.is/stream.atom?tag=annotation', { key: 'hypothesis:tag', format: 'atom' }],
   ['https://hypothes.is/stream.rss?tags=annotation', { key: 'hypothesis:tag', format: 'rss' }],
   [
     "https://hypothes.is/stream.rss?tags='social+annotation'",
+    { key: 'hypothesis:tag', format: 'rss' },
+  ],
+  [
+    'https://hypothes.is/stream.rss?tags="social+annotation"',
     { key: 'hypothesis:tag', format: 'rss' },
   ],
   ['https://hypothes.is/stream.rss?tag=annotation', { key: 'hypothesis:tag', format: 'rss' }],
@@ -60,11 +68,19 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://hypothes.is/stream.atom?tags=annotation',
   ],
   [
+    'https://hypothes.is/stream.atom?tags="annotation"',
+    'https://hypothes.is/stream.atom?tags=annotation',
+  ],
+  [
     'https://hypothes.is/stream.atom?tag=annotation',
     'https://hypothes.is/stream.atom?tags=annotation',
   ],
   [
     "https://hypothes.is/stream.rss?tags='annotation'",
+    'https://hypothes.is/stream.rss?tags=annotation',
+  ],
+  [
+    'https://hypothes.is/stream.rss?tags="annotation"',
     'https://hypothes.is/stream.rss?tags=annotation',
   ],
   [

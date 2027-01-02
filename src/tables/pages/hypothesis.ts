@@ -11,6 +11,9 @@ const pages = urlRows([
     key: 'user',
     main: '{scheme}://hypothes.is/users/{username}',
     aliases: [
+      '{scheme}://hypothes.is/u/{username}',
+      '{scheme}://hypothes.is/search?q=user:{username}',
+      '{scheme}://hypothes.is/stream?q=user:{username}',
       '{scheme}://hypothes.is/stream.atom?user={username}',
       '{scheme}://hypothes.is/stream.atom?user=acct:{username}@hypothes.is',
       '{scheme}://hypothes.is/stream.rss?user={username}',
@@ -19,20 +22,26 @@ const pages = urlRows([
   },
   {
     key: 'tag',
-    main: "{scheme}://hypothes.is/search?q=tag:'{tag}'",
+    main: '{scheme}://hypothes.is/search?q=tag:"{tag}"',
     aliases: [
+      "{scheme}://hypothes.is/search?q=tag:'{tag}'",
       '{scheme}://hypothes.is/stream.atom?tags={tag}',
       "{scheme}://hypothes.is/stream.atom?tags='{tag}'",
+      '{scheme}://hypothes.is/stream.atom?tags="{tag}"',
       '{scheme}://hypothes.is/stream.atom?tag={tag}',
       '{scheme}://hypothes.is/stream.rss?tags={tag}',
       "{scheme}://hypothes.is/stream.rss?tags='{tag}'",
+      '{scheme}://hypothes.is/stream.rss?tags="{tag}"',
       '{scheme}://hypothes.is/stream.rss?tag={tag}',
     ],
   },
   {
     key: 'tag',
-    main: "{scheme}://hypothes.is/search?q=tag:'{tag}'",
-    aliases: ['{scheme}://hypothes.is/search?q=tag:{tag}'],
+    main: '{scheme}://hypothes.is/search?q=tag:"{tag}"',
+    aliases: [
+      '{scheme}://hypothes.is/search?q=tag:{tag}',
+      '{scheme}://hypothes.is/stream?q=tag:{tag}',
+    ],
     checks: { tag: spacelessRegex },
   },
 ])
