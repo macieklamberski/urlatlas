@@ -611,6 +611,11 @@
       "https://caritas.estranky.sk/rss/slices/s/11/data.xml"
     ]
   },
+  "everything2": {
+    "everything2:cool-archive": "https://everything2.com/node/ticker/Cool+Archive+Atom+Feed",
+    "everything2:user-writeups": "https://everything2.com/node/ticker/New+Writeups+Atom+Feed?foruser=etouffee",
+    "everything2:writeups": "https://everything2.com/node/ticker/New+Writeups+Atom+Feed"
+  },
   "exblog": {
     "exblog:category": [
       "https://petitcc.exblog.jp/i2/index.xml",
